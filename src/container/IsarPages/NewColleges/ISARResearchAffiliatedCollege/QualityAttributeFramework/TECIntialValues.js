@@ -28,6 +28,7 @@ const TECIntialValues = {
   ],
   form2FacultyAverageExperienceYears: "",
   form2FacultyTotalFacultyTeachingExperienceYears: "",
+  form2FacultyIndustryResearchExperience: "",
   form2FacultyQualityExperienceDoc2: [
     {
       purpose: "",

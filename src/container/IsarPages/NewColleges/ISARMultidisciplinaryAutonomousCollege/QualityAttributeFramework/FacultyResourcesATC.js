@@ -100,7 +100,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form2Faculty4Doc",
             res?.facultyQualityDoctoralDto?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "2.2.1.2", previewUrl: "" },
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.1.2",
+                previewUrl: "",
+              },
             ]
           );
 
@@ -112,7 +117,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form2Faculty7Doc",
             res?.facultyQualityExperienceDto?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "2.2.2.2", previewUrl: "" },
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.2.2",
+                previewUrl: "",
+              },
             ]
           );
 
@@ -123,7 +133,12 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form2Faculty10Doc",
             res?.facultyDevelopmentDto?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.1.1",
+                previewUrl: "",
+              },
             ]
           );
 
@@ -135,8 +150,23 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form2Faculty13Doc",
             res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.2.1",
+                previewUrl: "",
+              },
             ]
+          );
+          setFieldValue(
+            "form2Faculty15",
+            res?.facultyQualityTeacherInvolveDto
+              ?.totalFacultyTeachingMoreYears ?? ""
+          );
+          setFieldValue(
+            "form2Faculty17",
+            res?.facultyQualityFdpRelatedDto?.NoOfFacultyMembersAttendedFDP ??
+              ""
           );
         } else {
           console.error("No data found");
@@ -151,10 +181,15 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
     <Grid container direction="column" spacing={3}>
       {/* 2.1 Faculty Student Ratio */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("2.1 Faculty-Student Ratio")}</Typography>
+              <Typography variant="h6">
+                {t("2.1 Faculty-Student Ratio")}
+              </Typography>
             </Box>
           </CardContent>
         </Card>
@@ -162,7 +197,10 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* 2.2 Faculty Quality */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -172,48 +210,79 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.2.1 Percentage of teachers with doctoral degree and other eligibilities")}
+                  {t(
+                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
+                  )}
                 </Typography>
                 <Typography gutterBottom>
-                  {t("Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years")}
+                  {t(
+                    "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.2.1.2 Number of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. during the last three years")}
+                  {t(
+                    "2.2.1.2 Number of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form2Faculty3.name} value={form2Faculty3.value} label={t("Please Enter Number")} />
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography gutterBottom>{t("2.2.2 Average Experience")}</Typography>
-                <Typography gutterBottom>
-                  {t("Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)")}
-                </Typography>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography gutterBottom>
-                  {t("2.2.2.2 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)")}
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField name={form2Faculty6.name} value={form2Faculty6.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form2Faculty3.name}
+                    value={form2Faculty3.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.2.3 Percentage of teachers involved in teaching more than one discipline")}
+                  {t("2.2.2 Average Experience")}
+                </Typography>
+                <Typography gutterBottom>
+                  {t(
+                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.2.2.2 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <AutoFieldText name={form2Faculty14.name} value={form2Faculty14.value} />
+                  <InputTextField
+                    name={form2Faculty6.name}
+                    value={form2Faculty6.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.2.3.1 Number of teachers involved in teaching more than one discipline")}
+                  {t(
+                    "2.2.3 Percentage of teachers involved in teaching more than one discipline"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form2Faculty15.name} value={form2Faculty15.value} label={t("Please Enter Number")} />
+                  <AutoFieldText
+                    name={form2Faculty14.name}
+                    value={form2Faculty14.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.2.3.1 Number of teachers involved in teaching more than one discipline"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty15.name}
+                    value={form2Faculty15.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
             </Grid>
@@ -223,50 +292,80 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* 2.3 Faculty Development */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.3 Faculty Development")}</Typography>
+                <Typography variant="h6">
+                  {t("2.3 Faculty Development")}
+                </Typography>
               </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years")}
+                  {t(
+                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years")}
+                  {t(
+                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form2Faculty9.name} value={form2Faculty9.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form2Faculty9.name}
+                    value={form2Faculty9.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years")}
+                  {t(
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form2Faculty12.name} value={form2Faculty12.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form2Faculty12.name}
+                    value={form2Faculty12.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.3.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas")}
+                  {t(
+                    "2.3.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <AutoFieldText name={form2Faculty16.name} value={form2Faculty16.value} />
+                  <AutoFieldText
+                    name={form2Faculty16.name}
+                    value={form2Faculty16.value}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography gutterBottom>
-                  {t("2.3.3.1 Number of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas")}
+                  {t(
+                    "2.3.3.1 Number of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form2Faculty17.name} value={form2Faculty17.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form2Faculty17.name}
+                    value={form2Faculty17.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
             </Grid>

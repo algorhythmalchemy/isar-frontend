@@ -87,7 +87,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
       if (res) {
-        setCountValue(7);
+        setCountValue(6);
 
         onFormLoadComplete();
 

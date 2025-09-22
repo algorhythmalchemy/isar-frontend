@@ -48,47 +48,47 @@ const table1 = [
 ];
 
 const table2 = [
-  { id: 11, label: "Language lab", maxDigits: 2 },
-  { id: 12, label: "Auditoriums", maxDigits: 1 },
-  { id: 13, label: "Gymnasium", maxDigits: 1 },
+  { id: 12, label: "Language lab", maxDigits: 2 },
+  { id: 13, label: "Auditoriums", maxDigits: 1 },
+  { id: 14, label: "Gymnasium", maxDigits: 1 },
   {
-    id: 14,
+    id: 15,
     label: "Seminar halls",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
   {
-    id: 15,
+    id: 16,
     label: "Health and wellness center",
     maxDigits: 1,
     detailsHint: "Facilities: (Max.250 characters)",
   },
   {
-    id: 16,
+    id: 17,
     label: "Guest House",
     maxDigits: 1,
     detailsHint: "Number of rooms:",
   },
   {
-    id: 17,
+    id: 18,
     label: "Transportation facilities",
     maxDigits: 2,
     detailsHint: "Max.250 characters",
   },
   {
-    id: 18,
+    id: 19,
     label: "Museum",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
   {
-    id: 19,
+    id: 20,
     label:
       "Artifacts (classification in terms of academic/non‑curriculum/Area)",
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
-  // { id: 20, label: "Ladies Common Room", maxDigits: 1 },
+  // { id: 21, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
 export default function InfrastructureForm({

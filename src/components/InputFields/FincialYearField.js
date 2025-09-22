@@ -35,8 +35,6 @@ export default function FinancialYearField({
 
   // Determine which keys to use for the 3 columns
   const getKeys = () => {
-    console.log("value", value);
-
     if (
       typeof value === "undefined" ||
       !value ||
@@ -46,7 +44,7 @@ export default function FinancialYearField({
       return ["year1", "year2", "year3"];
     }
 
-    const keys = Object.keys(value[0]);
+    const keys = value?.[0] ? Object.keys(value?.[0]) : [];
     if (
       keys.includes("higherEducation") &&
       keys.includes("placed") &&

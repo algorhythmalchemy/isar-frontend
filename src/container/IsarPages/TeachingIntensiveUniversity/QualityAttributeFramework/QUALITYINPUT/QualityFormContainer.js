@@ -1878,6 +1878,8 @@ export default function QualityFormContainer() {
   // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
+    console.log("setup", currentStep);
+
     if (currentStep == 0) {
       // Curriculum Form
       console.log("stepValues", stepValues);
@@ -1993,6 +1995,8 @@ export default function QualityFormContainer() {
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (currentStep == 2) {
       // Infrastructure Form
+      console.log("currentStep == 2", stepValues);
+
       const form3PayLoad = {
         physicalInfrastructure: {
           id: "3.1",
@@ -2089,6 +2093,9 @@ export default function QualityFormContainer() {
             year1: stepValues?.form3Infrastructure2Year1,
             year2: stepValues?.form3Infrastructure2Year2,
             year3: stepValues?.form3Infrastructure2Year3,
+          },
+          "3.2.2": {
+            ...stepValues?.form3Infrastructure21?.[0],
           },
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,

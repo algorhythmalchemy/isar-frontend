@@ -90,13 +90,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -114,14 +114,38 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.2",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.2",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
+          );
+
+          // Set 4.1.2 Percentage of fund generated (research & seed money)
+          setFieldValue(
+            "form4FinancialFundGenerated",
+            [
+              res?.revenueData?.fundGenerated?.data || {
+                year1: "",
+                year2: "",
+                year3: "",
+              },
+            ]
+          );
+
+          // Set 4.2.2 Percentage of Expenditure towards research
+          setFieldValue(
+            "form4FinancialExpenditureResearch",
+            [
+              res?.revenueData?.expenditureResearch?.data || {
+                year1: "",
+                year2: "",
+                year3: "",
+              },
+            ]
           );
         } else {
           console.error("No data found");
@@ -130,7 +154,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

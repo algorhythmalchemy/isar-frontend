@@ -33,7 +33,10 @@ const table1 = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
   { id: 3, label: "Smart classrooms" },
-  { id: 4, label: "Advanced research lab/instrumentation center/certified labs" },
+  {
+    id: 4,
+    label: "Advanced research lab/instrumentation center/certified labs",
+  },
   { id: 5, label: "Innovation/tinkering labs" },
   { id: 6, label: "Incubation center" },
   { id: 7, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
