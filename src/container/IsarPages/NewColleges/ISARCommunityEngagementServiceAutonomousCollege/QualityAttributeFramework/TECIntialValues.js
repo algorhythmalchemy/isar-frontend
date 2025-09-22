@@ -459,6 +459,8 @@ const TECIntialValues = {
   // form10OtherMeasureFile: null,
   // form10OtherMeasureOption: [],
   form10Field13: [],
+  greenLivelihoodOtherDetails: "",
+  economicBenefitsOtherDetails: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",

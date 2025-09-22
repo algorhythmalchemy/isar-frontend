@@ -100,15 +100,15 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           onFormLoadComplete();
 
           setFieldValue("form9External12", [
-            res?.externalResearchGrants?.projectsCount,
+            res?.externalResearchGrants?.projectsCount ?? "",
           ]);
 
           setFieldValue("form9External14", [
-            res?.externalResearchGrants?.grantsReceived,
+            res?.externalResearchGrants?.grantsReceived ?? "",
           ]);
 
           setFieldValue("form9External14New", [
-            res?.externalResearchGrants?.grantsReceived1,
+            res?.externalResearchGrants?.grantsReceived1 ?? "",
           ]);
 
           setFieldValue(
@@ -120,17 +120,17 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form9External2",
-            res?.researchPublications?.journalAndProceedingsCount
+            res?.researchPublications?.journalAndProceedingsCount ?? ""
           );
 
           setFieldValue(
             "form9External21",
-            res?.researchPublications?.bookAndChapterCount
+            res?.researchPublications?.bookAndChapterCount ?? ""
           );
 
           setFieldValue(
             "form9External21New",
-            res?.researchPublications?.bookAndChapterCount1
+            res?.researchPublications?.bookAndChapterCount1 ?? ""
           );
 
           setFieldValue(
@@ -142,33 +142,44 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form9External3",
-            res?.researchQuality?.highIndex || "0"
+            res?.researchQuality?.highIndex ?? "0"
           );
 
-          setFieldValue("form9External31", res?.researchQuality?.citationIndex);
+          setFieldValue(
+            "form9External31",
+            res?.researchQuality?.citationIndex ?? ""
+          );
 
           setFieldValue("form9External71", [
-            res?.consultancyAndTraining?.consultancy?.projectsCount,
+            res?.consultancyAndTraining?.consultancy?.projectsCount ?? "",
           ]);
 
           setFieldValue("form9External73", [
-            res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+            res?.consultancyAndTraining?.consultancy?.revenueGenerated ?? "",
           ]);
 
           setFieldValue("form9External75", [
-            res?.consultancyAndTraining?.training?.programsCount,
+            res?.consultancyAndTraining?.training?.programsCount ?? "",
           ]);
 
           setFieldValue("form9External77", [
-            res?.consultancyAndTraining?.training?.revenueGenerated,
+            res?.consultancyAndTraining?.training?.revenueGenerated ?? "",
           ]);
 
+          // setFieldValue(
+          //   "form9External7Doc",
+          //   res?.consultancyAndTraining?.supportingDocuments.length == 0 ||
+          //     res?.consultancyAndTraining?.supportingDocuments == null
+          //     ? [{ purpose: "", fileId: "", questionId: "9.7", previewUrl: "" }]
+          //     : res?.consultancyAndTraining?.supportingDocuments
+          // );
+          const consultancyDocs =
+            res?.consultancyAndTraining?.supportingDocuments;
           setFieldValue(
             "form9External7Doc",
-            res?.consultancyAndTraining?.supportingDocuments.length == 0 ||
-              res?.consultancyAndTraining?.supportingDocuments == null
+            !consultancyDocs || consultancyDocs.length === 0
               ? [{ purpose: "", fileId: "", questionId: "9.7", previewUrl: "" }]
-              : res?.consultancyAndTraining?.supportingDocuments
+              : consultancyDocs
           );
         } else {
           console.error("No data found");
@@ -176,8 +187,8 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
       })
       .catch((err) => {
         console.error(err);
-      })
-      .finally(() => {});
+      });
+    // .finally(() => {});
   };
 
   return (
