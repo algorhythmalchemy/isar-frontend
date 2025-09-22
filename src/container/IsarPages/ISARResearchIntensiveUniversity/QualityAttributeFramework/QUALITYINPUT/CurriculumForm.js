@@ -23,7 +23,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import RadioSelectField from "@/components/InputFields/RadioSelectField";
 import YesNoField from "@/components/InputFields/YesNoField";
 
-import { getCurriculum } from "../../ISARUniversityAPIServices";
+import { getCurriculum } from "../../ISARResearchIntensiveAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";

@@ -22,7 +22,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
-import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIServices";
+import { getExtendedCurricularEngagements } from "../../ISARRuralAndRemoteAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";

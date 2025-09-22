@@ -107,103 +107,101 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
     getResearchInnovationOutcomes(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-
-          // setCountValue(7);
+          setCountValue(7);
 
           onFormLoadComplete();
 
-          // setFieldValue("form9External12", [
-          //   res?.externalResearchGrants?.projectsCount,
-          // ]);
-          // setFieldValue("form9External14", [
-          //   res?.externalResearchGrants?.grantsReceived,
-          // ]);
-          // setFieldValue(
-          //   "form9External1Doc",
-          //   res?.externalResearchGrants?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form9External2",
-          //   res?.researchPublications?.journalAndProceedingsCount
-          // );
-          // setFieldValue(
-          //   "form9External21",
-          //   res?.researchPublications?.bookAndChapterCount
-          // );
-          // setFieldValue(
-          //   "form9External2Doc",
-          //   res?.researchPublications?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue("form9External3", [
-          //   res?.researchQuality?.highIndex || "0",
-          // ]);
-          // setFieldValue("form9External31", res?.researchQuality?.citationIndex);
-          // setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
-          // setFieldValue(
-          //   "form9External41",
-          //   res?.phdsAwarded?.recognizedGuidesCount
-          // );
-          // setFieldValue(
-          //   "form9External4Doc",
-          //   res?.phdsAwarded?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form9External5",
-          //   res?.researchFellowships?.jrfSrfCount
-          // );
-          // setFieldValue(
-          //   "form9External51",
-          //   res?.researchFellowships?.phdScholarsCount
-          // );
-          // setFieldValue(
-          //   "form9External5Doc",
-          //   res?.researchFellowships?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue("form9External61", [
-          //   res?.intellectualProperty?.iprGranted,
-          //   res?.intellectualProperty?.iprPublished,
-          // ]);
-          // setFieldValue("form9External64", [
-          //   res?.intellectualProperty?.oerContributed,
-          // ]);
-          // setFieldValue(
-          //   "form9External6Doc",
-          //   res?.researchFellowships?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "9.6",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue("form9External71", [
-          //   res?.consultancyAndTraining?.consultancy?.projectsCount,
-          // ]);
-          // setFieldValue("form9External73", [
-          //   res?.consultancyAndTraining?.consultancy?.revenueGenerated,
-          // ]);
-          // setFieldValue("form9External75", [
-          //   res?.consultancyAndTraining?.training?.programsCount,
-          // ]);
-          // setFieldValue("form9External77", [
-          //   res?.consultancyAndTraining?.training?.revenueGenerated,
-          // ]);
-          // setFieldValue(
-          //   "form9External7Doc",
-          //   res?.consultancyAndTraining?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
-          //   ]
-          // );
+          setFieldValue("form9External12", [
+            res?.externalResearchGrants?.projectsCount,
+          ]);
+          setFieldValue("form9External14", [
+            res?.externalResearchGrants?.grantsReceived,
+          ]);
+          setFieldValue(
+            "form9External1Doc",
+            res?.externalResearchGrants?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+            ]
+          );
+          setFieldValue(
+            "form9External2",
+            res?.researchPublications?.journalAndProceedingsCount
+          );
+          setFieldValue(
+            "form9External21",
+            res?.researchPublications?.bookAndChapterCount
+          );
+          setFieldValue(
+            "form9External2Doc",
+            res?.researchPublications?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+            ]
+          );
+          setFieldValue("form9External3", [
+            res?.researchQuality?.highIndex || "0",
+          ]);
+          setFieldValue("form9External31", res?.researchQuality?.citationIndex);
+          setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+          setFieldValue(
+            "form9External41",
+            res?.phdsAwarded?.recognizedGuidesCount
+          );
+          setFieldValue(
+            "form9External4Doc",
+            res?.phdsAwarded?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+            ]
+          );
+          setFieldValue(
+            "form9External5",
+            res?.researchFellowships?.jrfSrfCount
+          );
+          setFieldValue(
+            "form9External51",
+            res?.researchFellowships?.phdScholarsCount
+          );
+          setFieldValue(
+            "form9External5Doc",
+            res?.researchFellowships?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
+            ]
+          );
+          setFieldValue("form9External61", [
+            res?.intellectualProperty?.iprGranted,
+            res?.intellectualProperty?.iprPublished,
+          ]);
+          setFieldValue("form9External64", [
+            res?.intellectualProperty?.oerContributed,
+          ]);
+          setFieldValue(
+            "form9External6Doc",
+            res?.researchFellowships?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "9.6",
+                previewUrl: "",
+              },
+            ]
+          );
+          setFieldValue("form9External71", [
+            res?.consultancyAndTraining?.consultancy?.projectsCount,
+          ]);
+          setFieldValue("form9External73", [
+            res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+          ]);
+          setFieldValue("form9External75", [
+            res?.consultancyAndTraining?.training?.programsCount,
+          ]);
+          setFieldValue("form9External77", [
+            res?.consultancyAndTraining?.training?.revenueGenerated,
+          ]);
+          setFieldValue(
+            "form9External7Doc",
+            res?.consultancyAndTraining?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
+            ]
+          );
         } else {
           console.error("No data found");
         }

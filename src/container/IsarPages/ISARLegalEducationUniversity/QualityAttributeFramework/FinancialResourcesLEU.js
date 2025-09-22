@@ -92,75 +92,73 @@ const FinancialResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
     getFinancialResourcesManagement(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-
-          // setCountValue(3);
+          setCountValue(3);
 
           onFormLoadComplete();
 
-          // // 4.1 Ratio of Capital Income Vs Capital Expenditure
-          // setFieldValue("form4Financial12", [
-          //   res?.capitalData?.capitalIncome?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial12Doc",
-          //   res?.capitalData?.capitalIncome?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          // 4.1 Ratio of Capital Income Vs Capital Expenditure
+          setFieldValue("form4Financial12", [
+            res?.capitalData?.capitalIncome?.data,
+          ]);
+          setFieldValue(
+            "form4Financial12Doc",
+            res?.capitalData?.capitalIncome?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // setFieldValue("form4Financial14", [
-          //   res?.capitalData?.capitalExpenditure?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial14Doc",
-          //   res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.1.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue("form4Financial14", [
+            res?.capitalData?.capitalExpenditure?.data,
+          ]);
+          setFieldValue(
+            "form4Financial14Doc",
+            res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.2",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
-          // // 4.2.1 Revenue Income
-          // setFieldValue("form4Financial22", [
-          //   res?.revenueData?.revenueIncome?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial21Doc",
-          //   res?.revenueData?.revenueIncome?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
+          // 4.2.1 Revenue Income
+          setFieldValue("form4Financial22", [
+            res?.revenueData?.revenueIncome?.data,
+          ]);
+          setFieldValue(
+            "form4Financial21Doc",
+            res?.revenueData?.revenueIncome?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // // 4.2.2 Revenue Expenditure
-          // setFieldValue("form4Financial24", [
-          //   res?.revenueData?.revenueExpenditure?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial22Doc",
-          //   res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.2.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          // 4.2.2 Revenue Expenditure
+          setFieldValue("form4Financial24", [
+            res?.revenueData?.revenueExpenditure?.data,
+          ]);
+          setFieldValue(
+            "form4Financial22Doc",
+            res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.2.2",
+                previewUrl: "",
+              },
+            ]
+          );
         } else {
           console.error("No data found");
         }

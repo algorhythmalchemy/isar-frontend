@@ -625,48 +625,48 @@ const stepSchemas = [
         // }),
       })
     ),
-    form7Field11: Yup.array()
-      .length(6, "You must provide exactly 6 collaboration entries")
-      .of(
-        Yup.object()
-          .shape({
-            collaborationId: Yup.string().required(
-              "Collaboration ID is required"
-            ),
-            national: Yup.boolean().required("Please specify if national"),
-            international: Yup.boolean().required(
-              "Please specify if international"
-            ),
-            // supportingDocuments: Yup.array()
-            //   // conditionally require whenever a checkbox is true
-            //   .when(["national", "international"], {
-            //     is: (national, international) => national || international,
-            //     then: (schema) =>
-            //       schema
-            //         .min(1, "At least one supporting document is required")
-            //         .of(
-            //           Yup.object().shape({
-            //             fileId: Yup.string().required("File ID is required"),
-            //           })
-            //         ),
-            //     otherwise: (schema) =>
-            //       schema
-            //         // you can still enforce the shape if desired,
-            //         // but allow an empty array when neither is checked
-            //         .of(
-            //           Yup.object().shape({
-            //             fileId: Yup.string().required("File ID is required"),
-            //           })
-            //         ),
-            //   }),
-          })
-          // optional: still ensure at least one of the two boxes is checked
-          .test(
-            "at-least-one-checkbox",
-            "Please select either national or international",
-            (value) => value?.national || value?.international
-          )
-      ),
+    // form7Field11: Yup.array()
+    //   .length(6, "You must provide exactly 6 collaboration entries")
+    //   .of(
+    //     Yup.object()
+    //       .shape({
+    //         collaborationId: Yup.string().required(
+    //           "Collaboration ID is required"
+    //         ),
+    //         national: Yup.boolean().required("Please specify if national"),
+    //         international: Yup.boolean().required(
+    //           "Please specify if international"
+    //         ),
+    //         // supportingDocuments: Yup.array()
+    //         //   // conditionally require whenever a checkbox is true
+    //         //   .when(["national", "international"], {
+    //         //     is: (national, international) => national || international,
+    //         //     then: (schema) =>
+    //         //       schema
+    //         //         .min(1, "At least one supporting document is required")
+    //         //         .of(
+    //         //           Yup.object().shape({
+    //         //             fileId: Yup.string().required("File ID is required"),
+    //         //           })
+    //         //         ),
+    //         //     otherwise: (schema) =>
+    //         //       schema
+    //         //         // you can still enforce the shape if desired,
+    //         //         // but allow an empty array when neither is checked
+    //         //         .of(
+    //         //           Yup.object().shape({
+    //         //             fileId: Yup.string().required("File ID is required"),
+    //         //           })
+    //         //         ),
+    //         //   }),
+    //       })
+    //       // optional: still ensure at least one of the two boxes is checked
+    //       .test(
+    //         "at-least-one-checkbox",
+    //         "Please select either national or international",
+    //         (value) => value?.national || value?.international
+    //       )
+    //   ),
   }),
   // Form 8 Validations
   Yup.object().shape({
@@ -945,21 +945,21 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form10Field9: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
+    // form10Field9: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
     form10Field11: Yup.array().min(1, "Please select at least one option.").of(
       Yup.object().shape({
         // optionId: Yup.number().required(),
@@ -1207,7 +1207,7 @@ const QAFSKU = () => {
           key: "infrastructure",
           statusKey: "infrastructure",
           title: t("3. Infrastructure"),
-          questions: 5,
+          questions: 6,
           form: InfrastructureSKU,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
@@ -1216,7 +1216,7 @@ const QAFSKU = () => {
           key: "financial",
           statusKey: "financial_resources",
           title: t("4. Financial Resources & Management"),
-          questions: 1,
+          questions: 3,
           form: FinancialResourcesSKU,
           total: financialFormCount,
           setCount: setFinancialFormCount,
@@ -1239,7 +1239,7 @@ const QAFSKU = () => {
           key: "extendedCurricular",
           statusKey: "extended_curricular",
           title: t("6. Extended Curricular Engagements"),
-          questions: 6,
+          questions: 7,
           form: ExtendedCurricularSKU,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
@@ -1248,7 +1248,7 @@ const QAFSKU = () => {
           key: "Governance",
           statusKey: "governance_administration",
           title: t("7. Governance & Administration"),
-          questions: 8,
+          questions: 7,
           form: GovernanceAndAdministrationSKU,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
@@ -1271,7 +1271,7 @@ const QAFSKU = () => {
           key: "researchInnovationOutcomes",
           statusKey: "research_innovation",
           title: t("9. Research & Innovation Outcomes"),
-          questions: 4,
+          questions: 7,
           form: ResearchAndInnovationSKU,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
@@ -1411,7 +1411,7 @@ const QAFSKU = () => {
     try {
       const res = await submitInfrastructure(payload, InstId);
       if (res) {
-        setInfrastructureFormCount(5);
+        setInfrastructureFormCount(6);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1443,7 +1443,7 @@ const QAFSKU = () => {
     try {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
-        setFinancialFormCount(1);
+        setFinancialFormCount(3);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1507,7 +1507,7 @@ const QAFSKU = () => {
     try {
       const res = await submitExtendedCurricularEngagements(payload, InstId);
       if (res) {
-        setExtendedFormCount(6);
+        setExtendedFormCount(7);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1539,7 +1539,7 @@ const QAFSKU = () => {
     try {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
-        setGovernanceFormCount(8);
+        setGovernanceFormCount(7);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1606,7 +1606,7 @@ const QAFSKU = () => {
     try {
       const res = await submitResearchInnovationOutcomes(payload, InstId);
       if (res) {
-        setResearchInnovationFormCount(4);
+        setResearchInnovationFormCount(7);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1933,17 +1933,38 @@ const QAFSKU = () => {
     } else if (SKUniversitycurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
+        capitalData: {
+          capitalIncome: {
+            id: "4.1.1",
+            data: stepValues?.form4Financial12[0],
+            supportingDocuments: stepValues?.form4Financial12Doc,
+          },
+          capitalExpenditure: {
+            id: "4.1.2",
+            data: stepValues?.form4Financial14[0],
+            supportingDocuments: stepValues?.form4Financial14Doc,
+          },
+        },
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.2.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.2.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
+        },
+        financialSustainabilityControls: {
+          id: "4.3",
+          selectedSustainabilityIds: stepValues?.form4Financial3.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form4Financial3.map(
+            (item) => item?.documents
+          ),
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
@@ -2221,6 +2242,25 @@ const QAFSKU = () => {
           highIndex: stepValues?.form9External3,
           citationIndex: stepValues?.form9External31,
         },
+        phdsAwarded: {
+          id: "9.4",
+          phdsAwardedCount: stepValues?.form9External4,
+          recognizedGuidesCount: stepValues?.form9External41,
+          supportingDocuments: stepValues?.form9External4Doc,
+        },
+        researchFellowships: {
+          id: "9.5",
+          jrfSrfCount: stepValues?.form9External5,
+          phdScholarsCount: stepValues?.form9External51,
+          supportingDocuments: stepValues?.form9External5Doc,
+        },
+        intellectualProperty: {
+          id: "9.6",
+          iprGranted: stepValues?.form9External61[0],
+          iprPublished: stepValues?.form9External61[1],
+          oerContributed: stepValues?.form9External64[0],
+          supportingDocuments: stepValues?.form9External6Doc,
+        },
         consultancyAndTraining: {
           id: "9.7",
           consultancy: {
@@ -2270,7 +2310,8 @@ const QAFSKU = () => {
           },
           collaborationActivities: {
             totalCommunityActivities: stepValues?.form10Field7[0],
-            collaborationActivitiesConducted: stepValues?.form10Field9[0],
+            collaborationActivitiesConducted:
+              stepValues?.form10Field9?.[0] || 0,
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
@@ -2383,12 +2424,13 @@ const QAFSKU = () => {
           ...valuesA,
           ...valuesB,
         }}
-        validationSchema={stepSchemas[SKUniversitycurrentStep]}
+        // validationSchema={stepSchemas[SKUniversitycurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
-        {/* {({ isSubmitting, submitForm }) => { */}
-        {({ isSubmitting, submitForm, errors, submitCount }) => {
+        {({ isSubmitting, submitForm }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
           useEffect(() => {
             // `submitCount` is a number that increments each time submission is attempted.
             // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -2402,7 +2444,8 @@ const QAFSKU = () => {
                 variant: "error",
               });
             }
-          }, [submitCount]); // This effect runs whenever submitCount changes
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
 
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();
