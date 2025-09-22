@@ -1424,11 +1424,15 @@ const QAFLEU = () => {
     // uniqueness: false,
   });
 
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
+
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(payload, InstId);
       if (res) {
-        setCurriculumFormCount(8);
+        setCurriculumFormCount(7);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1524,7 +1528,7 @@ const QAFLEU = () => {
     try {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
-        setFinancialFormCount(1);
+        setFinancialFormCount(3);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1620,7 +1624,7 @@ const QAFLEU = () => {
     try {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
-        setGovernanceFormCount(8);
+        setGovernanceFormCount(10);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1655,7 +1659,7 @@ const QAFLEU = () => {
     try {
       const res = await submitStudentOutcomes(payload, InstId);
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(5);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1687,7 +1691,7 @@ const QAFLEU = () => {
     try {
       const res = await submitResearchInnovationOutcomes(payload, InstId);
       if (res) {
-        setResearchInnovationFormCount(4);
+        setResearchInnovationFormCount(7);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
