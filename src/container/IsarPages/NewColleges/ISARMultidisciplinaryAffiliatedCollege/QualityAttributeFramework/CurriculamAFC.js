@@ -36,6 +36,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1CurriculumAcademic, errorForm1CurriculumAcademic] = useField(
     "form1CurriculumAcademic"
   );
+
   const [form1CurriculumAcademicDoc, errorForm1CurriculumAcademicDoc] =
     useField("form1CurriculumAcademicDoc");
   const [form1CurriculumIndian, errorForm1CurriculumIndian] = useField(
@@ -44,11 +45,12 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1CurriculumFeedback, errorForm1CurriculumFeedback] = useField(
     "form1CurriculumFeedback"
   );
-   const [form1CurriculumAcademicNwe1, errorForm1CurriculumAcademicNwe1] = useField(
-    "form1CurriculumAcademicNwe1"
-  );
+  const [form1CurriculumAcademicNwe1, errorForm1CurriculumAcademicNwe1] =
+    useField("form1CurriculumAcademicNwe1");
+  const [form1CurriculumAcademicNwe1Doc, errorForm1CurriculumAcademicNwe1Doc] =
+    useField("form1CurriculumAcademicNwe1Doc");
 
-  
+  console.log("form1CurriculumAcademicNwe1====", form1CurriculumAcademicNwe1);
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -74,6 +76,10 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
       fetchCurriculum();
+      console.log(
+        "======form1CurriculumAcademicNwe1====",
+        form1CurriculumAcademicNwe1
+      );
     }
   }, [InstId]);
 
@@ -92,6 +98,14 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form1CurriculumAcademicDoc",
             res?.academicEnrichment?.supportingDocuments
+          );
+          setFieldValue(
+            "form1CurriculumAcademicNwe1",
+            res?.academicEnrichment?.certificateCoursesCount || ""
+          );
+          setFieldValue(
+            "form1CurriculumAcademicNwe1Doc",
+            res?.academicEnrichment?.certificateCoursesSupportingDocs || []
           );
 
           setFieldValue(
@@ -166,7 +180,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-                <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
                     "1.1.2 Number of Certificate courses (non credit) with multidisciplinary focus"

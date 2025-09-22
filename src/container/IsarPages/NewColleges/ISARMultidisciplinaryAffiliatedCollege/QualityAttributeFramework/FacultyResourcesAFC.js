@@ -739,21 +739,28 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
+                    "2.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
                   )}
                 </Typography>
-
+                  
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultySponsoredForTrainingPercentage.name}
                     value={form2FacultySponsoredForTrainingPercentage.value}
                   />
                 </FormControl> */}
-                 <Typography sx={{ mb: 1 }}>
+                 {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
                   )}
                 </Typography>
+                 <FormControl component="fieldset">
+                    <InputTextField
+                      name={form2FacultySponsoredForTrainingCount.name}
+                      value={form2FacultySponsoredForTrainingCount.value}
+                      label={t("Please Enter Number")}
+                    />
+                  </FormControl> */}
 
               </Grid>
 
