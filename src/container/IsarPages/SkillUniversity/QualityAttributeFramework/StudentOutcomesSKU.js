@@ -65,7 +65,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
     try {
       const res = await getStudentOutcomes(InstId);
       if (res) {
-        setCountValue(10);
+        setCountValue(4);
 
         onFormLoadComplete();
 
