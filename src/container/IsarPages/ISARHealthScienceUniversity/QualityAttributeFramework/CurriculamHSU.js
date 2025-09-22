@@ -28,7 +28,7 @@ import { getCurriculum } from "../ISARHealthSeienceUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const CurriculamHSU = ({ setCountValue }) => {
+const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -99,88 +99,89 @@ const CurriculamHSU = ({ setCountValue }) => {
     getCurriculum(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(8);
-          // // 1.1 Competency Based/Outcome-Based Curriculum
-          // setFieldValue(
-          //   "form1Curriculum1",
-          //   res?.outcomeBasedCurriculum?.isObeAligned
-          // );
-          // setFieldValue(
-          //   "form1Curriculum1Doc",
-          //   res?.outcomeBasedCurriculum?.supportingDocuments[0]
-          // );
-          // // 1.2 Stakeholder Participation
-          // setFieldValue(
-          //   "form1Curriculum2",
-          //   res?.stakeholderParticipation?.stakeholderDocuments?.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // // 1.3 Curriculum Flexibility
-          // setFieldValue(
-          //   "form1Curriculum3",
-          //   res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // // 1.4 Skill-Oriented, Practical and Industry Focus
-          // setFieldValue(
-          //   "form1Curriculum4",
-          //   res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
-          //     (item, index) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // // 1.5 Indian Knowledge System
-          // setFieldValue(
-          //   "form1Curriculum5",
-          //   res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
-          //     (item, index) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // // 1.6 Online and Blended Learning
-          // setFieldValue(
-          //   "form1Curriculum61",
-          //   res?.onlineAndBlendedLearning?.onlineCoursesCount
-          // );
-          // setFieldValue(
-          //   "form1Curriculum6",
-          //   res?.onlineAndBlendedLearning?.onlineCoursesCount || 0
-          // );
-          // setFieldValue(
-          //   "form1Curriculum6Doc",
-          //   res?.onlineAndBlendedLearning?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
-          //   ]
-          // );
-          // // 1.7 Inclusion of Cross-Cutting issues
-          // // 1.8 Curricular Enrichment
-          // setFieldValue(
-          //   "form1Curriculum8",
-          //   res?.curriculumRevision?.revisedCoursesPercentage
-          // ),
-          //   setFieldValue(
-          //     "form1Curriculum81",
-          //     res?.curriculumRevision?.revisedCoursesCount
-          //   );
-          // setFieldValue(
-          //   "form1Curriculum84",
-          //   res?.curriculumRevision?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
-          //   ]
-          // );
+          setCountValue(8);
+
+          onFormLoadComplete();
+          // 1.1 Competency Based/Outcome-Based Curriculum
+          setFieldValue(
+            "form1Curriculum1",
+            res?.outcomeBasedCurriculum?.isObeAligned
+          );
+          setFieldValue(
+            "form1Curriculum1Doc",
+            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          );
+          // 1.2 Stakeholder Participation
+          setFieldValue(
+            "form1Curriculum2",
+            res?.stakeholderParticipation?.stakeholderDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          // 1.3 Curriculum Flexibility
+          setFieldValue(
+            "form1Curriculum3",
+            res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          // 1.4 Skill-Oriented, Practical and Industry Focus
+          setFieldValue(
+            "form1Curriculum4",
+            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          // 1.5 Indian Knowledge System
+          setFieldValue(
+            "form1Curriculum5",
+            res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          // 1.6 Online and Blended Learning
+          setFieldValue(
+            "form1Curriculum61",
+            res?.onlineAndBlendedLearning?.onlineCoursesCount
+          );
+          setFieldValue(
+            "form1Curriculum6",
+            res?.onlineAndBlendedLearning?.onlineCoursesCount || 0
+          );
+          setFieldValue(
+            "form1Curriculum6Doc",
+            res?.onlineAndBlendedLearning?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+            ]
+          );
+          // 1.7 Inclusion of Cross-Cutting issues
+          // 1.8 Curricular Enrichment
+          setFieldValue(
+            "form1Curriculum8",
+            res?.curriculumRevision?.revisedCoursesPercentage
+          ),
+            setFieldValue(
+              "form1Curriculum81",
+              res?.curriculumRevision?.revisedCoursesCount
+            );
+          setFieldValue(
+            "form1Curriculum84",
+            res?.curriculumRevision?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+            ]
+          );
         } else {
           console.error("No data found");
         }
@@ -188,7 +189,7 @@ const CurriculamHSU = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

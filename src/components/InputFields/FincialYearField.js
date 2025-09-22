@@ -46,7 +46,7 @@ export default function FinancialYearField({
       return ["year1", "year2", "year3"];
     }
 
-    const keys = Object.keys(value[0]);
+    const keys = value?.[0] ? Object.keys(value?.[0]) : [];
     if (
       keys.includes("higherEducation") &&
       keys.includes("placed") &&
