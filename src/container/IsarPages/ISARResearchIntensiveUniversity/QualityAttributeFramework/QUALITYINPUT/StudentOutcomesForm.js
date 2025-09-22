@@ -17,7 +17,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 
-import { getStudentOutcomes } from "../../ISARUniversityAPIServices";
+import { getStudentOutcomes } from "../../ISARResearchIntensiveAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";

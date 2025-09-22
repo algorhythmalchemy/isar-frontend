@@ -18,7 +18,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
-import { getFinancialResourcesManagement } from "../../ISARUniversityAPIServices";
+import { getFinancialResourcesManagement } from "../../ISARRuralAndRemoteAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";

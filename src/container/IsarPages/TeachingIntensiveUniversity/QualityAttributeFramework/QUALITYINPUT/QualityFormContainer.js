@@ -1880,17 +1880,27 @@ export default function QualityFormContainer() {
   const handleNext = (stepValues, { setSubmitting }) => {
     if (currentStep == 0) {
       // Curriculum Form
+      console.log("stepValues", stepValues);
+
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
+          form1Curriculum1: {
+            id: "1.1.1",
+            obeAligned: stepValues?.form1Curriculum1,
+            isObeAligned: stepValues?.form1Curriculum1,
+          },
+          form1Curriculum1_1_2: {
+            id: "1.1.2",
+            form1Curriculum1_1_2: stepValues?.form1Curriculum1_1_2,
+            form1Curriculum1_1_2: stepValues?.form1Curriculum1_1_2,
+          },
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          obeAligned: stepValues?.form1Curriculum1,
-          isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
           id: "1.2",
           stakeholderDocuments: stepValues?.form1Curriculum2?.map(
-            (item) => item?.documents
+            (item, index) => index
           ),
         },
         curriculumFlexibility: {

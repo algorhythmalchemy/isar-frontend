@@ -23,7 +23,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import RadioSelectField from "@/components/InputFields/RadioSelectField";
 import YesNoField from "@/components/InputFields/YesNoField";
 
-import { getCurriculum } from "../../ISARUniversityAPIServices";
+import { getCurriculum } from "../../ISARResearchIntensiveAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
@@ -38,6 +38,8 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
+  // const [form1Curriculum12, errorForm1Curriculum12] =
+  //   useField("form1Curriculum12");
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
@@ -297,7 +299,18 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs \n\nAdvanced research lab/instrumentation center/certified labs" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs",
+                          "Advanced research lab/instrumentation center/certified labs",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
                 <SupportingDocument
                   QuestionId={"1.1"}

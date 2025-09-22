@@ -84,107 +84,105 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
     getExtendedCurricularEngagements(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-
-          // setCountValue(6);
+          setCountValue(6);
 
           onFormLoadComplete();
 
-          // setFieldValue(
-          //   "form6Field7",
-          //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
-          // setFieldValue(
-          //   "form6Field1",
-          //   res?.domainRelatedEngagements?.supportingDocuments === null
-          //     ? []
-          //     : res?.domainRelatedEngagements?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-          // setFieldValue(
-          //   "form6Field2",
-          //   res?.culturalEngagements?.supportingDocuments === null
-          //     ? []
-          //     : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-          //         optionId: item?.optionId,
-          //         documents: item,
-          //       }))
-          // );
-          // setFieldValue(
-          //   "form6Field3",
-          //   res?.mentalWellbeing?.supportingDocuments === null
-          //     ? []
-          //     : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-          //         optionId: item?.optionId,
-          //         documents: item,
-          //       }))
-          // );
-          // setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
-          // setFieldValue(
-          //   "form6Field5",
-          //   res?.valueEducation?.lecturesSeminarsCount
-          // );
-          // // if you still want the raw docs array
-          // setFieldValue(
-          //   "form6Field6Doc",
-          //   res?.valueEducation?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue("form6Field8", [
-          //   res?.sportsParticipation?.participationData?.state,
-          //   res?.sportsParticipation?.participationData?.regional,
-          //   res?.sportsParticipation?.participationData?.national,
-          // ]);
-          // setFieldValue(
-          //   "form6Field9Doc",
-          //   res?.sportsParticipation?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form6Field10",
-          //   res?.communityAndHealth?.supportingDocuments === null
-          //     ? []
-          //     : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-          // // other‑details field
-          // setFieldValue(
-          //   "form6OtherCommunityDetails",
-          //   res?.communityAndHealth?.communityFocus?.otherCommunityDetails
-          // );
-          // setFieldValue(
-          //   "form6Field11",
-          //   res?.communityAndHealth?.supportingDocuments === null
-          //     ? []
-          //     : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-          // setFieldValue(
-          //   "form6Field12",
-          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-          //     null
-          //     ? []
-          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
+          setFieldValue(
+            "form6Field7",
+            res?.sportsParticipation?.percentageOfStudentParticipated
+          );
+          setFieldValue(
+            "form6Field1",
+            res?.domainRelatedEngagements?.supportingDocuments === null
+              ? []
+              : res?.domainRelatedEngagements?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
+          setFieldValue(
+            "form6Field2",
+            res?.culturalEngagements?.supportingDocuments === null
+              ? []
+              : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+          );
+          setFieldValue(
+            "form6Field3",
+            res?.mentalWellbeing?.supportingDocuments === null
+              ? []
+              : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+          );
+          setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+          setFieldValue(
+            "form6Field5",
+            res?.valueEducation?.lecturesSeminarsCount
+          );
+          // if you still want the raw docs array
+          setFieldValue(
+            "form6Field6Doc",
+            res?.valueEducation?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+            ]
+          );
+          setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.state,
+            res?.sportsParticipation?.participationData?.regional,
+            res?.sportsParticipation?.participationData?.national,
+          ]);
+          setFieldValue(
+            "form6Field9Doc",
+            res?.sportsParticipation?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+            ]
+          );
+          setFieldValue(
+            "form6Field10",
+            res?.communityAndHealth?.supportingDocuments === null
+              ? []
+              : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
+          // other‑details field
+          setFieldValue(
+            "form6OtherCommunityDetails",
+            res?.communityAndHealth?.communityFocus?.otherCommunityDetails
+          );
+          setFieldValue(
+            "form6Field11",
+            res?.communityAndHealth?.supportingDocuments === null
+              ? []
+              : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
+          setFieldValue(
+            "form6Field12",
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+              null
+              ? []
+              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
         } else {
           console.error("No data found");
         }
@@ -477,12 +475,7 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
-                  ]}
+                  colLabels={["Level", "State", "Regional", "National"]}
                   rowHeader={t("Number of students who participated")}
                 />
               </Grid>
