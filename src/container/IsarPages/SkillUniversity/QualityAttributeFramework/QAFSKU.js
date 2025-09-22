@@ -1411,7 +1411,7 @@ const QAFSKU = () => {
     try {
       const res = await submitInfrastructure(payload, InstId);
       if (res) {
-        setInfrastructureFormCount(5);
+        setInfrastructureFormCount(6);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1443,7 +1443,7 @@ const QAFSKU = () => {
     try {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
-        setFinancialFormCount(1);
+        setFinancialFormCount(3);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1507,7 +1507,7 @@ const QAFSKU = () => {
     try {
       const res = await submitExtendedCurricularEngagements(payload, InstId);
       if (res) {
-        setExtendedFormCount(6);
+        setExtendedFormCount(7);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1539,7 +1539,7 @@ const QAFSKU = () => {
     try {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
-        setGovernanceFormCount(8);
+        setGovernanceFormCount(7);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1606,7 +1606,7 @@ const QAFSKU = () => {
     try {
       const res = await submitResearchInnovationOutcomes(payload, InstId);
       if (res) {
-        setResearchInnovationFormCount(4);
+        setResearchInnovationFormCount(7);
         dispatch(setSKUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -2428,8 +2428,9 @@ const QAFSKU = () => {
         onSubmit={handleNext}
         enableReinitialize
       >
-        {/* {({ isSubmitting, submitForm }) => { */}
-        {({ isSubmitting, submitForm, errors, submitCount }) => {
+        {({ isSubmitting, submitForm }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
           useEffect(() => {
             // `submitCount` is a number that increments each time submission is attempted.
             // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -2443,7 +2444,8 @@ const QAFSKU = () => {
                 variant: "error",
               });
             }
-          }, [submitCount]); // This effect runs whenever submitCount changes
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
 
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();
