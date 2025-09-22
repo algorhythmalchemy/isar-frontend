@@ -43,6 +43,7 @@ import { setStep } from "@/store/isarQualitySlice";
 
 import routes from "@/utils/routes";
 import { intialFormvalue } from "./intialFormvalue";
+// import { submitAllDataForm } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
@@ -2620,9 +2621,8 @@ export default function QualityFormContainer() {
       onSubmit={handleNext}
       enableReinitialize
     >
-      {({ isSubmitting, submitForm }) => {
-        {
-          /* {({ isSubmitting, submitForm, errors, submitCount }) => {
+      {/* {({ isSubmitting, submitForm }) => { */}
+      {({ isSubmitting, submitForm, errors, submitCount }) => {
         useEffect(() => {
           // `submitCount` is a number that increments each time submission is attempted.
           // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -2636,8 +2636,7 @@ export default function QualityFormContainer() {
               variant: "error",
             });
           }
-        }, [submitCount]); // This effect runs whenever submitCount changes */
-        }
+        }, [submitCount]); // This effect runs whenever submitCount changes
 
         const handleConfirmSubmit = () => {
           handleCloseConfirmDialog();

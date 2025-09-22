@@ -431,7 +431,7 @@ const initialState = {
     // form10Field6: "",
     form10Field7: [{ year1: "", year2: "", year3: "" }],
     // form10Field8: "",
-    form10Field9: [{ year1: "", year2: "", year3: "" }],
+    // form10Field9: [{ year1: "", year2: "", year3: "" }],
     form10Field10Doc: [
       {
         purpose: "",
