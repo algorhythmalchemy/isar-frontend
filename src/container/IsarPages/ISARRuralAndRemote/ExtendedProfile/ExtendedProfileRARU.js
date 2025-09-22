@@ -34,7 +34,7 @@ import {
 import {
   getExtendedProfile,
   submitExtendedProfile,
-} from "../ISARUniversityAPIServices";
+} from "../ISARRuralAndRemoteAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 

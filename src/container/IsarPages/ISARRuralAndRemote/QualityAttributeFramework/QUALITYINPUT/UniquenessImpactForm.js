@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getUniquenessImpact } from "../../ISARUniversityAPIServices";
+import { getUniquenessImpact } from "../../ISARRuralAndRemoteAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 

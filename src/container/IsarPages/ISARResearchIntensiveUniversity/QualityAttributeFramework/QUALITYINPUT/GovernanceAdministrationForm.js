@@ -18,7 +18,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
-import { getGovernanceAdministration } from "../../ISARUniversityAPIServices";
+import { getGovernanceAdministration } from "../../ISARResearchIntensiveAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 

@@ -25,7 +25,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import YesNoField from "@/components/InputFields/YesNoField";
 
-import { getCurriculum } from "../../ISARUniversityAPIServices";
+import { getCurriculum } from "../../ISARRuralAndRemoteAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";

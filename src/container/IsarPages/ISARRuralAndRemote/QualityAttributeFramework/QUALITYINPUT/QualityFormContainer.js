@@ -35,7 +35,7 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
-} from "../../ISARUniversityAPIServices";
+} from "../../ISARRuralAndRemoteAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
