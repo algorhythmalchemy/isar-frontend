@@ -68,7 +68,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
     try {
       const res = await getStudentOutcomes(InstId);
       if (res) {
-        setCountValue(10);
+        setCountValue(3);
 
         onFormLoadComplete();
 
