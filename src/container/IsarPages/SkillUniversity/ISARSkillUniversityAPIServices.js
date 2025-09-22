@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  // BASE_URL_ISAR,
+  BASE_URL_ISAR,
   BASE_URL_MEDIA,
   BASE_URL_PAYMENT_ISAR,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
@@ -11,7 +11,7 @@ import { axiosInstance } from "@/lib/axiosApiServices";
 
 import { getAuthToken } from "@/utils/authTokenManager";
 
-const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
+// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar";
 // const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar/";
 // const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar/";
 
