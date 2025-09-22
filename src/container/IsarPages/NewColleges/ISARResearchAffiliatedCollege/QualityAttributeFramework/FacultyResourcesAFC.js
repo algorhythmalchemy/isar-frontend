@@ -129,6 +129,13 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.facultyQualityDoctoralDto
               ?.teachersWithDoctoralOrEquivalentCount
           );
+
+          setFieldValue(
+            "form2FacultyIndustryResearchExperience",
+            res?.facultyQualityDoctoralDto
+              ?.industryResearchExperience
+          );
+
           setFieldValue(
             "form2FacultyTeachersWithDoctoralOrEquivalentPercentage",
             res?.facultyQualityDoctoralDto
@@ -181,6 +188,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             "form2FacultyDevelopmentTrainingDoc2",
             res?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
           );
+
+          // 2.3.3 Programs with research focus
+          setFieldValue(
+            "form2FacultyResearchFocusPrograms",
+            res?.facultyDevelopmentResearchDto?.teachersInResearchProgramsCount || 0
+          );
         } else {
           console.error("No data found");
         }
@@ -188,7 +201,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
