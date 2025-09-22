@@ -1388,7 +1388,7 @@ const QAFHSU = () => {
           key: "financial",
           statusKey: "financial_resources",
           title: t("4. Financial Resources & Management"),
-          questions: 3,
+          questions: 4,
           form: FinancialResourcesHSU,
           total: financialFormCount,
           setCount: setFinancialFormCount,
@@ -1434,7 +1434,7 @@ const QAFHSU = () => {
           key: "studentOutcomes",
           statusKey: "student_outcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesHSU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -1533,11 +1533,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1565,11 +1564,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1583,7 +1581,7 @@ const QAFHSU = () => {
     try {
       const res = await submitInfrastructure(payload, InstId);
       if (res) {
-        setInfrastructureFormCount(5);
+        setInfrastructureFormCount(6);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1597,11 +1595,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1615,7 +1612,7 @@ const QAFHSU = () => {
     try {
       const res = await submitFinancialResourcesManagement(payload, InstId);
       if (res) {
-        setFinancialFormCount(1);
+        setFinancialFormCount(4);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1629,11 +1626,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1661,11 +1657,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1693,11 +1688,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1711,7 +1705,7 @@ const QAFHSU = () => {
     try {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
-        setGovernanceFormCount(8);
+        setGovernanceFormCount(11);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1728,11 +1722,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1746,7 +1739,7 @@ const QAFHSU = () => {
     try {
       const res = await submitStudentOutcomes(payload, InstId);
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1760,11 +1753,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1778,7 +1770,7 @@ const QAFHSU = () => {
     try {
       const res = await submitResearchInnovationOutcomes(payload, InstId);
       if (res) {
-        setResearchInnovationFormCount(4);
+        setResearchInnovationFormCount(6);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1792,11 +1784,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1828,11 +1819,10 @@ const QAFHSU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1949,8 +1939,7 @@ const QAFHSU = () => {
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
-      console.log("form1 Payload ---> ", form1PayLoad);
-      // submitCurriculumForm1(form1PayLoad);
+      submitCurriculumForm1(form1PayLoad);
     } else if (HSUniversityCurrentStep == 1) {
       // Faculty Resources Form
       const form2PayLoad = {

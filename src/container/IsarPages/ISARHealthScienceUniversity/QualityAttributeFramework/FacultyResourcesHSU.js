@@ -25,7 +25,7 @@ import { getFacultyResources } from "../ISARHealthSeienceUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FacultyResourcesHSU = ({ setCountValue }) => {
+const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -82,98 +82,100 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
     getFacultyResources(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(3);
-          // // 2.1 Faculty-Student Ratio
-          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-          // // 2.2 Faculty Quality
-          // // 2.2.1 Percentage of teachers with doctoral degrees
+          setCountValue(3);
+
+          onFormLoadComplete();
+
+          // 2.1 Faculty-Student Ratio
+          setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
+          // 2.2 Faculty Quality
+          // 2.2.1 Percentage of teachers with doctoral degrees
+          setFieldValue(
+            "form2Faculty2",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentPercentage || ""
+          );
+          setFieldValue(
+            "form2Faculty3",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentCount || ""
+          );
+          setFieldValue(
+            "form2Faculty4Doc",
+            res?.facultyQualityDoctoralDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
+          // 2.2.2 Average Experience
+          setFieldValue(
+            "form2Faculty5",
+            res?.facultyQualityExperienceDto?.averageExperienceYears || ""
+          );
+          setFieldValue(
+            "form2Faculty6",
+            res?.facultyQualityExperienceDto
+              ?.totalFacultyTeachingExperienceYears || ""
+          );
+          setFieldValue(
+            "form2Faculty7Doc",
+            res?.facultyQualityExperienceDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
+          // 2.3 Faculty Development
+          // 2.3.1 Teachers in development programs
+          setFieldValue(
+            "form2Faculty8",
+            res?.facultyDevelopmentDto
+              ?.teachersInDevelopmentProgramsPercentage || ""
+          );
+          setFieldValue(
+            "form2Faculty9",
+            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+          );
+          setFieldValue(
+            "form2Faculty11Doc ",
+            res?.facultyDevelopmentDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
+          // 2.3.2 Faculty Sponsored for Training
           // setFieldValue(
-          //   "form2Faculty2",
-          //   res?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty3",
-          //   res?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty4Doc",
-          //   res?.facultyQualityDoctoralDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.2.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // // 2.2.2 Average Experience
-          // setFieldValue(
-          //   "form2Faculty5",
-          //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty6",
-          //   res?.facultyQualityExperienceDto
-          //     ?.totalFacultyTeachingExperienceYears || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty7Doc",
-          //   res?.facultyQualityExperienceDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.2.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // // 2.3 Faculty Development
-          // // 2.3.1 Teachers in development programs
-          // setFieldValue(
-          //   "form2Faculty8",
-          //   res?.facultyDevelopmentDto
-          //     ?.teachersInDevelopmentProgramsPercentage || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty9",
-          //   res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty11Doc ",
-          //   res?.facultyDevelopmentDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.3.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // // 2.3.2 Faculty Sponsored for Training
-          // // setFieldValue(
-          // //   "form2Faculty11",
-          // //   res?.facultyDevelopmentTrainingDto
-          // //     ?.facultySponsoredForTrainingPercentage || ""
-          // // );
-          // setFieldValue(
-          //   "form2Faculty12",
+          //   "form2Faculty11",
           //   res?.facultyDevelopmentTrainingDto
-          //     ?.facultySponsoredForTrainingCount || ""
+          //     ?.facultySponsoredForTrainingPercentage || ""
           // );
-          // setFieldValue(
-          //   "form2Faculty13Doc",
-          //   res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.3.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue(
+            "form2Faculty12",
+            res?.facultyDevelopmentTrainingDto
+              ?.facultySponsoredForTrainingCount || ""
+          );
+          setFieldValue(
+            "form2Faculty13Doc",
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
         } else {
           console.error("No data found");
         }
@@ -181,7 +183,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

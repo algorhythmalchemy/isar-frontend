@@ -38,7 +38,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
   const [form10Field7, errorForm10Field7] = useField("form10Field7"); // [{ year1, year2, year3 }]
-  const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
+  // const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
 
@@ -77,7 +77,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
     try {
       const res = await getSustainabilityOutcomes(InstId);
       if (res) {
-        setCountValue(7);
+        setCountValue(4);
 
         onFormLoadComplete();
 
@@ -94,10 +94,10 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.communityActivities?.collaborationActivities
             ?.totalCommunityActivities,
         ]);
-        setFieldValue("form10Field9", [
-          res?.communityActivities?.collaborationActivities
-            ?.collaborationActivitiesConducted,
-        ]);
+        // setFieldValue("form10Field9", [
+        //   res?.communityActivities?.collaborationActivities
+        //     ?.collaborationActivitiesConducted,
+        // ]);
 
         setFieldValue(
           "form10Field10Doc",

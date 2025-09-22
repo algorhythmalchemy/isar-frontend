@@ -1943,6 +1943,11 @@ const QRRLATC = () => {
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
+          revenueIncomeFromMultipleSources: {
+            id: "4.1.2.1",
+            data: stepValues?.form4Financial23[0],
+            supportingDocuments: stepValues?.form4Financial23Doc,
+          },
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
@@ -2176,6 +2181,7 @@ const QRRLATC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          totalNumberStudents: stepValues?.form8Student14[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2241,24 +2247,24 @@ const QRRLATC = () => {
       const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
 
       // Check if all previous forms have been successfully submitted
-      const allPreviousFormsSubmitted = keysToCheck.every(
-        (key) => checkQAFStatus[key] === true
-      );
+      // const allPreviousFormsSubmitted = keysToCheck.every(
+      //   (key) => checkQAFStatus[key] === true
+      // );
 
-      if (!allPreviousFormsSubmitted) {
-        // If not all forms are submitted, show a notification and stop.
-        notify({
-          message:
-            "Please complete and save all previous sections before submitting the final form.",
-          variant: "warning",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        setSubmitting(false); // Stop the form's submitting state
-        return; // Exit the function
-      }
+      // if (!allPreviousFormsSubmitted) {
+      //   // If not all forms are submitted, show a notification and stop.
+      //   notify({
+      //     message:
+      //       "Please complete and save all previous sections before submitting the final form.",
+      //     variant: "warning",
+      //     anchorOrigin: {
+      //       vertical: "top",
+      //       horizontal: "right",
+      //     },
+      //   });
+      //   setSubmitting(false); // Stop the form's submitting state
+      //   return; // Exit the function
+      // }
 
       const form10Payload = {
         communityActivities: {
@@ -2300,6 +2306,40 @@ const QRRLATC = () => {
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
+        },
+        organicFarming: {
+          id: "10.1.3",
+          selectedMonitoringIds: stepValues?.form10Field17?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field17?.map(
+            (item) => item?.documents
+          ),
+        },
+        economicBenefits: {
+          id: "10.1.4",
+          selectedMonitoringIds: stepValues?.form10Field16?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field16?.map(
+            (item) => item?.documents
+          ),
+        },
+
+        outcomeBasedCurriculum: {
+          id: "1.1",
+          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          isObeAligned: stepValues?.form1Curriculum1,
+        },
+        heiPublish: {
+          id: "10.4.2",
+          supportingDocuments: [stepValues?.form10Field14Doc],
+          newsletterCovering: stepValues?.form10Field14,
+        },
+        heiInfluenced: {
+          id: "10.1.5",
+          supportingDocuments: [stepValues?.form10Field15Doc],
+          panchayatOrMunicipality: stepValues?.form10Field15,
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);

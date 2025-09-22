@@ -109,6 +109,12 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
           );
 
           setFieldValue(
+            "form9External4New",
+            res?.researchPublications?.publicationsFocusing
+          );
+
+
+          setFieldValue(
             "form9External5Doc",
             res?.researchPublications?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
@@ -121,7 +127,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

@@ -64,6 +64,12 @@ export default function FinancialResourcesForm({
 
   const [form4Financial3, errorForm4Financial3] = useField("form4Financial3");
 
+  const [form4Financial4_2_2_1, errorForm4Financial4_2_2_1] = useField(
+    "form4Financial4_2_2_1"
+  );
+  const [form4Financial4_2_3_1, errorForm4Financial4_2_3_1] = useField(
+    "form4Financial4_2_3_1"
+  );
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -148,6 +154,14 @@ export default function FinancialResourcesForm({
         );
 
         setFieldValue("form4Financial24", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
+
+        setFieldValue("form4Financial4_2_3_1", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
+
+        setFieldValue("form4Financial4_2_2_1", [
           res?.revenueData?.revenueExpenditure?.data,
         ]);
 
@@ -702,8 +716,8 @@ export default function FinancialResourcesForm({
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form4Financial22.name}
-                  value={form4Financial22.value}
+                  name={form4Financial4_2_2_1.name}
+                  value={form4Financial4_2_2_1.value}
                   option={[
                     "Total revenue income from multiple sources like research funds, seed money, Support for attending research conferences",
                   ]}
@@ -894,25 +908,12 @@ export default function FinancialResourcesForm({
                     "4.2.3.1 Total Expenditure towards like research funds, seed money, Support for attending research conferences"
                   )}
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial2.touched && errorForm4Financial2.error)}
-                >
-                  <InputTextField
-                    name={form4Financial2.name}
-                    value={form4Financial2.value}
-                    label=""
-                  />
-                  {errorForm4Financial2.touched && errorForm4Financial2.error && (
-                    <FormHelperText>{errorForm4Financial2.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form4Financial22.name}
-                  value={form4Financial22.value}
+                  name={form4Financial4_2_3_1.name}
+                  value={form4Financial4_2_3_1.value}
                   option={[
                     "Total revenue expenditure towards multiple sources like research funds, seed money, Support for attending research conferences",
                   ]}

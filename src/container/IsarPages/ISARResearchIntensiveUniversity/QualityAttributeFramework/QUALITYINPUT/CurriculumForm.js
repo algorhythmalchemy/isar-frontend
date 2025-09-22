@@ -38,6 +38,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
+
+  const [form1Curriculum1_2, errorForm1Curriculum1_2] =
+    useField("form1Curriculum1_2");
+
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
@@ -113,13 +117,16 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
       const data = await getCurriculum(InstId);
       if (data) {
         setCountValue(8);
-
         onFormLoadComplete();
 
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
           data?.outcomeBasedCurriculum?.isObeAligned
+        );
+        setFieldValue(
+          "form1Curriculum1_2",
+          data?.outcomeBasedCurriculum?.isResearchFocused
         );
         setFieldValue(
           "form1Curriculum1Doc",
@@ -282,22 +289,37 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
             <FormControl
               component="fieldset"
               error={Boolean(
-                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+                errorForm1Curriculum1_2.touched && errorForm1Curriculum1_2.error
               )}
             >
               <YesNoField
-                name={form1Curriculum1.name}
-                value={form1Curriculum1.value}
+                name={form1Curriculum1_2.name}
+                value={form1Curriculum1_2.value}
               />
-              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
-                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
-              )}
+              {errorForm1Curriculum1_2.touched &&
+                errorForm1Curriculum1_2.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum1_2.error}
+                  </FormHelperText>
+                )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+
+            {form1Curriculum1?.value == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs \n\nAdvanced research lab/instrumentation center/certified labs" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs",
+                          "Advanced research lab/instrumentation center/certified labs",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
                 <SupportingDocument
                   QuestionId={"1.1"}
