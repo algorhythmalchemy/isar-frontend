@@ -36,6 +36,9 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form9External12, errorForm9External12] = useField("form9External12");
   const [form9External14, errorForm9External14] = useField("form9External14");
   const [form9External15, errorForm9External15] = useField("form9External15");
+  const [form9External17, errorForm9External17] = useField("form9External17");
+  const [form9External18, errorForm9External18] = useField("form9External18");
+  const [form9External19, errorForm9External19] = useField("form9External19");
   const [form9External1Doc, errorForm9External1Doc] =
     useField("form9External1Doc");
 
@@ -98,6 +101,18 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.externalResearchGrants?.grantsReceived,
           ]);
 
+          setFieldValue("form9External17", [
+            res?.externalResearchGrants?.externallyfunded,
+          ]);
+
+          setFieldValue("form9External18", [
+            res?.externalResearchGrants?.grantsReceivedFromGov,
+          ]);
+
+          setFieldValue("form9External19", [
+            res?.externalResearchGrants?.externallyfundedMultidisciplinary,
+          ]);
+
           setFieldValue(
             "form9External1Doc",
             res?.externalResearchGrants?.supportingDocuments || [
@@ -113,6 +128,11 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form9External21",
             res?.researchPublications?.bookAndChapterCount
+          );
+
+          setFieldValue(
+            "form9External22",
+            res?.researchPublications?.TotalNoPublisher
           );
 
           setFieldValue(
@@ -165,11 +185,16 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
     <Grid container direction="column" spacing={3}>
       {/* 9.1 External Research Grants */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("9.1 External Research Grants")}</Typography>
+                <Typography variant="h6">
+                  {t("9.1 External Research Grants")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -194,7 +219,11 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External12.name} value={form9External12.value} option={["Number of projects"]} />
+                <FinancialYearField
+                  name={form9External12.name}
+                  value={form9External12.value}
+                  option={["Number of projects"]}
+                />
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
@@ -204,7 +233,39 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External14.name} value={form9External14.value} option={["Grants (INR in Lakhs)"]} />
+                <FinancialYearField
+                  name={form9External14.name}
+                  value={form9External14.value}
+                  option={["Grants (INR in Lakhs)"]}
+                />
+              </Grid>
+
+              <Grid item xs={12}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "3. Number of externally funded research projects (excluding multidisciplinary) through Government and non- Government sources such asindustry, corporate houses,national and international bodies (for non-Govt. grants notless than Rs.50 thousand each)for research project during thelast three years"
+                  )}
+                </Typography>
+              </Grid>
+              <FinancialYearField
+                name={form9External17.name}
+                value={form9External17.value}
+                option={["Number of projects"]}
+              />
+
+              <Grid item xs={12}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years."
+                  )}
+                </Typography>
+              </Grid>
+              <Grid item xs={12}>
+                <FinancialYearField
+                  name={form9External18.name}
+                  value={form9External18.value}
+                  option={["Grants (INR in Lakhs)"]}
+                />
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
@@ -214,7 +275,13 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External15.name} value={form9External15.value} option={["Number of projects"]} />
+                <FinancialYearField
+                  name={form9External19.name}
+                  value={form9External19.value}
+                  option={[
+                    "multidisciplinary research projects (INR in Lakhs)",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -223,46 +290,79 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* 9.2 Research Publications */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("9.2 Research Publications")}</Typography>
-                <HelpTooltip title={t("Calendar year publications to be considered (Jan-Dec)")} />
+                <Typography variant="h6">
+                  {t("9.2 Research Publications")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Calendar year publications to be considered (Jan-Dec)"
+                  )}
+                />
               </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography sx={{ mb: 2 }}>
-                  {t("9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years.")}
+                  {t(
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t("9.2.1.2 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years")}
+                  {t(
+                    "9.2.1.2 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form9External2.name} value={form9External2.value} placeholder="Enter total publications" />
+                  <InputTextField
+                    name={form9External2.name}
+                    value={form9External2.value}
+                    placeholder="Enter total publications"
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography sx={{ mb: 2 }}>
-                  {t("9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years")}
+                  {t(
+                    "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t("9.2.2.2 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years")}
+                  {t(
+                    "9.2.2.2 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form9External21.name} value={form9External21.value} placeholder="Enter total books/publications" />
+                  <InputTextField
+                    name={form9External21.name}
+                    value={form9External21.value}
+                    placeholder="Enter total books/publications"
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography sx={{ mb: 2 }}>
-                  {t("9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years.")}
+                  {t(
+                    "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years."
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t("9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years.")}
+                  {t(
+                    "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years."
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form9External22.name} value={form9External22.value} placeholder="Enter total publications" />
+                  <InputTextField
+                    name={form9External22.name}
+                    value={form9External22.value}
+                    placeholder="Enter total publications"
+                  />
                 </FormControl>
               </Grid>
             </Grid>
@@ -272,7 +372,10 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* 9.3 Research Quality */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
@@ -280,18 +383,30 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("9.3.1 Institutional h-indices from Scopus and Web of Science")}
+                  {t(
+                    "9.3.1 Institutional h-indices from Scopus and Web of Science"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form9External3.name} value={form9External3.value} label={"Please Enter Number"} />
+                  <InputTextField
+                    name={form9External3.name}
+                    value={form9External3.value}
+                    label={"Please Enter Number"}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography>
-                  {t("9.3.2 Institutional citation indices from Scopus and Web of Science")}
+                  {t(
+                    "9.3.2 Institutional citation indices from Scopus and Web of Science"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form9External31.name} value={form9External31.value} label={"Please Enter Number"} />
+                  <InputTextField
+                    name={form9External31.name}
+                    value={form9External31.value}
+                    label={"Please Enter Number"}
+                  />
                 </FormControl>
               </Grid>
             </Grid>
@@ -301,11 +416,16 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* 9.4 Consultancy and Training */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("9.4 Consultancy and Training")}</Typography>
+                <Typography variant="h6">
+                  {t("9.4 Consultancy and Training")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -324,43 +444,75 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t("9.4.1 Number of consultancy projects and their revenue during the last three years")}
+                  {t(
+                    "9.4.1 Number of consultancy projects and their revenue during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("9.4.1.1 Number of consultancy projects year-wise during the last three years")}
+                  {t(
+                    "9.4.1.1 Number of consultancy projects year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External71.name} value={form9External71.value} option={["Number of consultancy projects"]} />
+                <FinancialYearField
+                  name={form9External71.name}
+                  value={form9External71.value}
+                  option={["Number of consultancy projects"]}
+                />
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years")}
+                  {t(
+                    "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External73.name} value={form9External73.value} option={["Revenue Generated through consultancy projects (INR in Lakhs)"]} />
+                <FinancialYearField
+                  name={form9External73.name}
+                  value={form9External73.value}
+                  option={[
+                    "Revenue Generated through consultancy projects (INR in Lakhs)",
+                  ]}
+                />
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t("9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years")}
+                  {t(
+                    "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t("9.4.2.1 Number of training programmes year-wise during the last three years")}
+                  {t(
+                    "9.4.2.1 Number of training programmes year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External75.name} value={form9External75.value} option={["Number of Training Programmes conducted"]} />
+                <FinancialYearField
+                  name={form9External75.name}
+                  value={form9External75.value}
+                  option={["Number of Training Programmes conducted"]}
+                />
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("9.4.2.2 Revenue generated through training programmes year-wise during the last three years")}
+                  {t(
+                    "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
-                <FinancialYearField name={form9External77.name} value={form9External77.value} option={["Revenue generated through training programmes (INR in Lakhs)"]} />
+                <FinancialYearField
+                  name={form9External77.name}
+                  value={form9External77.value}
+                  option={[
+                    "Revenue generated through training programmes (INR in Lakhs)",
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>

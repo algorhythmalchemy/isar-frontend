@@ -11,9 +11,6 @@ import Typography from "@mui/material/Typography";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
-import Radio from "@mui/material/Radio";
-import RadioGroup from "@mui/material/RadioGroup";
-import FormControlLabel from "@mui/material/FormControlLabel";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -49,10 +46,10 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   );
   const [form1Curriculum12, errorForm1Curriculum12] =
     useField("form1Curriculum12");
-  const [form1Curriculum121, errorForm1Curriculum121] =
-    useField("form1Curriculum121");
-  const [form1Curriculum122, errorForm1Curriculum122] =
-    useField("form1Curriculum122");
+  const [form1Curriculum22, errorForm1Curriculum121] =
+    useField("form1Curriculum22");
+  const [form1Curriculum21, errorForm1Curriculum122] =
+    useField("form1Curriculum21");
 
   const [form1Curriculum2, errorForm1Curriculum2] =
     useField("form1Curriculum2");
@@ -173,6 +170,16 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form1Curriculum42",
             res?.practicalAndIndustryFocus?.skillBasedCoursesCount
+          );
+
+          setFieldValue(
+            "form1Curriculum21",
+            res?.outcomeBasedCurriculum?.NoOfPrograms
+          );
+
+          setFieldValue(
+            "form1Curriculum22",
+            res?.outcomeBasedCurriculum?.TotalNoOfProg
           );
           // setFieldValue(
           //   "form1Curriculum43",
@@ -339,8 +346,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum121.name}
-                    value={form1Curriculum121.value}
+                    name={form1Curriculum21.name}
+                    value={form1Curriculum21.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -353,8 +360,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum122.name}
-                    value={form1Curriculum122.value}
+                    name={form1Curriculum22.name}
+                    value={form1Curriculum22.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
