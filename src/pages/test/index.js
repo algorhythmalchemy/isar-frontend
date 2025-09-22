@@ -1,9 +1,12 @@
 import React from "react";
 
 import Box from "@mui/material/Box";
+
 import Head from "next/head";
-import QAFU from "@/container/IsarPages/ISARRuralAndRemote/QualityAttributeFramework/index";
-// import QAFRI from "@/container/IsarPages/ISARResearchIntensive/QualityAttributeFramework/QAF/QAFRI";
+import QAFSKU from "@/container/IsarPages/SkillUniversity/QualityAttributeFramework/QAFSKU";
+import QualityFormContainer from "@/container/IsarPages/CommunityEngagementUniversity/QualityAttributeFramework/QUALITYINPUT/QualityFormContainer";
+import ExtendedProfileCEU from "@/container/IsarPages/CommunityEngagementUniversity/ExtendedProfile/ExtendedProfileCEU";
+import QAFTEIU from "@/container/IsarPages/TeachingIntensiveUniversity/QualityAttributeFramework";
 
 export default function Test() {
   return (
@@ -15,7 +18,10 @@ export default function Test() {
         <meta property="og:description" content="NAAC Test" />
       </Head>
       {/* Start Code From Here */}
-      <QAFU />
+      {/* <QAFSKU />
+       */}
+      {/* <QualityFormContainer /> */}
+      <QAFTEIU />
     </Box>
   );
 }

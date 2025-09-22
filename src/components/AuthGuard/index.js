@@ -175,11 +175,21 @@ export default function AuthGuard({ children }) {
           const institutionType = norm(instituteData.institutionType);
           const instituteDiscipline = norm(instituteData.instituteDiscipline);
           const subCategory = norm(instituteData.subCategory);
-
-          console.log(subCategory, "subCategory");
-
+          if (debug) {
+            console.log("institutionType", institutionType);
+            console.log("subCategory", subCategory);
+            console.log("instituteDiscipline", instituteDiscipline);
+          }
           const isarUniversityAccessMap = {
             general: "/isar/university",
+            "health science": `${routes.ISAR_HS_UNIVERSITY}`,
+            "skill intensive": `${routes.ISAR_SK_UNIVERSITY}`,
+            "legal education": `${routes.ISAR_LE_UNIVERSITY}`,
+            "research intensive": `${routes.ISAR_RS_UNIVERSITY}`,
+            "community engagement and service": `${routes.ISAR_CE_UNIVERSITY}`,
+            "teaching intensive": `${routes.ISAR_TEI_UNIVERSITY}`,
+            "multi disciplinary education and research intensive": `${routes.ISAR_MLT_UNIVERSITY}`,
+            "rural and remote location": `${routes.ISAR_RAR_UNIVERSITY}`,
           };
 
           const isarCollegeAffility = {
@@ -295,7 +305,8 @@ export default function AuthGuard({ children }) {
       }
       return;
     }
-
+    if (debug)
+      console.warn(`[AuthGuard] hasAccess ${hasAccess} for ${router.pathname}`);
     if (
       routeConfig.protected &&
       routeConfig.allowedRoles?.length > 0 &&

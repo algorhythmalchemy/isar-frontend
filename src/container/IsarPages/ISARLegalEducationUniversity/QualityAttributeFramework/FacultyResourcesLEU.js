@@ -82,105 +82,102 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
     getFacultyResources(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-
-          // setCountValue(3);
+          setCountValue(3);
 
           onFormLoadComplete();
 
-          // // Faculty-Student Ratio
-          // setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
+          // Faculty-Student Ratio
+          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
 
-          // // 2.2.1 Percentage of teachers with doctoral degrees
+          // 2.2.1 Percentage of teachers with doctoral degrees
           // setFieldValue(
           //   "form2Faculty2",
-          //   data?.facultyQualityDoctoralDto
+          //   res?.facultyQualityDoctoralDto
           //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
           // );
-          // setFieldValue(
-          //   "form2Faculty3",
-          //   data?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty4Doc",
-          //   data?.facultyQualityDoctoralDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.2.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue(
+            "form2Faculty3",
+            res?.facultyQualityDoctoralDto
+              ?.teachersWithDoctoralOrEquivalentCount ?? ""
+          );
+          setFieldValue(
+            "form2Faculty4Doc",
+            res?.facultyQualityDoctoralDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // // 2.2.2 Average Experience
+          // 2.2.2 Average Experience
           // setFieldValue(
           //   "form2Faculty5",
-          //   data?.facultyQualityExperienceDto?.averageExperienceYears || ""
+          //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
           // );
-          // setFieldValue(
-          //   "form2Faculty6",
-          //   data?.facultyQualityExperienceDto
-          //     ?.totalFacultyTeachingExperienceYears || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty7Doc",
-          //   data?.facultyQualityExperienceDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.2.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue(
+            "form2Faculty6",
+            res?.facultyQualityExperienceDto
+              ?.totalFacultyTeachingExperienceYears ?? ""
+          );
+          setFieldValue(
+            "form2Faculty7Doc",
+            res?.facultyQualityExperienceDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.2.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // // 2.3.1 Teachers in development programs
+          // 2.3.1 Teachers in development programs
           // setFieldValue(
           //   "form2Faculty8",
-          //   data?.facultyDevelopmentDto
+          //   res?.facultyDevelopmentDto
           //     ?.teachersInDevelopmentProgramsPercentage || ""
           // );
-          // setFieldValue(
-          //   "form2Faculty9",
-          //   data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount ||
-          //     ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty10Doc",
-          //   data?.facultyDevelopmentDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.3.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue(
+            "form2Faculty9",
+            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount ?? ""
+          );
+          setFieldValue(
+            "form2Faculty10Doc",
+            res?.facultyDevelopmentDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // // 2.3.2 Faculty Sponsored for Training
+          // 2.3.2 Faculty Sponsored for Training
           // setFieldValue(
           //   "form2Faculty11",
-          //   data?.facultyDevelopmentTrainingDto
+          //   res?.facultyDevelopmentTrainingDto
           //     ?.facultySponsoredForTrainingPercentage || ""
           // );
-          // setFieldValue(
-          //   "form2Faculty12",
-          //   data?.facultyDevelopmentTrainingDto
-          //     ?.facultySponsoredForTrainingCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty13Doc",
-          //   data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.3.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue(
+            "form2Faculty12",
+            res?.facultyDevelopmentTrainingDto
+              ?.facultySponsoredForTrainingCount ?? ""
+          );
+          setFieldValue(
+            "form2Faculty13Doc",
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "2.3.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
         } else {
           console.error("No data found");
         }
