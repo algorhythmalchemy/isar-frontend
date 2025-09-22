@@ -36,6 +36,8 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
 
+  const [form8Student14, errorForm8Student14] = useField("form8Student14");
+
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student21, errorForm8Student21] = useField("form8Student21");
   const [form8Student23, errorForm8Student23] = useField("form8Student23");
@@ -86,6 +88,13 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             "form8Student13",
             res?.studentEnrollment?.sanctionedSeats != null
               ? [res?.studentEnrollment?.sanctionedSeats]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student14",
+            res?.studentEnrollment?.totalNumberStudents != null
+              ? [res?.studentEnrollment?.totalNumberStudents]
               : [{ year1: "", year2: "", year3: "" }]
           );
 
@@ -313,8 +322,8 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               </Typography>
               <FinancialYearField
-                name={form8Student12.name}
-                value={form8Student12.value}
+                name={form8Student14.name}
+                value={form8Student14.value}
                 option={[
                   "Number of students (first generation learners, girls, marginalise d community in) admitted in the first year of various programmes ",
                 ]}

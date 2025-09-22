@@ -41,6 +41,12 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
     "form4Financial22Doc"
   );
 
+  const [form4Financial23, errorForm4Financial23] =
+    useField("form4Financial23");
+  const [form4Financial23Doc, errorForm4Financial23Doc] = useField(
+    "form4Financial23Doc"
+  );
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -110,6 +116,22 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+
+          // 4.1.2.1 Revenue Expenditure
+          setFieldValue("form4Financial23", [
+            res?.revenueData?.revenueIncomeFromMultipleSources?.data,
+          ]);
+          // setFieldValue(
+          //   "form4Financial23Doc",
+          //   res?.revenueData?.revenueIncomeFromMultipleSources?.supportingDocuments || [
+          //     {
+          //       purpose: "",
+          //       fileId: "",
+          //       questionId: "4.2.2",
+          //       previewUrl: "",
+          //     },
+          //   ]
+          // );
         } else {
           console.error("No data found");
         }
@@ -358,8 +380,8 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form4Financial22.name}
-                  value={form4Financial22.value}
+                  name={form4Financial23?.name}
+                  value={form4Financial23?.value}
                   option={[
                     "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments  ",
                   ]}
