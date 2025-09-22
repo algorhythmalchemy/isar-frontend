@@ -154,14 +154,14 @@ const LaboratoryInvestigationsTable = () => {
       </TableContainer>
 
       {/* JSON Preview */}
-      <Box mt={2} p={2} component={Paper}>
+      {/* <Box mt={2} p={2} component={Paper}>
         <Typography variant="h6" gutterBottom>
           LaboratoryInvestigationsTable (JSON):
         </Typography>
         <pre style={{ whiteSpace: "pre-wrap", wordWrap: "break-word" }}>
           {JSON.stringify(formData, null, 2)}
         </pre>
-      </Box>
+      </Box> */}
     </>
   );
 };

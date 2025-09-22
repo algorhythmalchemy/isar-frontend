@@ -5,7 +5,10 @@
 
   // Prettier integration
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  }
 
   // // Also run ESLint fixes (like unused imports, quotes, etc.)
   // "editor.codeActionsOnSave": {

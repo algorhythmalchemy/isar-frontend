@@ -23,7 +23,7 @@ import { getFinancialResourcesManagement } from "../ISARHealthSeienceUniversityA
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FinancialResourcesHSU = ({ setCountValue }) => {
+const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -92,71 +92,73 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
     getFinancialResourcesManagement(InstId)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(3);
-          // // 4.1 Ratio of Capital Income Vs Capital Expenditure
-          // setFieldValue("form4Financial12", [
-          //   res?.capitalData?.capitalIncome?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial12Doc",
-          //   res?.capitalData?.capitalIncome?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setCountValue(4);
 
-          // setFieldValue("form4Financial14", [
-          //   res?.capitalData?.capitalExpenditure?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial14Doc",
-          //   res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.1.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          onFormLoadComplete();
 
-          // // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
-          // // 4.2.1 Revenue Income
-          // setFieldValue("form4Financial22", [
-          //   res?.revenueData?.revenueIncome?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial21Doc",
-          //   res?.revenueData?.revenueIncome?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          // 4.1 Ratio of Capital Income Vs Capital Expenditure
+          setFieldValue("form4Financial12", [
+            res?.capitalData?.capitalIncome?.data,
+          ]);
+          setFieldValue(
+            "form4Financial12Doc",
+            res?.capitalData?.capitalIncome?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.1",
+                previewUrl: "",
+              },
+            ]
+          );
 
-          // // 4.2.2 Revenue Expenditure
-          // setFieldValue("form4Financial24", [
-          //   res?.revenueData?.revenueExpenditure?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial22Doc",
-          //   res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.2.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+          setFieldValue("form4Financial14", [
+            res?.capitalData?.capitalExpenditure?.data,
+          ]);
+          setFieldValue(
+            "form4Financial14Doc",
+            res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.1.2",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
+          // 4.2.1 Revenue Income
+          setFieldValue("form4Financial22", [
+            res?.revenueData?.revenueIncome?.data,
+          ]);
+          setFieldValue(
+            "form4Financial21Doc",
+            res?.revenueData?.revenueIncome?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.2.1",
+                previewUrl: "",
+              },
+            ]
+          );
+
+          // 4.2.2 Revenue Expenditure
+          setFieldValue("form4Financial24", [
+            res?.revenueData?.revenueExpenditure?.data,
+          ]);
+          setFieldValue(
+            "form4Financial22Doc",
+            res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "4.2.2",
+                previewUrl: "",
+              },
+            ]
+          );
         } else {
           console.error("No data found");
         }
@@ -164,7 +166,7 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

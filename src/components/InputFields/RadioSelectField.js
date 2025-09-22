@@ -20,7 +20,7 @@ function RadioSelectField({ name, options, value }) {
   const selectedOption =
     value && value.length > 0 ? options[value[0].optionId] : "";
 
-  console.log("selectedOption-===", selectedOption);
+  // console.log("selectedOption-===", selectedOption);
 
   return (
     <FormControl component="fieldset">

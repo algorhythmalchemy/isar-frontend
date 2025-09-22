@@ -246,14 +246,14 @@ const HospitalDataTable = () => {
       </TableContainer>
 
       {/* Display JSON below the table */}
-      <Box mt={2} p={2} component={Paper}>
+      {/* <Box mt={2} p={2} component={Paper}>
         <Typography variant="h6" gutterBottom>
           HospitalDataTable (JSON):
         </Typography>
         <pre style={{ whiteSpace: "pre-wrap", wordWrap: "break-word" }}>
           {JSON.stringify(formData, null, 2)}
         </pre>
-      </Box>
+      </Box> */}
     </>
   );
 };

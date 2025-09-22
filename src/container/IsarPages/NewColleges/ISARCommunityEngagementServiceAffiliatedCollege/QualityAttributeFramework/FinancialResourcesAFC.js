@@ -302,7 +302,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   4.1.2 Percentage of CSR/Endowments funds for Community service
                   programs and researches out of the total revenue income during
@@ -312,7 +312,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   4.1.2.1: Total Amount received from CSR/Endowments funds for
                   Community service programs and researches during last three
                   years
-                </Typography>
+                </Typography> */}
                 {/* <FormControl
                   component="fieldset"
                   error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
@@ -326,9 +326,9 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                     <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
                   )}
                 </FormControl> */}
-              </Grid>
+              {/* </Grid> */}
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form4Financial5.name}
                   value={form4Financial5.value}
@@ -336,7 +336,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                     "Total Amount received  from CSR/Endowments funds  for Community service programs and researches",
                   ]}
                 />
-              </Grid>
+              </Grid> */}
 
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>

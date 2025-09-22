@@ -1129,11 +1129,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1161,11 +1160,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1193,11 +1191,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1225,11 +1222,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1257,11 +1253,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1289,11 +1284,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1324,11 +1318,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1339,6 +1332,8 @@ const QCEA = () => {
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    console.log("payloaddddddd====", payload);
+
     try {
       const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {
@@ -1356,11 +1351,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1388,11 +1382,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1424,11 +1417,10 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1837,6 +1829,7 @@ const QCEA = () => {
           id: "8.4",
           academicAwardsCount: stepValues?.form8Student13,
           curricularAndSportsAwardsCount: stepValues?.form8Student14,
+          externalAwardsandRecognitions: stepValues?.form8Student14New,
           supportingDocuments: stepValues?.form8Student15Doc,
         },
         learningExperienceSurvey: {
@@ -1858,6 +1851,7 @@ const QCEA = () => {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External3,
           bookAndChapterCount: stepValues?.form9External4,
+          publicationsFocusing: stepValues?.form9External4New,
           supportingDocuments: stepValues?.form9External5Doc,
         },
       };
