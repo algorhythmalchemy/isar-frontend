@@ -14,7 +14,6 @@ export default function Test() {
         <meta property="og:description" content="NAAC Test" />
       </Head>
       {/* Start Code From Here */}
-      <QAFU />
     </Box>
   );
 }
