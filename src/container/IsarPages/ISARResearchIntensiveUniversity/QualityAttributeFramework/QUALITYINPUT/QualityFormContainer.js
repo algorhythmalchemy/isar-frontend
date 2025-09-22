@@ -1347,9 +1347,7 @@ export default function QualityFormContainer() {
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
-
   const sectionRefs = useRef({});
-
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
 
   // Group sections under headings
