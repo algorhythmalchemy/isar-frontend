@@ -8,6 +8,8 @@ import QualityFormContainer from "@/container/IsarPages/CommunityEngagementUnive
 import ExtendedProfileCEU from "@/container/IsarPages/CommunityEngagementUniversity/ExtendedProfile/ExtendedProfileCEU";
 import QAFTEIU from "@/container/IsarPages/TeachingIntensiveUniversity/QualityAttributeFramework";
 import QAFRI from "@/container/IsarPages/ISARResearchIntensiveUniversity/QualityAttributeFramework/QAFRI";
+import CurriculumFormNew from "@/container/IsarPages/CommunityEngagementUniversity/QualityAttributeFramework/QUALITYINPUT/CurriculumFormNew";
+import QAFCEU from "@/container/IsarPages/CommunityEngagementUniversity/QualityAttributeFramework";
 // import QAFU from "@/container/IsarPages/ISARRuralAndRemote/QualityAttributeFramework/index";
 
 export default function Test() {
@@ -23,8 +25,9 @@ export default function Test() {
       {/* <QAFSKU />*/}
       {/* <QualityFormContainer /> */}
       {/* <QAFTEIU /> */}
-      <QAFRI />
+      {/* <QAFRI /> */}
       {/* <QAFU /> */}
+      <QAFCEU />
     </Box>
   );
 }
