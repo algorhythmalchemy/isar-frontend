@@ -218,15 +218,15 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(10, "You must add exactly 11 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     // form3InfrastructureAuxilliary: Yup.array()
     //   .length(8, "You must add exactly 9 items in Auxilliary form.")
     //   .of(
@@ -1531,11 +1531,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1563,11 +1562,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1595,11 +1593,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1627,11 +1624,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1659,11 +1655,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1691,11 +1686,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1726,11 +1720,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1758,11 +1751,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1790,11 +1782,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1826,11 +1817,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1883,6 +1873,7 @@ export default function QualityFormContainer() {
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           obeAligned: stepValues?.form1Curriculum1,
           isObeAligned: stepValues?.form1Curriculum1,
+          isResearchFocused: stepValues?.form1Curriculum1_2,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1966,6 +1957,12 @@ export default function QualityFormContainer() {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyResearchExperience: {
+          id: "2.2.3.1",
+          totalFacultyResearchExperienceYears: Number(
+            stepValues?.form2FacultyResearchExperience
+          ),
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1975,6 +1972,12 @@ export default function QualityFormContainer() {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+        facultyResearchFocusPrograms: {
+          id: "2.3.3.1",
+          totalfacultyResearchFocusPrograms: Number(
+            stepValues?.form2FacultyResearchFocusPrograms
+          ),
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -2142,6 +2145,14 @@ export default function QualityFormContainer() {
             id: "4.2.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          revenueExpenditureFundGenerated: {
+            id: "4.2.2.1",
+            data: stepValues?.form4Financial4_2_2_1[0],
+          },
+          revenueExpenditureTowardsResearch: {
+            id: "4.2.3.1",
+            data: stepValues?.form4Financial4_2_3_1[0],
           },
         },
         financialSustainabilityControls: {
