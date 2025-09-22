@@ -48,7 +48,10 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
 
   const [form10Field14, errorForm10Field14] = useField("form10Field14");
-  const [form10Field15, errorForm10Field15] = useField("form10Field14");
+  const [form10Field15, errorForm10Field15] = useField("form10Field15");
+
+  const [form10Field16, errorForm10Field16] = useField("form10Field16");
+  const [form10Field17, errorForm10Field17] = useField("form10Field17");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -138,6 +141,37 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10Field16",
+            res?.economicBenefits?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form10Field17",
+            res?.organicFarming?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue("form10Field14", res?.heiPublish?.newsletterCovering);
+          setFieldValue(
+            "form10Field14Doc",
+            res?.heiPublish?.supportingDocuments[0]
+          );
+
+          setFieldValue(
+            "form10Field15",
+            res?.heiInfluenced?.panchayatOrMunicipality
+          );
+          setFieldValue(
+            "form10Field15Doc",
+            res?.heiInfluenced?.supportingDocuments[0]
           );
         } else {
           console.error("No data found");
@@ -304,8 +338,8 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   </Typography>
                   <MultiSelectCheckboxField
                     QuestionId="10.4"
-                    name="form10Field13"
-                    value={form10Field13.value}
+                    name="form10Field17"
+                    value={form10Field17.value}
                     options={[
                       t("  organic farming "),
                       t(" solar technician roles "),
@@ -325,8 +359,8 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   </Typography>
                   <MultiSelectCheckboxField
                     QuestionId="10.4"
-                    name="form10Field13"
-                    value={form10Field13.value}
+                    name="form10Field16"
+                    value={form10Field16.value}
                     options={[
                       t(" reduce energy bills "),
                       t("  increased income from ecofriendly enterprises  "),

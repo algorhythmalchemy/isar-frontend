@@ -191,6 +191,16 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
+  form4Financial23: [{ year1: "", year2: "", year3: "" }],
+  form4Financial23Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "4.1.2.1",
+      previewUrl: "",
+    },
+  ],
   // form4Financial3: [],
 
   // Form 5 - Learning & Teaching
@@ -276,8 +286,6 @@ const TECIntialValues = {
   form7Field10: [],
   form7Field10OtherDetails: "",
   form7Field11: [],
-  form10Field14: "",
-  form10Field15: "",
   // form7Field11Doc: [
   //   { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
   // ],
@@ -287,6 +295,7 @@ const TECIntialValues = {
   form8Student1: "",
   form8Student12: [{ year1: "", year2: "", year3: "" }],
   form8Student13: [{ year1: "", year2: "", year3: "" }],
+  form8Student14: [{ year1: "", year2: "", year3: "" }],
   form8Student1Doc: [
     {
       purpose: "",
@@ -448,6 +457,26 @@ const TECIntialValues = {
   // form10OtherMeasureFile: null,
   // form10OtherMeasureOption: [],
   form10Field13: [],
+  form10Field16: [],
+  form10Field17: [],
+
+  form10Field14: "",
+  form10Field14Doc: {
+    purpose: "",
+    fileId: "",
+    optionId: "",
+    questionId: "10.4.2",
+    previewUrl: "",
+  },
+
+  form10Field15: "",
+  form10Field15Doc: {
+    purpose: "",
+    fileId: "",
+    optionId: "",
+    questionId: "10.1.5",
+    previewUrl: "",
+  },
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",
