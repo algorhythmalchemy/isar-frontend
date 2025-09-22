@@ -52,6 +52,7 @@ const routes = {
   ISAR_UNIVERSITY_STUDENT_DETAILS: "/isar/university/studentdetails",
 
   // ISAR - Health Science University
+  ISAR_HS_UNIVERSITY: "/isar/healthscienceuniversity",
   ISAR_HS_UNIVERSITY_DASHBOARD: "/isar/healthscienceuniversity/isardashboard",
   ISAR_HS_UNIVERSITY_PROFILE_OF_UNIVERSITY:
     "/isar/healthscienceuniversity/profileofuniversity",
@@ -64,6 +65,7 @@ const routes = {
     "/isar/healthscienceuniversity/studentdetails",
 
   // ISAR - Legal Education University
+  ISAR_LE_UNIVERSITY: "/isar/legaleducationuniversity",
   ISAR_LE_UNIVERSITY_DASHBOARD: "/isar/legaleducationuniversity/isardashboard",
   ISAR_LE_UNIVERSITY_PROFILE_OF_UNIVERSITY:
     "/isar/legaleducationuniversity/profileofuniversity",
@@ -76,6 +78,7 @@ const routes = {
     "/isar/legaleducationuniversity/studentdetails",
 
   // ISAR - Skill University
+  ISAR_SK_UNIVERSITY: "/isar/skilluniversity",
   ISAR_SK_UNIVERSITY_DASHBOARD: "/isar/skilluniversity/isardashboard",
   ISAR_SK_UNIVERSITY_PROFILE_OF_UNIVERSITY:
     "/isar/skilluniversity/profileofuniversity",
@@ -86,6 +89,7 @@ const routes = {
   ISAR_SK_UNIVERSITY_STUDENT_DETAILS: "/isar/skilluniversity/studentdetails",
 
   // ISAR - Research University
+  ISAR_RS_UNIVERSITY: "/isar/researchuniversity",
   ISAR_RS_UNIVERSITY_DASHBOARD: "/isar/researchuniversity/isardashboard",
   ISAR_RS_UNIVERSITY_PROFILE_OF_UNIVERSITY:
     "/isar/researchuniversity/profileofuniversity",
@@ -97,6 +101,7 @@ const routes = {
   ISAR_RS_UNIVERSITY_STUDENT_DETAILS: "/isar/researchuniversity/studentdetails",
 
   // ISAR - Community Engagement University
+  ISAR_CE_UNIVERSITY: "/isar/communityengagementuniversity",
   ISAR_CE_UNIVERSITY_DASHBOARD:
     "/isar/communityengagementuniversity/isardashboard",
   ISAR_CE_UNIVERSITY_PROFILE_OF_UNIVERSITY:
@@ -110,6 +115,7 @@ const routes = {
     "/isar/communityengagementuniversity/studentdetails",
 
   // ISAR - Teaching Intensive University
+  ISAR_TEI_UNIVERSITY: "/isar/teachingintensiveuniversity",
   ISAR_TEI_UNIVERSITY_DASHBOARD:
     "/isar/teachingintensiveuniversity/isardashboard",
   ISAR_TEI_UNIVERSITY_PROFILE_OF_UNIVERSITY:
@@ -123,6 +129,7 @@ const routes = {
     "/isar/teachingintensiveuniversity/studentdetails",
 
   // ISAR - Multidisciplinary University
+  ISAR_MLT_UNIVERSITY: "/isar/multidisciplinaryuniversity",
   ISAR_MLT_UNIVERSITY_DASHBOARD:
     "/isar/multidisciplinaryuniversity/isardashboard",
   ISAR_MLT_UNIVERSITY_PROFILE_OF_UNIVERSITY:
@@ -136,6 +143,7 @@ const routes = {
     "/isar/multidisciplinaryuniversity/studentdetails",
 
   // ISAR - Rural & Remote University
+  ISAR_RAR_UNIVERSITY: "/isar/ruralandremoteuniversity",
   ISAR_RAR_UNIVERSITY_DASHBOARD: "/isar/ruralandremoteuniversity/isardashboard",
   ISAR_RAR_UNIVERSITY_PROFILE_OF_UNIVERSITY:
     "/isar/ruralandremoteuniversity/profileofuniversity",
