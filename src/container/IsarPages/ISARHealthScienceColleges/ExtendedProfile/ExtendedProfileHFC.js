@@ -107,7 +107,7 @@ const ExtendedProfileAFC = () => {
     submitAllDataForm(payload, InstId, 0)
       .then((res) => {
         notify({
-          message: res?.message || "Submitted Successfully",
+          message: res?.message || "Basic questions submitted successfully",
           variant: "success",
           anchorOrigin: {
             vertical: "top",
