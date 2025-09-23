@@ -136,6 +136,14 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form10Metric1013",
+            res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
         } else {
           console.error("No data found");
         }
@@ -143,7 +151,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
