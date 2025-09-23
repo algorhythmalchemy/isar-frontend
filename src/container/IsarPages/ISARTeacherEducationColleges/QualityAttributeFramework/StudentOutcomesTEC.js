@@ -91,7 +91,7 @@ function StudentOutcomesTEC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-   getAllDataFormNew(InstId, 8)
+    getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(5);
@@ -144,15 +144,15 @@ function StudentOutcomesTEC({ setCountValue }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -214,7 +214,7 @@ function StudentOutcomesTEC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -558,7 +558,7 @@ function StudentOutcomesTEC({ setCountValue }) {
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.1 Number of graduates progressing to higher education/
+                8.3.1.1 Number of graduates progressing to higher education/
                 placement/ employment, self-employment /entrepreneur and
                 research year-wise during the last three years.
               </Typography>
@@ -566,6 +566,7 @@ function StudentOutcomesTEC({ setCountValue }) {
               <FinancialYearField
                 name={form8Student10.name}
                 value={form8Student10.value}
+                label="Academic Year"
                 option={[
                   "Number of graduates who Progressed to higher education and research",
                   "Placed through campus interviews or otherwise",
@@ -586,6 +587,7 @@ function StudentOutcomesTEC({ setCountValue }) {
               <FinancialYearField
                 name={form8Student11.name}
                 value={form8Student11.value}
+                label="Academic Year"
                 option={["Number of students who graduated"]}
               />
             </Box>
@@ -791,83 +793,6 @@ function StudentOutcomesTEC({ setCountValue }) {
       </Grid>
 
       {/* 8.5 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                8.5 Learning Experience (Student and Alumni Feedback survey)
-              </Typography>
-            </Box> */}
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  8.5 Learning Experience (Student and Alumni Feedback survey)
-                </Typography>
-              </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.5"}
-                  attributeType={"affiliated"}
-                />
-              </Box> */}
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  (Database of all students on roll and alumni during the last
-                  three years needs to be prepared as per data template and
-                  shared with NAAFC along with the online submission of QAF)
-                </Typography>
-              </Grid>
-              {/* <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
-                    <HelpTooltip title="Upload your curriculum‐3 supporting doc here" />
-                  </Box>
-
-                  {form8Student16Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"1.8"}
-                        nameFile={`form8Student16Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student16Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                        onChange={(file) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid> */}
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
     </Grid>
   );
 }

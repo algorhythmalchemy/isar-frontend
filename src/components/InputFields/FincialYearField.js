@@ -85,6 +85,9 @@ export default function FinancialYearField({
                     touched?.[name]?.[rowIndex]?.[fieldKey] &&
                     errors?.[name]?.[rowIndex]?.[fieldKey];
 
+                  const customHelperText = fieldError ? `Year ${colIndex + 1} is required` : undefined;
+
+
                   return (
                     <TableCell key={colIndex}>
                       <TextField
@@ -93,12 +96,12 @@ export default function FinancialYearField({
                         name={fieldName}
                         type="text"
                         variant="outlined"
-                        value={row?.[fieldKey]}
+                        value={row?.[fieldKey] ?? ""}
                         onChange={(e) =>
                           setFieldValue(fieldName, e.target.value)
                         }
                         error={Boolean(fieldError)}
-                        helperText={fieldError}
+                        helperText={customHelperText}
                         fullWidth
                         InputLabelProps={{
                           shrink: true,
