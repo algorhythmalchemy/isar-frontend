@@ -11,7 +11,7 @@ import QualityInput from "./QUALITYINPUT/QualityFormContainer";
 
 import routes from "@/utils/routes";
 
-function QAFRARU() {
+function QAFRAR() {
   const { t } = useTranslation();
   const router = useRouter();
   return (
@@ -45,4 +45,4 @@ function QAFRARU() {
   );
 }
 
-export default QAFRARU;
+export default QAFRAR;

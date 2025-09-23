@@ -27,6 +27,7 @@ import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
+import FormHelperText from "@mui/material/FormHelperText";
 
 function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -101,6 +102,29 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue("form10Field5", [
           res?.communityActivities?.nssNccActivities?.studentsParticipated,
         ]);
+
+        setFieldValue("form10Field10_1_3", [
+          res?.communityActivities?.communityHEI?.environmentalQuality.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          })),
+        ]);
+        setFieldValue("form10Field10_1_4", [
+          res?.communityActivities?.communityHEI?.greenlLivelihood.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          })),
+        ]);
+        setFieldValue("form10Field10_1_5", [
+          res?.communityActivities?.communityHEI?.economicBenefits.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          })),
+        ]);
+        setFieldValue("form10Field10_1_6", [
+          res?.communityActivities?.communityHEI?.sustainabilityPlanning,
+        ]);
+
 
         setFieldValue("form10Field7", [
           res?.communityActivities?.collaborationActivities
@@ -371,7 +395,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   component="fieldset"
                   error={Boolean(
                     errorForm10Field10_1_6.touched &&
-                      errorForm10Field10_1_6.error
+                    errorForm10Field10_1_6.error
                   )}
                 >
                   <YesNoField

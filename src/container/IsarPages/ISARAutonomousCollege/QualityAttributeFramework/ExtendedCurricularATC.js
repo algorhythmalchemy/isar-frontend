@@ -1,4 +1,7 @@
 import React, { useEffect } from "react";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -50,6 +53,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form6Field10, errorForm6Field10] = useField("form6Field10");
   const [form6Field11, errorForm6Field11] = useField("form6Field11");
   const [form6Field12, errorForm6Field12] = useField("form6Field12");
+  const [form6Field8sports, errorform6Field8sports] = useField("form6Field8sports");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -96,11 +100,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -108,9 +112,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue(
@@ -118,9 +122,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -155,11 +159,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           // other‑details field
@@ -173,24 +177,21 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
+
+          // Check if village adoption data exists and set value to "yes" or "no"
+          const hasAdoptedVillages =
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments &&
+            res.communityAndHealth.villageAdopted.supportingDocuments.length > 0;
 
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+            hasAdoptedVillages ? "yes" : "no"
           );
         } else {
           console.error("No data found");
@@ -199,7 +200,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -233,7 +234,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    t(
+                    (
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
                   ]}
@@ -273,7 +274,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    t(
+                    (
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
                   ]}
@@ -509,16 +510,22 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <LevelTableField
-                  name="form6Field8"
-                  value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  name="form6Field8sports"
+                  value={values.form6Field8sports}
+
+                  // CORRECTED: Match these keys to your data structure
+                  fieldKeys={["interCollegiate", "state", "regional", "national"]}
+
+                  // CORRECTED: These are the headers for the data columns
                   colLabels={[
-                    t("Level"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
+                    "Level",
+                    "University",
+                    "State",
+                    "Regional",
+                    "National",
                   ]}
-                  rowHeader={t("Number of students who participated")}
+
+                  rowHeader="Number of students who participated"
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
@@ -574,7 +581,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                       </IconButton>
                     )}
                     {idx === form6Field9Doc.value.length - 1 &&
-                      form6Field9Doc.value.length < 5 && (
+                      form6Field9Doc.value.length < 5 &Consultancy projects and their revenue during the last three years& (
                         <IconButton
                           size="small"
                           onClick={() => handleAdd("form6Field9Doc")}
@@ -641,7 +648,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    "Any other, please specify (Social awareness and impact level to be added)"
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -663,15 +670,30 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  6.6.3
-                </Typography>
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={[t("Adoption of villages (such as UBA)")]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl component="fieldset">
+                  <Typography variant="body1" gutterBottom>
+                    6.6.3 {t("Adoption of villages (such as UBA)")}
+                  </Typography>
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value}
+                    onChange={(event) => {
+                      setFieldValue("form6Field12", event.currentTarget.value);
+                    }}
+                  >
+                    <FormControlLabel
+                      value="yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="no"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>

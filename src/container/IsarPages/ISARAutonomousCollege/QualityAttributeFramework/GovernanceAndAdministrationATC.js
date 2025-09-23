@@ -159,7 +159,7 @@ const GovernanceAndAdministrationATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -276,17 +276,17 @@ const GovernanceAndAdministrationATC = ({
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
-                    t(
-                      "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
+                    (
+                      "IQAS/IQAC is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
                     ),
-                    t(
-                      "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution"
+                    (
+                      "IQAC/IQAS intertwines its activities with various committees of the institution"
                     ),
-                    t(
-                      "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
+                    (
+                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
                     ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                    (
+                      "Conducts Academic and Administrative audits by external experts to assess the performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
                   ]}
@@ -395,7 +395,7 @@ const GovernanceAndAdministrationATC = ({
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    ("Any other employability-related initiatives")
                   ]}
                 />
               </Grid>
@@ -445,7 +445,7 @@ const GovernanceAndAdministrationATC = ({
                     t("Grievance redressal Cell"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    "Specify if, there is any other Cell"
                   ]}
                 />
               </Grid>

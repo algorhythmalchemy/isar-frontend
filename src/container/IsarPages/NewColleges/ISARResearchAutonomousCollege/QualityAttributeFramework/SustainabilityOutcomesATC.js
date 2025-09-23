@@ -10,6 +10,7 @@ import Typography from "@mui/material/Typography";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import TextField from "@mui/material/TextField";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
@@ -46,6 +47,8 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+  const [form10FB, errorForm10FB] = useField("form10FB");
+
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -75,6 +78,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
+
     getSustainabilityOutcomes(InstId)
       .then((res) => {
         if (res) {
@@ -136,6 +140,16 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form10Metric1013",
+            res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue("form10FB", res?.feedBack?.text || "");
         } else {
           console.error("No data found");
         }
@@ -143,7 +157,8 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+
+      .finally(() => { });
   };
 
   return (
@@ -512,6 +527,32 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Grid>
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+
+      {/*  feedback servey */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback related to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>

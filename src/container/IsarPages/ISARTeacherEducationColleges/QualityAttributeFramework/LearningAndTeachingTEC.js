@@ -130,7 +130,7 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -143,25 +143,27 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
+              <Typography variant="h6">
+                {t("5.1 Pedagogical Approaches")}
+              </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Student centered Teaching-learning strategies include
+                  {t("Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Group- teaching and learning",
-                    "Individualized /self study / notional learning",
-                    "Peer teaching",
-                    "Problem solving/ Experiential learning",
-                    "Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities",
-                    "Any other please specify",
+                    t("Group- teaching and learning"),
+                    t("Individualized /self study / notional learning"),
+                    t("Peer teaching"),
+                    t("Problem solving/ Experiential learning"),
+                    t("Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -391,8 +393,15 @@ post */}
                     "Teachers / School* Teachers",
                     "Principal / School* Principal",
                     "PTA meetings",
-                    "B.Ed Students / School*Students(* ‘Schools’ to be read as “TEIs” for PG programmes)",
+                    <>
+                      B.Ed Students / School*Students
+                      <br />
+                      <Typography variant="caption" component="span">
+                        (* ‘Schools’ to be read as “TEIs” for PG programmes)
+                      </Typography>
+                    </>,
                   ]}
+
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>

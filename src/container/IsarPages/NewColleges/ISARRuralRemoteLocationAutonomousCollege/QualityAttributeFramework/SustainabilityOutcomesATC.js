@@ -25,6 +25,7 @@ import { getSustainabilityOutcomes } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import TextField from "@mui/material/TextField";
 import YesNoField from "@/components/InputFields/YesNoField";
 
 const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
@@ -52,6 +53,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form10Field16, errorForm10Field16] = useField("form10Field16");
   const [form10Field17, errorForm10Field17] = useField("form10Field17");
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -173,6 +175,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             "form10Field15Doc",
             res?.heiInfluenced?.supportingDocuments[0]
           );
+          setFieldValue("form10FB", res?.feedBack?.text || "");
         } else {
           console.error("No data found");
         }
@@ -180,7 +183,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -614,6 +617,32 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Grid>
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+
+      {/*  feedback servey */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback related to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>

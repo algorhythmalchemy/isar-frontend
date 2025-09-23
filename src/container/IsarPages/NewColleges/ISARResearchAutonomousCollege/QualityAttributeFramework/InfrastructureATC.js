@@ -195,7 +195,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 };
               } else if (idx == 8) {
                 return {
-                  number: item.booleanValue?.isAvailable.toString(),
+                  number: item.details?.capacity?.toString(),
                   details: item.booleanValue?.details,
                   supportingDocuments: item.supportingDocuments[0],
                 };
@@ -230,10 +230,10 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
           // ]);
 
           setFieldValue("form3Infrastructure21", [
-            res?.learningResources?.expenditureOnBooks,
+            res?.learningResources?.totalExpenditureExcludingSalary,
           ]);
           setFieldValue("form3Infrastructure22", [
-            res?.learningResources?.totalExpenditureExcludingSalary,
+            res?.learningResources?.expenditureOnBooks,
           ]);
           setFieldValue(
             "form3Infrastructure2Doc",
@@ -298,7 +298,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -363,7 +363,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -624,7 +624,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField

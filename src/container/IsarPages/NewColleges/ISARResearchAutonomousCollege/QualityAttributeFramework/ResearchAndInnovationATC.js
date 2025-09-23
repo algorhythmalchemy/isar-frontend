@@ -100,11 +100,11 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
           ]);
 
           setFieldValue("form9Metric913", [
-            res?.externalResearchGrants?.recognizedLabsCount,
+            res?.externalResearchGrants?.noOfDepartments,
           ]);
 
           setFieldValue("form9Metric914", [
-            res?.externalResearchGrants?.jrfSrfCount,
+            res?.externalResearchGrants?.noOfJRF,
           ]);
 
           setFieldValue(
@@ -124,7 +124,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.researchPublications?.bookAndChapterCount
           );
 
-          setFieldValue("form9Metric923", res?.researchPublications?.iprData);
+          setFieldValue("form9Metric923", res?.researchPublications?.totalNoOfISRF);
 
           setFieldValue(
             "form9External2Doc",
@@ -170,7 +170,7 @@ const ResearchAndInnovationATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

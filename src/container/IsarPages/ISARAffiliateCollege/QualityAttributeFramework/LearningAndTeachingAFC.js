@@ -133,7 +133,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -161,9 +161,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
-                    t("Technology-based learning"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
                     t("Any other, please specify"),
@@ -218,7 +216,6 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
-                    t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -261,14 +258,14 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Typography>
                 {t(
-                  "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+                  "5.3.1 Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
                 )}
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
+                    "5.3.1.1  Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField

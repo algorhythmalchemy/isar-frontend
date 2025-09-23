@@ -71,7 +71,7 @@ const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
 const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
-    form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
+    form1CurriculumRadioButton1: Yup.boolean().required("Please select Yes or No"),
     // form1Curriculum1Doc: Yup.object().shape({
     //   purpose: Yup.string().when("form1Curriculum1", {
     //     is: true,
@@ -221,7 +221,7 @@ const stepSchemas = [
   // Form 3 Validations
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
+      .length(12, "You must add exactly 12 items Essential form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -1533,11 +1533,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1565,11 +1564,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1597,11 +1595,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1629,11 +1626,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1661,11 +1657,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1693,11 +1688,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1728,11 +1722,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1760,11 +1753,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1792,11 +1784,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1828,11 +1819,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1884,7 +1874,10 @@ export default function QualityFormContainer() {
           id: "1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           obeAligned: stepValues?.form1Curriculum1,
-          isObeAligned: stepValues?.form1Curriculum1,
+          isObeAligned: stepValues?.form1CurriculumRadioButton1,
+          courses: stepValues?.form1CurriculumRadioButton2,
+          projects: stepValues?.form1CurriculumRadioButton3,
+
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1910,6 +1903,7 @@ export default function QualityFormContainer() {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
+          communityimmersionsCount: stepValues?.form1Curriculum4_3_1,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -1947,6 +1941,7 @@ export default function QualityFormContainer() {
         curriculumRevision: {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
+          revisedCoursesPercentageCount: stepValues?.form1Curriculum1_8_2_1,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
@@ -1968,6 +1963,12 @@ export default function QualityFormContainer() {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyCommunityExperienceEngagement: {
+          id: "2.2.3.1",
+          fullTimeCommunityExperienceEngagement: Number(
+            stepValues?.form2Faculty2_2_3_1
+          ),
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1977,6 +1978,11 @@ export default function QualityFormContainer() {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+        facultyDevelopmentTrainingFDPsISRce: {
+          id: "2.3.3.1",
+          facultyFDPsISRce: Number(stepValues?.form2Faculty2_3_3_1),
+
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -2007,8 +2013,8 @@ export default function QualityFormContainer() {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -2129,10 +2135,22 @@ export default function QualityFormContainer() {
             supportingDocuments: stepValues?.form4Financial12Doc,
           },
           capitalExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
           },
+
+          capitalIncomeCommunityservices: {
+            id: "4.1.2.2.1",
+            data: stepValues?.form4Financial4_1_2_2_1[0],
+            supportingDocuments: stepValues?.form4Financial14Doc,
+          },
+          capitalExpenditureCommunityservices: {
+            id: "4.1.2.2.2",
+            data: stepValues?.form4Financial4_1_2_2_2[0],
+            supportingDocuments: stepValues?.form4Financial14Doc,
+          },
+
         },
         revenueData: {
           revenueIncome: {
@@ -2143,6 +2161,11 @@ export default function QualityFormContainer() {
           revenueExpenditure: {
             id: "4.2.2",
             data: stepValues?.form4Financial24[0],
+            supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          revenueTotal: {
+            id: "4.2.2.1",
+            data: stepValues?.form4Financial4_2_2_1[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
         },
@@ -2409,6 +2432,8 @@ export default function QualityFormContainer() {
       };
       submitGovernanceAdministrationForm7(form7Payload);
     } else if (currentStep == 7) {
+      console.log("form8Payload", stepValues);
+
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -2425,12 +2450,14 @@ export default function QualityFormContainer() {
             year3: stepValues?.form8Student21[2],
           },
           studentsGraduated: stepValues?.form8Student23[0],
+          studentsEmployed: stepValues?.form8Student8_2_3_1[0],
           supportingDocuments: stepValues?.form8Student2Doc,
         },
         awardsAndRecognitions: {
           id: "8.3",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          externalCount: stepValues?.form8Student8_3_3,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
         learningExperienceSurvey: {
@@ -2445,6 +2472,7 @@ export default function QualityFormContainer() {
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
+          participatoryResearch: stepValues?.errorForm9External9_1_2[0],
           grantsReceived: stepValues?.form9External14[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
@@ -2462,6 +2490,8 @@ export default function QualityFormContainer() {
         phdsAwarded: {
           id: "9.4",
           phdsAwardedCount: stepValues?.form9External4,
+          phdsAwardedSWHCRecognized: stepValues?.form9External9_4_2,
+          phdsAwardedSWHCCount: stepValues?.form9External9_4_2_1,
           recognizedGuidesCount: stepValues?.form9External41,
           supportingDocuments: stepValues?.form9External4Doc,
         },
@@ -2469,6 +2499,7 @@ export default function QualityFormContainer() {
           id: "9.5",
           jrfSrfCount: stepValues?.form9External5,
           phdScholarsCount: stepValues?.form9External51,
+          phdScholarsSocialIssuesCount: stepValues?.form9Externa9_5_2_1,
           supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
@@ -2529,6 +2560,18 @@ export default function QualityFormContainer() {
             totalCommunityActivities: stepValues?.form10Field7[0],
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
+          communityHEI: {
+            environmentalQuality: stepValues?.form10Field10_1_3?.map(
+              (item) => item?.optionId
+            ),
+            greenlLivelihood: stepValues?.form10Field10_1_4?.map(
+              (item) => item?.optionId
+            ),
+            economicBenefits: stepValues?.form10Field10_1_5?.map(
+              (item) => item?.optionId
+            ),
+            sustainabilityPlanning: stepValues?.form10Field10_1_6,
+          },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
         waterAndWasteManagement: {
@@ -2552,12 +2595,14 @@ export default function QualityFormContainer() {
         },
         greenAudits: {
           id: "10.4",
+
           selectedMonitoringIds: stepValues?.form10Field13?.map(
             (item) => item?.optionId
           ),
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
+          modelsByHEIDemonstrated: stepValues?.form10Field10_4_2,
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
@@ -2623,20 +2668,20 @@ export default function QualityFormContainer() {
     >
       {/* {({ isSubmitting, submitForm }) => { */}
       {({ isSubmitting, submitForm, errors, submitCount }) => {
-        useEffect(() => {
-          // `submitCount` is a number that increments each time submission is attempted.
-          // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
-          // We then check if the `errors` object is not empty.
-          if (submitCount > 0 && Object.keys(errors).length > 0) {
-            console.log("--- FORM VALIDATION FAILED ---");
-            console.log("Current Step:", currentStep);
-            console.log("Validation Errors:", errors);
-            notify({
-              message: "Please fill out all required fields correctly.",
-              variant: "error",
-            });
-          }
-        }, [submitCount]); // This effect runs whenever submitCount changes
+        // useEffect(() => {
+        //   // `submitCount` is a number that increments each time submission is attempted.
+        //   // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
+        //   // We then check if the `errors` object is not empty.
+        //   if (submitCount > 0 && Object.keys(errors).length > 0) {
+        //     console.log("--- FORM VALIDATION FAILED ---");
+        //     console.log("Current Step:", currentStep);
+        //     console.log("Validation Errors:", errors);
+        //     notify({
+        //       message: "Please fill out all required fields correctly.",
+        //       variant: "error",
+        //     });
+        //   }
+        // }, [submitCount]); // This effect runs whenever submitCount changes
 
         const handleConfirmSubmit = () => {
           handleCloseConfirmDialog();

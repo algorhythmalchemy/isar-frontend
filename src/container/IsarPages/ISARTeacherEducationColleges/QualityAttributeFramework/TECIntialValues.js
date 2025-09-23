@@ -138,6 +138,9 @@ const TECIntialValues = {
   form6Field2: [],
   form6Field3: [],
   form6Field4: "",
+  form6Field4Activities: [],
+  form6Field5Community: [],
+  form6Field5Health: [],
   form6Field5: "",
   form6Field6Doc: [
     {
@@ -153,6 +156,14 @@ const TECIntialValues = {
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
+  ],
+  form6Field8sports: [
+    // Row for Year 1
+    { interCollegiate: "", state: "", regional: "", national: "" },
+    // Row for Year 2
+    { interCollegiate: "", state: "", regional: "", national: "" },
+    // Row for Year 3
+    { interCollegiate: "", state: "", regional: "", national: "" },
   ],
   form6Field9Doc: [
     {
@@ -296,6 +307,7 @@ const TECIntialValues = {
   form10OtherMeasureFile: null,
   form10OtherMeasureOption: [],
   form10Field13: [],
+  form10FB: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",

@@ -27,6 +27,7 @@ import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
+import TextField from "@mui/material/TextField";
 
 function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -47,6 +48,8 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -134,6 +137,12 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               documents: item,
             }))
           );
+
+          setFieldValue(
+          "form10FB",
+          res?.surveyfeedback ? res?.surveyfeedback : ""
+        );
+
         } else {
           console.error("No data found");
         }
@@ -431,7 +440,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     t("Segregation of Solid Waste at Source"),
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
-                    t("Bio-Medical Waste management"),
+                   
                     t("Paper waste recycling"),
                   ]}
                 />
@@ -484,7 +493,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar/wind energy"),
                     t("Biogas plant"),
                     t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),
@@ -532,6 +541,24 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               </Grid>
             </Grid>
           </CardContent>
+
+        <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback relate to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
+          </CardContent>
+
         </Card>
       </Grid>
     </Grid>

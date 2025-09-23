@@ -223,7 +223,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -291,7 +291,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -316,28 +316,31 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
         </Card>
       </Grid>
 
-      {/* 3.2 Learning Resources */}
+
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.2 Learning Resources")}
+                3.2 Learning Resources
               </Typography>
+              {/* <Typography variant="h6">                
+                Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR inlakhs)
+              </Typography> */}
               <HelpTooltip title={t("Resources expenditure")} />
             </Box>
-            <Typography sx={{ mt: 1 }}>
+            {/* <Typography sx={{ mt: 1 }}>
               {t(
                 "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
               )}
-            </Typography>
+            </Typography> */}
             {/* <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
             /> */}
 
-            {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            <Typography sx={{ mt: 2 }}>
+              3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
 
             <FormControl>
@@ -346,7 +349,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
               {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
@@ -474,7 +477,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
                 t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                  "website, screen-reading software,mechanized equipment"
                 ),
               ]}
             />
@@ -512,23 +515,23 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Typography sx={{ mt: 2 }}>
                   {t(
-                    "3.4.2.1 Number of desktops/laptops available for student usage"
+                    "3.4.2 Student-Computer ratio for completed academic year"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure9Auto.name}
                     value={form3Infrastructure9Auto.value}
                   />
-                </FormControl>
-              </Grid> */}
+                </FormControl> */}
+              </Grid>
               <Grid>
                 <Typography>
                   {t(
-                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                    "3.4.3 Number of desktops/laptops available for student’s usage"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

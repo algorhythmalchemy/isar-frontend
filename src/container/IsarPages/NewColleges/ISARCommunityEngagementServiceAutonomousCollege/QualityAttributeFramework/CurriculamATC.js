@@ -216,7 +216,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form1Curriculum5",
             res?.skillOrientation?.frameworkDocuments?.[0]?.optionId?.toString() ||
-              ""
+            ""
           );
 
           // 1.6 Indian Knowledge System
@@ -273,7 +273,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -317,7 +317,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography gutterBottom>
               {t(
-                "1.1.2 Does the curriculum framework have courses/components in courses with community focus "
+                "1.1.2 Does the curriculum framework have courses/components in courses with community focus?"
               )}
             </Typography>
             <FormControl
@@ -337,7 +337,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography gutterBottom>
               {t(
-                "1.1.3 Does the curriculum have a provision for Field action projects"
+                "1.1.3 Does the curriculum have a provision for Field action projects?"
               )}
             </Typography>
             {/* <FormControl
@@ -358,7 +358,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               component="fieldset"
               error={Boolean(
                 errorForm1Curriculum1New2.touched &&
-                  errorForm1Curriculum1New2.error
+                errorForm1Curriculum1New2.error
               )}
             >
               <YesNoField
@@ -600,7 +600,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
-                      "1.4.3 Percentage of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic yea "
+                      "1.4.3 Percentage of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
                     )}
                   </Typography>
                   {/* <Box>
@@ -620,7 +620,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.4.3.1. Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic yea "
+                    "1.4.3.1. Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

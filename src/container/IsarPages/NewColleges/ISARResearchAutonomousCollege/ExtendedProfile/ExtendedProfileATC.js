@@ -142,7 +142,7 @@ const ExtendedProfileATC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   useEffect(() => {
@@ -233,7 +233,7 @@ const ExtendedProfileATC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   const handleBack = () => {
@@ -319,7 +319,7 @@ const ExtendedProfileATC = () => {
                         ? t(formik.errors[field])
                         : ""
                     }
-                    // helperText={formik.touched[field] && formik.errors[field]}
+                  // helperText={formik.touched[field] && formik.errors[field]}
                   />
                 </Grid>
               ))}
@@ -452,7 +452,7 @@ const ExtendedProfileATC = () => {
                   // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
-                    formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
                       : ""
                   }
@@ -513,7 +513,7 @@ const ExtendedProfileATC = () => {
                   // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
-                    formik.errors.numberOfCoursesWithoutRepeatCount
+                      formik.errors.numberOfCoursesWithoutRepeatCount
                       ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
                       : ""
                   }

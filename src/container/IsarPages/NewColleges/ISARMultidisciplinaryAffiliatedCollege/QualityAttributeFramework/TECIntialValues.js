@@ -76,7 +76,7 @@ const TECIntialValues = {
   form3InfrastructureAuxilliary2: [],
   form3Infrastructure3Auto: "",
   form3Infrastructure4: "",
-  form3Infrastructure12: "",
+  form3Infrastructure12: "false",
   form3Infrastructure5: [
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
@@ -103,7 +103,7 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
-  form3Infrastructure12: "",
+  form3Infrastructure21: '',
   // Form 4 - Financial Resources & Management
   // form4Financial1: "",
   form4Financial2: [{ year1: "", year2: "", year3: "" }],
@@ -301,6 +301,7 @@ const TECIntialValues = {
   ],
   form9External3: "",
   form9External4: "",
+  form9External5: "",
   form9External5Doc: [
     {
       purpose: "",
@@ -339,6 +340,7 @@ const TECIntialValues = {
   form10OtherMeasureFile: null,
   form10OtherMeasureOption: [],
   form10Field13: [],
+  form10FB: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",

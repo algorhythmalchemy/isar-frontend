@@ -137,7 +137,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           // 1.1.2 Research-focused Programs
           setFieldValue(
             "form1Curriculum12",
-            res?.outcomeBasedCurriculum?.hasResearchFocus
+            res?.outcomeBasedCurriculum?.resarchFocused
           );
           setFieldValue(
             "form1Curriculum12Doc",
@@ -254,7 +254,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -298,7 +298,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {form1Curriculum11?.value?.toString() == "true" && (
+            {/* {form1Curriculum11?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -320,7 +320,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>
@@ -357,7 +357,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {String(form1Curriculum12.value) === "true" && (
+            {/* {String(form1Curriculum12.value) === "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -379,7 +379,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                   placeholder="Choose a file"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>

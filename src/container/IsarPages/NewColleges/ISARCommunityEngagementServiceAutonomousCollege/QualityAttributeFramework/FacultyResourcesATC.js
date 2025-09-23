@@ -204,7 +204,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -713,7 +713,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    " 2.3.3 Percentage of faculty who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE) "
+                    " 2.3.3 Percentage of faculty who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -726,7 +726,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "2.3.3.1 Number of faculty members who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE):"
+                    "2.3.3.1 Number of faculty members who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

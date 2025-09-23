@@ -1360,11 +1360,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1392,11 +1391,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1424,11 +1422,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1456,11 +1453,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1488,11 +1484,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1520,11 +1515,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1555,11 +1549,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1587,11 +1580,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1619,11 +1611,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1655,11 +1646,10 @@ const QRATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1707,8 +1697,9 @@ const QRATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          isObeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments: [stepValues?.form1Curriculum11Doc],
+          isObeAligned: stepValues?.form1Curriculum11,
+          resarchFocused: stepValues?.form1Curriculum12,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1792,6 +1783,13 @@ const QRATC = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityPercenetageDto: {
+          id: "2.2.3.1",
+          NoOfFullTimeTeachers: Number(
+            stepValues?.form2FacultyRes2231
+          ),
+          supportingDocuments: stepValues?.form2Faculty2231Doc,
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1801,6 +1799,12 @@ const QRATC = () => {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+
+        facultyDevelopmentPercentageDto: {
+          id: "2.3.2.1",
+          NoOfFullTimeFaculty: Number(stepValues?.form2FacultyRes2331),
+          supportingDocuments: stepValues?.form2FacultyRes2331Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -1831,8 +1835,8 @@ const QRATC = () => {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -1934,14 +1938,24 @@ const QRATC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          researchFundGenerated: {
+            id: "4.1.2",
+            data: stepValues?.form4Financial412[0],
+            supportingDocuments: stepValues?.form4Financial412Doc,
+          },
+          revenuePercentExpenditure: {
+            id: "4.1.3",
+            data: stepValues?.form4Financial413[0],
+            supportingDocuments: stepValues?.form4Financial413Doc,
           },
         },
       };
@@ -2176,6 +2190,8 @@ const QRATC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          numberOfStudents: stepValues?.form8Student14[0],
+          numberOfPHDStudents: stepValues?.form8Student15[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2207,12 +2223,15 @@ const QRATC = () => {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          noOfDepartments: stepValues?.form9Metric913[0],
+          noOfJRF: stepValues?.form9Metric914[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
+          totalNoOfISRF: stepValues?.form9Metric923,
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -2281,6 +2300,12 @@ const QRATC = () => {
           supportingDocuments: stepValues?.form10Field11?.map(
             (item) => item?.documents
           ),
+          selectedMeasureIds: stepValues?.form10Metric1013?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Metric1013?.map(
+            (item) => item?.documents
+          ),
         },
         netZeroProgression: {
           id: "10.3",
@@ -2301,6 +2326,9 @@ const QRATC = () => {
             (item) => item?.documents
           ),
         },
+        feedBack: {
+          text: stepValues?.form10FB
+        }
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2381,7 +2409,7 @@ const QRATC = () => {
         initialValues={{
           ...TECIntialValues,
         }}
-        validationSchema={stepSchemas[collegATCCurrentStep]}
+        // validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

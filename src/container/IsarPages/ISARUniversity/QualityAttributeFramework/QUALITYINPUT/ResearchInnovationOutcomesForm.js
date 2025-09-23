@@ -923,15 +923,13 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              <Grid item xs={12}>
                 <FinancialYearField
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    `No. of IPRs granted: ${t(
-                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
-                    )}`,
-                    "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
+                    "No. of IPRs granted patent, copyright, trademark, Geographical Indication (GI), Design Registration",
+                    "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI), Design Registration",
                   ]}
                   label="Academic Year"
                 />
@@ -949,7 +947,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <FinancialYearField
                   name={form9External64.name}
                   value={form9External64.value}
-                  option={["No. od OER"]}
+                  option={["No.of OER"]}
                   label="Academic Year"
                 />
               </Grid>
@@ -1053,7 +1051,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "9.7.1 Number of consultancy projects and their revenue during the last three years"
+                "9.7.1 Consultancy projects and their revenue during the last three years"
               )}
             </Typography>
             <Grid container direction="column" spacing={2}>
@@ -1095,7 +1093,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.7.2  Training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>

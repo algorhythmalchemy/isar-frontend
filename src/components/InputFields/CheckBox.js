@@ -103,11 +103,11 @@ function MultiSelectCheckboxField({
       file.type === "application/pdf"
         ? "pdf"
         : [
-            "application/vnd.ms-excel",
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          ].includes(file.type)
-        ? "excel"
-        : null;
+          "application/vnd.ms-excel",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        ].includes(file.type)
+          ? "excel"
+          : null;
     if (!type) {
       setMessages((m) => ({
         ...m,
@@ -161,14 +161,14 @@ function MultiSelectCheckboxField({
         selected.map((item) =>
           item.optionId == idx
             ? {
-                ...item,
-                documents: {
-                  ...item.documents,
-                  fileId: mediaId,
-                  previewUrl,
-                  uploaded: true,
-                },
-              }
+              ...item,
+              documents: {
+                ...item.documents,
+                fileId: mediaId,
+                previewUrl,
+                uploaded: true,
+              },
+            }
             : item
         )
       );
@@ -223,14 +223,14 @@ function MultiSelectCheckboxField({
       selected.map((item) =>
         item.optionId == idx
           ? {
-              ...item,
-              documents: {
-                ...item.documents,
-                fileId: null,
-                previewUrl: "",
-                uploaded: false,
-              },
-            }
+            ...item,
+            documents: {
+              ...item.documents,
+              fileId: null,
+              previewUrl: "",
+              uploaded: false,
+            },
+          }
           : item
       )
     );
@@ -358,6 +358,146 @@ function MultiSelectCheckboxField({
                     }}
                   />
                 )}
+
+                {purpose === "Specify if, there is any other Cell" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+                {purpose === "Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+                {purpose === "Any other, please specify (Social awareness and impact level to be added)" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+                {purpose === "Any other employability-related initiatives" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+
+
+
+                {purpose ===
+                  "Any other, please specify (For eg: Self-assessment, Peer Assessment,Assessment of Vocational Skills)" && (
+                    <TextField
+                      disabled={disabled}
+                      label="Please specify"
+                      name={otherDetailsName}
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                      value={values[otherDetailsName] || ""}
+                      onChange={(e) =>
+                        setFieldValue(otherDetailsName, e.target.value)
+                      }
+                      sx={{
+                        mt: 2,
+                        "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                      }}
+                    />
+                  )}
+
+                {purpose ===
+                  "Any other employability-related initiatives" && (
+                    <TextField
+                      disabled={disabled}
+                      label="Please specify"
+                      name={otherDetailsName}
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                      value={values[otherDetailsName] || ""}
+                      onChange={(e) =>
+                        setFieldValue(otherDetailsName, e.target.value)
+                      }
+                      sx={{
+                        mt: 2,
+                        "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                      }}
+                    />
+                  )}
+
+
+                {purpose ===
+                  "Any other to be specified (Social awareness and impact level to be added)" && (
+                    <TextField
+                      disabled={disabled}
+                      label="Please specify"
+                      name={otherDetailsName}
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                      value={values[otherDetailsName] || ""}
+                      onChange={(e) =>
+                        setFieldValue(otherDetailsName, e.target.value)
+                      }
+                      sx={{
+                        mt: 2,
+                        "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                      }}
+                    />
+                  )}
               </Box>
             )}
           </Box>

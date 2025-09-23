@@ -133,7 +133,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -154,7 +154,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -162,16 +162,10 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                   value={form7Field1.value}
                   options={[
                     t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t(
                       "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
                     ),
                     t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
                     ),
                   ]}
                 />
@@ -249,18 +243,16 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                   value={form7Field3.value}
                   options={[
                     t(
-                      "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
+                      "IQAS/IQAC involves all relevant stakeholders"
                     ),
 
                     t(
-                      "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution"
+                      "IQAC/IQAS intertwines its activities through various committees of the institution"
                     ),
                     t(
-                      "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
+                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops,etc."
                     ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    ),
+                    
                     t("Practice of Quality Circles"),
                   ]}
                 />
@@ -299,20 +291,13 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t(
                       "Subsidized interest/interest free loans for student and employee welfare"
                     ),
+                    "Provisions/Reservations for employees dependents in admission",
                     t("Health and life insurance schemes"),
-                    t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    ),
-                    t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    ),
-                    t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
+
                     t(
                       "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
                     ),
+                    t("CAS and other promotion avenues for faculty and staff"),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -369,7 +354,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    t("Any other employability-related initiatives"),
                   ]}
                 />
               </Grid>
@@ -423,7 +408,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    t("Specify if, there is any other Cell"),
                   ]}
                 />
               </Grid>
@@ -465,13 +450,8 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     ),
                     t("Finance and Accounts through digital systems"),
                     t(
-                      "Student Admission and Support through e-governance platforms"
+                      "Use of e-governance/Institutional MIS/ERP or similar platform"
                     ),
-                    t("Digital services in augmenting examination section"),
-                    t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
-                    ),
-                    t("Secured IT System"),
                     t("Any other, please specify"),
                   ]}
                 />

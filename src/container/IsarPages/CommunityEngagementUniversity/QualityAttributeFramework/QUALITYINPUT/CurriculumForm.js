@@ -1,25 +1,20 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -28,7 +23,6 @@ import YesNoField from "@/components/InputFields/YesNoField";
 import { getCurriculum } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -131,7 +125,15 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
 
         // 1.1 Outcome-based curriculum
         setFieldValue(
-          "form1Curriculum1",
+          "form1CurriculumRadioButton1",
+          data?.outcomeBasedCurriculum?.isObeAligned
+        );
+        setFieldValue(
+          "form1CurriculumRadioButton2",
+          data?.outcomeBasedCurriculum?.isObeAligned
+        );
+        setFieldValue(
+          "form1CurriculumRadioButton3",
           data?.outcomeBasedCurriculum?.isObeAligned
         );
         setFieldValue(
@@ -180,6 +182,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form1Curriculum45",
           data.practicalAndIndustryFocus?.totalProgramsCount
+        );
+        setFieldValue(
+          "form1Curriculum4_3_1",
+          data.practicalAndIndustryFocus?.communityimmersionsCount
         );
         setFieldValue(
           "form1Curriculum4Doc",
@@ -235,6 +241,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form1Curriculum81",
           data?.curriculumRevision?.revisedCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum1_8_2_1",
+          data?.curriculumRevision?.revisedCoursesPercentageCount
         );
         setFieldValue(
           "form1Curriculum84",

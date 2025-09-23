@@ -128,7 +128,7 @@ const ExtendedProfileAFC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   useEffect(() => {
@@ -219,7 +219,7 @@ const ExtendedProfileAFC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   const handleBack = () => {

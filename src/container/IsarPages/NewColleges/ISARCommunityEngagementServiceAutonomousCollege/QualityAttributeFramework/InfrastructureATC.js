@@ -255,10 +255,10 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.researchResources?.otherResourceDetails
           );
 
-          // setFieldValue(
-          //   "form3Infrastructure41",
-          //   res?.itInfrastructure?.studentComputerRatio
-          // );
+          setFieldValue(
+            "form3Infrastructure41",
+            res?.itInfrastructure?.studentComputerRatio
+          );
 
           setFieldValue(
             "form3Infrastructure4",
@@ -295,7 +295,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -360,7 +360,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -603,6 +603,19 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm3Infrastructure41.touched &&
+                    errorForm3Infrastructure41.error
+                  )}
+                >
+                  <InputTextField
+                    name={form3Infrastructure41.name}
+                    value={form3Infrastructure41.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure41.name}
@@ -620,7 +633,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
