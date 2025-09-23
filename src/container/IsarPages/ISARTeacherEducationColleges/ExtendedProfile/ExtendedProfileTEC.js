@@ -25,6 +25,8 @@ import {
   section2SD,
   section3,
   section3SD,
+  section4,
+  section4SD,
   validationSchemaEPTEC,
 } from "./dataTEC";
 import {
@@ -127,7 +129,7 @@ const ExtendedProfileAFC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   useEffect(() => {
@@ -218,7 +220,7 @@ const ExtendedProfileAFC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   const handleBack = () => {
@@ -442,6 +444,72 @@ const ExtendedProfileAFC = () => {
                     nameFile="noRepeatTeacherMediaId"
                   />
                 </Grid>
+              </Grid> */}
+            </Grid>
+          </Paper>
+          {/* Section 4 */}
+          <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
+            <Typography variant="h6" fontWeight="bold" mb={2}>
+              {t(
+                "4. Number of students graduated year-wise during the last three years"
+              )}
+              <HelpTooltip
+                title={
+                  <ul>
+                    {section1?.map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
+              {["2024-25", "2023-24", "2022-23"].map((label) => (
+                <Grid size={{ xs: 4, md: 3 }} key={label}>
+                  <Typography variant="subtitle2">{t(label)}</Typography>
+                </Grid>
+              ))}
+              <Grid size={{ xs: 12, md: 3 }}>
+                <Typography variant="subtitle2">
+                  {t("Number of students")}
+                </Typography>
+              </Grid>
+              {[
+                "lastThreeYearStudentsCountYear1",
+                "lastThreeYearStudentsCountYear2",
+                "lastThreeYearStudentsCountYear3",
+              ].map((field) => (
+                <Grid size={{ xs: 4, md: 3 }} key={field}>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    name={field}
+                    value={formik.values[field]}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={
+                      formik.touched[field] && Boolean(formik.errors[field])
+                    }
+                    helperText={formik.touched[field] && formik.errors[field]}
+                  />
+                </Grid>
+              ))}
+              {/* <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t("Supporting Document")}
+                  </Typography>
+                  <HelpTooltip title={t(section1SD)} />
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="student"
+                  namePurpose="studentFileDesc"
+                  namepreviewUrl="studentPreviewUrl"
+                  nameFile="studentMediaId"
+                />
               </Grid> */}
             </Grid>
           </Paper>
