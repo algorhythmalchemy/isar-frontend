@@ -39,6 +39,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
     useField("form9External2Doc");
   const [form9External3, errorForm9External3] = useField("form9External3");
   const [form9External4, errorForm9External4] = useField("form9External4");
+  const [form9External5, errorForm9External5] = useField("form9External5");
   const [form9External5Doc, errorForm9External5Doc] =
     useField("form9External5Doc");
 
@@ -99,6 +100,11 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
             "form9External4",
             res?.researchPublications?.bookAndChapterCount
           );
+          setFieldValue(
+            "form9External5",
+            res?.researchPublications?.journalAndProceedingsMultiCount
+          );
+
 
           setFieldValue(
             "form9External5Doc",
@@ -113,7 +119,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -371,8 +377,8 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form9External3.name}
-                    value={form9External3.value}
+                    name={form9External5.name}
+                    value={form9External5.value}
                     placeholder="Enter total publications"
                   />
                 </FormControl>

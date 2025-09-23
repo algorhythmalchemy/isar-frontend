@@ -101,6 +101,8 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
     "form3Infrastructure11Doc"
   );
 
+  const [form3Infrastructure21, errorForm3Infrastructure21] = useField('form3Infrastructure21')
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -224,7 +226,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -292,7 +294,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -325,39 +327,57 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip title={t("Resources expenditure")} />
+              <HelpTooltip
+                title={t(
+                  "Expenditure on purchase of Newspapers and Magazines to be excluded"
+                )}
+              />
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
-            {/* <AutoFieldText
-              name={form3Infrastructure3Auto.name}
-              value={form3Infrastructure3Auto.value}
-            /> */}
 
-            {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            <Typography sx={{ mt: 2 }}>
+              {t(
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              )}
             </Typography>
-
-            <FormControl>
-              <InputTextField
-                name={form3Infrastructure4.name}
-                value={form3Infrastructure4.value}
-                label={"Please Enter Number"}
+            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
+              <YearField
+                name={form3Infrastructure2Year1.name}
+                value={form3Infrastructure2Year1.value}
+                label={t("2024-25")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
               />
-            </FormControl> */}
+              <YearField
+                name={form3Infrastructure2Year2.name}
+                value={form3Infrastructure2Year2.value}
+                label={t("2023-24")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
+              />
+              <YearField
+                name={form3Infrastructure2Year3.name}
+                value={form3Infrastructure2Year3.value}
+                label={t("2022-23")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
+              />
+            </Box>
 
             <Typography>
-              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+              {t(
+                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
-              name={form3Infrastructure5.name}
-              value={form3Infrastructure5.value}
+              name={form3Infrastructure21.name}
+              value={form3Infrastructure21.value}
               option={[
-                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
