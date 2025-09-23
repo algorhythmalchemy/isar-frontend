@@ -194,6 +194,10 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.practicalAndIndustryFocus?.programsWithProjectsCount
           );
           setFieldValue(
+            "form1Curriculum44New",
+            res?.practicalAndIndustryFocus?.communityProjectsCount
+          );
+          setFieldValue(
             "form1Curriculum45",
             res?.practicalAndIndustryFocus?.totalProgramsCount
           );
@@ -205,9 +209,14 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           // 1.5 Skill Orientation
+          // setFieldValue(
+          //   "form1Curriculum5",
+          //   res?.skillOrientation?.frameworkDocuments
+          // );
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments
+            res?.skillOrientation?.frameworkDocuments?.[0]?.optionId?.toString() ||
+              ""
           );
 
           // 1.6 Indian Knowledge System
@@ -328,10 +337,10 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography gutterBottom>
               {t(
-                "1.1.3 Does the curriculum have a provision for Field action projects "
+                "1.1.3 Does the curriculum have a provision for Field action projects"
               )}
             </Typography>
-            <FormControl
+            {/* <FormControl
               component="fieldset"
               error={Boolean(
                 errorForm1Curriculum1.touched && errorForm1Curriculum1.error
@@ -344,6 +353,24 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
               {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
+            </FormControl> */}
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1New2.touched &&
+                  errorForm1Curriculum1New2.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New2.name}
+                value={form1Curriculum1New2.value}
+              />
+              {errorForm1Curriculum1New2.touched &&
+                errorForm1Curriculum1New2.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum1New2.error}
+                  </FormHelperText>
+                )}
             </FormControl>
             {/* {form1Curriculum1?.value.toString() == "true" && (
               <Box>

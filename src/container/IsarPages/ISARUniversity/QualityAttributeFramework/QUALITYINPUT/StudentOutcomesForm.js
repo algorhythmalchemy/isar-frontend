@@ -65,7 +65,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
     try {
       const res = await getStudentOutcomes(InstId);
       if (res) {
-        setCountValue(10);
+        setCountValue(3);
 
         onFormLoadComplete();
 
@@ -104,15 +104,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
             : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
         );
 
         setFieldValue(

@@ -51,6 +51,13 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
   const [form2Faculty13Doc, errorForm2Faculty13Doc] =
     useField("form2Faculty13Doc");
 
+  const [form2FacultyResearchExperience, errorForm2FacultyResearchExperience] =
+    useField("form2FacultyResearchExperience");
+  const [
+    form2FacultyResearchFocusPrograms,
+    errorForm2FacultyResearchFocusPrograms,
+  ] = useField("form2FacultyResearchFocusPrograms");
+
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -401,17 +408,11 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2Faculty3.name}
-                    value={form2Faculty3.value}
+                    name={form2FacultyResearchExperience.name}
+                    value={form2FacultyResearchExperience.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty5.name}
-                    value={form2Faculty5.value}
-                  />
-                </FormControl> */}
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -685,13 +686,6 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                     "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
                   )}
                 </Typography>
-
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty11.name}
-                    value={form2Faculty11.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
@@ -701,8 +695,8 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2Faculty12.name}
-                    value={form2Faculty12.value}
+                    name={form2FacultyResearchFocusPrograms.name}
+                    value={form2FacultyResearchFocusPrograms.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>

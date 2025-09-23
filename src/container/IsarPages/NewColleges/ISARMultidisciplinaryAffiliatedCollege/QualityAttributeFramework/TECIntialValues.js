@@ -1,13 +1,22 @@
 const TECIntialValues = {
   // Form 1 - Curriculum
   form1CurriculumAcademic: "",
-  form1CurriculumAcademicNwe1:"",
+  form1CurriculumAcademicNwe1: "",
   form1CurriculumAcademicDoc: [
     {
       purpose: "",
       fileId: "",
       optionId: "",
       questionId: "1.1",
+      previewUrl: "",
+    },
+  ],
+  form1CurriculumAcademicNwe1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.2",
       previewUrl: "",
     },
   ],
@@ -61,12 +70,13 @@ const TECIntialValues = {
     },
   ],
 
-  // Form 3 - Faculty Resources
+  // Form 3 - Infrastructure
   form3InfrastructureType: "Essential",
   form3Infrastructure1: [],
   form3InfrastructureAuxilliary2: [],
   form3Infrastructure3Auto: "",
   form3Infrastructure4: "",
+  form3Infrastructure12: "",
   form3Infrastructure5: [
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
@@ -93,7 +103,7 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
-
+  form3Infrastructure12: "",
   // Form 4 - Financial Resources & Management
   // form4Financial1: "",
   form4Financial2: [{ year1: "", year2: "", year3: "" }],
@@ -114,6 +124,16 @@ const TECIntialValues = {
       fileId: "",
       optionId: "",
       questionId: "4.1.2",
+      previewUrl: "",
+    },
+  ],
+  form4Financial7: [{ year1: "", year2: "", year3: "" }],
+  form4Financial7Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "4.1.2.1",
       previewUrl: "",
     },
   ],
@@ -188,12 +208,33 @@ const TECIntialValues = {
   form8Student1Auto: "",
   form8Student2: [{ year1: "", year2: "", year3: "" }],
   form8Student3: [{ year1: "", year2: "", year3: "" }],
+  form8Student4: [{ year1: "", year2: "", year3: "" }],
+  form8Student5: [{ year1: "", year2: "", year3: "" }],
+
   form8Student4Doc: [
     {
       purpose: "",
       fileId: "",
       optionId: "",
-      questionId: "8.1",
+      questionId: "8.1.1.1",
+      previewUrl: "",
+    },
+  ],
+  form8Student41Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "8.1.2.1",
+      previewUrl: "",
+    },
+  ],
+  form8Student42Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "8.1.2.2",
       previewUrl: "",
     },
   ],
@@ -205,7 +246,7 @@ const TECIntialValues = {
       purpose: "",
       fileId: "",
       optionId: "",
-      questionId: "8.2",
+      questionId: "8.1.1.2",
       previewUrl: "",
     },
   ],
@@ -248,6 +289,7 @@ const TECIntialValues = {
 
   // Form 9 - Research & Innovation Outcomes
   form9External1: [{ year1: "", year2: "", year3: "" }],
+  form9External2: [{ year1: "", year2: "", year3: "" }],
   form9External2Doc: [
     {
       purpose: "",

@@ -149,15 +149,15 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -181,12 +181,17 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form8Student13",
-            ...res?.awardsAndRecognitions?.academicAwardsCount
+            res?.awardsAndRecognitions?.academicAwardsCount
           );
 
           setFieldValue(
             "form8Student14",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          );
+
+          setFieldValue(
+            "form8Student14New",
+            res?.awardsAndRecognitions?.externalAwardsandRecognitions
           );
 
           setFieldValue(
@@ -219,7 +224,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

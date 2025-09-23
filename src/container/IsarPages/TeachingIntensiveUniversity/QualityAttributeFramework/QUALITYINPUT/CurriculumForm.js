@@ -122,21 +122,29 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
-          data?.outcomeBasedCurriculum?.isObeAligned
+          data?.outcomeBasedCurriculum?.form1Curriculum1?.isObeAligned
         );
         setFieldValue(
           "form1Curriculum1Doc",
           data?.outcomeBasedCurriculum?.supportingDocuments[0]
         );
+        //1.1.2
+        setFieldValue(
+          "form1Curriculum1_1_2",
+          data?.outcomeBasedCurriculum?.form1Curriculum1_1_2?.form1Curriculum1_1_2
+        );
+        console.log("data?.stakeholderParticipation?.stakeholderDocuments=====", data?.stakeholderParticipation?.stakeholderDocuments);
 
         // 1.2 Stakeholder Participation
         setFieldValue(
           "form1Curriculum2",
           data?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
-            optionId: item?.optionId,
+            optionId: item,
             documents: item,
           }))
         );
+        console.log("form1Curriculum2=====", form1Curriculum2);
+
 
         // 1.3 Curriculum Flexibility
         setFieldValue(

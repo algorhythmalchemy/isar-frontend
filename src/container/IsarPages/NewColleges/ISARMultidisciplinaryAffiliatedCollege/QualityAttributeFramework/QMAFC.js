@@ -1477,6 +1477,7 @@ const QMAFC = () => {
           id: "1.1",
           nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
           supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
+          certificateCoursesCount: stepValues?.form1CurriculumAcademicNwe1,
         },
         indianKnowledgeSystem: {
           id: "1.2",
@@ -1568,6 +1569,7 @@ const QMAFC = () => {
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
+          upgradedLibraryAvailable: stepValues?.form3Infrastructure12,
         },
         divyangjanFriendlyFacilities: {
           id: "3.3",
@@ -1591,14 +1593,19 @@ const QMAFC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial2[0],
             supportingDocuments: stepValues?.form4Financial32Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
+          },
+          revenueDisciplinary: {
+            id: "4.1.2.1",
+            data: stepValues?.form4Financial7[0],
+            supportingDocuments: stepValues?.form4Financial7Doc,
           },
         },
       };
@@ -1805,7 +1812,10 @@ const QMAFC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
+          studentAdmittedMultiDisciplinary: stepValues?.form8Student4[0],
+          sanctionedMultiDisciplinaryseats: stepValues?.form8Student5[0],
           supportingDocuments: stepValues?.form8Student4Doc,
+          supportingDocuments: stepValues?.form8Student41Doc,
         },
 
         passPercentage: {
@@ -1842,6 +1852,7 @@ const QMAFC = () => {
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External1[0],
+          multiDisciplinaryprojects: stepValues?.form9External2[0],
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchPublications: {

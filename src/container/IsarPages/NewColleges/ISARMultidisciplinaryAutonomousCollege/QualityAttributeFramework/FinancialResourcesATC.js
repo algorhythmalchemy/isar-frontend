@@ -41,8 +41,12 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial22Doc, errorForm4Financial22Doc] = useField(
     "form4Financial22Doc"
   );
-  const [form4Financial25, errorForm4Financial25] = useField("form4Financial25");
-  const [form4Financial26, errorForm4Financial26] = useField("form4Financial26");
+  const [form4Financial25, errorForm4Financial25] =
+    useField("form4Financial25");
+  const [form4Financial26, errorForm4Financial26] =
+    useField("form4Financial26");
+  const [form4Financial27, errorForm4Financial27] =
+    useField("form4Financial27");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -97,6 +101,9 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               { purpose: "", fileId: "", questionId: "4.1.2", previewUrl: "" },
             ]
           );
+          setFieldValue("form4Financial27", [
+            res?.revenueData?.multDisciplinary?.data,
+          ]);
         } else {
           console.error("No data found");
         }
@@ -109,16 +116,23 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
   return (
     <Grid container direction="column" spacing={3}>
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}</Typography>
+              <Typography variant="h6">
+                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+              </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)")}
+                  {t(
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                  )}
                 </Typography>
               </Grid>
 
@@ -126,14 +140,18 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                 <FinancialYearField
                   name={form4Financial22.name}
                   value={form4Financial22.value}
-                  option={["Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc"]}
+                  option={[
+                    "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
+                  ]}
                   label={t("Financial Year")}
                 />
               </Grid>
 
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)")}
+                  {t(
+                    "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                  )}
                 </Typography>
               </Grid>
 
@@ -141,29 +159,40 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                 <FinancialYearField
                   name={form4Financial24.name}
                   value={form4Financial24.value}
-                  option={["Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc."]}
+                  option={[
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
+                  ]}
                   label={t("Financial Year")}
                 />
               </Grid>
 
               <Grid item xs={12}>
                 <Typography variant="h6" sx={{ mt: 2 }}>
-                  {t("4.1.2 Percentage of revenue income through multi-disciplinary programs and researches")}
+                  {t(
+                    "4.1.2 Percentage of revenue income through multi-disciplinary programs and researches"
+                  )}
                 </Typography>
-                <AutoFieldText name={form4Financial25.name} value={form4Financial25.value} />
+                <AutoFieldText
+                  name={form4Financial25.name}
+                  value={form4Financial25.value}
+                />
               </Grid>
 
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("4.1.2.1 Total revenue income through multi-disciplinary programs and researches during last three years")}
+                  {t(
+                    "4.1.2.1 Total revenue income through multi-disciplinary programs and researches during last three years"
+                  )}
                 </Typography>
               </Grid>
 
               <Grid item xs={12}>
                 <FinancialYearField
-                  name={form4Financial26.name}
-                  value={form4Financial26.value}
-                  option={["Total revenue income through multi-disciplinary programs and researches"]}
+                  name={form4Financial27.name}
+                  value={form4Financial27.value}
+                  option={[
+                    "Total revenue income through multi-disciplinary programs and researches",
+                  ]}
                   label={t("Financial Year")}
                 />
               </Grid>
