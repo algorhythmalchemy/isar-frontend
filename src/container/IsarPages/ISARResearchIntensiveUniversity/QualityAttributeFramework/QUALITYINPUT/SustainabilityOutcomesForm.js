@@ -77,7 +77,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
     try {
       const res = await getSustainabilityOutcomes(InstId);
       if (res) {
-        setCountValue(7);
+        setCountValue(4);
 
         onFormLoadComplete();
 

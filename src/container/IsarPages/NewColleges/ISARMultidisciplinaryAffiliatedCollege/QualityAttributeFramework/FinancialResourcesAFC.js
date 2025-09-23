@@ -39,6 +39,10 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial6Doc, errorForm4Financial6Doc] =
     useField("form4Financial6Doc");
 
+  const [form4Financial7, errorForm4Financial7] = useField("form4Financial7");
+  const [form4Financial7Doc, errorForm4Financial7Doc] =
+    useField("form4Financial7Doc");
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -99,6 +103,14 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue("form4Financial5", [
             res?.revenueData?.revenueExpenditure?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+          ]);
+
+          setFieldValue("form4Financial7", [
+            res?.revenueData?.multiDisciplinaryIncome?.data || {
               year1: "",
               year2: "",
               year3: "",
@@ -266,44 +278,53 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
 
               {/* 4.1.2 Expenditure */}
-         
               <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {/* ✅ Added this new label for 4.1.1.2 */}
+                  {t(
+                    "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                {/* ✅ Reused FinancialYearField for 4.1.1.2 */}
                 <FinancialYearField
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities",
                   ]}
                 />
               </Grid>
-  <Grid size={{ xs: 12 }}>
+
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
+                  {/* ✅ Added new label for 4.2.3 */}
                   {t(
-                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
+                    " 4.2.3: Percentage of revenue income through multi-disciplinary programs and researches "
                   )}
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
-
-                   <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
+                  {/* ✅ Added 4.1.2.1 section */}
                   {t(
-                    " 4.2.3: Percentage of revenue  income through multi-disciplinary programs and researches "
+                    "4.1.2.1  Total revenue income through multi-disciplinary programs and researches during last three years "
                   )}
                 </Typography>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                {/* ✅ New FinancialYearField for 4.1.2.1 */}
+                <FinancialYearField
+                  name={form4Financial7.name} // ✅ New field name
+                  value={form4Financial7.value}
+                  option={[
+                    "Total revenue income through multi-disciplinary programs and researches ",
+                  ]}
+                />
+
                 {/* <FormControl
                   component="fieldset"
                   error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
@@ -319,14 +340,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </FormControl> */}
               </Grid>
 
-
-    <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.2.1  Total revenue  income through multi-disciplinary programs and researches during last three years "
-                  )}
-                </Typography>
-                {/* <FormControl
+              {/* <FormControl
                   component="fieldset"
                   error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
                 >
@@ -339,17 +353,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                     <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
                   )}
                 </FormControl> */}
-              </Grid>
 
-              <Grid size={{ xs: 12 }}>
-                <FinancialYearField
-                  name={form4Financial5.name}
-                  value={form4Financial5.value}
-                  option={[
-                    "Total revenue  income through multi disciplinary programs and researches ",
-                  ]}
-                />
-              </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -434,9 +438,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Grid>
           </CardContent>
         </Card>
-
       </Grid>
-      
     </Grid>
   );
 };

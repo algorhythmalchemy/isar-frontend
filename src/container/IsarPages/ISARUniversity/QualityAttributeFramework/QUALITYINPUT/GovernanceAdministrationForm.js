@@ -71,7 +71,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
     try {
       const res = await getGovernanceAdministration(InstId);
       if (res) {
-        setCountValue(7);
+        setCountValue(10);
 
         onFormLoadComplete();
 

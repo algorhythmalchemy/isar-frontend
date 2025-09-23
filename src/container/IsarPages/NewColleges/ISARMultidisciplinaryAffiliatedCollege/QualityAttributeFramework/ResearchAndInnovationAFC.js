@@ -34,6 +34,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
   const { values, setFieldValue } = useFormikContext();
 
   const [form9External1, errorForm9External1] = useField("form9External1");
+  const [form9External2, errorForm9External2] = useField("form9External2");
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
   const [form9External3, errorForm9External3] = useField("form9External3");
@@ -78,6 +79,9 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue("form9External1", [
             res?.externalResearchGrants?.projectsCount,
+          ]);
+          setFieldValue("form9External2", [
+            res?.externalResearchGrants?.multiDisciplinaryprojects,
           ]);
           setFieldValue(
             "form9External2Doc",
@@ -184,7 +188,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
                   option={["Number of projects"]}
                 />
               </Grid>
-   <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "9.1.3 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies "
@@ -193,9 +197,11 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form9External1.name}
-                  value={form9External1.value}
-                  option={["multidisciplinary research projects (INR in Lakhs) "]}
+                  name={form9External2.name}
+                  value={form9External2.value}
+                  option={[
+                    "multidisciplinary research projects (INR in Lakhs) ",
+                  ]}
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
@@ -344,7 +350,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
                     "9.2.2.1 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
                   )}
                 </Typography>
-              
+
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External4.name}
@@ -352,18 +358,18 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
                     placeholder="Enter total books/publications"
                   />
                 </FormControl>
-                  <Typography sx={{ mb: 2 }}>
+                <Typography sx={{ mb: 2 }}>
                   {t(
                     "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years"
                   )}
                 </Typography>
 
-                 <Typography sx={{ mb: 2 }}>
+                <Typography sx={{ mb: 2 }}>
                   {t(
                     "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years"
                   )}
                 </Typography>
-                 <FormControl component="fieldset">
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form9External3.name}
                     value={form9External3.value}

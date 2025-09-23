@@ -38,8 +38,13 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
     useField("form8Student1Auto");
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student4, errorForm8Student4] = useField("form8Student4");
+  const [form8Student5, errorForm8Student5] = useField("form8Student5");
+
   const [form8Student4Doc, errorForm2Student4Doc] =
     useField("form8Student4Doc");
+  const [form8Student41Doc, errorForm2Student41Doc] =
+    useField("form8Student41Doc");
 
   const [form8Student5Auto, errorForm8Student5Auto] =
     useField("form8Student5Auto");
@@ -112,6 +117,18 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               ? [res?.studentEnrollment?.sanctionedSeats]
               : [{ year1: "", year2: "", year3: "" }]
           );
+          setFieldValue(
+            "form8Student4",
+            res?.studentEnrollment?.studentAdmittedMultiDisciplinary != null
+              ? [res?.studentEnrollment?.studentAdmittedMultiDisciplinary]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+          setFieldValue(
+            "form8Student5",
+            res?.studentEnrollment?.sanctionedMultiDisciplinaryseats != null
+              ? [res?.studentEnrollment?.sanctionedMultiDisciplinaryseats]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
 
           setFieldValue(
             "form8Student4Doc",
@@ -119,7 +136,12 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
             ]
           );
-
+          setFieldValue(
+            "form8Student41Doc",
+            res?.studentEnrollment?.supportingDocuments || [
+              { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+            ]
+          );
           setFieldValue(
             "form8Student6",
 
@@ -291,37 +313,37 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               />
             </Box>
 
-                 <Box sx={{ mb: 3 }}>
+            <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.1.2 Percentage of students admitted in the first year of various multidisciplinary programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
             </Box>
-                <Box sx={{ mb: 3 }}>
+            <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.1.2.1  Total number students admitted in the  first year of various programmes year-wise, during the last three years "
                 )}
               </Typography>
               <FinancialYearField
-                name={form8Student3.name}
-                value={form8Student3.value}
+                name={form8Student4.name}
+                value={form8Student4.value}
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
               />
             </Box>
 
-               <Box sx={{ mb: 3 }}>
+            <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.1.2.2  Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years "
                 )}
               </Typography>
               <FinancialYearField
-                name={form8Student3.name}
-                value={form8Student3.value}
+                name={form8Student5.name}
+                value={form8Student5.value}
                 option={[
                   "Number of sanctioned seats in the first year of various multidisciplinary programmes ",
                 ]}

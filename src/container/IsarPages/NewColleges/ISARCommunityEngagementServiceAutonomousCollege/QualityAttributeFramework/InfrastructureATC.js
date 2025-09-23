@@ -189,12 +189,13 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                   details: item.details?.facilitiesDescription,
                   supportingDocuments: item.supportingDocuments[0],
                 };
-              } else if (idx == 8) {
-                return {
-                  number: item.booleanValue?.isAvailable.toString(),
-                  details: item.booleanValue?.details,
-                  supportingDocuments: item.supportingDocuments[0],
-                };
+                // } else if (idx == 8) {
+                //   return {
+                //     number: item.booleanValue?.isAvailable.toString(),
+                //     details: item.booleanValue?.details,
+                //     supportingDocuments: item.supportingDocuments[0],
+                //   };
+                // }
               } else {
                 return {
                   number: item.details?.text,

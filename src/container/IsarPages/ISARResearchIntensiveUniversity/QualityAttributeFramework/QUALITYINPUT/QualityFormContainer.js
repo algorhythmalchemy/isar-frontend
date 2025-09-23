@@ -1409,7 +1409,7 @@ export default function QualityFormContainer() {
           key: "Extended",
           statusKey: "extended_curricular",
           title: t("6. Extended Curricular Engagements"),
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularForm,
           setCount: setExtendedFormCount,
@@ -1418,7 +1418,7 @@ export default function QualityFormContainer() {
           key: "Governance",
           statusKey: "governance_administration",
           title: t("7. Governance & Administration"),
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
           form: GovernanceAdministrationForm,
           setCount: setGovernanceFormCount,
@@ -1432,7 +1432,7 @@ export default function QualityFormContainer() {
           key: "studentOutcomes",
           statusKey: "student_outcomes",
           title: t("8. Student Outcomes"),
-          questions: 10,
+          questions: 3,
           total: studentOutcomesFormCount,
           form: StudentOutcomesForm,
           setCount: setStudentOutcomesFormCount,
@@ -1450,7 +1450,7 @@ export default function QualityFormContainer() {
           key: "Sustainability",
           statusKey: "sustainability_outcomes",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesForm,
           setCount: setSustainabilityFormCount,
@@ -1672,7 +1672,7 @@ export default function QualityFormContainer() {
     try {
       const res = await submitExtendedCurricularEngagements(payload, InstId);
       if (res) {
-        setExtendedFormCount(7);
+        setExtendedFormCount(6);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1703,7 +1703,7 @@ export default function QualityFormContainer() {
     try {
       const res = await submitGovernanceAdministration(payload, InstId);
       if (res) {
-        setGovernanceFormCount(7);
+        setGovernanceFormCount(10);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1737,7 +1737,7 @@ export default function QualityFormContainer() {
     try {
       const res = await submitStudentOutcomes(payload, InstId);
       if (res) {
-        setStudentOutcomesFormCount(10);
+        setStudentOutcomesFormCount(3);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -1799,7 +1799,7 @@ export default function QualityFormContainer() {
     try {
       const res = await submitSustainabilityOutcomes(payload, InstId);
       if (res) {
-        setSustainabilityFormCount(7);
+        setSustainabilityFormCount(4);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -2148,11 +2148,11 @@ export default function QualityFormContainer() {
           },
           revenueExpenditureFundGenerated: {
             id: "4.2.2.1",
-            data: stepValues?.form4Financial4_2_2_1[0],
+            data: stepValues?.form4Financial4_2_2_1?.[0],
           },
           revenueExpenditureTowardsResearch: {
             id: "4.2.3.1",
-            data: stepValues?.form4Financial4_2_3_1[0],
+            data: stepValues?.form4Financial4_2_3_1?.[0],
           },
         },
         financialSustainabilityControls: {
