@@ -62,7 +62,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
     getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
-          setCountValue(4);
+          setCountValue(3);
 
           onFormLoadComplete();
 
