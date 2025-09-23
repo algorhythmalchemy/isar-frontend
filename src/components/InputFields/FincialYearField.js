@@ -24,7 +24,7 @@ import { useTranslation } from "react-i18next";
 export default function FinancialYearField({
   name,
   value,
-  option,
+  option = [],
   label = "Financial Year",
   disabled = false,
   InputMode,
