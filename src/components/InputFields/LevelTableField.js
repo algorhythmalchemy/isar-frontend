@@ -62,6 +62,7 @@ export default function LevelTableField({
                       onChange={(e) =>
                         setFieldValue(fieldName, Number(e.target.value))
                       }
+                      placeholder={`Year ${rowIndex + 1}`}
                       error={hasError}
                       helperText={
                         hasError ? errors[name][rowIndex][key] : undefined
