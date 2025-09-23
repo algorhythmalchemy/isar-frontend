@@ -121,7 +121,7 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
           // 4.1.3 New Metric
           setFieldValue("form4Financial413", [
-            res?.revenueData?.researchExpenditure?.data,
+            res?.revenueData?.revenuePercentExpenditure?.data,
           ]);
 
         } else {
@@ -131,7 +131,7 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
