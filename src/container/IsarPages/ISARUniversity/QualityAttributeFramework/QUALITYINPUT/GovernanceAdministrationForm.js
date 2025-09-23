@@ -202,7 +202,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField

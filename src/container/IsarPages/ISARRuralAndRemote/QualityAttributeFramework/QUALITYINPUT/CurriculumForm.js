@@ -177,16 +177,16 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
           ]
         );
 
-        // // 1.5 Skill Orientation
+        // 1.5 Skill Orientation
         setFieldValue(
           "form1Curriculum5",
           data.skillOrientation?.frameworkDocuments[0]?.optionId || 0
-          // ?.documents.map(
-          //   (item, index) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   })
-          // )
+            ?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         // 1.6 Indian Knowledge System

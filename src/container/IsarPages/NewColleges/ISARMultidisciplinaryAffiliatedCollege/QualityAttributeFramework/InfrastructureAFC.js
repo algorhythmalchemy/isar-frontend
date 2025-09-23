@@ -232,7 +232,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -300,7 +300,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -358,14 +358,14 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </FormControl> */}
 
             <Typography>
-              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+              {t("3.2.2 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)")}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Total expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
@@ -446,14 +446,14 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid>        
             </Grid> */}
-            <Typography>
+            {/* <Typography>
               {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
             </Typography>
             <FinancialYearField
-              name={form3Infrastructure5.name}
-              value={form3Infrastructure5.value}
+              name={form3Infrastructure6.name}
+              value={form3Infrastructure6.value}
               option={[
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
                 "Total revenueexpenditure excluding salary (INR in Lakhs)",
@@ -461,7 +461,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               label={t("Financial Year")}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
-            />
+            /> */}
 
             {/* 3.2.3*/}
             <Typography>
