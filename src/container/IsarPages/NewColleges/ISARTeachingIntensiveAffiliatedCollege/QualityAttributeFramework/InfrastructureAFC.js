@@ -29,6 +29,7 @@ import { getInfrastructure } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
+import YearField from "@/components/InputFields/YearField";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -101,7 +102,17 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
     "form3Infrastructure11Doc"
   );
 
-  const [form3Infrastructure21, errorForm3Infrastructure21] = useField('form3Infrastructure21')
+  const [form3Infrastructure21, errorForm3Infrastructure21] = useField('form3Infrastructure21');
+
+  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
+    "form3Infrastructure2Year1"
+  );
+  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
+    "form3Infrastructure2Year2"
+  );
+  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
+    "form3Infrastructure2Year3"
+  );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
