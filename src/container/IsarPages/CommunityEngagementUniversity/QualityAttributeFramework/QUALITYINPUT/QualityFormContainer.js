@@ -71,7 +71,7 @@ const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
 const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
-    form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
+    form1CurriculumRadioButton1: Yup.boolean().required("Please select Yes or No"),
     // form1Curriculum1Doc: Yup.object().shape({
     //   purpose: Yup.string().when("form1Curriculum1", {
     //     is: true,
@@ -1533,11 +1533,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1565,11 +1564,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1597,11 +1595,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1629,11 +1626,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1661,11 +1657,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1693,11 +1688,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1728,11 +1722,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1760,11 +1753,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1792,11 +1784,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1828,11 +1819,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1884,7 +1874,10 @@ export default function QualityFormContainer() {
           id: "1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           obeAligned: stepValues?.form1Curriculum1,
-          isObeAligned: stepValues?.form1Curriculum1,
+          isObeAligned: stepValues?.form1CurriculumRadioButton1,
+          courses: stepValues?.form1CurriculumRadioButton2,
+          projects: stepValues?.form1CurriculumRadioButton3,
+
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1910,6 +1903,7 @@ export default function QualityFormContainer() {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
+          communityimmersionsCount: stepValues?.form1Curriculum4_3_1,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -1947,6 +1941,7 @@ export default function QualityFormContainer() {
         curriculumRevision: {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
+          revisedCoursesPercentageCount: stepValues?.form1Curriculum1_8_2_1,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
@@ -2623,20 +2618,20 @@ export default function QualityFormContainer() {
     >
       {/* {({ isSubmitting, submitForm }) => { */}
       {({ isSubmitting, submitForm, errors, submitCount }) => {
-        useEffect(() => {
-          // `submitCount` is a number that increments each time submission is attempted.
-          // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
-          // We then check if the `errors` object is not empty.
-          if (submitCount > 0 && Object.keys(errors).length > 0) {
-            console.log("--- FORM VALIDATION FAILED ---");
-            console.log("Current Step:", currentStep);
-            console.log("Validation Errors:", errors);
-            notify({
-              message: "Please fill out all required fields correctly.",
-              variant: "error",
-            });
-          }
-        }, [submitCount]); // This effect runs whenever submitCount changes
+        // useEffect(() => {
+        //   // `submitCount` is a number that increments each time submission is attempted.
+        //   // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
+        //   // We then check if the `errors` object is not empty.
+        //   if (submitCount > 0 && Object.keys(errors).length > 0) {
+        //     console.log("--- FORM VALIDATION FAILED ---");
+        //     console.log("Current Step:", currentStep);
+        //     console.log("Validation Errors:", errors);
+        //     notify({
+        //       message: "Please fill out all required fields correctly.",
+        //       variant: "error",
+        //     });
+        //   }
+        // }, [submitCount]); // This effect runs whenever submitCount changes
 
         const handleConfirmSubmit = () => {
           handleCloseConfirmDialog();
