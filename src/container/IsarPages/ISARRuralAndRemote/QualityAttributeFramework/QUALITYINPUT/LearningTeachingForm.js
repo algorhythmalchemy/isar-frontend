@@ -332,7 +332,7 @@ export default function LearningSectionForm({
                   options={[
                     t("Lectures from local Industry/micro business experts"),
                     t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with local industry and other stakeholders"
+                      "Collaborative workshops/seminars/conferences/Webinars with local industry and other stakeholders"
                     ),
                     t("Educational tour/Field/Industry visit"),
                   ]}

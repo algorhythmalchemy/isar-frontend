@@ -71,17 +71,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
-
           onFormLoadComplete();
-
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
 
           setFieldValue(
             "form8Student12",
@@ -128,7 +118,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form8Student23New",
-            res?.graduateProgression?.studentsGraduated != null
+            res?.graduateProgression?.studentsGraduated1 != null
               ? [res?.graduateProgression?.studentsGraduated1]
               : [{ year1: "", year2: "", year3: "" }]
           );
@@ -147,17 +137,17 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form8Student3",
-            ...res?.awardsAndRecognitions?.academicAwardsCount
+            res?.awardsAndRecognitions?.academicAwardsCount || ""
           );
 
           setFieldValue(
             "form8Student31",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount || ""
           );
 
           setFieldValue(
             "form8Student31New",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount1
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount1 || ""
           );
 
           setFieldValue(
@@ -181,12 +171,6 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 questionId: "8.4",
                 previewUrl: "",
               },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
             ]
           );
         } else {
@@ -198,6 +182,140 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       })
       .finally(() => {});
   };
+  // const fetchStudentOutcomes = () => {
+  //   getAllDataFormNew(InstId, 8)
+  //     .then((res) => {
+  //       if (res) {
+  //         setCountValue(4);
+
+  //         onFormLoadComplete();
+
+  //         // setFieldValue(
+  //         //   "form8Student1",
+  //         //   res?.studentEnrollment?.studentsEnrollmentPercentage
+  //         // );
+  //         // setFieldValue(
+  //         //   "form8Student2",
+  //         //   res?.graduateProgression?.graduateProgressionPercentage
+  //         // );
+
+  //         setFieldValue(
+  //           "form8Student12",
+  //           res?.studentEnrollment?.studentsAdmitted != null
+  //             ? [res?.studentEnrollment?.studentsAdmitted]
+  //             : [{ year1: "", year2: "", year3: "" }]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student13",
+  //           res?.studentEnrollment?.sanctionedSeats != null
+  //             ? [res?.studentEnrollment?.sanctionedSeats]
+  //             : [{ year1: "", year2: "", year3: "" }]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student1Doc",
+  //           res?.studentEnrollment?.supportingDocuments || [
+  //             { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+  //           ]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student21",
+  //           res?.graduateProgression?.progressionData != null
+  //             ? [
+  //                 res?.graduateProgression?.progressionData?.year1,
+  //                 res?.graduateProgression?.progressionData?.year2,
+  //                 res?.graduateProgression?.progressionData?.year3,
+  //               ]
+  //             : [
+  //                 { higherEducation: "", placed: "", entrepreneur: "" },
+  //                 { higherEducation: "", placed: "", entrepreneur: "" },
+  //                 { higherEducation: "", placed: "", entrepreneur: "" },
+  //               ]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student23",
+  //           res?.graduateProgression?.studentsGraduated != null
+  //             ? [res?.graduateProgression?.studentsGraduated]
+  //             : [{ year1: "", year2: "", year3: "" }]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student23New",
+  //           res?.graduateProgression?.studentsGraduated != null
+  //             ? [res?.graduateProgression?.studentsGraduated1]
+  //             : [{ year1: "", year2: "", year3: "" }]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student2Doc",
+  //           res?.graduateProgression?.supportingDocuments || [
+  //             {
+  //               purpose: "",
+  //               fileId: "",
+  //               questionId: "8.2",
+  //               previewUrl: "",
+  //             },
+  //           ]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student3",
+  //           ...(res?.awardsAndRecognitions?.academicAwardsCount || [])
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student31",
+  //           ...(res?.awardsAndRecognitions?.curricularAndSportsAwardsCount ||
+  //             [])
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student31New",
+  //           ...(res?.awardsAndRecognitions?.curricularAndSportsAwardsCount1 ||
+  //             [])
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student3Doc",
+  //           res?.awardsAndRecognitions?.supportingDocuments || [
+  //             {
+  //               purpose: "",
+  //               fileId: "",
+  //               questionId: "8.3",
+  //               previewUrl: "",
+  //             },
+  //           ]
+  //         );
+
+  //         setFieldValue(
+  //           "form8Student4Doc",
+  //           res?.learningExperienceSurvey?.supportingDocuments || [
+  //             {
+  //               purpose: "",
+  //               fileId: "",
+  //               questionId: "8.4",
+  //               previewUrl: "",
+  //             },
+  //             // {
+  //             //   purpose: "",
+  //             //   fileId: "",
+  //             //   questionId: "8.5",
+  //             //   previewUrl: "",
+  //             // },
+  //           ]
+  //         );
+  //       } else {
+  //         console.error("No data found");
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       console.error(err);
+  //     })
+  //     .finally(() => {});
+  // };
 
   return (
     <Grid container direction="column" spacing={3}>

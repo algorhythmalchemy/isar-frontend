@@ -1711,7 +1711,8 @@ const QCEAU = () => {
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           isObeAligned: stepValues?.form1Curriculum1,
           isObeAligned1: stepValues?.form1Curriculum1New1,
-          isObeAligned1: stepValues?.form1Curriculum1New2,
+          isObeAligned2: stepValues?.form1Curriculum1New2,
+          // isObeAligned1: stepValues?.form1Curriculum1New2,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1736,20 +1737,30 @@ const QCEAU = () => {
           id: "1.4",
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
+          communityProjectsCount: stepValues?.form1Curriculum44New,
           totalProgramsCount: stepValues?.form1Curriculum45,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
+
+        // skillOrientation: {
+        //   id: "1.5",
+        //   frameworkDocuments: [
+        //     {
+        //       optionId: stepValues?.form1Curriculum5,
+        //       // ?.map((item) =>
+        //       //   item?.optionId.toString()
+        //       // ),
+        //       // documents: stepValues?.form1Curriculum5?.map(
+        //       //   (item) => item?.documents
+        //       // ),
+        //     },
+        //   ],
+        // },
         skillOrientation: {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5,
-              // ?.map((item) =>
-              //   item?.optionId.toString()
-              // ),
-              // documents: stepValues?.form1Curriculum5?.map(
-              //   (item) => item?.documents
-              // ),
+              optionId: stepValues.form1Curriculum5,
             },
           ],
         },
@@ -1796,6 +1807,12 @@ const QCEAU = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityCommunityEngagementDto: {
+          id: "2.2.3.1",
+          communityEngagementExperienceCount: Number(
+            stepValues?.form2Faculty6New
+          ),
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1805,6 +1822,10 @@ const QCEAU = () => {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+        facultyDevelopmentIsrFdpDto: {
+          id: "2.3.3.1",
+          facultyInIsrFdpCount: Number(stepValues?.form2Faculty9New),
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -1830,21 +1851,22 @@ const QCEAU = () => {
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 8) {
-                return {
-                  facilityId: index + 1,
-                  facilityType: "ESSENTIAL",
-                  details: {
-                    text: "",
-                    capacity: "",
-                    facilitiesDescription: "",
-                  },
-                  booleanValue: {
-                    isAvailable: Boolean(item?.number),
-                    details: item?.details,
-                  },
-                  supportingDocuments: [item?.supportingDocuments],
-                };
+                // } else if (index === 8) {
+                //   return {
+                //     facilityId: index + 1,
+                //     facilityType: "ESSENTIAL",
+                //     details: {
+                //       text: "",
+                //       capacity: "",
+                //       facilitiesDescription: "",
+                //     },
+                //     booleanValue: {
+                //       isAvailable: Boolean(item?.number),
+                //       details: item?.details,
+                //     },
+                //     supportingDocuments: [item?.supportingDocuments],
+                //   };
+                // }
               } else {
                 return {
                   facilityId: index + 1,
@@ -1946,6 +1968,10 @@ const QCEAU = () => {
             id: "4.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          csrFunds: {
+            id: "4.1.3.1",
+            data: stepValues?.form4Financial24New?.[0],
           },
         },
       };
@@ -2281,6 +2307,48 @@ const QCEAU = () => {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
+          initiativesToImproveEnvQuality: {
+            id: "10.1.3",
+            selectedOptionIds: stepValues?.form10Field12New?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field12New?.map(
+              (item) => item?.documents
+            ),
+          },
+          greenLivelihoodOpportunities: {
+            id: "10.1.4",
+            selectedOptionIds: stepValues?.form10Field12New1?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field12New1?.map(
+              (item) => item?.documents
+            ),
+            // --- START: ADDED LINE FOR "ANY OTHER" TEXT ---
+            otherDetails: stepValues?.greenLivelihoodOtherDetails || "",
+            // --- END: ADDED LINE ---
+          },
+          economicBenefitsToCommunity: {
+            id: "10.1.5",
+            selectedOptionIds: stepValues?.form10Field12New3?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field12New3?.map(
+              (item) => item?.documents
+            ),
+            // --- START: ADDED LINE FOR "ANY OTHER" TEXT ---
+            otherDetails: stepValues?.economicBenefitsOtherDetails || "",
+            // --- END: ADDED LINE ---
+          },
+          localPolicyInfluence: {
+            id: "10.1.6",
+            selectedOptionIds: stepValues?.form10Field12New4?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field12New4?.map(
+              (item) => item?.documents
+            ),
+          },
         },
         waterAndWasteManagement: {
           id: "10.2",

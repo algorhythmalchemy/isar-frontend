@@ -8,6 +8,7 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -32,7 +33,11 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-   { id:3, label: "Flexible Learning Spaces  for multidisciplinary and  Interdisci plinary studies and Collaboration Hubs " },
+  {
+    id: 3,
+    label:
+      "Flexible Learning Spaces  for multidisciplinary and  Interdisci plinary studies and Collaboration Hubs ",
+  },
   { id: 4, label: "Hostel" },
   { id: 5, label: "Canteen" },
   { id: 6, label: "Sports 	facilities" },
@@ -99,6 +104,9 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form3Infrastructure11Doc, errorForm3Infrastructure11Doc] = useField(
     "form3Infrastructure11Doc"
+  );
+  const [form3Infrastructure12, errorForm3Infrastructure12] = useField(
+    "form3Infrastructure12"
   );
 
   const handleAdd = (fieldName, Id) => {
@@ -441,26 +449,29 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
             </Grid> */}
             <Typography>
-  {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
-</Typography>
-<FinancialYearField
-  name={form3Infrastructure5.name}
-  value={form3Infrastructure5.value}
-  option={[
-    "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
-    "Total revenueexpenditure excluding salary (INR in Lakhs)",
-  ]}
-  label={t("Financial Year")}
-  InputMode="decimal"
-  Pattern="[0-9]*[.,]?[0-9]*"
-/>
+              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+            </Typography>
+            <FinancialYearField
+              name={form3Infrastructure5.name}
+              value={form3Infrastructure5.value}
+              option={[
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+              ]}
+              label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
+            />
 
-{/* 3.2.3*/}
-<Typography>
-  3.2.3 Whether upgraded Libraries with specific resources are there to
-  promote Multidisciplinary learning ?
-</Typography>
-
+            {/* 3.2.3*/}
+            <Typography>
+              3.2.3 Whether upgraded Libraries with specific resources are there
+              to promote Multidisciplinary learning ?
+            </Typography>
+            <YesNoField
+              name={form3Infrastructure12.name}
+              value={form3Infrastructure12.value}
+            />
           </CardContent>
         </Card>
       </Grid>
@@ -495,10 +506,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-                t(
-                  "Multidisciplinary research centers/facilities"
-                ),
-                
+                t("Multidisciplinary research centers/facilities"),
               ]}
             />
           </CardContent>

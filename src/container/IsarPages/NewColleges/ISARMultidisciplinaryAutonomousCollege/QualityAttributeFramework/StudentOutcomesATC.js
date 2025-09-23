@@ -32,6 +32,8 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form8Student1, errorForm8Student1] = useField("form8Student1");
   const [form8Student12, errorForm8Student12] = useField("form8Student12");
+  const [form8Student14, errorForm8Student14] = useField("form8Student14");
+  const [form8Student15, errorForm8Student15] = useField("form8Student15");
   const [form8Student13, errorForm8Student13] = useField("form8Student13");
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
@@ -86,6 +88,28 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             "form8Student13",
             res?.studentEnrollment?.sanctionedSeats != null
               ? [res?.studentEnrollment?.sanctionedSeats]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student14",
+            res?.studentEnrollment
+              ?.studentsAdmittedMultidisciplinaryProgrammes != null
+              ? [
+                  res?.studentEnrollment
+                    ?.studentsAdmittedMultidisciplinaryProgrammes,
+                ]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student15",
+            res?.studentEnrollment
+              ?.sanctionedSeatsMultidisciplinaryProgrammes != null
+              ? [
+                  res?.studentEnrollment
+                    ?.sanctionedSeatsMultidisciplinaryProgrammes,
+                ]
               : [{ year1: "", year2: "", year3: "" }]
           );
 
@@ -204,7 +228,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
               )}
             </Typography>
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -216,7 +240,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -232,7 +256,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -240,6 +264,69 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 value={form8Student13.value}
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
+                ]}
+                label={t("Academic Year")}
+              />
+            </Box>
+
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "8.1.2 Percentage of students admitted in the first year of various multidisciplinary programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
+              {/* <HelpTooltip
+                title={
+                  <ul>
+                    {[
+                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                    ].map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              /> */}
+            </Box>
+            <Typography gutterBottom>
+              {t(
+                "8.1.2.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+              )}
+            </Typography>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
+              <AutoFieldText
+                name={form8Student1.name}
+                value={form8Student1.value}
+              />
+            </FormControl> */}
+            <Box sx={{ mb: 3 }}>
+              <FinancialYearField
+                name={form8Student14.name}
+                value={form8Student14.value}
+                option={[
+                  "Number of students admitted in the first year of various",
+                ]}
+                label={t("Academic Year")}
+              />
+            </Box>
+
+            <Typography gutterBottom>
+              {t(
+                "8.1.2.2 Total number of sanctioned seats in the first year of various multidisciplinary programmes year-wise, during the last three years"
+              )}
+            </Typography>
+            {/* <FormControl fullWidth sx={{ mb: 3 }}>
+              <AutoFieldText
+                name={form8Student1.name}
+                value={form8Student1.value}
+              />
+            </FormControl> */}
+            <Box sx={{ mb: 3 }}>
+              <FinancialYearField
+                name={form8Student15.name}
+                value={form8Student15.value}
+                option={[
+                  "Number of sanctioned seats in the first year of various multidisciplinary programmes",
                 ]}
                 label={t("Academic Year")}
               />

@@ -38,8 +38,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
-  // const [form1Curriculum12, errorForm1Curriculum12] =
-  //   useField("form1Curriculum12");
+
+  const [form1Curriculum1_2, errorForm1Curriculum1_2] =
+    useField("form1Curriculum1_2");
+
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
@@ -115,13 +117,16 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
       const data = await getCurriculum(InstId);
       if (data) {
         setCountValue(8);
-
         onFormLoadComplete();
 
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
           data?.outcomeBasedCurriculum?.isObeAligned
+        );
+        setFieldValue(
+          "form1Curriculum1_2",
+          data?.outcomeBasedCurriculum?.isResearchFocused
         );
         setFieldValue(
           "form1Curriculum1Doc",
@@ -284,18 +289,22 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
             <FormControl
               component="fieldset"
               error={Boolean(
-                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+                errorForm1Curriculum1_2.touched && errorForm1Curriculum1_2.error
               )}
             >
               <YesNoField
-                name={form1Curriculum1.name}
-                value={form1Curriculum1.value}
+                name={form1Curriculum1_2.name}
+                value={form1Curriculum1_2.value}
               />
-              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
-                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
-              )}
+              {errorForm1Curriculum1_2.touched &&
+                errorForm1Curriculum1_2.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum1_2.error}
+                  </FormHelperText>
+                )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+
+            {/* {form1Curriculum1?.value == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -324,7 +333,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                 />
               </Box>
-            )}
+            )} */}
           </CardContent>
         </Card>
       </Grid>

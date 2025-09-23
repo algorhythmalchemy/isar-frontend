@@ -76,12 +76,7 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .then((res) => {
         if (res) {
           setCountValue(1);
-
           onFormLoadComplete();
-
-          // 4.1 Ratio of Capital Income Vs Capital Expenditure
-
-          // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
           // 4.2.1 Revenue Income
           setFieldValue("form4Financial22", [
             res?.revenueData?.revenueIncome?.data,
@@ -113,6 +108,13 @@ const FinancialResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+          if (res?.revenueData?.csrFunds?.data) {
+            setFieldValue("form4Financial24New", [
+              res.revenueData.csrFunds.data,
+            ]);
+          } else {
+            setFieldValue("form4Financial24New", [{ year: "", value: "" }]);
+          }
         } else {
           console.error("No data found");
         }

@@ -87,7 +87,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
     try {
       const res = await getExtendedCurricularEngagements(InstId);
       if (res) {
-        setCountValue(7);
+        setCountValue(6);
 
         onFormLoadComplete();
 
@@ -101,11 +101,11 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.domainRelatedEngagements?.supportingDocuments === null
             ? []
             : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         setFieldValue(
@@ -113,9 +113,9 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.culturalEngagements?.supportingDocuments === null
             ? []
             : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+              optionId: item?.optionId,
+              documents: item,
+            }))
         );
 
         setFieldValue(
@@ -123,9 +123,9 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.mentalWellbeing?.supportingDocuments === null
             ? []
             : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+              optionId: item?.optionId,
+              documents: item,
+            }))
         );
 
         setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -160,11 +160,11 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.communityAndHealth?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         // other‑details field
@@ -178,11 +178,11 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.communityAndHealth?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         setFieldValue(
@@ -190,11 +190,11 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
       }
     } catch (err) {

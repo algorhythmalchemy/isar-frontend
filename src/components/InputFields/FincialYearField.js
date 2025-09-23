@@ -35,8 +35,6 @@ export default function FinancialYearField({
 
   // Determine which keys to use for the 3 columns
   const getKeys = () => {
-    console.log("value", value);
-
     if (
       typeof value === "undefined" ||
       !value ||

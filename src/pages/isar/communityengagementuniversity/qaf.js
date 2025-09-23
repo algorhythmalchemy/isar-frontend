@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import QAFRI from "@/container/IsarPages/ISARResearchIntensiveUniversity/QualityAttributeFramework/QAFRI";
+import QAFCEU from "@/container/IsarPages/CommunityEngagementUniversity/QualityAttributeFramework";
 
 export default function QAFCEUniversity() {
   return (
@@ -24,7 +24,7 @@ export default function QAFCEUniversity() {
           content="NAAC QAF Community Engagement University"
         />
       </Head>
-      <QAFRI />
+      <QAFCEU />
     </Box>
   );
 }

@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import QAFRARU from "@/container/IsarPages/ISARRuralAndRemote/QualityAttributeFramework";
+import QAFRARU from "@/container/IsarPages/ISARRuralAndRemote/QualityAttributeFramework/QAFRAR";
 
 export default function QAFRARUniversity() {
   return (

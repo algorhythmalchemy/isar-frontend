@@ -131,6 +131,11 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               ?.totalFacultyTeachingExperienceYears ?? ""
           );
           setFieldValue(
+            "form2Faculty6New",
+            res?.facultyQualityCommunityEngagementDto
+              ?.communityEngagementExperienceCount ?? ""
+          );
+          setFieldValue(
             "form2Faculty7Doc",
             res?.facultyQualityExperienceDto?.supportingDocuments || [
               {
@@ -176,6 +181,11 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.facultyDevelopmentTrainingDto
               ?.facultySponsoredForTrainingCount ?? ""
           );
+          setFieldValue(
+            "form2Faculty9New",
+            res?.facultyDevelopmentIsrFdpDto?.facultyInIsrFdpCount ?? ""
+          );
+
           setFieldValue(
             "form2Faculty13Doc",
             res?.facultyDevelopmentTrainingDto?.supportingDocuments || [

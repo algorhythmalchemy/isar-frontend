@@ -219,14 +219,14 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 10 items Essential form.")
-      .of(
-        Yup.object().shape({
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(10, "You must add exactly 10 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     // form3InfrastructureAuxilliary: Yup.array()
     //   .length(9, "You must add exactly 9 items in Auxilliary form.")
     //   .of(
@@ -1702,13 +1702,19 @@ const QMAATC = () => {
   // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
+    console.log("stepValues", stepValues);
+
     if (collegATCCurrentStep == 0) {
+      console.log("stepValues", stepValues);
+
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           isObeAligned: stepValues?.form1Curriculum1,
+          NoOfPrograms: stepValues?.form1Curriculum21,
+          TotalNoOfProg: stepValues?.form1Curriculum22,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1774,6 +1780,8 @@ const QMAATC = () => {
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
+      console.log("form1PayLoad", form1PayLoad);
+
       submitCurriculumForm1(form1PayLoad);
     } else if (collegATCCurrentStep == 1) {
       // Faculty Resources Form
@@ -1792,6 +1800,11 @@ const QMAATC = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityTeacherInvolveDto: {
+          id: "2.2.3.1",
+          totalFacultyTeachingMoreYears: Number(stepValues?.form2Faculty15),
+          supportingDocuments: stepValues?.form2Faculty15Doc,
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1801,6 +1814,11 @@ const QMAATC = () => {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+        facultyQualityFdpRelatedDto: {
+          id: "2.3.3.1",
+          NoOfFacultyMembersAttendedFDP: Number(stepValues?.form2Faculty17),
+          supportingDocuments: stepValues?.form2Faculty17Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -1942,6 +1960,11 @@ const QMAATC = () => {
             id: "4.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          multDisciplinary: {
+            id: "4.1.2.1 ",
+            data: stepValues?.form4Financial27[0],
+            // supportingDocuments: stepValues?.form4Financial22Doc,
           },
         },
       };
@@ -2176,6 +2199,10 @@ const QMAATC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          studentsAdmittedMultidisciplinaryProgrammes:
+            stepValues?.form8Student14[0],
+          sanctionedSeatsMultidisciplinaryProgrammes:
+            stepValues?.form8Student15[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2207,12 +2234,16 @@ const QMAATC = () => {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          externallyfunded: stepValues?.form9External17[0],
+          grantsReceivedFromGov: stepValues?.form9External18[0],
+          externallyfundedMultidisciplinary: stepValues?.form9External19[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
+          TotalNoPublisher: stepValues?.form9External22,
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -2245,20 +2276,20 @@ const QMAATC = () => {
         (key) => checkQAFStatus[key] === true
       );
 
-      if (!allPreviousFormsSubmitted) {
-        // If not all forms are submitted, show a notification and stop.
-        notify({
-          message:
-            "Please complete and save all previous sections before submitting the final form.",
-          variant: "warning",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        setSubmitting(false); // Stop the form's submitting state
-        return; // Exit the function
-      }
+      // if (!allPreviousFormsSubmitted) {
+      //   // If not all forms are submitted, show a notification and stop.
+      //   notify({
+      //     message:
+      //       "Please complete and save all previous sections before submitting the final form.",
+      //     variant: "warning",
+      //     anchorOrigin: {
+      //       vertical: "top",
+      //       horizontal: "right",
+      //     },
+      //   });
+      //   setSubmitting(false); // Stop the form's submitting state
+      //   return; // Exit the function
+      // }
 
       const form10Payload = {
         communityActivities: {
@@ -2381,8 +2412,11 @@ const QMAATC = () => {
         initialValues={{
           ...TECIntialValues,
         }}
-        validationSchema={stepSchemas[collegATCCurrentStep]}
+        // validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
+        // onSubmit={(values) => {
+        //   console.log(" Final Payload ---->", values);
+        // }}
         enableReinitialize
       >
         {({ isSubmitting, submitForm }) => {

@@ -33,7 +33,11 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
-  { id: 3, label: "Flexible Learning Spaces for multidisciplinary and Interdisciplinary studies and Collaboration Hubs" },
+  {
+    id: 3,
+    label:
+      "Flexible Learning Spaces for multidisciplinary and Interdisciplinary studies and Collaboration Hubs",
+  },
   { id: 4, label: "Smart classrooms" },
   { id: 5, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
   { id: 6, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
@@ -180,13 +184,13 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
           const essentials = res?.physicalInfrastructure?.facilities
             .filter((item) => item.facilityType === "ESSENTIAL")
             .map((item, idx) => {
-              if (idx == 4 || idx == 5) {
+              if (item.facilityId === 5) {
                 return {
                   number: item.details?.capacity,
                   details: item.details?.facilitiesDescription,
                   supportingDocuments: item.supportingDocuments[0],
                 };
-              } else if (idx == 9) {
+              } else if (item.facilityId === 10) {
                 return {
                   number: item.booleanValue?.isAvailable.toString(),
                   details: item.booleanValue?.details,
@@ -277,13 +281,20 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
     <Grid container direction="column" spacing={3}>
       {/* 3.1 Physical Infrastructure */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.1 Physical Infrastructure")}</Typography>
+              <Typography variant="h6">
+                {t("3.1 Physical Infrastructure")}
+              </Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t("The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)")}
+              {t(
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+              )}
             </Typography>
             <Box
               sx={{
@@ -357,42 +368,63 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.2 Learning Resources")}</Typography>
-              <HelpTooltip title={t("Expenditure on purchase of Newspapers and Magazines to be excluded ")} />
+              <Typography variant="h6">
+                {t("3.2 Learning Resources")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Expenditure on purchase of Newspapers and Magazines to be excluded "
+                )}
+              />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              {t("Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)")}
+              {t(
+                "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+              )}
             </Typography>
 
             <Typography sx={{ mt: 2 }}>
-              {t("3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)")}
+              {t(
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure21.name}
               value={form3Infrastructure21.value}
-              option={["Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"]}
+              option={[
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)",
+              ]}
               label={t("Financial Year")}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Typography>
-              {t("3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)")}
+              {t(
+                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure22.name}
               value={form3Infrastructure22.value}
-              option={["Total Revenue expenditure excluding salary (INR in Lakhs)"]}
+              option={[
+                "Total Revenue expenditure excluding salary (INR in Lakhs)",
+              ]}
               label={t("Financial Year")}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Typography sx={{ mt: 2 }}>
-              {t("3.2.3 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning ?")}
+              {t(
+                "3.2.3 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning ?"
+              )}
             </Typography>
             <FormControl component="fieldset">
-              <YesNoField name={form3Infrastructure23.name} value={form3Infrastructure23.value} />
+              <YesNoField
+                name={form3Infrastructure23.name}
+                value={form3Infrastructure23.value}
+              />
             </FormControl>
           </CardContent>
         </Card>
@@ -403,10 +435,14 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.3 Research Resources")}</Typography>
+              <Typography variant="h6">
+                {t("3.3 Research Resources")}
+              </Typography>
             </Box>
             <Typography gutterBottom>
-              {t("Research resources available at the institution during the last three years")}
+              {t(
+                "Research resources available at the institution during the last three years"
+              )}
             </Typography>
             <MultiSelectCheckboxField
               QuestionId="3.3"
@@ -434,36 +470,59 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip title={t("Computers/lap tops provided to HEI through government/ corporate scheme for student usage to be considered")} />
+              <HelpTooltip
+                title={t(
+                  "Computers/lap tops provided to HEI through government/ corporate scheme for student usage to be considered"
+                )}
+              />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              {t("The IT infrastructure facilities available in the institution viz:")}
+              {t(
+                "The IT infrastructure facilities available in the institution viz:"
+              )}
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid item>
                 <Typography>
-                  {t("3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year")}
+                  {t(
+                    "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form3Infrastructure4.name} value={form3Infrastructure4.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form3Infrastructure4.name}
+                    value={form3Infrastructure4.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
               <Grid item>
                 <Typography sx={{ mt: 2 }}>
-                  {t("3.4.2 Student-Computer ratio for the latest completed academic year")}
+                  {t(
+                    "3.4.2 Student-Computer ratio for the latest completed academic year"
+                  )}
                 </Typography>
               </Grid>
               <Grid item>
                 <Typography>
-                  {t("3.4.3 Number of desktops/laptops available for student’s usage")}
+                  {t(
+                    "3.4.3 Number of desktops/laptops available for student’s usage"
+                  )}
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  error={Boolean(errorForm3Infrastructure42.touched && errorForm3Infrastructure42.error)}
+                  error={Boolean(
+                    errorForm3Infrastructure42.touched &&
+                      errorForm3Infrastructure42.error
+                  )}
                 >
-                  <InputTextField name={form3Infrastructure42.name} value={form3Infrastructure42.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form3Infrastructure42.name}
+                    value={form3Infrastructure42.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
             </Grid>
@@ -476,21 +535,33 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.5 Divyangjan-friendly Facilities")}</Typography>
+              <Typography variant="h6">
+                {t("3.5 Divyangjan-friendly Facilities")}
+              </Typography>
             </Box>
             <Typography gutterBottom>
-              {t("The institution has Divyangjan-friendly, barrier- free environment facilities like")}
+              {t(
+                "The institution has Divyangjan-friendly, barrier- free environment facilities like"
+              )}
             </Typography>
             <MultiSelectCheckboxField
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                t("Built environment with ramps/lifts and other facilities for easy access to classrooms."),
+                t(
+                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
+                ),
                 t("Divyangjan-friendly washrooms"),
-                t("Signage including tactile path, lights, display boards and sign posts"),
-                t("Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"),
+                t(
+                  "Signage including tactile path, lights, display boards and sign posts"
+                ),
+                t(
+                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                ),
                 t("website, screen-reading software, mechanized equipment"),
-                t("Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."),
+                t(
+                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                ),
               ]}
             />
           </CardContent>

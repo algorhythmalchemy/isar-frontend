@@ -14,6 +14,8 @@ const TECIntialValues = {
   form1Curriculum3: [],
   form1Curriculum41: "",
   form1Curriculum42: "",
+  form1Curriculum21: "",
+  form1Curriculum22: "",
   form1Curriculum43: "",
   form1Curriculum44: "",
   form1Curriculum45: "",
@@ -68,6 +70,26 @@ const TECIntialValues = {
   ],
   form2Faculty5: "",
   form2Faculty6: "",
+  form2Faculty15: "",
+  form2Faculty15Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.2.3.1",
+      previewUrl: "",
+    },
+  ],
+  form2Faculty17: "",
+  form2Faculty17Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.3.3.1",
+      previewUrl: "",
+    },
+  ],
   form2Faculty7Doc: [
     {
       purpose: "",
@@ -191,6 +213,7 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
+  form4Financial27: [{ year1: "", year2: "", year3: "" }],
   // form4Financial3: [],
 
   // Form 5 - Learning & Teaching
@@ -285,6 +308,8 @@ const TECIntialValues = {
   form8Student1: "",
   form8Student12: [{ year1: "", year2: "", year3: "" }],
   form8Student13: [{ year1: "", year2: "", year3: "" }],
+  form8Student14: [{ year1: "", year2: "", year3: "" }],
+  form8Student15: [{ year1: "", year2: "", year3: "" }],
   form8Student1Doc: [
     {
       purpose: "",
@@ -343,6 +368,9 @@ const TECIntialValues = {
   form9External12: [{ year1: "", year2: "", year3: "" }],
   // form9External13: "",
   form9External14: [{ year1: "", year2: "", year3: "" }],
+  form9External17: [{ year1: "", year2: "", year3: "" }],
+  form9External18: [{ year1: "", year2: "", year3: "" }],
+  form9External19: [{ year1: "", year2: "", year3: "" }],
   form9External1Doc: [
     {
       purpose: "",
@@ -354,6 +382,7 @@ const TECIntialValues = {
   ],
   form9External2: "",
   form9External21: "",
+  form9External22: "",
   form9External2Doc: [
     {
       purpose: "",
