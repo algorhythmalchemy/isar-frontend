@@ -220,7 +220,7 @@ const InfrastructureTEC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -286,7 +286,7 @@ const InfrastructureTEC = ({ setCountValue }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>

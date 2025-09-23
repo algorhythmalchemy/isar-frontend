@@ -107,3 +107,12 @@ export const section3 = [
 export const section3SD = [
   "List of all full-time teachers department-wise during the last three years (without repeat count) as certified by the Registrar.",
 ];
+// Section 4 Help Texts
+export const section4 = [
+  "“Without repeat count” means one course to be counted only once during last three years.",
+  "Electives are not to be considered",
+];
+export const section4SD = [
+  "List of courses with course code under each programme (without repeat count) as certified by the competent authority.",
+  "Consolidated mark list of any one student for each of the programmes offered indicating the list of courses.",
+];

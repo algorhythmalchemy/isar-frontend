@@ -142,7 +142,7 @@ const ExtendedProfileATC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   useEffect(() => {
@@ -233,7 +233,7 @@ const ExtendedProfileATC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   const handleBack = () => {
@@ -319,7 +319,7 @@ const ExtendedProfileATC = () => {
                         ? t(formik.errors[field])
                         : ""
                     }
-                    // helperText={formik.touched[field] && formik.errors[field]}
+                  // helperText={formik.touched[field] && formik.errors[field]}
                   />
                 </Grid>
               ))}
@@ -452,7 +452,7 @@ const ExtendedProfileATC = () => {
                   // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
-                    formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
                       : ""
                   }
@@ -479,6 +479,7 @@ const ExtendedProfileATC = () => {
 
           {/* Section 4 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
+
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
                 "4. Number of courses (without repeat count) across all the programmes during the last three years."
@@ -513,7 +514,7 @@ const ExtendedProfileATC = () => {
                   // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
-                    formik.errors.numberOfCoursesWithoutRepeatCount
+                      formik.errors.numberOfCoursesWithoutRepeatCount
                       ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
                       : ""
                   }

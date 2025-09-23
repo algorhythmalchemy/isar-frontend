@@ -204,15 +204,11 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           // 1.5 Skill Orientation
+
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
-              (item, index) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
+            res?.skillOrientation?.frameworkDocuments?.[0]?.optionId || ""
+          )
 
           // 1.6 Indian Knowledge System
           setFieldValue(
@@ -255,7 +251,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -277,7 +273,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               />
             </Box>
-            <Typography gutterBottom>
+            {/* <Typography gutterBottom>
               {t(
                 "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
@@ -298,7 +294,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     {errorForm1Curriculum11.error}
                   </FormHelperText>
                 )}
-            </FormControl>
+            </FormControl> */}
 
             <Typography gutterBottom>
               {t(
@@ -345,12 +341,39 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Box>
             )} */}
+            {/* <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("1.1.2 Assessment Mapping")}
+              </Typography>
+            </Box> */}
+            <Typography gutterBottom>
+              {t(
+                "1.1.2 Does the Curriculum framework have provision for Assessment mapping with learning outcomes?"
+              )}
+            </Typography>
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum12.touched && errorForm1Curriculum12.error
+              )}
+            >
+              <YesNoField
+                name={form1Curriculum1New2.name}
+                value={form1Curriculum1New2.value}
+              />
+              {errorForm1Curriculum12.touched &&
+                errorForm1Curriculum12.error && (
+                  <FormHelperText>
+                    {errorForm1Curriculum12.error}
+                  </FormHelperText>
+                )}
+            </FormControl>
           </CardContent>
         </Card>
       </Grid>
 
       {/* 1.1.2 Assessment Mapping */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -385,7 +408,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             </FormControl>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
 
       {/* 1.2 Stakeholder Participation */}
       <Grid size={{ xs: 12 }}>

@@ -33,6 +33,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form8Student1, errorForm8Student1] = useField("form8Student1");
   const [form8Student12, errorForm8Student12] = useField("form8Student12");
   const [form8Student13, errorForm8Student13] = useField("form8Student13");
+  const [form8Student14, errorForm8Student14] = useField("form8Student14");
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
 
@@ -94,6 +95,13 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
         );
 
         setFieldValue(
+          "form8Student14",
+          res?.studentEnrollment?.sanctionedSeats != null
+            ? [res?.studentEnrollment?.sanctionedSeats]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
           "form8Student1Doc",
           res?.studentEnrollment?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
@@ -104,15 +112,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
             : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
         );
 
         setFieldValue(
@@ -253,8 +261,8 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
               )}
             </Typography>
             <FinancialYearField
-              name={form8Student13.name}
-              value={form8Student13.value}
+              name={form8Student14.name}
+              value={form8Student14.value}
               option={[
                 "Number of sanctioned seats in the first year of various programmes",
               ]}

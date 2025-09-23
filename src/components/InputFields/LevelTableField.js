@@ -21,6 +21,14 @@ export default function LevelTableField({
   disabled = false,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
+  console.log("name===", name);
+  console.log("value====", value);
+  console.log("fieldKeys===", fieldKeys);
+  console.log("colLabels====", colLabels);
+
+
+
+
 
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
@@ -47,7 +55,7 @@ export default function LevelTableField({
                 const fieldName = `${name}[${rowIndex}].${key}`;
                 const hasError = Boolean(
                   touched?.[name]?.[rowIndex]?.[key] &&
-                    errors?.[name]?.[rowIndex]?.[key]
+                  errors?.[name]?.[rowIndex]?.[key]
                 );
                 return (
                   <TableCell key={key}>

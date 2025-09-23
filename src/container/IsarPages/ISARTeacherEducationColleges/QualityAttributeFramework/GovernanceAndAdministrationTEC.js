@@ -131,7 +131,7 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -193,7 +193,8 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
                     "Delegation of administrative and financial powers",
                     "Delegation of academic powers",
                     "Adaptive/ distributed Leadership",
-                    "Effective feedback system Inclusion and diversity in leadership (e.g.gender/cadre)",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g.gender/cadre)",
                   ]}
                 />
               </Grid>
@@ -308,12 +309,12 @@ function GovernanceAndAdministrationTEC({ setCountValue }) {
                   value={form7Field5.value}
                   otherDetailsName="form7Field5OtherDetails"
                   options={[
-                    "Complaints committee",
-                    "Anti Ragging Cell",
-                    "Grievance redressal Cell",
-                    "Access to e-Samadhan portal",
-                    "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
-                    "Specify if, there is any other Cell",
+                    t("Complaints committee"),
+                    t("Anti Ragging Cell"),
+                    t("Grievance redressal Cell"),
+                    t("Access to e-Samadhan portal"),
+                    t("Equal Opportunity like SC/ST, OBC/Minority cells etc."),
+                    t("Specify if, there is any other Cell"),
                   ]}
                 />
               </Grid>
