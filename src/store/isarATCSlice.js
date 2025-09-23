@@ -246,6 +246,14 @@ const initialState = {
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
     ],
+    form6Field8sports: [
+      // Row for Year 1
+      { interCollegiate: "", state: "", regional: "", national: "" },
+      // Row for Year 2
+      { interCollegiate: "", state: "", regional: "", national: "" },
+      // Row for Year 3
+      { interCollegiate: "", state: "", regional: "", national: "" },
+    ],
     form6Field9Doc: [
       {
         purpose: "",

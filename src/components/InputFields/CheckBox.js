@@ -378,6 +378,66 @@ function MultiSelectCheckboxField({
                   />
                 )}
 
+                {purpose === "Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+                {purpose === "Any other, please specify (Social awareness and impact level to be added)" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+                {purpose === "Any other employability-related initiatives" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
+
+
+
                 {purpose ===
                   "Any other, please specify (For eg: Self-assessment, Peer Assessment,Assessment of Vocational Skills)" && (
                     <TextField

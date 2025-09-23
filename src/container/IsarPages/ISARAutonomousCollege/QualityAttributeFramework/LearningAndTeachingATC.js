@@ -181,7 +181,7 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -342,7 +342,8 @@ const LearningAndTeachingATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
-                    t("Any other, please specify"),
+                    "Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills"
+
                   ]}
                 />
               </Grid>
