@@ -350,7 +350,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 <Grid item xs={12}>
                   <Typography variant="body1" gutterBottom>
                     {t(
-                      "10.1.6 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability"
+                      "10.1.6 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability Planning?"
                     )}
                   </Typography>
                   <MultiSelectCheckboxField
