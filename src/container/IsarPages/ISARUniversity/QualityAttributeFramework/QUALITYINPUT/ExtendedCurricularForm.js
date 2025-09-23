@@ -26,6 +26,9 @@ import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIService
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 
 function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -101,11 +104,11 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.domainRelatedEngagements?.supportingDocuments === null
             ? []
             : res?.domainRelatedEngagements?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
         );
 
         setFieldValue(
@@ -113,9 +116,9 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.culturalEngagements?.supportingDocuments === null
             ? []
             : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
         );
 
         setFieldValue(
@@ -123,9 +126,9 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.mentalWellbeing?.supportingDocuments === null
             ? []
             : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
         );
 
         setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -160,11 +163,11 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.communityAndHealth?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
         );
 
         // other‑details field
@@ -178,23 +181,28 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
           res?.communityAndHealth?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
         );
+
+        // setFieldValue(
+        //   "form6Field12",
+        //   res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
+        //     ? []
+        //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+        //         (item) => ({
+        //           optionId: item?.optionId,
+        //           documents: item,
+        //         })
+        //       )
+        // );
 
         setFieldValue(
           "form6Field12",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-            ? []
-            : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+          res?.communityAndHealth?.villageAdopted?.adopted
         );
       }
     } catch (err) {
@@ -234,9 +242,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -274,9 +280,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -504,9 +508,9 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
                     t("Level"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
+                    "State (2024-25)",
+                    "Regional (2023-2024)",
+                    "National (2022-2023)",
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
@@ -630,7 +634,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    "Any other to be specified (Social awareness and impact level to be added)",
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -654,15 +658,30 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  {t("6.6.3 Adoption of villages (such as UBA)")}
                 </Typography>
 
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={[t("Adoption of villages (such as UBA)")]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>

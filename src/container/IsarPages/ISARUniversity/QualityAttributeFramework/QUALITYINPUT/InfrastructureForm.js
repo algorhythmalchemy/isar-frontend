@@ -6,17 +6,11 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -24,9 +18,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import YearField from "@/components/InputFields/YearField";
-
 import { getInfrastructure } from "../../ISARUniversityAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -84,7 +76,6 @@ const table2 = [
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
-  // { id: 20, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
 export default function InfrastructureForm({
@@ -92,69 +83,29 @@ export default function InfrastructureForm({
   onFormLoadComplete,
 }) {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-    "form3InfrastructureType"
+  const [form3InfrastructureType] = useField("form3InfrastructureType");
+  const [form3Infrastructure1] = useField("form3Infrastructure1");
+  const [form3InfrastructureAuxilliary] = useField(
+    "form3InfrastructureAuxilliary"
   );
-
-  const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
-    "form3Infrastructure1"
-  );
-  const [form3InfrastructureAuxilliary, errorform3InfrastructureAuxilliary] =
-    useField("form3InfrastructureAuxilliary");
-
-  const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
-    "form3Infrastructure2"
-  );
-  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
-    "form3Infrastructure2Year1"
-  );
-  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
-    "form3Infrastructure2Year2"
-  );
-  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
-    "form3Infrastructure2Year3"
-  );
-  const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
-    "form3Infrastructure21"
-  );
-  const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
-    "form3Infrastructure2Doc"
-  );
-  const [form3Infrastructure3, errorForm3Infrastructure3] = useField(
-    "form3Infrastructure3"
-  );
-  const [form3Infrastructure3Other, errorForm3Infrastructure3Other] = useField(
-    "form3Infrastructure3Other"
-  );
-
-  const [form3Infrastructure4, errorForm3Infrastructure4] = useField(
-    "form3Infrastructure4"
-  );
-  const [form3Infrastructure41, errorForm3Infrastructure41] = useField(
-    "form3Infrastructure41"
-  );
-  const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
-    "form3Infrastructure42"
-  );
-  const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
-    "form3Infrastructure4Doc"
-  );
-
-  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
-    "form3Infrastructure5"
-  );
-
-  const [form3Infrastructures6, errorForm3Infrastructures6] = useField(
-    "form3Infrastructures6"
-  );
-  const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
-    useField("form3Infrastructures6Other");
+  const [form3Infrastructure2Year1] = useField("form3Infrastructure2Year1");
+  const [form3Infrastructure2Year2] = useField("form3Infrastructure2Year2");
+  const [form3Infrastructure2Year3] = useField("form3Infrastructure2Year3");
+  const [form3Infrastructure21] = useField("form3Infrastructure21");
+  const [form3Infrastructure2Doc] = useField("form3Infrastructure2Doc");
+  const [form3Infrastructure3] = useField("form3Infrastructure3");
+  const [form3Infrastructure3Other] = useField("form3Infrastructure3Other");
+  const [form3Infrastructure4] = useField("form3Infrastructure4");
+  const [form3Infrastructure42] = useField("form3Infrastructure42");
+  const [form3Infrastructure4Doc] = useField("form3Infrastructure4Doc");
+  const [form3Infrastructure5] = useField("form3Infrastructure5");
+  const [form3Infrastructures6] = useField("form3Infrastructures6");
+  const [form3Infrastructures6Other] = useField("form3Infrastructures6Other");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -170,7 +121,7 @@ export default function InfrastructureForm({
 
     if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
       const updated = [...currentData];
-      updated.splice(idx, 1); // remove item at index
+      updated.splice(idx, 1);
       setFieldValue(fieldName, updated);
     }
   };
@@ -188,13 +139,11 @@ export default function InfrastructureForm({
       const res = await getInfrastructure(InstId);
       if (res) {
         setCountValue(6);
-
         onFormLoadComplete();
 
         const essentials = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "ESSENTIAL")
           .map((item, idx) => {
-            // now `idx` is the index *within* the filtered list
             if (idx == 3 || idx == 4) {
               return {
                 number: item.details?.capacity,
@@ -219,7 +168,6 @@ export default function InfrastructureForm({
         const auxiliaries = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "AUXILIARY")
           .map((item, idx) => {
-            // you can consolidate the multiple `index === ...` checks here too
             const useCapacity = idx >= 3 && idx <= 8;
             return {
               number: useCapacity ? item.details?.capacity : item.details?.text,
@@ -230,11 +178,6 @@ export default function InfrastructureForm({
 
         setFieldValue("form3Infrastructure1", essentials);
         setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
-
-        // setFieldValue(
-        //   "form3Infrastructure2",
-        //   res?.learningResources?.percentageOfExpenditure
-        // );
 
         setFieldValue(
           "form3Infrastructure2Year1",
@@ -273,11 +216,6 @@ export default function InfrastructureForm({
           "form3Infrastructure3Other",
           res?.researchResources?.otherResourceDetails
         );
-
-        // setFieldValue(
-        //   "form3Infrastructure41",
-        //   res?.itInfrastructure?.studentComputerRatio
-        // );
 
         setFieldValue(
           "form3Infrastructure4",
@@ -327,88 +265,65 @@ export default function InfrastructureForm({
   return (
     <Grid container direction="column" spacing={3}>
       {/* 3.1 Physical Infrastructure */}
+      {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
+              <HelpTooltip title="In case a facility is not available, please enter ‘0’ in number field and use ‘NIL’ or ‘Not Applicable’ in the details." />
             </Box>
+
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
+            {/* Essential Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
+              {t("Essential Facilities")}
+            </Typography>
 
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
 
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
+            {/* Auxiliary Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -421,21 +336,21 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
+              <HelpTooltip
+                title={t(
+                  "Expenditure on purchase of Newspapers and Magazines to be excluded"
+                )}
+              />
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
-            {/* <AutoFieldText
-              name={form3Infrastructure2.name}
-              value={form3Infrastructure2.value}
-            /> */}
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
@@ -464,7 +379,7 @@ export default function InfrastructureForm({
 
             <Typography>
               {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -477,96 +392,6 @@ export default function InfrastructureForm({
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
-
-            {/* <Grid container>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resources",
-                          "Invoices of the purchases/subscriptions",
-                          "Duly certified extract of expenditure in the prescribed format (Refer Annexure III)",
-                          "Library advisory committee report for assessment period",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form3Infrastructure2Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"3.2"}
-                      nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
-                      namePurpose={`form3Infrastructure2Doc[${idx}].purpose`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
-                    />
-
-                    {form3Infrastructure2Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() =>
-                          handleRemove("form3Infrastructure2Doc", idx)
-                        }
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form3Infrastructure2Doc.value.length - 1 &&
-                      form3Infrastructure2Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form3Infrastructure2Doc", "3.2")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid>
-            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -610,7 +435,11 @@ export default function InfrastructureForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
+              <HelpTooltip
+                title={t(
+                  "Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered"
+                )}
+              />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -640,12 +469,7 @@ export default function InfrastructureForm({
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form3Infrastructure41.name}
-                    value={form3Infrastructure41.value}
-                  />
-                </FormControl> */}
+                {/* You can insert similar helper text here if needed */}
               </Grid>
               <Grid>
                 <Typography>
@@ -656,103 +480,16 @@ export default function InfrastructureForm({
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    form3Infrastructure42.touched && form3Infrastructure42.error
                   )}
                 >
                   <InputTextField
                     name={form3Infrastructure42.name}
                     value={form3Infrastructure42.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Bills with GST numbers of the latest completed academic year highlighting internet connection plan, speed and bandwidth",
-                          "Purchase bills with GST numbers of the purchases/Stock registers accounting for the number of computers claimed",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form3Infrastructure4Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"3.4"}
-                      nameFile={`form3Infrastructure4Doc[${idx}].fileId`}
-                      namepreviewUrl={`form3Infrastructure4Doc[${idx}].previewUrl`}
-                      namePurpose={`form3Infrastructure4Doc[${idx}].purpose`}
-                      value={item.fileItem}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
-                    />
-
-                    {form3Infrastructure4Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() =>
-                          handleRemove("form3Infrastructure4Doc", idx)
-                        }
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form3Infrastructure4Doc.value.length - 1 &&
-                      form3Infrastructure4Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form3Infrastructure4Doc", "3.4")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -804,7 +541,6 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.6 Innovation Resources")}
               </Typography>
-              {/* <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
             <MultiSelectCheckboxField
