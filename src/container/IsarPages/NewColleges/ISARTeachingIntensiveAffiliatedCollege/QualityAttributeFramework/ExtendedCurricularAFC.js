@@ -621,7 +621,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.6 Community Focused Activities")}
+                {t("6.6 Community Focused Activities / Promotion of SDGs")}
               </Typography>
               {/* <HelpTooltip
                 title={

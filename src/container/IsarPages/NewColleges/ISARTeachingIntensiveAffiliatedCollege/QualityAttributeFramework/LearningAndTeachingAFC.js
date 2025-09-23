@@ -166,7 +166,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("Problem-based Learning"),
                     t("Role play"),
                     t("Simulation"),
-                    "Group Discussion",
+                    t("Group Discussion"),
                     t("Any other, please specify"),
                   ]}
                 />
