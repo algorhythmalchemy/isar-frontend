@@ -598,15 +598,15 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -802,14 +802,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           higherEducation: Yup.number()
-            .typeError("higherEducation must be a number")
-            .required("higherEducation is required"),
+            .typeError("must be a number")
+            .required("required"),
           placed: Yup.number()
-            .typeError("placed must be a number")
-            .required("placed is required"),
+            .typeError("must be a number")
+            .required("required"),
           entrepreneur: Yup.number()
-            .typeError("entrepreneur must be a number")
-            .required("entrepreneur is required"),
+            .typeError("must be a number")
+            .required("required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -1533,10 +1533,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1564,10 +1565,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1595,10 +1597,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1626,10 +1629,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1657,10 +1661,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1688,10 +1693,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1722,10 +1728,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1753,10 +1760,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1784,10 +1792,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1819,10 +1828,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -2292,12 +2302,13 @@ export default function QualityFormContainer() {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments: stepValues?.form6Field12,
+            // ?.map(
+            //   (item) => item?.documents
+            // ),
+            adopted: stepValues?.form6Field12,
+            // ?.map((item) => item?.optionId).length >
+            // 0,
           },
         },
       };
@@ -2549,7 +2560,9 @@ export default function QualityFormContainer() {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB,
       };
+      console.log("Fomr 10 paylod --->", form10Payload);
       submitSustainabilityOutcomesForm10(form10Payload);
     }
     // else if (currentStep == 10) {

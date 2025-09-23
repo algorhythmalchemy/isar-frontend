@@ -84,14 +84,14 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form8Student14",
-            res?.studentEnrollment?.phdAndIntegratedStudents != null
-              ? [res?.studentEnrollment?.phdAndIntegratedStudents]
+            res?.studentEnrollment?.numberOfStudents != null
+              ? [res?.studentEnrollment?.numberOfStudents]
               : [{ year1: "", year2: "", year3: "" }]
           );
 
           setFieldValue(
             "form8Student15",
-            res?.studentEnrollment?.phdAdmittedAgainstVacancy
+            res?.studentEnrollment?.numberOfPHDStudents
           );
 
           setFieldValue(
@@ -105,15 +105,15 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             "form8Student21",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -175,7 +175,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

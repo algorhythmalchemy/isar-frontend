@@ -358,6 +358,7 @@ function MultiSelectCheckboxField({
                     }}
                   />
                 )}
+
                 {purpose === "Specify if, there is any other Cell" && (
                   <TextField
                     disabled={disabled}
@@ -376,6 +377,26 @@ function MultiSelectCheckboxField({
                     }}
                   />
                 )}
+
+                {purpose ===
+                  "Any other, please specify (For eg: Self-assessment, Peer Assessment,Assessment of Vocational Skills)" && (
+                    <TextField
+                      disabled={disabled}
+                      label="Please specify"
+                      name={otherDetailsName}
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                      value={values[otherDetailsName] || ""}
+                      onChange={(e) =>
+                        setFieldValue(otherDetailsName, e.target.value)
+                      }
+                      sx={{
+                        mt: 2,
+                        "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                      }}
+                    />
+                  )}
               </Box>
             )}
           </Box>

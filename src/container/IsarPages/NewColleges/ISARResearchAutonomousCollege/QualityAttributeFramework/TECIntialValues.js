@@ -10,6 +10,22 @@ const TECIntialValues = {
     questionId: "1.1",
     previewUrl: "",
   },
+  form1Curriculum11: "",
+  form1Curriculum11Doc: {
+    purpose: "",
+    fileId: "",
+    optionId: "",
+    questionId: "1.1.1",
+    previewUrl: "",
+  },
+  form1Curriculum12: "",
+  form1Curriculum12Doc: {
+    purpose: "",
+    fileId: "",
+    optionId: "",
+    questionId: "1.1.2",
+    previewUrl: "",
+  },
   form1Curriculum2: [],
   form1Curriculum3: [],
   form1Curriculum41: "",
@@ -68,6 +84,26 @@ const TECIntialValues = {
   ],
   form2Faculty5: "",
   form2Faculty6: "",
+  form2FacultyRes2231: "",
+  form2Faculty2231Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.2.3.1",
+      previewUrl: "",
+    },
+  ],
+  form2FacultyRes2331: "",
+  form2FacultyRes2331Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.3.3.1",
+      previewUrl: "",
+    },
+  ],
   form2Faculty7Doc: [
     {
       purpose: "",
@@ -182,6 +218,26 @@ const TECIntialValues = {
   ],
   // form4Financial23: "",
   form4Financial24: [{ year1: "", year2: "", year3: "" }],
+  form4Financial412: [{ year1: "", year2: "", year3: "" }],
+  form4Financial412Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "4.1.2",
+      previewUrl: "",
+    },
+  ],
+  form4Financial413: [{ year1: "", year2: "", year3: "" }],
+  form4Financial413Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "4.1.3",
+      previewUrl: "",
+    },
+  ],
   form4Financial22Doc: [
     {
       purpose: "",
@@ -285,6 +341,8 @@ const TECIntialValues = {
   form8Student1: "",
   form8Student12: [{ year1: "", year2: "", year3: "" }],
   form8Student13: [{ year1: "", year2: "", year3: "" }],
+  form8Student14: [{ year1: "", year2: "", year3: "" }],
+  form8Student15: "",
   form8Student1Doc: [
     {
       purpose: "",
@@ -343,6 +401,8 @@ const TECIntialValues = {
   form9External12: [{ year1: "", year2: "", year3: "" }],
   // form9External13: "",
   form9External14: [{ year1: "", year2: "", year3: "" }],
+  form9Metric913: [{ year1: "", year2: "", year3: "" }],
+  form9Metric914: [{ year1: "", year2: "", year3: "" }],
   form9External1Doc: [
     {
       purpose: "",
@@ -354,6 +414,7 @@ const TECIntialValues = {
   ],
   form9External2: "",
   form9External21: "",
+  form9Metric923: "",
   form9External2Doc: [
     {
       purpose: "",
@@ -441,6 +502,7 @@ const TECIntialValues = {
     },
   ],
   form10Field11: [],
+  form10Metric1013: [],
   form10Field12: [],
   form10OtherMeasureDetails: "",
   // form10OtherMeasureFile: null,

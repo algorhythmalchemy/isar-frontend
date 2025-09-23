@@ -140,7 +140,6 @@ export const section3SD = [
 export const section4 = [
   "“Without repeat count” means one course to be counted only once during last three years.",
   "Electives are not to be considered",
-  "Refer to the Glossary in the Manual to understand the terminologies: Programme, Course, etc.",
 ];
 export const section4SD = [
   "List of courses with course code under each programme (without repeat count) as certified by the competent authority.",

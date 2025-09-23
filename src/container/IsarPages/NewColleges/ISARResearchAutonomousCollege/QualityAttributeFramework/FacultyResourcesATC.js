@@ -149,7 +149,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           // 2.2.3 Industry/Research Experience
           setFieldValue(
             "form2FacultyRes2231",
-            res?.facultyQualityResearchExpDto?.teachersWithIndustryOrResearchExperienceCount ?? ""
+            res?.facultyQualityPercenetageDto?.NoOfFullTimeTeachers ?? ""
           );
 
           // 2.3 Faculty Development
@@ -201,7 +201,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
           // 2.3.3 Programs with Research Focus
           setFieldValue(
             "form2FacultyRes2331",
-            res?.facultyDevelopmentResearchDto?.teachersInResearchProgramsCount ?? ""
+            res?.facultyDevelopmentPercentageDto?.NoOfFullTimeFaculty ?? ""
           );
         } else {
           console.error("No data found");
@@ -210,7 +210,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

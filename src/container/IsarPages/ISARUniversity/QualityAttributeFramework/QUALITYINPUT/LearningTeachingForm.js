@@ -373,7 +373,9 @@ export default function LearningSectionForm({
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
-                    t("Any other, please specify"),
+                    t(
+                      "Any other, please specify (For eg: Self-assessment, Peer Assessment,Assessment of Vocational Skills)"
+                    ),
                   ]}
                 />
               </Grid>
