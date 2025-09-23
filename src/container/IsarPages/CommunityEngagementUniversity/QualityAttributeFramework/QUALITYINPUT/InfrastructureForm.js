@@ -205,7 +205,7 @@ export default function InfrastructureForm({
               };
             } else if (idx == 8) {
               return {
-                number: item.booleanValue?.isAvailable.toString(),
+                number: item.details?.capacity?.toString(),
                 details: item.booleanValue?.details,
                 supportingDocuments: item.supportingDocuments[0],
               };
@@ -390,7 +390,7 @@ export default function InfrastructureForm({
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -659,7 +659,7 @@ export default function InfrastructureForm({
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
