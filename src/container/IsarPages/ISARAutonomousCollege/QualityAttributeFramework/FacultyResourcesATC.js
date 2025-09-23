@@ -187,7 +187,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -392,6 +392,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
+
                   {t(
                     "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)"
                   )}
