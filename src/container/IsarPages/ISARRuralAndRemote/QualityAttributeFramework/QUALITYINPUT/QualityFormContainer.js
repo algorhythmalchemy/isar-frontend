@@ -2126,16 +2126,23 @@ export default function QualityFormContainer() {
         },
         revenueData: {
           revenueIncome: {
-            id: "4.2.1",
+            id: "4.2.1.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.2.2",
+            id: "4.2.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
         },
+        fundGenerated: {
+          multipleSourcesIncome: {
+            id: "4.2.2.1",
+            data: stepValues?.form4Financial42[0],
+          },
+        },
+
         financialSustainabilityControls: {
           id: "4.3",
           selectedSustainabilityIds: stepValues?.form4Financial3.map(

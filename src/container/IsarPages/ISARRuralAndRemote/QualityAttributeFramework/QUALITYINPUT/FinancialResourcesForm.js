@@ -59,7 +59,6 @@ export default function FinancialResourcesForm({
   const [form4Financial42, errorForm4Financial42] =
     useField("form4Financial42");
 
-
   const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
     "form4Financial21Doc"
   );
@@ -146,7 +145,7 @@ export default function FinancialResourcesForm({
             {
               purpose: "",
               fileId: "",
-              questionId: "4.2.1",
+              questionId: "4.2.1.1",
               previewUrl: "",
             },
           ]
@@ -157,7 +156,7 @@ export default function FinancialResourcesForm({
         ]);
 
         setFieldValue("form4Financial42", [
-          res?.revenueData?.revenueExpenditure?.data,
+          res?.fundGenerated?.multipleSourcesIncome?.data,
         ]);
 
         setFieldValue(
@@ -589,33 +588,48 @@ export default function FinancialResourcesForm({
                 />
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.2.2 Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income "
-                  )}
-                </Typography>
-                <Typography variant="body2" gutterBottom>
-                  {t(
-                    "4.2.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
-                  )}
-                </Typography>
-              </Grid>
-
-              <Grid size={{ xs: 12 }}>
-                <FinancialYearField
-                  name={form4Financial42.name}
-                  value={form4Financial42.value}
-                  option={[
-                    "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
-                  ]}
-                  label="Financial Year"
-                />
-              </Grid>
             </Grid>
           </CardContent>
         </Card>
       </Grid>
+
+      <Card
+        variant="outlined"
+        sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+      >
+        <CardContent>
+          <Box sx={{ display: "flex" }}></Box>
+          <Box sx={{ display: "flex" }}>
+            <Typography variant="h6">
+              {t(
+                "4.2.2 Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income "
+              )}
+            </Typography>
+            {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+          </Box>
+
+          <Grid size={{ xs: 12 }}>
+            <Typography variant="body2" gutterBottom>
+              {t(
+                "4.2.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+              )}
+            </Typography>
+          </Grid>
+
+          <Grid size={{ xs: 12 }}>
+            <FinancialYearField
+              name={form4Financial42.name}
+              value={form4Financial42.value}
+              option={[
+                "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
+              ]}
+              label="Financial Year"
+            />
+          </Grid>
+
+        </CardContent>
+      </Card>
+      {/* </Grid> */}
 
       {/* 4.3 Financial Sustainability & Controls */}
       <Grid size={{ xs: 12 }}>
@@ -653,6 +667,6 @@ export default function FinancialResourcesForm({
           </CardContent>
         </Card>
       </Grid>
-    </Grid>
+    </Grid >
   );
 }
