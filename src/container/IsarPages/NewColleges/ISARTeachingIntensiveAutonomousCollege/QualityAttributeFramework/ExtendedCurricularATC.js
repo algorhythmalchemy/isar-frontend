@@ -139,6 +139,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue("form6Field8", [
             res?.sportsParticipation?.participationData?.state,
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
           ]);
@@ -231,7 +232,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
@@ -511,9 +512,10 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
                   colLabels={[
                     t("Level"),
+                    t("University"),
                     t("State"),
                     t("Regional"),
                     t("National"),

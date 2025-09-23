@@ -9,7 +9,7 @@ function InputTextField({ name, value, label, disabled = false }) {
       disabled={disabled}
       error={Boolean(getIn(touched, name) && getIn(errors, name))}
       helperText={getIn(touched, name) && getIn(errors, name)}
-      type="number"
+      type="text"
       name={name}
       value={value}
       label={label}
@@ -29,7 +29,13 @@ function InputTextField({ name, value, label, disabled = false }) {
           borderRadius: "10px",
         },
       }}
-      onChange={(e) => setFieldValue(name, e.target.value)}
+      onChange={(e) => {
+        const val = e.target.value;
+        if (/^\d*$/.test(val)) { // only digits
+          setFieldValue(name, val);
+        }
+      }}
+
     />
   );
 }
