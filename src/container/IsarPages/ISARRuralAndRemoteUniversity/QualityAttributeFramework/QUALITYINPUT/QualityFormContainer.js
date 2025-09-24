@@ -1533,10 +1533,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1564,10 +1565,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1595,10 +1597,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1626,10 +1629,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1657,10 +1661,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1688,10 +1693,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1722,10 +1728,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1753,10 +1760,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1784,10 +1792,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1819,10 +1828,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -2138,11 +2148,10 @@ export default function QualityFormContainer() {
         },
         fundGenerated: {
           multipleSourcesIncome: {
-            id: "4.2.2.1",
-            data: stepValues?.form4Financial42[0],
+            id: "4.2",
+            data: stepValues?.form4Financial4221[0],
           },
         },
-
         financialSustainabilityControls: {
           id: "4.3",
           selectedSustainabilityIds: stepValues?.form4Financial3.map(
@@ -2526,8 +2535,27 @@ export default function QualityFormContainer() {
             totalCommunityActivities: stepValues?.form10Field7[0],
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
+          heiIntervention: {
+            selectedInterventionIds: stepValues?.form10Field11?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field11?.map(
+              (item) => item?.documents
+            ),
+          },
+          economicBenefits: {
+            selectedBenefitIds: stepValues?.form10Field11?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field11?.map(
+              (item) => item?.documents
+            ),
+          },
+          heiInterventionInfluence: stepValues?.form10Field10,
+          sustainableDevelopmentGoals: stepValues?.form10Field10,
           supportingDocuments: stepValues?.form10Field10Doc,
         },
+
         waterAndWasteManagement: {
           id: "10.2",
           selectedMeasureIds: stepValues?.form10Field11?.map(

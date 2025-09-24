@@ -237,7 +237,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -396,7 +396,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical and Industry Focus")}
+                {("1.4 Practical and Field Focus")}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>

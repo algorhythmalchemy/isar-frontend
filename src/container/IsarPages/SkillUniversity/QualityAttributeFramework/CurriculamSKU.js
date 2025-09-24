@@ -256,9 +256,9 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              )}
+              {
+                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs and job roles?"
+              }
             </Typography>
             <FormControl
               component="fieldset"
@@ -339,7 +339,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                       t("Teachers"),
                       t("Employers / Industry"),
                       t("Alumni"),
-                      t("Feedback from Affiliated Colleges"),
+                      "Industry Partners",
                     ]}
                   />
                 </FormControl>
@@ -943,7 +943,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.8 Curriculum Revision")}
+                  {"1.8 Curriculum/ Qualifications Revision"}
                 </Typography>
                 {/* <HelpTooltip
                   title={

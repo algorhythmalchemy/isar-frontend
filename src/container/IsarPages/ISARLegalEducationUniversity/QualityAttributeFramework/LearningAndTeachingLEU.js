@@ -215,7 +215,7 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -373,7 +373,7 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
                     "Projects",
                     "Assignments",
                     "Seminar Presentations",
-                    "Any other, please specify",
+                    "Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills)",
                   ]}
                 />
               </Grid>

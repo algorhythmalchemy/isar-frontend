@@ -607,7 +607,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                     "School reach-out programmes",
                     "Energy literacy awareness",
                     "Electoral literacy",
-                    "Any other, please specify",
+                    "Any other, please specify (Social awareness and impact level to be added)",
                   ]}
                   QuestionId="6.6.1"
                 />

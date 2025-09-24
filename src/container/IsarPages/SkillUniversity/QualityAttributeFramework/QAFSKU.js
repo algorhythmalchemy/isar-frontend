@@ -1188,7 +1188,7 @@ const QAFSKU = () => {
         {
           key: "curriculum",
           statusKey: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum and Skill Qualifications",
           questions: 8,
           form: CurriculamSKU,
           total: curriculumFormCount,
@@ -1197,7 +1197,7 @@ const QAFSKU = () => {
         {
           key: "faculty",
           statusKey: "faculty_resources",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources (including Trainers/Instructors)",
           questions: 3,
           form: FacultyResourcesSKU,
           total: facultyFormCount,
@@ -1279,7 +1279,7 @@ const QAFSKU = () => {
         {
           key: "sustainabilityOutcomes",
           statusKey: "sustainability_outcomes",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Community, Sustainability Outcomes and Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesSKU,
           total: sustainabilityFormCount,
@@ -1361,11 +1361,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1393,11 +1392,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1425,11 +1423,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1457,11 +1454,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1489,11 +1485,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1521,11 +1516,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1556,11 +1550,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1588,11 +1581,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1620,11 +1612,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1656,11 +1647,10 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",

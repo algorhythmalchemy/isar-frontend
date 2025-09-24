@@ -45,8 +45,8 @@ export default function LevelTableField({
   const incomingRows = Array.isArray(value)
     ? value
     : Array.isArray(values?.[name])
-      ? values[name]
-      : [];
+    ? values[name]
+    : [];
 
   // --- First-column detection logic ---
   let firstHeader = firstColHeader ? String(firstColHeader) : undefined;

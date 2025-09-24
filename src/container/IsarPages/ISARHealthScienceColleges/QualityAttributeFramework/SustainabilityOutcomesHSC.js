@@ -138,7 +138,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -190,6 +190,15 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
               </Box> */}
             </Box>
 
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ mt: 1, display: "block" }}
+            >
+              Please provide if any specific feedback relate to survey value in
+              payload
+            </Typography>
+
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
@@ -230,6 +239,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -250,6 +260,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -274,6 +285,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Total number of community engagement activities conducted",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -294,6 +306,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 

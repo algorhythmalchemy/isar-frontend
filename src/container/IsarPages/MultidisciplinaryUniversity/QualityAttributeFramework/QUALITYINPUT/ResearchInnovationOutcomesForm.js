@@ -295,7 +295,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.1.3 Number of externally funded research projects  (excluding multidisciplinary) through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                    "9.1.1 Number of externally funded research projects  (excluding multidisciplinary) through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -309,7 +309,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.1.4 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -455,7 +455,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.1.2 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

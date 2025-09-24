@@ -1,0 +1,30 @@
+import React from "react";
+
+import Box from "@mui/material/Box";
+
+import Head from "next/head";
+
+export default function ExtendedProfileRIAFC() {
+  return (
+    <Box>
+      <Head>
+        <title>
+          Extended Profile Research intensive Affiliate College | NAAC
+        </title>
+        <meta
+          name="description"
+          content="NAAC Extended Profile Research intensive Affiliate College"
+        />
+        <meta
+          property="og:title"
+          content="Extended Profile Research intensive Affiliate College"
+        />
+        <meta
+          property="og:description"
+          content="NAAC Extended Profile Research intensive Affiliate College"
+        />
+      </Head>
+      <p>Extended Profile Research intensive Affiliate College</p>
+    </Box>
+  );
+}

@@ -110,7 +110,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -173,14 +173,18 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.1  Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non- govt. grants not less than Rs. 25 thousand per project) for research project during the last three years.
+                  9.1.1 Total grants received from government/non-government
+                  sources such as industry, corporate houses, national and
+                  international bodies (for non- govt. grants not less than Rs.
+                  25 thousand per project) for research project during the last
+                  three years.
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form9External1.name}
                   value={form9External1.value}
-                  option={["Number of projects"]}
+                  option={["Grants (INR in Lakhs)"]}
                 />
               </Grid>
 

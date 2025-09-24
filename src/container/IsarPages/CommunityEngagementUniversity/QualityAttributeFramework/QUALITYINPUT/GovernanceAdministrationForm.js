@@ -206,7 +206,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    " The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -295,7 +295,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  a.{" "}
+                  7.2.2.1.{" "}
                   {t(
                     "Total number of autonomous colleges affiliated to the University"
                   )}
@@ -317,7 +317,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                   <HelpTooltip title="Inputs on curriculum design received from stakeholders" />
                 </Box> */}
                 <Typography variant="body1" gutterBottom>
-                  b.{" "}
+                  7.2.2.2.{" "}
                   {t("Total number of colleges affiliated to the University")}
                 </Typography>
                 <FormControl component="fieldset">
@@ -518,7 +518,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    "Any other employability-related initiatives",
                   ]}
                 />
               </Grid>
@@ -568,7 +568,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    t("Specify if, there is any other Cell"),
                   ]}
                 />
               </Grid>

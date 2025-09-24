@@ -255,7 +255,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {t("1.1 Outcome-based curriculum ")}
               </Typography>
               {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
             </Box>
@@ -279,7 +279,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               )}
             </FormControl>
             <Typography sx={{ mb: 1 }}>
-              {t("1.1.1 Percentage of programswith Multidisciplinary focus")}
+              {t("1.1.2 Percentage of programswith Multidisciplinary focus")}
             </Typography>
             {/* {form1Curriculum1?.value.toString() == "true" && (
               <Box>

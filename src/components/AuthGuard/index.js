@@ -127,7 +127,7 @@ export default function AuthGuard({ children }) {
       const userRoles =
         keycloak?.tokenParsed?.resource_access?.[clientId]?.roles;
 
-      // ISAR restriction applies only to HEI users navigating under /isar
+      /*  // ISAR restriction applies only to HEI users navigating under /isar
       if (
         userRoles?.[0] === ROLES.HEI &&
         instituteData &&
@@ -224,7 +224,7 @@ export default function AuthGuard({ children }) {
             return false; // block if route not allowed for this institution type/subcategory
           }
         }
-      }
+      } */
 
       if (!userRoles) {
         if (debug) console.warn(`[AuthGuard] No roles for ${clientId}`);

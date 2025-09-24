@@ -1060,8 +1060,8 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    `No. of IPRs granted: ${t(
-                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
+                    `No. of IPRs granted 
+                      patent, copyright, trademark, Geographical Indication (GI), Design Registration
                     )}`,
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
                   ]}

@@ -1467,6 +1467,7 @@ const QAFHSC = () => {
         itInfrastructure: {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure8,
+          studentComputerRatio: stepValues?.form3Infrastructure9Auto,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
         },
