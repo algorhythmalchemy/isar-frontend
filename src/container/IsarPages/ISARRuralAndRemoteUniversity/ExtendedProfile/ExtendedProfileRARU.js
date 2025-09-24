@@ -142,7 +142,7 @@ const ExtendedProfileRARU = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   useEffect(() => {
@@ -233,7 +233,7 @@ const ExtendedProfileRARU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   const handleBack = () => {
@@ -459,7 +459,7 @@ const ExtendedProfileRARU = () => {
                   // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
-                    formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
                       : ""
                   }
@@ -520,7 +520,7 @@ const ExtendedProfileRARU = () => {
                   // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
-                    formik.errors.numberOfCoursesWithoutRepeatCount
+                      formik.errors.numberOfCoursesWithoutRepeatCount
                       ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
                       : ""
                   }
