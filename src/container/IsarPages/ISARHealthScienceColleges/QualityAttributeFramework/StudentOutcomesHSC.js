@@ -261,6 +261,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
+                label="Academic year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -275,6 +276,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
+                label="Academic year"
               />
             </Box>
 
@@ -426,6 +428,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 option={[
                   "Number of final year students who passed the university examination",
                 ]}
+                label="Academic year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -440,6 +443,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 option={[
                   "Number of final year students who appeared for the university examination",
                 ]}
+                label="Academic year"
               />
             </Box>
 
@@ -574,6 +578,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
                 ]}
+                label="Academic year"
               />
             </Box>
             {/* Year‑wise seats (if needed) */}
@@ -586,6 +591,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
+                label="Academic year"
               />
             </Box>
 

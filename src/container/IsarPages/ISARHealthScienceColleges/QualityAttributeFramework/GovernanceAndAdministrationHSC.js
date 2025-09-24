@@ -494,7 +494,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
                     "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                    "Any other, please specify",
+                    "Any other please specify",
                   ]}
                 />
               </Grid>
@@ -502,6 +502,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
           </CardContent>
         </Card>
       </Grid>
+
     </Grid>
   );
 }
