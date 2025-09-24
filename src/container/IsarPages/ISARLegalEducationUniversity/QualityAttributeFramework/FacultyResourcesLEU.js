@@ -185,7 +185,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -613,7 +613,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
+                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                   )}
                 </Typography>
 

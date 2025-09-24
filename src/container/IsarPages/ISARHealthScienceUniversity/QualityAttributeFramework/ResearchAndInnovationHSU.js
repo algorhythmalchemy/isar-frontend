@@ -398,7 +398,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS/PubMed, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
                   )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>

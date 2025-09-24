@@ -41,7 +41,7 @@ export default function LevelTableField({
         </TableHead>
 
         <TableBody>
-          {rowLabels.map((rowLabel, rowIndex) => {
+          {rowLabels?.map((rowLabel, rowIndex) => {
             const rowData = tableValue[rowIndex] || {};
             return (
               <TableRow key={rowIndex}>

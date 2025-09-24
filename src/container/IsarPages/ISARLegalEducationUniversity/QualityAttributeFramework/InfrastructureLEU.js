@@ -45,7 +45,7 @@ const table1 = [
 
 const table2 = [
   { id: 11, label: "Language lab", maxDigits: 2 },
-  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  { id: 12, label: "Auditoriums", maxDigits: 1, detailsHint: "Total area (in sq. m):" },
   { id: 13, label: "Gymnasium", maxDigits: 1 },
   {
     id: 14,
@@ -323,7 +323,7 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -390,7 +390,7 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -435,13 +435,13 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
               value={form3Infrastructure2.value}
             /> */}
 
-            <Typography sx={{ mt: 2 }}>
+            {/* <Typography sx={{ mt: 2 }}>
               {t(
                 "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
-            </Typography>
-            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
-              <YearField
+            </Typography> */}
+            {/* <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}> */}
+            {/* <YearField
                 name={form3Infrastructure2Year1.name}
                 value={form3Infrastructure2Year1.value}
                 label={t("Year 1")}
@@ -455,8 +455,22 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
                 name={form3Infrastructure2Year3.name}
                 value={form3Infrastructure2Year3.value}
                 label={t("Year 3")}
-              />
-            </Box>
+              /> */}
+
+            <Typography>
+              {t(
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              )}
+            </Typography>
+            <FinancialYearField
+              name={form3Infrastructure21.name}
+              value={form3Infrastructure21.value}
+              option={[
+                "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
+              ]}
+              label={t("Financial Year")}
+            />
+            {/* </Box> */}
 
             <Typography>
               {t(
@@ -645,7 +659,7 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
@@ -773,7 +787,7 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                  "Assistive technology and facilities for Divyangjan- accessible  website, screen-reading software, mechanized equipment"
                 ),
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."

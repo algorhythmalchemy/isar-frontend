@@ -407,9 +407,9 @@ const GovernanceAndAdministrationSKU = ({
                     ),
                     t("Frequency of meetings and Minutes of meetings"),
                     t("Annual reports"),
-                    t(
-                      "Curriculum, Academic regulation, calendar circulars, etc"
-                    ),
+
+                    "Curriculum, Academic regulation, calendar, circulars, etc"
+                    ,
                   ]}
                 />
               </Grid>
@@ -436,9 +436,9 @@ const GovernanceAndAdministrationSKU = ({
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
-                  )}
+                  {
+                    "The Institution has effective welfare measures for teaching and nonteaching staff and other beneficiaries which includes the following:"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
@@ -519,7 +519,7 @@ const GovernanceAndAdministrationSKU = ({
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    "Any other employability related initiatives",
                   ]}
                 />
               </Grid>
@@ -569,7 +569,7 @@ const GovernanceAndAdministrationSKU = ({
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    "Specify if there is any other Cell",
                   ]}
                 />
               </Grid>
@@ -633,7 +633,7 @@ const GovernanceAndAdministrationSKU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.9 National and International Collaborations")}
+                    {"7.9 National and International Collaborations and agreements"}
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>

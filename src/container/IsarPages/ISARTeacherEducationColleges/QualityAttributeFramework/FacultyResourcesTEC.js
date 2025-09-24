@@ -183,7 +183,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -286,7 +286,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Number of full-time teachers with two Master degrees / M.Phil
+                  2.2.1.1 Number of full-time teachers with two Master degrees / M.Phil
                   / Ph.D./ D.Sc./D.Litt. /NET/SET during the last three years
                 </Typography>
                 <FormControl component="fieldset">
@@ -718,7 +718,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.2.1 Number of faculty members sponsored for industrial
+                  2.3.2.1 Number of faculty members sponsored for teaching
                   training, social sector projects,fellowship, etc. during the
                   last three years
                 </Typography>

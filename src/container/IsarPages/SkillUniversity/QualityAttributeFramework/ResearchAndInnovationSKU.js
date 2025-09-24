@@ -413,14 +413,14 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
-                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS/and in indexed conference proceedings during the last three years."
-                  )}
+                  {
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS/as per UGC notification and in indexed conference proceedings during the last three years."
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
-                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS and in indexed conference proceedings during the last three years"
-                  )}
+                  {
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS/as per UGC notification and in indexed conference proceedings during the last three years"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -609,9 +609,9 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "PhDs awarded per recognized guide during the last three years"
-                  )}
+                  {
+                    "PhDs awarded per eligible guide during the last three years"
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -924,9 +924,9 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "9.6.1 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
-                  )}
+                  {
+                    "9.6.1 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations in the last three years"
+                  }
                 </Typography>
               </Grid>
 
@@ -1104,16 +1104,16 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "9.7.2.1 Number of training programmes year-wise during the last three years"
-                  )}
+                  {
+                    "9.7.2.1 Number of training programmes conducted year-wise during the last three years"
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form9External75.name}
                   value={form9External75.value}
-                  option={["Number of Training Programmes conducted"]}
+                  option={["Number of Training Programmes"]}
                 />
               </Grid>
 
