@@ -246,10 +246,12 @@ const InstituteForm = () => {
     setConfirmOpen(false);
   };
   const handleRoute = (key) => {
-    if (
-      instituteData?.institutionType?.toLowerCase() ===
-      ATTRIBUTE_TYPE?.UNIVERSITY
-    ) {
+    const { institutionType, subCategory } = instituteData;
+
+    const lowerType = institutionType?.toLowerCase();
+
+    const lowerSubCat = subCategory?.toLowerCase();
+    if (lowerType === ATTRIBUTE_TYPE?.UNIVERSITY) {
       switch (key) {
         case 1:
           //Old and Established ( Above 50 Years Old)
@@ -296,29 +298,39 @@ const InstituteForm = () => {
           router.push(routes?.ISAR);
           break;
       }
-    } else {
+    } else if (lowerSubCat === ATTRIBUTE_TYPE?.AFFILIATE) {
       switch (key) {
         case 1:
-          router.push(routes?.ISAR);
+          //Old and Established ( Above 50 Years Old)
+          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
           break;
         case 2:
-          router.push(routes?.ISAR);
+          //New and Upcoming (Less than 10 years old)
+          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
           break;
         case 3:
-          router.push(routes?.ISAR);
+          //Multi-disciplinary Education and Research-Intensive
+          router.push(routes?.ISAR_MLT_COLLEGE_EXTENDED_PROFILE);
           break;
         case 4:
-          router.push(routes?.ISAR);
+          //Teaching-Intensive
+          router.push(routes?.ISAR_TIAF_COLLEGE_EXTENDED_PROFILE);
           break;
         case 5:
-          router.push(routes?.ISAR);
+          //Research-Intensive
+          router.push(routes?.ISAR_RS_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 6:
+          //Community Engagement & Service
+          router.push(routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE);
           break;
         case 7:
-          router.push(routes?.ISAR);
+          //Rural & Remote location
+          router.push(routes?.ISAR_RAR_COLLEGE_EXTENDED_PROFILE);
           break;
         case 8:
           //Health Science
-          router.push(`${routes?.ISAR_HS_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE}`);
           break;
         case 9:
           //Legal Education
@@ -326,10 +338,42 @@ const InstituteForm = () => {
           break;
         case 10:
           //Teacher education
+          router.push(routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE);
+          break;
+
+        default:
           router.push(routes?.ISAR);
           break;
-        case 11:
-          router.push(routes?.ISAR);
+      }
+    } else if (lowerSubCat === ATTRIBUTE_TYPE?.AUTONOMOUS) {
+      switch (key) {
+        case 1:
+          //Old and Established ( Above 50 Years Old)
+          router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 2:
+          //New and Upcoming (Less than 10 years old)
+          router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 3:
+          //Multi-disciplinary Education and Research-Intensive
+          router.push(routes?.ISAR_MLT_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 4:
+          //Teaching-Intensive
+          router.push(routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 5:
+          //Research-Intensive
+          router.push(routes?.ISAR_RI_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 6:
+          //Community Engagement & Service
+          router.push(routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 7:
+          //Rural & Remote location
+          router.push(routes?.ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE);
           break;
 
         default:
