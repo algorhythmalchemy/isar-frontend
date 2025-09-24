@@ -531,7 +531,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year0", "year1", "year2", "year3"]}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
                   colLabels={[
                     t("Level"),
                     t("InterCollegiate (University/District)"),

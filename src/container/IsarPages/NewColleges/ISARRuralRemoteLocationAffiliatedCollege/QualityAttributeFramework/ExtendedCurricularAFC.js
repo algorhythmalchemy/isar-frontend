@@ -144,6 +144,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -238,10 +239,10 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                       "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
                     t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                      "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -353,7 +354,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -520,21 +521,22 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </FormControl> */}
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
-                  )}
+                  6.5.1 Number of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels year-wise during the last three years
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
+                  placeholder={[' 2024-25', '2023-24', '2022-23']}
                   colLabels={[
                     t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
+                    "Inter - Collegiate(University) / District",
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader="Number of students who participated"
                 />

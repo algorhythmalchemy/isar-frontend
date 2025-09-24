@@ -152,7 +152,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.1.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -213,7 +213,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income")}
+                {t(" 4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income")}
               </Typography>
             </Box>
 

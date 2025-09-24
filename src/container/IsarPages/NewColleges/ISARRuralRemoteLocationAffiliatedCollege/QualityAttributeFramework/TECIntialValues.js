@@ -81,6 +81,7 @@ const TECIntialValues = {
   ],
   form3Infrastructure7: [],
   form3Infrastructure8: "",
+  form3Infrastructure9: "",
   form3Infrastructure9Auto: "",
   form3Infrastructure10: "",
   form3Infrastructure11Doc: [
@@ -154,6 +155,7 @@ const TECIntialValues = {
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
+    // { year1: "", year2: "", year3: "" },
   ],
   form6Field9Doc: [
     {
