@@ -472,9 +472,9 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    "Solar energy/Wind energy",
                     t("Biogas plant"),
-                    t("Wheeling to the Grid"),
+
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
