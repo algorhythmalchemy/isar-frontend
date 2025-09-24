@@ -1364,7 +1364,7 @@ const QAFLEU = () => {
         {
           key: "sustainabilityOutcomes",
           statusKey: "sustainability_outcomes",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          title: t("10. Sustainability Outcomes and Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesLEU,
           total: sustainabilityFormCount,
@@ -1446,11 +1446,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1478,11 +1477,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1510,11 +1508,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1542,11 +1539,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1574,11 +1570,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1606,11 +1601,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1641,11 +1635,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1673,11 +1666,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1705,11 +1697,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1741,11 +1732,10 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",

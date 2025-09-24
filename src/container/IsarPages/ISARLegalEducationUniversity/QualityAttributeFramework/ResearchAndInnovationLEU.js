@@ -209,7 +209,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -872,9 +872,9 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                   option={[
                     "Number of IPR related courses offered",
                     "Number of LL.M dissertations",
-                    "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
-                    "Number of Ph.D theses on IPR programs organised to sensitize people about patents, copyrights, trademarks, Geographical",
-                    "Number of patents, copyrights, trademarks, Geographical Indication (GI), Design Registrations obtained or",
+                    "Number of programs organised to sensitize people about patents, copyrights, trademarks, Geographical",
+                    "Number patents, copyrights, Indication of (GI), Design trademarks, Registrations Geographical Indication (GI), Design Registrations obtained or",
+                    //"Number of patents, copyrights, trademarks, Geographical Indication (GI), Design Registrations obtained or",
                   ]}
                   label="Year"
                 />

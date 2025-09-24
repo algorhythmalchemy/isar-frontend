@@ -380,8 +380,8 @@ post */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.5.4 Performance of students during internship is  Sample
-                  time-table assessed by the institution in terms of
+                  5.5.4 Performance of students during internship is
+                  assessed by the institution in terms of
                   observations prepared by of different persons such as
                 </Typography>
                 <MultiSelectCheckboxField
@@ -392,7 +392,6 @@ post */}
                     "Peers(fellow interns)",
                     "Teachers / School* Teachers",
                     "Principal / School* Principal",
-                    "PTA meetings",
                     <>
                       B.Ed Students / School*Students
                       <br />
