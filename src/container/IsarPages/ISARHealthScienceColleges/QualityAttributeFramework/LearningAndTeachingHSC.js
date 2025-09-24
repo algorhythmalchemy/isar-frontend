@@ -120,6 +120,27 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
           ]);
 
           setFieldValue(
+            "form53ResultToDegreeDays",
+            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form51Strategy",
+            res?.academicEnrichment?.nonCreditCoursesCount
+          );
+
+          setFieldValue(
+            "form52Strategy",
+            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
             "form5Learning7Doc",
             res?.ojtAndInternships?.supportingDocuments || [
               {
@@ -137,7 +158,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -170,7 +191,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                     "Problem-based Learning",
                     "Evidence-based medicine and practice through appropriate incorporation of e resources",
                     "Community-based learning",
-                    "Any other, please specify"
+                    "Any other, please specify",
                   ]}
                 />
 
@@ -179,10 +200,9 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                 </Typography>
 
                 <Typography variant="body1" gutterBottom>
-                  1. Number of Inter-disciplinary /trans
-                  disciplinary courses offered by the institute
-                  in AI, ML, IOT, 3D Printing, Computational
-                  Biology, Robotics, etc. across all the
+                  1. Number of Inter-disciplinary /trans disciplinary courses
+                  offered by the institute in AI, ML, IOT, 3D Printing,
+                  Computational Biology, Robotics, etc. across all the
                   programmes in a year
                 </Typography>
 
@@ -195,9 +215,8 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                 </FormControl>
 
                 <Typography variant="body1" gutterBottom>
-                  2. Institute effectively facilitates special competencies
-                  in the training of the learners in all its programme relating
-                  to:
+                  2. Institute effectively facilitates special competencies in
+                  the training of the learners in all its programme relating to:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form52Strategy"
@@ -252,7 +271,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                     "Sharing teaching materials",
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
-                    "Assessment of outcomes"
+                    "Assessment of outcomes",
                   ]}
                 />
               </Grid>
@@ -321,8 +340,8 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.3.2.1 Number of students undertaking projects, internships and
-                  on-the-job-training (OJT) year-wise during the last three
+                  5.3.2.1 Number of students undertaking projects, internships
+                  and on-the-job-training (OJT) year-wise during the last three
                   years
                 </Typography>
                 <FinancialYearField

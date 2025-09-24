@@ -157,12 +157,12 @@ export default function FinancialResourcesForm({
           res?.revenueData?.revenueExpenditure?.data,
         ]);
 
-        setFieldValue("form4Financial4_2_3_1", [
-          res?.revenueData?.revenueExpenditure?.data,
+        setFieldValue("form4Financial4_2_2_1", [
+          res?.revenueData?.revenueExpenditureFundGenerated?.data,
         ]);
 
-        setFieldValue("form4Financial4_2_2_1", [
-          res?.revenueData?.revenueExpenditure?.data,
+        setFieldValue("form4Financial4_2_3_1", [
+          res?.revenueData?.revenueExpenditureTowardsResearch?.data,
         ]);
 
         setFieldValue(

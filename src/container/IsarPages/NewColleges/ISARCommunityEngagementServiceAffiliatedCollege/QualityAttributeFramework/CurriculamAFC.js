@@ -167,7 +167,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.1.1 Number of non-credit (Value added courses outside the curriculum) courses offered during the last three years _"
+                    "1.1.1 Number of non-credit (Value added courses outside the curriculum) courses offered during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -197,7 +197,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Does the institution encourage non credited projects on community issues?"
+                    "1.1.3 Does the institution encourage non credited projects on community issues?"
                   )}
                 </Typography>
                 <FormControl
@@ -365,6 +365,9 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
                     options={[
                       t("Guest lectures on IKS"),
                       t("Seminars/ Workshops on IKS"),
+                      t(
+                        "Certificate courses related to preserving local knowledge/skills"
+                      ),
                     ]}
                   />
                   {errorForm1CurriculumIndian.touched &&

@@ -162,11 +162,12 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                   value={form7Field1.value}
                   options={[
                     t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t(
                       "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
                     ),
+                    t(
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
+                    ),
+
                     "Special focus given in IDP for community and services oriented programs and Research",
                   ]}
                 />

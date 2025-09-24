@@ -63,7 +63,8 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form8Student16Doc, errorForm8Student16Doc] =
     useField("form8Student16Doc");
 
-  const [form8PhdStudents, errorForm8PhdStudents] = useField("form8PhdStudents");
+  const [form8PhdStudents, errorForm8PhdStudents] =
+    useField("form8PhdStudents");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -259,6 +260,12 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
+                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
+
+              <Typography variant="body1" gutterBottom>
+                {t(
                   "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
@@ -267,6 +274,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 value={form8Student2.value}
                 option={[
                   "Number of students admitted in the first year of various programmes",
+                  "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes",
                 ]}
               />
             </Box>
@@ -295,9 +303,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               <FinancialYearField
                 name={form8PhdStudents.name}
                 value={form8PhdStudents.value}
-                option={[
-                  "Number of Ph.D students admitted",
-                ]}
+                option={["Number of Ph.D students admitted"]}
               />
             </Box>
 

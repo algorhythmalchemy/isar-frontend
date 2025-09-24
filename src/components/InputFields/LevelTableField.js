@@ -20,6 +20,7 @@ export default function LevelTableField({
   rowLabels,
   firstColHeader,
   disabled = false,
+  placeholder
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   const tableValue = Array.isArray(value) ? value : [];
@@ -41,43 +42,42 @@ export default function LevelTableField({
         </TableHead>
 
         <TableBody>
-          {rowLabels?.map((rowLabel, rowIndex) => {
-            const rowData = tableValue[rowIndex] || {};
-            return (
-              <TableRow key={rowIndex}>
-                <TableCell>
-                  <Typography variant="body2">{rowLabel}</Typography>
-                </TableCell>
-                {fieldKeys.map((key, colIndex) => {
-                  const fieldName = `${name}[${rowIndex}].${key}`;
-                  const hasError = Boolean(
-                    touched?.[name]?.[rowIndex]?.[key] &&
-                    errors?.[name]?.[rowIndex]?.[key]
-                  );
-                  return (
-                    <TableCell key={key}>
-                      <TextField
-                        disabled={disabled}
-                        name={fieldName}
-                        placeholder={colLabels[colIndex]}
-                        value={rowData?.[key] ?? ""}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          if (/^\d*$/.test(val)) {
-                            setFieldValue(
-                              fieldName,
-                              val === "" ? "" : Number(val)
-                            );
-                          }
-                        }}
-                        error={hasError}
-                        helperText={
-                          hasError ? errors[name]?.[rowIndex]?.[key] : undefined
+          <TableRow>
+            <TableCell rowSpan={value.length + 1}>{rowHeader}</TableCell>
+          </TableRow>
+
+          {value.slice(0, 3).map((row, rowIndex) => (
+            <TableRow key={rowIndex}>
+              {fieldKeys.map((key) => {
+                const fieldName = `${name}[${rowIndex}].${key}`;
+                const hasError = Boolean(
+                  touched?.[name]?.[rowIndex]?.[key] &&
+                  errors?.[name]?.[rowIndex]?.[key]
+                );
+                return (
+                  <TableCell key={key}>
+                    <TextField
+                      disabled={disabled}
+                      name={fieldName}
+                      placeholder={placeholder[rowIndex] || `Year ${rowIndex + 1}`}
+                      value={row?.[key] ?? ""}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        // ✅ Only allow digits (0–9)
+                        if (/^\d*$/.test(val)) {
+                          setFieldValue(fieldName, val === "" ? "" : Number(val));
                         }
-                        variant="outlined"
-                        size="small"
-                        fullWidth
-                        inputProps={{
+                      }}
+                      error={hasError}
+                      helperText={
+                        hasError ? errors[name][rowIndex][key] : undefined
+                      }
+                      variant="outlined"
+                      size="small"
+                      fullWidth
+                      slotProps={{
+                        input: {
+                          readOnly: false,
                           inputMode: "numeric",
                           pattern: "[0-9]*",
                           maxLength: 5,
@@ -98,4 +98,4 @@ export default function LevelTableField({
       </Table>
     </TableContainer>
   );
-} 
+}

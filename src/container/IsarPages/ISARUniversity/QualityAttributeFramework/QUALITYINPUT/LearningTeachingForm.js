@@ -249,7 +249,7 @@ export default function LearningSectionForm({
                     t("Technology-based learning"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
-                    t("Any other, please specify"),
+                    t("Any other"),
                   ]}
                 />
               </Grid>

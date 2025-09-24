@@ -84,8 +84,14 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
     errorForm2FacultyDevelopmentTrainingDoc2,
   ] = useField("form2FacultyDevelopmentTrainingDoc2");
 
-  const [form2FacultyIndustryResearchExperience, errorForm2FacultyIndustryResearchExperience] = useField("form2FacultyIndustryResearchExperience");
-  const [form2FacultyResearchFocusPrograms, errorForm2FacultyResearchFocusPrograms] = useField("form2FacultyResearchFocusPrograms");
+  const [
+    form2FacultyIndustryResearchExperience,
+    errorForm2FacultyIndustryResearchExperience,
+  ] = useField("form2FacultyIndustryResearchExperience");
+  const [
+    form2FacultyResearchFocusPrograms,
+    errorForm2FacultyResearchFocusPrograms,
+  ] = useField("form2FacultyResearchFocusPrograms");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -132,8 +138,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form2FacultyIndustryResearchExperience",
-            res?.facultyQualityDoctoralDto
-              ?.industryResearchExperience
+            res?.facultyQualityDoctoralDto?.industryResearchExperience
           );
 
           setFieldValue(
@@ -192,7 +197,8 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           // 2.3.3 Programs with research focus
           setFieldValue(
             "form2FacultyResearchFocusPrograms",
-            res?.facultyDevelopmentResearchDto?.teachersInResearchProgramsCount || 0
+            res?.facultyDevelopmentResearchDto
+              ?.teachersInResearchProgramsCount || 0
           );
         } else {
           console.error("No data found");
@@ -201,7 +207,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -468,9 +474,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2FacultyIndustryResearchExperience.name}
-                    value={
-                      form2FacultyIndustryResearchExperience.value
-                    }
+                    value={form2FacultyIndustryResearchExperience.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -572,6 +576,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   </Box>
                 ))}
               </Grid> */}
+
+              <Typography sx={{ mb: 1 }}>
+                {t(
+                  "2.2.3.1 Number of full-time teachers having Industry/Research Experience during the last three years"
+                )}
+              </Typography>
             </Grid>
           </CardContent>
         </Card>
@@ -755,12 +765,6 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                  )}
-                </Typography>
-
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultySponsoredForTrainingPercentage.name}
@@ -787,6 +791,21 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyResearchFocusPrograms.name}
+                    value={form2FacultyResearchFocusPrograms.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3.1 Number of full-time teachers who attended programs with research focus during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
