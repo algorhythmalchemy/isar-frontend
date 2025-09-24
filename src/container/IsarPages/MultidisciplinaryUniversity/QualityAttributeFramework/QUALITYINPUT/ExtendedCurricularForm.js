@@ -26,6 +26,11 @@ import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIService
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAffiliatedGeneral";
+import LevelTableFieldAffiliatedGeneral from "@/components/InputFields/LevelTableFieldAffiliatedGeneral";
 
 function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -371,6 +376,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                   />
                 </FormControl>
               </Grid>
+
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -499,7 +505,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                <LevelTableFieldAffiliatedGeneral
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -510,6 +516,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
+                  placeholder={[" 2024-25", "2023-24", "2022-23"]}
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
@@ -634,7 +641,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    "Any other to be specified (Social awareness and impact level to be added)",
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -658,15 +665,30 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  {t("6.6.3 Adoption of villages (such as UBA)")}
                 </Typography>
 
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={[t("Adoption of villages (such as UBA)")]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>

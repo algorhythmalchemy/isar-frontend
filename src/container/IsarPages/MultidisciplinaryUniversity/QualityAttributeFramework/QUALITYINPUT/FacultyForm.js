@@ -263,12 +263,12 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "Teachers with doctoral degree and similar qualifications"
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
 
@@ -372,11 +372,11 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {t(" Average Experience")}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.2.1 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -389,7 +389,7 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.2.2 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
+                    "2.2.2.1Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

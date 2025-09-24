@@ -640,14 +640,14 @@ export default function FinancialResourcesForm({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.2 Percentage of revenue income through multi-disciplinary programs and researches"
+                    "4.2.3 Percentage of revenue income through multi-disciplinary programs and researches"
                   )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.2.1 Total revenue income through through multi-disciplinary programs and researches"
+                    "4.2.3.1 Total revenue income through through multi-disciplinary programs and researches"
                   )}
                 </Typography>
               </Grid>

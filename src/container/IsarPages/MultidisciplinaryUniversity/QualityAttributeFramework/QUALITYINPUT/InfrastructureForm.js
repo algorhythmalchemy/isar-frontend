@@ -348,82 +348,49 @@ export default function InfrastructureForm({
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
+            {/* Section heading */}
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
+              <Typography variant="h6" sx={{ fontWeight: "bold" }}>
                 {t("3.1 Physical Infrastructure")}
               </Typography>
             </Box>
-            <Typography variant="body1" sx={{ mb: 2 }}>
+
+            {/* Description */}
+            <Typography variant="body1" sx={{ mb: 3 }}>
               {t(
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                  "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-
-            {values?.form3InfrastructureType === "Essential" ? (
+            {/* Essential Facilities */}
+            <Box sx={{ mt: 2 }}>
+              <Typography
+                variant="subtitle1"
+                sx={{ fontWeight: "bold", mb: 1 }}
+              >
+                {t("Essential Facilities")}
+              </Typography>
               <FacilitiesTable
                 name={form3Infrastructure1.name}
                 value={form3Infrastructure1.value}
                 FACILITIES={table1}
               />
-            ) : (
+            </Box>
+
+            {/* Auxilliary Facilities */}
+            <Box sx={{ mt: 4 }}>
+              <Typography
+                variant="subtitle1"
+                sx={{ fontWeight: "bold", mb: 1 }}
+              >
+                {t("Auxilliary Facilities")}
+              </Typography>
               <FacilitiesTable2
                 name={form3InfrastructureAuxilliary.name}
                 value={form3InfrastructureAuxilliary.value}
                 FACILITIES={table2}
               />
-            )}
+            </Box>
           </CardContent>
         </Card>
       </Grid>
@@ -440,7 +407,7 @@ export default function InfrastructureForm({
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "3.2.2 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             {/* <AutoFieldText
@@ -450,7 +417,7 @@ export default function InfrastructureForm({
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.3 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
@@ -479,7 +446,7 @@ export default function InfrastructureForm({
 
             <Typography>
               {t(
-                "3.2.4 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -495,14 +462,14 @@ export default function InfrastructureForm({
             <Grid size={{ xs: 12 }}>
               <Typography sx={{ mb: 1 }}>
                 {t(
-                  "3.2.5 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning"
+                  "3.2.2 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning"
                 )}
               </Typography>
               <FormControl
                 component="fieldset"
                 error={Boolean(
                   errorForm3Infrastructure3_2_5.touched &&
-                  errorForm3Infrastructure3_2_5.error
+                    errorForm3Infrastructure3_2_5.error
                 )}
               >
                 <YesNoField
@@ -697,7 +664,7 @@ export default function InfrastructureForm({
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                    errorForm3Infrastructure42.error
+                      errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
