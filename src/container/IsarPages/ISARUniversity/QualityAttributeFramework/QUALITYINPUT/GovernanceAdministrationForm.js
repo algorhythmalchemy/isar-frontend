@@ -584,7 +584,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                    "The Institution has implemented the policy on Digital India and its e-governance activities are reflected through:"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField

@@ -104,15 +104,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
-            ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
             : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-            ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
         );
 
         setFieldValue(
@@ -189,7 +189,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -200,7 +200,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             {/* % admitted */}
             <Typography sx={{ mb: 1 }}>
@@ -440,7 +440,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>
