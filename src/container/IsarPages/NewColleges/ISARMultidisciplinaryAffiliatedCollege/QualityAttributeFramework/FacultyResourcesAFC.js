@@ -185,7 +185,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -277,12 +277,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities "
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B-Superspeciality/LL.D/D.Sc./D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
 
@@ -601,7 +601,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years. "
                   )}
                 </Typography>
 
@@ -722,34 +722,34 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid> */}
 
-                <Grid size={{ xs: 12 }}>
-                  <Typography sx={{ mb: 1 }}>
-                    {t(
-                      "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
-                    )}
-                  </Typography>
-                  <FormControl component="fieldset">
-                    <InputTextField
-                      name={form2FacultySponsoredForTrainingCount.name}
-                      value={form2FacultySponsoredForTrainingCount.value}
-                      label={t("Please Enter Number")}
-                    />
-                  </FormControl>
-                </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultySponsoredForTrainingCount.name}
+                    value={form2FacultySponsoredForTrainingCount.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
                   )}
                 </Typography>
-                  
+
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2FacultySponsoredForTrainingPercentage.name}
                     value={form2FacultySponsoredForTrainingPercentage.value}
                   />
                 </FormControl> */}
-                 {/* <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
                   )}

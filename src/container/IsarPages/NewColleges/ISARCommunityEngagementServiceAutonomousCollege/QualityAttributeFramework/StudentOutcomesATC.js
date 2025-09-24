@@ -98,15 +98,15 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             "form8Student21",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -180,7 +180,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
   // const fetchStudentOutcomes = () => {
   //   getAllDataFormNew(InstId, 8)
@@ -627,8 +627,9 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                    "8.3.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/ University/ inter-University / state/ national events for students during the last three years"
                   )}
+
                 </Typography>
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>

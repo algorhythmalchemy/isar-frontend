@@ -155,7 +155,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution,consultancy,endowments,donation, scholarships, etc. (INR in lakhs))"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -178,7 +178,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
+                    "Total revenue income from multiple sources like fees,R&D grants, salary grants,alumni contribution,consultancy, endowments,donation, scholarships, etc.",
                   ]}
                 />
               </Grid>
@@ -269,7 +269,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.2 The revenue expenditure on various heads like salaries,maintenance,administration,scholarships and assistance, electricity,transport, career guidance and skilling,employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -292,7 +292,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities etc.",
                   ]}
                 />
               </Grid>
