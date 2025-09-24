@@ -63,7 +63,6 @@ const TECIntialValues = {
   form2FacultyIndustryResearchExperience: "",
   form2FacultyResearchFocusPrograms: "",
 
-
   // Form 3 - Faculty Resources
   form3InfrastructureType: "Essential",
   form3Infrastructure1: [],
@@ -122,7 +121,6 @@ const TECIntialValues = {
   ],
   form4FinancialFundGenerated: [{ year1: "", year2: "", year3: "" }],
   form4FinancialExpenditureResearch: [{ year1: "", year2: "", year3: "" }],
-
 
   // Form 5 - Learning & Teaching
   form5Strategy: [],
@@ -303,6 +301,7 @@ const TECIntialValues = {
   form10OtherMeasureFile: null,
   form10OtherMeasureOption: [],
   form10Field13: [],
+  form10FB: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",
