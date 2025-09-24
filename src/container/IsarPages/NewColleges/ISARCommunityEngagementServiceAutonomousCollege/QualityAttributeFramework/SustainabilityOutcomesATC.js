@@ -15,6 +15,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { useAuth } from "@/context/AuthContext";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
+import TextField from "@mui/material/TextField";
 
 const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -35,6 +36,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field12New1] = useField("form10Field12New1");
   const [form10Field12New3] = useField("form10Field12New3");
   const [form10Field12New4] = useField("form10Field12New4");
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   // --- START: ADD NEW FIELD HOOKS FOR "OTHER" TEXT FIELDS ---
   // For question 10.1.4 "Any other, please specify"
@@ -488,6 +490,29 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               </Typography>
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback related to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>
