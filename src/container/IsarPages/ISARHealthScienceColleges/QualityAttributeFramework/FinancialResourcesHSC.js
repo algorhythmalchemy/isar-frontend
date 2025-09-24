@@ -85,13 +85,13 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -109,13 +109,13 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.2",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.2",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
         } else {
@@ -125,7 +125,7 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -148,9 +148,7 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.1 The amount received towards Capital- Government grants,
-                  management contributions, loans, endowments, etc. (INR in
-                  lakhs)
+                  4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs)
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -172,7 +170,7 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
+                    "Total revenue income from multiple sources like fees,R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc.",
                   ]}
                 />
               </Grid>
@@ -258,9 +256,7 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.2 The expenditure on various infrastructure like academic
-                  infrastructure, library, hostels, laboratory, equipments,
-                  residence, amenities, payment of rentals (INR in lakhs)
+                  4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co curricular activities, etc. (INR in lakhs)
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -282,7 +278,7 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
                 />
               </Grid>

@@ -100,11 +100,11 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -112,9 +112,9 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue(
@@ -122,9 +122,9 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -159,11 +159,11 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           // other‑details field
@@ -177,11 +177,11 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -190,11 +190,11 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
         } else {
           console.error("No data found");
@@ -203,7 +203,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -216,7 +216,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.1 Domain-related Clubs, Activities and Festivals
+                Domain-related Clubs and Activities
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -224,7 +224,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Institution has established domain-related clubs
+                  6.1 Institution has established domain-related clubs
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -492,9 +492,10 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.1 Number of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels year-wise during the last three years
+                  6.5.1  Number of students who  participated in sports
+                  events organized by other institutions at the   Inter
+                  Collegiate (University) , District,  State, Regional and
+                  National  levels year-wise during the last three years
                 </Typography>
                 <LevelTableField
                   name="form6Field8"

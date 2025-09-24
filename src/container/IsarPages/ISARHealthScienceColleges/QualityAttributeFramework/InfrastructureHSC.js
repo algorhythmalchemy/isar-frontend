@@ -31,22 +31,27 @@ import { useAuth } from "@/context/AuthContext";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const table1 = [
   { id: 1, label: "Classrooms" },
-  { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
-  { id: 6, label: "Playground" },
-  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Smart class rooms" },
+  { id: 2, label: "Teaching Laboratories/Clinical skill Laboratories/Teaching Hospital/Diagnostic Laboratory" },
+  { id: 3, label: "Simulation Centre" },
+  { id: 4, label: "Infrastructure for community based learning (Rural, Urban and Satellite Health Centre)" },
+  { id: 5, label: "Hostel" },
+  { id: 6, label: "Canteen" },
+  { id: 7, label: "Sports facilities" },
+  { id: 8, label: "Playground" },
+  { id: 9, label: "Separate, clean washrooms for girls and for boys" },
+  { id: 10, label: "Potable drinking water facilities" },
+  { id: 11, label: "Smart class rooms" }
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 12, label: "Language Lab" },
+  { id: 13, label: "Herbal Garden" },
+  { id: 14, label: "Animal House/Holding facility" },
+  { id: 15, label: "Gymnasium" },
+  { id: 16, label: "Seminar halls" },
+  { id: 17, label: "Faculty common room" },
+  { id: 18, label: "Ladies common room" },
+
 ];
 
 const InfrastructureHSC = ({ setCountValue }) => {
@@ -221,7 +226,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -286,7 +291,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -320,8 +325,10 @@ const InfrastructureHSC = ({ setCountValue }) => {
               {/* <HelpTooltip title="Resources expenditure" /> */}
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on books, e-books and digital resources
-              (INR in lakhs)
+              3.2.1 Percentage of expenditure on
+              purchase/subscription of books, e-books and
+              digital resources during last three years (INR in
+              lakhs)
             </Typography>
             {/* <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -341,15 +348,22 @@ const InfrastructureHSC = ({ setCountValue }) => {
             </FormControl> */}
 
             <Typography>
-              3.2.2 Total revenue expenditure excluding salary year-wise
+              3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)
+            </Typography>
+
+
+            <Typography>
+              3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Total expenditure excluding salary (INR in Lakhs)",
               ]}
             />
+
 
             {/* <Grid container>
               <Grid size={{ xs: 12 }}>
@@ -427,9 +441,43 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid> */}
+
+
+            <Typography sx={{ mt: 2 }}>
+              Clinical Materials
+            </Typography>
+
+            <Typography>
+              3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years
+            </Typography>
+
+            <Typography>
+              3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years.teaching hospital year-wise during the last three years.
+            </Typography>
+
+
+            <Typography>
+              3.2.2.2: Number of patients treated as inpatients in the teaching hospital year-wise during the last three years.
+            </Typography>
+
+            <Typography>
+              3.2.3 Average number of investigations in the teaching hospital for the last three years
+            </Typography>
+
+            <Typography>
+              3.2.3.1  Number of investigations as outpatients in the teaching hospital year-wise during the last three years.
+            </Typography>
+
+            <Typography>
+              3.2.3.2: Number of investigations as inpatients in the teaching hospital year-wise during the last three years.
+            </Typography>
+
+
           </CardContent>
         </Card>
       </Grid>
+
+
 
       {/* 3.5 Divyangjan-friendly Facilities */}
       <Grid size={{ xs: 12 }}>
@@ -453,8 +501,8 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
                 "Divyangjan-friendly washrooms",
                 "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                "Assistive technology and facilities for Divyangjan- accessible",
+                "Website, screen-reading software, mechanized equipment"
               ]}
             />
           </CardContent>
@@ -490,7 +538,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  3.4.2.1 Number of desktops/laptops available for student usage
+                  3.4.2 Student-Computer ratio for the latest completed academic year
                 </Typography>
                 <FormControl component="fieldset">
                   {/* <AutoFieldText
@@ -501,7 +549,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography>
-                  3.4.2.1 Number of desktops/laptops available for student’s
+                  a. Number of desktops/laptops available for student’s
                   usage
                 </Typography>
                 <FormControl component="fieldset">
@@ -511,6 +559,12 @@ const InfrastructureHSC = ({ setCountValue }) => {
                     label={"Please Enter Number"}
                   />
                 </FormControl>
+              </Grid>
+
+              <Grid>
+                <Typography sx={{ mt: 2 }}>
+                  3.4.3 Institution has the telemedicine facility :
+                </Typography>
               </Grid>
 
               {/* <Grid size={{ xs: 12 }}>
