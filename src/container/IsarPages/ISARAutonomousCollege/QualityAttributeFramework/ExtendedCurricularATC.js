@@ -93,45 +93,40 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           // setFieldValue(
           //   "form6Field7",
           //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
+          // )
 
           setFieldValue(
             "form6Field1",
-            res?.domainRelatedEngagements?.supportingDocuments === null
-              ? []
-              : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+            res?.domainRelatedEngagements?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
 
           setFieldValue(
             "form6Field2",
-            res?.culturalEngagements?.supportingDocuments === null
-              ? []
-              : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+            res?.culturalEngagements?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
 
           setFieldValue(
             "form6Field3",
-            res?.mentalWellbeing?.supportingDocuments === null
-              ? []
-              : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+            res?.mentalWellbeing?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
 
-          setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+          setFieldValue("form6Field4", res?.valueEducation?.coursesCount ?? "");
+          
           setFieldValue(
             "form6Field5",
             res?.valueEducation?.lecturesSeminarsCount
           );
+
+
 
           // if you still want the raw docs array
           setFieldValue(
@@ -141,7 +136,8 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             ]
           );
 
-          setFieldValue("form6Field8", [
+          setFieldValue("form6Field8sports", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -156,14 +152,10 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form6Field10",
-            res?.communityAndHealth?.supportingDocuments === null
-              ? []
-              : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+            res?.communityAndHealth?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
 
           // other‑details field
@@ -174,25 +166,17 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form6Field11",
-            res?.communityAndHealth?.supportingDocuments === null
-              ? []
-              : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+            res?.healthAndHygeine?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
-
-          // Check if village adoption data exists and set value to "yes" or "no"
-          const hasAdoptedVillages =
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments &&
-            res.communityAndHealth.villageAdopted.supportingDocuments.length > 0;
 
           setFieldValue(
             "form6Field12",
-            hasAdoptedVillages ? "yes" : "no"
+            res?.villageAdopted?.adoption[0]?.optionId?.toString() || "0"
           );
+
         } else {
           console.error("No data found");
         }
@@ -226,6 +210,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 <MultiSelectCheckboxField
                   name="form6Field1"
                   value={form6Field1.value}
+                  otherDetailsName="form6Field1Deatils"
                   options={[
                     t("Domain Clubs"),
                     t(
@@ -266,6 +251,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 <MultiSelectCheckboxField
                   name="form6Field2"
                   value={form6Field2.value}
+                  otherDetailsName="form6Field2Deatils"
                   options={[
                     t("Cultural Clubs"),
                     t(
@@ -312,6 +298,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 <MultiSelectCheckboxField
                   name="form6Field3"
                   value={form6Field3.value}
+                  otherDetailsName="form6Field3Deatils"
                   options={[
                     t("Yoga"),
                     t("Counselling"),
@@ -511,10 +498,10 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <LevelTableField
                   name="form6Field8sports"
-                  value={values.form6Field8sports}
+                  value={form6Field8sports.value}
 
                   // CORRECTED: Match these keys to your data structure
-                  fieldKeys={["interCollegiate", "state", "regional", "national"]}
+                  fieldKeys={["university", "state", "regional", "national"]}
 
                   // CORRECTED: These are the headers for the data columns
                   colLabels={[
@@ -634,7 +621,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 <MultiSelectCheckboxField
                   name="form6Field10"
                   value={form6Field10.value}
-                  otherDetailsName={"form6OtherCommunityDetails"}
+                  otherDetailsName={"form6Field10Details"}
                   options={[
                     t("Improved gender ratio"),
                     t("Improved GER"),
@@ -660,6 +647,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 <MultiSelectCheckboxField
                   name="form6Field11"
                   value={form6Field11.value}
+                  otherDetailsName={"form6Field11Details"}
                   options={[
                     t("Medical camps"),
                     t("Blood donation camps"),
@@ -676,10 +664,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   </Typography>
                   <RadioGroup
                     row
+                    aria-label="form6Field12"
                     name="form6Field12"
                     value={form6Field12.value}
                     onChange={(event) => {
-                      setFieldValue("form6Field12", event.currentTarget.value);
+                      setFieldValue("form6Field12", event.target.value);
                     }}
                   >
                     <FormControlLabel
