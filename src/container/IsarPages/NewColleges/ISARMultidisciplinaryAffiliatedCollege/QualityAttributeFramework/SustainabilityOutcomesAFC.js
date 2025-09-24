@@ -528,10 +528,8 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    t("Green Audit"),
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
-                    t("Use of electric vehicles"),
                   ]}
                 />
               </Grid>
