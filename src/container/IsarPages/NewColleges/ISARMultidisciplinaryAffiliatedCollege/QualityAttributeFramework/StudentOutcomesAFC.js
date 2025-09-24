@@ -168,15 +168,15 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -238,7 +238,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -453,6 +453,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("8.2 Pass Percentage")}</Typography>
+
                 {/* <HelpTooltip
                   title={
                     <ul>
@@ -470,6 +471,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   }
                 /> */}
               </Box>
+
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
@@ -486,6 +488,14 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                {t(
+                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.2.1 Number of final year students who passed the university examination year-wise during the last three years"
@@ -495,7 +505,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of students admitted in the first year of various programmes",
+                  "Number of final year students who passed the university examination",
                 ]}
               />
             </Box>
@@ -510,7 +520,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of final year students who appeared for the university examination ",
                 ]}
               />
             </Box>
@@ -623,6 +633,14 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 />
               </Box> */}
             </Box>
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="h6" gutterBottom>
+                {t(
+                  "Percentage of graduates progressing  to higher education/placement/employment, selfemployment/entrepreneur /research and social work during the last three years"
+                )}
+              </Typography>
+            </Box>
+
             {/* % progressing */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -876,15 +894,15 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
         </Card>
       </Grid>
 
-      {/* 8.5 Final “Database” section */}
-      {/* <Grid size={{ xs: 12 }}>
+      {/* 8.5 Final “Database” section  */}
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 8.5 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
-            </Box>
+            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -893,12 +911,12 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   )}
                 </Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.5"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>
@@ -910,7 +928,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   )
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -927,7 +945,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.5"}
                         nameFile={`form8Student16Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student16Doc[${idx}].purpose`}
@@ -952,11 +970,11 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
-      </Grid> */}
+      </Grid>
     </Grid>
   );
 }

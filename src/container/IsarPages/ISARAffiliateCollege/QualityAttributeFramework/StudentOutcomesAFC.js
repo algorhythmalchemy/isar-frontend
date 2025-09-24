@@ -589,13 +589,13 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
               <Typography variant="body1" gutterBottom>
                 {t(
-                  " Percentage of graduates progressing to higher education/placement/employment, self- employment/entrepreneur /research and social work during the last three years"
+                  "8.3.1 Percentage of graduates progressing to higher education/placement/employment, self- employment/entrepreneur /research and social work during the last three years"
                 )}
               </Typography>
 
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -614,7 +614,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.2 Number of students graduated year-wise, during the last three years"
+                  "8.3.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField

@@ -928,10 +928,8 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    `No. of IPRs granted: ${t(
-                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
-                    )}`,
-                    "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
+                    "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
+                    "No. of IPRs published: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
                   ]}
                   label="Academic Year"
                 />
@@ -949,7 +947,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <FinancialYearField
                   name={form9External64.name}
                   value={form9External64.value}
-                  option={["No. od OER"]}
+                  option={["No. of OER"]}
                   label="Academic Year"
                 />
               </Grid>

@@ -320,8 +320,8 @@ const InfrastructureTEC = ({ setCountValue }) => {
               {/* <HelpTooltip title="Resources expenditure" /> */}
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on purchase/subscription  Audited
-              income of books, e-books and digital resources during last and
+              Percentage of expenditure on purchase/subscription
+              of books, e-books and digital resources during last and
               expenditure three years
             </Typography>
             {/* <AutoFieldText

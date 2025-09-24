@@ -379,7 +379,7 @@ export default function LearningSectionForm({
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
-                    t("Any other, please specify"),
+                    t("Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills)"),
                   ]}
                 />
               </Grid>
@@ -447,11 +447,11 @@ export default function LearningSectionForm({
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
                     t("Sharing copies of answer-scripts"),
-                    t("Re-totaling"),
+                    "Re-totalling",
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
                     t("Supplementary exams within the semester"),
-                    t("Any other, please specify"),
+                    t("Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills)"),
                   ]}
                 />
               </Grid>

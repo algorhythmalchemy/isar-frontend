@@ -1178,6 +1178,9 @@ const QAFATC = () => {
 
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
 
+  console.log("collegATCCurrentStep=====  ", collegATCCurrentStep);
+
+
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1691,6 +1694,10 @@ const QAFATC = () => {
   // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
+    console.log("handle next clicked====>", stepValues);
+    console.log("collegATCCurrentStep in  handleNext ====>", collegATCCurrentStep);
+
+
     if (collegATCCurrentStep == 0) {
       // Curriculum Form
       const form1PayLoad = {
@@ -2005,6 +2012,8 @@ const QAFATC = () => {
       };
       submitLearningTeachingForm5(form5PayLoad);
     } else if (collegATCCurrentStep == 5) {
+      console.log("stepValues======", stepValues);
+
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -2012,6 +2021,7 @@ const QAFATC = () => {
           selectedActivityIds: stepValues?.form6Field1?.map(
             (item) => item?.optionId
           ),
+          otherStrategyDetails: stepValues?.form6Field1Deatils,
           supportingDocuments: stepValues?.form6Field1?.map(
             (item) => item?.documents
           ),
@@ -2021,6 +2031,7 @@ const QAFATC = () => {
           selectedActivityIds: stepValues?.form6Field2?.map(
             (item) => item?.optionId
           ),
+          otherStrategyDetails: stepValues?.form6Field2Deatils,
           supportingDocuments: stepValues?.form6Field2?.map(
             (item) => item?.documents
           ),
@@ -2030,55 +2041,64 @@ const QAFATC = () => {
           selectedActivityIds: stepValues?.form6Field3?.map(
             (item) => item?.optionId
           ),
+          otherStrategyDetails: stepValues?.form6Field3Deatils,
           supportingDocuments: stepValues?.form6Field3?.map(
             (item) => item?.documents
           ),
         },
         valueEducation: {
           id: "6.4",
-          coursesCount: stepValues?.form6Field4,
-          lecturesSeminarsCount: stepValues?.form6Field5,
-          supportingDocuments: stepValues?.form6Field6Doc,
+          coursesCount: Number(stepValues?.form6Field4,),
+          lecturesSeminarsCount: Number(stepValues?.form6Field5),
+          // supportingDocuments: stepValues?.form6Field6Doc,
         },
         sportsParticipation: {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            university: stepValues?.form6Field8sports[0],
+            state: stepValues?.form6Field8sports[1],
+            regional: stepValues?.form6Field8sports[2],
+            national: stepValues?.form6Field8sports[3],
           },
-          supportingDocuments: stepValues?.form6Field9Doc,
+          // supportingDocuments: stepValues?.form6Field9Doc,
         },
         communityAndHealth: {
           id: "6.6",
-          communityFocus: {
-            selectedOptionIds: stepValues?.form6Field10?.map(
-              (item) => item?.optionId
-            ),
-            otherCommunityDetails: stepValues?.form6OtherCommunityDetails,
-            supportingDocuments: stepValues?.form6Field10?.map(
-              (item) => item?.documents
-            ),
-          },
-          healthRelated: {
-            healthRelatedOptionIds: stepValues?.form6Field11?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form6Field11?.map(
-              (item) => item?.documents
-            ),
-          },
-          villageAdopted: {
-            supportingDocuments: [],
-            // ?.map(
-            //   (item) => item?.documents
-            // ),
-            adopted:
-              stepValues?.form6Field12
-            // ?.map((item) => item?.optionId).length >
-            // 0,
-          },
+          selectedOptionIds: stepValues?.form6Field10?.map(
+            (item) => item?.optionId
+          ),
+          otherStrategyDetails: stepValues?.form6Field10Details,
+          supportingDocuments: stepValues?.form6Field10?.map(
+            (item) => item?.documents
+          ),
+
+        },
+
+        healthAndHygeine: {
+          id: "6.6.2",
+          selectedOptionIds: stepValues?.form6Field11?.map(
+            (item) => item?.optionId
+          ),
+          otherStrategyDetails: stepValues?.form6Field11Details,
+          supportingDocuments: stepValues?.form6Field11?.map(
+            (item) => item?.documents
+          ),
+
+        },
+        villageAdopted: {
+          id: "6.6",
+          adoption: [
+            {
+              optionId: stepValues?.form6Field12,
+              // ?.map((item) =>
+              //   item?.optionId.toString()
+              // ),
+              // documents: stepValues?.form1Curriculum5?.map(
+              //   (item) => item?.documents
+              // ),
+            },
+          ],
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -2292,6 +2312,9 @@ const QAFATC = () => {
             (item) => item?.documents
           ),
         },
+        feedBack: {
+          text: stepValues?.form10FB
+        }
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2374,7 +2397,7 @@ const QAFATC = () => {
         initialValues={{
           ...valuesA,
         }}
-        validationSchema={stepSchemas[collegATCCurrentStep]}
+        // validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

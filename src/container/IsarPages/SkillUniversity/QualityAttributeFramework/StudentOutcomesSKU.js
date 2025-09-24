@@ -104,15 +104,15 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
             : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
         );
 
         setFieldValue(
@@ -525,7 +525,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
       </Grid>
 
       {/* Final “Database” section */}
-      {/* <Grid size={{ xs: 12 }}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -533,7 +533,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                 8.4 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
             </Box>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+            {/* <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   {t(
@@ -547,7 +547,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                   attributeType={"university"}
                 />
               </Box>
-            </Box>
+            </Box> */}
             <Grid container>
               <Grid>
                 <Typography>
@@ -556,7 +556,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -598,11 +598,11 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
-      </Grid> */}
+      </Grid>
     </Grid>
   );
 };
