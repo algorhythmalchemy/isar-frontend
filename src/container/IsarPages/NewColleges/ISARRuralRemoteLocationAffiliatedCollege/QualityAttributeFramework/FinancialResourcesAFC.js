@@ -21,7 +21,7 @@ import { getFinancialResourcesManagement } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -38,7 +38,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
   const [form4Financial6Doc, errorForm4Financial6Doc] =
     useField("form4Financial6Doc");
-    
+
   const [form4Financial7, errorForm4Financial7] = useField("form4Financial7");
 
   const handleAdd = (fieldName, Id) => {
@@ -69,7 +69,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId)
+    getAllDataFormNew(InstId, 4)
       .then((res) => {
         if (res) {
           setCountValue(1);
@@ -89,13 +89,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1.1",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1.1",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -113,21 +113,21 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1.2",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1.2",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
-          
+
           setFieldValue("form4Financial7", [
-            res?.revenueData?.fundGenerated?.data || {
-                year1: "",
-                year2: "",
-                year3: "",
+            res?.revenueData?.percentageFund?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
             },
           ]);
 
@@ -138,7 +138,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -203,40 +203,40 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           </CardContent>
         </Card>
       </Grid>
-      
+
       {/* 4.1.2: Percentage of fund generated through special schemes */}
       <Grid size={{ xs: 12 }}>
         <Card
-            variant="outlined"
-            sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
-            <CardContent>
-                <Box sx={{ display: "flex" }}>
-                    <Typography variant="h6">
-                        {t("4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income")}
-                    </Typography>
-                </Box>
-                
-                <Grid container direction="column" spacing={2}>
-                    <Grid size={{ xs: 12 }}>
-                        <Typography variant="body1" gutterBottom>
-                            {t(
-                                "4.1.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
-                            )}
-                        </Typography>
-                    </Grid>
-                    
-                    <Grid size={{ xs: 12 }}>
-                        <FinancialYearField
-                            name={form4Financial7.name}
-                            value={form4Financial7.value}
-                            option={[
-                                "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
-                            ]}
-                        />
-                    </Grid>
-                </Grid>
-            </CardContent>
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income")}
+              </Typography>
+            </Box>
+
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.1.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                  )}
+                </Typography>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial7.name}
+                  value={form4Financial7.value}
+                  option={[
+                    "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
+                  ]}
+                />
+              </Grid>
+            </Grid>
+          </CardContent>
         </Card>
       </Grid>
     </Grid>

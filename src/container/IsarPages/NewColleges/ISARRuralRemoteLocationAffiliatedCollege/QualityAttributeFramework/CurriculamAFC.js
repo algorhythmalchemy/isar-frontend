@@ -24,7 +24,7 @@ import { getCurriculum } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -73,7 +73,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getAllDataFormNew(InstId, 1)
       .then((res) => {
         if (res) {
           setCountValue(3);
@@ -115,7 +115,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -295,7 +295,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm1CurriculumIndian.touched &&
-                      errorForm1CurriculumIndian.error
+                    errorForm1CurriculumIndian.error
                   )}
                 >
                   {/* Pass only the string name (not value) */}
@@ -348,7 +348,7 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
               component="fieldset"
               error={Boolean(
                 errorForm1CurriculumFeedback.touched &&
-                  errorForm1CurriculumFeedback.error
+                errorForm1CurriculumFeedback.error
               )}
             >
               <MultiSelectCheckboxField

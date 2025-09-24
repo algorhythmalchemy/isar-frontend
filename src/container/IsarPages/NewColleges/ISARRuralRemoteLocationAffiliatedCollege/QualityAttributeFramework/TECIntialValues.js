@@ -107,6 +107,7 @@ const TECIntialValues = {
   ],
   // form4Financial4: "",
   form4Financial5: [{ year1: "", year2: "", year3: "" }],
+  form4Financial7: [{ year1: "", year2: "", year3: "" }],
   form4Financial6Doc: [
     {
       purpose: "",
@@ -187,6 +188,7 @@ const TECIntialValues = {
   form8Student1Auto: "",
   form8Student2: [{ year1: "", year2: "", year3: "" }],
   form8Student3: [{ year1: "", year2: "", year3: "" }],
+  form8Student17: [{ year1: "", year2: "", year3: "" }],
   form8Student4Doc: [
     {
       purpose: "",
@@ -296,6 +298,19 @@ const TECIntialValues = {
   form10OtherMeasureFile: null,
   form10OtherMeasureOption: [],
   form10Field13: [],
+  form10Field14: [],
+  form10Field15: [],
+  form10Field16: "",
+  form10Field16Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1",
+      previewUrl: "",
+    },
+  ],
+  form10FB: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",

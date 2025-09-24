@@ -28,25 +28,24 @@ import { getInfrastructure } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 6, label: "Playground" },
-  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 3, label: "Playground" },
+  { id: 4, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 5, label: "Potable drinking water facilities" },
 ];
 
 const table2 = [
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 3, label: "Hostel" },
-  { id: 5, label: "Sports 	facilities" },
-  { id: 9, label: "Smart class rooms" },
-  { id: 4, label: "Canteen" },
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 6, label: "Language Lab" },
+  { id: 7, label: "Seminar hallsostel" },
+  { id: 8, label: "Faculty common room" },
+  { id: 9, label: "Ladies common room" },
+  { id: 10, label: "Hostel" },
+  { id: 11, label: "Sports facilities" },
+  { id: 12, label: "Smart class rooms" },
+  { id: 13, label: "Canteen" },
 ];
 
 const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
@@ -128,7 +127,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
-    getInfrastructure(InstId)
+    getAllDataFormNew(InstId, 3)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -223,7 +222,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -291,7 +290,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -336,8 +335,13 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               value={form3Infrastructure3Auto.value}
             /> */}
 
-            {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+            <Typography sx={{ mt: 2 }}>
+              3.2.1 Expenditure on
+              purchase/subscription of
+              books, e-books and digital
+              resources/offline digital books
+              year-wise during last three years
+              (INR in Lakhs)
             </Typography>
 
             <FormControl>
@@ -346,10 +350,10 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
-              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+              {t("3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)")}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
@@ -455,7 +459,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography variant="h6">
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "The institution has Divyangjan-friendly, barrier-free environment facilities like"
               )}
             </Typography>
 
@@ -473,9 +477,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-                t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                ),
+               
               ]}
             />
           </CardContent>

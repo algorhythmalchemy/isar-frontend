@@ -43,7 +43,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import routes from "@/utils/routes";
 import TECIntialValues from "./TECIntialValues";
-
+import { submitAllDataForm } from "@/lib/axiosApiServices";
 // Section A Forms
 const CurriculamAFC = lazy(() => import("./CurriculamAFC"));
 const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesAFC"));
@@ -1112,7 +1112,7 @@ const QRRAFC = () => {
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const res = await submitCurriculum(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 1);
       if (res) {
         setCurriculumFormCount(3);
         dispatch(setCollegeAFCStep(null));
@@ -1128,11 +1128,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1144,7 +1143,7 @@ const QRRAFC = () => {
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const res = await submitFacultyResources(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 2);
       if (res) {
         setFacultyFormCount(3);
         dispatch(setCollegeAFCStep(null));
@@ -1160,11 +1159,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1176,7 +1174,7 @@ const QRRAFC = () => {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 31);
       if (res) {
         setInfrastructureFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1192,11 +1190,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1208,7 +1205,7 @@ const QRRAFC = () => {
 
   const submitFinancialResourcesForm4 = async (payload) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 4);
       if (res) {
         setFinancialFormCount(1);
         dispatch(setCollegeAFCStep(null));
@@ -1224,11 +1221,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1240,7 +1236,7 @@ const QRRAFC = () => {
 
   const submitLearningTeachingForm5 = async (payload) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 5);
       if (res) {
         setLearningTeachingFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1256,11 +1252,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1272,7 +1267,7 @@ const QRRAFC = () => {
 
   const submitExtendedCurricularForm6 = async (payload) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 6);
       if (res) {
         setExtendedFormCount(6);
         dispatch(setCollegeAFCStep(null));
@@ -1288,11 +1283,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1304,7 +1298,7 @@ const QRRAFC = () => {
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 7);
       if (res) {
         setGovernanceFormCount(7);
         dispatch(setCollegeAFCStep(null));
@@ -1323,11 +1317,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1339,7 +1332,7 @@ const QRRAFC = () => {
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {
         setStudentOutcomesFormCount(5);
         dispatch(setCollegeAFCStep(null));
@@ -1355,11 +1348,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1371,7 +1363,7 @@ const QRRAFC = () => {
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 9);
       if (res) {
         setResearchInnovationFormCount(2);
         dispatch(setCollegeAFCStep(null));
@@ -1387,11 +1379,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1403,7 +1394,7 @@ const QRRAFC = () => {
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitAllDataForm(payload, InstId, 10);
       if (res) {
         setSustainabilityFormCount(4);
         dispatch(setCollegeAFCStep(null));
@@ -1423,11 +1414,10 @@ const QRRAFC = () => {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1599,6 +1589,11 @@ const QRRAFC = () => {
             id: "4.1.2",
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
+          },
+          percentageFund: {
+            id: "4.1.2.1",
+            data: stepValues?.form4Financial7[0],
+            // supportingDocuments: stepValues?.form4Financial6Doc,
           },
         },
       };
@@ -1805,6 +1800,7 @@ const QRRAFC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
+          percentageFundOfStudent: stepValues?.form8Student17[0],
           supportingDocuments: stepValues?.form8Student4Doc,
         },
 
@@ -1863,20 +1859,20 @@ const QRRAFC = () => {
         (key) => checkQAFStatus[key] === true
       );
 
-      if (!allPreviousFormsSubmitted) {
-        // If not all forms are submitted, show a notification and stop.
-        notify({
-          message:
-            "Please complete and save all previous sections before submitting the final form.",
-          variant: "warning",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        setSubmitting(false); // Stop the form's submitting state
-        return; // Exit the function
-      }
+      // if (!allPreviousFormsSubmitted) {
+      //   // If not all forms are submitted, show a notification and stop.
+      //   notify({
+      //     message:
+      //       "Please complete and save all previous sections before submitting the final form.",
+      //     variant: "warning",
+      //     anchorOrigin: {
+      //       vertical: "top",
+      //       horizontal: "right",
+      //     },
+      //   });
+      //   setSubmitting(false); // Stop the form's submitting state
+      //   return; // Exit the function
+      // }
 
       const form10Payload = {
         communityActivities: {
@@ -1919,6 +1915,32 @@ const QRRAFC = () => {
             (item) => item?.documents
           ),
         },
+        economicBenefit: {
+          id: "10.1.3",
+          selectedMonitoringIds: stepValues?.form10Field14?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field14?.map(
+            (item) => item?.documents
+          ),
+        },
+        economicBenefitRuralAndRemote: {
+          id: "10.1.4",
+          selectedMonitoringIds: stepValues?.form10Field15?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field15?.map(
+            (item) => item?.documents
+          ),
+        },
+        HeiPublish: {
+          id: "10.4.2",
+          newsLetter: stepValues?.form10Field16,
+          supportingDocuments: stepValues?.form10Field16Doc,
+        },
+        feedBack: {
+          text: stepValues?.form10FB
+        }
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -1999,7 +2021,7 @@ const QRRAFC = () => {
         initialValues={{
           ...TECIntialValues,
         }}
-        validationSchema={stepSchemas[collegeAFCCurrentStep]}
+        // validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
