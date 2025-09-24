@@ -29,6 +29,7 @@ import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
 const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -53,7 +54,8 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const [form6Field10, errorForm6Field10] = useField("form6Field10");
   const [form6Field11, errorForm6Field11] = useField("form6Field11");
   const [form6Field12, errorForm6Field12] = useField("form6Field12");
-  const [form6Field8sports, errorform6Field8sports] = useField("form6Field8sports");
+  const [form6Field8sports, errorform6Field8sports] =
+    useField("form6Field8sports");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -120,13 +122,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount ?? "");
-          
+
           setFieldValue(
             "form6Field5",
             res?.valueEducation?.lecturesSeminarsCount
           );
-
-
 
           // if you still want the raw docs array
           setFieldValue(
@@ -176,7 +176,6 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             "form6Field12",
             res?.villageAdopted?.adoption[0]?.optionId?.toString() || "0"
           );
-
         } else {
           console.error("No data found");
         }
@@ -184,7 +183,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -219,9 +218,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    (
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -260,9 +257,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    (
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -496,13 +491,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "6.5.1.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                <LevelTableFieldAutonomousGeneral
                   name="form6Field8sports"
                   value={form6Field8sports.value}
-
                   // CORRECTED: Match these keys to your data structure
                   fieldKeys={["university", "state", "regional", "national"]}
-
                   // CORRECTED: These are the headers for the data columns
                   colLabels={[
                     "Level",
@@ -511,7 +504,6 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Regional",
                     "National",
                   ]}
-
                   rowHeader="Number of students who participated"
                 />
               </Grid>
@@ -635,7 +627,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    "Any other, please specify (Social awareness and impact level to be added)"
+                    "Any other, please specify (Social awareness and impact level to be added)",
                   ]}
                   QuestionId="6.6.1"
                 />
