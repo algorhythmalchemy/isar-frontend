@@ -378,6 +378,25 @@ function MultiSelectCheckboxField({
                   />
                 )}
 
+                {purpose === "Any other to be specified." && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
+
                 {purpose === "Any other, please specify (For eg:Self - assessment, Peer Assessment, Assessment of Vocational skills" && (
                   <TextField
                     disabled={disabled}
@@ -435,11 +454,66 @@ function MultiSelectCheckboxField({
                   />
                 )}
 
+                {purpose === "Any other employability related initiatives" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
 
-
+                {purpose === "Specify if there is any other Cell" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
 
                 {purpose ===
-                  "Any other, please specify (For eg: Self-assessment, Peer Assessment,Assessment of Vocational Skills)" && (
+                  "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)" && (
+                    <TextField
+                      disabled={disabled}
+                      label="Please specify"
+                      name={otherDetailsName}
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                      value={values[otherDetailsName] || ""}
+                      onChange={(e) =>
+                        setFieldValue(otherDetailsName, e.target.value)
+                      }
+                      sx={{
+                        mt: 2,
+                        "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                      }}
+                    />
+                  )}
+
+                {purpose ===
+                  "Any other" && (
                     <TextField
                       disabled={disabled}
                       label="Please specify"
@@ -477,6 +551,27 @@ function MultiSelectCheckboxField({
                       }}
                     />
                   )}
+
+
+
+                {purpose === "Any other innovative method employed" && (
+                  <TextField
+                    disabled={disabled}
+                    label="Please specify"
+                    name={otherDetailsName}
+                    variant="outlined"
+                    margin="normal"
+                    fullWidth
+                    value={values[otherDetailsName] || ""}
+                    onChange={(e) =>
+                      setFieldValue(otherDetailsName, e.target.value)
+                    }
+                    sx={{
+                      mt: 2,
+                      "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                    }}
+                  />
+                )}
 
 
                 {purpose ===

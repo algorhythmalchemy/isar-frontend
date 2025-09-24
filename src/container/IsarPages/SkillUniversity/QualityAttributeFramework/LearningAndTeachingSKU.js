@@ -244,7 +244,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                     "Live Project",
                     "On-the-Job Training",
                     "Digital Pedagogy",
-                    t("Any other, please specify"),
+                    "Any other",
                   ]}
                 />
               </Grid>
@@ -375,7 +375,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                     "Hands-on skills/ Workshop skills",
                     "Employability skills Soft skills, and life skills",
                     "On Demand Assessment",
-                    t("Any other, please specify"),
+                    "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
                   ]}
                 />
               </Grid>
@@ -449,7 +449,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                     t("Re-totaling"),
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
-                    t("Any other, please specify"),
+                    "Any other innovative method employed",
                   ]}
                 />
               </Grid>
@@ -557,7 +557,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
+                    "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the students"
                   )}
                 </Typography>
                 {/* <FormControl>
@@ -572,7 +572,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
+                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the students year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField

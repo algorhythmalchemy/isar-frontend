@@ -86,7 +86,7 @@ const table2 = [
   {
     id: 19,
     label:
-      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
+      "Artifacts (classification in terms of academic/non‑curriculum area)",
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
@@ -391,7 +391,7 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -466,15 +466,15 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
 
             <Typography>
-              {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
+              {
+                "3.2.2 Total Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              }
             </Typography>
             <FinancialYearField
               name={form3Infrastructure21.name}
               value={form3Infrastructure21.value}
               option={[
-                "Total revenue expenditure excluding salary (INR in Lakhs)",
+                "Total expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
@@ -602,7 +602,7 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                "Any other to be specified.",
               ]}
             />
           </CardContent>
@@ -662,7 +662,7 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
@@ -682,7 +682,7 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
@@ -806,12 +806,12 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
                   "Built environment with ramps/lifts and other facilities for easy access to classrooms."
                 ),
                 t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
-                ),
+
+                "Signage including tactile path, lights, display boards and sign posts in local language"
+                ,
+
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                ,
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
@@ -837,7 +837,7 @@ const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
               value={form3Infrastructures6.value}
               options={[
                 t("Innovation/tinkering labs"),
-                t("Any other, please specify"),
+                "Any other",
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />
