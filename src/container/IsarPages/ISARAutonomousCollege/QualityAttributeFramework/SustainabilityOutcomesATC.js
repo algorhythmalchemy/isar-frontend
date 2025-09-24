@@ -448,7 +448,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind energy"),
                     t("Biogas plant"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),

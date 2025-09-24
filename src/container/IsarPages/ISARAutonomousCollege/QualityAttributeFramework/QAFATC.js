@@ -1277,7 +1277,7 @@ const QAFATC = () => {
         {
           key: "sustainabilityOutcomes",
           statusKey: "sustainability_outcomes",
-          title: t("10. Sustainability Outcomes"),
+          title: t("10. Sustainability Outcomes and Green Initiatives."),
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,

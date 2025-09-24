@@ -292,7 +292,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -357,7 +357,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -397,7 +397,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             {/* <AutoFieldText
@@ -407,7 +407,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -423,7 +423,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography>
               {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -617,7 +617,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
@@ -742,7 +742,6 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-                t("website, screen-reading software, mechanized equipment"),
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
