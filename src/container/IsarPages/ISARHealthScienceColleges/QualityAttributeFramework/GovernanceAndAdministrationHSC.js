@@ -18,7 +18,7 @@ import { getGovernanceAdministration } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
-  import { getAllDataFormNew } from "@/lib/axiosApiServices";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function GovernanceAndAdministrationHSC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -161,7 +161,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -323,10 +323,10 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   name="form7FieldNew3"
                   value={form7FieldNew3.value}
                   options={[
-                    " Hospital safety and quality facility audits ",
-                    ". Training and awareness in Hospital infection control, Patient safety etc",
-                    " Mock Drills",
-                    " Hospital quality indicators  ",
+                    "Hospital safety and quality facility audits",
+                    "Training and awareness in Hospital infection control, Patient safety etc",
+                    "Mock Drills",
+                    "Hospital quality indicators  ",
                   ]}
                 />
               </Grid>
@@ -350,8 +350,9 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and nonteaching staff which include the following:
+                  The Institution has effective welfare measures for
+                  teaching and non-teaching staff and other
+                  beneficiaries which include the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field4"
@@ -359,12 +360,10 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
                     "Subsidized interest/interest free loans for student and employee welfare",
-                    "Health and life insurance schemes",
-                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
-                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
-                    "CAS and other promotion avenues for faculty and staff",
-                    "Safety audit and resultant maintenance for continuous quality living and ambience",
-                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "Provisions/Reservations for employees' dependents in admission",
+                    "Health and  life insurance schemes",
+                    "Scholarships for needy students, free ships/ fee waivers",
+                    " CAS and other promotion avenues for faculty and staff",
                     "Any other, please specify",
                   ]}
                 />
@@ -415,7 +414,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                     "Organizing pooled campus interviews / Job Fair/Placement Drives",
                     "Mentoring/Career counseling for Employability",
                     "Job-Ready Courses",
-                    "Any other, please specify",
+                    "Any other employability-related initiatives",
                   ]}
                 />
               </Grid>
@@ -459,10 +458,9 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                     "Complaints committee",
                     "Anti-Ragging Cell",
                     "Grievance redressal Cell",
-                    "Ombudsperson",
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
-                    "Any other, please specify",
+                    "Specify if, there is  any other Cell",
                   ]}
                 />
               </Grid>
@@ -484,8 +482,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has implemented the policy on Digital India
-                  and its egovernance activities are reflected through:
+                  The Institution has implemented policy on Digital India and its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
@@ -496,10 +493,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                     "ABC implementation",
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-                    "Student Admission and Support through e-governance platforms",
-                    "Digital services in augmenting examination section",
                     "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
-                    "Secured IT System",
                     "Any other, please specify",
                   ]}
                 />

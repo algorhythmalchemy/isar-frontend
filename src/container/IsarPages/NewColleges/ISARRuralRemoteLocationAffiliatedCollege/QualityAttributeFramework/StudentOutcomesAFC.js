@@ -25,7 +25,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getStudentOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -95,7 +95,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getAllDataFormNew(InstId, 8)
       .then((res) => {
         if (res) {
           setCountValue(5);
@@ -150,15 +150,15 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -216,8 +216,8 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form8Student17",
-            res?.studentEnrollment?.firstGenStudents != null
-              ? [res?.studentEnrollment?.firstGenStudents]
+            res?.studentEnrollment?.percentageFundOfStudent != null
+              ? [res?.studentEnrollment?.percentageFundOfStudent]
               : [{ year1: "", year2: "", year3: "" }]
           );
 
@@ -234,7 +234,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -284,6 +284,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
+                label="Academic year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -299,6 +300,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
+                label="Academic year"
               />
             </Box>
 
@@ -380,25 +382,18 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 </Box>
               ))}
             </Box> */}
-          </CardContent>
-        </Card>
-      </Grid>
 
-      {/* 8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
-                  "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years"
+                  "8.1.3 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
             </Box>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.3.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -409,7 +404,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 ]}
               />
             </Box>
-            <Box>
+            {/* <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
@@ -473,7 +468,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     )}
                 </Box>
               ))}
-            </Box>
+            </Box> */}
           </CardContent>
         </Card>
       </Grid>

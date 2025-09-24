@@ -185,7 +185,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -255,9 +255,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                         t(
                           "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded"
                         ),
-                        t(
-                          "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority"
-                        ),
+
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -277,12 +275,12 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    " Teachers with doctoral degree and similar qualifications"
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
 
@@ -358,7 +356,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                       onChange={(file) => {
                         const updated =
                           form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
+                            i === idx ? { ...d, filenter - Collegiate(University) / DistrictId: file } : d
                           );
                         dispatch(
                           setCollegeAFCStep({
@@ -413,11 +411,11 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {t("Average Experience")}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">

@@ -127,6 +127,12 @@ export default function FinancialResourcesForm({
         setFieldValue("form4Financial14", [
           res?.capitalData?.capitalExpenditure?.data,
         ]);
+        setFieldValue("form4Financial4_1_2_2_1", [
+          res?.capitalData?.capitalIncomeCommunityservices?.data,
+        ]);
+        setFieldValue("form4Financial4_1_2_2_2", [
+          res?.capitalData?.capitalExpenditureCommunityservices?.data,
+        ]);
 
         setFieldValue(
           "form4Financial14Doc",
@@ -158,6 +164,9 @@ export default function FinancialResourcesForm({
 
         setFieldValue("form4Financial24", [
           res?.revenueData?.revenueExpenditure?.data,
+        ]);
+        setFieldValue("form4Financial4_2_2_1", [
+          res?.revenueData?.revenueTotal?.data,
         ]);
 
         setFieldValue(

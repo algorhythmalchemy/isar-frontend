@@ -11,7 +11,7 @@ import Typography from "@mui/material/Typography";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
+import YesNoField from "@/components/InputFields/YesNoField";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
@@ -21,12 +21,13 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 // import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import TextField from "@mui/material/TextField";
 
 import { getSustainabilityOutcomes } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -49,7 +50,9 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form10Field14, errorForm10Field14] = useField("form10Field14"); // []
   const [form10Field15, errorForm10Field15] = useField("form10Field15"); // []
   const [form10Field16, errorForm10Field16] = useField("form10Field16"); // []
-
+  const [form10FB, errorForm10FB] = useField("form10FB");
+  const [form1Curriculum1, errorForm1Curriculum1] =
+    useField("form1Curriculum1");
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -77,7 +80,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId)
+    getAllDataFormNew(InstId, 10)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -115,7 +118,6 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               documents: item,
             }))
           );
-
           setFieldValue(
             "form10Field12",
             res?.netZeroProgression?.supportingDocuments.map((item) => ({
@@ -139,7 +141,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form10Field14",
-            res?.communityActivities?.greenLivelihood?.supportingDocuments.map((item) => ({
+            res?.economicBenefit?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
@@ -147,19 +149,16 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form10Field15",
-            res?.communityActivities?.economicBenefits?.supportingDocuments.map((item) => ({
+            res?.economicBenefitRuralAndRemote?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
 
-          setFieldValue(
-            "form10Field16",
-            res?.greenAudits?.newsletter?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-          );
+          setFieldValue("form10Field16", res?.HeiPublish?.newsLetter || "");
+          // Set feedback field
+          setFieldValue("form10FB", res?.feedBack?.text || "");
+
         } else {
           console.error("No data found");
         }
@@ -199,7 +198,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -215,7 +214,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                />*/}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -259,7 +258,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               </Grid>
 
               {/* fiscal-year picker for field3 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field3.name}
                   value={form10Field3.value}
@@ -267,7 +266,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
                 />
-              </Grid>
+              </Grid> */}
 
               {/* 10.1.1.2 */}
               <Grid size={{ xs: 12 }}>
@@ -281,13 +280,17 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               {/* fiscal-year picker for field5 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form10Field5.name}
-                  value={form10Field5.value}
+                  name={form10Field7.name}
+                  value={form10Field7.value}
                   option={[
+                    t(
+                      "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
+                    ),
                     t(
                       "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
                     ),
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -308,13 +311,14 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               {/* fiscal-year picker for field7 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form10Field7.name}
-                  value={form10Field7.value}
+                  name={form10Field5.name}
+                  value={form10Field5.value}
                   option={[
                     t(
                       "Total number of community engagement activities conducted"
                     ),
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -330,11 +334,12 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               {/* fiscal-year picker for field9 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form10Field9.name}
-                  value={form10Field9.value}
+                  name={form10Field5.name}
+                  value={form10Field5.value}
                   option={[
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -421,14 +426,14 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 ))}
               </Grid> */}
             </Grid>
-          </CardContent>
+            {/* </CardContent>
         </Card>
       </Grid>
 
-      {/* 10.1.3 HEI's intervention led to green livelihood opportunities */}
+  
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
+          <CardContent> */}
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
@@ -447,14 +452,13 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 t("Any other specify"),
               ]}
             />
-          </CardContent>
+            {/* </CardContent>
         </Card>
       </Grid>
 
-      {/* 10.1.4 Economic benefits to rural/remote location community members */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
+          <CardContent> */}
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
@@ -606,14 +610,13 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 />
               </Grid>
             </Grid>
-          </CardContent>
+            {/* </CardContent>
         </Card>
       </Grid>
 
-      {/* 10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities? Yes/No */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
+          <CardContent> */}
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
@@ -621,11 +624,51 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 )}
               </Typography>
             </Box>
-            <MultiSelectCheckboxField
+
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+              )}
+            >
+              <YesNoField
+                name={form10Field16.name}
+                value={form10Field16.value}
+              />
+              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
+                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
+              )}
+            </FormControl>
+            {/* <MultiSelectCheckboxField
               QuestionId="10.4.2"
               name="form10Field16"
               value={form10Field16.value}
               options={[t("Yes"), t("No")]}
+            /> */}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* feedback */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback related to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
             />
           </CardContent>
         </Card>

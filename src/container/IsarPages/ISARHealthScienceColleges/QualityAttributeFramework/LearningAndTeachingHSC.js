@@ -137,7 +137,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -156,32 +156,36 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.1.1 Teaching-learning strategies include
+                  Teaching-learning strategies include
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
                     "Individual learning/self-study",
-                    "Technology-based learning",
+                    "Bedside learning",
                     "Peer teaching",
+                    "Technology-based learning",
                     "Problem-based Learning",
-                    "Any other, please specify",
+                    "Evidence-based medicine and practice through appropriate incorporation of e resources",
+                    "Community-based learning",
+                    "Any other, please specify"
                   ]}
                 />
 
-                <Typography variant="body1" gutterBottom>
-                  5.1.2 Teaching-learning strategies include
+                <Typography sx={{ mt: 2, mb: 1 }}>
+                  5.1.2 Clinical Enrichment Approaches
                 </Typography>
 
-                <Typography sx={{ mb: 1 }}>
-                  5.1.2.1 Number of Inter-disciplinary /trans disciplinary
-                  courses offered by the institute in AI, ML, IOT, 3D Printing,
-                  Computational Biology, Robotics, etc. across all the
+                <Typography variant="body1" gutterBottom>
+                  1. Number of Inter-disciplinary /trans
+                  disciplinary courses offered by the institute
+                  in AI, ML, IOT, 3D Printing, Computational
+                  Biology, Robotics, etc. across all the
                   programmes in a year
                 </Typography>
+
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form51Strategy.name}
@@ -191,7 +195,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                 </FormControl>
 
                 <Typography variant="body1" gutterBottom>
-                  5.1.2.2 Institute effectively facilitates special competencies
+                  2. Institute effectively facilitates special competencies
                   in the training of the learners in all its programme relating
                   to:
                 </Typography>
@@ -248,8 +252,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                     "Sharing teaching materials",
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
-                    "Assessment of outcomes",
-                    "Blended learning support",
+                    "Assessment of outcomes"
                   ]}
                 />
               </Grid>
@@ -305,7 +308,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  5.3 Internships,Projects, etc.
+                  5.3.2 Internships,Projects, etc.
                 </Typography>
                 {/* <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" /> */}
               </Box>
@@ -318,7 +321,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.3.1 Number of students undertaking projects, internships and
+                  5.3.2.1 Number of students undertaking projects, internships and
                   on-the-job-training (OJT) year-wise during the last three
                   years
                 </Typography>
@@ -440,7 +443,6 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                   options={[
                     "Remedial Teaching",
                     "Bridge Courses",
-                    "Advanced Courses",
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",

@@ -124,6 +124,9 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue("form9External12", [
           res?.externalResearchGrants?.projectsCount,
         ]);
+        setFieldValue("errorForm9External9_1_2", [
+          res?.externalResearchGrants?.participatoryResearch,
+        ]);
 
         setFieldValue("form9External14", [
           res?.externalResearchGrants?.grantsReceived,
@@ -160,6 +163,14 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
 
         setFieldValue(
+          "form9External9_4_2",
+          res?.phdsAwarded?.phdsAwardedSWHCRecognized
+        );
+        setFieldValue(
+          "form9External9_4_2_1",
+          res?.phdsAwarded?.phdsAwardedSWHCCount
+        );
+        setFieldValue(
           "form9External41",
           res?.phdsAwarded?.recognizedGuidesCount
         );
@@ -176,6 +187,10 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form9External51",
           res?.researchFellowships?.phdScholarsCount
+        );
+        setFieldValue(
+          "form9Externa9_5_2_1",
+          res?.researchFellowships?.phdScholarsSocialIssuesCount
         );
 
         setFieldValue(

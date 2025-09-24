@@ -27,7 +27,7 @@ import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -85,7 +85,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId)
+    getAllDataFormNew(InstId, 6)
       .then((res) => {
         if (res) {
           setCountValue(6);
@@ -102,11 +102,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -114,9 +114,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue(
@@ -124,9 +124,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -161,11 +161,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           // other‑details field
@@ -179,11 +179,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -192,11 +192,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
         } else {
           console.error("No data found");
@@ -205,7 +205,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -709,4 +709,4 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
 };
 
 export default ExtendedCurricularAFC;
-rAFC;
+

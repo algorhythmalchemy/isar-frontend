@@ -252,10 +252,10 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.researchResources?.otherResourceDetails
           );
 
-          // setFieldValue(
-          //   "form3Infrastructure41",
-          //   res?.itInfrastructure?.studentComputerRatio
-          // );
+          setFieldValue(
+            "form3Infrastructure41",
+            res?.itInfrastructure?.studentComputerRatio
+          );
 
           setFieldValue(
             "form3Infrastructure4",
@@ -600,6 +600,13 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form3Infrastructure41.name}
+                    value={form3Infrastructure41.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure41.name}
@@ -740,7 +747,7 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                  "Assistive technology and facilities for Divyangjan- accessible."
                 ),
                 t("website, screen-reading software, mechanized equipment"),
                 t(

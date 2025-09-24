@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -33,8 +33,7 @@ import {
   submitLearningTeaching,
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
-  submitSustainabilityOutcomes,
-  submitUniquenessImpact,
+  submitSustainabilityOutcomes
 } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -220,7 +219,7 @@ const stepSchemas = [
   // Form 3 Validations
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
+      .length(11, "You must add exactly 11 items Essential form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -1534,11 +1533,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1566,11 +1564,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1598,11 +1595,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1630,11 +1626,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1662,11 +1657,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1694,11 +1688,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1729,11 +1722,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1761,11 +1753,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1793,11 +1784,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1829,11 +1819,10 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${
-          error?.response?.data?.message ||
+        message: `${error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-        }`,
+          }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1911,6 +1900,7 @@ export default function QualityFormContainer() {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
+          capstoneprojects: stepValues?.form1Curriculum1_4_3,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -1948,6 +1938,7 @@ export default function QualityFormContainer() {
         curriculumRevision: {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
+          focusingonMultiDisciplinary: stepValues?.form1Curriculum1_8_2,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
@@ -1969,6 +1960,12 @@ export default function QualityFormContainer() {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyDisciplineDto: {
+          id: "2.2.3.1",
+          totalFacultyTeachingExperienceCount: Number(
+            stepValues?.form2Faculty2_2_3_1
+          ),
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1978,6 +1975,10 @@ export default function QualityFormContainer() {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+        facultyMultiDisciplinarityDto: {
+          id: "2.3.3.1",
+          facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty2_3_3_1),
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -2081,6 +2082,7 @@ export default function QualityFormContainer() {
             year3: stepValues?.form3Infrastructure2Year3,
           },
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          multidisciplinaryLearning: stepValues?.form3Infrastructure3_2_5,
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
@@ -2134,6 +2136,11 @@ export default function QualityFormContainer() {
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
           },
+          capitalMultidiscipline: {
+            id: "4.1.2.2",
+            received: stepValues?.form4Financial4_1_2_2[0],
+            incurred: stepValues?.form4Financial4_1_2_2_1[0],
+          }
         },
         revenueData: {
           revenueIncome: {
@@ -2144,6 +2151,7 @@ export default function QualityFormContainer() {
           revenueExpenditure: {
             id: "4.2.2",
             data: stepValues?.form4Financial24[0],
+            multiDisciplinary: stepValues?.form4Financial4_2_2_1[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
         },

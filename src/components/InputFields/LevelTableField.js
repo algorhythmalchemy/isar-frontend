@@ -45,7 +45,7 @@ export default function LevelTableField({
             <TableCell rowSpan={value.length + 1}>{rowHeader}</TableCell>
           </TableRow>
 
-          {value.map((row, rowIndex) => (
+          {value.slice(0, 3).map((row, rowIndex) => (
             <TableRow key={rowIndex}>
               {fieldKeys.map((key) => {
                 const fieldName = `${name}[${rowIndex}].${key}`;
@@ -58,10 +58,15 @@ export default function LevelTableField({
                     <TextField
                       disabled={disabled}
                       name={fieldName}
-                      value={row[key] ?? ""}
-                      onChange={(e) =>
-                        setFieldValue(fieldName, Number(e.target.value))
-                      }
+                      placeholder={`Year ${rowIndex + 1}`}
+                      value={row?.[key] ?? ""}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        // ✅ Only allow digits (0–9)
+                        if (/^\d*$/.test(val)) {
+                          setFieldValue(fieldName, val === "" ? "" : Number(val));
+                        }
+                      }}
                       error={hasError}
                       helperText={
                         hasError ? errors[name][rowIndex][key] : undefined

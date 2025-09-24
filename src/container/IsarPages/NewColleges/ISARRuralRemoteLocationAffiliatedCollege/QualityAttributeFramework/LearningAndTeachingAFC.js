@@ -22,7 +22,7 @@ import { getLearningTeaching } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -74,7 +74,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getAllDataFormNew(InstId, 5)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -132,7 +132,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

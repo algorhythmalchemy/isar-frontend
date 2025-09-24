@@ -124,6 +124,11 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
             ?.totalFacultyTeachingExperienceYears ?? ""
         );
         setFieldValue(
+          "form2Faculty2_2_3_1",
+          data?.facultyCommunityExperienceEngagement
+            ?.fullTimeCommunityExperienceEngagement ?? ""
+        );
+        setFieldValue(
           "form2Faculty7Doc",
           data?.facultyQualityExperienceDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
@@ -157,6 +162,11 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
           "form2Faculty12",
           data?.facultyDevelopmentTrainingDto
             ?.facultySponsoredForTrainingCount ?? ""
+        );
+        setFieldValue(
+          "form2Faculty2_3_3_1",
+          data?.facultyDevelopmentTrainingFDPsISRce
+            ?.facultyFDPsISRce ?? ""
         );
         setFieldValue(
           "form2Faculty13Doc",

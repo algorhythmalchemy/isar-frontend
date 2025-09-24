@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -11,16 +11,13 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 
 import { getStudentOutcomes } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -109,21 +106,29 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+              res?.graduateProgression?.progressionData?.year1,
+              res?.graduateProgression?.progressionData?.year2,
+              res?.graduateProgression?.progressionData?.year3,
+            ]
             : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+              { higherEducation: "", placed: "", entrepreneur: "" },
+            ]
         );
+
+        console.log(" res?.graduateProgression?.studentsEmployed", res?.graduateProgression?.studentsGraduated);
 
         setFieldValue(
           "form8Student23",
           res?.graduateProgression?.studentsGraduated != null
             ? [res?.graduateProgression?.studentsGraduated]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+        setFieldValue(
+          "form8Student8_2_3_1",
+          res?.graduateProgression?.studentsEmployed != null
+            ? [res?.graduateProgression?.studentsEmployed]
             : [{ year1: "", year2: "", year3: "" }]
         );
 
@@ -147,6 +152,10 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form8Student31",
           ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+        );
+        setFieldValue(
+          "form8Student8_3_3",
+          ...res?.awardsAndRecognitions?.externalCount
         );
 
         setFieldValue(

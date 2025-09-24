@@ -334,7 +334,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
+                "Percentage of graduates progressing to higher education / placement/employment, self-employment / entrepreneur / research and social work during the last three years."
               )}
             </Typography>
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -346,7 +346,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1 Number of graduates progressing to higher education / placement/employment, self-employment / entrepreneur / research and social work during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -463,7 +463,7 @@ const StudentOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                    "8.3.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/University/Inter-University/State/National events for students during the last three years"
                   )}
                 </Typography>
                 {/* 8.3.2 sports & extended curricular */}

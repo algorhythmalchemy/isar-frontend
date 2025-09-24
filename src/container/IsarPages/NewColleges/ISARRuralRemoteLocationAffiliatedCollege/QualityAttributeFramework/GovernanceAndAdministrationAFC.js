@@ -16,7 +16,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getGovernanceAdministration } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -43,7 +43,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId)
+    getAllDataFormNew(InstId, 7)
       .then((res) => {
         if (res) {
           setCountValue(7);
@@ -133,7 +133,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (

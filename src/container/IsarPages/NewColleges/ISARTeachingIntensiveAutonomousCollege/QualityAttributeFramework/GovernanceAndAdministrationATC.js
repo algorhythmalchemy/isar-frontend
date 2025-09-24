@@ -172,16 +172,16 @@ const GovernanceAndAdministrationATC = ({
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12, xl: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     {t("7.1 Institutional Development Plan")}
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
-                <Typography variant="body1" gutterBottom>
+                <Typography variant="body1">
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                    "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -225,7 +225,7 @@ const GovernanceAndAdministrationATC = ({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.2 Effective leadership is reflected in various Institutional practices through:"
+                    "Effective leadership is reflected in various Institutional practices through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -395,7 +395,7 @@ const GovernanceAndAdministrationATC = ({
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    t("Any other employability-related initiatives"),
                   ]}
                 />
               </Grid>
@@ -445,7 +445,7 @@ const GovernanceAndAdministrationATC = ({
                     t("Grievance redressal Cell"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    t("Specify if, there is any other Cell"),
                   ]}
                 />
               </Grid>

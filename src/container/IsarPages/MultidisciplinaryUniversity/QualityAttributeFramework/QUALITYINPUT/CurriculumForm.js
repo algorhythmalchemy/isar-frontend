@@ -1,22 +1,17 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -25,7 +20,6 @@ import YesNoField from "@/components/InputFields/YesNoField";
 import { getCurriculum } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -174,6 +168,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
           data.practicalAndIndustryFocus?.totalProgramsCount
         );
         setFieldValue(
+          "form1Curriculum1_4_3",
+          data.practicalAndIndustryFocus?.capstoneprojects
+        );
+        setFieldValue(
           "form1Curriculum4Doc",
           data.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
@@ -227,6 +225,10 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form1Curriculum81",
           data?.curriculumRevision?.revisedCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum1_8_2",
+          data?.curriculumRevision?.focusingonMultiDisciplinary
         );
         setFieldValue(
           "form1Curriculum84",
@@ -509,7 +511,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   component="fieldset"
                   error={Boolean(
                     errorForm1Curriculum1_4_3.touched &&
-                      errorForm1Curriculum1_4_3.error
+                    errorForm1Curriculum1_4_3.error
                   )}
                 >
                   <YesNoField
@@ -918,7 +920,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   component="fieldset"
                   error={Boolean(
                     errorForm1Curriculum1_8_2.touched &&
-                      errorForm1Curriculum1_8_2.error
+                    errorForm1Curriculum1_8_2.error
                   )}
                 >
                   <YesNoField

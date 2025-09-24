@@ -138,7 +138,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -459,7 +459,6 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   options={[
                     "Solar energy",
                     "Biogas plant",
-                    "Wheeling to the Grid",
                     "Sensor-based energy conservation",
                     "Use of LED bulbs/ power efficient equipment",
                     "Any other, please specify",
@@ -495,10 +494,8 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    "Green Audit",
                     "Energy Audit",
                     "Maintaining Clean and Green Campus",
-                    "Use of electric vehicles",
                   ]}
                 />
               </Grid>
