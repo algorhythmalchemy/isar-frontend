@@ -17,7 +17,9 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getGovernanceAdministration } from "../ISARHealthSeienceUniversityAPIServices";
-
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 import { useAuth } from "@/context/AuthContext";
 
 const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) => {
@@ -57,6 +59,8 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
   const [form7Field9, errorForm7Field9] = useField("form7Field9");
   const [form7Field10, errorForm7Field10] = useField("form7Field10");
   const [form7Field11, errorForm7Field11] = useField("form7Field11");
+
+  const [form7Field13, errorForm7Field13] = useField("form7Field13");
   // const [form7Field11Doc, errorForm7Field11Doc] = useField("form7Field11Doc");
   const [form7Field12, errorForm7Field12] = useField("form7Field12");
 
@@ -339,6 +343,27 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                         "7.4.1 Accreditations certifications received by the teaching hospital attached to the institute from various bodies , such as NABH, NABL, ISO and other national and international agencies of repute"
                       )}
                     </Typography>
+                    <FormControl component="fieldset">
+                      <RadioGroup
+                        row
+                        name="form6Field12"
+                        value={form7Field13.value || ""}
+                        onChange={(e) =>
+                          setFieldValue("form7Field13", e.target.value)
+                        }
+                      >
+                        <FormControlLabel
+                          value="Yes"
+                          control={<Radio />}
+                          label={t("Yes")}
+                        />
+                        <FormControlLabel
+                          value="No"
+                          control={<Radio />}
+                          label={t("No")}
+                        />
+                      </RadioGroup>
+                    </FormControl>
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Typography variant="body1" gutterBottom>
@@ -520,7 +545,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    "Any other employability-related initiatives",
                   ]}
                 />
               </Grid>
@@ -570,7 +595,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    "Specify if, there is any other Cell ",
                   ]}
                 />
               </Grid>

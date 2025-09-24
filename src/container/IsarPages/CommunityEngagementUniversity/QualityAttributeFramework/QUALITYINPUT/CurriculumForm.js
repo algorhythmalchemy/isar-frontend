@@ -404,6 +404,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                       t("Employers / Industry"),
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
+                       t("Representatives of Society/Community"),
                     ]}
                   />
                 </FormControl>
@@ -972,7 +973,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -985,7 +986,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.8.1 Number of courses introduced or revised across all programmes during the last three years"
+                    "1.8.1.1 Number of courses introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

@@ -102,11 +102,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -114,9 +114,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue(
@@ -124,9 +124,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -144,6 +144,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -161,11 +162,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           // other‑details field
@@ -179,11 +180,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -192,11 +193,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
         } else {
           console.error("No data found");
@@ -205,7 +206,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -354,7 +355,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -530,12 +531,13 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  fieldKeys={["year0", "year1", "year2", "year3"]}
                   colLabels={[
                     t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
+                    t("InterCollegiate (University/District)"),
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader="Number of students who participated"
                 />
@@ -657,7 +659,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                     t("Multidisciplinary  focused environmental Sustainability Projects"),
+                    t("Multidisciplinary  focused environmental Sustainability Projects"),
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),

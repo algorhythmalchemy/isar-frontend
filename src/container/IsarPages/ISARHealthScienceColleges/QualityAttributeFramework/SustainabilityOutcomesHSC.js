@@ -239,6 +239,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -259,6 +260,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -283,6 +285,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Total number of community engagement activities conducted",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
@@ -303,6 +306,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                   option={[
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 

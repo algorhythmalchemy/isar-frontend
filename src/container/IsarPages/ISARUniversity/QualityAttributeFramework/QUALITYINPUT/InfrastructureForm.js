@@ -37,7 +37,12 @@ const table1 = [
 
 const table2 = [
   { id: 11, label: "Language lab", maxDigits: 2 },
-  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  {
+    id: 12,
+    label: "Auditoriums",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
   { id: 13, label: "Gymnasium", maxDigits: 1 },
   {
     id: 14,
@@ -101,6 +106,7 @@ export default function InfrastructureForm({
   const [form3Infrastructure3] = useField("form3Infrastructure3");
   const [form3Infrastructure3Other] = useField("form3Infrastructure3Other");
   const [form3Infrastructure4] = useField("form3Infrastructure4");
+  const [form3Infrastructure41] = useField("form3Infrastructure41");
   const [form3Infrastructure42] = useField("form3Infrastructure42");
   const [form3Infrastructure4Doc] = useField("form3Infrastructure4Doc");
   const [form3Infrastructure5] = useField("form3Infrastructure5");
@@ -222,6 +228,10 @@ export default function InfrastructureForm({
           res?.itInfrastructure?.totalBandwidthMbps
         );
         setFieldValue(
+          "form3Infrastructure41",
+          res?.itInfrastructure?.studentComputerRatio
+        );
+        setFieldValue(
           "form3Infrastructure42",
           res?.itInfrastructure?.desktopsLaptopsForStudentsCount
         );
@@ -276,7 +286,7 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
-              <HelpTooltip title="In case a facility is not available, please enter ‘0’ in number field and use ‘NIL’ or ‘Not Applicable’ in the details." />
+              {/* <HelpTooltip title="In case a facility is not available, please enter ‘0’ in number field and use ‘NIL’ or ‘Not Applicable’ in the details." /> */}
             </Box>
 
             <Typography variant="body1" sx={{ mb: 2 }}>
@@ -336,11 +346,11 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Expenditure on purchase of Newspapers and Magazines to be excluded"
                 )}
-              />
+              /> */}
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
@@ -422,7 +432,7 @@ export default function InfrastructureForm({
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                t("Any other to be specified"),
               ]}
             />
           </CardContent>
@@ -435,11 +445,11 @@ export default function InfrastructureForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered"
                 )}
-              />
+              /> */}
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -469,6 +479,18 @@ export default function InfrastructureForm({
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    form3Infrastructure41.touched && form3Infrastructure41.error
+                  )}
+                >
+                  <InputTextField
+                    name={form3Infrastructure41.name}
+                    value={form3Infrastructure41.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
                 {/* You can insert similar helper text here if needed */}
               </Grid>
               <Grid>

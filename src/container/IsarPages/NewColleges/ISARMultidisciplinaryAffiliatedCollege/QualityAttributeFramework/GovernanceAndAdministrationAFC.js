@@ -133,7 +133,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -170,7 +170,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t(
                       "Special focus given in IDP for Multi-disciplinary programs and Research"
                     ),
-                
+
                   ]}
                 />
               </Grid>
@@ -249,15 +249,11 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t(
                       "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
                     ),
-
                     t(
                       "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution"
                     ),
                     t(
                       "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
-                    ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
                   ]}
@@ -297,20 +293,15 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t(
                       "Subsidized interest/interest free loans for student and employee welfare"
                     ),
-                    t("Health and life insurance schemes"),
+                    t(" Provisions/Reservations for employees dependents in admission"),
                     t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
+                      "Health and  life insurance schemes "
                     ),
                     t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
+                      "Scholarships for needy students, free ships/ fee waivers "
                     ),
-                    t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
-                    ),
+                    t(" CAS and other promotion avenues for faculty and staff "),
+
                     t("Any other, please specify"),
                   ]}
                 />
@@ -462,12 +453,9 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                       "Administration including complaint management and paperless office"
                     ),
                     t("Finance and Accounts through digital systems"),
+
                     t(
-                      "Student Admission and Support through e-governance platforms"
-                    ),
-                    t("Digital services in augmenting examination section"),
-                    t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
+                      "Use of  e-governance/Institutional MIS/ERP or similar platform"
                     ),
                     t("Secured IT System"),
                     t("Any other, please specify"),

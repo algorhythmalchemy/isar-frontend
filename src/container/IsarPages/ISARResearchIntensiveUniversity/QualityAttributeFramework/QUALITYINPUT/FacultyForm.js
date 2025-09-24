@@ -36,27 +36,19 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
   const [form2Faculty1, errorForm2Faculty1] = useField("form2Faculty1");
   const [form2Faculty2, errorForm2Faculty2] = useField("form2Faculty2");
   const [form2Faculty3, errorForm2Faculty3] = useField("form2Faculty3");
-  const [form2Faculty4Doc, errorForm2Faculty4Doc] =
-    useField("form2Faculty4Doc");
+  const [form2Faculty4Doc, errorForm2Faculty4Doc] = useField("form2Faculty4Doc");
   const [form2Faculty5, errorForm2Faculty5] = useField("form2Faculty5");
   const [form2Faculty6, errorForm2Faculty6] = useField("form2Faculty6");
-  const [form2Faculty7Doc, errorForm2Faculty7Doc] =
-    useField("form2Faculty7Doc");
+  const [form2Faculty7Doc, errorForm2Faculty7Doc] = useField("form2Faculty7Doc");
   const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
   const [form2Faculty9, errorForm2Faculty9] = useField("form2Faculty9");
-  const [form2Faculty10Doc, errorForm2Faculty10Doc] =
-    useField("form2Faculty10Doc");
+  const [form2Faculty10Doc, errorForm2Faculty10Doc] = useField("form2Faculty10Doc");
   const [form2Faculty11, errorForm2Faculty11] = useField("form2Faculty11");
   const [form2Faculty12, errorForm2Faculty12] = useField("form2Faculty12");
-  const [form2Faculty13Doc, errorForm2Faculty13Doc] =
-    useField("form2Faculty13Doc");
+  const [form2Faculty13Doc, errorForm2Faculty13Doc] = useField("form2Faculty13Doc");
 
-  const [form2FacultyResearchExperience, errorForm2FacultyResearchExperience] =
-    useField("form2FacultyResearchExperience");
-  const [
-    form2FacultyResearchFocusPrograms,
-    errorForm2FacultyResearchFocusPrograms,
-  ] = useField("form2FacultyResearchFocusPrograms");
+  const [form2FacultyResearchExperience, errorForm2FacultyResearchExperience] = useField("form2FacultyResearchExperience");
+  const [form2FacultyResearchFocusPrograms, errorForm2FacultyResearchFocusPrograms] = useField("form2FacultyResearchFocusPrograms");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -102,23 +94,15 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
         //   data?.facultyQualityDoctoralDto
         //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
         // );
-        setFieldValue(
-          "form2Faculty3",
-          data?.facultyQualityDoctoralDto
-            ?.teachersWithDoctoralOrEquivalentCount ?? ""
-        );
-        setFieldValue(
-          "form2Faculty4Doc",
-          data?.facultyQualityDoctoralDto?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
-          ]
-        );
+        setFieldValue("form2Faculty3", data?.facultyQualityDoctoralDto?.teachersWithDoctoralOrEquivalentCount ?? "");
+        setFieldValue("form2Faculty4Doc", data?.facultyQualityDoctoralDto?.supportingDocuments || [{ purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },]);
 
         // 2.2.2 Average Experience
         // setFieldValue(
         //   "form2Faculty5",
         //   data?.facultyQualityExperienceDto?.averageExperienceYears || ""
         // );
+
         setFieldValue(
           "form2Faculty6",
           data?.facultyQualityExperienceDto
@@ -154,11 +138,23 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
         //   data?.facultyDevelopmentTrainingDto
         //     ?.facultySponsoredForTrainingPercentage || ""
         // );
+
         setFieldValue(
           "form2Faculty12",
-          data?.facultyDevelopmentTrainingDto
-            ?.facultySponsoredForTrainingCount ?? ""
+          data?.facultyDevelopmentTrainingDto?.facultySponsoredForTrainingCount ?? ""
         );
+
+        // 2.3.3 Programs with research focus
+        setFieldValue(
+          "form2FacultyResearchExperience",
+          res?.facultyResearchExperience?.totalFacultyResearchExperienceYears ?? ""
+        );
+
+        setFieldValue(
+          "form2FacultyResearchFocusPrograms",
+          res?.facultyResearchFocusPrograms?.totalfacultyResearchFocusPrograms ?? ""
+        );
+
         setFieldValue(
           "form2Faculty13Doc",
           data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
@@ -265,13 +261,6 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                     "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
-
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty2.name}
-                    value={form2Faculty2.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>

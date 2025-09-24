@@ -17,24 +17,24 @@ export default function LevelTableField({
   value,
   fieldKeys,
   colLabels,
-  rowHeader,
+  rowLabels,
+  firstColHeader,
   disabled = false,
-  placeholder,
+  placeholder
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
-  console.log("name===", name);
-  console.log("value====", value);
-  console.log("fieldKeys===", fieldKeys);
-  console.log("colLabels====", colLabels);
-  // const placeholder = ['2022-23', '2023-24', '2024-25']
+  const tableValue = Array.isArray(value) ? value : [];
+
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
       <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
         <TableHead>
-          <TableRow />
           <TableRow>
+            <TableCell>
+              <Typography variant="subtitle2">{firstColHeader}</Typography>
+            </TableCell>
             {colLabels.map((lbl) => (
-              <TableCell key={lbl}>
+              <TableCell key={lbl} align="center">
                 <Typography variant="subtitle2">{lbl}</Typography>
               </TableCell>
             ))}
@@ -52,25 +52,20 @@ export default function LevelTableField({
                 const fieldName = `${name}[${rowIndex}].${key}`;
                 const hasError = Boolean(
                   touched?.[name]?.[rowIndex]?.[key] &&
-                    errors?.[name]?.[rowIndex]?.[key]
+                  errors?.[name]?.[rowIndex]?.[key]
                 );
                 return (
                   <TableCell key={key}>
                     <TextField
                       disabled={disabled}
                       name={fieldName}
-                      // placeholder={
-                      //   placeholder[rowIndex] || `Year ${rowIndex + 1}`
-                      // }
+                      placeholder={placeholder[rowIndex] || `Year ${rowIndex + 1}`}
                       value={row?.[key] ?? ""}
                       onChange={(e) => {
                         const val = e.target.value;
                         // ✅ Only allow digits (0–9)
                         if (/^\d*$/.test(val)) {
-                          setFieldValue(
-                            fieldName,
-                            val === "" ? "" : Number(val)
-                          );
+                          setFieldValue(fieldName, val === "" ? "" : Number(val));
                         }
                       }}
                       error={hasError}
@@ -86,19 +81,19 @@ export default function LevelTableField({
                           inputMode: "numeric",
                           pattern: "[0-9]*",
                           maxLength: 5,
-                        },
-                      }}
-                      sx={{
-                        "& .MuiOutlinedInput-root": {
-                          borderRadius: "10px",
-                        },
-                      }}
-                    />
-                  </TableCell>
-                );
-              })}
-            </TableRow>
-          ))}
+                        }}
+                        sx={{
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: "10px",
+                          },
+                        }}
+                      />
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>

@@ -380,7 +380,7 @@ const LearningAndTeachingHSU = ({ setCountValue, onFormLoadComplete }) => {
                     "Mini CEX ",
                     "DOPS ",
                     "Ward Case Presentation/Ward Leave Examination",
-                    "Any other, please specify",
+                    "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
                   ]}
                 />
               </Grid>

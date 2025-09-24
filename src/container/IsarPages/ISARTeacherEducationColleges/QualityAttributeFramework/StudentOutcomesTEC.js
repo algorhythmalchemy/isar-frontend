@@ -277,6 +277,7 @@ function StudentOutcomesTEC({ setCountValue }) {
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
+                label="Academic Year"
               />
             </Box>
 
@@ -426,6 +427,7 @@ function StudentOutcomesTEC({ setCountValue }) {
                 option={[
                   "Number of final year students who passed the university examination",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -440,6 +442,7 @@ function StudentOutcomesTEC({ setCountValue }) {
                 option={[
                   "Number of final year students who appeared for the university examination",
                 ]}
+                label="Academic Year"
               />
             </Box>
 

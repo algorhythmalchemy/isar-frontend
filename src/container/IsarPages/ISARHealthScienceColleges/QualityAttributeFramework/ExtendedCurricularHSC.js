@@ -510,6 +510,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                   rowHeader="Number of students who participated"
                 />
               </Grid>
+
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>Supporting Document</Typography>

@@ -48,7 +48,7 @@ const table1 = [
 ];
 
 const table2 = [
-  { id: 12, label: "Language lab", maxDigits: 2 },
+  { id: 12, label: "Language Lab", maxDigits: 2 },
   { id: 13, label: "Auditoriums", maxDigits: 1 },
   { id: 14, label: "Gymnasium", maxDigits: 1 },
   {
@@ -59,7 +59,7 @@ const table2 = [
   },
   {
     id: 16,
-    label: "Health and wellness center",
+    label: "Health and Wellness Centre",
     maxDigits: 1,
     detailsHint: "Facilities: (Max.250 characters)",
   },
@@ -84,7 +84,7 @@ const table2 = [
   {
     id: 20,
     label:
-      "Artifacts (classification in terms of academic/non‑curriculum/Area)",
+      "Artifacts (classification in terms of academic/non-curriculum area)",
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
@@ -171,7 +171,6 @@ export default function InfrastructureForm({
 
   const handleRemove = (fieldName, idx) => {
     const currentData = values[fieldName] || [];
-
     if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
       const updated = [...currentData];
       updated.splice(idx, 1); // remove item at index
@@ -392,7 +391,7 @@ export default function InfrastructureForm({
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -663,7 +662,7 @@ export default function InfrastructureForm({
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField
@@ -810,7 +809,7 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.6 Innovation Resources")}
               </Typography>
-              {/* <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" /> */}
+              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
             <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
             <MultiSelectCheckboxField

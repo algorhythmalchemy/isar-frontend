@@ -204,11 +204,11 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
                 name={form2FacultyRatio.name}
                 value={form2FacultyRatio.value}
               /> */}
-              <InputTextField
+              {/* <InputTextField
                 name={form2FacultyRatio.name}
                 value={form2FacultyRatio.value}
                 label={"Please Enter Number"}
-              />
+              /> */}
             </FormControl>
           </CardContent>
         </Card>
@@ -733,25 +733,25 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
                 ))}
               </Grid> */}
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
                   2.3.2 Percentage of faculty sponsored for industrial training,
                   social sector projects, fellowships, etc. during the last
                   three years)
                 </Typography> */}
 
-                <FormControl component="fieldset">
-                  {/* <AutoFieldText
+              {/* <FormControl component="fieldset">
+                  <AutoFieldText
                     name={form2FacultySponsoredForTrainingPercentage.name}
                     value={form2FacultySponsoredForTrainingPercentage.value}
-                  /> */}
+                  />
                   <InputTextField
                     name={form2FacultySponsoredForTrainingPercentage.name}
                     value={form2FacultySponsoredForTrainingPercentage.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   2.3.2 Number of faculty members sponsored for industrial
