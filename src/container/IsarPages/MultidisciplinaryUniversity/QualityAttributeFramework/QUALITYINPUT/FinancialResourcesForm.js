@@ -140,6 +140,12 @@ export default function FinancialResourcesForm({
           ]
         );
 
+        setFieldValue("form4Financial4_1_2_2", [
+          res?.capitalData?.capitalMultidiscipline?.received,
+        ]); setFieldValue("form4Financial4_1_2_2_1", [
+          res?.capitalData?.capitalMultidiscipline?.incurred,
+        ]);
+
         setFieldValue("form4Financial22", [
           res?.revenueData?.revenueIncome?.data,
         ]);
@@ -158,6 +164,9 @@ export default function FinancialResourcesForm({
 
         setFieldValue("form4Financial24", [
           res?.revenueData?.revenueExpenditure?.data,
+        ]);
+        setFieldValue("form4Financial4_2_2_1", [
+          res?.revenueData?.revenueExpenditure?.multiDisciplinary,
         ]);
 
         setFieldValue(

@@ -261,6 +261,11 @@ export default function InfrastructureForm({
         setFieldValue("form3Infrastructure21", [
           res?.learningResources?.totalExpenditureExcludingSalary,
         ]);
+
+        setFieldValue("form3Infrastructure3_2_5", [
+          res?.learningResources?.multidisciplinaryLearning,
+        ]);
+
         setFieldValue(
           "form3Infrastructure2Doc",
           res?.learningResources?.supportingDocuments || [
@@ -398,7 +403,7 @@ export default function InfrastructureForm({
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
+                  "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -497,7 +502,7 @@ export default function InfrastructureForm({
                 component="fieldset"
                 error={Boolean(
                   errorForm3Infrastructure3_2_5.touched &&
-                    errorForm3Infrastructure3_2_5.error
+                  errorForm3Infrastructure3_2_5.error
                 )}
               >
                 <YesNoField
@@ -692,7 +697,7 @@ export default function InfrastructureForm({
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                      errorForm3Infrastructure42.error
+                    errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField

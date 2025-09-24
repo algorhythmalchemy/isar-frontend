@@ -129,6 +129,10 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
             { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
           ]
         );
+        setFieldValue(
+          "form2Faculty2_2_3_1",
+          data?.facultyDisciplineDto?.totalFacultyTeachingExperienceCount
+        );
 
         // 2.3.1 Teachers in development programs
         // setFieldValue(
@@ -139,6 +143,10 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form2Faculty9",
           data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount ?? ""
+        );
+        setFieldValue(
+          "form2Faculty2_3_3_1",
+          data?.facultyMultiDisciplinarityDto?.facultySponsoredForTrainingCount ?? ""
         );
         setFieldValue(
           "form2Faculty10Doc",
