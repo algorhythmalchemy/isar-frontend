@@ -162,15 +162,15 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(9, "You must add exactly 9 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(9, "You must add exactly 9 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     form3InfrastructureAuxilliary2: Yup.array()
       .length(5, "You must add exactly 5 items in Auxilliary form.")
       .of(
@@ -1129,10 +1129,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1160,10 +1161,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1191,10 +1193,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1222,10 +1225,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1253,10 +1257,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1284,10 +1289,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1318,10 +1324,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1351,10 +1358,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1382,10 +1390,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1417,10 +1426,11 @@ const QCEA = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1895,15 +1905,21 @@ const QCEA = () => {
           },
           supportingDocuments: stepValues?.form10Field10Doc,
 
-          supportingDocuments1: stepValues?.form10Field6New1?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments2: stepValues?.form10Field6New2?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments3: stepValues?.form10Field6New3?.map(
-            (item) => item?.optionId
-          ),
+          supportingDocuments1: (stepValues?.form10Field6New1 || [])
+            .map((item) =>
+              item?.optionId != null ? Number(item.optionId) : null
+            )
+            .filter((v) => Number.isFinite(v)),
+          supportingDocuments2: (stepValues?.form10Field6New2 || [])
+            .map((item) =>
+              item?.optionId != null ? Number(item.optionId) : null
+            )
+            .filter((v) => Number.isFinite(v)),
+          supportingDocuments3: (stepValues?.form10Field6New3 || [])
+            .map((item) =>
+              item?.optionId != null ? Number(item.optionId) : null
+            )
+            .filter((v) => Number.isFinite(v)),
         },
         waterAndWasteManagement: {
           id: "10.2",

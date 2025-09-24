@@ -106,21 +106,27 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form10Field6New1",
-            (res?.communityActivities?.supportingDocuments1 || []).map((item) => ({
-              optionId: typeof item === "number" ? item : item?.optionId,
-            }))
+            (res?.communityActivities?.supportingDocuments1 || []).map(
+              (item) => ({
+                optionId: typeof item === "number" ? item : item?.optionId,
+              })
+            )
           );
           setFieldValue(
             "form10Field6New2",
-            (res?.communityActivities?.supportingDocuments2 || []).map((item) => ({
-              optionId: typeof item === "number" ? item : item?.optionId,
-            }))
+            (res?.communityActivities?.supportingDocuments2 || []).map(
+              (item) => ({
+                optionId: typeof item === "number" ? item : item?.optionId,
+              })
+            )
           );
           setFieldValue(
             "form10Field6New3",
-            (res?.communityActivities?.supportingDocuments3 || []).map((item) => ({
-              optionId: typeof item === "number" ? item : item?.optionId,
-            }))
+            (res?.communityActivities?.supportingDocuments3 || []).map(
+              (item) => ({
+                optionId: typeof item === "number" ? item : item?.optionId,
+              })
+            )
           );
 
           setFieldValue(
@@ -173,7 +179,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -609,8 +615,8 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    t("Green Audit"),
                     t("Energy Audit"),
+                    t("Green Audit"),
                     t("Maintaining Clean and Green Campus"),
                     t("Use of electric vehicles"),
                   ]}

@@ -245,7 +245,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution include"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) "
               )}
             </Typography>
 
