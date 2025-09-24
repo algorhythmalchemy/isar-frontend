@@ -19,7 +19,7 @@ export default function LevelTableField({
   colLabels,
   rowHeader,
   disabled = false,
-  placeholder
+  placeholder,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   console.log("name===", name);
@@ -52,20 +52,25 @@ export default function LevelTableField({
                 const fieldName = `${name}[${rowIndex}].${key}`;
                 const hasError = Boolean(
                   touched?.[name]?.[rowIndex]?.[key] &&
-                  errors?.[name]?.[rowIndex]?.[key]
+                    errors?.[name]?.[rowIndex]?.[key]
                 );
                 return (
                   <TableCell key={key}>
                     <TextField
                       disabled={disabled}
                       name={fieldName}
-                      placeholder={placeholder[rowIndex] || `Year ${rowIndex + 1}`}
+                      // placeholder={
+                      //   placeholder[rowIndex] || `Year ${rowIndex + 1}`
+                      // }
                       value={row?.[key] ?? ""}
                       onChange={(e) => {
                         const val = e.target.value;
                         // ✅ Only allow digits (0–9)
                         if (/^\d*$/.test(val)) {
-                          setFieldValue(fieldName, val === "" ? "" : Number(val));
+                          setFieldValue(
+                            fieldName,
+                            val === "" ? "" : Number(val)
+                          );
                         }
                       }}
                       error={hasError}

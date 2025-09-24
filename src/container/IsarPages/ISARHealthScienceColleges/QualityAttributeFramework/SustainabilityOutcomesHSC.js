@@ -138,7 +138,7 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -189,6 +189,15 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
                 />
               </Box> */}
             </Box>
+
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ mt: 1, display: "block" }}
+            >
+              Please provide if any specific feedback relate to survey value in
+              payload
+            </Typography>
 
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}

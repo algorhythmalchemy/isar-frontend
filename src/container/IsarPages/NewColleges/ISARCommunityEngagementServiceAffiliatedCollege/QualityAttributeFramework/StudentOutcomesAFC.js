@@ -54,6 +54,8 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form8Student9Auto, errorForm8Student9Auto] =
     useField("form8Student9Auto");
   const [form8Student10, errorForm8Student10] = useField("form8Student10");
+  const [form8Student10New, errorForm8Student10New] =
+    useField("form8Student10New");
   const [form8Student11, errorForm8Student11] = useField("form8Student11");
   const [form8Student12Doc, errorForm8Student12Doc] =
     useField("form8Student12Doc");
@@ -149,15 +151,28 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+                  res?.graduateProgression?.progressionData?.year1,
+                  res?.graduateProgression?.progressionData?.year2,
+                  res?.graduateProgression?.progressionData?.year3,
+                ]
               : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                ]
+          );
+
+          setFieldValue(
+            "form8Student10New",
+            res?.graduateProgression?.progressionData != null
+              ? [
+                  res?.graduateProgression?.progressionData?.year1,
+                  res?.graduateProgression?.progressionData?.year2,
+                ]
+              : [
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                ]
           );
 
           setFieldValue(
@@ -224,7 +239,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -577,7 +592,12 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.3.1 Percentage of graduates progressing  to higher education / placement / employment, self - employment / entrepreneur / research and social work during the last three years"
+                )}
+              </Typography>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -591,6 +611,21 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 ]}
               />
             </Box>
+
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.3.1.2Number of students who graduated year-wise during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student11.name}
+                value={form8Student11.value}
+                option={["Number of students who graduated"]}
+                label="Academic year "
+              />
+            </Box>
+
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
