@@ -1945,23 +1945,18 @@ export default function QualityFormContainer() {
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
           id: "2.2.1.1",
-          teachersWithDoctoralOrEquivalentCount: Number(
-            stepValues?.form2Faculty3
-          ),
+          teachersWithDoctoralOrEquivalentCount: Number(stepValues?.form2Faculty3),
           supportingDocuments: stepValues?.form2Faculty4Doc,
         },
         facultyQualityExperienceDto: {
           id: "2.2.2.1",
-          totalFacultyTeachingExperienceYears: Number(
-            stepValues?.form2Faculty6
-          ),
+          totalFacultyTeachingExperienceYears: Number(stepValues?.form2Faculty6),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
         facultyResearchExperience: {
           id: "2.2.3.1",
-          totalFacultyResearchExperienceYears: Number(
-            stepValues?.form2FacultyResearchExperience
-          ),
+          totalFacultyResearchExperienceYears: Number(stepValues?.form2FacultyResearchExperience),
+          // supportingDocuments: stepValues?.form2FacultyResearchExperience,
         },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
@@ -1975,9 +1970,8 @@ export default function QualityFormContainer() {
         },
         facultyResearchFocusPrograms: {
           id: "2.3.3.1",
-          totalfacultyResearchFocusPrograms: Number(
-            stepValues?.form2FacultyResearchFocusPrograms
-          ),
+          totalfacultyResearchFocusPrograms: Number(stepValues?.form2FacultyResearchFocusPrograms),
+          // supportingDocuments: stepValues?.form2FacultyResearchExperience,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);

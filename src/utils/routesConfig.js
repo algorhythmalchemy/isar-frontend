@@ -96,7 +96,6 @@ const routesConfig = {
   },
 
   // Manage ISAR Routes
-
   [routes?.ISAR]: {
     protected: true,
     guestOnly: false,
@@ -118,7 +117,7 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
-  // ISAR - University
+  // ISAR - University - General
   [routes?.ISAR_UNIVERSITY_DASHBOARD]: {
     guestOnly: false,
     protected: true,
@@ -182,6 +181,38 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
+  // ISAR - Skill Intensive University
+  [routes?.ISAR_SK_UNIVERSITY_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_SK_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_SK_UNIVERSITY_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_SK_UNIVERSITY_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_SK_UNIVERSITY_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_SK_UNIVERSITY_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
   // ISAR - Legal Education University
   [routes?.ISAR_LE_UNIVERSITY_DASHBOARD]: {
     guestOnly: false,
@@ -214,39 +245,7 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
-  // ISAR - Skill University
-  [routes?.ISAR_SK_UNIVERSITY_DASHBOARD]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_SK_UNIVERSITY_PROFILE_OF_UNIVERSITY]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_SK_UNIVERSITY_EXECUTIVE_SUMMARY]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_SK_UNIVERSITY_EXTENDED_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_SK_UNIVERSITY_QAF]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_SK_UNIVERSITY_STUDENT_DETAILS]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  // ISAR - Research University
+  // ISAR - Research Intensive University
   [routes?.ISAR_RS_UNIVERSITY_DASHBOARD]: {
     guestOnly: false,
     protected: true,
@@ -406,7 +405,7 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
-  // ISAR - Affiliate College
+  // ISAR - Affiliate College - General
   [routes?.ISAR_COLLEGE_DASHBOARD]: {
     guestOnly: false,
     protected: true,
@@ -438,7 +437,19 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
-  // ISAR - Legal Affility College
+  // ISAR - Health Science Affiliate College
+  [routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_HSC_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Legal Education Affiliate College
   [routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE]: {
     guestOnly: false,
     protected: true,
@@ -450,7 +461,7 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
-  // ISAR - Teacher Affility College
+  // ISAR - Teacher Education Affiliate College
   [routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE]: {
     guestOnly: false,
     protected: true,
@@ -462,7 +473,127 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
 
-  // ISAR - Autonomous College
+  // ISAR - Teaching Intensive Affiliate College
+  [routes?.ISAR_TIAF_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_TIAF_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Community Engagement Affiliate College
+  [routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_CESAF_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Rural And Remote Affiliate College
+  [routes?.ISAR_RAR_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Multidisciplinary Affiliate College
+  [routes?.ISAR_MLT_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Research Intensive Affiliate College
+  [routes?.ISAR_RS_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RS_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RS_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RS_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RS_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Autonomous College - General
   [routes?.ISAR_AUTO_COLLEGE_DASHBOARD]: {
     guestOnly: false,
     protected: true,
@@ -489,6 +620,126 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
   [routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Teaching Intensive Autonomous College
+  [routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_TIAU_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Community Engagement Autonomous College
+  [routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_CESAU_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Rural And Remote Autonomous College
+  [routes?.ISAR_RAR_AUTO_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_AUTO_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RAR_AUTO_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Multidisciplinary Autonomous College
+  [routes?.ISAR_MLT_AUTO_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_AUTO_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_AUTO_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_AUTO_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_AUTO_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MLT_AUTO_COLLEGE_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+
+  // ISAR - Research Intensive Autonomous College
+  [routes?.ISAR_RI_AUTO_COLLEGE_DASHBOARD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RI_AUTO_COLLEGE_PROFILE_OF_COLLEGE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RI_AUTO_COLLEGE_EXECUTIVE_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RI_AUTO_COLLEGE_EXTENDED_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RI_AUTO_COLLEGE_QAF]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_RI_AUTO_COLLEGE_STUDENT_DETAILS]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.HEI],
@@ -657,61 +908,6 @@ const routesConfig = {
   },
 
   //new college
-
-  [routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_HSC_COLLEGE_QAF]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  [routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_CESAU_COLLEGE_QAF]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  [routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_CESAF_COLLEGE_QAF]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  [routes?.ISAR_TIAF_COLLEGE_EXTENDED_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_TIAF_COLLEGE_QAF]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  [routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_TIAU_COLLEGE_QAF]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
 };
 
 export default routesConfig;

@@ -93,6 +93,9 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form3Infrastructure8, errorForm3Infrastructure8] = useField(
     "form3Infrastructure8"
   );
+  const [form3Infrastructure9, errorForm3Infrastructure9] = useField(
+    "form3Infrastructure9"
+  );
 
   const [form3Infrastructure9Auto, errorForm3Infrastructure9Auto] = useField(
     "form3Infrastructure9Auto"
@@ -211,6 +214,10 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.itInfrastructure?.totalBandwidthMbps
           );
           setFieldValue(
+            "form3Infrastructure9",
+            res?.itInfrastructure?.computerratio
+          );
+          setFieldValue(
             "form3Infrastructure10",
             res?.itInfrastructure?.desktopsLaptopsForStudentsCount
           );
@@ -252,7 +259,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution include"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) Essential and auxiliary "
               )}
             </Typography>
 
@@ -358,7 +365,10 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </FormControl> */}
 
             <Typography>
-              {t("3.2.2 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)")}
+              {t("3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)")}
+            </Typography>
+            <Typography>
+              {t("3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)")}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
@@ -539,6 +549,21 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form3Infrastructure8.name}
                     value={form3Infrastructure8.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid>
+                <Typography>
+                  {t(
+                    "3.4.2 Student-Computer ratio for the latest completed academic year"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form3Infrastructure9.name}
+                    value={form3Infrastructure9.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>

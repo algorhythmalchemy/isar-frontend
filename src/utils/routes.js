@@ -43,7 +43,7 @@ const routes = {
   TL_REVIEWER: "/settings/teamlead",
   IRBAINSTITUTESASSIGN: "/isar/isarassignInstitutes",
 
-  // ISAR - University
+  // ISAR - University - General
   ISAR_UNIVERSITY_DASHBOARD: "/isar/university/isardashboard",
   ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY: "/isar/university/profileofuniversity",
   ISAR_UNIVERSITY_EXECUTIVE_SUMMARY: "/isar/university/executivesummary",
@@ -64,6 +64,17 @@ const routes = {
   ISAR_HS_UNIVERSITY_STUDENT_DETAILS:
     "/isar/healthscienceuniversity/studentdetails",
 
+  // ISAR - Skill Intensive University
+  ISAR_SK_UNIVERSITY: "/isar/skilluniversity",
+  ISAR_SK_UNIVERSITY_DASHBOARD: "/isar/skilluniversity/isardashboard",
+  ISAR_SK_UNIVERSITY_PROFILE_OF_UNIVERSITY:
+    "/isar/skilluniversity/profileofuniversity",
+  ISAR_SK_UNIVERSITY_EXECUTIVE_SUMMARY:
+    "/isar/skilluniversity/executivesummary",
+  ISAR_SK_UNIVERSITY_EXTENDED_PROFILE: "/isar/skilluniversity/extendedprofile",
+  ISAR_SK_UNIVERSITY_QAF: "/isar/skilluniversity/qaf",
+  ISAR_SK_UNIVERSITY_STUDENT_DETAILS: "/isar/skilluniversity/studentdetails",
+
   // ISAR - Legal Education University
   ISAR_LE_UNIVERSITY: "/isar/legaleducationuniversity",
   ISAR_LE_UNIVERSITY_DASHBOARD: "/isar/legaleducationuniversity/isardashboard",
@@ -77,18 +88,7 @@ const routes = {
   ISAR_LE_UNIVERSITY_STUDENT_DETAILS:
     "/isar/legaleducationuniversity/studentdetails",
 
-  // ISAR - Skill University
-  ISAR_SK_UNIVERSITY: "/isar/skilluniversity",
-  ISAR_SK_UNIVERSITY_DASHBOARD: "/isar/skilluniversity/isardashboard",
-  ISAR_SK_UNIVERSITY_PROFILE_OF_UNIVERSITY:
-    "/isar/skilluniversity/profileofuniversity",
-  ISAR_SK_UNIVERSITY_EXECUTIVE_SUMMARY:
-    "/isar/skilluniversity/executivesummary",
-  ISAR_SK_UNIVERSITY_EXTENDED_PROFILE: "/isar/skilluniversity/extendedprofile",
-  ISAR_SK_UNIVERSITY_QAF: "/isar/skilluniversity/qaf",
-  ISAR_SK_UNIVERSITY_STUDENT_DETAILS: "/isar/skilluniversity/studentdetails",
-
-  // ISAR - Research University
+  // ISAR - Research Intensive University
   ISAR_RS_UNIVERSITY: "/isar/researchuniversity",
   ISAR_RS_UNIVERSITY_DASHBOARD: "/isar/researchuniversity/isardashboard",
   ISAR_RS_UNIVERSITY_PROFILE_OF_UNIVERSITY:
@@ -155,7 +155,7 @@ const routes = {
   ISAR_RAR_UNIVERSITY_STUDENT_DETAILS:
     "/isar/ruralandremoteuniversity/studentdetails",
 
-  // ISAR - Affiliate College
+  // ISAR - Affiliate College - General
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
   ISAR_COLLEGE_PROFILE_OF_COLLEGE:
     "/isar/affiliatecollege/profileofaffiliatecollege",
@@ -164,17 +164,71 @@ const routes = {
   ISAR_COLLEGE_QAF: "/isar/affiliatecollege/qaf",
   ISAR_COLLEGE_STUDENT_DETAILS: "/isar/affiliatecollege/studentdetails",
 
-  // ISAR - Legal Affility College
+  // ISAR - Health Science Affiliate College
+  ISAR_HSC_COLLEGE_EXTENDED_PROFILE:
+    "/isar/healthsciencecolleges/extendedprofile",
+  ISAR_HSC_COLLEGE_QAF: "/isar/healthsciencecolleges/qaf",
+
+  // ISAR - Legal Education Affiliate College
   ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE:
     "/isar/leagalaffiliatecollege/extendedprofile",
   ISAR_LEAGAL_COLLEGE_QAF: "/isar/leagalaffiliatecollege/qaf",
 
-  // ISAR - Teacher Affility College
+  // ISAR - Teacher Education Affiliate College
   ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE:
     "/isar/teacheraffilityeducationcollege/extendedprofile",
   ISAR_TEACHER_COLLEGE_QAF: "/isar/teacheraffilityeducationcollege/qaf",
 
-  // ISAR - Autonomous College
+  // ISAR - Teaching Intensive Affiliate College
+  ISAR_TIAF_COLLEGE_EXTENDED_PROFILE:
+    "/isar/teachingintensiveaffilitycollege/extendedprofile",
+  ISAR_TIAF_COLLEGE_QAF: "/isar/teachingintensiveaffilitycollege/qaf",
+
+  // ISAR - Community Engagement Affiliate College
+  ISAR_CESAF_COLLEGE_EXTENDED_PROFILE:
+    "/isar/communityengagementaftcollege/extendedprofile",
+  ISAR_CESAF_COLLEGE_QAF: "/isar/communityengagementaftcollege/qaf",
+
+  // ISAR - Rural And Remote Affiliate College
+  ISAR_RAR_COLLEGE_DASHBOARD:
+    "/isar/affiliatecollege/ruralandremote/isardashboard",
+  ISAR_RAR_COLLEGE_PROFILE_OF_COLLEGE:
+    "/isar/affiliatecollege/ruralandremote/profileofaffiliatecollege",
+  ISAR_RAR_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/affiliatecollege/ruralandremote/executivesummary",
+  ISAR_RAR_COLLEGE_EXTENDED_PROFILE:
+    "/isar/affiliatecollege/ruralandremote/extendedprofile",
+  ISAR_RAR_COLLEGE_QAF: "/isar/affiliatecollege/ruralandremote/qaf",
+  ISAR_RAR_COLLEGE_STUDENT_DETAILS:
+    "/isar/affiliatecollege/ruralandremote/studentdetails",
+
+  // ISAR - Multidisciplinary Affiliate College
+  ISAR_MLT_COLLEGE_DASHBOARD:
+    "/isar/affiliatecollege/multidisciplinary/isardashboard",
+  ISAR_MLT_COLLEGE_PROFILE_OF_COLLEGE:
+    "/isar/affiliatecollege/multidisciplinary/profileofaffiliatecollege",
+  ISAR_MLT_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/affiliatecollege/multidisciplinary/executivesummary",
+  ISAR_MLT_COLLEGE_EXTENDED_PROFILE:
+    "/isar/affiliatecollege/multidisciplinary/extendedprofile",
+  ISAR_MLT_COLLEGE_QAF: "/isar/affiliatecollege/multidisciplinary/qaf",
+  ISAR_MLT_COLLEGE_STUDENT_DETAILS:
+    "/isar/affiliatecollege/multidisciplinary/studentdetails",
+
+  // ISAR - Research Intensive Affiliate College
+  ISAR_RS_COLLEGE_DASHBOARD:
+    "/isar/affiliatecollege/researchintensive/isardashboard",
+  ISAR_RS_COLLEGE_PROFILE_OF_COLLEGE:
+    "/isar/affiliatecollege/researchintensive/profileofaffiliatecollege",
+  ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/affiliatecollege/researchintensive/executivesummary",
+  ISAR_RS_COLLEGE_EXTENDED_PROFILE:
+    "/isar/affiliatecollege/researchintensive/extendedprofile",
+  ISAR_RS_COLLEGE_QAF: "/isar/affiliatecollege/researchintensive/qaf",
+  ISAR_RS_COLLEGE_STUDENT_DETAILS:
+    "/isar/affiliatecollege/researchintensive/studentdetails",
+
+  // ISAR - Autonomous College - General
   ISAR_AUTO_COLLEGE_DASHBOARD: "/isar/autonomouscollege/isardashboard",
   ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
     "/isar/autonomouscollege/profileofautonomouscollege",
@@ -183,6 +237,55 @@ const routes = {
   ISAR_AUTO_COLLEGE_EXTENDED_PROFILE: "/isar/autonomouscollege/extendedprofile",
   ISAR_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/qaf",
   ISAR_AUTO_COLLEGE_STUDENT_DETAILS: "/isar/autonomouscollege/studentdetails",
+
+  // ISAR - Teaching Intensive Autonomous College
+  ISAR_TIAU_COLLEGE_EXTENDED_PROFILE:
+    "/isar/teachingintensiveautonomouscollege/extendedprofile",
+  ISAR_TIAU_COLLEGE_QAF: "/isar/teachingintensiveautonomouscollege/qaf",
+
+  // ISAR - Community Engagement Autonomous College
+  ISAR_CESAU_COLLEGE_EXTENDED_PROFILE:
+    "/isar/communityengagementaucollege/extendedprofile",
+  ISAR_CESAU_COLLEGE_QAF: "/isar/communityengagementaucollege/qaf",
+
+  // ISAR - Rural And Remote Autonomous College
+  ISAR_RAR_AUTO_COLLEGE_DASHBOARD:
+    "/isar/autonomouscollege/ruralandremote/isardashboard",
+  ISAR_RAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
+    "/isar/autonomouscollege/ruralandremote/profileofautonomouscollege",
+  ISAR_RAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/autonomouscollege/ruralandremote/executivesummary",
+  ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE:
+    "/isar/autonomouscollege/ruralandremote/extendedprofile",
+  ISAR_RAR_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/ruralandremote/qaf",
+  ISAR_RAR_AUTO_COLLEGE_STUDENT_DETAILS:
+    "/isar/autonomouscollege/ruralandremote/studentdetails",
+
+  // ISAR - Multidisciplinary Autonomous College
+  ISAR_MLT_AUTO_COLLEGE_DASHBOARD:
+    "/isar/autonomouscollege/multidisciplinary/isardashboard",
+  ISAR_MLT_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
+    "/isar/autonomouscollege/multidisciplinary/profileofautonomouscollege",
+  ISAR_MLT_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/autonomouscollege/multidisciplinary/executivesummary",
+  ISAR_MLT_AUTO_COLLEGE_EXTENDED_PROFILE:
+    "/isar/autonomouscollege/multidisciplinary/extendedprofile",
+  ISAR_MLT_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/multidisciplinary/qaf",
+  ISAR_MLT_AUTO_COLLEGE_STUDENT_DETAILS:
+    "/isar/autonomouscollege/multidisciplinary/studentdetails",
+
+  // ISAR - Research Intensive Autonomous College
+  ISAR_RI_AUTO_COLLEGE_DASHBOARD:
+    "/isar/autonomouscollege/ruralandremote/isardashboard",
+  ISAR_RI_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
+    "/isar/autonomouscollege/ruralandremote/profileofautonomouscollege",
+  ISAR_RI_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
+    "/isar/autonomouscollege/ruralandremote/executivesummary",
+  ISAR_RI_AUTO_COLLEGE_EXTENDED_PROFILE:
+    "/isar/autonomouscollege/ruralandremote/extendedprofile",
+  ISAR_RI_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/ruralandremote/qaf",
+  ISAR_RI_AUTO_COLLEGE_STUDENT_DETAILS:
+    "/isar/autonomouscollege/ruralandremote/studentdetails",
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
@@ -215,33 +318,6 @@ const routes = {
 
   //issues management from admin side Routes
   TICKET_OVERVIEW: "/ticket/overview",
-
-  //newCollege Routes
-
-  //Health Science Colleges
-  ISAR_HSC_COLLEGE_EXTENDED_PROFILE:
-    "/isar/healthsciencecolleges/extendedprofile",
-  ISAR_HSC_COLLEGE_QAF: "/isar/healthsciencecolleges/qaf",
-
-  // Community Engagement and Service Autonomous
-  ISAR_CESAU_COLLEGE_EXTENDED_PROFILE:
-    "/isar/communityengagementaucollege/extendedprofile",
-  ISAR_CESAU_COLLEGE_QAF: "/isar/communityengagementaucollege/qaf",
-
-  // Community Engagement and Service Affiliated
-  ISAR_CESAF_COLLEGE_EXTENDED_PROFILE:
-    "/isar/communityengagementaftcollege/extendedprofile",
-  ISAR_CESAF_COLLEGE_QAF: "/isar/communityengagementaftcollege/qaf",
-
-  //Teaching Intensive Affility College
-  ISAR_TIAF_COLLEGE_EXTENDED_PROFILE:
-    "/isar/teachingintensiveaffilitycollege/extendedprofile",
-  ISAR_TIAF_COLLEGE_QAF: "/isar/teachingintensiveaffilitycollege/qaf",
-
-  //Teaching Intensive Autonomous College
-  ISAR_TIAU_COLLEGE_EXTENDED_PROFILE:
-    "/isar/teachingintensiveautonomouscollege/extendedprofile",
-  ISAR_TIAU_COLLEGE_QAF: "/isar/teachingintensiveautonomouscollege/qaf",
 };
 
 export default routes;

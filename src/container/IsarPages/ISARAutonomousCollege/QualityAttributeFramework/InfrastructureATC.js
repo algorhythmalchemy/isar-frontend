@@ -743,6 +743,9 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
                 t(
+                  "website, screen-reading software, mechanized equipment"
+                ),
+                t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
               ]}

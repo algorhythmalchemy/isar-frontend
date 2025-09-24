@@ -91,13 +91,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -123,13 +123,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.2",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.2",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
         } else {
@@ -139,7 +139,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
