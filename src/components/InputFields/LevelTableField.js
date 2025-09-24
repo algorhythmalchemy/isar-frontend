@@ -51,7 +51,7 @@ export default function LevelTableField({
                 const fieldName = `${name}[${rowIndex}].${key}`;
                 const hasError = Boolean(
                   touched?.[name]?.[rowIndex]?.[key] &&
-                    errors?.[name]?.[rowIndex]?.[key]
+                  errors?.[name]?.[rowIndex]?.[key]
                 );
                 return (
                   <TableCell key={key}>
