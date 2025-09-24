@@ -309,7 +309,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   <Typography variant="h6">
                     {t("1.2 Stakeholder Participation")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -320,7 +320,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(

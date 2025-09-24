@@ -142,7 +142,7 @@ const ExtendedProfileU = () => {
           },
         });
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   useEffect(() => {
@@ -233,7 +233,7 @@ const ExtendedProfileU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   const handleBack = () => {
@@ -283,7 +283,7 @@ const ExtendedProfileU = () => {
               {t(
                 "Number of students on roll year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
@@ -291,7 +291,7 @@ const ExtendedProfileU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -355,7 +355,7 @@ const ExtendedProfileU = () => {
               {t(
                 "Number of full-time teachers on rolls year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
@@ -363,7 +363,7 @@ const ExtendedProfileU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -427,7 +427,7 @@ const ExtendedProfileU = () => {
               {t(
                 "Number of full-time teachers on rolls (without repeat count) during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
@@ -435,7 +435,7 @@ const ExtendedProfileU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -459,7 +459,7 @@ const ExtendedProfileU = () => {
                   // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
-                      formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                    formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
                       : ""
                   }
@@ -490,7 +490,7 @@ const ExtendedProfileU = () => {
               {t(
                 "Number of courses (without repeat count) across all the programmes during the last three years."
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section4?.map((item, index) => (
@@ -498,7 +498,7 @@ const ExtendedProfileU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -520,7 +520,7 @@ const ExtendedProfileU = () => {
                   // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
-                      formik.errors.numberOfCoursesWithoutRepeatCount
+                    formik.errors.numberOfCoursesWithoutRepeatCount
                       ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
                       : ""
                   }
