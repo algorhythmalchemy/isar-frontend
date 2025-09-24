@@ -332,7 +332,7 @@ export default function LearningSectionForm({
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry//micro business experts"),
+                    t("Lectures from Industry/micro business experts"),
                     t(
                       "Interfacing Gramodyog Vikas Yojana  (KVIC) & Central Cottage Industries Corporation Limited"
                     ),
