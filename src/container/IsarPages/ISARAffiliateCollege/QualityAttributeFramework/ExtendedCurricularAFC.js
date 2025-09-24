@@ -147,7 +147,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
-            
+
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -509,7 +509,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Percentage of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels during the last three years
+                  6.5.1 Percentage of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels during the last three years
                 </Typography>
 
                 {/* <FormControl
@@ -531,12 +531,13 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.1 Number of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels year-wise during the last three years
+                  6.5.1.1 Number of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels year-wise during the last three years
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3", "year4"]}
+                  placeholder={[' 2024-25', '2023-24', '2022-23']}
                   colLabels={[
                     t("Level"),
                     "Inter - Collegiate(University) / District",

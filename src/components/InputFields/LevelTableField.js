@@ -19,13 +19,14 @@ export default function LevelTableField({
   colLabels,
   rowHeader,
   disabled = false,
+  placeholder
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   console.log("name===", name);
   console.log("value====", value);
   console.log("fieldKeys===", fieldKeys);
   console.log("colLabels====", colLabels);
-
+  // const placeholder = ['2022-23', '2023-24', '2024-25']
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
       <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
@@ -51,14 +52,14 @@ export default function LevelTableField({
                 const fieldName = `${name}[${rowIndex}].${key}`;
                 const hasError = Boolean(
                   touched?.[name]?.[rowIndex]?.[key] &&
-                    errors?.[name]?.[rowIndex]?.[key]
+                  errors?.[name]?.[rowIndex]?.[key]
                 );
                 return (
                   <TableCell key={key}>
                     <TextField
                       disabled={disabled}
                       name={fieldName}
-                      placeholder={`Year ${rowIndex + 1}`}
+                      placeholder={placeholder[rowIndex] || `Year ${rowIndex + 1}`}
                       value={row?.[key] ?? ""}
                       onChange={(e) => {
                         const val = e.target.value;
