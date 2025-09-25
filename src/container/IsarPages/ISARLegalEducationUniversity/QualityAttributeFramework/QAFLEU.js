@@ -1446,10 +1446,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1477,10 +1478,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1508,10 +1510,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1539,10 +1542,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1570,10 +1574,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1601,10 +1606,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1635,10 +1641,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1666,10 +1673,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1697,10 +1705,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1732,10 +1741,11 @@ const QAFLEU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -2529,14 +2539,14 @@ const QAFLEU = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_LE_UNIVERSITY_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
       <Formik
         initialValues={{
