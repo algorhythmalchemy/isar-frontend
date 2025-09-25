@@ -2530,12 +2530,13 @@ export default function QualityFormContainer() {
         communityActivities: {
           id: "10.1",
           nssNccActivities: {
-            activitiesConducted: stepValues?.form10Field3?.[0],
-            studentsParticipated: stepValues?.form10Field5?.[0],
+            activitiesConducted: stepValues?.form10Field3?.[0] || null,
+            studentsParticipated: stepValues?.form10Field5?.[0] || null,
           },
           collaborationActivities: {
-            totalCommunityActivities: stepValues?.form10Field7?.[0],
-            collaborationActivitiesConducted: stepValues?.form10Field9?.[0],
+            totalCommunityActivities: stepValues?.form10Field7?.[0] || null,
+            collaborationActivitiesConducted:
+              stepValues?.form10Field9?.[0] || null,
           },
           heiIntervention: {
             id: "10.1.3",
@@ -2549,49 +2550,76 @@ export default function QualityFormContainer() {
               ? stepValues.form10Field12.map((item) => item?.optionId)
               : [],
           },
-          heiInterventionInfluence: stepValues?.form10Field10,
-          sustainableDevelopmentGoals: stepValues?.form10Field14,
-          supportingDocuments: stepValues?.form10Field10Doc || [
-            {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "10.1",
-              previewUrl: "",
-            },
-          ],
+          heiInterventionInfluence: stepValues?.form10Field10 || null,
+          sustainableDevelopmentGoals: stepValues?.form10Field14 || null,
+          // supportingDocuments:
+          //   stepValues?.form10Field10Doc?.length > 0
+          //     ? stepValues.form10Field10Doc
+          //     : [
+          //         {
+          //           purpose: "",
+          //           fileId: "",
+          //           optionId: "",
+          //           questionId: "10.1",
+          //           previewUrl: "",
+          //         },
+          //       ],
         },
+
         waterAndWasteManagement: {
           id: "10.2",
-          selectedMeasureIds: Array.isArray(stepValues?.form10Field11)
-            ? stepValues.form10Field11.map((item) => item?.optionId)
+          selectedMeasureIds: Array.isArray(stepValues?.form10Field15)
+            ? stepValues.form10Field15.map((item) => item?.optionId)
             : [],
-          supportingDocuments: stepValues?.form10Field11Doc || [
-            { purpose: "", fileId: "", questionId: "10.2", previewUrl: "" },
-          ],
+          supportingDocuments:
+            stepValues?.form10Field15?.length > 0
+              ? stepValues.form10Field15
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.2",
+                    previewUrl: "",
+                  },
+                ],
         },
         netZeroProgression: {
           id: "10.3",
-          selectedProgressionIds: Array.isArray(stepValues?.form10Field12)
-            ? stepValues.form10Field12.map((item) => item?.optionId)
+          selectedProgressionIds: Array.isArray(stepValues?.form10Field15)
+            ? stepValues.form10Field15.map((item) => item?.optionId)
             : [],
-          otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
-          supportingDocuments: [
-            {}, // ensure same as GET response
-            ...(stepValues?.form10Field12Doc || [
-              { purpose: "", fileId: "", questionId: "10.3", previewUrl: "" },
-            ]),
-          ],
+          otherMeasureDetails: stepValues?.form10OtherMeasureDetails || null,
+          supportingDocuments:
+            stepValues?.form10Field15Doc?.length > 0
+              ? stepValues.form10Field15Doc
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.3",
+                    previewUrl: "",
+                  },
+                ],
         },
+
         greenAudits: {
           id: "10.4",
           selectedMonitoringIds: Array.isArray(stepValues?.form10Field13)
             ? stepValues.form10Field13.map((item) => item?.optionId)
             : [],
-          supportingDocuments: stepValues?.form10Field13Doc || [
-            { purpose: "", fileId: "", questionId: "10.4", previewUrl: "" },
-          ],
+          supportingDocuments:
+            stepValues?.form10Field13Doc?.length > 0
+              ? stepValues.form10Field13Doc
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.4",
+                    previewUrl: "",
+                  },
+                ],
         },
+        newsletter: stepValues?.form10Field11 || null,
       };
 
       submitSustainabilityOutcomesForm10(form10Payload);

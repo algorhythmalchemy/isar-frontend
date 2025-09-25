@@ -138,7 +138,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         // Water & Waste Management
         setFieldValue(
-          "form10Field11",
+          "form10Field15",
           Array.isArray(res?.waterAndWasteManagement?.selectedMeasureIds)
             ? res.waterAndWasteManagement.selectedMeasureIds.map((id) => ({
                 optionId: id,
@@ -190,9 +190,12 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
             { purpose: "", fileId: "", questionId: "10.4", previewUrl: "" },
           ]
         );
-      }
 
-      setFieldValue("form10FB", res?.surveyfeedback ? res?.surveyfeedback : "");
+        setFieldValue(
+          "form10FB",
+          res?.surveyfeedback ? res?.surveyfeedback : ""
+        );
+      }
     } catch (err) {
       console.error(err);
     }
