@@ -193,7 +193,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments[0]?.optionId?.toString() || "0"
+            res?.skillOrientation?.frameworkDocuments[0]?.optionId?.toString() ||
+              "0"
           );
 
           // 1.6 Indian Knowledge System
@@ -245,7 +246,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (

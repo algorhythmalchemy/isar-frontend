@@ -66,6 +66,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
     useField("form1Curriculum44");
   const [form1Curriculum45, errorForm1Curriculum45] =
     useField("form1Curriculum45");
+  const [form1Curriculum49, errorForm1Curriculum49] =
+    useField("form1Curriculum49");
   const [form1Curriculum46, errorForm1Curriculum46] =
     useField("form1Curriculum46");
 
@@ -92,6 +94,9 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
     useField("form1Curriculum81");
   const [form1Curriculum82, errorForm1Curriculum82] =
     useField("form1Curriculum82");
+  const [form1Curriculum82Doc, errorForm1Curriculum82Doc] = useField(
+    "form1Curriculum82Doc"
+  );
   const [form1Curriculum84, errorForm1Curriculum84] =
     useField("form1Curriculum84");
 
@@ -194,6 +199,10 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.practicalAndIndustryFocus?.totalProgramsCount
           );
           setFieldValue(
+            "form1Curriculum49",
+            res?.practicalAndIndustryFocus?.projectFocusing
+          );
+          setFieldValue(
             "form1Curriculum4Doc",
             res?.practicalAndIndustryFocus?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
@@ -201,14 +210,20 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           // 1.5 Skill Orientation
+          // setFieldValue(
+          //   "form1Curriculum5",
+          //   res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
+          //     (item, index) => ({
+          //       optionId: item?.optionId,
+          //       documents: item,
+          //     })
+          //   )
+          // );
+
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
-              (item, index) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+            res?.skillOrientation?.frameworkDocuments[0]?.optionId?.toString() ||
+              "0"
           );
 
           // 1.6 Indian Knowledge System
@@ -252,6 +267,15 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.curriculumRevision?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
             ]
+          );
+
+          setFieldValue(
+            "form1Curriculum82",
+            res?.curriculumRevision?.curriculamWhether
+          );
+          setFieldValue(
+            "form1Curriculum82Doc",
+            res?.curriculumRevision?.supportingDocuments[0]
           );
         } else {
           console.error("No data found");
@@ -536,12 +560,20 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                     "1.4.3 Projects focusing Real life problems/ Capstone projects"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <MultiSelectCheckboxField
                     QuestionId={"1.4.3"}
                     name={"form1Curriculum46"}
                     value={form1Curriculum46.value}
                     options={[]}
+                  />
+                </FormControl>
+                 */}
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum49.name}
+                    value={form1Curriculum49.value}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
