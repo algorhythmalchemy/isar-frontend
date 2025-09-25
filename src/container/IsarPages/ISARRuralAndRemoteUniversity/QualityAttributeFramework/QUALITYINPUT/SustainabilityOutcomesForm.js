@@ -81,6 +81,31 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue("form10Field3", [
           res?.communityActivities?.nssNccActivities?.activitiesConducted,
         ]);
+
+        setFieldValue("form10Field3", [
+          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        ]);
+
+        setFieldValue("form10Field10", [
+          res?.communityActivities?.heiInterventionInfluence,
+        ]);
+
+        setFieldValue("form10Field14", [
+          res?.communityActivities?.sustainableDevelopmentGoals,
+        ]);
+
+        setFieldValue("form10Field16", [
+          res?.communityActivities?.heiIntervention?.selectedInterventionIds.map(
+            (id) => ({ optionId: id, documents: {} })
+          ),
+        ]);
+
+        setFieldValue("form10Field12", [
+          res?.communityActivities?.economicBenefits?.selectedBenefitIds.map(
+            (id) => ({ optionId: id, documents: {} })
+          ),
+        ]);
+
         setFieldValue("form10Field5", [
           res?.communityActivities?.nssNccActivities?.studentsParticipated,
         ]);
@@ -92,10 +117,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           res?.communityActivities?.collaborationActivities
             ?.collaborationActivitiesConducted,
         ]);
-        setFieldValue("form10Field10", [
-          res?.communityActivities?.collaborationActivities
-            ?.collaborationActivitiesConducted,
-        ]);
+
         setFieldValue("form10Field11", [
           res?.communityActivities?.collaborationActivities
             ?.collaborationActivitiesConducted,
