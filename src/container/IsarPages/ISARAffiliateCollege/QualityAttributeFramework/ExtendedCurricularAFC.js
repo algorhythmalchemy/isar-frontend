@@ -246,7 +246,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                       "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
 
                     "Involvement of Industry/Professional bodies in the activities of the clubs",

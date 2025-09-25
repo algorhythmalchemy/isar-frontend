@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFATCRAR from "@/container/IsarPages/NewColleges/ISARRuralRemoteLocationAutonomousCollege/QualityAttributeFramework/QAFATCRAR";
+
 export default function QAFRARATC() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFRARATC() {
           content="NAAC QAF Rural & Remote Autonomous College"
         />
       </Head>
-      <p>QAF Rural & Remote Autonomous College</p>
+      <QAFATCRAR />
     </Box>
   );
 }

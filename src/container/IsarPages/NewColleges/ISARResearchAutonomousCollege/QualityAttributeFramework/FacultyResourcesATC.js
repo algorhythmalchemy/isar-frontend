@@ -45,8 +45,9 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form2FacultyRes223, errorForm2FacultyRes223] =
     useField("form2FacultyRes223");
-  const [form2FacultyRes2231, errorForm2FacultyRes2231] =
-    useField("form2FacultyRes2231");
+  const [form2FacultyRes2231, errorForm2FacultyRes2231] = useField(
+    "form2FacultyRes2231"
+  );
 
   const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
   const [form2Faculty9, errorForm2Faculty9] = useField("form2Faculty9");
@@ -59,8 +60,9 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form2FacultyRes233, errorForm2FacultyRes233] =
     useField("form2FacultyRes233");
-  const [form2FacultyRes2331, errorForm2FacultyRes2331] =
-    useField("form2FacultyRes2331");
+  const [form2FacultyRes2331, errorForm2FacultyRes2331] = useField(
+    "form2FacultyRes2331"
+  );
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -210,7 +212,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (

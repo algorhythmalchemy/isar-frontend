@@ -2435,7 +2435,9 @@ export default function QualityFormContainer() {
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
+          studentsAdmittedForResearchFocusProg: stepValues?.form8Student15[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          sanctionedSeatsPhdStudents: stepValues?.form8PhdStudents[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2450,7 +2452,7 @@ export default function QualityFormContainer() {
         },
         awardsAndRecognitions: {
           id: "8.3",
-          academicAwardsCount: stepValues?.form8Student3,
+          academicAwardsCount: stepValues?.form8Student83,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
@@ -2467,6 +2469,7 @@ export default function QualityFormContainer() {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          extenalFunding: stepValues?.form9External15[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {

@@ -195,16 +195,21 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           // 1.5 Skill Orientation
+          // setFieldValue(
+          //   "form1Curriculum5",
+          //   res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
+          //     (item, index) => ({
+          //       optionId: item?.optionId,
+          //       documents: item,
+          //     })
+          //   )
+          // );
+
           setFieldValue(
             "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments[0]?.documents.map(
-              (item, index) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+            res?.skillOrientation?.frameworkDocuments[0]?.optionId?.toString() ||
+              "0"
           );
-
           // 1.6 Indian Knowledge System
           setFieldValue(
             "form1Curriculum6",
@@ -254,7 +259,7 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (

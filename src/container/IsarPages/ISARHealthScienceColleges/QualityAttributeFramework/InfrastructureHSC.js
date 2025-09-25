@@ -661,21 +661,21 @@ const InfrastructureHSC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  // error={Boolean(
-                  //   errorForm3Infrastructure43.touched &&
-                  //     errorForm3Infrastructure43.error
-                  // )}
+                  error={Boolean(
+                    errorForm3Infrastructure43.touched &&
+                      errorForm3Infrastructure43.error
+                  )}
                 >
                   <YesNoField
                     name={form3Infrastructure43.name}
                     value={form3Infrastructure43.value}
                   />
-                  {/* {errorForm3Infrastructure43.touched &&
+                  {errorForm3Infrastructure43.touched &&
                     errorForm3Infrastructure43.error && (
                       <FormHelperText>
                         {errorForm3Infrastructure43.error}
                       </FormHelperText>
-                    )} */}
+                    )}
                 </FormControl>
               </Grid>
 

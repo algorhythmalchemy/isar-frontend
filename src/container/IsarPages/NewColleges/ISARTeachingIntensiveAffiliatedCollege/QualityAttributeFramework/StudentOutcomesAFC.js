@@ -147,15 +147,15 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
               : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
           );
 
           setFieldValue(
@@ -217,7 +217,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -258,6 +258,13 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
+                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
+
+
+              <Typography variant="body1" gutterBottom>
+                {t(
                   "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
@@ -267,6 +274,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -282,6 +290,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
+                label="Academic Year"
               />
             </Box>
 
@@ -422,6 +431,13 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             </FormControl> */}
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
+
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "Pass percentage of students during last three years (excluding backlog students) during the last three years"
+                )}
+              </Typography>
+
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.2.1 Number of final year students who passed the university examination year-wise during the last three years"
@@ -431,8 +447,9 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of students admitted in the first year of various programmes",
+                  "Number of final year students who passed the university examination ",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
@@ -446,8 +463,9 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of final year students who appeared for the university examination ",
                 ]}
+                label="Academic Year"
               />
             </Box>
 
@@ -568,6 +586,13 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
             </FormControl> */}
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
+
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "Percentage of graduates progressing to higher education/placement/employment, self- employment/entrepreneur /research and social work during the last three years"
+                )}
+              </Typography>
+
               <Typography variant="body1" gutterBottom>
                 {t(
                   "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
@@ -582,6 +607,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
                 ]}
+                label="Academic Year"
               />
             </Box>
             {/* Year‑wise seats (if needed) */}
@@ -595,6 +621,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
+                label="Academic Year"
               />
             </Box>
 

@@ -278,7 +278,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
@@ -602,7 +602,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India progammes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for ndustrial training, social sector projects, fellowships, etc. during the last three years."
                   )}
                 </Typography>
 
@@ -724,11 +724,11 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
                   )}
-                </Typography>
+                </Typography> */}
 
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
@@ -740,7 +740,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

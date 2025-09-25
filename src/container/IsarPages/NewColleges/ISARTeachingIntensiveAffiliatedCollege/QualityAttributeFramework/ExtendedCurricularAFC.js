@@ -22,12 +22,14 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { getExtendedCurricularEngagements } from "../ISARAffiliateAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getAllDataFormNew } from "@/lib/axiosApiServices";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 
 const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -103,11 +105,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           setFieldValue(
@@ -115,9 +117,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue(
@@ -125,9 +127,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
+                optionId: item?.optionId,
+                documents: item,
+              }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -145,6 +147,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -162,11 +165,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
 
           // other‑details field
@@ -180,25 +183,32 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
           );
+
+          // setFieldValue(
+          //   "form6Field12",
+          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+          //     null
+          //     ? []
+          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+          //       (item) => ({
+          //         optionId: item?.optionId,
+          //         documents: item,
+          //       })
+          //     )
+          // );
 
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+            res?.communityAndHealth?.villageAdopted?.adopted ? "Yes" : "No"
           );
+
+
         } else {
           console.error("No data found");
         }
@@ -206,7 +216,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -239,11 +249,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                       "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
+
+                    "Involvement of Industry/Professional bodies in the activities of the clubs"
+                    ,
                   ]}
                 />
               </Grid>
@@ -281,9 +291,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    t(
+
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
+                    ,
                   ]}
                 />
               </Grid>
@@ -499,9 +509,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
-                  )}
+                  6.5.1 Percentage of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels during the last three years
                 </Typography>
 
                 {/* <FormControl
@@ -523,19 +531,19 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
-                  )}
+                  6.5.1.1 Number of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels year-wise during the last three years
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
+                  placeholder={[' 2024-25', '2023-24', '2022-23']}
                   colLabels={[
                     t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
+                    "Inter - Collegiate(University) / District",
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader="Number of students who participated"
                 />
@@ -621,7 +629,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.6 Community Focused Activities / Promotion of SDGs")}
+                {t("6.6 Community Focused Activities")}
               </Typography>
               {/* <HelpTooltip
                 title={
@@ -669,7 +677,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    t("Any other to be specified (Social awareness and impact level to be added)"),
                   ]}
                 />
               </Grid>
@@ -691,14 +699,30 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  6.6.3 Adoption of villages
                 </Typography>
 
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={[t("Adoption of villages (such as UBA)")]}
-                />
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>

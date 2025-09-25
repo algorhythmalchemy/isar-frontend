@@ -29,8 +29,6 @@ import { getInfrastructure } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-import YearField from "@/components/InputFields/YearField";
-
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
@@ -100,18 +98,6 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form3Infrastructure11Doc, errorForm3Infrastructure11Doc] = useField(
     "form3Infrastructure11Doc"
-  );
-
-  const [form3Infrastructure21, errorForm3Infrastructure21] = useField('form3Infrastructure21');
-
-  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
-    "form3Infrastructure2Year1"
-  );
-  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
-    "form3Infrastructure2Year2"
-  );
-  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
-    "form3Infrastructure2Year3"
   );
 
   const handleAdd = (fieldName, Id) => {
@@ -330,65 +316,51 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
         </Card>
       </Grid>
 
-      {/* 3.2 Learning Resources */}
+
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.2 Learning Resources")}
+                3.2 Learning Resources
               </Typography>
-              <HelpTooltip
-                title={t(
-                  "Expenditure on purchase of Newspapers and Magazines to be excluded"
-                )}
-              />
+
+              <HelpTooltip title={t("Resources expenditure")} />
             </Box>
-            <Typography sx={{ mt: 1 }}>
-              {t(
-                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
+            <Typography variant="body1">
+              Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR inlakhs)
             </Typography>
+            {/* <Typography sx={{ mt: 1 }}>
+              {t(
+                "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
+              )}
+            </Typography> */}
+            {/* <AutoFieldText
+              name={form3Infrastructure3Auto.name}
+              value={form3Infrastructure3Auto.value}
+            /> */}
 
             <Typography sx={{ mt: 2 }}>
-              {t(
-                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
+              3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
-            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
-              <YearField
-                name={form3Infrastructure2Year1.name}
-                value={form3Infrastructure2Year1.value}
-                label={t("2024-25")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
+
+            <FormControl>
+              <InputTextField
+                name={form3Infrastructure4.name}
+                value={form3Infrastructure4.value}
+                label={"Please Enter Number"}
               />
-              <YearField
-                name={form3Infrastructure2Year2.name}
-                value={form3Infrastructure2Year2.value}
-                label={t("2023-24")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-              <YearField
-                name={form3Infrastructure2Year3.name}
-                value={form3Infrastructure2Year3.value}
-                label={t("2022-23")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-            </Box>
+            </FormControl>
 
             <Typography>
-              {t(
-                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
+              {t("3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs) ")}
             </Typography>
             <FinancialYearField
-              name={form3Infrastructure21.name}
-              value={form3Infrastructure21.value}
+              name={form3Infrastructure5.name}
+              value={form3Infrastructure5.value}
               option={[
-                "Total revenue expenditure excluding salary (INR in Lakhs)",
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Total expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
@@ -487,7 +459,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography variant="h6">
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "The institution has Divyangjan-friendly, barrier-free environment facilities like:"
               )}
             </Typography>
 
@@ -506,7 +478,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
                 t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                  "website, screen-reading software,mechanized equipment"
                 ),
               ]}
             />
@@ -544,23 +516,23 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Typography sx={{ mt: 2 }}>
                   {t(
-                    "3.4.2.1 Number of desktops/laptops available for student usage"
+                    "3.4.2 Student-Computer ratio for completed academic year"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form3Infrastructure9Auto.name}
                     value={form3Infrastructure9Auto.value}
                   />
-                </FormControl>
-              </Grid> */}
+                </FormControl> */}
+              </Grid>
               <Grid>
                 <Typography>
                   {t(
-                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                    "3.4.3 Number of desktops/laptops available for student’s usage"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

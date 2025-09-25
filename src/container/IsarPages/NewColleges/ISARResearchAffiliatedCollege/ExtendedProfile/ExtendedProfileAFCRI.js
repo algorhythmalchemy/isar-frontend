@@ -37,7 +37,7 @@ import { useAuth } from "@/context/AuthContext";
 import routes from "@/utils/routes";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ExtendedProfileAFC = () => {
+const ExtendedProfileAFCRI = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -114,7 +114,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_RS_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -465,4 +465,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileAFCRI;

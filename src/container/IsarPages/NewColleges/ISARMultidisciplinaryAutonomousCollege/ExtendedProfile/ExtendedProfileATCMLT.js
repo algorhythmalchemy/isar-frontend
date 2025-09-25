@@ -7,6 +7,7 @@ import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 
+import AddIcon from "@mui/icons-material/Add";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useFormik, FormikProvider } from "formik";
@@ -15,29 +16,31 @@ import { useTranslation } from "react-i18next";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
-  initalValuesEPAFC,
+  initalValuesEPATC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPAFC,
-} from "./dataAFC";
+  section4,
+  section4SD,
+  validationSchemaEPATC,
+} from "./dataATC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
-} from "../ISARAffiliateAPIServices";
+} from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getAllDataFormNew, submitAllDataForm } from "@/lib/axiosApiServices";
-const ExtendedProfileAFC = () => {
+
+const ExtendedProfileATCMLT = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -45,8 +48,8 @@ const ExtendedProfileAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPAFC,
-    validationSchema: validationSchemaEPAFC,
+    initialValues: initalValuesEPATC,
+    validationSchema: validationSchemaEPATC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -61,7 +64,7 @@ const ExtendedProfileAFC = () => {
         sd_lastThreeYearStudentsCount: [
           {
             purpose: values?.studentFileDesc,
-            fileId: values?.studentMediaId || "jkdfhjkdsahfjkdhsafhkd",
+            fileId: values?.studentMediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${values?.studentMediaId}`,
             questionId: `opt-${values?.studentMediaId}`,
             previewUrl: values?.studentPreviewUrl,
@@ -79,7 +82,7 @@ const ExtendedProfileAFC = () => {
         sd_lastThreeYearTeachersCount: [
           {
             purpose: values?.teacherFileDesc,
-            fileId: values?.teacherMediaId || "jkdfhjkdsahfjkdhsafhkd",
+            fileId: values?.teacherMediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${values?.teacherMediaId}`,
             questionId: `opt-${values?.teacherMediaId}`,
             previewUrl: values?.teacherPreviewUrl,
@@ -91,19 +94,31 @@ const ExtendedProfileAFC = () => {
         sd_lastThreeYearTeachersWithoutRepeatCount: [
           {
             purpose: values?.noRepeatTeacherFileDesc,
-            fileId: values?.noRepeatTeacherMediaId || "jkdfhjkdsahfjkdhsafhkd",
+            fileId: values?.noRepeatTeacherMediaId || "gasdjhagsdfhgshjdash",
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
           },
         ],
+        numberOfCoursesWithoutRepeatCount: Number(
+          values?.numberOfCoursesWithoutRepeatCount
+        ),
+        sd_numberOfCoursesWithoutRepeatCount: values?.noRepeatCourseFiles
+          .filter((file) => file.mediaId && file.description)
+          .map((file) => ({
+            purpose: file.description,
+            fileId: file.mediaId || "gasdjhagsdfhgshjdash",
+            optionId: `opt-${file.mediaId}`,
+            questionId: `opt-${file.mediaId}`,
+            previewUrl: file.previewUrl,
+          })),
       };
       handleSubmit(payload);
     },
   });
 
   const handleSubmit = (payload) => {
-    submitAllDataForm(payload, InstId, 0)
+    submitExtendedProfile(payload, InstId)
       .then((res) => {
         notify({
           message: "Basic Question Submitted Successfully",
@@ -114,7 +129,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_MLT_AUTO_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -127,7 +142,7 @@ const ExtendedProfileAFC = () => {
           },
         });
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   useEffect(() => {
@@ -139,7 +154,7 @@ const ExtendedProfileAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getAllDataFormNew(InstId, 0)
+    getExtendedProfile(InstId)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -212,17 +227,17 @@ const ExtendedProfileAFC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPAFC);
+          formik.setValues(initalValuesEPATC);
         }
       })
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [
@@ -234,7 +249,7 @@ const ExtendedProfileAFC = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
@@ -249,7 +264,7 @@ const ExtendedProfileAFC = () => {
     <FormikProvider value={formik}>
       <Box p={2}>
         {/* <GlobalNotesCard
-          noteHeading={t("Extended Profile")}
+          noteHeading={t("Basic Questions")}
           noteTitle={t("Important Notes")}
           noteItems={noteItems}
         /> */}
@@ -299,7 +314,12 @@ const ExtendedProfileAFC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
+                    // helperText={formik.touched[field] && formik.errors[field]}
                   />
                 </Grid>
               ))}
@@ -366,13 +386,18 @@ const ExtendedProfileAFC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
@@ -421,9 +446,15 @@ const ExtendedProfileAFC = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -441,6 +472,100 @@ const ExtendedProfileAFC = () => {
                     namepreviewUrl="noRepeatTeacherPreviewUrl"
                     nameFile="noRepeatTeacherMediaId"
                   />
+                </Grid>
+              </Grid> */}
+            </Grid>
+          </Paper>
+
+          {/* Section 4 */}
+          <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
+            <Typography variant="h6" fontWeight="bold" mb={2}>
+              {t(
+                "4. Number of courses (without repeat count) across all the programmes during the last three years."
+              )}
+              <HelpTooltip
+                title={
+                  <ul>
+                    {section4?.map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  placeholder={t("Number of courses")}
+                  name="numberOfCoursesWithoutRepeatCount"
+                  value={formik.values.numberOfCoursesWithoutRepeatCount}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                  error={
+                    formik.touched.numberOfCoursesWithoutRepeatCount &&
+                    Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
+                  }
+                  // helperText={
+                  //   formik.touched.numberOfCoursesWithoutRepeatCount &&
+                  //   formik.errors.numberOfCoursesWithoutRepeatCount
+                  // }
+                  helperText={
+                    formik.touched.numberOfCoursesWithoutRepeatCount &&
+                    formik.errors.numberOfCoursesWithoutRepeatCount
+                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      : ""
+                  }
+                />
+              </Grid>
+              {/* <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t("Supporting Document")}
+                  </Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {section4SD?.map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+                <Grid size={{ xs: 12, md: 4 }}>
+                  {formik.values.noRepeatCourseFiles.map((_, idx) => (
+                    <SupportingDocument
+                      key={idx}
+                      QuestionId={`course-${idx}`}
+                      namePurpose={`noRepeatCourseFiles[${idx}].description`}
+                      namepreviewUrl={`noRepeatCourseFiles[${idx}].previewUrl`}
+                      nameFile={`noRepeatCourseFiles[${idx}].mediaId`}
+                    />
+                  ))}
+                  <Button
+                    startIcon={<AddIcon />}
+                    onClick={() => {
+                      if (formik.values.noRepeatCourseFiles.length < 5) {
+                        formik.setFieldValue("noRepeatCourseFiles", [
+                          ...formik.values.noRepeatCourseFiles,
+                          { description: "", mediaId: "", file: null },
+                        ]);
+                      } else {
+                        notify({
+                          message: "You can upload a maximum of 5 files.",
+                          variant: "warning",
+                          anchorOrigin: {
+                            vertical: "top",
+                            horizontal: "right",
+                          },
+                        });
+                      }
+                    }}
+                  >
+                    {t("Add Document")}
+                  </Button>
                 </Grid>
               </Grid> */}
             </Grid>
@@ -465,4 +590,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileATCMLT;
