@@ -103,6 +103,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           res?.communityActivities?.heiInterventionInfluence,
         ]);
 
+        setFieldValue("form10Field11", [res?.newsletter]);
+
         setFieldValue("form10Field14", [
           res?.communityActivities?.sustainableDevelopmentGoals,
         ]);
