@@ -2146,10 +2146,11 @@ export default function QualityFormContainer() {
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
         },
+
         fundGenerated: {
           multipleSourcesIncome: {
             id: "4.2",
-            data: stepValues?.form4Financial4221[0],
+            data: (stepValues?.form4Financial4221 || [])[0],
           },
         },
         financialSustainabilityControls: {
