@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileATCRAR from "@/container/IsarPages/NewColleges/ISARRuralRemoteLocationAutonomousCollege/ExtendedProfile/ExtendedProfileATCRAR";
+
 export default function ExtendedProfileRARATC() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ExtendedProfileRARATC() {
           content="NAAC Extended Profile Rural & Remote Autonomous College"
         />
       </Head>
-      <p>Extended Profile Rural & Remote Autonomous College</p>
+      <ExtendedProfileATCRAR />
     </Box>
   );
 }

@@ -1152,7 +1152,7 @@ const stepSchemas = [
   // }),
 ];
 
-const QAFMLTATC = () => {
+const QAFATCMLT = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -2405,7 +2405,7 @@ const QAFMLTATC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_MLT_AUTO_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
@@ -2646,4 +2646,4 @@ const QAFMLTATC = () => {
   );
 };
 
-export default QAFMLTATC;
+export default QAFATCMLT;

@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileAFCRAR from "@/container/IsarPages/NewColleges/ISARRuralRemoteLocationAffiliatedCollege/ExtendedProfile/ExtendedProfileAFCRAR";
+
 export default function ExtendedProfileRARAFC() {
   return (
     <Box>
@@ -22,7 +24,8 @@ export default function ExtendedProfileRARAFC() {
           content="NAAC Extended Profile Rural & Remote Affiliate College"
         />
       </Head>
-      <p>Extended Profile Rural & Remote Affiliate College</p>
+      {/* <p>Extended Profile Rural & Remote Affiliate College</p> */}
+      <ExtendedProfileAFCRAR />
     </Box>
   );
 }

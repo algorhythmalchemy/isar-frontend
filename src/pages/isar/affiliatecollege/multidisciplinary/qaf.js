@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+import QAFAFCMLT from "@/container/IsarPages/NewColleges/ISARMultidisciplinaryAffiliatedCollege/QualityAttributeFramework/QAFAFCMLT";
 
 export default function QAFMLTAFC() {
   return (
@@ -22,7 +23,7 @@ export default function QAFMLTAFC() {
           content="NAAC QAF Multidisciplinary Affiliate College"
         />
       </Head>
-      <p>QAF Multidisciplinary Affiliate College</p>
+      <QAFAFCMLT />
     </Box>
   );
 }

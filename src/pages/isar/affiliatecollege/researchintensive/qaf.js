@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFAFCRI from "@/container/IsarPages/NewColleges/ISARResearchAffiliatedCollege/QualityAttributeFramework/QAFAFCRI";
+
 export default function QAFRIAFC() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFRIAFC() {
           content="NAAC QAF Research intensive Affiliate College"
         />
       </Head>
-      <p>QAF Research intensive Affiliate College</p>
+      <QAFAFCRI />
     </Box>
   );
 }
