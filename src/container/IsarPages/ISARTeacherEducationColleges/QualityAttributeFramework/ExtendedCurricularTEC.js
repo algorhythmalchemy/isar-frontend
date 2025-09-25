@@ -22,10 +22,9 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getExtendedCurricularEngagements } from "../ISARTecAPIServices";
-import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import { getAllDataFormNew } from "@/lib/axiosApiServices";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ExtendedCurricularTEC = ({ setCountValue }) => {
@@ -145,51 +144,6 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             res?.valueEducation?.lecturesSeminarsCount
           );
 
-          // ADD THESE NEW FIELD MAPPINGS
-          // Map value education activities data if availabl
-
-          setFieldValue(
-            "form6Field4Activities",
-            res?.valueEducation?.supportingDocuments === null
-              ? []
-              : res?.valueEducation?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
-          );
-
-          setFieldValue(
-            "form6Field5Community",
-            res?.sportsParticipation?.supportingDocuments === null
-              ? []
-              : res?.sportsParticipation?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
-          );
-
-          setFieldValue(
-            "form6Field5Health",
-            res?.communityAndHealth?.supportingDocuments === null
-              ? []
-              : res?.communityAndHealth?.supportingDocuments?.map((item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                }))
-          );
-
-          // Map community activities data if available
-          // setFieldValue(
-          //   "form6Field5Community",
-          //   res?.communityAndHealth?.communityActivities || []
-          // );
-
-          // Map health activities data if available
-          // setFieldValue(
-          //   "form6Field5Health",
-          //   res?.communityAndHealth?.healthActivities || []
-          // );
-
           // if you still want the raw docs array
           setFieldValue(
             "form6Field6Doc",
@@ -198,8 +152,8 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             ]
           );
 
-          setFieldValue("form6Field8sports", [
-            res?.sportsParticipation?.participationData?.district,
+          setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -274,7 +228,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.1 Domain-related Clubs and Activities
+                {t("6.1 Domain-related Clubs,  and Activities")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -282,16 +236,20 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Institution has established domain-related clubs
+                  {t("Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    "Domain Clubs",
-                    "Workshops, Seminars, any other activities conducted by the clubs",
-                    "Participation of other institutions in such activities conducted by the clubs",
+                    t("Domain Clubs"),
+                    t(
+                      "Workshops, Seminars, any other activities/ festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in such activities conducted by the clubs"
+                    ),
                   ]}
                 />
               </Grid>
@@ -307,7 +265,9 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.2 Cultural Clubs, Sports Clubs, Activities and Festivals
+                {t(
+                  "6.2 Cultural Clubs,Sports Clubs,  Activities and Festivals"
+                )}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -315,50 +275,74 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.2.1 Institution has established Cultural Clubs
+                  {t("6.2.1 Institution has established Cultural Clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    "Cultural Clubs",
-                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    t("Cultural Clubs"),
+                    t(
+                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of local Cultural/Professional organizations in the activities of the clubs"
+                    ),
                   ]}
                 />
               </Grid>
             </Grid>
+
+            {/* <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                6.5 Sports Clubs/Teams and Activities
+              </Typography>
+              <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+            </Box> */}
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography variant="h6">
+                  {t(
+                    "6.2.2 Percentage of students who participated in sports events organized by other institutions at the Inter-Collegiate (University), District, State, Regional and National levels during the last three years)"
+                  )}
+                </Typography>
+                {/* <HelpTooltip
+                  title={t(
+                    "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
+                  )}
+                /> */}
+              </Box>
+              {/* <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"6.5"}
+                  attributeType={"affiliated"}
+                />
+              </Box> */}
+            </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.2.2 Percentage of students who participated in sports events
+                  6.2.1 Number of students who participated in sports events
                   organized by other institutions at the Inter-Collegiate
-                  (University), District, State, Regional and National levels
-                  during the last three years
+                  (University) , District, State, Regional and National levels
+                  year-wise during the last three years
                 </Typography>
-                <Typography variant="body1" gutterBottom>
-                  6.2.2.1 Number of students who participated in sports
-                </Typography>
-
                 <LevelTableField
-                  name="form6Field8sports"
-                  value={values.form6Field8sports}
-                  // CORRECTED: Match these keys to your data structure
-                  fieldKeys={[
-                    "interCollegiate",
-                    "state",
-                    "regional",
-                    "national",
-                  ]}
-                  // CORRECTED: These are the headers for the data columns
+                  name="form6Field8"
+                  value={values.form6Field8}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
+                  // placeholder={[" 2024-25", "2023-24", "2022-23"]}
                   colLabels={[
-                    "Level",
-                    "Inter-Collegiate (University) /District",
-                    "State",
-                    "Regional",
-                    "National",
+                    t("Level"),
+                    "Inter - Collegiate(University) / District",
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader="Number of students who participated"
                 />
@@ -375,26 +359,32 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.3 Mental Well-being Clubs and Activities
+                {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              {/* <HelpTooltip title="Attendance certificates of selected students' and faculty members may be sought during verification" /> */}
+              {/* <HelpTooltip
+                title={t(
+                  "Attendance certificates of selected students’ and faculty members may be sought during verification"
+                )}
+              /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Activities or clubs involved in promoting mental well-being of
-                  students/faculty/staff
+                  {t(
+                    "Activities or clubs involved in promoting mental well-being of students/faculty/staff"
+                  )}
                 </Typography>
 
                 <MultiSelectCheckboxField
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    "Yoga",
-                    "Counselling",
-                    "Meditation",
-                    "Availability of trained counsellors",
+                    t("Yoga"),
+                    t("Counselling"),
+                    t("Meditation"),
+
+                    t("Availability of trained counsellors"),
                   ]}
                 />
               </Grid>
@@ -409,15 +399,16 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">6.4 Value Education </Typography>
+              <Typography variant="h6">{t("6.4 Value Education")} </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="h6">
-                  Activities which focus on inculcating values, ethics, morals,
-                  etc., during the last three years.
+                  {t(
+                    "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
+                  )}
                 </Typography>
                 {/* FIXED: Changed from form6Field3 to form6Field4Activities */}
                 <MultiSelectCheckboxField
@@ -434,44 +425,31 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.5 Sports Clubs/Teams and Activities
+                {t("6.5 Community Focused Activities")}
               </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of students' participation may be asked during validation" />
-            </Box> */}
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  6.5 Community Related Activities
-                </Typography>
-                {/* <HelpTooltip title="Random 5% sample (system generated) certificate of students' participation may be asked during validation" /> */}
-              </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"6.5"}
-                  attributeType={"affiliated"}
-                />
-              </Box> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.1 Community focused social awareness activities conducted
-                  by the institution on communities can be illustrated through
+                  {t(
+                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                  )}
                 </Typography>
-                {/* FIXED: Changed from form6Field3 to form6Field5Community */}
+
                 <MultiSelectCheckboxField
-                  name="form6Field5Community"
-                  value={form6Field5Community.value}
-                  otherDetailsName="form6OtherCommunityDetails"
+                  name="form6Field10"
+                  value={form6Field10.value}
+                  otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
                     t("Improved gender ratio"),
                     t("Improved GER"),
@@ -491,21 +469,21 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.2 Health and Hygiene-related activities
+                  {t("6.5.2 Health and Hygiene-related activities")}
                 </Typography>
-                {/* FIXED: Changed from form6Field3 to form6Field5Health */}
+
                 <MultiSelectCheckboxField
-                  name="form6Field5Health"
-                  value={form6Field5Health.value}
+                  name="form6Field11"
+                  value={form6Field11.value}
                   options={[
-                    "Medical camps",
-                    "Blood donation camps",
-                    "Promoting village sports",
-                    "Educating rural students",
-                    "Preventive camps for disease / disorder",
-                    "Awareness camps for disease / disorder",
-                    "Sex education camp",
-                    "Vaccination awareness",
+                    t("Medical camps"),
+                    t("Blood donation camps"),
+                    t("Promoting village sports"),
+                    t("Educating rural students"),
+                    t("Preventive camps for disease / disorder"),
+                    t("Awareness camps for disease / disorder"),
+                    t("Sex education camp"),
+                    t("Vaccination awareness"),
                   ]}
                 />
               </Grid>
