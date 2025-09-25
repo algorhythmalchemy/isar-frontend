@@ -1878,20 +1878,20 @@ const QAFAFCRAR = () => {
         (key) => checkQAFStatus[key] === true
       );
 
-      // if (!allPreviousFormsSubmitted) {
-      //   // If not all forms are submitted, show a notification and stop.
-      //   notify({
-      //     message:
-      //       "Please complete and save all previous sections before submitting the final form.",
-      //     variant: "warning",
-      //     anchorOrigin: {
-      //       vertical: "top",
-      //       horizontal: "right",
-      //     },
-      //   });
-      //   setSubmitting(false); // Stop the form's submitting state
-      //   return; // Exit the function
-      // }
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
 
       const form10Payload = {
         communityActivities: {

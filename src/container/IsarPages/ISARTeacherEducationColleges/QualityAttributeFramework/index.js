@@ -1804,6 +1804,9 @@ const QAFTEC = () => {
             (item) => item?.documents
           ),
         },
+        feedBack: {
+          text: stepValues?.form10FB,
+        },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
