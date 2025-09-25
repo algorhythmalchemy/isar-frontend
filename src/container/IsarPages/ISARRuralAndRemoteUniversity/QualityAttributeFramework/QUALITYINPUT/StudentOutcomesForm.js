@@ -31,9 +31,12 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { values, setFieldValue } = useFormikContext();
 
   const [form8Student1, errorForm8Student1] = useField("form8Student1");
+  const [form8Student83, errorForm8Student83] = useField("form8Student83");
   const [form8Student12, errorForm8Student12] = useField("form8Student12");
   const [form8Student13, errorForm8Student13] = useField("form8Student13");
   const [form8Student14, errorForm8Student14] = useField("form8Student14");
+  const [form8Student15, errorForm8Student15] = useField("form8Student15");
+  const [form8Student17, errorForm8Student17] = useField("form8Student17");
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
 
@@ -81,7 +84,6 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form8Student12",
-
           res?.studentEnrollment?.studentsAdmitted != null
             ? [res?.studentEnrollment?.studentsAdmitted]
             : [{ year1: "", year2: "", year3: "" }]
@@ -96,8 +98,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form8Student14",
-          res?.studentEnrollment?.sanctionedSeats != null
-            ? [res?.studentEnrollment?.sanctionedSeats]
+          res?.studentEnrollment?.percentageOfStudentAdmitted != null
+            ? [res?.studentEnrollment?.percentageOfStudentAdmitted]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student17",
+          res?.studentEnrollment?.studentsAdmittedInFirstYear != null
+            ? [res?.studentEnrollment?.studentsAdmittedInFirstYear]
             : [{ year1: "", year2: "", year3: "" }]
         );
 
@@ -112,15 +121,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
-            ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
             : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-            ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
         );
 
         setFieldValue(
@@ -143,7 +152,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
         );
 
         setFieldValue(
-          "form8Student3",
+          "form8Student83",
           ...res?.awardsAndRecognitions?.academicAwardsCount
         );
 
@@ -275,13 +284,13 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
+
               <FinancialYearField
-                name={form8Student12.name}
-                value={form8Student12.value}
+                name={form8Student17.name}
+                value={form8Student17.value}
                 option={[
                   "Number of students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes",
                 ]}
-                label="Academic Year"
               />
             </Box>
             {/* <Box>
@@ -490,8 +499,8 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    name={form8Student3.name}
-                    value={form8Student3.value}
+                    name={form8Student83.name}
+                    value={form8Student83.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

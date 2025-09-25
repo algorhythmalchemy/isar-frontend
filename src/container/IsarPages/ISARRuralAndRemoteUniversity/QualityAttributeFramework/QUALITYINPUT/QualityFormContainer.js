@@ -2421,6 +2421,8 @@ export default function QualityFormContainer() {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          percentageOfStudentAdmitted: stepValues?.form8Student14[0],
+          studentsAdmittedInFirstYear: stepValues?.form8Student17[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2435,7 +2437,7 @@ export default function QualityFormContainer() {
         },
         awardsAndRecognitions: {
           id: "8.3",
-          academicAwardsCount: stepValues?.form8Student3,
+          academicAwardsCount: stepValues?.form8Student83,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
