@@ -78,12 +78,23 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setCountValue(7);
         onFormLoadComplete();
 
+        // Community Activities
         setFieldValue("form10Field3", [
           res?.communityActivities?.nssNccActivities?.activitiesConducted,
         ]);
 
-        setFieldValue("form10Field3", [
-          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
+
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
         ]);
 
         setFieldValue("form10Field10", [
@@ -94,64 +105,88 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           res?.communityActivities?.sustainableDevelopmentGoals,
         ]);
 
-        setFieldValue("form10Field16", [
-          res?.communityActivities?.heiIntervention?.selectedInterventionIds.map(
-            (id) => ({ optionId: id, documents: {} })
-          ),
-        ]);
+        setFieldValue(
+          "form10Field16",
+          Array.isArray(
+            res?.communityActivities?.heiIntervention?.selectedInterventionIds
+          )
+            ? res.communityActivities.heiIntervention.selectedInterventionIds.map(
+                (id) => ({ optionId: id, documents: {} })
+              )
+            : []
+        );
 
-        setFieldValue("form10Field12", [
-          res?.communityActivities?.economicBenefits?.selectedBenefitIds.map(
-            (id) => ({ optionId: id, documents: {} })
-          ),
-        ]);
+        setFieldValue(
+          "form10Field12",
+          Array.isArray(
+            res?.communityActivities?.economicBenefits?.selectedBenefitIds
+          )
+            ? res.communityActivities.economicBenefits.selectedBenefitIds.map(
+                (id) => ({ optionId: id, documents: {} })
+              )
+            : []
+        );
 
-        setFieldValue("form10Field5", [
-          res?.communityActivities?.nssNccActivities?.studentsParticipated,
-        ]);
-        setFieldValue("form10Field7", [
-          res?.communityActivities?.collaborationActivities
-            ?.totalCommunityActivities,
-        ]);
-        setFieldValue("form10Field9", [
-          res?.communityActivities?.collaborationActivities
-            ?.collaborationActivitiesConducted,
-        ]);
-
-        setFieldValue("form10Field11", [
-          res?.communityActivities?.collaborationActivities
-            ?.collaborationActivitiesConducted,
-        ]);
         setFieldValue(
           "form10Field10Doc",
           res?.communityActivities?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
           ]
         );
+
+        // Water & Waste Management
         setFieldValue(
           "form10Field11",
-          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          }))
+          Array.isArray(res?.waterAndWasteManagement?.selectedMeasureIds)
+            ? res.waterAndWasteManagement.selectedMeasureIds.map((id) => ({
+                optionId: id,
+                documents: {},
+              }))
+            : []
         );
         setFieldValue(
+          "form10Field11Doc",
+          res?.waterAndWasteManagement?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.2", previewUrl: "" },
+          ]
+        );
+
+        // Net Zero Progression
+        setFieldValue(
           "form10Field12",
-          res?.netZeroProgression?.supportingDocuments.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          }))
+          Array.isArray(res?.netZeroProgression?.selectedProgressionIds)
+            ? res.netZeroProgression.selectedProgressionIds.map((id) => ({
+                optionId: id,
+                documents: {},
+              }))
+            : []
+        );
+        setFieldValue(
+          "form10Field12Doc",
+          res?.netZeroProgression?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.3", previewUrl: "" },
+          ]
         );
         setFieldValue(
           "form10OtherMeasureDetails",
           res?.netZeroProgression?.otherMeasureDetails
         );
+
+        // Green Audits
         setFieldValue(
           "form10Field13",
-          res?.greenAudits?.supportingDocuments.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          }))
+          Array.isArray(res?.greenAudits?.selectedMonitoringIds)
+            ? res.greenAudits.selectedMonitoringIds.map((id) => ({
+                optionId: id,
+                documents: {},
+              }))
+            : []
+        );
+        setFieldValue(
+          "form10Field13Doc",
+          res?.greenAudits?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.4", previewUrl: "" },
+          ]
         );
       }
     } catch (err) {
