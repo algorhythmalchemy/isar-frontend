@@ -25,6 +25,7 @@ import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
 
 const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -96,11 +97,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -108,9 +109,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue(
@@ -118,9 +119,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -138,6 +139,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -155,11 +157,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           // other‑details field
@@ -173,11 +175,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -186,11 +188,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
         } else {
           console.error("No data found");
@@ -199,7 +201,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -508,7 +510,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -519,6 +521,21 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
+                /> */}
+                <LevelTableFieldAutonomousGeneral
+                  name="form6Field8"
+                  value={form6Field8.value}
+                  // CORRECTED: Match these keys to your data structure
+                  fieldKeys={["university", "state", "regional", "national"]}
+                  // CORRECTED: These are the headers for the data columns
+                  colLabels={[
+                    "Level",
+                    "University",
+                    "State",
+                    "Regional",
+                    "National",
+                  ]}
+                  rowHeader="Number of students who participated"
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>

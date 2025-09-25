@@ -19,6 +19,7 @@ const TECIntialValues = {
   form1Curriculum43: "",
   form1Curriculum44: "",
   form1Curriculum45: "",
+  form1Curriculum49: "",
   form1Curriculum4Doc: [
     {
       purpose: "",
@@ -43,7 +44,16 @@ const TECIntialValues = {
   ],
   form1Curriculum8: "",
   form1Curriculum81: "",
-  // form1Curriculum82: "",
+  form1Curriculum82: "",
+  form1Curriculum82Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.8.2",
+      previewUrl: "",
+    },
+  ],
   // form1Curriculum83: "",
   form1Curriculum84: [
     {
@@ -136,6 +146,7 @@ const TECIntialValues = {
   //   },
   // ],
   form3Infrastructure2: "",
+  form3Infrastructure23: "",
   // form3Infrastructure2Year1: "",
   // form3Infrastructure2Year2: "",
   // form3Infrastructure2Year3: "",

@@ -25,6 +25,7 @@ import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
 
 const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -131,6 +132,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -197,10 +199,15 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
     <Grid container direction="column" spacing={3}>
       {/* Domain-related Clubs, Activities and Festivals */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.1 Domain-related Clubs and Activities")}</Typography>
+              <Typography variant="h6">
+                {t("6.1 Domain-related Clubs and Activities")}
+              </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
@@ -213,9 +220,15 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   options={[
                     t("Domain Clubs"),
                     t("Multi-disciplinary Clubs"),
-                    t("Hackathons, Workshops, Seminars, any other activities conducted by the clubs"),
-                    t("Participation of other institutions in the activities of the clubs"),
-                    t("Involvement of Industry/Professional bodies in the activities of the clubs"),
+                    t(
+                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                    ),
                   ]}
                 />
               </Grid>
@@ -226,10 +239,15 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* Cultural Clubs, Activities and Festivals */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.2 Cultural Clubs, Activities and Festivals")}</Typography>
+              <Typography variant="h6">
+                {t("6.2 Cultural Clubs, Activities and Festivals")}
+              </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
@@ -241,9 +259,15 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field2.value}
                   options={[
                     t("Cultural Clubs"),
-                    t("Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"),
-                    t("Participation of other institutions in the activities of the clubs"),
-                    t("Involvement of Cultural/Professional organizations in the activities of the clubs"),
+                    t(
+                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                    ),
                   ]}
                 />
               </Grid>
@@ -254,15 +278,22 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* Mental Well-being Clubs and Activities */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.3 Mental Well-being Clubs and Activities")}</Typography>
+              <Typography variant="h6">
+                {t("6.3 Mental Well-being Clubs and Activities")}
+              </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Clubs and activities involved in promoting mental well-being of students/faculty/staff")}
+                  {t(
+                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field3"
@@ -283,7 +314,10 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* Value Education */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("6.4 Value Education")}</Typography>
@@ -291,23 +325,37 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid item>
                 <Typography variant="body1" gutterBottom>
-                  {t("Activities which focus on inculcating values, ethics, morals, etc., during the last three years.")}
+                  {t(
+                    "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years")}
+                  {t(
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form6Field4.name} value={form6Field4.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form6Field4.name}
+                    value={form6Field4.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.4.2 Number of lectures/seminars on Value Education during the last three years")}
+                  {t(
+                    "6.4.2 Number of lectures/seminars on Value Education during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField name={form6Field5.name} value={form6Field5.value} label={t("Please Enter Number")} />
+                  <InputTextField
+                    name={form6Field5.name}
+                    value={form6Field5.value}
+                    label={t("Please Enter Number")}
+                  />
                 </FormControl>
               </Grid>
             </Grid>
@@ -317,24 +365,33 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* Sports Clubs/Teams and Activities*/}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("6.5 Sports Clubs/Teams and Activities")}</Typography>
+                <Typography variant="h6">
+                  {t("6.5 Sports Clubs/Teams and Activities")}
+                </Typography>
               </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years")}
+                  {t(
+                    "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years")}
+                  {t(
+                    "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
+                  )}
                 </Typography>
-                <LevelTableField
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -345,6 +402,21 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
+                /> */}
+                <LevelTableFieldAutonomousGeneral
+                  name="form6Field8"
+                  value={form6Field8.value}
+                  // CORRECTED: Match these keys to your data structure
+                  fieldKeys={["university", "state", "regional", "national"]}
+                  // CORRECTED: These are the headers for the data columns
+                  colLabels={[
+                    "Level",
+                    "University",
+                    "State",
+                    "Regional",
+                    "National",
+                  ]}
+                  rowHeader="Number of students who participated"
                 />
               </Grid>
             </Grid>
@@ -354,22 +426,31 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
       {/* Community Focused Activities */}
       <Grid item xs={12}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3, overflow: "visible" }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.6 Community Focused Activities")}</Typography>
+              <Typography variant="h6">
+                {t("6.6 Community Focused Activities")}
+              </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid item xs={12}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through")}
+                  {t(
+                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field10"
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    t("Multidisciplinary focused environmental Sustainability Projects"),
+                    t(
+                      "Multidisciplinary focused environmental Sustainability Projects"
+                    ),
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),
