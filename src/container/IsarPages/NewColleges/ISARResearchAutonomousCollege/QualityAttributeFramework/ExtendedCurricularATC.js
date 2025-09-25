@@ -25,6 +25,7 @@ import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
 
 const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -138,6 +139,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -509,7 +511,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -520,6 +522,22 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
+                /> */}
+
+                <LevelTableFieldAutonomousGeneral
+                  name="form6Field8"
+                  value={form6Field8.value}
+                  // CORRECTED: Match these keys to your data structure
+                  fieldKeys={["university", "state", "regional", "national"]}
+                  // CORRECTED: These are the headers for the data columns
+                  colLabels={[
+                    "Level",
+                    "University",
+                    "State",
+                    "Regional",
+                    "National",
+                  ]}
+                  rowHeader="Number of students who participated"
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>

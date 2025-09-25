@@ -1740,6 +1740,7 @@ const QAFATCMLT = () => {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
+          projectFocusing: stepValues?.form1Curriculum49,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -1777,11 +1778,11 @@ const QAFATCMLT = () => {
         curriculumRevision: {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
+          curriculamWhether: stepValues?.form1Curriculum82,
           supportingDocuments: stepValues?.form1Curriculum84,
+          supportingDocuments: stepValues?.form1Curriculum82Doc,
         },
       };
-      console.log("form1PayLoad", form1PayLoad);
-
       submitCurriculumForm1(form1PayLoad);
     } else if (collegATCCurrentStep == 1) {
       // Faculty Resources Form
@@ -1834,7 +1835,7 @@ const QAFATCMLT = () => {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: null,
+                    text: item?.number,
                     capacity: item?.number,
                     facilitiesDescription: item?.details,
                   },
@@ -1849,8 +1850,8 @@ const QAFATCMLT = () => {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: item?.number,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -1918,6 +1919,7 @@ const QAFATCMLT = () => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          upgradeLibrary: stepValues?.form3Infrastructure23,
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
@@ -2078,9 +2080,10 @@ const QAFATCMLT = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            university: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },

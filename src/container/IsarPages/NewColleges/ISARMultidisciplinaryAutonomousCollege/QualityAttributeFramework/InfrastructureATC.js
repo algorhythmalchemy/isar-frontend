@@ -184,19 +184,33 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
           const essentials = res?.physicalInfrastructure?.facilities
             .filter((item) => item.facilityType === "ESSENTIAL")
             .map((item, idx) => {
-              if (item.facilityId === 5) {
+              if (idx == 3 || idx == 4) {
                 return {
                   number: item.details?.capacity,
                   details: item.details?.facilitiesDescription,
                   supportingDocuments: item.supportingDocuments[0],
                 };
-              } else if (item.facilityId === 10) {
+              } else if (idx == 8) {
                 return {
-                  number: item.booleanValue?.isAvailable.toString(),
+                  number: item?.details?.text,
                   details: item.booleanValue?.details,
                   supportingDocuments: item.supportingDocuments[0],
                 };
-              } else {
+              }
+              // if (item.facilityId === 5) {
+              //   return {
+              //     number: item.details?.capacity,
+              //     details: item.details?.facilitiesDescription,
+              //     supportingDocuments: item.supportingDocuments[0],
+              //   };
+              //   // } else if (item.facilityId === 10) {
+              //   //   return {
+              //   //     number: item.booleanValue?.isAvailable.toString(),
+              //   //     details: item.booleanValue?.details,
+              //   //     supportingDocuments: item.supportingDocuments[0],
+              //   //   };
+              // }
+              else {
                 return {
                   number: item.details?.text,
                   details: item.details?.facilitiesDescription,
@@ -267,6 +281,10 @@ const InfrastructureATC = ({ setCountValue, onFormLoadComplete }) => {
                 documents: item,
               })
             )
+          );
+          setFieldValue(
+            "form3Infrastructure23",
+            res?.learningResources?.upgradeLibrary
           );
         } else {
           console.error("No data found");
