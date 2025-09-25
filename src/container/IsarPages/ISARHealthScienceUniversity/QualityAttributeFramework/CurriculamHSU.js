@@ -102,6 +102,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
           setCountValue(8);
 
           onFormLoadComplete();
+
           // 1.1 Competency Based/Outcome-Based Curriculum
           setFieldValue(
             "form1Curriculum1",
@@ -111,6 +112,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum1Doc",
             res?.outcomeBasedCurriculum?.supportingDocuments[0]
           );
+
           // 1.2 Stakeholder Participation
           setFieldValue(
             "form1Curriculum2",
@@ -121,6 +123,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               })
             )
           );
+
           // 1.3 Curriculum Flexibility
           setFieldValue(
             "form1Curriculum3",
@@ -131,6 +134,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               })
             )
           );
+
           // 1.4 Skill-Oriented, Practical and Industry Focus
           setFieldValue(
             "form1Curriculum4",
@@ -141,6 +145,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               })
             )
           );
+
           // 1.5 Indian Knowledge System
           setFieldValue(
             "form1Curriculum5",
@@ -151,36 +156,43 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               })
             )
           );
+
           // 1.6 Online and Blended Learning
           setFieldValue(
             "form1Curriculum61",
             res?.onlineAndBlendedLearning?.onlineCoursesCount
           );
-          setFieldValue(
-            "form1Curriculum6",
-            res?.onlineAndBlendedLearning?.onlineCoursesCount || 0
-          );
+          // setFieldValue(
+          //   "form1Curriculum6",
+          //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
+          // );
           setFieldValue(
             "form1Curriculum6Doc",
             res?.onlineAndBlendedLearning?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
             ]
           );
+
           // 1.7 Inclusion of Cross-Cutting issues
+          setFieldValue(
+            "form1Curriculum7",
+            res?.inclusionCrossCutting?.inclusionCrossCuttingDocuments[0]?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
           // 1.8 Curricular Enrichment
           setFieldValue(
             "form1Curriculum8",
-            res?.curriculumRevision?.revisedCoursesPercentage
-          ),
-            setFieldValue(
-              "form1Curriculum81",
-              res?.curriculumRevision?.revisedCoursesCount
-            );
-          setFieldValue(
-            "form1Curriculum84",
-            res?.curriculumRevision?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
-            ]
+            res?.curricularEnrichment?.curricularEnrichmentDocuments[0]?.documents.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
         } else {
           console.error("No data found");
@@ -189,7 +201,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -205,11 +217,11 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("1.1 Competency Based/Outcome-Based Curriculum")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
                 )}
-              />
+              /> */}
             </Box>
             <Typography gutterBottom>
               {t(
@@ -270,7 +282,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
                   <Typography variant="h6">
                     {t("1.2 Stakeholder Participation")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -281,7 +293,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography gutterBottom>
                   {t(
@@ -319,11 +331,11 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("1.3 Curriculum Flexibility")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample evidence may be sought during verification for the claims made"
                 )}
-              />
+              /> */}
             </Box>
             <Typography gutterBottom>
               {t("Curriculum flexibility is reflected through the following:")}
@@ -397,7 +409,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("1.5 Indian Knowledge System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -408,7 +420,7 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -447,11 +459,11 @@ const CurriculamHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("1.6 Online and Blended Learning")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
                   )}
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

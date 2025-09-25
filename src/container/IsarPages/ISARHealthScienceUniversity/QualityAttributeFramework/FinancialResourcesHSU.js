@@ -159,6 +159,15 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+          setFieldValue(
+            "form4Financial3",
+            res?.financialSustainabilityControls?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            ) || []
+          );
         } else {
           console.error("No data found");
         }
@@ -166,7 +175,7 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -182,7 +191,7 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              {/* <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
