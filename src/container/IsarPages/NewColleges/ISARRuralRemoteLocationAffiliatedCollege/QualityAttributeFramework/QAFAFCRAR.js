@@ -1183,7 +1183,7 @@ const QAFAFCRAR = () => {
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitAllDataForm(payload, InstId, 31);
+      const res = await submitAllDataForm(payload, InstId, 3);
       if (res) {
         setInfrastructureFormCount(4);
         dispatch(setCollegeAFCStep(null));

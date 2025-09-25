@@ -276,6 +276,12 @@ const ExtendedProfileRI = () => {
           noteItems={noteItems}
         /> */}
         <Typography variant="h6">Basic Questions</Typography>
+        <Typography variant="body1" style={{ color: "red" }}>
+          <b>Note:</b>
+          The form does not need to be completed in a single session. You may
+          log in at a later time to continue your submission as information
+          becomes available.
+        </Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>

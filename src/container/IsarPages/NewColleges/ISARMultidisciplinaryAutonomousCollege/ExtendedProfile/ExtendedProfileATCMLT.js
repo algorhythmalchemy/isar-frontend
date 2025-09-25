@@ -269,6 +269,7 @@ const ExtendedProfileATCMLT = () => {
           noteItems={noteItems}
         /> */}
         <Typography variant="h6">Basic Questions</Typography>
+
         <Typography variant="body1" style={{ color: "red" }}>
           <b>Note:</b>
           The form does not need to be completed in a single session. You may

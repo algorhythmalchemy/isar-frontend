@@ -142,7 +142,7 @@ const ExtendedProfileHSU = () => {
           },
         });
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   useEffect(() => {
@@ -233,7 +233,7 @@ const ExtendedProfileHSU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   const handleBack = () => {
@@ -276,6 +276,12 @@ const ExtendedProfileHSU = () => {
           noteItems={noteItems}
         /> */}
         <Typography variant="h6">Basic Questions</Typography>
+        <Typography variant="body1" style={{ color: "red" }}>
+          <b>Note:</b>
+          The form does not need to be completed in a single session. You may
+          log in at a later time to continue your submission as information
+          becomes available.
+        </Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
@@ -459,7 +465,7 @@ const ExtendedProfileHSU = () => {
                   // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
-                      formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                    formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
                       : ""
                   }
@@ -520,7 +526,7 @@ const ExtendedProfileHSU = () => {
                   // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
-                      formik.errors.numberOfCoursesWithoutRepeatCount
+                    formik.errors.numberOfCoursesWithoutRepeatCount
                       ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
                       : ""
                   }

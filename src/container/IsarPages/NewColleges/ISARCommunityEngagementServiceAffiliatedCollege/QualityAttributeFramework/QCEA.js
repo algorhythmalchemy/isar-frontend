@@ -1949,7 +1949,7 @@ const QCEA = () => {
             (item) => item?.documents
           ),
         },
-        surveyfeedback: stepValues?.form10FB
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2017,14 +2017,14 @@ const QCEA = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
       <Formik
         initialValues={{
