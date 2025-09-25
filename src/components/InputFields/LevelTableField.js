@@ -59,7 +59,7 @@ export default function LevelTableField({
                     <TextField
                       disabled={disabled}
                       name={fieldName}
-                      placeholder={placeholder[rowIndex] || `Year ${rowIndex + 1}`}
+                      // placeholder={placeholder[rowIndex] || `Year ${rowIndex + 1}`}
                       value={row?.[key] ?? ""}
                       onChange={(e) => {
                         const val = e.target.value;

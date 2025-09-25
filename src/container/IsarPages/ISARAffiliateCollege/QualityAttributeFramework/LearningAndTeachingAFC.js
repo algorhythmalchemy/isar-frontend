@@ -396,7 +396,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                   options={[
                     t("Remedial Teaching"),
                     t("Bridge Courses"),
-                    t("Advanced Courses"),
+                    // t("Advanced Courses"),
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),

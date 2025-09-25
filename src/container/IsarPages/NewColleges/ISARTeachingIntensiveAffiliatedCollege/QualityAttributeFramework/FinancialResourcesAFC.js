@@ -22,7 +22,6 @@ import { getFinancialResourcesManagement } from "../ISARAffiliateAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-
 const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -88,13 +87,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -112,13 +111,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.2",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.2",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
         } else {
@@ -128,7 +127,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -142,7 +141,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -156,7 +155,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution,consultancy,endowments,donation, scholarships, etc. (INR in lakhs))"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -179,7 +178,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
+                    "Total revenue income from multiple sources like fees,R&D grants, salary grants,alumni contribution,consultancy, endowments,donation, scholarships, etc.",
                   ]}
                 />
               </Grid>
@@ -270,7 +269,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.2 The revenue expenditure on various heads like salaries,maintenance,administration,scholarships and assistance, electricity,transport, career guidance and skilling,employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -293,7 +292,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals",
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities etc.",
                   ]}
                 />
               </Grid>
