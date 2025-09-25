@@ -607,6 +607,16 @@ const stepSchemas = [
         // }),
       })
     ),
+
+    form6Field13: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -831,12 +841,40 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form8Student3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form8Student31: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form8Student3: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form8Student31: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    form8Student31Data: Yup.array()
+    .of(
+      Yup.object().shape({
+        year1: Yup.number()
+          .typeError("Year-1 must be a number")
+          .required("Year-1 is required"),
+        year2: Yup.number()
+          .typeError("Year-2 must be a number")
+          .required("Year-2 is required"),
+        year3: Yup.number()
+          .typeError("Year-3 must be a number")
+          .required("Year-3 is required"),
+      })
+    )
+    .min(1, "At least one row is required"),
+
+  // Renamed validation for 8.4.1 (Awards/Prizes)
+  form8Student41: Yup.string()
+    .required("This field is required")
+    .matches(/^\d+$/, "Only numeric values are allowed"),
+
+  // Renamed validation for 8.4.2 (Awards/Prizes)
+  form8Student42: Yup.string()
+    .required("This field is required")
+    .matches(/^\d+$/, "Only numeric values are allowed"),
+    
+  // --- END: NEW AND UPDATED VALIDATIONS ---
+}),
     // form8Student1Doc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -869,7 +907,7 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-  }),
+  
   // Form 9 Validations
   Yup.object().shape({
     form9External12: Yup.array()
@@ -1815,22 +1853,8 @@ const QAFLEU = () => {
           totalProgramsCount: stepValues?.form1Curriculum45,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
-        skillOrientation: {
-          id: "1.5",
-          frameworkDocuments: [
-            {
-              optionId: stepValues?.form1Curriculum5,
-              // ?.map((item) =>
-              //   item?.optionId.toString()
-              // ),
-              // documents: stepValues?.form1Curriculum5?.map(
-              //   (item) => item?.documents
-              // ),
-            },
-          ],
-        },
         indianKnowledgeSystem: {
-          id: "1.6",
+          id: "1.5",
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -1843,12 +1867,12 @@ const QAFLEU = () => {
           ],
         },
         onlineAndBlendedLearning: {
-          id: "1.7",
+          id: "1.6",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
         },
         curriculumRevision: {
-          id: "1.8",
+          id: "1.7",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
@@ -2212,6 +2236,14 @@ const QAFLEU = () => {
               stepValues?.form6Field12?.map((item) => item?.optionId).length >
               0,
           },
+          legalAid: {
+      legalAidOptionIds: stepValues?.form6Field13?.map(
+        (item) => item?.optionId
+      ),
+      supportingDocuments: stepValues?.form6Field13?.map(
+        (item) => item?.documents
+      ),
+    },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -2330,16 +2362,18 @@ const QAFLEU = () => {
           studentsGraduated: stepValues?.form8Student23[0],
           supportingDocuments: stepValues?.form8Student2Doc,
         },
+        independentLawPractitioner: {
+            id: "8.3",
+            enrolledWithBarCouncil: stepValues?.form8Student31Data[0],
+            supportingDocuments: stepValues?.form8Student31DataDoc,
+        },
         awardsAndRecognitions: {
-          id: "8.3",
-          academicAwardsCount: stepValues?.form8Student3,
-          curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          id: "8.4",
+          academicAwardsCount: stepValues?.form8Student41,
+          curricularAndSportsAwardsCount: stepValues?.form8Student42,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+       
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (LEUniversityCurrentStep == 8) {
