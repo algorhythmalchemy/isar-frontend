@@ -6,6 +6,7 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+import TextField from "@mui/material/TextField";
 import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -43,6 +44,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form10Field14, errorForm10Field14] = useField("form10Field14");
   const [form10Field15, errorForm10Field15] = useField("form10Field15");
   const [form10Field16, errorForm10Field16] = useField("form10Field16");
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -189,6 +191,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           ]
         );
       }
+
+      setFieldValue("form10FB", res?.surveyfeedback ? res?.surveyfeedback : "");
     } catch (err) {
       console.error(err);
     }
@@ -640,6 +644,30 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 value={form10Field11.value}
               />
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback relate to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>
