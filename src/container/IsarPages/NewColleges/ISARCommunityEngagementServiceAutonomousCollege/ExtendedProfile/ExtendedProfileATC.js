@@ -129,7 +129,7 @@ const ExtendedProfileATC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_AUTO_COLLEGE_QAF);
+          router.push(routes?.ISAR_CESAU_COLLEGE_QAF);
         }
       })
       .catch((err) => {
