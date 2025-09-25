@@ -1048,10 +1048,11 @@ const QAFTEC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1802,6 +1803,9 @@ const QAFTEC = () => {
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
+        },
+        feedBack: {
+          text: stepValues?.form10FB,
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);

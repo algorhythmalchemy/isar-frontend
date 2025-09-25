@@ -768,72 +768,72 @@ const stepSchemas = [
   }),
   // Form 8 Validations
   Yup.object().shape({
-    form8Student12: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student13: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student21: Yup.array()
-      .of(
-        Yup.object().shape({
-          higherEducation: Yup.number()
-            .typeError("higherEducation must be a number")
-            .required("higherEducation is required"),
-          placed: Yup.number()
-            .typeError("placed must be a number")
-            .required("placed is required"),
-          entrepreneur: Yup.number()
-            .typeError("entrepreneur must be a number")
-            .required("entrepreneur is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student23: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1  must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑1 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form8Student31: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form8Student12: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student13: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student21: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       higherEducation: Yup.number()
+    //         .typeError("higherEducation must be a number")
+    //         .required("higherEducation is required"),
+    //       placed: Yup.number()
+    //         .typeError("placed must be a number")
+    //         .required("placed is required"),
+    //       entrepreneur: Yup.number()
+    //         .typeError("entrepreneur must be a number")
+    //         .required("entrepreneur is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student23: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1  must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑1 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student3: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form8Student31: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     // form8Student1Doc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -1072,93 +1072,93 @@ const stepSchemas = [
   }),
   // Form 10 Validations
   Yup.object().shape({
-    form10Field3: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form10Field5: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form10Field7: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form10Field9: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form10Field11: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form10Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form10Field13: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form10Field3: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form10Field5: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form10Field7: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form10Field9: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form10Field11: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
+    // form10Field12: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
+    // form10Field13: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     // form10Field10Doc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -2421,6 +2421,8 @@ export default function QualityFormContainer() {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          percentageOfStudentAdmitted: stepValues?.form8Student14[0],
+          studentsAdmittedInFirstYear: stepValues?.form8Student17[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2435,7 +2437,7 @@ export default function QualityFormContainer() {
         },
         awardsAndRecognitions: {
           id: "8.3",
-          academicAwardsCount: stepValues?.form8Student3,
+          academicAwardsCount: stepValues?.form8Student83,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
@@ -2536,34 +2538,30 @@ export default function QualityFormContainer() {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           heiIntervention: {
-            selectedInterventionIds: stepValues?.form10Field11?.map(
+            id: "10.1.3",
+            selectedInterventionIds: stepValues?.form10Field16?.map(
               (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form10Field11?.map(
-              (item) => item?.documents
             ),
           },
           economicBenefits: {
-            selectedBenefitIds: stepValues?.form10Field11?.map(
+            id: "10.1.4",
+            selectedBenefitIds: stepValues?.form10Field12?.map(
               (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form10Field11?.map(
-              (item) => item?.documents
             ),
           },
           heiInterventionInfluence: stepValues?.form10Field10,
-          sustainableDevelopmentGoals: stepValues?.form10Field10,
+          sustainableDevelopmentGoals: stepValues?.form10Field14,
           supportingDocuments: stepValues?.form10Field10Doc,
         },
-
         waterAndWasteManagement: {
           id: "10.2",
-          selectedMeasureIds: stepValues?.form10Field11?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: stepValues?.form10Field11?.map(
-            (item) => item?.documents
-          ),
+          selectedMeasureIds: Array.isArray(stepValues?.form10Field11)
+            ? stepValues.form10Field11.map((item) => item?.optionId)
+            : [],
+
+          // supportingDocuments: stepValues?.form10Field11?.map(
+          //   (item) => item?.documents
+          // ),
         },
         netZeroProgression: {
           id: "10.3",
