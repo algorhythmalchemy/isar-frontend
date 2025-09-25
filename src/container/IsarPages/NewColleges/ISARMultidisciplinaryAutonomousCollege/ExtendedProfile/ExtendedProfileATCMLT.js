@@ -40,7 +40,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
 
-const ExtendedProfileATC = () => {
+const ExtendedProfileATCMLT = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -129,7 +129,7 @@ const ExtendedProfileATC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_AUTO_COLLEGE_QAF);
+          router.push(routes?.ISAR_MLT_AUTO_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -269,6 +269,12 @@ const ExtendedProfileATC = () => {
           noteItems={noteItems}
         /> */}
         <Typography variant="h6">Basic Questions</Typography>
+        <Typography variant="body1" style={{ color: "red" }}>
+          <b>Note:</b>
+          The form does not need to be completed in a single session. You may
+          log in at a later time to continue your submission as information
+          becomes available.
+        </Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
@@ -590,4 +596,4 @@ const ExtendedProfileATC = () => {
   );
 };
 
-export default ExtendedProfileATC;
+export default ExtendedProfileATCMLT;

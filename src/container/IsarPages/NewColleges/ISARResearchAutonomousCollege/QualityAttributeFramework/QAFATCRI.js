@@ -1152,7 +1152,7 @@ const stepSchemas = [
   // }),
 ];
 
-const QRRLATC = () => {
+const QAFATCRI = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -1707,8 +1707,9 @@ const QRRLATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          isObeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments: [stepValues?.form1Curriculum11Doc],
+          isObeAligned: stepValues?.form1Curriculum11,
+          resarchFocused: stepValues?.form1Curriculum12,
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1792,6 +1793,11 @@ const QRRLATC = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityPercenetageDto: {
+          id: "2.2.3.1",
+          NoOfFullTimeTeachers: Number(stepValues?.form2FacultyRes2231),
+          supportingDocuments: stepValues?.form2Faculty2231Doc,
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -1801,6 +1807,12 @@ const QRRLATC = () => {
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+
+        facultyDevelopmentPercentageDto: {
+          id: "2.3.2.1",
+          NoOfFullTimeFaculty: Number(stepValues?.form2FacultyRes2331),
+          supportingDocuments: stepValues?.form2FacultyRes2331Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -1831,8 +1843,8 @@ const QRRLATC = () => {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -1934,19 +1946,24 @@ const QRRLATC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
-          revenueIncomeFromMultipleSources: {
-            id: "4.1.2.1",
-            data: stepValues?.form4Financial23[0],
-            supportingDocuments: stepValues?.form4Financial23Doc,
+          researchFundGenerated: {
+            id: "4.1.2",
+            data: stepValues?.form4Financial412[0],
+            supportingDocuments: stepValues?.form4Financial412Doc,
+          },
+          revenuePercentExpenditure: {
+            id: "4.1.3",
+            data: stepValues?.form4Financial413[0],
+            supportingDocuments: stepValues?.form4Financial413Doc,
           },
         },
       };
@@ -2060,9 +2077,10 @@ const QRRLATC = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            university: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -2181,7 +2199,8 @@ const QRRLATC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
-          totalNumberStudents: stepValues?.form8Student14[0],
+          numberOfStudents: stepValues?.form8Student14[0],
+          numberOfPHDStudents: stepValues?.form8Student15[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -2213,12 +2232,15 @@ const QRRLATC = () => {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          noOfDepartments: stepValues?.form9Metric913[0],
+          noOfJRF: stepValues?.form9Metric914[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
+          totalNoOfISRF: stepValues?.form9Metric923,
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -2247,24 +2269,24 @@ const QRRLATC = () => {
       const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
 
       // Check if all previous forms have been successfully submitted
-      // const allPreviousFormsSubmitted = keysToCheck.every(
-      //   (key) => checkQAFStatus[key] === true
-      // );
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
 
-      // if (!allPreviousFormsSubmitted) {
-      //   // If not all forms are submitted, show a notification and stop.
-      //   notify({
-      //     message:
-      //       "Please complete and save all previous sections before submitting the final form.",
-      //     variant: "warning",
-      //     anchorOrigin: {
-      //       vertical: "top",
-      //       horizontal: "right",
-      //     },
-      //   });
-      //   setSubmitting(false); // Stop the form's submitting state
-      //   return; // Exit the function
-      // }
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
 
       const form10Payload = {
         communityActivities: {
@@ -2287,6 +2309,12 @@ const QRRLATC = () => {
           supportingDocuments: stepValues?.form10Field11?.map(
             (item) => item?.documents
           ),
+          selectedMeasureIds: stepValues?.form10Metric1013?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Metric1013?.map(
+            (item) => item?.documents
+          ),
         },
         netZeroProgression: {
           id: "10.3",
@@ -2306,40 +2334,6 @@ const QRRLATC = () => {
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
-        },
-        organicFarming: {
-          id: "10.1.3",
-          selectedMonitoringIds: stepValues?.form10Field17?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: stepValues?.form10Field17?.map(
-            (item) => item?.documents
-          ),
-        },
-        economicBenefits: {
-          id: "10.1.4",
-          selectedMonitoringIds: stepValues?.form10Field16?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: stepValues?.form10Field16?.map(
-            (item) => item?.documents
-          ),
-        },
-
-        outcomeBasedCurriculum: {
-          id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          isObeAligned: stepValues?.form1Curriculum1,
-        },
-        heiPublish: {
-          id: "10.4.2",
-          supportingDocuments: [stepValues?.form10Field14Doc],
-          newsletterCovering: stepValues?.form10Field14,
-        },
-        heiInfluenced: {
-          id: "10.1.5",
-          supportingDocuments: [stepValues?.form10Field15Doc],
-          panchayatOrMunicipality: stepValues?.form10Field15,
         },
         feedBack: {
           text: stepValues?.form10FB,
@@ -2414,7 +2408,7 @@ const QRRLATC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_RI_AUTO_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
@@ -2665,4 +2659,4 @@ const QRRLATC = () => {
   );
 };
 
-export default QRRLATC;
+export default QAFATCRI;

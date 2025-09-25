@@ -36,8 +36,8 @@ import { useAuth } from "@/context/AuthContext";
 
 import routes from "@/utils/routes";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getAllDataFormNew, submitAllDataForm } from "@/lib/axiosApiServices";
-const ExtendedProfileAFC = () => {
+
+const ExtendedProfileAFCMLT = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -103,7 +103,7 @@ const ExtendedProfileAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitAllDataForm(payload, InstId, 0)
+    submitExtendedProfile(payload, InstId)
       .then((res) => {
         notify({
           message: "Basic Question Submitted Successfully",
@@ -114,7 +114,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_MLT_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -127,7 +127,7 @@ const ExtendedProfileAFC = () => {
           },
         });
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   useEffect(() => {
@@ -139,7 +139,7 @@ const ExtendedProfileAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getAllDataFormNew(InstId, 0)
+    getExtendedProfile(InstId)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -218,7 +218,7 @@ const ExtendedProfileAFC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   const handleBack = () => {
@@ -465,4 +465,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileAFCMLT;

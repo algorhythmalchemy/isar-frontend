@@ -4,7 +4,9 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-export default function QAFMLTAFC() {
+import QAFATCMLT from "@/container/IsarPages/NewColleges/ISARMultidisciplinaryAutonomousCollege/QualityAttributeFramework/QAFMLTATC";
+
+export default function QAFMLTATC() {
   return (
     <Box>
       <Head>
@@ -22,7 +24,7 @@ export default function QAFMLTAFC() {
           content="NAAC QAF Multidisciplinary Autonomous College"
         />
       </Head>
-      <p>QAF Multidisciplinary Autonomous College</p>
+      <QAFATCMLT />
     </Box>
   );
 }

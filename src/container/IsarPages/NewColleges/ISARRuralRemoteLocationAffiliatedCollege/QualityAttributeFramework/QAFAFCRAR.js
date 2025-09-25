@@ -928,7 +928,7 @@ const stepSchemas = [
   // }),
 ];
 
-const QRRAFC = () => {
+const QAFAFCRAR = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -1878,20 +1878,20 @@ const QRRAFC = () => {
         (key) => checkQAFStatus[key] === true
       );
 
-      // if (!allPreviousFormsSubmitted) {
-      //   // If not all forms are submitted, show a notification and stop.
-      //   notify({
-      //     message:
-      //       "Please complete and save all previous sections before submitting the final form.",
-      //     variant: "warning",
-      //     anchorOrigin: {
-      //       vertical: "top",
-      //       horizontal: "right",
-      //     },
-      //   });
-      //   setSubmitting(false); // Stop the form's submitting state
-      //   return; // Exit the function
-      // }
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
 
       const form10Payload = {
         communityActivities: {
@@ -2030,7 +2030,7 @@ const QRRAFC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_RAR_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
@@ -2282,4 +2282,4 @@ const QRRAFC = () => {
   );
 };
 
-export default QRRAFC;
+export default QAFAFCRAR;

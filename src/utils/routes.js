@@ -276,16 +276,16 @@ const routes = {
 
   // ISAR - Research Intensive Autonomous College
   ISAR_RI_AUTO_COLLEGE_DASHBOARD:
-    "/isar/autonomouscollege/ruralandremote/isardashboard",
+    "/isar/autonomouscollege/researchintensive/isardashboard",
   ISAR_RI_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/ruralandremote/profileofautonomouscollege",
+    "/isar/autonomouscollege/researchintensive/profileofautonomouscollege",
   ISAR_RI_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
-    "/isar/autonomouscollege/ruralandremote/executivesummary",
+    "/isar/autonomouscollege/researchintensive/executivesummary",
   ISAR_RI_AUTO_COLLEGE_EXTENDED_PROFILE:
-    "/isar/autonomouscollege/ruralandremote/extendedprofile",
-  ISAR_RI_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/ruralandremote/qaf",
+    "/isar/autonomouscollege/researchintensive/extendedprofile",
+  ISAR_RI_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/researchintensive/qaf",
   ISAR_RI_AUTO_COLLEGE_STUDENT_DETAILS:
-    "/isar/autonomouscollege/ruralandremote/studentdetails",
+    "/isar/autonomouscollege/researchintensive/studentdetails",
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",

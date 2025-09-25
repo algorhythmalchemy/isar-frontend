@@ -133,7 +133,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -262,14 +262,14 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Typography>
                 {t(
-                  "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+                  "5.3.1 Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
                 )}
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
+                    "5.3.1.1  Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -400,7 +400,7 @@ const LearningAndTeachingAFC = ({ setCountValue, onFormLoadComplete }) => {
                   options={[
                     t("Remedial Teaching"),
                     t("Bridge Courses"),
-                    t("Advanced Courses"),
+      
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),

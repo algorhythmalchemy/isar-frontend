@@ -49,7 +49,6 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
   const [form10FB, errorForm10FB] = useField("form10FB");
 
-
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -147,7 +146,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (

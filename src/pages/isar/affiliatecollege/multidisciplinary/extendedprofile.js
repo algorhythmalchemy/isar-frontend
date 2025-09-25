@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileAFCMLT from "@/container/IsarPages/NewColleges/ISARMultidisciplinaryAffiliatedCollege/ExtendedProfile/ExtendedProfileAFCMLT";
+
 export default function ExtendedProfileMLTAFC() {
   return (
     <Box>
@@ -24,7 +26,7 @@ export default function ExtendedProfileMLTAFC() {
           content="NAAC Extended Profile Multidisciplinary Affiliate College"
         />
       </Head>
-      <p>Extended Profile Multidisciplinary Affiliate College</p>
+      <ExtendedProfileAFCMLT />
     </Box>
   );
 }

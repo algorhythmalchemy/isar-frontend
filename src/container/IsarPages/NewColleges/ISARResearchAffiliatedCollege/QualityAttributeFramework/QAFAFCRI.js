@@ -161,15 +161,15 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 10 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(9, "You must add exactly 9 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     form3InfrastructureAuxilliary2: Yup.array()
       .length(5, "You must add exactly 5 items in Auxilliary form.")
       .of(
@@ -214,9 +214,6 @@ const stepSchemas = [
     form3Infrastructure8: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure9: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure10: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -254,10 +251,6 @@ const stepSchemas = [
     //     })
     //   )
     //   .min(1, "At least one supporting document is required"),
-    form3Infrastructure12: Yup.string()
-      .oneOf(["true", "false"], "Please select yes or no")
-      .required("Required"),
-
     form4Financial5: Yup.array()
       .of(
         Yup.object().shape({
@@ -404,10 +397,6 @@ const stepSchemas = [
     form6Field8: Yup.array()
       .of(
         Yup.object().shape({
-          year0: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
           year1: Yup.number()
             .typeError("Must be a number")
             .required("Required")
@@ -932,7 +921,7 @@ const stepSchemas = [
   // }),
 ];
 
-const QMAFC = () => {
+const QAFAFCRI = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -1488,7 +1477,6 @@ const QMAFC = () => {
           id: "1.1",
           nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
           supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
-          certificateCoursesCount: stepValues?.form1CurriculumAcademicNwe1,
         },
         indianKnowledgeSystem: {
           id: "1.2",
@@ -1517,6 +1505,9 @@ const QMAFC = () => {
           id: "2.2.1.1",
           teachersWithDoctoralOrEquivalentCount:
             stepValues?.form2FacultyTeachersWithDoctoralOrEquivalentCount,
+          // 2.2.3 Percentage of teachers having Industry/Research Experience
+          industryResearchExperience:
+            stepValues?.form2FacultyIndustryResearchExperience,
           supportingDocuments: stepValues?.form2FacultyQualityDoctoralDoc1,
         },
         facultyQualityExperienceDto: {
@@ -1536,6 +1527,11 @@ const QMAFC = () => {
           form2FacultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
+        },
+        facultyDevelopmentResearchDto: {
+          id: "2.3.3.1",
+          teachersInResearchProgramsCount:
+            stepValues?.form2FacultyResearchFocusPrograms,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -1580,8 +1576,6 @@ const QMAFC = () => {
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
-          upgradedLibraryAvailable:
-            stepValues?.form3Infrastructure12 === "true",
         },
         divyangjanFriendlyFacilities: {
           id: "3.3",
@@ -1595,7 +1589,6 @@ const QMAFC = () => {
         itInfrastructure: {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure8,
-          computerratio: stepValues?.form3Infrastructure9,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
         },
@@ -1606,19 +1599,22 @@ const QMAFC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1.1",
+            id: "4.1.1",
             data: stepValues?.form4Financial2[0],
             supportingDocuments: stepValues?.form4Financial32Doc,
           },
           revenueExpenditure: {
-            id: "4.1.1.2",
+            id: "4.1.2",
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
           },
-          revenueDisciplinary: {
-            id: "4.1.2.1",
-            data: stepValues?.form4Financial7[0],
-            supportingDocuments: stepValues?.form4Financial7Doc,
+          fundGenerated: {
+            id: "4.1.2",
+            data: stepValues?.form4FinancialFundGenerated?.[0],
+          },
+          expenditureResearch: {
+            id: "4.2.2",
+            data: stepValues?.form4FinancialExpenditureResearch?.[0],
           },
         },
       };
@@ -1708,10 +1704,9 @@ const QMAFC = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            university: stepValues?.form6Field8[0],
-            state: stepValues?.form6Field8[1],
-            regional: stepValues?.form6Field8[2],
-            national: stepValues?.form6Field8[3],
+            state: stepValues?.form6Field8[0],
+            regional: stepValues?.form6Field8[1],
+            national: stepValues?.form6Field8[2],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -1826,10 +1821,7 @@ const QMAFC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
-          studentAdmittedMultiDisciplinary: stepValues?.form8Student4[0],
-          sanctionedMultiDisciplinaryseats: stepValues?.form8Student5[0],
           supportingDocuments: stepValues?.form8Student4Doc,
-          supportingDocuments: stepValues?.form8Student41Doc,
         },
 
         passPercentage: {
@@ -1866,14 +1858,12 @@ const QMAFC = () => {
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External1[0],
-          multiDisciplinaryprojects: stepValues?.form9External2[0],
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External3,
           bookAndChapterCount: stepValues?.form9External4,
-          journalAndProceedingsMultiCount: stepValues?.form9External5,
           supportingDocuments: stepValues?.form9External5Doc,
         },
       };
@@ -2016,7 +2006,7 @@ const QMAFC = () => {
         <Button
           variant="contained"
           onClick={() => {
-            router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+            router.push(routes?.ISAR_RS_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
@@ -2039,7 +2029,7 @@ const QMAFC = () => {
         initialValues={{
           ...TECIntialValues,
         }}
-        // validationSchema={stepSchemas[collegeAFCCurrentStep]}
+        validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -2268,4 +2258,4 @@ const QMAFC = () => {
   );
 };
 
-export default QMAFC;
+export default QAFAFCRI;

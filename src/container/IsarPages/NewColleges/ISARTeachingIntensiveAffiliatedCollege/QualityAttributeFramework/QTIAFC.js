@@ -334,103 +334,103 @@ const stepSchemas = [
     //   .min(1, "At least one supporting document is required"),
   }),
   // Form 6 Validations
-  Yup.object().shape({
-    form6Field1: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field2: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field3: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field10: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field11: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field4: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form6Field5: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form6Field8: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year2: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year3: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-        })
-      )
-      .min(1, "At least one row is required")
-      .required("Table data is required"),
-    // form6Field6Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
-    // form6Field9Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
-  }),
+  // Yup.object().shape({
+  //   form6Field1: Yup.array().min(1, "Please select at least one option.").of(
+  //     Yup.object().shape({
+  //       // optionId: Yup.number().required(),
+  //       // documents: Yup.object().shape({
+  //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+  //       //   previewUrl: Yup.string().nullable(),
+  //       // }),
+  //     })
+  //   ),
+  //   form6Field2: Yup.array().min(1, "Please select at least one option.").of(
+  //     Yup.object().shape({
+  //       // optionId: Yup.number().required(),
+  //       // documents: Yup.object().shape({
+  //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+  //       //   previewUrl: Yup.string().nullable(),
+  //       // }),
+  //     })
+  //   ),
+  //   form6Field3: Yup.array().min(1, "Please select at least one option.").of(
+  //     Yup.object().shape({
+  //       // optionId: Yup.number().required(),
+  //       // documents: Yup.object().shape({
+  //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+  //       //   previewUrl: Yup.string().nullable(),
+  //       // }),
+  //     })
+  //   ),
+  //   form6Field10: Yup.array().min(1, "Please select at least one option.").of(
+  //     Yup.object().shape({
+  //       // optionId: Yup.number().required(),
+  //       // documents: Yup.object().shape({
+  //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+  //       //   previewUrl: Yup.string().nullable(),
+  //       // }),
+  //     })
+  //   ),
+  //   form6Field11: Yup.array().min(1, "Please select at least one option.").of(
+  //     Yup.object().shape({
+  //       // optionId: Yup.number().required(),
+  //       // documents: Yup.object().shape({
+  //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+  //       //   previewUrl: Yup.string().nullable(),
+  //       // }),
+  //     })
+  //   ),
+  //   form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+  //     Yup.object().shape({
+  //       // optionId: Yup.number().required(),
+  //       // documents: Yup.object().shape({
+  //       //   fileId: Yup.string().nullable().required("please Upload Document"),
+  //       //   previewUrl: Yup.string().nullable(),
+  //       // }),
+  //     })
+  //   ),
+  //   form6Field4: Yup.string()
+  //     .required("This field is required")
+  //     .matches(/^\d+$/, "Only numeric values are allowed"),
+  //   form6Field5: Yup.string()
+  //     .required("This field is required")
+  //     .matches(/^\d+$/, "Only numeric values are allowed"),
+  //   form6Field8: Yup.array()
+  //     .of(
+  //       Yup.object().shape({
+  //         year1: Yup.number()
+  //           .typeError("Must be a number")
+  //           .required("Required")
+  //           .min(0, "Cannot be negative"),
+  //         year2: Yup.number()
+  //           .typeError("Must be a number")
+  //           .required("Required")
+  //           .min(0, "Cannot be negative"),
+  //         year3: Yup.number()
+  //           .typeError("Must be a number")
+  //           .required("Required")
+  //           .min(0, "Cannot be negative"),
+  //       })
+  //     )
+  //     .min(1, "At least one row is required")
+  //     .required("Table data is required"),
+  //   // form6Field6Doc: Yup.array()
+  //   //   .of(
+  //   //     Yup.object().shape({
+  //   //       fileId: Yup.string().required("Please upload a file"),
+  //   //       previewUrl: Yup.string().required(),
+  //   //     })
+  //   //   )
+  //   //   .min(1, "At least one supporting document is required"),
+  //   // form6Field9Doc: Yup.array()
+  //   //   .of(
+  //   //     Yup.object().shape({
+  //   //       fileId: Yup.string().required("Please upload a file"),
+  //   //       previewUrl: Yup.string().required(),
+  //   //     })
+  //   //   )
+  //   //   .min(1, "At least one supporting document is required"),
+  // }),
   // Form 7 Validations
   Yup.object().shape({
     form7Field1: Yup.array().min(1, "Please select at least one option.").of(
@@ -1714,14 +1714,19 @@ const QTIAFC = () => {
               (item) => item?.documents
             ),
           },
+          // villageAdopted: {
+          //   supportingDocuments: stepValues?.form6Field12?.map(
+          //     (item) => item?.documents
+          //   ),
+          //   adopted:
+          //     stepValues?.form6Field12?.map((item) => item?.optionId).length >
+          //     0,
+          // },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments: [],
+            adopted: stepValues?.form6Field12 === "Yes",
           },
+
         },
       };
       submitExtendedCurricularForm6(form6PayLoad, 6);
@@ -1920,6 +1925,7 @@ const QTIAFC = () => {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB
       };
       submitSustainabilityOutcomesForm10(form10Payload, 10);
     }
