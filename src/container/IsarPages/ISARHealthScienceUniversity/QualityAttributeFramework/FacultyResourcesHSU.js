@@ -86,19 +86,19 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
 
           onFormLoadComplete();
 
-          // 2.1 Faculty-Student Ratio
-          setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-          // 2.2 Faculty Quality
+          // Faculty-Student Ratio
+          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
+
           // 2.2.1 Percentage of teachers with doctoral degrees
-          setFieldValue(
-            "form2Faculty2",
-            res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentPercentage || ""
-          );
+          // setFieldValue(
+          //   "form2Faculty2",
+          //   res?.facultyQualityDoctoralDto
+          //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
+          // );
           setFieldValue(
             "form2Faculty3",
             res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentCount || ""
+              ?.teachersWithDoctoralOrEquivalentCount ?? ""
           );
           setFieldValue(
             "form2Faculty4Doc",
@@ -111,15 +111,16 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+
           // 2.2.2 Average Experience
-          setFieldValue(
-            "form2Faculty5",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-          );
+          // setFieldValue(
+          //   "form2Faculty5",
+          //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
+          // );
           setFieldValue(
             "form2Faculty6",
             res?.facultyQualityExperienceDto
-              ?.totalFacultyTeachingExperienceYears || ""
+              ?.totalFacultyTeachingExperienceYears ?? ""
           );
           setFieldValue(
             "form2Faculty7Doc",
@@ -132,19 +133,23 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
-          // 2.3 Faculty Development
+          setFieldValue(
+            "form2Faculty7",
+            res?.experienceSocieties?.numberSociety
+          );
+
           // 2.3.1 Teachers in development programs
+          // setFieldValue(
+          //   "form2Faculty8",
+          //   res?.facultyDevelopmentDto
+          //     ?.teachersInDevelopmentProgramsPercentage || ""
+          // );
           setFieldValue(
-            "form2Faculty8",
-            res?.facultyDevelopmentDto
-              ?.teachersInDevelopmentProgramsPercentage || ""
+            "form2Faculty10",
+            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount ?? ""
           );
           setFieldValue(
-            "form2Faculty9",
-            res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
-          );
-          setFieldValue(
-            "form2Faculty11Doc ",
+            "form2Faculty10Doc",
             res?.facultyDevelopmentDto?.supportingDocuments || [
               {
                 purpose: "",
@@ -154,6 +159,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+
           // 2.3.2 Faculty Sponsored for Training
           // setFieldValue(
           //   "form2Faculty11",
@@ -163,7 +169,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue(
             "form2Faculty12",
             res?.facultyDevelopmentTrainingDto
-              ?.facultySponsoredForTrainingCount || ""
+              ?.facultySponsoredForTrainingCount ?? ""
           );
           setFieldValue(
             "form2Faculty13Doc",
@@ -183,7 +189,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -220,7 +226,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -234,7 +240,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -243,19 +249,21 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Box> */}
             </Box>
+
             <Grid container direction="column" spacing={2}>
               {/* 2.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degrees and similar qualifications"
+                    "Teachers with doctoral degrees and similar qualifications"
                   )}
                 </Typography>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                   )}
                 </Typography>
+
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty2.name}
@@ -263,9 +271,8 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl> */}
               </Grid>
-              {/* 2.2.1.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.1.1 Number of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                   )}
@@ -278,7 +285,6 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.1 Doc */}
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -295,6 +301,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     }
                   />
                 </Box>
+
                 {form2Faculty4Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
@@ -327,6 +334,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                         dispatch(saveStep({ form2Faculty4Doc: updated }));
                       }}
                     />
+
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -337,6 +345,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
+
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
@@ -355,12 +364,12 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
               {/* 2.2.2 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t("2.2.2 Average Experience")}
+                <Typography sx={{ mb: 1 }}>
+                  {t("Average Experience")}
                 </Typography>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -370,9 +379,8 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl> */}
               </Grid>
-              {/* 2.2.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.2.1 Total teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
@@ -385,14 +393,13 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.3.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.3 Faculty representation in National / International regulatory bodies"
                   )}
                 </Typography>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.3.1 Number of faculty in National /International/Apex/Regulatory bodies or societies in the last three year"
                   )}
@@ -405,7 +412,6 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.3 Doc */}
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -422,6 +428,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     }
                   />
                 </Box>
+
                 {form2Faculty8Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
@@ -454,6 +461,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                         dispatch(saveStep({ form2Faculty8Doc: updated }));
                       }}
                     />
+
                     {form2Faculty8Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -464,6 +472,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
+
                     {idx === form2Faculty8Doc.value.length - 1 &&
                       form2Faculty8Doc.value.length < 5 && (
                         <IconButton
@@ -497,7 +506,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -508,7 +517,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -521,11 +530,12 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               {/* 2.3 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
+
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty9.name}
@@ -533,11 +543,10 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl> */}
               </Grid>
-              {/* 2.3.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

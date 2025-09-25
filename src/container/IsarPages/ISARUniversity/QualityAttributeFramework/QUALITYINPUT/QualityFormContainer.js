@@ -2564,7 +2564,6 @@ export default function QualityFormContainer() {
         },
         surveyfeedback: stepValues?.form10FB,
       };
-      console.log("Fomr 10 paylod --->", form10Payload);
       submitSustainabilityOutcomesForm10(form10Payload);
     }
     // else if (currentStep == 10) {

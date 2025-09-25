@@ -94,12 +94,12 @@ const stepSchemas = [
     // form1Curriculum45: Yup.string()
     //   .required("This field is required")
     //   .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum71: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum81: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form1Curriculum71: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form1Curriculum81: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     // form1Curriculum4Doc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -174,7 +174,7 @@ const stepSchemas = [
     form2Faculty3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Faculty9: Yup.string()
+    form2Faculty10: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form2Faculty12: Yup.string()
@@ -219,7 +219,7 @@ const stepSchemas = [
   // Form 3 Validations
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
+      .length(12, "You must add exactly 12 items Essential form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -298,15 +298,15 @@ const stepSchemas = [
           .required("Year‑3 is required"),
       })
     ),
-    form3Infrastructure2Year1: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure2Year2: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure2Year3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form3Infrastructure2Year1: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form3Infrastructure2Year2: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form3Infrastructure2Year3: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -914,12 +914,12 @@ const stepSchemas = [
     form9External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form9External5: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form9External51: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form9External5: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form9External51: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     form9External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -1943,10 +1943,31 @@ const QAFHSU = () => {
           onlineCoursesCount: stepValues?.form1Curriculum61,
           supportingDocuments: stepValues?.form1Curriculum6Doc,
         },
-        curriculumRevision: {
+        inclusionCrossCutting: {
+          id: "1.7",
+          inclusionCrossCuttingDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum7?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum7?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
+        },
+        curricularEnrichment: {
           id: "1.8",
-          revisedCoursesCount: stepValues?.form1Curriculum81,
-          supportingDocuments: stepValues?.form1Curriculum84,
+          curricularEnrichmentDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum8?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum8?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
         },
       };
       submitCurriculumForm1(form1PayLoad);
@@ -1967,9 +1988,15 @@ const QAFHSU = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        experienceSocieties: {
+          id: "2.2.3.1",
+          numberSociety: stepValues?.form2Faculty7,
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
-          teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
+          teachersInDevelopmentProgramsCount: Number(
+            stepValues?.form2Faculty10
+          ),
           supportingDocuments: stepValues?.form2Faculty10Doc,
         },
         facultyDevelopmentTrainingDto: {
@@ -1981,6 +2008,48 @@ const QAFHSU = () => {
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (HSUniversityCurrentStep == 2) {
       // Infrastructure Form
+      // --- Transformation Logic for Clinical Materials Data ---
+
+      // 1. Hospital Data Transformation
+      const hospitalData = stepValues?.form3InfrastructuresCM3 ?? {};
+      const patientStatisticsPayload = [];
+      const radiologicalInvestigationsPayload = [];
+
+      Object.entries(hospitalData).forEach(([label, data]) => {
+        if (!data || typeof data.year1 === "undefined") return;
+        if (typeof data.year1 === "object" && data.year1 !== null) {
+          radiologicalInvestigationsPayload.push({
+            item: label,
+            year1: data.year1,
+            year2: data.year2,
+            year3: data.year3,
+          });
+        } else {
+          patientStatisticsPayload.push({
+            item: label,
+            year1: data.year1,
+            year2: data.year2,
+            year3: data.year3,
+          });
+        }
+      });
+
+      // 2. Laboratory Data Transformation (NEW)
+      const labData = stepValues?.form3InfrastructuresCM4 ?? {};
+      const laboratoryInvestigationsPayload = [];
+
+      Object.entries(labData).forEach(([label, data]) => {
+        if (!data || typeof data.year1 === "undefined") return;
+        // This table's data always has the nested year structure
+        laboratoryInvestigationsPayload.push({
+          item: label,
+          year1: data.year1,
+          year2: data.year2,
+          year3: data.year3,
+        });
+      });
+
+      // --- Final Payload Assembly ---
       const form3PayLoad = {
         physicalInfrastructure: {
           id: "3.1",
@@ -2006,8 +2075,8 @@ const QAFHSU = () => {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -2032,14 +2101,7 @@ const QAFHSU = () => {
             }),
             ...(stepValues?.form3InfrastructureAuxilliary ?? []).map(
               (item, index) => {
-                if (
-                  index === 3 ||
-                  index === 4 ||
-                  index == 5 ||
-                  index == 6 ||
-                  index == 7 ||
-                  index == 8
-                ) {
+                if ([3, 4, 5, 6, 7, 8].includes(index)) {
                   return {
                     facilityId: index + 11,
                     facilityType: "AUXILIARY",
@@ -2048,10 +2110,7 @@ const QAFHSU = () => {
                       capacity: item?.number,
                       facilitiesDescription: item?.details,
                     },
-                    booleanValue: {
-                      isAvailable: false,
-                      details: "",
-                    },
+                    booleanValue: { isAvailable: false, details: "" },
                     supportingDocuments: [item?.supportingDocuments],
                   };
                 } else {
@@ -2073,13 +2132,18 @@ const QAFHSU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
+          clinicalMaterials: {
+            id: "3.2.2",
+            patientStatistics: patientStatisticsPayload,
+            radiologicalInvestigations: radiologicalInvestigationsPayload,
+          },
+          laboratoryInvestigations: {
+            id: "3.2.3",
+            data: laboratoryInvestigationsPayload,
+          },
         },
         researchResources: {
           id: "3.3",
@@ -2094,7 +2158,9 @@ const QAFHSU = () => {
         itInfrastructure: {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
+          studentComputerRatio: stepValues?.form3Infrastructure41,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
+          telemedicine: stepValues?.form3Infrastructure43,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -2308,6 +2374,14 @@ const QAFHSU = () => {
               stepValues?.form6Field12?.map((item) => item?.optionId).length >
               0,
           },
+          teachinghospital: {
+            teachinghospitalOptionIds: stepValues?.form6Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field13?.map(
+              (item) => item?.documents
+            ),
+          },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -2330,11 +2404,11 @@ const QAFHSU = () => {
               (item) => item?.optionId
             ),
           },
-          autonomousCollegesData: {
-            autonomousCount: stepValues?.form7Field3,
-            totalAffiliatedCount: stepValues?.form7Field4,
-            autonomousPercentage: 0,
-          },
+          // autonomousCollegesData: {
+          //   autonomousCount: stepValues?.form7Field3,
+          //   totalAffiliatedCount: stepValues?.form7Field4,
+          //   autonomousPercentage: 0,
+          // },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -2348,8 +2422,29 @@ const QAFHSU = () => {
             (item) => item?.documents
           ),
         },
-        statutoryCompliance: {
+        hospitalQualityAssurance: {
           id: "7.4",
+          AccreditationsCertifications: {
+            id: "7.4.1",
+            value: stepValues?.form7Field41,
+          },
+          infectionPrevention: {
+            id: "7.4.2",
+            selectedIds: stepValues?.form7Field42.map((item) => item?.optionId),
+            supportingDocuments: stepValues?.form7Field42.map(
+              (item) => item?.documents
+            ),
+          },
+          hqac: {
+            id: "7.4.3",
+            selectedIds: stepValues?.form7Field43.map((item) => item?.optionId),
+            supportingDocuments: stepValues?.form7Field43.map(
+              (item) => item?.documents
+            ),
+          },
+        },
+        statutoryCompliance: {
+          id: "7.5",
           selectedDisclosureIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
@@ -2358,7 +2453,7 @@ const QAFHSU = () => {
           ),
         },
         employeeWelfare: {
-          id: "7.5",
+          id: "7.6",
           selectedWelfareIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
@@ -2368,7 +2463,7 @@ const QAFHSU = () => {
           ),
         },
         effortsForEmployability: {
-          id: "7.6",
+          id: "7.7",
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
@@ -2378,7 +2473,7 @@ const QAFHSU = () => {
           ),
         },
         grievanceHandling: {
-          id: "7.7",
+          id: "7.8",
           selectedRedressalCellIds: stepValues?.form7Field9.map(
             (item) => item?.optionId
           ),
@@ -2387,16 +2482,8 @@ const QAFHSU = () => {
             (item) => item?.documents
           ),
         },
-        collaborations: {
-          id: "7.9",
-          collaborationItems: stepValues?.form7Field11,
-        },
-        facultyRetention: {
-          id: "7.10",
-          retentionPercentage: stepValues?.form7Field12,
-        },
         egovernance: {
-          id: "7.8",
+          id: "7.9",
           selectedEgovIds: stepValues?.form7Field10.map(
             (item) => item?.optionId
           ),
@@ -2404,6 +2491,14 @@ const QAFHSU = () => {
           supportingDocuments: stepValues?.form7Field10.map(
             (item) => item?.documents
           ),
+        },
+        collaborations: {
+          id: "7.10",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        facultyRetention: {
+          id: "7.11",
+          retentionPercentage: stepValues?.form7Field12,
         },
       };
       submitGovernanceAdministrationForm7(form7Payload);
@@ -2558,6 +2653,7 @@ const QAFHSU = () => {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2634,24 +2730,11 @@ const QAFHSU = () => {
           {t("Go Back")}
         </Button> */}
       </Box>
-      <Typography
-        variant="body1"
-        style={{
-          color: "red",
-          marginLeft: "20px",
-          marginRight: "20px",
-        }}
-      >
-        <b>Note:</b>
-        The form does not need to be completed in a single session. You may log
-        in at a later time to continue your submission as information becomes
-        available.
-      </Typography>
       <Formik
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[HSUniversityCurrentStep]}
+        validationSchema={stepSchemas[HSUniversityCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
