@@ -1949,6 +1949,7 @@ const QCEA = () => {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
