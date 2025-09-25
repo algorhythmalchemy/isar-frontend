@@ -564,8 +564,8 @@ const InstituteForm = () => {
         </DialogTitle>
         <DialogContent>
           <Typography>
-            choice once selected by the institution cannot be edited. Please
-            make sure the correct choice before moving forward.
+            Before proceeding: Verify your category selection is correct. This
+            choice cannot be changed once submitted.
           </Typography>
         </DialogContent>
         <DialogActions>

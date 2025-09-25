@@ -17,7 +17,7 @@ export default function Test() {
       </Head>
       {/* Start Code From Here */}
       {/* <QAFRI /> */}
-      <QAFRAR />
+      {/* <QAFRAR /> */}
     </Box>
   );
 }
