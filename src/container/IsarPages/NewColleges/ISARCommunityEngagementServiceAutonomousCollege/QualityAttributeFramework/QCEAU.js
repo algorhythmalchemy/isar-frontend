@@ -1361,10 +1361,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1392,10 +1393,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1423,10 +1425,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1454,10 +1457,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1485,10 +1489,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1516,10 +1521,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1550,10 +1556,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1581,10 +1588,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1612,10 +1620,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1647,10 +1656,11 @@ const QCEAU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -2076,9 +2086,10 @@ const QCEAU = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            university: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -2369,6 +2380,7 @@ const QCEAU = () => {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }

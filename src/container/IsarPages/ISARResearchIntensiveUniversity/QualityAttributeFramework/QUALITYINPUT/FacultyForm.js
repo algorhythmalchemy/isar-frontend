@@ -119,6 +119,7 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
         //   "form2Faculty5",
         //   data?.facultyQualityExperienceDto?.averageExperienceYears || ""
         // );
+
         setFieldValue(
           "form2Faculty6",
           data?.facultyQualityExperienceDto
@@ -154,11 +155,26 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
         //   data?.facultyDevelopmentTrainingDto
         //     ?.facultySponsoredForTrainingPercentage || ""
         // );
+
         setFieldValue(
           "form2Faculty12",
           data?.facultyDevelopmentTrainingDto
             ?.facultySponsoredForTrainingCount ?? ""
         );
+
+        // 2.3.3 Programs with research focus
+        setFieldValue(
+          "form2FacultyResearchExperience",
+          data?.facultyResearchExperience
+            ?.totalFacultyResearchExperienceYears ?? ""
+        );
+
+        setFieldValue(
+          "form2FacultyResearchFocusPrograms",
+          data?.facultyResearchFocusPrograms
+            ?.totalfacultyResearchFocusPrograms ?? ""
+        );
+
         setFieldValue(
           "form2Faculty13Doc",
           data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
@@ -265,13 +281,6 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
                     "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
-
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty2.name}
-                    value={form2Faculty2.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>

@@ -28,6 +28,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FormHelperText from "@mui/material/FormHelperText";
+import TextField from "@mui/material/TextField";
 
 function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -58,6 +59,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
     useField("form10Field10_4_2"); // []
   const [form10Field10_1_6, errorForm10Field10_1_6] =
     useField("form10Field10_1_6");
+
+     const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -171,6 +174,12 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
             documents: item,
           }))
         );
+
+      setFieldValue(
+          "form10FB",
+          res?.surveyfeedback ? res?.surveyfeedback : ""
+        );
+
       }
     } catch (err) {
       console.error(err);
@@ -646,6 +655,24 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   label={"Please Enter Number"}
                 />
               </FormControl>
+
+             <CardContent>
+                        <Typography variant="h6" mb={2}>
+                          {t("Please provide if any specific feedback relate to survey ")}
+                        </Typography>
+            
+                        <TextField
+                          {...form10FB} // gives name, value, onChange, onBlur
+                          // label="Feedback"
+                          placeholder="Please enter your feedback..."
+                          multiline
+                          rows={7}
+                          fullWidth
+                          error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+                          helperText={errorForm10FB.touched && errorForm10FB.error}
+                        />
+                      </CardContent>
+
             </Grid>
           </CardContent>
         </Card>

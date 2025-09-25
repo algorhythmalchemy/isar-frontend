@@ -9,12 +9,12 @@ const NaacSurveyInstructions = () => {
 
         <p style={styles.greeting}>
           <span style={styles.boldItalic}>
-            Respected Head of the Institutions
+            Respected Head of the Institution
           </span>
         </p>
 
         <p style={styles.greeting}>
-          <span style={styles.boldItalic}>Welcome to NAAC Survey 2025!</span>
+          <span style={styles.boldItalic}>Greetings from NAAC.</span>
         </p>
 
         {/* Introduction */}
@@ -92,13 +92,16 @@ const NaacSurveyInstructions = () => {
             </table>
           </li>
           <li style={styles.listItem}>
-            The institutions which are not having 3 years data may fill zero in
-            case of non availability of data.
+            Institutions are expected to fill the data for all the three years,
+            and only in case of non-availability, data for a minimum period of
+            two years is required for{" "}
+            <span style={{ textDecoration: "underline" }}>
+              submitting the survey.
+            </span>
           </li>
           <li style={styles.listItem}>
-            Institutions are expected to fill the data for all the three year
-            data, and only in case of non-availability, data for a minimum
-            period of two years is required for completing the survey.
+            Institutions may fill with zero in case of nonavailability of data
+            for any field.
           </li>
           <li style={styles.listItem}>
             The following are the institutional categories available in the menu
@@ -115,84 +118,90 @@ const NaacSurveyInstructions = () => {
                   Institutions
                 </span>
                 <br />
-                Higher education institutions which offer multi-disciplinary
-                programmes and conduct research in multi-disciplinary areas.
+                <span style={styles.blueText}>
+                  Higher education institutions which offer multi-disciplinary
+                  programmes and conduct research in multi-disciplinary areas.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
                   Research-Intensive Institutions
                 </span>
                 <br />
-                The Higher education institutions who are primarily focusing on
-                research in addition to teaching.
+                <span style={styles.blueText}>
+                  The Higher education institutions who are primarily focusing
+                  on research in addition to teaching.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
                   Teaching-Intensive Institutions
                 </span>
                 <br />
-                The Higher education institutions who are primarily focusing on
-                teaching.
+                <span style={styles.blueText}>
+                  The Higher education institutions who are primarily focusing
+                  on teaching.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
                   Community Engagement and Service-Oriented Institutions
                 </span>
                 <br />
-                The institutions whose vision, mission and areas of education
-                align with community services.
+                <span style={styles.blueText}>
+                  The institutions whose vision, mission and areas of education
+                  align with community services.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
                   Rural and Remote Institutions
                 </span>
                 <br />
-                The institutions which are located in rural, remote areas and
-                face challenges due to geographical situatedness.
+                <span style={styles.blueText}>
+                  The institutions which are located in rural, remote areas and
+                  face challenges due to geographical situatedness.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
-                  Old and Established Institution
+                  Old and Established Institutions
                 </span>
                 <br />
-                The legacy institutions which were established at least about 50
-                years ago.
+                <span style={styles.blueText}>
+                  The legacy institutions which were established at least about
+                  50 years ago.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
                   New and Upcoming Institutions
                 </span>
                 <br />
-                The institutions which are within 10 years of establishment and
-                in their formative years.
+                <span style={styles.blueText}>
+                  The institutions which are within 10 years of establishment
+                  and in their formative years.
+                </span>
               </li>
               <li style={styles.innerListItem}>
                 <span style={styles.boldText}>
                   Specialized Stream Institutions
                 </span>
                 <br />
-                Applicable to HEIs focused on specific disciplines such as Legal
-                Education, Teacher Education, Health Sciences, and
-                Vocational/Skill-based programs.
+                <span style={styles.blueText}>
+                  Applicable to HEIs focused on specific disciplines such as
+                  Legal Education, Teacher Education, Health Sciences, and
+                  Vocational/Skill-based programs.
+                </span>
               </li>
             </ol>
-            <p style={styles.italicText}>
-              The choice of options made by institutions based on above are only
-              for survey purposes.
-            </p>
-            <p style={styles.italicText}>
-              Although different options are available for choosing the
-              category/discipline by the institution, the questions listed
-              broadly remain the same and an analysis is expected to be carried
-              out by NAAC for the study purposes.
-            </p>
             <p style={styles.italicText}>
               As per the above definitions the following options are available:
             </p>
             <div style={styles.categorySection}>
-              <p style={styles.categoryTitle}>
-                a. Universities General categories (appropriate option may be
-                chosen) --
+              <p style={styles.categoryTitle}>a. Universities</p>
+              <p style={styles.categorySubTitle}>
+                General categories (appropriate option may be chosen) --
               </p>
               <ul style={styles.unorderedList}>
                 <li style={styles.unorderedListItem}>• Old and Established</li>
@@ -210,9 +219,8 @@ const NaacSurveyInstructions = () => {
                 </li>
               </ul>
 
-              <p style={styles.categoryTitle}>
-                Universities specialized categories (appropriate discipline may
-                be chosen) --
+              <p style={styles.categorySubTitle}>
+                Specialized categories (appropriate discipline may be chosen) --
               </p>
               <ul style={styles.unorderedList}>
                 <li style={styles.unorderedListItem}>• Skill-Intensive</li>
@@ -220,9 +228,9 @@ const NaacSurveyInstructions = () => {
                 <li style={styles.unorderedListItem}>• Legal Education</li>
               </ul>
 
-              <p style={styles.categoryTitle}>
-                b. Autonomous colleges: General categories (Any of the following
-                may be chosen) --
+              <p style={styles.categoryTitle}>b. Autonomous colleges</p>
+              <p style={styles.categorySubTitle}>
+                General categories (Any of the following may be chosen) --
               </p>
               <ul style={styles.unorderedList}>
                 <li style={styles.unorderedListItem}>• Old and Established</li>
@@ -240,9 +248,9 @@ const NaacSurveyInstructions = () => {
                 </li>
               </ul>
 
-              <p style={styles.categoryTitle}>
-                c. Affiliated colleges: General categories (Any of the following
-                may be chosen) --
+              <p style={styles.categoryTitle}>c. Affiliated colleges</p>
+              <p style={styles.categorySubTitle}>
+                General categories (Any of the following may be chosen) --
               </p>
               <ul style={styles.unorderedList}>
                 <li style={styles.unorderedListItem}>• Old and Established</li>
@@ -260,9 +268,8 @@ const NaacSurveyInstructions = () => {
                 </li>
               </ul>
 
-              <p style={styles.categoryTitle}>
-                Affiliated colleges specialized categories (appropriate
-                discipline may be chosen) --
+              <p style={styles.categorySubTitle}>
+                Specialized categories (appropriate discipline may be chosen) --
               </p>
               <ul style={styles.unorderedList}>
                 <li style={styles.unorderedListItem}>• Health Sciences</li>
@@ -277,12 +284,21 @@ const NaacSurveyInstructions = () => {
         <p style={styles.paragraph}>
           Those institutions participating in the survey and filling the
           complete details shall be in the active list of NAAC for future
-          interactions. It is requested to submit the survey on or before 30
-          <sup>th</sup> September 2025. In case of any query, you may please
-          write to us at
+          interactions.
+        </p>
+        <p style={styles.paragraph}>
+          In case of any query, you may please write to us at{" "}
           <a href="mailto:reforms@naac.org.in" style={styles.emailLink}>
             reforms@naac.org.in
           </a>
+        </p>
+        <p style={styles.paragraph}>
+          HEIs are requested to send an email to the above id. It may be
+          followed up with a phone call +919945827707, if strictly required.
+        </p>
+        <p style={styles.redText}>
+          It is requested to submit the survey on or before 6<sup>th</sup>{" "}
+          October 2025.
         </p>
       </div>
     </div>
@@ -354,6 +370,7 @@ const styles = {
     textAlign: "center",
   },
   subHeading: {
+    color: "blue",
     fontWeight: "bold",
     marginTop: "15px",
     marginBottom: "10px",
@@ -379,6 +396,12 @@ const styles = {
   },
   categoryTitle: {
     fontWeight: "bold",
+    color: "green",
+    marginBottom: "5px",
+    marginTop: "10px",
+  },
+  categorySubTitle: {
+    color: "green",
     marginBottom: "5px",
     marginTop: "10px",
   },
@@ -394,6 +417,15 @@ const styles = {
     color: "blue",
     textDecoration: "underline",
     marginLeft: "5px",
+  },
+  redText: {
+    color: "#ff0000",
+    fontWeight: "bold",
+    marginBottom: "5px",
+    marginTop: "10px",
+  },
+  blueText: {
+    color: "blue",
   },
 };
 

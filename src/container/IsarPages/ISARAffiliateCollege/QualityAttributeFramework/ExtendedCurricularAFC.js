@@ -105,11 +105,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -117,9 +117,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue(
@@ -127,9 +127,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -147,7 +147,6 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
-
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -165,11 +164,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           // other‑details field
@@ -183,11 +182,11 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           // setFieldValue(
@@ -203,12 +202,10 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
           //     )
           // );
 
-        setFieldValue(
-          "form6Field12",
-          res?.communityAndHealth?.villageAdopted?.adopted
-        );
-
-
+          setFieldValue(
+            "form6Field12",
+            res?.communityAndHealth?.villageAdopted?.adopted
+          );
         } else {
           console.error("No data found");
         }
@@ -216,7 +213,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -252,8 +249,7 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                       "Participation of other institutions in such activities conducted by the clubs"
                     ),
 
-                    "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ,
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -291,9 +287,8 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Participation of other institutions in the activities of the clubs"
                     ),
-                    
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ,
+
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
                   ]}
                 />
               </Grid>
@@ -509,7 +504,10 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.1 Percentage of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels during the last three years
+                  6.5.1 Percentage of students who participated in sports events
+                  organized by other institutions at the Inter-Collegiate
+                  (University) , District, State, Regional and National levels
+                  during the last three years
                 </Typography>
 
                 {/* <FormControl
@@ -531,13 +529,16 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.1.1 Number of students who participated in sports events organized by other institutions at the Inter-Collegiate (University) , District, State, Regional and National levels year-wise during the last three years
+                  6.5.1.1 Number of students who participated in sports events
+                  organized by other institutions at the Inter-Collegiate
+                  (University) , District, State, Regional and National levels
+                  year-wise during the last three years
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3", "year4"]}
-                  placeholder={[' 2024-25', '2023-24', '2022-23']}
+                  placeholder={[" 2024-25", "2023-24", "2022-23"]}
                   colLabels={[
                     t("Level"),
                     "Inter - Collegiate(University) / District",
@@ -677,7 +678,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other to be specified (Social awareness and impact level to be added)"),
+                    t(
+                      "Any other to be specified (Social awareness and impact level to be added)"
+                    ),
                   ]}
                 />
               </Grid>

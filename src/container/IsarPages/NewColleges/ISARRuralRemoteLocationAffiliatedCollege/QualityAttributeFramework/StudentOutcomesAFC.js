@@ -264,6 +264,15 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 }
               />
             </Box>
+
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t("Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years")}
+              </Typography>
+
+
+
+            </Box>
             {/* % admitted */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -512,6 +521,21 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   }
                 /> */}
               </Box>
+
+
+              {/* <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.2"}
+                  attributeType={"affiliated"}
+                />
+              </Box> */}
+            </Box>
+
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t("Pass percentage of students during last three years  (excluding backlog students) during the last three years")}
+              </Typography>
+
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.2"}
@@ -661,6 +685,19 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.3"}
+                  attributeType={"affiliated"}
+                />
+              </Box> */}
+            </Box>
+
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t("Percentage of graduates progressing  to higher education/placement/employment, selfemployment/entrepreneur /research and social work during the last three years")}
+              </Typography>
+
+              {/* <Box mb={2}>
+                <GlobalTemplateDownload
+                  questionId={"8.2"}
                   attributeType={"affiliated"}
                 />
               </Box> */}
@@ -919,13 +956,13 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       </Grid>
 
       {/* 8.5 Final “Database” section */}
-      {/* <Grid size={{ xs: 12 }}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
+              {/* <Typography variant="h6">
                 8.5 Learning Experience (Student and Alumni Feedback survey)
-              </Typography>
+              </Typography> */}
             </Box>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -935,12 +972,12 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   )}
                 </Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.5"}
                   attributeType={"affiliated"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>
@@ -952,7 +989,7 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   )
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -994,11 +1031,11 @@ function StudentOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
-      </Grid> */}
+      </Grid>
     </Grid>
   );
 }

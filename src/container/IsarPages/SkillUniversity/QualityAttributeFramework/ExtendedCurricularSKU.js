@@ -100,11 +100,11 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.domainRelatedEngagements?.supportingDocuments === null
             ? []
             : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         setFieldValue(
@@ -112,9 +112,9 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.culturalEngagements?.supportingDocuments === null
             ? []
             : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+              optionId: item?.optionId,
+              documents: item,
+            }))
         );
 
         setFieldValue(
@@ -122,9 +122,9 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.mentalWellbeing?.supportingDocuments === null
             ? []
             : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+              optionId: item?.optionId,
+              documents: item,
+            }))
         );
 
         setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -159,11 +159,11 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.communityAndHealth?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         // other‑details field
@@ -177,11 +177,11 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.communityAndHealth?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
 
         setFieldValue(
@@ -189,11 +189,11 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
             ? []
             : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
         );
       }
     } catch (err) {
@@ -231,15 +231,15 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field1.value}
                   options={[
                     t("Skill Clubs"),
+
+                    "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
+                    ,
                     t(
-                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
+
+                    "Involvement of Industry/Professional bodies in the activities of the clubs"
+                    ,
                   ]}
                 />
               </Grid>
@@ -274,12 +274,12 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
                     ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
+
+                    "Participation of other institutions in the activities conducted by the clubs"
+                    ,
+
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                    ,
                   ]}
                 />
               </Grid>
@@ -331,7 +331,7 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.4 Value Education")} </Typography>
+              <Typography variant="h6">{"6.4 Value-based Education"} </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
@@ -633,7 +633,7 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    "Any other to be specified (Social awareness and impact level to be added)",
                   ]}
                   QuestionId="6.6.1"
                 />

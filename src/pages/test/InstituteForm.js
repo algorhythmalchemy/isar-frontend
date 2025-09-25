@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
@@ -13,8 +13,6 @@ import {
 } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-import { useDispatch } from "react-redux";
 import routes from "@/utils/routes";
 
 // MUI Dialog imports (added)
@@ -23,6 +21,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import Typography from "@mui/material/Typography";
+import { ATTRIBUTE_TYPE, UNIVERSITY_SOB } from "@/utils/constant";
 
 // ----- DATA -----
 const instituteTypes = [
@@ -52,30 +51,8 @@ const surveyCategories = {
     { label: "Research-Intensive", value: 5 },
     { label: "Community Engagement & Service", value: 6 },
     { label: "Rural & Remote location", value: 7 },
-    // {
-    //   label:
-    //     "Health Sciences",
-    //   value: 8,
-    // },
-    // {
-    //   label:
-    //     "Legal Education",
-    //   value: 9,
-    // },
-    // {
-    //   label:
-    //     "Skill-Intensive",
-    //   value: 11,
-    // },
   ],
   2: [
-    // { label: "Old and Established ( Above 50 Years Old)", value: 1 },
-    // { label: "New and Upcoming (Less than 10 years old)", value: 2 },
-    // { label: "Multi-disciplinary Education and Research-Intensive", value: 3 },
-    // { label: "Teaching-Intensive", value: 4 },
-    // { label: "Research-Intensive", value: 5 },
-    // { label: "Community Engagement & Service", value: 6 },
-    // { label: "Rural & Remote location", value: 7 },
     {
       label: "Health Sciences",
       value: 8,
@@ -97,21 +74,6 @@ const surveyCategories = {
     { label: "Research-Intensive", value: 5 },
     { label: "Community Engagement & Service", value: 6 },
     { label: "Rural & Remote location", value: 7 },
-    // {
-    //   label:
-    //     "Health Sciences",
-    //   value: 8,
-    // },
-    // {
-    //   label:
-    //     "Legal Education",
-    //   value: 9,
-    // },
-    // {
-    //   label:
-    //     "Skill-Intensive",
-    //   value: 11,
-    // },
   ],
   4: [
     { label: "Old and Established ( Above 50 Years Old)", value: 1 },
@@ -121,21 +83,6 @@ const surveyCategories = {
     { label: "Research-Intensive", value: 5 },
     { label: "Community Engagement & Service", value: 6 },
     { label: "Rural & Remote location", value: 7 },
-    // {
-    //   label:
-    //     "Health Sciences",
-    //   value: 8,
-    // },
-    // {
-    //   label:
-    //     "Legal Education",
-    //   value: 9,
-    // },
-    // {
-    //   label:
-    //     "Skill-Intensive",
-    //   value: 11,
-    // },
   ],
   5: [
     {
@@ -161,9 +108,7 @@ const validationSchema = Yup.object({
 });
 
 const InstituteForm = () => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
@@ -217,7 +162,7 @@ const InstituteForm = () => {
             },
           });
           formik.resetForm();
-          router.push(routes?.ISAR);
+          handleRoute(payload?.surveyOptionId);
         }
       })
       .catch((err) => {
@@ -300,6 +245,196 @@ const InstituteForm = () => {
   const handleCancel = () => {
     setConfirmOpen(false);
   };
+  const handleRoute = (key) => {
+    const { institutionType, subCategory } = instituteData;
+
+    const lowerType = institutionType?.toLowerCase();
+
+    const lowerSubCat = subCategory?.toLowerCase();
+    if (lowerType === ATTRIBUTE_TYPE?.UNIVERSITY) {
+      switch (key) {
+        case 1:
+          //Old and Established ( Above 50 Years Old)
+          router.push(`${routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 2:
+          //New and Upcoming (Less than 10 years old)
+          router.push(`${routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 3:
+          //Multi-disciplinary Education and Research-Intensive
+          router.push(`${routes?.ISAR_MLT_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 4:
+          //Teaching-Intensive
+          router.push(`${routes?.ISAR_TEI_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 5:
+          //Research-Intensive
+          router.push(`${routes?.ISAR_RS_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 6:
+          //Community Engagement & Service
+          router.push(`${routes?.ISAR_CE_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 7:
+          //Rural & Remote location
+          router.push(`${routes?.ISAR_RAR_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 8:
+          //Health Science
+          router.push(`${routes?.ISAR_HS_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 9:
+          //Legal Education
+          router.push(`${routes?.ISAR_LE_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+        case 11:
+          //Skill-Intensive
+          router.push(`${routes?.ISAR_SK_UNIVERSITY_EXTENDED_PROFILE}`);
+          break;
+
+        default:
+          router.push(routes?.ISAR);
+          break;
+      }
+    } else if (lowerSubCat === ATTRIBUTE_TYPE?.AFFILIATE) {
+      switch (key) {
+        case 1:
+          //Old and Established ( Above 50 Years Old)
+          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 2:
+          //New and Upcoming (Less than 10 years old)
+          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 3:
+          //Multi-disciplinary Education and Research-Intensive
+          router.push(routes?.ISAR_MLT_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 4:
+          //Teaching-Intensive
+          router.push(routes?.ISAR_TIAF_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 5:
+          //Research-Intensive
+          router.push(routes?.ISAR_RS_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 6:
+          //Community Engagement & Service
+          router.push(routes?.ISAR_CESAF_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 7:
+          //Rural & Remote location
+          router.push(routes?.ISAR_RAR_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 8:
+          //Health Science
+          router.push(`${routes?.ISAR_HSC_COLLEGE_EXTENDED_PROFILE}`);
+          break;
+        case 9:
+          //Legal Education
+          router.push(`${routes?.ISAR_LEAGAL_COLLEGE_EXTENDED_PROFILE}`);
+          break;
+        case 10:
+          //Teacher education
+          router.push(routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE);
+          break;
+
+        default:
+          router.push(routes?.ISAR);
+          break;
+      }
+    } else if (lowerSubCat === ATTRIBUTE_TYPE?.AUTONOMOUS) {
+      switch (key) {
+        case 1:
+          //Old and Established ( Above 50 Years Old)
+          router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 2:
+          //New and Upcoming (Less than 10 years old)
+          router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 3:
+          //Multi-disciplinary Education and Research-Intensive
+          router.push(routes?.ISAR_MLT_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 4:
+          //Teaching-Intensive
+          router.push(routes?.ISAR_TIAU_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 5:
+          //Research-Intensive
+          router.push(routes?.ISAR_RI_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 6:
+          //Community Engagement & Service
+          router.push(routes?.ISAR_CESAU_COLLEGE_EXTENDED_PROFILE);
+          break;
+        case 7:
+          //Rural & Remote location
+          router.push(routes?.ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          break;
+
+        default:
+          router.push(routes?.ISAR);
+          break;
+      }
+    }
+  };
+
+  // auto-fill from instituteData
+  useEffect(() => {
+    if (!instituteData) return;
+
+    const {
+      institutionType,
+      specializationType,
+      instituteDiscipline,
+      subCategory,
+    } = instituteData;
+
+    const lowerType = institutionType?.toLowerCase();
+    const lowerDiscipline = instituteDiscipline?.toLowerCase();
+    const lowerSubCat = subCategory?.toLowerCase();
+
+    if (lowerType === ATTRIBUTE_TYPE?.UNIVERSITY) {
+      formik.setFieldValue("instituteType", 1);
+      formik.setFieldValue("instituteCategory", specializationType);
+
+      if (specializationType === 2) {
+        const mapping = {
+          [UNIVERSITY_SOB?.HEALTH_SCIENCE]: 8,
+          [UNIVERSITY_SOB?.LEGAL_EDUCATION]: 9,
+          [UNIVERSITY_SOB?.SKILL_INTENSIVE]: 11,
+        };
+        formik.setFieldValue("surveyCategory", mapping[lowerDiscipline] || "");
+      }
+    }
+
+    if (lowerType === ATTRIBUTE_TYPE?.COLLEGE) {
+      formik.setFieldValue("instituteCategory", specializationType);
+
+      if (lowerSubCat === ATTRIBUTE_TYPE?.AFFILIATE) {
+        formik.setFieldValue("instituteType", 2);
+        if (specializationType === 2) {
+          const mapping = {
+            [UNIVERSITY_SOB?.HEALTH_SCIENCE]: 8,
+            [UNIVERSITY_SOB?.LEGAL_EDUCATION]: 9,
+            [UNIVERSITY_SOB?.TEACHER_EDUCATION]: 10,
+          };
+          formik.setFieldValue(
+            "surveyCategory",
+            mapping[lowerDiscipline] || ""
+          );
+        }
+      }
+
+      if (lowerSubCat === ATTRIBUTE_TYPE?.AUTONOMOUS) {
+        formik.setFieldValue("instituteType", 3);
+      }
+    }
+  }, [instituteData]);
 
   return (
     <Box p={2}>
@@ -336,7 +471,7 @@ const InstituteForm = () => {
               }
               placeholder="Choose Type"
               fullWidth
-              disabled={surveyFetched}
+              disabled
             />
           </Grid>
 
@@ -364,7 +499,7 @@ const InstituteForm = () => {
               placeholder="Choose Category"
               fullWidth
               // disabled={!formik.values.instituteType}
-              disabled={surveyFetched || !formik.values.instituteType}
+              disabled
             />
           </Grid>
 
@@ -389,7 +524,11 @@ const InstituteForm = () => {
               placeholder="Choose Survey"
               fullWidth
               // disabled={!formik.values.instituteCategory}
-              disabled={surveyFetched || !formik.values.instituteCategory}
+              disabled={
+                instituteData?.specializationType === 2
+                  ? true
+                  : surveyFetched || !formik.values.instituteCategory
+              }
             />
           </Grid>
 
@@ -425,8 +564,8 @@ const InstituteForm = () => {
         </DialogTitle>
         <DialogContent>
           <Typography>
-            choice once selected by the institution cannot be edited. Please
-            make sure the correct choice before moving forward.
+            Before proceeding: Verify your category selection is correct. This
+            choice cannot be changed once submitted.
           </Typography>
         </DialogContent>
         <DialogActions>

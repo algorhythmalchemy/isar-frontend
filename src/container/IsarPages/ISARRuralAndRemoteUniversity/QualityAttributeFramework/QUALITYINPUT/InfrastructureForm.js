@@ -51,7 +51,7 @@ const table2 = [
     id: 14,
     label: "Seminar halls",
     maxDigits: 1,
-    detailsHint: "Total area (in sq. m):",
+    detailsHint: "Total area (in sq. m)",
   },
   {
     id: 15,
@@ -63,7 +63,7 @@ const table2 = [
     id: 16,
     label: "Guest House facility",
     maxDigits: 1,
-    detailsHint: "Number of rooms:",
+    detailsHint: "Number of rooms",
   },
   {
     id: 17,
@@ -75,7 +75,7 @@ const table2 = [
     id: 18,
     label: "Museum",
     maxDigits: 1,
-    detailsHint: "Total area (in sq. m):",
+    detailsHint: "Total area (in sq. m)",
   },
   {
     id: 19,

@@ -55,7 +55,8 @@ export default function FinancialResourcesForm({
   //   useField("form4Financial23");
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
-
+  const [form4Financial4221, errorForm4Financial4221] =
+    useField("form4Financial4221");
   const [form4Financial42, errorForm4Financial42] =
     useField("form4Financial42");
 
@@ -152,6 +153,10 @@ export default function FinancialResourcesForm({
         );
 
         setFieldValue("form4Financial24", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
+
+        setFieldValue("form4Financial4221", [
           res?.revenueData?.revenueExpenditure?.data,
         ]);
 
@@ -587,7 +592,6 @@ export default function FinancialResourcesForm({
                   label="Financial Year"
                 />
               </Grid>
-
             </Grid>
           </CardContent>
         </Card>
@@ -618,15 +622,14 @@ export default function FinancialResourcesForm({
 
           <Grid size={{ xs: 12 }}>
             <FinancialYearField
-              name={form4Financial42.name}
-              value={form4Financial42.value}
+              name={form4Financial4221.name}
+              value={form4Financial4221.value}
               option={[
                 "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
               ]}
               label="Financial Year"
             />
           </Grid>
-
         </CardContent>
       </Card>
       {/* </Grid> */}
@@ -667,6 +670,6 @@ export default function FinancialResourcesForm({
           </CardContent>
         </Card>
       </Grid>
-    </Grid >
+    </Grid>
   );
 }

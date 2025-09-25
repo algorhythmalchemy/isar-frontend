@@ -37,6 +37,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form9External12, errorForm9External12] = useField("form9External12");
   // const [form9External13, errorForm9External13] = useField("form9External13");
   const [form9External14, errorForm9External14] = useField("form9External14");
+  const [form9External15, errorForm9External15] = useField("form9External15");
   const [form9External1Doc, errorForm9External1Doc] =
     useField("form9External1Doc");
 
@@ -119,6 +120,10 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
           res?.externalResearchGrants?.grantsReceived,
         ]);
 
+        setFieldValue("form9External15", [
+          res?.externalResearchGrants?.extenalFunding,
+        ]);
+
         setFieldValue(
           "form9External1Doc",
           res?.externalResearchGrants?.supportingDocuments || [
@@ -144,9 +149,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         );
 
         setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
-
         setFieldValue("form9External31", res?.researchQuality?.citationIndex);
-
         setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
 
         setFieldValue(
@@ -315,8 +318,8 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form9External14.name}
-                  value={form9External14.value}
+                  name={form9External15.name}
+                  value={form9External15.value}
                   option={[
                     "Number of department and labs recognized for external funding DST FIST, DRDO, CoE, UGC-SAP etc)",
                   ]}

@@ -508,7 +508,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
       </Grid>
 
       {/* 8.4 Final “Database” section */}
-      {/* <Grid size={{ xs: 12 }}>
+      <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -519,12 +519,12 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
               </Box>
-              <Box mb={2}>
+              {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.4"}
                   attributeType={"university"}
                 />
-              </Box>
+              </Box> */}
             </Box>
             <Grid container>
               <Grid>
@@ -534,7 +534,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -576,11 +576,11 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
-      </Grid> */}
+      </Grid>
     </Grid>
   );
 };

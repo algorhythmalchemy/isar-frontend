@@ -214,6 +214,9 @@ const stepSchemas = [
     form3Infrastructure8: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form3Infrastructure9: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure10: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -397,6 +400,10 @@ const stepSchemas = [
     form6Field8: Yup.array()
       .of(
         Yup.object().shape({
+          year0: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
           year1: Yup.number()
             .typeError("Must be a number")
             .required("Required")
@@ -1504,13 +1511,13 @@ const QRRAFC = () => {
           supportingDocuments: stepValues?.form2FacultyQualityExperienceDoc2,
         },
         facultyDevelopmentDto: {
-          id: "2.3.1.1",
+          id: "2.3.1",
           teachersInDevelopmentProgramsCount:
             stepValues?.form2FacultyTeachersInDevelopmentProgramsCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentDoc,
         },
         facultyDevelopmentTrainingDto: {
-          id: "2.3.2.1",
+          id: "2.3.2",
           form2FacultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
@@ -1571,6 +1578,7 @@ const QRRAFC = () => {
         itInfrastructure: {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure8,
+          computerratio: stepValues?.form3Infrastructure8,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
         },
@@ -1581,12 +1589,12 @@ const QRRAFC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial2[0],
             supportingDocuments: stepValues?.form4Financial32Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
           },
@@ -1683,9 +1691,10 @@ const QRRAFC = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            university: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },

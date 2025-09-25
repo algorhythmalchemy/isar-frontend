@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  // BASE_URL_ISAR,
+  BASE_URL_ISAR,
   BASE_URL_MEDIA,
   BASE_URL_PAYMENT_ISAR,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
@@ -56,7 +56,6 @@ export const getExtendedProfile = async (id) => {
 // SECTION: A
 // 1. Curriculum
 export const submitCurriculum = async (payload, id) => {
-  console.log(payload, "paqyload kkkkkkkkkkkkkkk");
   const token = getAuthToken();
   // const path = `autonomous-college/submitCurriculum/${id}`;
   const path = `/form/${id}/sections/1`;
@@ -92,7 +91,8 @@ export const getFacultyResources = async (id) => {
 // 3. Infrastructure
 export const submitInfrastructure = async (payload, id) => {
   const token = getAuthToken();
-  const path = `autonomous-college/submitInfrastructureDetails/${id}`;
+  // const path = `autonomous-college/submitInfrastructureDetails/${id}`;
+  const path = `/form/${id}/sections/3`;
   const res = await axiosInstance(BASE_URL_ISAR, token).post(path, payload);
   return res && res.data ? res.data : null;
 };

@@ -258,7 +258,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 {t("1.1 Outcome-based curriculum")}
               </Typography>
               <br />
-              {/* <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" /> */}
+              <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
@@ -401,7 +401,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("1.3 Curriculum Flexibility")}
               </Typography>
-              {/* <HelpTooltip title="Sample evidence may be sought during verification for the claims made" /> */}
+              <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t("Curriculum flexibility is reflected through the following:")}
@@ -445,18 +445,8 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                     "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form1Curriculum41.name}
-                    value={form1Curriculum41.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  1.4.1.1 Number of courses with emphasis on skill-based
-                  training, and/or field work during the last three years
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
@@ -479,11 +469,6 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  1.4.2 Percentage of programmes with projects / internships,
-                  (semester-long, summer, winter, etc.) credited into the
-                  curriculum during the latest completed academic year
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
@@ -497,12 +482,6 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                     />
                   </Box> */}
                 </Box>
-                {/* <FormControl>
-                  <AutoFieldText
-                    name={form1Curriculum43.name}
-                    value={form1Curriculum43.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>

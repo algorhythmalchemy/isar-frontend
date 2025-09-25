@@ -137,6 +137,8 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
               documents: item,
             }))
           );
+
+          setFieldValue("form10FB", res?.feedBack?.text);
         } else {
           console.error("No data found");
         }

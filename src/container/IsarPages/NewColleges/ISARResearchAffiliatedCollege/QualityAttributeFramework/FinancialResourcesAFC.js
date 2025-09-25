@@ -39,8 +39,12 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial6Doc, errorForm4Financial6Doc] =
     useField("form4Financial6Doc");
 
-  const [form4FinancialFundGenerated, errorForm4FinancialFundGenerated] = useField("form4FinancialFundGenerated");
-  const [form4FinancialExpenditureResearch, errorForm4FinancialExpenditureResearch] = useField("form4FinancialExpenditureResearch");
+  const [form4FinancialFundGenerated, errorForm4FinancialFundGenerated] =
+    useField("form4FinancialFundGenerated");
+  const [
+    form4FinancialExpenditureResearch,
+    errorForm4FinancialExpenditureResearch,
+  ] = useField("form4FinancialExpenditureResearch");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -90,13 +94,13 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                {
-                  purpose: "",
-                  fileId: "",
-                  questionId: "4.1.1",
-                  previewUrl: "",
-                },
-              ]
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.1",
+                    previewUrl: "",
+                  },
+                ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -114,39 +118,33 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                {
-                  purpose: "",
-                  fileId: "",
-                  questionId: "4.1.2",
-                  previewUrl: "",
-                },
-              ]
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.2",
+                    previewUrl: "",
+                  },
+                ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
 
           // Set 4.1.2 Percentage of fund generated (research & seed money)
-          setFieldValue(
-            "form4FinancialFundGenerated",
-            [
-              res?.revenueData?.fundGenerated?.data || {
-                year1: "",
-                year2: "",
-                year3: "",
-              },
-            ]
-          );
+          setFieldValue("form4FinancialFundGenerated", [
+            res?.revenueData?.fundGenerated?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+          ]);
 
           // Set 4.2.2 Percentage of Expenditure towards research
-          setFieldValue(
-            "form4FinancialExpenditureResearch",
-            [
-              res?.revenueData?.expenditureResearch?.data || {
-                year1: "",
-                year2: "",
-                year3: "",
-              },
-            ]
-          );
+          setFieldValue("form4FinancialExpenditureResearch", [
+            res?.revenueData?.expenditureResearch?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+          ]);
         } else {
           console.error("No data found");
         }
@@ -154,7 +152,7 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -221,6 +219,12 @@ const FinancialResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "4.1.2 Percentage of fund generated for research and seed money out of the total income"
+                  )}
+                </Typography>
+
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.1.2.1 The revenue income from multiple sources like  research funds, seed money, Support for attending research conferences"
                   )}
                 </Typography>
               </Grid>

@@ -277,7 +277,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "2.2.1 Percentage of teachers with doctoral degree and  other eligibilities "
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
@@ -572,6 +572,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
+
                 {/* <HelpTooltip
                   title={
                     <ul>
@@ -589,6 +590,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                   }
                 /> */}
               </Box>
+
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"2.3"}
@@ -596,14 +598,21 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Box> */}
             </Box>
+            <Grid size={{ xs: 12 }}>
+              <Typography variant="h6" sx={{ mb: 1 }}>
+                {t(
+                  "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years. "
+                )}
+              </Typography>
+            </Grid>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1  Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations),during the last three years "
                   )}
-                </Typography>
+                </Typography> */}
 
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
@@ -619,7 +628,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -723,11 +732,11 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
                   )}
-                </Typography>
+                </Typography> */}
 
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
@@ -739,7 +748,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years "
                   )}
                 </Typography>
                 <FormControl component="fieldset">

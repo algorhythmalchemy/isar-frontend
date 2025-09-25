@@ -187,7 +187,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -270,8 +270,11 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {/* {t(
                     "Teachers with doctoral degree and similar qualifications.2.1 Percentage of teachers with doctoral degree and other eligibilities"
+                  )} */}
+                  {t(
+                    "Percentage of teachers with doctoral degree and other eligibilities"
                   )}
                 </Typography>
                 <Typography gutterBottom>
@@ -375,9 +378,7 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid> */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t("Average Experience")}
-                </Typography>
+                <Typography gutterBottom>{t("Average Experience")}</Typography>
                 <Typography gutterBottom>
                   {t(
                     "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
@@ -392,7 +393,6 @@ const FacultyResourcesATC = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-
                   {t(
                     "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)"
                   )}

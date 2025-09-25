@@ -25,6 +25,7 @@ import { getSustainabilityOutcomes } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import TextField from "@mui/material/TextField";
 
 function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -42,6 +43,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
 
+
+    const [form10FB, errorForm10FB] = useField("form10FB");
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
@@ -134,6 +137,11 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
             optionId: item?.optionId,
             documents: item,
           }))
+        );
+
+        setFieldValue(
+          "form10FB",
+          res?.surveyfeedback ? res?.surveyfeedback : ""
         );
       }
     } catch (err) {
@@ -510,6 +518,23 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 />
               </Grid>
             </Grid>
+
+             <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback relate to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
+          </CardContent>
           </CardContent>
         </Card>
       </Grid>

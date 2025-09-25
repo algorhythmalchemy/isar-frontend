@@ -39,7 +39,7 @@ const table1 = [
 
 const table2 = [
   { id: 6, label: "Language Lab" },
-  { id: 7, label: "Seminar hallsostel" },
+  { id: 7, label: "Seminar  halls " },
   { id: 8, label: "Faculty common room" },
   { id: 9, label: "Ladies common room" },
   { id: 10, label: "Hostel" },
@@ -86,6 +86,10 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form3Infrastructure8, errorForm3Infrastructure8] = useField(
     "form3Infrastructure8"
   );
+  const [form3Infrastructure9, errorForm3Infrastructure9] = useField(
+    "form3Infrastructure9"
+  );
+
 
   const [form3Infrastructure9Auto, errorForm3Infrastructure9Auto] = useField(
     "form3Infrastructure9Auto"
@@ -201,6 +205,10 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.itInfrastructure?.totalBandwidthMbps
           );
           setFieldValue(
+            "form3Infrastructure9",
+            res?.itInfrastructure?.computerratio
+          );
+          setFieldValue(
             "form3Infrastructure10",
             res?.itInfrastructure?.desktopsLaptopsForStudentsCount
           );
@@ -238,11 +246,11 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
-              <HelpTooltip title={t("Physical infrastructure facilities")} />
+              <HelpTooltip title={t("Physical infrastructure")} />
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution include"
+                "The physical infrastructure facilities available in the institution includes"
               )}
             </Typography>
 
@@ -477,7 +485,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-               
+
               ]}
             />
           </CardContent>
@@ -513,6 +521,20 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                     label={"Please Enter Number"}
                   />
                 </FormControl>
+              </Grid>
+              <Grid>
+                <Typography>
+                  {t(
+                    "3.4.2 Student-Computer ratio for the latest completed academic year"
+                  )}
+                </Typography>
+                {/* <FormControl component="fieldset">
+                  <InputTextField
+                    name={form3Infrastructure9.name}
+                    value={form3Infrastructure9.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl> */}
               </Grid>
               {/* <Grid>
                 <Typography sx={{ mt: 2 }}>

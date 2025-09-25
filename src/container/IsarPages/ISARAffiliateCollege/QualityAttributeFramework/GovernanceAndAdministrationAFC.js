@@ -405,7 +405,7 @@ function GovernanceAndAdministrationAFC({ setCountValue, onFormLoadComplete }) {
                     t("Complaints committee"),
                     t("Anti-Ragging Cell"),
                     t("Grievance redressal Cell"),
-                    t("Ombudsperson"),
+                   
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Specify if, there is any other Cell"),

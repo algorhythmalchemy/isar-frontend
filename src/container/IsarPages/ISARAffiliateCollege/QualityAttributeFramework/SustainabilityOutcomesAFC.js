@@ -139,10 +139,9 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
           );
 
           setFieldValue(
-          "form10FB",
-          res?.surveyfeedback ? res?.surveyfeedback : ""
-        );
-
+            "form10FB",
+            res?.surveyfeedback ? res?.surveyfeedback : ""
+          );
         } else {
           console.error("No data found");
         }
@@ -440,7 +439,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     t("Segregation of Solid Waste at Source"),
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
-                   
+
                     t("Paper waste recycling"),
                   ]}
                 />
@@ -532,17 +531,17 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    t("Green Audit"),
+                    // t("Green Audit"),
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
-                    t("Use of electric vehicles"),
+                    // t("Use of electric vehicles"),
                   ]}
                 />
               </Grid>
             </Grid>
           </CardContent>
 
-        <CardContent>
+          <CardContent>
             <Typography variant="h6" mb={2}>
               {t("Please provide if any specific feedback relate to survey ")}
             </Typography>
@@ -558,7 +557,6 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               helperText={errorForm10FB.touched && errorForm10FB.error}
             />
           </CardContent>
-
         </Card>
       </Grid>
     </Grid>

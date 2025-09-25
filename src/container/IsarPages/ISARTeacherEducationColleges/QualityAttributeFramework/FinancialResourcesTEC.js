@@ -85,13 +85,13 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
             res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
               res?.revenueData?.revenueIncome?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.1",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
@@ -109,13 +109,13 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
               ? [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "4.1.2",
-                    previewUrl: "",
-                  },
-                ]
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.2",
+                  previewUrl: "",
+                },
+              ]
               : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
         } else {
@@ -125,7 +125,7 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => { });
   };
 
   return (
@@ -148,7 +148,7 @@ const FinancialResourcesTEC = ({ setCountValue }) => {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The revenue income from multiple sources like Fees, R&D
+                  4.1.1 The revenue income from multiple sources like Fees, R&D
                   grants, Salary grants, Alumni contribution, Consultancy,
                   Endowments, Donation, Scholarships, etc. (INR in lakhs)
                 </Typography>

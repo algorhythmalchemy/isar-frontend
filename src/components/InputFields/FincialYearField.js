@@ -62,7 +62,12 @@ export default function FinancialYearField({
       <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
         <TableHead>
           <TableRow>
-            <TableCell>{t(label)}</TableCell>
+            <TableCell>
+              {/* If the label contains a colon, display it directly. Otherwise, translate it. */}
+              <Typography variant="body2">
+                {label.includes(":") ? label : t(label)}
+              </Typography>
+            </TableCell>
             <TableCell>{t("2024-25")}</TableCell>
             <TableCell>{t("2023-24")}</TableCell>
             <TableCell>{t("2022-23")}</TableCell>
@@ -76,7 +81,10 @@ export default function FinancialYearField({
             return (
               <TableRow key={rowIndex}>
                 <TableCell>
-                  <Typography variant="body2">{t(label)}</Typography>
+                  {/* If the label contains a colon, display it directly. Otherwise, translate it. */}
+                  <Typography variant="body2">
+                    {label.includes(":") ? label : t(label)}
+                  </Typography>
                 </TableCell>
 
                 {fieldKeys.map((fieldKey, colIndex) => {
