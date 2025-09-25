@@ -2015,7 +2015,7 @@ export default function QualityFormContainer() {
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 8) {
+              } else if (index === 9) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
