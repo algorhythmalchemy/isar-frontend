@@ -210,7 +210,7 @@ const InstituteForm = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      // fetchSurveySelection();
+      fetchSurveySelection();
     }
   }, [InstId]);
 
