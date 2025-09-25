@@ -655,7 +655,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  6.6.3 Adoption of villages (such as UBA)
                 </Typography>
 
                 <MultiSelectCheckboxField

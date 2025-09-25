@@ -121,7 +121,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         ]);
 
         setFieldValue("form9External15", [
-          res?.externalResearchGrants?.grantsReceived,
+          res?.externalResearchGrants?.extenalFunding,
         ]);
 
         setFieldValue(
@@ -149,9 +149,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         );
 
         setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
-
         setFieldValue("form9External31", res?.researchQuality?.citationIndex);
-
         setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
 
         setFieldValue(

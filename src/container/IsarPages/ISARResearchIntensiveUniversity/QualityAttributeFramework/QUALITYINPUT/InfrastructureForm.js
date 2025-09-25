@@ -55,7 +55,7 @@ const table2 = [
     id: 15,
     label: "Seminar halls",
     maxDigits: 1,
-    detailsHint: "Total area (in sq. m):",
+    detailsHint: "Total area (in sq. m)",
   },
   {
     id: 16,
@@ -67,7 +67,7 @@ const table2 = [
     id: 17,
     label: "Guest House",
     maxDigits: 1,
-    detailsHint: "Number of rooms:",
+    detailsHint: "Number of rooms",
   },
   {
     id: 18,
@@ -79,7 +79,7 @@ const table2 = [
     id: 19,
     label: "Museum",
     maxDigits: 1,
-    detailsHint: "Total area (in sq. m):",
+    detailsHint: "Total area (in sq. m)",
   },
   {
     id: 20,
@@ -391,7 +391,7 @@ export default function InfrastructureForm({
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                  "string" && (
+                    "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -662,7 +662,7 @@ export default function InfrastructureForm({
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                    errorForm3Infrastructure42.error
+                      errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField

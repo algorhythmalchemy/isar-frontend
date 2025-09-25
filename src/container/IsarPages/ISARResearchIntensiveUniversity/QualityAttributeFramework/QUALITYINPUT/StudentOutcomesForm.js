@@ -34,7 +34,9 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form8Student12, errorForm8Student12] = useField("form8Student12");
   const [form8Student13, errorForm8Student13] = useField("form8Student13");
   const [form8Student14, errorForm8Student14] = useField("form8Student14");
-  const [form8PhdStudents, errorForm8PhdStudents] = useField("form8PhdStudents");
+  const [form8Student15, errorForm8Student15] = useField("form8Student15");
+  const [form8PhdStudents, errorForm8PhdStudents] =
+    useField("form8PhdStudents");
 
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
@@ -48,6 +50,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
   // Section 8.3 awards/prizes
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student83, errorForm8Student83] = useField("form8Student83");
   const [form8Student31, errorForm8Student31] = useField("form8Student31");
   const [form8Student3Doc, errorForm8Student3Doc] =
     useField("form8Student3Doc");
@@ -83,7 +86,6 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form8Student12",
-
           res?.studentEnrollment?.studentsAdmitted != null
             ? [res?.studentEnrollment?.studentsAdmitted]
             : [{ year1: "", year2: "", year3: "" }]
@@ -91,9 +93,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form8Student14",
+          res?.studentEnrollment?.sanctionedSeats != null
+            ? [res?.studentEnrollment?.sanctionedSeats]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
 
-          res?.studentEnrollment?.studentsAdmitted != null
-            ? [res?.studentEnrollment?.studentsAdmitted]
+        setFieldValue(
+          "form8Student15",
+          res?.studentEnrollment?.studentsAdmittedForResearchFocusProg != null
+            ? [res?.studentEnrollment?.studentsAdmittedForResearchFocusProg]
             : [{ year1: "", year2: "", year3: "" }]
         );
 
@@ -106,8 +114,8 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form8PhdStudents",
-          res?.studentEnrollment?.sanctionedSeats != null
-            ? [res?.studentEnrollment?.sanctionedSeats]
+          res?.studentEnrollment?.sanctionedSeatsPhdStudents != null
+            ? [res?.studentEnrollment?.sanctionedSeatsPhdStudents]
             : [{ year1: "", year2: "", year3: "" }]
         );
 
@@ -122,15 +130,15 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
-            ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
             : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-            ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
         );
 
         setFieldValue(
@@ -153,7 +161,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
         );
 
         setFieldValue(
-          "form8Student3",
+          "form8Student83",
           ...res?.awardsAndRecognitions?.academicAwardsCount
         );
 
@@ -172,6 +180,11 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
               previewUrl: "",
             },
           ]
+        );
+
+        setFieldValue(
+          "form8Student83",
+          ...res?.awardsAndRecognitions?.academicAwardsCount
         );
 
         setFieldValue(
@@ -250,8 +263,8 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 label="Academic Year"
               />
               <FinancialYearField
-                name={form8Student14.name}
-                value={form8Student14.value}
+                name={form8Student15.name}
+                value={form8Student15.value}
                 option={[
                   "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes",
                 ]}
@@ -497,8 +510,8 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    name={form8Student3.name}
-                    value={form8Student3.value}
+                    name={form8Student83.name}
+                    value={form8Student83.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
