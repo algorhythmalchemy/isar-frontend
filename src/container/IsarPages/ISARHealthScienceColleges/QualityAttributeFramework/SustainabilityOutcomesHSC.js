@@ -533,14 +533,18 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
             </Typography>
 
             <TextField
-              {...form10FB} // gives name, value, onChange, onBlur
-              // label="Feedback"
+              {...form10FB}
               placeholder="Please enter your feedback..."
               multiline
               rows={7}
               fullWidth
+              label="Feedback"
               error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
-              helperText={errorForm10FB.touched && errorForm10FB.error}
+              helperText={
+                errorForm10FB.touched && errorForm10FB.error
+                  ? errorForm10FB.error
+                  : "Optional: Share any suggestions or concerns"
+              }
             />
           </CardContent>
         </Card>

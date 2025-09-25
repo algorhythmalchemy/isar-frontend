@@ -48,7 +48,8 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
   // Nested object arrays
   const [form6Field7, errorForm6Field7] = useField("form6Field7");
   const [form6Field8, errorForm6Field8] = useField("form6Field8");
-  const [form6Field8sports, errorform6Field8sports] = useField("form6Field8sports");
+  const [form6Field8sports, errorform6Field8sports] =
+    useField("form6Field8sports");
 
   // Another document array
   const [form6Field9Doc, errorForm6Field9Doc] = useField("form6Field9Doc");
@@ -59,9 +60,14 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
   const [form6Field12, errorForm6Field12] = useField("form6Field12");
 
   // ADD THESE NEW FIELD HOOKS FOR SECTIONS 6.4 AND 6.5
-  const [form6Field4Activities, errorForm6Field4Activities] = useField("form6Field4Activities");
-  const [form6Field5Community, errorForm6Field5Community] = useField("form6Field5Community");
-  const [form6Field5Health, errorForm6Field5Health] = useField("form6Field5Health");
+  const [form6Field4Activities, errorForm6Field4Activities] = useField(
+    "form6Field4Activities"
+  );
+  const [form6Field5Community, errorForm6Field5Community] = useField(
+    "form6Field5Community"
+  );
+  const [form6Field5Health, errorForm6Field5Health] =
+    useField("form6Field5Health");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -106,11 +112,11 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -118,9 +124,9 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue(
@@ -128,9 +134,9 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -140,23 +146,49 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
           );
 
           // ADD THESE NEW FIELD MAPPINGS
-          // Map value education activities data if available
+          // Map value education activities data if availabl
+
           setFieldValue(
             "form6Field4Activities",
-            res?.valueEducation?.activities || []
+            res?.valueEducation?.supportingDocuments === null
+              ? []
+              : res?.valueEducation?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+          );
+
+          setFieldValue(
+            "form6Field5Community",
+            res?.sportsParticipation?.supportingDocuments === null
+              ? []
+              : res?.sportsParticipation?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+          );
+
+          setFieldValue(
+            "form6Field5Health",
+            res?.communityAndHealth?.supportingDocuments === null
+              ? []
+              : res?.communityAndHealth?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           // Map community activities data if available
-          setFieldValue(
-            "form6Field5Community",
-            res?.communityAndHealth?.communityActivities || []
-          );
+          // setFieldValue(
+          //   "form6Field5Community",
+          //   res?.communityAndHealth?.communityActivities || []
+          // );
 
           // Map health activities data if available
-          setFieldValue(
-            "form6Field5Health",
-            res?.communityAndHealth?.healthActivities || []
-          );
+          // setFieldValue(
+          //   "form6Field5Health",
+          //   res?.communityAndHealth?.healthActivities || []
+          // );
 
           // if you still want the raw docs array
           setFieldValue(
@@ -185,11 +217,11 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           // other‑details field
@@ -203,11 +235,11 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -216,11 +248,11 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
         } else {
           console.error("No data found");
@@ -229,7 +261,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -313,10 +345,13 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                 <LevelTableField
                   name="form6Field8sports"
                   value={values.form6Field8sports}
-
                   // CORRECTED: Match these keys to your data structure
-                  fieldKeys={["interCollegiate", "state", "regional", "national"]}
-
+                  fieldKeys={[
+                    "interCollegiate",
+                    "state",
+                    "regional",
+                    "national",
+                  ]}
                   // CORRECTED: These are the headers for the data columns
                   colLabels={[
                     "Level",
@@ -325,7 +360,6 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                     "Regional",
                     "National",
                   ]}
-
                   rowHeader="Number of students who participated"
                 />
               </Grid>
