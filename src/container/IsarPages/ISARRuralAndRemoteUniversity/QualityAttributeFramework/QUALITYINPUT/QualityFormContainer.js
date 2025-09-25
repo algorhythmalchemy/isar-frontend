@@ -2538,23 +2538,23 @@ export default function QualityFormContainer() {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           heiIntervention: {
-            selectedInterventionIds: stepValues?.form10Field11?.map(
+            selectedInterventionIds: stepValues?.form10Field16?.map(
               (item) => item?.optionId
             ),
-            supportingDocuments: stepValues?.form10Field11?.map(
+            supportingDocuments: stepValues?.form10Field16?.map(
               (item) => item?.documents
             ),
           },
           economicBenefits: {
-            selectedBenefitIds: stepValues?.form10Field11?.map(
+            selectedBenefitIds: stepValues?.form10Field12?.map(
               (item) => item?.optionId
             ),
-            supportingDocuments: stepValues?.form10Field11?.map(
+            supportingDocuments: stepValues?.form10Field12?.map(
               (item) => item?.documents
             ),
           },
           heiInterventionInfluence: stepValues?.form10Field10,
-          sustainableDevelopmentGoals: stepValues?.form10Field10,
+          sustainableDevelopmentGoals: stepValues?.form10Field14,
           supportingDocuments: stepValues?.form10Field10Doc,
         },
 
