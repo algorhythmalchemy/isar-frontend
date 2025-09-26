@@ -151,6 +151,7 @@ const initialState = {
     // Form 4 - Financial Resources & Management
     form4Financial1: "",
     form4Financial12: [{ year1: "", year2: "", year3: "" }],
+    form4Financial4221: [{ year1: "", year2: "", year3: "" }],
     form4Financial12Doc: [
       {
         purpose: "",
@@ -291,6 +292,8 @@ const initialState = {
     form8Student1: "",
     form8Student12: [{ year1: "", year2: "", year3: "" }],
     form8Student13: [{ year1: "", year2: "", year3: "" }],
+    form8Student14: [{ year1: "", year2: "", year3: "" }],
+    form8Student17: [{ year1: "", year2: "", year3: "" }],
     form8PhdStudents: [{ year1: "", year2: "", year3: "" }],
     form8Student1Doc: [
       {
