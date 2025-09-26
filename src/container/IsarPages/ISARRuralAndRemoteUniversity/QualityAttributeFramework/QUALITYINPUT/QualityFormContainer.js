@@ -2586,8 +2586,8 @@ export default function QualityFormContainer() {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedProgressionIds: Array.isArray(stepValues?.form10Field15)
-            ? stepValues.form10Field15.map((item) => item?.optionId)
+          selectedProgressionIds: Array.isArray(stepValues?.form10Field17)
+            ? stepValues.form10Field17.map((item) => item?.optionId)
             : [],
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails || null,
           supportingDocuments:
@@ -2621,6 +2621,7 @@ export default function QualityFormContainer() {
                 ],
         },
         newsletter: stepValues?.form10Field11 || null,
+        surveyfeedback: stepValues?.form10FB,
       };
 
       submitSustainabilityOutcomesForm10(form10Payload);

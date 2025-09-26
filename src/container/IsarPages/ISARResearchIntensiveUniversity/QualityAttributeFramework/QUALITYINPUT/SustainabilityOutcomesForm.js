@@ -45,6 +45,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+  const [form10Field14, errorForm10Field14] = useField("form10Field14"); // []
 
   const [form10FB, errorForm10FB] = useField("form10FB");
 
@@ -329,7 +330,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2.4 Does HEI have a sustainability centre or equivalent in the campu?"
+                    "10.1.2.4 Does HEI have a sustainability centre or equivalent in the campus?"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -511,8 +512,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"
-                  name="form10Field12"
-                  value={form10Field12.value}
+                  name="form10Field14"
+                  value={form10Field14.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[t("More than 5"), t("3–5"), t("1–2"), t("None")]}
                 />
