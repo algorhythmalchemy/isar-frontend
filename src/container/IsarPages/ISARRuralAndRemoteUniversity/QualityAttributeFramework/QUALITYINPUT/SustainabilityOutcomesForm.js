@@ -383,7 +383,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     t("Organic farming"),
                     t("Solar technician roles"),
                     t("Agriculture entrepreneur"),
-                    t("Any other specify"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
