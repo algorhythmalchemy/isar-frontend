@@ -1,35 +1,25 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getExtendedCurricularEngagements } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
-import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAffiliatedGeneral";
 import LevelTableFieldAffiliatedGeneral from "@/components/InputFields/LevelTableFieldAffiliatedGeneral";
 
 function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
@@ -192,14 +182,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form6Field12",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-            ? []
-            : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+          res?.communityAndHealth?.villageAdopted?.adopted
         );
       }
     } catch (err) {

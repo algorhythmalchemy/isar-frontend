@@ -461,6 +461,29 @@ const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form5ResultToDegreeDays: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
+    // form5Learning7Doc: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required("Please upload a file"),
+    //       previewUrl: Yup.string().required(),
+    //     })
+    //   )
+    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 6 Validations
   Yup.object().shape({
@@ -509,15 +532,15 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -581,6 +604,15 @@ const stepSchemas = [
       })
     ),
     form7Field5: Yup.array().min(1, "Please select at least one option.").of(
+      Yup.object().shape({
+        // optionId: Yup.number().required(),
+        // documents: Yup.object().shape({
+        //   fileId: Yup.string().nullable().required("please Upload Document"),
+        //   previewUrl: Yup.string().nullable(),
+        // }),
+      })
+    ),
+    form7Field6: Yup.array().min(1, "Please select at least one option.").of(
       Yup.object().shape({
         // optionId: Yup.number().required(),
         // documents: Yup.object().shape({
@@ -931,6 +963,21 @@ const stepSchemas = [
       )
       .min(1, "At least one financial year row is required"),
     form10Field7: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
+    form10Field8: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -1361,10 +1408,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1392,10 +1440,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1423,10 +1472,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1454,10 +1504,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1485,10 +1536,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1516,10 +1568,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1550,10 +1603,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1581,10 +1635,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1612,10 +1667,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1647,10 +1703,11 @@ const QAFSKU = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1740,6 +1797,10 @@ const QAFSKU = () => {
               // ),
             },
           ],
+          totalNsqf: stepValues?.form1Curriculum51,
+          totalRpl: stepValues?.form1Curriculum52,
+          totalNcvet: stepValues?.form1Curriculum53,
+          international: stepValues?.form1Curriculum54,
         },
         indianKnowledgeSystem: {
           id: "1.6",
@@ -1758,6 +1819,7 @@ const QAFSKU = () => {
           id: "1.7",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
+          moocCoursesCount: stepValues?.form1Curriculum72,
         },
         curriculumRevision: {
           id: "1.8",
@@ -1781,6 +1843,7 @@ const QAFSKU = () => {
           totalFacultyTeachingExperienceYears: Number(
             stepValues?.form2Faculty6
           ),
+          totalIndustryExp: stepValues?.form2Faculty7,
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
         facultyDevelopmentDto: {
@@ -1889,7 +1952,7 @@ const QAFSKU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure22 || 0,
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
@@ -1906,7 +1969,9 @@ const QAFSKU = () => {
         itInfrastructure: {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
+          studentComputerRatio: stepValues?.form3Infrastructure41,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
+          wififacility: stepValues?.form3Infrastructure43,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -1915,6 +1980,16 @@ const QAFSKU = () => {
             (item) => item?.optionId
           ),
           supportingDocuments: stepValues?.form3Infrastructure5?.map(
+            (item) => item?.documents
+          ),
+        },
+        innovationResources: {
+          id: "3.6",
+          availableResources: stepValues?.form3Infrastructures6?.map(
+            (item) => item?.optionId
+          ),
+          otherResourcesdetails: stepValues?.form3Infrastructures6Other,
+          supportingDocuments: stepValues?.form3Infrastructures6?.map(
             (item) => item?.documents
           ),
         },
@@ -2023,6 +2098,7 @@ const QAFSKU = () => {
           id: "5.7",
           teachingDays: stepValues?.form5TeachingDays[0],
           examToResultDays: stepValues?.form5ExamToResultDays[0],
+          resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
         },
       };
@@ -2093,12 +2169,13 @@ const QAFSKU = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments: stepValues?.form6Field12,
+            // ?.map(
+            //   (item) => item?.documents
+            // ),
+            adopted: stepValues?.form6Field12,
+            // ?.map((item) => item?.optionId).length >
+            // 0,
           },
         },
       };
@@ -2122,6 +2199,11 @@ const QAFSKU = () => {
               (item) => item?.optionId
             ),
           },
+          autonomousCollegesData: {
+            autonomousCount: stepValues?.form7Field3,
+            totalAffiliatedCount: stepValues?.form7Field4,
+            autonomousPercentage: 0,
+          },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -2135,8 +2217,17 @@ const QAFSKU = () => {
             (item) => item?.documents
           ),
         },
-        employeeWelfare: {
+        statutoryCompliance: {
           id: "7.4",
+          selectedDisclosureIds: stepValues?.form7Field6.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form7Field6.map(
+            (item) => item?.documents
+          ),
+        },
+        employeeWelfare: {
+          id: "7.5",
           selectedWelfareIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
@@ -2146,7 +2237,7 @@ const QAFSKU = () => {
           ),
         },
         effortsForEmployability: {
-          id: "7.5",
+          id: "7.6",
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
@@ -2156,7 +2247,7 @@ const QAFSKU = () => {
           ),
         },
         grievanceHandling: {
-          id: "7.6",
+          id: "7.7",
           selectedRedressalCellIds: stepValues?.form7Field9.map(
             (item) => item?.optionId
           ),
@@ -2166,11 +2257,11 @@ const QAFSKU = () => {
           ),
         },
         collaborations: {
-          id: "7.8",
+          id: "7.9",
           collaborationItems: stepValues?.form7Field11,
         },
         egovernance: {
-          id: "7.7",
+          id: "7.8",
           selectedEgovIds: stepValues?.form7Field10.map(
             (item) => item?.optionId
           ),
@@ -2260,6 +2351,7 @@ const QAFSKU = () => {
           training: {
             programsCount: stepValues?.form9External75[0],
             revenueGenerated: stepValues?.form9External77[0],
+            masterTrainer: stepValues?.form9External78,
           },
           supportingDocuments: stepValues?.form9External7Doc,
         },
@@ -2300,6 +2392,7 @@ const QAFSKU = () => {
           },
           collaborationActivities: {
             totalCommunityActivities: stepValues?.form10Field7[0],
+            totalCommunityEnagagement: stepValues?.form10Field8[0],
             collaborationActivitiesConducted:
               stepValues?.form10Field9?.[0] || 0,
           },
@@ -2333,6 +2426,7 @@ const QAFSKU = () => {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2400,21 +2494,34 @@ const QAFSKU = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_SK_UNIVERSITY_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
+      <Typography
+        variant="body1"
+        style={{
+          color: "red",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <b>Note:</b>
+        The form does not need to be completed in a single session. You may log
+        in at a later time to continue your submission as information becomes
+        available.
+      </Typography>
       <Formik
         initialValues={{
           ...valuesA,
           ...valuesB,
         }}
-        // validationSchema={stepSchemas[SKUniversitycurrentStep]}
+        validationSchema={stepSchemas[SKUniversitycurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

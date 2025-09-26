@@ -197,7 +197,6 @@ export default function InfrastructureForm({
         const essentials = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "ESSENTIAL")
           .map((item, idx) => {
-            // now `idx` is the index *within* the filtered list
             if (idx == 3 || idx == 4) {
               return {
                 number: item.details?.capacity,
@@ -206,7 +205,7 @@ export default function InfrastructureForm({
               };
             } else if (idx == 8) {
               return {
-                number: item.booleanValue?.isAvailable.toString(),
+                number: item.details?.capacity?.toString(),
                 details: item.booleanValue?.details,
                 supportingDocuments: item.supportingDocuments[0],
               };

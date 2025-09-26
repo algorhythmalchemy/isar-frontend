@@ -25,6 +25,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getSustainabilityOutcomes } from "../ISARLegalEducationUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import TextField from "@mui/material/TextField";
 
 const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -45,6 +46,8 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -127,6 +130,11 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form10FB",
+            res?.surveyfeedback ? res?.surveyfeedback : ""
+          );
         } else {
           console.error("No data found");
         }
@@ -150,7 +158,7 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("10.1 Community Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -162,7 +170,7 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -406,7 +414,7 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("10.3 Progressing towards Net Zero")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -417,7 +425,7 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -479,6 +487,30 @@ const SustainabilityOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Grid>
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback relate to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>

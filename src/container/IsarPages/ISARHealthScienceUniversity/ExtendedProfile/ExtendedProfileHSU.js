@@ -121,7 +121,7 @@ const ExtendedProfileHSU = () => {
     submitExtendedProfile(payload, InstId)
       .then((res) => {
         notify({
-          message: res?.message || `${t("Submitted Successfully")}`,
+          message: `${t("Basic Question Submitted Successfully")}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -142,7 +142,7 @@ const ExtendedProfileHSU = () => {
           },
         });
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   useEffect(() => {
@@ -233,7 +233,7 @@ const ExtendedProfileHSU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   const handleBack = () => {
@@ -276,6 +276,12 @@ const ExtendedProfileHSU = () => {
           noteItems={noteItems}
         /> */}
         <Typography variant="h6">Basic Questions</Typography>
+        <Typography variant="body1" style={{ color: "red" }}>
+          <b>Note:</b>
+          The form does not need to be completed in a single session. You may
+          log in at a later time to continue your submission as information
+          becomes available.
+        </Typography>
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
@@ -283,7 +289,7 @@ const ExtendedProfileHSU = () => {
               {t(
                 "Number of students on roll year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
@@ -291,7 +297,7 @@ const ExtendedProfileHSU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -355,7 +361,7 @@ const ExtendedProfileHSU = () => {
               {t(
                 "Number of full-time teachers on rolls year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
@@ -363,7 +369,7 @@ const ExtendedProfileHSU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -427,7 +433,7 @@ const ExtendedProfileHSU = () => {
               {t(
                 "Number of full-time teachers on rolls (without repeat count) during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
@@ -435,7 +441,7 @@ const ExtendedProfileHSU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -459,7 +465,7 @@ const ExtendedProfileHSU = () => {
                   // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
-                      formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                    formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
                       : ""
                   }
@@ -490,7 +496,7 @@ const ExtendedProfileHSU = () => {
               {t(
                 "Number of courses (without repeat count) across all the programmes during the last three years."
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section4?.map((item, index) => (
@@ -498,7 +504,7 @@ const ExtendedProfileHSU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -520,7 +526,7 @@ const ExtendedProfileHSU = () => {
                   // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
-                      formik.errors.numberOfCoursesWithoutRepeatCount
+                    formik.errors.numberOfCoursesWithoutRepeatCount
                       ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
                       : ""
                   }

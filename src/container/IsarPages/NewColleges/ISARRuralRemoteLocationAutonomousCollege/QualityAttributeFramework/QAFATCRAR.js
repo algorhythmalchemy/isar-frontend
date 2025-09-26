@@ -2078,6 +2078,17 @@ const QAFATCRAR = () => {
               (item) => item?.documents
             ),
           },
+           adoption: [
+              {
+                optionId: stepValues?.form6Field12,
+                // ?.map((item) =>
+                //   item?.optionId.toString()
+                // ),
+                // documents: stepValues?.form1Curriculum5?.map(
+                //   (item) => item?.documents
+                // ),
+              },
+            ],
           healthRelated: {
             healthRelatedOptionIds: stepValues?.form6Field11?.map(
               (item) => item?.optionId
@@ -2086,14 +2097,14 @@ const QAFATCRAR = () => {
               (item) => item?.documents
             ),
           },
-          villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
-          },
+          // villageAdopted: {
+          //   supportingDocuments: stepValues?.form6Field12?.map(
+          //     (item) => item?.documents
+          //   ),
+          //   adopted:
+          //     stepValues?.form6Field12?.map((item) => item?.optionId).length >
+          //     0,
+          // },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -2412,15 +2423,28 @@ const QAFATCRAR = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
+      <Typography
+        variant="body1"
+        style={{
+          color: "red",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <b>Note:</b>
+        The form does not need to be completed in a single session. You may log
+        in at a later time to continue your submission as information becomes
+        available.
+      </Typography>
       <Formik
         initialValues={{
           ...TECIntialValues,

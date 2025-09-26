@@ -22,7 +22,10 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import { useAuth } from "@/context/AuthContext";
 
-const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) => {
+const GovernanceAndAdministrationHSU = ({
+  setCountValue,
+  onFormLoadComplete,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -60,7 +63,6 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
   const [form7Field10, errorForm7Field10] = useField("form7Field10");
   const [form7Field11, errorForm7Field11] = useField("form7Field11");
 
-  const [form7Field13, errorForm7Field13] = useField("form7Field13");
   // const [form7Field11Doc, errorForm7Field11Doc] = useField("form7Field11Doc");
   const [form7Field12, errorForm7Field12] = useField("form7Field12");
 
@@ -96,19 +98,19 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
               documents: item,
             }))
           );
-          setFieldValue(
-            "form7Field3",
-            res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-          );
-          setFieldValue(
-            "form7Field4",
-            res?.effectiveLeadership?.autonomousCollegesData
-              ?.totalAffiliatedCount
-          );
-          setFieldValue(
-            "form7Field3",
-            res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-          );
+          // setFieldValue(
+          //   "form7Field3",
+          //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+          // );
+          // setFieldValue(
+          //   "form7Field4",
+          //   res?.effectiveLeadership?.autonomousCollegesData
+          //     ?.totalAffiliatedCount
+          // );
+          // setFieldValue(
+          //   "form7Field3",
+          //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+          // );
           setFieldValue(
             "form7Field5",
             res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
@@ -116,6 +118,32 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form7Field41",
+            res?.hospitalQualityAssurance?.AccreditationsCertifications?.value
+          );
+
+          setFieldValue(
+            "form7Field42",
+            res?.hospitalQualityAssurance?.infectionPrevention?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          setFieldValue(
+            "form7Field43",
+            res?.hospitalQualityAssurance?.hqac?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
           setFieldValue(
             "form7Field6",
             res?.statutoryCompliance?.supportingDocuments.map((item) => ({
@@ -186,7 +214,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -286,7 +314,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                   <Typography variant="h6">
                     {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  {/* <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -334,7 +362,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                   <Typography variant="h6">
                     {t("7.4 Hospital Quality Assurance")}
                   </Typography>
-                  <HelpTooltip title="Administrative Audit (AA) to be conducted by external experts only" />
+                  {/* <HelpTooltip title="Administrative Audit (AA) to be conducted by external experts only" /> */}
                 </Box>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
@@ -347,9 +375,9 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                       <RadioGroup
                         row
                         name="form6Field12"
-                        value={form7Field13.value || ""}
+                        value={form7Field41.value || ""}
                         onChange={(e) =>
-                          setFieldValue("form7Field13", e.target.value)
+                          setFieldValue("form7Field41", e.target.value)
                         }
                       >
                         <FormControlLabel
@@ -518,7 +546,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                   <Typography variant="h6">
                     {t("7.7 Efforts for Employability")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -529,7 +557,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <MultiSelectCheckboxField
                   name="form7Field8"
@@ -566,7 +594,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                   <Typography variant="h6">
                     {t("7.8 Grievance Handling")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -577,7 +605,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -595,7 +623,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    "Specify if, there is any other Cell ",
+                    "Specify if, there is any other Cell",
                   ]}
                 />
               </Grid>
@@ -614,7 +642,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">{t("7.9 e-Governance")}</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of e-governance implementation may be asked during verification" />
+                  {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of e-governance implementation may be asked during verification" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -709,13 +737,13 @@ const GovernanceAndAdministrationHSU = ({ setCountValue, onFormLoadComplete }) =
                     "Percentage of full-time teachers retained during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field12.name}
                     value={form7Field12.value}
                     label={t("Please Enter Number")}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
             </Grid>
           </CardContent>

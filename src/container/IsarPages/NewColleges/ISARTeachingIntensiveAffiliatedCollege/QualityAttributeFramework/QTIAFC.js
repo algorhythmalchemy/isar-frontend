@@ -1719,7 +1719,6 @@ const QTIAFC = () => {
             supportingDocuments: [],
             adopted: stepValues?.form6Field12 === "Yes",
           },
-
         },
       };
       submitExtendedCurricularForm6(form6PayLoad, 6);
@@ -1918,7 +1917,7 @@ const QTIAFC = () => {
             (item) => item?.documents
           ),
         },
-        surveyfeedback: stepValues?.form10FB
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload, 10);
     }
@@ -1986,15 +1985,28 @@ const QTIAFC = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_TIAF_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
+      <Typography
+        variant="body1"
+        style={{
+          color: "red",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <b>Note:</b>
+        The form does not need to be completed in a single session. You may log
+        in at a later time to continue your submission as information becomes
+        available.
+      </Typography>
       <Formik
         initialValues={{
           ...TECIntialValues,

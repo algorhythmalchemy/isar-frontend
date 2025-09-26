@@ -129,6 +129,10 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
               documents: item,
             }))
           );
+          setFieldValue(
+            "form10FB",
+            res?.surveyfeedback ? res?.surveyfeedback : ""
+          );
         } else {
           console.error("No data found");
         }
@@ -136,7 +140,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -152,7 +156,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("10.1 Community Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -164,7 +168,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -182,12 +186,12 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form10Field1.name}
                     value={form10Field1.value}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
 
               {/* 10.1.1.1 */}
@@ -408,7 +412,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("10.3 Progressing towards Net Zero")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -419,7 +423,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

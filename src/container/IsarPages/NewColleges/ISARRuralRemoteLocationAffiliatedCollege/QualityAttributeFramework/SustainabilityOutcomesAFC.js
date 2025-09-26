@@ -149,16 +149,17 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
           setFieldValue(
             "form10Field15",
-            res?.economicBenefitRuralAndRemote?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            res?.economicBenefitRuralAndRemote?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
 
           setFieldValue("form10Field16", res?.HeiPublish?.newsLetter || "");
           // Set feedback field
           setFieldValue("form10FB", res?.feedBack?.text || "");
-
         } else {
           console.error("No data found");
         }
@@ -166,7 +167,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -449,7 +450,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 t("organic farming"),
                 t("solar technician roles"),
                 t("agriculture entrepreneur"),
-                t("Any other specify"),
+                t("Any other, please specify"),
               ]}
             />
             {/* </CardContent>
@@ -591,7 +592,9 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by")}
+                {t(
+                  "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
+                )}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>

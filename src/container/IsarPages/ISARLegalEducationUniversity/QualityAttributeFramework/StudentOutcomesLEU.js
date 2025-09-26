@@ -47,12 +47,19 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const [form8law1, errorForm8law1] = useField("form8law1");
   const [form8law2, errorForm8law2] = useField("form8law2");
   const [form8lawDoc, errorForm8lawDoc] = useField("form8lawDoc");
+  // Section 8.3 - Corrected Name
+  const [form8Student31Data, errorForm8Student31Data] =
+    useField("form8Student31Data");
 
-  // Section 8.4 awards/prizes
-  const [form8Student3, errorForm8Student3] = useField("form8Student3");
-  const [form8Student31, errorForm8Student31] = useField("form8Student31");
-  const [form8Student3Doc, errorForm8Student3Doc] =
-    useField("form8Student3Doc");
+  // Section 8.4 awards/prizes - Corrected Names
+  const [form8Student41, errorForm8Student41] = useField("form8Student41");
+  const [form8Student42, errorForm8Student42] = useField("form8Student42");
+
+  // // Section 8.4 awards/prizes
+  // const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  // const [form8Student31, errorForm8Student31] = useField("form8Student31");
+  // const [form8Student3Doc, errorForm8Student3Doc] =
+  //   useField("form8Student3Doc");
 
   // Final database section
   const [form8Student4Doc, errorForm8Student4Doc] =
@@ -131,42 +138,59 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
+          // Add this for section 8.3
           setFieldValue(
-            "form8Student3",
-            ...res?.awardsAndRecognitions?.academicAwardsCount
+            "form8Student31Data",
+            res?.independentLawPractitioner?.enrolledWithBarCouncil != null
+              ? [res?.independentLawPractitioner?.enrolledWithBarCouncil]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          // Correct these for section 8.4
+          setFieldValue(
+            "form8Student41", // Corrected name
+            res?.awardsAndRecognitions?.academicAwardsCount
           );
           setFieldValue(
-            "form8Student31",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+            "form8Student42", // Corrected name
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
           );
-          setFieldValue(
-            "form8Student3Doc",
-            res?.awardsAndRecognitions?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.3",
-                previewUrl: "",
-              },
-            ]
-          );
-          setFieldValue(
-            "form8Student4Doc",
-            res?.learningExperienceSurvey?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.4",
-                previewUrl: "",
-              },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
-            ]
-          );
+          // setFieldValue(
+          //   "form8Student3",
+          //   ...res?.awardsAndRecognitions?.academicAwardsCount
+          // );
+          // setFieldValue(
+          //   "form8Student31",
+          //   ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          // );
+          // setFieldValue(
+          //   "form8Student3Doc",
+          //   res?.awardsAndRecognitions?.supportingDocuments || [
+          //     {
+          //       purpose: "",
+          //       fileId: "",
+          //       questionId: "8.3",
+          //       previewUrl: "",
+          //     },
+          //   ]
+          // );
+          // setFieldValue(
+          //   "form8Student4Doc",
+          //   res?.learningExperienceSurvey?.supportingDocuments || [
+          //     {
+          //       purpose: "",
+          //       fileId: "",
+          //       questionId: "8.4",
+          //       previewUrl: "",
+          //     },
+          //     // {
+          //     //   purpose: "",
+          //     //   fileId: "",
+          //     //   questionId: "8.5",
+          //     //   previewUrl: "",
+          //     // },
+          //   ]
+          // );
         } else {
           console.error("No data found");
         }
@@ -187,7 +211,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -198,12 +222,12 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
               {/* <AutoFieldText
@@ -214,7 +238,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -229,7 +253,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -308,7 +332,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("8.2 Graduate Progression")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -320,7 +344,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+                  "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                 )}
               </Typography>
               {/* <AutoFieldText
@@ -331,7 +355,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -349,7 +373,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -449,8 +473,8 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <FinancialYearField
-                  name={form8law2.name}
-                  value={form8law2.value}
+                  name={form8Student31Data.name}
+                  value={form8Student31Data.value}
                   option={[
                     "Number of graduated students enrolled with State Bar Council",
                   ]}
@@ -516,7 +540,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                   "8.4 Awards/Prizes/Recognitions in curricular and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>
@@ -529,8 +553,8 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    name={form8Student3.name}
-                    value={form8Student3.value}
+                    name={form8Student41.name}
+                    value={form8Student41.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -545,8 +569,8 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    name={form8Student31.name}
-                    value={form8Student31.value}
+                    name={form8Student42.name}
+                    value={form8Student42.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

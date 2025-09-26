@@ -1,29 +1,23 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 
 import { getResearchInnovationOutcomes } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -47,11 +41,10 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
     "form9External9_1_3_1"
   );
   const [form9External21, errorForm9External21] = useField("form9External21");
-  const [form9External9_2_3, errorForm9External9_2_3] = useField(
-    "form9External9_2_3 "
-  );
+  const [form9External9_2_3, errorForm9External9_2_3] =
+    useField("form9External9_2_3");
   const [form9External9_2_3_1, errorForm9External9_2_3_1] = useField(
-    "form9External9_2_3_1 "
+    "form9External9_2_3_1"
   );
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
@@ -130,6 +123,12 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue("form9External12", [
           res?.externalResearchGrants?.projectsCount,
         ]);
+        setFieldValue("form9External9_1_3", [
+          res?.externalResearchGrants?.projectsExternallyCount,
+        ]);
+        setFieldValue("form9External9_1_3_1", [
+          res?.externalResearchGrants?.projectsExternallyMultidisciplinary,
+        ]);
 
         setFieldValue("form9External14", [
           res?.externalResearchGrants?.grantsReceived,
@@ -151,6 +150,14 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form9External21",
           res?.researchPublications?.bookAndChapterCount
         );
+        setFieldValue(
+          "form9External9_2_3",
+          res?.researchPublications?.teacherPeerReviewed
+        );
+        setFieldValue(
+          "form9External9_2_3_1",
+          res?.researchPublications?.totalTeacherPeerReviewed
+        );
 
         setFieldValue(
           "form9External2Doc",
@@ -168,6 +175,10 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setFieldValue(
           "form9External41",
           res?.phdsAwarded?.recognizedGuidesCount
+        );
+        setFieldValue(
+          "form9External9_4_3",
+          res?.phdsAwarded?.phdsAwardedCountLast3Year
         );
 
         setFieldValue(
@@ -214,6 +225,10 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue("form9External71", [
           res?.consultancyAndTraining?.consultancy?.projectsCount,
+        ]);
+
+        setFieldValue("form9External9_7_1_3", [
+          res?.consultancyAndTraining?.consultancy?.projectsConsultancyCount,
         ]);
 
         setFieldValue("form9External73", [

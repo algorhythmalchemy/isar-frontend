@@ -222,6 +222,11 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             res?.itInfrastructure?.desktopsLaptopsForStudentsCount
           );
           setFieldValue(
+            "form3Infrastructure12",
+            res?.learningResources?.upgradedLibraryAvailable ?? null
+          );
+
+          setFieldValue(
             "form3Infrastructure11Doc",
             res?.itInfrastructure?.supportingDocuments || [
               {
@@ -239,7 +244,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -307,7 +312,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                  "string" && (
+                    "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -365,10 +370,14 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             </FormControl> */}
 
             <Typography>
-              {t("3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)")}
+              {t(
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              )}
             </Typography>
             <Typography>
-              {t("3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)")}
+              {t(
+                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}

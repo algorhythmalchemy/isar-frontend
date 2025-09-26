@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Table,
   TableBody,
@@ -11,8 +11,9 @@ import {
   Typography,
   Box,
 } from "@mui/material";
+import { useFormikContext } from "formik";
 
-const HospitalDataTable = () => {
+const HospitalDataTable = ({ name, value }) => {
   const tableRows = [
     { type: "standard", label: "O.P.D. attendance" },
     { type: "standard", label: "Casualty attendance" },
@@ -39,8 +40,8 @@ const HospitalDataTable = () => {
     { type: "subheading_input", label: "Angiography" },
   ];
 
-  // Initialize form data state
-  const [formData, setFormData] = useState(() => {
+  // Helper function to generate the initial empty state structure
+  const getInitialData = () => {
     const initialData = {};
     tableRows.forEach((row) => {
       if (row.type === "standard") {
@@ -54,27 +55,40 @@ const HospitalDataTable = () => {
       }
     });
     return initialData;
-  });
-
-  // Handlers for updating state on input changes
-  const handleStandardChange = (label, year, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [label]: { ...prev[label], [year]: value },
-    }));
   };
 
-  const handleSubheadingChange = (label, year, type, value) => {
-    setFormData((prev) => ({
-      ...prev,
+  const { setFieldValue } = useFormikContext();
+
+  // The component's data is now the `value` prop.
+  // We ensure it's not null/undefined by providing a default structure.
+  const formData =
+    value && Object.keys(value).length > 0 ? value : getInitialData();
+
+  // Handlers for updating state on input changes
+  const handleStandardChange = (label, year, inputValue) => {
+    // Create a new object with the updated value
+    const updatedData = {
+      ...formData,
+      [label]: { ...formData[label], [year]: inputValue },
+    };
+    // Update the parent Formik state using setFieldValue
+    setFieldValue(name, updatedData);
+  };
+
+  const handleSubheadingChange = (label, year, type, inputValue) => {
+    // Create a deep copy to update nested properties correctly
+    const updatedData = {
+      ...formData,
       [label]: {
-        ...prev[label],
+        ...formData[label],
         [year]: {
-          ...prev[label][year],
-          [type]: value,
+          ...formData[label][year],
+          [type]: inputValue,
         },
       },
-    }));
+    };
+    // Update the parent Formik state
+    setFieldValue(name, updatedData);
   };
 
   // Reusable Double Input Cell for subheading_input rows
@@ -244,16 +258,6 @@ const HospitalDataTable = () => {
           </TableBody>
         </Table>
       </TableContainer>
-
-      {/* Display JSON below the table */}
-      {/* <Box mt={2} p={2} component={Paper}>
-        <Typography variant="h6" gutterBottom>
-          HospitalDataTable (JSON):
-        </Typography>
-        <pre style={{ whiteSpace: "pre-wrap", wordWrap: "break-word" }}>
-          {JSON.stringify(formData, null, 2)}
-        </pre>
-      </Box> */}
     </>
   );
 };

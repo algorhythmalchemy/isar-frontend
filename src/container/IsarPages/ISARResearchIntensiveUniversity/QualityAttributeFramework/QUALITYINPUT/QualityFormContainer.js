@@ -768,72 +768,72 @@ const stepSchemas = [
   }),
   // Form 8 Validations
   Yup.object().shape({
-    form8Student12: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student13: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student21: Yup.array()
-      .of(
-        Yup.object().shape({
-          higherEducation: Yup.number()
-            .typeError("higherEducation must be a number")
-            .required("higherEducation is required"),
-          placed: Yup.number()
-            .typeError("placed must be a number")
-            .required("placed is required"),
-          entrepreneur: Yup.number()
-            .typeError("entrepreneur must be a number")
-            .required("entrepreneur is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student23: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Year‑1  must be a number")
-            .required("Year‑1 is required"),
-          year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
-          year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑1 is required"),
-        })
-      )
-      .min(1, "At least one financial year row is required"),
-    form8Student3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form8Student31: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form8Student12: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student13: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1 must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑3 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student21: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       higherEducation: Yup.number()
+    //         .typeError("higherEducation must be a number")
+    //         .required("higherEducation is required"),
+    //       placed: Yup.number()
+    //         .typeError("placed must be a number")
+    //         .required("placed is required"),
+    //       entrepreneur: Yup.number()
+    //         .typeError("entrepreneur must be a number")
+    //         .required("entrepreneur is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student23: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       year1: Yup.number()
+    //         .typeError("Year‑1  must be a number")
+    //         .required("Year‑1 is required"),
+    //       year2: Yup.number()
+    //         .typeError("Year‑2 must be a number")
+    //         .required("Year‑2 is required"),
+    //       year3: Yup.number()
+    //         .typeError("Year‑3 must be a number")
+    //         .required("Year‑1 is required"),
+    //     })
+    //   )
+    //   .min(1, "At least one financial year row is required"),
+    // form8Student3: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form8Student31: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     // form8Student1Doc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -2020,8 +2020,8 @@ export default function QualityFormContainer() {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -2435,8 +2435,8 @@ export default function QualityFormContainer() {
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
-          studentsAdmittedForResearchFocusProg: stepValues?.form8Student15[0],
-          sanctionedSeats: stepValues?.form8Student13[0],
+          studentsAdmittedForResearchFocusProg: stepValues?.form8Student15?.[0],
+          sanctionedSeats: stepValues?.form8Student13?.[0],
           sanctionedSeatsPhdStudents: stepValues?.form8PhdStudents[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
@@ -2583,6 +2583,7 @@ export default function QualityFormContainer() {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }

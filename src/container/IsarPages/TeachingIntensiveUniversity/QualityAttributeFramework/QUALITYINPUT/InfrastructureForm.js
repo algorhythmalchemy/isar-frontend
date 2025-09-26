@@ -45,7 +45,12 @@ const table1 = [
 
 const table2 = [
   { id: 11, label: "Language lab", maxDigits: 2 },
-  { id: 12, label: "Auditoriums", maxDigits: 1, detailsHint: "Total area (in sq. m):" },
+  {
+    id: 12,
+    label: "Auditoriums",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
   { id: 13, label: "Gymnasium", maxDigits: 1 },
   {
     id: 14,
@@ -122,6 +127,9 @@ export default function InfrastructureForm({
   );
   const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
     "form3Infrastructure21"
+  );
+  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
+    "form3Infrastructure22"
   );
   const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
     "form3Infrastructure2Doc"
@@ -250,6 +258,9 @@ export default function InfrastructureForm({
         );
         setFieldValue("form3Infrastructure21", [
           res?.learningResources?.totalExpenditureExcludingSalary,
+        ]);
+        setFieldValue("form3Infrastructure22", [
+          res?.learningResources?.totalExpenditureExcludingSalaryLast3Yr,
         ]);
         setFieldValue(
           "form3Infrastructure2Doc",
@@ -388,7 +399,7 @@ export default function InfrastructureForm({
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                  "string" && (
+                    "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary")}
                     </Typography>
@@ -481,8 +492,8 @@ export default function InfrastructureForm({
               )}
             </Typography>
             <FinancialYearField
-              name={form3Infrastructure21.name}
-              value={form3Infrastructure21.value}
+              name={form3Infrastructure22.name}
+              value={form3Infrastructure22.value}
               option={[
                 "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
@@ -670,7 +681,7 @@ export default function InfrastructureForm({
                   component="fieldset"
                   error={Boolean(
                     errorForm3Infrastructure42.touched &&
-                    errorForm3Infrastructure42.error
+                      errorForm3Infrastructure42.error
                   )}
                 >
                   <InputTextField

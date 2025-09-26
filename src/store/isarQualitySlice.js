@@ -151,6 +151,7 @@ const initialState = {
     // Form 4 - Financial Resources & Management
     form4Financial1: "",
     form4Financial12: [{ year1: "", year2: "", year3: "" }],
+    form4Financial4221: [{ year1: "", year2: "", year3: "" }],
     form4Financial12Doc: [
       {
         purpose: "",
@@ -172,6 +173,9 @@ const initialState = {
       },
     ],
     form4Financial2: "",
+    form4Financial4_2_2_1: [{ year1: "", year2: "", year3: "" }],
+    form4Financial4_2_3_1: [{ year1: "", year2: "", year3: "" }],
+
     form4Financial22: [{ year1: "", year2: "", year3: "" }],
     form4Financial21Doc: [
       {
@@ -288,6 +292,9 @@ const initialState = {
     form8Student1: "",
     form8Student12: [{ year1: "", year2: "", year3: "" }],
     form8Student13: [{ year1: "", year2: "", year3: "" }],
+    form8Student14: [{ year1: "", year2: "", year3: "" }],
+    form8Student17: [{ year1: "", year2: "", year3: "" }],
+    form8PhdStudents: [{ year1: "", year2: "", year3: "" }],
     form8Student1Doc: [
       {
         purpose: "",
@@ -314,6 +321,7 @@ const initialState = {
       },
     ],
     form8Student3: "",
+    form8Student83: "",
     form8Student31: "",
     form8Student3Doc: [
       {
@@ -377,6 +385,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form9External15: [{ year1: "", year2: "", year3: "" }],
     form9External5: "",
     form9External51: "",
     form9External5Doc: [
@@ -443,10 +452,14 @@ const initialState = {
     ],
     form10Field11: [],
     form10Field12: [],
+    form10Field10_1_3: [],
+    form10Field10_1_4: [],
+    form10Field10_1_5: [],
     form10OtherMeasureDetails: "",
     // form10OtherMeasureFile: null,
     // form10OtherMeasureOption: [],
     form10Field13: [],
+    form10Field14: [],
     form10FB: "",
 
     // Form 11 - Uniqueness & Impact - Institutional Uniqueness

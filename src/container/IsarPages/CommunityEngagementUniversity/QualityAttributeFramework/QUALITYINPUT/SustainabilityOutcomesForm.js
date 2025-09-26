@@ -1,30 +1,23 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getSustainabilityOutcomes } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FormHelperText from "@mui/material/FormHelperText";
@@ -60,7 +53,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form10Field10_1_6, errorForm10Field10_1_6] =
     useField("form10Field10_1_6");
 
-     const [form10FB, errorForm10FB] = useField("form10FB");
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -106,28 +99,47 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           res?.communityActivities?.nssNccActivities?.studentsParticipated,
         ]);
 
-        setFieldValue("form10Field10_1_3", [
-          res?.communityActivities?.communityHEI?.environmentalQuality.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          })),
-        ]);
-        setFieldValue("form10Field10_1_4", [
-          res?.communityActivities?.communityHEI?.greenlLivelihood.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          })),
-        ]);
-        setFieldValue("form10Field10_1_5", [
-          res?.communityActivities?.communityHEI?.economicBenefits.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          })),
-        ]);
+        setFieldValue(
+          "form10Field10_1_3",
+          res?.communityActivities?.communityHEI?.environmentalQuality?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form10Field10_1_4",
+          res?.communityActivities?.communityHEI?.greenlLivelihood?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form10Field10_1_4Details",
+          res?.communityActivities?.communityHEI?.greenlLivelihood
+            ?.otherMeasureDetails
+        );
+        setFieldValue(
+          "form10Field10_1_5",
+          res?.communityActivities?.communityHEI?.economicBenefits?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form10Field10_1_5Details",
+          res?.communityActivities?.communityHEI?.economicBenefits
+            ?.otherMeasureDetails
+        );
+
         setFieldValue("form10Field10_1_6", [
           res?.communityActivities?.communityHEI?.sustainabilityPlanning,
         ]);
-
 
         setFieldValue("form10Field7", [
           res?.communityActivities?.collaborationActivities
@@ -166,6 +178,10 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form10OtherMeasureDetails",
           res?.netZeroProgression?.otherMeasureDetails
         );
+        setFieldValue(
+          "form10Field10_4_2",
+          res?.greenAudits?.modelsByHEIDemonstrated
+        );
 
         setFieldValue(
           "form10Field13",
@@ -175,11 +191,10 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           }))
         );
 
-      setFieldValue(
+        setFieldValue(
           "form10FB",
           res?.surveyfeedback ? res?.surveyfeedback : ""
         );
-
       }
     } catch (err) {
       console.error(err);
@@ -370,11 +385,12 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     QuestionId="10.1.4"
                     name="form10Field10_1_4"
                     value={form10Field10_1_4.value}
+                    otherDetailsName={"form10Field10_1_4Details"}
                     options={[
                       t("organic farming"),
                       t("solar technician roles "),
                       t("agriculture entrepreneur"),
-                      t("Any other specify"),
+                      t("Any other, please specify"),
                     ]}
                   />
                 </Grid>
@@ -388,10 +404,11 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     QuestionId="10.1.5"
                     name="form10Field10_1_5"
                     value={form10Field10_1_5.value}
+                    otherDetailsName={"form10Field10_1_5Details"}
                     options={[
                       t("reduced energy bills "),
                       t("increased income from eco-friendly enterprises"),
-                      t("Any other specify"),
+                      t("Any other, please specify"),
                     ]}
                   />
                 </Grid>
@@ -404,7 +421,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   component="fieldset"
                   error={Boolean(
                     errorForm10Field10_1_6.touched &&
-                    errorForm10Field10_1_6.error
+                      errorForm10Field10_1_6.error
                   )}
                 >
                   <YesNoField
@@ -655,25 +672,31 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   label={"Please Enter Number"}
                 />
               </FormControl>
-
-             <CardContent>
-                        <Typography variant="h6" mb={2}>
-                          {t("Please provide if any specific feedback relate to survey ")}
-                        </Typography>
-            
-                        <TextField
-                          {...form10FB} // gives name, value, onChange, onBlur
-                          // label="Feedback"
-                          placeholder="Please enter your feedback..."
-                          multiline
-                          rows={7}
-                          fullWidth
-                          error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
-                          helperText={errorForm10FB.touched && errorForm10FB.error}
-                        />
-                      </CardContent>
-
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+      {/* Feedback */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback relate to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>

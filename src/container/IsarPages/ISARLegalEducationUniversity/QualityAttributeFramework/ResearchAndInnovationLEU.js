@@ -137,9 +137,12 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
               { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
             ]
           );
-          setFieldValue("form9External3", [
-            res?.researchQuality?.highIndex || "0",
-          ]);
+
+          setFieldValue(
+            "form9External3",
+            res?.researchQuality?.highIndex || "0"
+          );
+
           setFieldValue("form9External31", res?.researchQuality?.citationIndex);
           setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
           setFieldValue(
@@ -209,7 +212,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -225,7 +228,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.1 External Research Grants")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -237,7 +240,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -368,7 +371,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.2 Research Publications")}
                 </Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -706,7 +709,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.5 Research Fellowships")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -717,7 +720,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -846,7 +849,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.6 Facilitating Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) of e-copies of IPR course details, LLM dissertations, program reports, copies of patent etc will be asked by the PDV during evaluation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) of e-copies of IPR course details, LLM dissertations, program reports, copies of patent etc will be asked by the PDV during evaluation" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -957,7 +960,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.7 Consultancy and Training")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -969,7 +972,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

@@ -611,7 +611,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

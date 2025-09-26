@@ -185,7 +185,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -224,7 +224,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -238,7 +238,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -252,12 +252,12 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "Teachers with doctoral degree and similar qualifications"
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with Ph.D./ LL.D/ NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with Ph.D./ LL.D/ NET/SET during the last three years"
                   )}
                 </Typography>
 
@@ -361,11 +361,11 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {t("Average Experience")}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -483,7 +483,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("2.3 Faculty Development")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -494,7 +494,7 @@ const FacultyResourcesLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

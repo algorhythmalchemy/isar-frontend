@@ -96,29 +96,29 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
           setFieldValue(
             "form6Field2",
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
           setFieldValue(
             "form6Field3",
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
           setFieldValue(
@@ -148,11 +148,11 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
           // other‑details field
           setFieldValue(
@@ -164,11 +164,11 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
           setFieldValue(
             "form6Field12",
@@ -176,11 +176,23 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+          );
+          setFieldValue(
+            "form6Field13",
+            res?.communityAndHealth?.teachinghospital?.supportingDocuments ===
+              null
+              ? []
+              : res?.communityAndHealth?.teachinghospital?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
         } else {
           console.error("No data found");
@@ -189,7 +201,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -271,11 +283,11 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Attendance certificates of selected student's and faculty members may be sought during verification"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -310,11 +322,11 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("6.4 Value Education")}</Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Attendance of student's participation may be sought during verificatio"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid>
@@ -441,11 +453,11 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                   )}
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -454,13 +466,15 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Box> */}
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
+
                 {/* <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
@@ -471,7 +485,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
@@ -480,9 +494,9 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
                     "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
+                    "State (2024-25)",
+                    "Regional (2023-2024)",
+                    "National (2022-2023)",
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
@@ -569,7 +583,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("6.6 Community Focused Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -581,7 +595,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

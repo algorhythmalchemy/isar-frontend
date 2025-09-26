@@ -25,6 +25,10 @@ import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 
 const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -138,6 +142,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.university,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -180,17 +185,21 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                 )
           );
 
+          // setFieldValue(
+          //   "form6Field12",
+          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+          //     null
+          //     ? []
+          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+          //         (item) => ({
+          //           optionId: item?.optionId,
+          //           documents: item,
+          //         })
+          //       )
+          // );
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+            res?.communityAndHealth?.adoption[0]?.optionId?.toString() || "0"
           );
         } else {
           console.error("No data found");
@@ -509,7 +518,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -520,6 +529,22 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
+                /> */}
+
+                <LevelTableFieldAutonomousGeneral
+                  name="form6Field8"
+                  value={form6Field8.value}
+                  // CORRECTED: Match these keys to your data structure
+                  fieldKeys={["university", "state", "regional", "national"]}
+                  // CORRECTED: These are the headers for the data columns
+                  colLabels={[
+                    "Level",
+                    "University",
+                    "State",
+                    "Regional",
+                    "National",
+                  ]}
+                  rowHeader="Number of students who participated"
                 />
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
@@ -663,7 +688,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   QuestionId="6.6.2"
                 />
               </Grid>
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.6.3
                 </Typography>
@@ -673,6 +698,33 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   options={[t("Adoption of villages (such as UBA)")]}
                   QuestionId="6.6.3"
                 />
+              </Grid> */}
+              <Grid size={{ xs: 12 }}>
+                <FormControl component="fieldset">
+                  <Typography variant="body1" gutterBottom>
+                    6.6.3 {t("Adoption of villages (such as UBA)")}
+                  </Typography>
+                  <RadioGroup
+                    row
+                    aria-label="form6Field12"
+                    name="form6Field12"
+                    value={form6Field12.value}
+                    onChange={(event) => {
+                      setFieldValue("form6Field12", event.target.value);
+                    }}
+                  >
+                    <FormControlLabel
+                      value="yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="no"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>

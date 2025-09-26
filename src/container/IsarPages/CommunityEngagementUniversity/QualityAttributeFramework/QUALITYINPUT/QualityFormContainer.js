@@ -71,7 +71,9 @@ const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
 const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
-    form1CurriculumRadioButton1: Yup.boolean().required("Please select Yes or No"),
+    form1CurriculumRadioButton1: Yup.boolean().required(
+      "Please select Yes or No"
+    ),
     // form1Curriculum1Doc: Yup.object().shape({
     //   purpose: Yup.string().when("form1Curriculum1", {
     //     is: true,
@@ -600,15 +602,15 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -1533,10 +1535,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1564,10 +1567,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1595,10 +1599,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1626,10 +1631,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1657,10 +1663,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1688,10 +1695,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1722,10 +1730,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1753,10 +1762,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1784,10 +1794,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1819,10 +1830,11 @@ export default function QualityFormContainer() {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1877,7 +1889,6 @@ export default function QualityFormContainer() {
           isObeAligned: stepValues?.form1CurriculumRadioButton1,
           courses: stepValues?.form1CurriculumRadioButton2,
           projects: stepValues?.form1CurriculumRadioButton3,
-
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1982,7 +1993,6 @@ export default function QualityFormContainer() {
         facultyDevelopmentTrainingFDPsISRce: {
           id: "2.3.3.1",
           facultyFDPsISRce: Number(stepValues?.form2Faculty2_3_3_1),
-
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -2150,7 +2160,6 @@ export default function QualityFormContainer() {
             data: stepValues?.form4Financial4_1_2_2_2[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
           },
-
         },
         revenueData: {
           revenueIncome: {
@@ -2325,12 +2334,7 @@ export default function QualityFormContainer() {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            adopted: stepValues?.form6Field12,
           },
         },
       };
@@ -2561,15 +2565,35 @@ export default function QualityFormContainer() {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           communityHEI: {
-            environmentalQuality: stepValues?.form10Field10_1_3?.map(
-              (item) => item?.optionId
-            ),
-            greenlLivelihood: stepValues?.form10Field10_1_4?.map(
-              (item) => item?.optionId
-            ),
-            economicBenefits: stepValues?.form10Field10_1_5?.map(
-              (item) => item?.optionId
-            ),
+            environmentalQuality: {
+              id: "10.1.3",
+              selectedMeasureIds: stepValues?.form10Field10_1_3?.map(
+                (item) => item?.optionId
+              ),
+              supportingDocuments: stepValues?.form10Field10_1_3?.map(
+                (item) => item?.documents
+              ),
+            },
+            greenlLivelihood: {
+              id: "10.1.4",
+              selectedMeasureIds: stepValues?.form10Field10_1_4?.map(
+                (item) => item?.optionId
+              ),
+              supportingDocuments: stepValues?.form10Field10_1_4?.map(
+                (item) => item?.documents
+              ),
+              otherMeasureDetails: stepValues?.form10Field10_1_4Details,
+            },
+            economicBenefits: {
+              id: "10.1.5",
+              selectedMeasureIds: stepValues?.form10Field10_1_5?.map(
+                (item) => item?.optionId
+              ),
+              supportingDocuments: stepValues?.form10Field10_1_5?.map(
+                (item) => item?.documents
+              ),
+              otherMeasureDetails: stepValues?.form10Field10_1_5Details,
+            },
             sustainabilityPlanning: stepValues?.form10Field10_1_6,
           },
           supportingDocuments: stepValues?.form10Field10Doc,
@@ -2604,6 +2628,7 @@ export default function QualityFormContainer() {
           ),
           modelsByHEIDemonstrated: stepValues?.form10Field10_4_2,
         },
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2690,6 +2715,7 @@ export default function QualityFormContainer() {
         return (
           <>
             <Form>
+              {/* {JSON.stringify(errors)} */}
               {sectionGroups.map((group, gi) => (
                 <Box key={gi} mb={4} mt={2}>
                   {/* Group header */}
