@@ -2095,6 +2095,11 @@ const QAFATCRI = () => {
               (item) => item?.documents
             ),
           },
+          adoption: [
+            {
+              optionId: stepValues?.form6Field12,
+            },
+          ],
           healthRelated: {
             healthRelatedOptionIds: stepValues?.form6Field11?.map(
               (item) => item?.optionId
@@ -2103,14 +2108,14 @@ const QAFATCRI = () => {
               (item) => item?.documents
             ),
           },
-          villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
-          },
+          // villageAdopted: {
+          //   supportingDocuments: stepValues?.form6Field12?.map(
+          //     (item) => item?.documents
+          //   ),
+          //   adopted:
+          //     stepValues?.form6Field12?.map((item) => item?.optionId).length >
+          //     0,
+          // },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
