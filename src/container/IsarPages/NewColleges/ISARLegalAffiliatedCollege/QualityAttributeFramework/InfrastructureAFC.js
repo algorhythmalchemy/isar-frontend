@@ -169,7 +169,10 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
               })
             )
           );
-
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise
+          );
           setFieldValue(
             "form3Infrastructure3Auto",
             res?.learningResources?.percentageOfExpenditure
@@ -339,8 +342,9 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             /> */}
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure on purchase/subscription of books, e-books and
-              digital resources year-wise during last three years (INR in Lakhs)
+              {
+                " 3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              }
             </Typography>
 
             <FormControl>

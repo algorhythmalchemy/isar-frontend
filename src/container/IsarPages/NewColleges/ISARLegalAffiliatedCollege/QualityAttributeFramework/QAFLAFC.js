@@ -1539,6 +1539,7 @@ const QAFLAFC = () => {
         },
         learningResources: {
           id: "3.2",
+          expenditureYearWise: stepValues?.form3Infrastructure4,
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
