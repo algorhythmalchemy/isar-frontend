@@ -6,6 +6,7 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+import TextField from "@mui/material/TextField";
 import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -43,6 +44,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form10Field14, errorForm10Field14] = useField("form10Field14");
   const [form10Field15, errorForm10Field15] = useField("form10Field15");
   const [form10Field16, errorForm10Field16] = useField("form10Field16");
+  const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -78,80 +80,122 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setCountValue(7);
         onFormLoadComplete();
 
+        // Community Activities
         setFieldValue("form10Field3", [
           res?.communityActivities?.nssNccActivities?.activitiesConducted,
         ]);
 
-        setFieldValue("form10Field3", [
-          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
+
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
         ]);
 
         setFieldValue("form10Field10", [
           res?.communityActivities?.heiInterventionInfluence,
         ]);
 
+        setFieldValue("form10Field11", [res?.newsletter]);
+
         setFieldValue("form10Field14", [
           res?.communityActivities?.sustainableDevelopmentGoals,
         ]);
 
-        setFieldValue("form10Field16", [
-          res?.communityActivities?.heiIntervention?.selectedInterventionIds.map(
-            (id) => ({ optionId: id, documents: {} })
-          ),
-        ]);
+        setFieldValue(
+          "form10Field16",
+          Array.isArray(
+            res?.communityActivities?.heiIntervention?.selectedInterventionIds
+          )
+            ? res.communityActivities.heiIntervention.selectedInterventionIds.map(
+                (id) => ({ optionId: id, documents: {} })
+              )
+            : []
+        );
 
-        setFieldValue("form10Field12", [
-          res?.communityActivities?.economicBenefits?.selectedBenefitIds.map(
-            (id) => ({ optionId: id, documents: {} })
-          ),
-        ]);
+        setFieldValue(
+          "form10Field12",
+          Array.isArray(
+            res?.communityActivities?.economicBenefits?.selectedBenefitIds
+          )
+            ? res.communityActivities.economicBenefits.selectedBenefitIds.map(
+                (id) => ({ optionId: id, documents: {} })
+              )
+            : []
+        );
 
-        setFieldValue("form10Field5", [
-          res?.communityActivities?.nssNccActivities?.studentsParticipated,
-        ]);
-        setFieldValue("form10Field7", [
-          res?.communityActivities?.collaborationActivities
-            ?.totalCommunityActivities,
-        ]);
-        setFieldValue("form10Field9", [
-          res?.communityActivities?.collaborationActivities
-            ?.collaborationActivitiesConducted,
-        ]);
-
-        setFieldValue("form10Field11", [
-          res?.communityActivities?.collaborationActivities
-            ?.collaborationActivitiesConducted,
-        ]);
         setFieldValue(
           "form10Field10Doc",
           res?.communityActivities?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
           ]
         );
+
+        // Water & Waste Management
         setFieldValue(
-          "form10Field11",
-          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          }))
+          "form10Field15",
+          Array.isArray(res?.waterAndWasteManagement?.selectedMeasureIds)
+            ? res.waterAndWasteManagement.selectedMeasureIds.map((id) => ({
+                optionId: id,
+                documents: {},
+              }))
+            : []
         );
         setFieldValue(
+          "form10Field11Doc",
+          res?.waterAndWasteManagement?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.2", previewUrl: "" },
+          ]
+        );
+
+        // Net Zero Progression
+        setFieldValue(
           "form10Field12",
-          res?.netZeroProgression?.supportingDocuments.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          }))
+          Array.isArray(res?.netZeroProgression?.selectedProgressionIds)
+            ? res.netZeroProgression.selectedProgressionIds.map((id) => ({
+                optionId: id,
+                documents: {},
+              }))
+            : []
+        );
+        setFieldValue(
+          "form10Field12Doc",
+          res?.netZeroProgression?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.3", previewUrl: "" },
+          ]
         );
         setFieldValue(
           "form10OtherMeasureDetails",
           res?.netZeroProgression?.otherMeasureDetails
         );
+
+        // Green Audits
         setFieldValue(
           "form10Field13",
-          res?.greenAudits?.supportingDocuments.map((item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          }))
+          Array.isArray(res?.greenAudits?.selectedMonitoringIds)
+            ? res.greenAudits.selectedMonitoringIds.map((id) => ({
+                optionId: id,
+                documents: {},
+              }))
+            : []
+        );
+        setFieldValue(
+          "form10Field13Doc",
+          res?.greenAudits?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.4", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form10FB",
+          res?.surveyfeedback ? res?.surveyfeedback : ""
         );
       }
     } catch (err) {
@@ -605,6 +649,30 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 value={form10Field11.value}
               />
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Typography variant="h6" mb={2}>
+              {t("Please provide if any specific feedback relate to survey ")}
+            </Typography>
+
+            <TextField
+              {...form10FB} // gives name, value, onChange, onBlur
+              // label="Feedback"
+              placeholder="Please enter your feedback..."
+              multiline
+              rows={7}
+              fullWidth
+              error={Boolean(errorForm10FB.touched && errorForm10FB.error)}
+              helperText={errorForm10FB.touched && errorForm10FB.error}
+            />
           </CardContent>
         </Card>
       </Grid>

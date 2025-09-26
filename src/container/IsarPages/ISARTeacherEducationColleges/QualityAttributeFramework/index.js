@@ -1048,10 +1048,11 @@ const QAFTEC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1803,6 +1804,9 @@ const QAFTEC = () => {
             (item) => item?.documents
           ),
         },
+        feedBack: {
+          text: stepValues?.form10FB,
+        },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -1878,15 +1882,28 @@ const QAFTEC = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_TEACHER_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
+      <Typography
+        variant="body1"
+        style={{
+          color: "red",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <b>Note:</b>
+        The form does not need to be completed in a single session. You may log
+        in at a later time to continue your submission as information becomes
+        available.
+      </Typography>
       <Formik
         initialValues={{
           ...TECIntialValues,

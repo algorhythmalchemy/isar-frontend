@@ -41,7 +41,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum7: [],
+    form1Curriculum7: "",
     // form1Curriculum71: "",
     // form1Curriculum7Doc: [
     //   {
@@ -52,7 +52,7 @@ const initialState = {
     //     previewUrl: "",
     //   },
     // ],
-    form1Curriculum8: [],
+    form1Curriculum8: "",
     // form1Curriculum81: "",
     // form1Curriculum82: "",
     // form1Curriculum83: "",
@@ -127,9 +127,9 @@ const initialState = {
     //   },
     // ],
     form3Infrastructure2: "",
-    form3Infrastructure2Year1: "",
-    form3Infrastructure2Year2: "",
-    form3Infrastructure2Year3: "",
+    // form3Infrastructure2Year1: "",
+    // form3Infrastructure2Year2: "",
+    // form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure2Doc: [
@@ -161,8 +161,8 @@ const initialState = {
     form3Infrastructures6Other: "",
     form3InfrastructuresCM1: "",
     form3InfrastructuresCM2: "",
-    form3InfrastructuresCM3: "",
-    form3InfrastructuresCM4: "",
+    form3InfrastructuresCM3: {},
+    form3InfrastructuresCM4: {},
 
     // Form 4 - Financial Resources & Management
     form4Financial1: "",
@@ -277,7 +277,7 @@ const initialState = {
     // form6OtherCommunityFile: [],
     form6Field11: [],
     form6Field12: [],
-    form6Field13: [],
+    form6Field13: "",
 
     // Form 7 - Governance & Administration
     form7Field1: [],
@@ -285,8 +285,8 @@ const initialState = {
     form7Field3: "",
     form7Field4: "",
     form7Field41: "",
-    form7Field42: [],
-    form7Field43: [],
+    form7Field42: "",
+    form7Field43: "",
     form7Field5: [],
     form7Field6: [],
     form7Field7: [],

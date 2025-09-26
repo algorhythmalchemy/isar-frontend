@@ -1180,7 +1180,6 @@ const QTIATC = () => {
 
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
 
-
   // Group sections under headings
   const sectionGroups = [
     {
@@ -2383,6 +2382,19 @@ const QTIATC = () => {
           {t("Go Back")}
         </Button>
       </Box>
+      <Typography
+        variant="body1"
+        style={{
+          color: "red",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <b>Note:</b>
+        The form does not need to be completed in a single session. You may log
+        in at a later time to continue your submission as information becomes
+        available.
+      </Typography>
       <Formik
         initialValues={{
           ...TECIntialValues,

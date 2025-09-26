@@ -44,11 +44,11 @@ const table1 = [
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 11, label: "Language Lab" },
+  { id: 12, label: "Gymnasium" },
+  { id: 13, label: "Seminar halls" },
+  { id: 14, label: "Faculty common room" },
+  { id: 15, label: "Ladies 	common room" },
 ];
 
 const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {

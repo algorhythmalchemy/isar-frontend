@@ -143,7 +143,10 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
             ]
           );
 
-          setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
+          setFieldValue(
+            "form9External3",
+            res?.researchQuality?.highIndex || "0"
+          );
 
           setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
@@ -161,7 +164,10 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
             ]
           );
 
-          setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
+          setFieldValue(
+            "form9External5",
+            res?.researchFellowships?.jrfSrfCount
+          );
 
           setFieldValue(
             "form9External51",
@@ -225,7 +231,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -241,7 +247,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.1 External Research Grants")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -253,7 +259,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -384,7 +390,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.2 Research Publications")}
                 </Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -575,7 +581,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.4 Research Fellowships")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -586,7 +592,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -611,8 +617,8 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form9External5.name}
-                    value={form9External5.value}
+                    name={form9External4.name}
+                    value={form9External4.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -627,8 +633,8 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form9External51.name}
-                    value={form9External51.value}
+                    name={form9External41.name}
+                    value={form9External41.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -715,7 +721,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.5 Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+                {/* <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -825,7 +831,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.6 Consultancy and Training")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -837,7 +843,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

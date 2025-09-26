@@ -1180,7 +1180,6 @@ const QAFATC = () => {
 
   console.log("collegATCCurrentStep=====  ", collegATCCurrentStep);
 
-
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1362,10 +1361,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1393,10 +1393,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1424,10 +1425,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1455,10 +1457,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1486,10 +1489,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1517,10 +1521,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1551,10 +1556,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1582,10 +1588,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1613,10 +1620,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1648,10 +1656,11 @@ const QAFATC = () => {
       }
     } catch (error) {
       notify({
-        message: `${error?.response?.data?.message ||
+        message: `${
+          error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "bottom",
@@ -1695,8 +1704,10 @@ const QAFATC = () => {
 
   const handleNext = (stepValues, { setSubmitting }) => {
     console.log("handle next clicked====>", stepValues);
-    console.log("collegATCCurrentStep in  handleNext ====>", collegATCCurrentStep);
-
+    console.log(
+      "collegATCCurrentStep in  handleNext ====>",
+      collegATCCurrentStep
+    );
 
     if (collegATCCurrentStep == 0) {
       // Curriculum Form
@@ -2048,7 +2059,7 @@ const QAFATC = () => {
         },
         valueEducation: {
           id: "6.4",
-          coursesCount: Number(stepValues?.form6Field4,),
+          coursesCount: Number(stepValues?.form6Field4),
           lecturesSeminarsCount: Number(stepValues?.form6Field5),
           // supportingDocuments: stepValues?.form6Field6Doc,
         },
@@ -2072,7 +2083,6 @@ const QAFATC = () => {
           supportingDocuments: stepValues?.form6Field10?.map(
             (item) => item?.documents
           ),
-
         },
 
         healthAndHygeine: {
@@ -2084,7 +2094,6 @@ const QAFATC = () => {
           supportingDocuments: stepValues?.form6Field11?.map(
             (item) => item?.documents
           ),
-
         },
         villageAdopted: {
           id: "6.6",
@@ -2313,8 +2322,8 @@ const QAFATC = () => {
           ),
         },
         feedBack: {
-          text: stepValues?.form10FB
-        }
+          text: stepValues?.form10FB,
+        },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -2384,15 +2393,28 @@ const QAFATC = () => {
         <Typography variant="h6" gutterBottom>
           {t("Main Questions")}
         </Typography>
-        <Button
+        {/* <Button
           variant="contained"
           onClick={() => {
             router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
           }}
         >
           {t("Go Back")}
-        </Button>
+        </Button> */}
       </Box>
+      <Typography
+        variant="body1"
+        style={{
+          color: "red",
+          marginLeft: "20px",
+          marginRight: "20px",
+        }}
+      >
+        <b>Note:</b>
+        The form does not need to be completed in a single session. You may log
+        in at a later time to continue your submission as information becomes
+        available.
+      </Typography>
       <Formik
         initialValues={{
           ...valuesA,

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Table,
   TableBody,
@@ -8,11 +8,11 @@ import {
   TableRow,
   Paper,
   TextField,
-  Typography,
-  Box,
 } from "@mui/material";
 
-const LaboratoryInvestigationsTable = () => {
+import { useFormikContext } from "formik";
+
+const LaboratoryInvestigationsTable = ({ name, value }) => {
   const investigationRows = [
     "Biochemistry",
     "Microbiology",
@@ -28,7 +28,7 @@ const LaboratoryInvestigationsTable = () => {
   const years = ["year1", "year2", "year3"];
   const types = ["opd", "ipd"];
 
-  // Initial form data
+  // Helper to generate the default empty structure for the table
   const getInitialFormData = () => {
     const initial = {};
     investigationRows.forEach((label) => {
@@ -40,129 +40,127 @@ const LaboratoryInvestigationsTable = () => {
     return initial;
   };
 
-  const [formData, setFormData] = useState(getInitialFormData());
+  const { setFieldValue } = useFormikContext();
 
-  const handleInputChange = (label, year, type, value) => {
-    setFormData((prev) => ({
-      ...prev,
+  // The component's data is now the `value` prop from Formik.
+  // Provide a default structure to prevent errors if the value is initially empty.
+  const formData =
+    value && Object.keys(value).length > 0 ? value : getInitialFormData();
+
+  const handleInputChange = (label, year, type, inputValue) => {
+    // Create a new, deeply nested object with the updated value
+    const updatedData = {
+      ...formData,
       [label]: {
-        ...prev[label],
+        ...formData[label],
         [year]: {
-          ...prev[label][year],
-          [type]: value,
+          ...formData[label][year],
+          [type]: inputValue,
         },
       },
-    }));
+    };
+    // Update the parent Formik state using setFieldValue
+    setFieldValue(name, updatedData);
   };
 
   return (
-    <>
-      <TableContainer
-        component={Paper}
-        sx={{ border: "1px solid rgba(224, 224, 224, 1)", mt: 2 }}
-      >
-        <Table sx={{ minWidth: 700 }}>
-          <TableHead>
-            <TableRow>
+    <TableContainer
+      component={Paper}
+      sx={{ border: "1px solid rgba(224, 224, 224, 1)", mt: 2 }}
+    >
+      <Table sx={{ minWidth: 700 }}>
+        <TableHead>
+          <TableRow>
+            <TableCell
+              rowSpan={2}
+              sx={{
+                fontWeight: "bold",
+                border: "1px solid rgba(224, 224, 224, 1)",
+                verticalAlign: "middle",
+                width: "25%",
+              }}
+            >
+              Laboratory Investigations
+              <br />
+              (No. of cases)
+            </TableCell>
+            {years.map((year) => (
               <TableCell
-                rowSpan={2}
+                key={year}
+                colSpan={2}
+                align="center"
                 sx={{
                   fontWeight: "bold",
                   border: "1px solid rgba(224, 224, 224, 1)",
-                  verticalAlign: "middle",
-                  width: "25%",
                 }}
               >
-                Laboratory Investigations
-                <br />
-                (No. of cases)
+                {year.replace("year", "Year-")}
               </TableCell>
-              {years.map((year) => (
+            ))}
+          </TableRow>
+          <TableRow>
+            {years.map((year) => (
+              <React.Fragment key={year}>
                 <TableCell
-                  key={year}
-                  colSpan={2}
                   align="center"
                   sx={{
                     fontWeight: "bold",
                     border: "1px solid rgba(224, 224, 224, 1)",
                   }}
                 >
-                  {year.replace("year", "Year-")}
+                  O.P.D
                 </TableCell>
-              ))}
-            </TableRow>
-            <TableRow>
-              {years.map((year) => (
-                <React.Fragment key={year}>
-                  <TableCell
-                    align="center"
-                    sx={{
-                      fontWeight: "bold",
-                      border: "1px solid rgba(224, 224, 224, 1)",
-                    }}
-                  >
-                    O.P.D
-                  </TableCell>
-                  <TableCell
-                    align="center"
-                    sx={{
-                      fontWeight: "bold",
-                      border: "1px solid rgba(224, 224, 224, 1)",
-                    }}
-                  >
-                    I.P.D
-                  </TableCell>
-                </React.Fragment>
-              ))}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {investigationRows.map((label) => (
-              <TableRow key={label}>
                 <TableCell
-                  component="th"
-                  scope="row"
-                  sx={{ border: "1px solid rgba(224, 224, 224, 1)" }}
+                  align="center"
+                  sx={{
+                    fontWeight: "bold",
+                    border: "1px solid rgba(224, 224, 224, 1)",
+                  }}
                 >
-                  {label}
+                  I.P.D
                 </TableCell>
-                {years.map((year) =>
-                  types.map((type) => (
-                    <TableCell
-                      key={`${label}-${year}-${type}`}
-                      sx={{
-                        border: "1px solid rgba(224, 224, 224, 1)",
-                        padding: "8px",
-                      }}
-                    >
-                      <TextField
-                        variant="outlined"
-                        size="small"
-                        fullWidth
-                        value={formData[label][year][type]}
-                        onChange={(e) =>
-                          handleInputChange(label, year, type, e.target.value)
-                        }
-                      />
-                    </TableCell>
-                  ))
-                )}
-              </TableRow>
+              </React.Fragment>
             ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-
-      {/* JSON Preview */}
-      {/* <Box mt={2} p={2} component={Paper}>
-        <Typography variant="h6" gutterBottom>
-          LaboratoryInvestigationsTable (JSON):
-        </Typography>
-        <pre style={{ whiteSpace: "pre-wrap", wordWrap: "break-word" }}>
-          {JSON.stringify(formData, null, 2)}
-        </pre>
-      </Box> */}
-    </>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {investigationRows.map((label) => (
+            <TableRow key={label}>
+              <TableCell
+                component="th"
+                scope="row"
+                sx={{ border: "1px solid rgba(224, 224, 224, 1)" }}
+              >
+                {label}
+              </TableCell>
+              {years.map((year) =>
+                types.map((type) => (
+                  <TableCell
+                    key={`${label}-${year}-${type}`}
+                    sx={{
+                      border: "1px solid rgba(224, 224, 224, 1)",
+                      padding: "8px",
+                    }}
+                  >
+                    <TextField
+                      variant="outlined"
+                      size="small"
+                      fullWidth
+                      // READ value from the formData object (derived from props)
+                      value={formData[label]?.[year]?.[type] || ""}
+                      // UPDATE the Formik state via the new handler
+                      onChange={(e) =>
+                        handleInputChange(label, year, type, e.target.value)
+                      }
+                    />
+                  </TableCell>
+                ))
+              )}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 };
 
