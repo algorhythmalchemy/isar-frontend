@@ -44,6 +44,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
   const [form10Field14, errorForm10Field14] = useField("form10Field14");
   const [form10Field15, errorForm10Field15] = useField("form10Field15");
   const [form10Field16, errorForm10Field16] = useField("form10Field16");
+  const [form10Field17, errorForm10Field17] = useField("form10Field17");
   const [form10FB, errorForm10FB] = useField("form10FB");
 
   const handleAdd = (fieldName, Id) => {
@@ -121,6 +122,17 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
         );
 
         setFieldValue(
+          "form10Field17",
+          Array.isArray(
+            res?.communityActivities?.economicBenefits?.selectedBenefitIds
+          )
+            ? res.communityActivities.economicBenefits.selectedBenefitIds.map(
+                (id) => ({ optionId: id, documents: {} })
+              )
+            : []
+        );
+
+        setFieldValue(
           "form10Field12",
           Array.isArray(
             res?.communityActivities?.economicBenefits?.selectedBenefitIds
@@ -157,7 +169,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         // Net Zero Progression
         setFieldValue(
-          "form10Field12",
+          "form10Field15",
           Array.isArray(res?.netZeroProgression?.selectedProgressionIds)
             ? res.netZeroProgression.selectedProgressionIds.map((id) => ({
                 optionId: id,
@@ -384,8 +396,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.1.4"
-                  name="form10Field12"
-                  value={form10Field12.value}
+                  name="form10Field17"
+                  value={form10Field17.value}
                   options={[
                     t("Reduced energy bills"),
                     t("Increased income from eco-friendly enterprises"),

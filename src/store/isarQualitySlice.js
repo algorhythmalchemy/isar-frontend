@@ -459,6 +459,7 @@ const initialState = {
     // form10OtherMeasureFile: null,
     // form10OtherMeasureOption: [],
     form10Field13: [],
+    form10Field14: [],
     form10FB: "",
 
     // Form 11 - Uniqueness & Impact - Institutional Uniqueness
