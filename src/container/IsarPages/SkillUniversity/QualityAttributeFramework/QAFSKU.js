@@ -2525,8 +2525,9 @@ const QAFSKU = () => {
         onSubmit={handleNext}
         enableReinitialize
       >
-        {/* {({ isSubmitting, submitForm }) => { */}
-        {({ isSubmitting, submitForm, errors, submitCount }) => {
+        {({ isSubmitting, submitForm }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
           useEffect(() => {
             // `submitCount` is a number that increments each time submission is attempted.
             // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -2540,7 +2541,8 @@ const QAFSKU = () => {
                 variant: "error",
               });
             }
-          }, [submitCount]); // This effect runs whenever submitCount changes
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
 
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();
