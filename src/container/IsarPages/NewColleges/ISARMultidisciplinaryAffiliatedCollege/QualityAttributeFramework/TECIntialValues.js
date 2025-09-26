@@ -76,7 +76,7 @@ const TECIntialValues = {
   form3InfrastructureAuxilliary2: [],
   form3Infrastructure3Auto: "",
   form3Infrastructure4: "",
-  form3Infrastructure12: "false",
+  form3Infrastructure12: null,
   form3Infrastructure5: [
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
@@ -104,7 +104,7 @@ const TECIntialValues = {
       previewUrl: "",
     },
   ],
-  form3Infrastructure21: '',
+  form3Infrastructure21: "",
   // Form 4 - Financial Resources & Management
   // form4Financial1: "",
   form4Financial2: [{ year1: "", year2: "", year3: "" }],
@@ -175,7 +175,6 @@ const TECIntialValues = {
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
-    // { year1: "", year2: "", year3: "" },
   ],
   form6Field9Doc: [
     {

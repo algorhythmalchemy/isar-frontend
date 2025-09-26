@@ -1580,8 +1580,8 @@ const QAFAFCMLT = () => {
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
-          upgradedLibraryAvailable:
-            stepValues?.form3Infrastructure12 === "true",
+
+          upgradedLibraryAvailable: stepValues?.form3Infrastructure12,
         },
         divyangjanFriendlyFacilities: {
           id: "3.3",
@@ -1615,7 +1615,7 @@ const QAFAFCMLT = () => {
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
           },
-          revenueDisciplinary: {
+          multiDisciplinaryIncome: {
             id: "4.1.2.1",
             data: stepValues?.form4Financial7[0],
             supportingDocuments: stepValues?.form4Financial7Doc,
