@@ -52,16 +52,16 @@ const table1 = [
   { id: 5, label: "Hostel" },
   { id: 6, label: "Canteen" },
   { id: 7, label: "Sports facilities" },
-  { id: 8, label: "Playground" },
-  { id: 9, label: "Separate, clean washrooms for girls and for boys" },
-  { id: 10, label: "Potable drinking water facilities" },
+  { id: 8, label: "Playgrounds" },
+  { id: 9, label: "Separate, clean washrooms for girls & boys" },
+  { id: 10, label: "Potable drinking water facilities", type: "radio" },
   { id: 11, label: "Smart class rooms" },
 ];
 
 const table2 = [
-  { id: 12, label: "Language Lab" },
-  { id: 13, label: "Herbal Garden" },
-  { id: 14, label: "Animal House/Holding facility" },
+  { id: 12, label: "Language lab", maxDigits: 2 },
+  { id: 13, label: "Herbal Garden", maxDigits: 2 },
+  { id: 14, label: "Animal House/Holding facility", maxDigits: 2 },
   { id: 15, label: "Gymnasium" },
   { id: 16, label: "Seminar halls" },
   { id: 17, label: "Faculty common room" },
@@ -195,10 +195,10 @@ const InfrastructureHSC = ({ setCountValue, onFormLoadComplete }) => {
       }, {});
     };
 
-    getInfrastructure(InstId)
+    getAllDataFormNew(InstId, 3)
       .then((res) => {
         if (res) {
-          setCountValue(6);
+          setCountValue(4);
 
           onFormLoadComplete();
 
@@ -291,17 +291,17 @@ const InfrastructureHSC = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue("form3InfrastructuresCM4", labDataForForm);
 
           // --- Research Resources (3.3) ---
-          setFieldValue(
-            "form3Infrastructure3",
-            res?.researchResources?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })) ?? []
-          );
-          setFieldValue(
-            "form3Infrastructure3Other",
-            res?.researchResources?.otherResourceDetails
-          );
+          // setFieldValue(
+          //   "form3Infrastructure3",
+          //   res?.researchResources?.supportingDocuments.map((item) => ({
+          //     optionId: item?.optionId,
+          //     documents: item,
+          //   })) ?? []
+          // );
+          // setFieldValue(
+          //   "form3Infrastructure3Other",
+          //   res?.researchResources?.otherResourceDetails
+          // );
 
           // --- IT Infrastructure (3.4) ---
           setFieldValue(
@@ -337,17 +337,6 @@ const InfrastructureHSC = ({ setCountValue, onFormLoadComplete }) => {
                 documents: item,
               })
             ) ?? []
-          );
-          setFieldValue(
-            "form3Infrastructures6",
-            res?.innovationResources?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })) ?? []
-          );
-          setFieldValue(
-            "form3Infrastructures6Other",
-            res?.innovationResources?.otherResourcesdetails
           );
         } else {
           console.error("No data found");
@@ -643,25 +632,24 @@ const InfrastructureHSC = ({ setCountValue, onFormLoadComplete }) => {
         </Card>
       </Grid>
 
-      {/* 3.3 Research Resources */}
+      {/* 3.3 Divyangjan-friendly Facilities */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(" 3.3 Divyangjan-friendly Facilities")}
+                {t("3.3 Divyangjan-friendly Facilities")}
               </Typography>
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like:"
+                "The institution has Divyangjan-friendly, barrier-free environment facilities like:"
               )}
             </Typography>
             <MultiSelectCheckboxField
               QuestionId="3.3"
-              name="form3Infrastructure3"
-              value={form3Infrastructure3.value}
-              otherDetailsName="form3Infrastructure3Other"
+              name="form3Infrastructure5"
+              value={form3Infrastructure5.value}
               options={[
                 t(
                   "Built environment with ramps/lifts and other facilities for easy access to classrooms."
@@ -671,9 +659,11 @@ const InfrastructureHSC = ({ setCountValue, onFormLoadComplete }) => {
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible"
+                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-                t("Website, screen-reading software, mechanized equipment"),
+                t(
+                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                ),
               ]}
             />
           </CardContent>

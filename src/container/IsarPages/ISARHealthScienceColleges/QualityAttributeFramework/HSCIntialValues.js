@@ -65,7 +65,11 @@ const HSCIntialValues = {
   form3Infrastructure1: [],
   form3InfrastructureAuxilliary2: [],
   form3Infrastructure3Auto: "",
+  form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
+  form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
   form3Infrastructure4: "",
+  form3Infrastructure41: "",
+  form3Infrastructure42: "",
   form3Infrastructure5: [
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },

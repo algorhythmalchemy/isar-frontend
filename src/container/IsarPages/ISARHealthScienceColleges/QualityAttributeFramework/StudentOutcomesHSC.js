@@ -144,15 +144,15 @@ function StudentOutcomesHSC({ setCountValue }) {
             "form8Student10",
             res?.graduateProgression?.progressionData != null
               ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+                  res?.graduateProgression?.progressionData?.year1,
+                  res?.graduateProgression?.progressionData?.year2,
+                  res?.graduateProgression?.progressionData?.year3,
+                ]
               : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                ]
           );
 
           setFieldValue(
@@ -214,7 +214,7 @@ function StudentOutcomesHSC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -247,9 +247,11 @@ function StudentOutcomesHSC({ setCountValue }) {
             </FormControl>
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
-              <Typography>Percentage of students admitted in the first year of
-                various programmes against the sanctioned seats,
-                during the last three years</Typography>
+              <Typography>
+                Percentage of students admitted in the first year of various
+                programmes against the sanctioned seats, during the last three
+                years
+              </Typography>
 
               <Typography variant="body1" gutterBottom>
                 8.1.1 Total number students admitted in the first year of
@@ -411,11 +413,9 @@ function StudentOutcomesHSC({ setCountValue }) {
             </FormControl>
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
-
               <Typography>
-                Pass percentage of students during last three years
-                (excluding backlog students) during the last three
-                years
+                Pass percentage of students during last three years (excluding
+                backlog students) during the last three years
               </Typography>
 
               <Typography variant="body1" gutterBottom>
@@ -556,12 +556,10 @@ function StudentOutcomesHSC({ setCountValue }) {
             </FormControl>
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
-
               <Typography variant="body1" gutterBottom>
-                Percentage of graduates progressing  to higher
-                education/placement/employment, self
-                employment/entrepreneur /research and social work
-                during the last three years
+                Percentage of graduates progressing to higher
+                education/placement/employment, self employment/entrepreneur
+                /research and social work during the last three years
               </Typography>
 
               <Typography variant="body1" gutterBottom>
@@ -795,26 +793,26 @@ function StudentOutcomesHSC({ setCountValue }) {
       </Grid>
 
       {/* 8.5 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 8.5 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
-            </Box> */}
+            </Box>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   8.5 Learning Experience (Student and Alumni Feedback survey)
                 </Typography>
               </Box>
-              {/* <Box mb={2}>
+              <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.5"}
                   attributeType={"affiliated"}
                 />
-              </Box> */}
+              </Box>
             </Box>
             <Grid container>
               <Grid>
@@ -824,7 +822,7 @@ function StudentOutcomesHSC({ setCountValue }) {
                   shared with NAAFC along with the online submission of QAF)
                 </Typography>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>Supporting Document</Typography>
@@ -867,11 +865,11 @@ function StudentOutcomesHSC({ setCountValue }) {
                     </Box>
                   ))}
                 </Box>
-              </Grid> */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 }

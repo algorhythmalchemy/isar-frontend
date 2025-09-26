@@ -884,14 +884,6 @@ const QAFHSC = () => {
 
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
 
-  const handleOpenConfirmDialog = () => {
-    setOpenConfirmDialog(true);
-  };
-
-  const handleCloseConfirmDialog = () => {
-    setOpenConfirmDialog(false);
-  };
-
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1004,6 +996,11 @@ const QAFHSC = () => {
     // },
   ];
 
+  const totalSections = sectionGroups.reduce(
+    (sum, group) => sum + group.sections.length,
+    0
+  );
+
   useEffect(() => {
     // Find which sectionKey corresponds to collegeAFCCurrentStep
     let count = 0;
@@ -1034,6 +1031,10 @@ const QAFHSC = () => {
     sustainability_outcomes: false,
     // uniqueness: false,
   });
+
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -1350,11 +1351,6 @@ const QAFHSC = () => {
   //   }
   // };
 
-  const totalSections = sectionGroups.reduce(
-    (sum, group) => sum + group.sections.length,
-    0
-  );
-
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
       // Curriculum Form
@@ -1394,49 +1390,120 @@ const QAFHSC = () => {
           supportingDocuments: stepValues?.form2FacultyQualityDoctoralDoc1,
         },
         facultyQualityExperienceDto: {
-          id: "2.2.2.1",
+          id: "2.2.1.2",
           totalFacultyTeachingExperienceYears:
             stepValues?.form2FacultyTotalFacultyTeachingExperienceYears,
           supportingDocuments: stepValues?.form2FacultyQualityExperienceDoc2,
         },
         facultyDevelopmentDto: {
-          id: "2.3.1.1",
+          id: "2.3.1",
           teachersInDevelopmentProgramsCount:
             stepValues?.form2FacultyTeachersInDevelopmentProgramsCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentDoc,
         },
         facultyDevelopmentTrainingDto: {
-          id: "2.3.2.1",
+          id: "2.3.2",
           form2FacultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
+          supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
+        },
+        facultyAvgExp: {
+          id: "2.2.2",
+          form2FacultyAverageExperienceYears:
+            stepValues?.form2FacultyAverageExperienceYears,
+          supportingDocuments: stepValues?.form2FacultyDevelopmentDoc,
+        },
+        facultyNumOfFac: {
+          id: "2.2.3",
+          form2FacultyTotalFacultyTeachingExperienceYears2:
+            stepValues?.form2FacultyTotalFacultyTeachingExperienceYears2,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (collegeAFCCurrentStep == 2) {
       // Infrastructure Form
+      // --- Transformation Logic for Clinical Materials Data ---
+
+      // 1. Hospital Data Transformation
+      const hospitalData = stepValues?.form3InfrastructuresCM3 ?? {};
+      const patientStatisticsPayload = [];
+      const radiologicalInvestigationsPayload = [];
+
+      Object.entries(hospitalData).forEach(([label, data]) => {
+        if (!data || typeof data.year1 === "undefined") return;
+        if (typeof data.year1 === "object" && data.year1 !== null) {
+          radiologicalInvestigationsPayload.push({
+            item: label,
+            year1: data.year1,
+            year2: data.year2,
+            year3: data.year3,
+          });
+        } else {
+          patientStatisticsPayload.push({
+            item: label,
+            year1: data.year1,
+            year2: data.year2,
+            year3: data.year3,
+          });
+        }
+      });
+
+      // 2. Laboratory Data Transformation (NEW)
+      const labData = stepValues?.form3InfrastructuresCM4 ?? {};
+      const laboratoryInvestigationsPayload = [];
+
+      Object.entries(labData).forEach(([label, data]) => {
+        if (!data || typeof data.year1 === "undefined") return;
+        // This table's data always has the nested year structure
+        laboratoryInvestigationsPayload.push({
+          item: label,
+          year1: data.year1,
+          year2: data.year2,
+          year3: data.year3,
+        });
+      });
+
+      // --- Final Payload Assembly ---
       const form3PayLoad = {
         physicalInfrastructure: {
           id: "3.1",
           facilities: [
             ...(stepValues?.form3Infrastructure1 ?? []).map((item, index) => {
-              return {
-                facilityId: index + 1,
-                facilityType: "ESSENTIAL",
-                details: {
-                  text: item?.number,
-                  capacity: null,
-                  facilitiesDescription: item?.details,
-                },
-                booleanValue: { isAvailable: false, details: "" },
-                supportingDocuments: [item?.supportingDocuments],
-              };
-            }),
-            ...(stepValues?.form3InfrastructureAuxilliary2 ?? []).map(
-              (item, index) => {
+              if (index === 3 || index === 4) {
                 return {
-                  facilityId: index + 10,
-                  facilityType: "AUXILIARY",
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: null,
+                    capacity: item?.number,
+                    facilitiesDescription: item?.details,
+                  },
+                  booleanValue: {
+                    isAvailable: false,
+                    details: "",
+                  },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              } else if (index === 8) {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: null,
+                    capacity: item?.number,
+                    facilitiesDescription: "",
+                  },
+                  booleanValue: {
+                    isAvailable: Boolean(item?.number),
+                    details: item?.details,
+                  },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              } else {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
                   details: {
                     text: item?.number,
                     capacity: null,
@@ -1446,30 +1513,79 @@ const QAFHSC = () => {
                   supportingDocuments: [item?.supportingDocuments],
                 };
               }
+            }),
+            ...(stepValues?.form3InfrastructureAuxilliary ?? []).map(
+              (item, index) => {
+                if ([3, 4, 5, 6, 7, 8].includes(index)) {
+                  return {
+                    facilityId: index + 11,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: null,
+                      capacity: item?.number,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: { isAvailable: false, details: "" },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                } else {
+                  return {
+                    facilityId: index + 11,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: item?.number,
+                      capacity: null,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: { isAvailable: false, details: "" },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                }
+              }
             ),
           ],
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure5[0],
-          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
-          supportingDocuments: stepValues?.form3Infrastructure6Doc,
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          supportingDocuments: stepValues?.form3Infrastructure2Doc,
+          clinicalMaterials: {
+            id: "3.2.2",
+            patientStatistics: patientStatisticsPayload,
+            radiologicalInvestigations: radiologicalInvestigationsPayload,
+          },
+          laboratoryInvestigations: {
+            id: "3.2.3",
+            data: laboratoryInvestigationsPayload,
+          },
+        },
+        // researchResources: {
+        //   id: "3.3",
+        //   selectedResourceIds: stepValues?.form3Infrastructure3?.map(
+        //     (item) => item?.optionId
+        //   ),
+        //   otherResourceDetails: stepValues?.form3Infrastructure3Other,
+        //   supportingDocuments: stepValues?.form3Infrastructure3?.map(
+        //     (item) => item?.documents
+        //   ),
+        // },
+        itInfrastructure: {
+          id: "3.4",
+          totalBandwidthMbps: stepValues?.form3Infrastructure4,
+          studentComputerRatio: stepValues?.form3Infrastructure41,
+          desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
+          telemedicine: stepValues?.form3Infrastructure43,
+          supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
         divyangjanFriendlyFacilities: {
           id: "3.3",
-          selectedFacilityIds: stepValues?.form3Infrastructure7
-            ?.filter((item) => item.optionId != null)
-            .map((item) => item.optionId),
-          supportingDocuments: stepValues?.form3Infrastructure7
-            ?.filter((item) => item.optionId != null)
-            .map((item) => item.documents),
-        },
-        itInfrastructure: {
-          id: "3.4",
-          totalBandwidthMbps: stepValues?.form3Infrastructure8,
-          studentComputerRatio: stepValues?.form3Infrastructure9Auto,
-          desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
-          supportingDocuments: stepValues?.form3Infrastructure11Doc,
+          selectedFacilityIds: stepValues?.form3Infrastructure5?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form3Infrastructure5?.map(
+            (item) => item?.documents
+          ),
         },
       };
       submitInfrastructureForm3(form3PayLoad);
@@ -1832,9 +1948,9 @@ const QAFHSC = () => {
             (item) => item?.documents
           ),
         },
-         feedBack: {
-          text: stepValues?.form10FB
-        }
+        feedBack: {
+          text: stepValues?.form10FB,
+        },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
@@ -1880,12 +1996,12 @@ const QAFHSC = () => {
     setSubmitting(false);
   };
 
-  // Helper to count answered fields in each section
-  const getAnsweredCount = (sectionKey) => {
-    const sectionData = HSCIntialValues[sectionKey] || {};
-    // If it's an object, count non-empty values
-    return Object.values(sectionData).filter((v) => v !== "" && v != null)
-      .length;
+  const handleOpenConfirmDialog = () => {
+    setOpenConfirmDialog(true);
+  };
+
+  const handleCloseConfirmDialog = () => {
+    setOpenConfirmDialog(false);
   };
 
   return (
@@ -1928,7 +2044,7 @@ const QAFHSC = () => {
         initialValues={{
           ...HSCIntialValues,
         }}
-        validationSchema={stepSchemas[collegeAFCCurrentStep]}
+        // validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1962,7 +2078,6 @@ const QAFHSC = () => {
                           .slice(0, gi)
                           .reduce((sum, grp) => sum + grp.sections.length, 0) +
                         idx;
-                      const answered = getAnsweredCount(item.key);
                       const FormComponent = item?.form;
                       return (
                         <Paper
@@ -2046,7 +2161,12 @@ const QAFHSC = () => {
                                   <Typography>Loading form…</Typography>
                                 }
                               >
-                                <FormComponent setCountValue={item?.setCount} />
+                                <FormComponent
+                                  setCountValue={item?.setCount}
+                                  onFormLoadComplete={() =>
+                                    handleFormLoadComplete(item.statusKey)
+                                  }
+                                />
                               </Suspense>
                               <Box
                                 mt={2}
