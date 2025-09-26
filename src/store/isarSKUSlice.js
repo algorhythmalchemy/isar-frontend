@@ -29,9 +29,14 @@ const initialState = {
       },
     ],
     form1Curriculum5: "",
+    form1Curriculum51: "",
+    form1Curriculum52: "",
+    form1Curriculum53: "",
+    form1Curriculum54: "",
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
+    form1Curriculum72: "",
     form1Curriculum7Doc: [
       {
         purpose: "",
@@ -70,6 +75,7 @@ const initialState = {
     ],
     form2Faculty5: "",
     form2Faculty6: "",
+    form2Faculty7: "",
     form2Faculty7Doc: [
       {
         purpose: "",
@@ -135,6 +141,7 @@ const initialState = {
     form3Infrastructure4: "",
     form3Infrastructure41: "",
     form3Infrastructure42: "",
+    form3Infrastructure43: "",
     form3Infrastructure4Doc: [
       {
         purpose: "",
@@ -421,6 +428,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form9External78: "",
 
     // Form 10 - Sustainability Outcomes
     form10Field1: "",
@@ -430,7 +438,7 @@ const initialState = {
     form10Field5: [{ year1: "", year2: "", year3: "" }],
     // form10Field6: "",
     form10Field7: [{ year1: "", year2: "", year3: "" }],
-    // form10Field8: "",
+    form10Field8: [{ year1: "", year2: "", year3: "" }],
     // form10Field9: [{ year1: "", year2: "", year3: "" }],
     form10Field10Doc: [
       {

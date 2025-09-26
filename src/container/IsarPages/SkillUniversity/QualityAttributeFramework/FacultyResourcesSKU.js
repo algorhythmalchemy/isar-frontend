@@ -40,6 +40,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
     useField("form2Faculty4Doc");
   const [form2Faculty5, errorForm2Faculty5] = useField("form2Faculty5");
   const [form2Faculty6, errorForm2Faculty6] = useField("form2Faculty6");
+  const [form2Faculty7, errorForm2Faculty7] = useField("form2Faculty7");
   const [form2Faculty7Doc, errorForm2Faculty7Doc] =
     useField("form2Faculty7Doc");
   const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
@@ -116,6 +117,10 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
           "form2Faculty6",
           data?.facultyQualityExperienceDto
             ?.totalFacultyTeachingExperienceYears ?? ""
+        );
+        setFieldValue(
+          "form2Faculty7",
+          data?.facultyQualityExperienceDto?.totalIndustryExp
         );
         setFieldValue(
           "form2Faculty7Doc",
@@ -249,12 +254,12 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "Teachers with doctoral degree and similar qualifications"
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt./NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
 
@@ -268,7 +273,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
+                    "2.2.1.1 Number of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -358,11 +363,11 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {t("Average Experience")}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching experience of all the full-time teachers (including Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers (including Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -375,7 +380,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "a. Total teaching experience of all the full-time teachers (including Trainers/Instructors) for the latest completed academic year"
+                    "2.2.2.1 Total teaching experience of all the full-time teachers (including Trainers/Instructors) for the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -465,11 +470,11 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t("2.2.3 Average Industry Experience")}
+                  {t("Average Industry Experience")}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average Industry experience of all the full-time teachers (including, Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.3 Average Industry experience of all the full-time teachers (including, Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -482,13 +487,13 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Total Industry experience of all the full-time teachers for the latest completed academic year"
+                    "2.2.3.1 Total Industry experience of all the full-time teachers for the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2Faculty6.name}
-                    value={form2Faculty6.value}
+                    name={form2Faculty7.name}
+                    value={form2Faculty7.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>

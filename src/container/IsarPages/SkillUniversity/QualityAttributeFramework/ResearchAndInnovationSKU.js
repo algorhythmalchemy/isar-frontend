@@ -75,6 +75,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
+  const [form9External78, errorForm9External78] = useField("form9External78");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -212,6 +213,10 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.consultancyAndTraining?.training?.revenueGenerated,
         ]);
 
+        setFieldValue("form9External78", [
+          res?.consultancyAndTraining?.training?.masterTrainer,
+        ]);
+
         setFieldValue(
           "form9External7Doc",
           res?.consultancyAndTraining?.supportingDocuments || [
@@ -253,7 +258,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.1 External Research Grants")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -265,7 +270,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -400,7 +405,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.2 Research Publications")}
                 </Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -767,7 +772,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                     "9.5 Research Fellowships/ number of skill-related research work handled for the industry"
                   )}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -778,7 +783,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -911,7 +916,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.6 Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+                {/* <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -1035,7 +1040,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("9.7 Consultancy and Training")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -1047,7 +1052,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -1144,8 +1149,8 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form9External51.name}
-                    value={form9External51.value}
+                    name={form9External78.name}
+                    value={form9External78.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

@@ -66,6 +66,15 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
 
   const [form1Curriculum5, errorForm1Curriculum5] =
     useField("form1Curriculum5");
+  const [form1Curriculum51, errorForm1Curriculum51] =
+    useField("form1Curriculum51");
+  const [form1Curriculum52, errorForm1Curriculum52] =
+    useField("form1Curriculum52");
+  const [form1Curriculum53, errorForm1Curriculum53] =
+    useField("form1Curriculum53");
+  const [form1Curriculum54, errorForm1Curriculum54] =
+    useField("form1Curriculum54");
+
   const [form1Curriculum6, errorForm1Curriculum6] =
     useField("form1Curriculum6");
 
@@ -73,6 +82,8 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
     useField("form1Curriculum7");
   const [form1Curriculum71, errorForm1Curriculum71] =
     useField("form1Curriculum71");
+  const [form1Curriculum72, errorForm1Curriculum72] =
+    useField("form1Curriculum72");
   const [form1Curriculum7Doc, errorForm1Curriculum7Doc] = useField(
     "form1Curriculum7Doc"
   );
@@ -189,6 +200,13 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
           //   })
           // )
         );
+        setFieldValue("form1Curriculum51", data?.skillOrientation?.totalNsqf);
+        setFieldValue("form1Curriculum52", data?.skillOrientation?.totalRpl);
+        setFieldValue("form1Curriculum53", data?.skillOrientation?.totalNcvet);
+        setFieldValue(
+          "form1Curriculum54",
+          data?.skillOrientation?.international
+        );
 
         // 1.6 Indian Knowledge System
         setFieldValue(
@@ -215,6 +233,10 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
           data?.onlineAndBlendedLearning?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
           ]
+        );
+        setFieldValue(
+          "form1Curriculum72",
+          data?.onlineAndBlendedLearning?.moocCoursesCount
         );
 
         // 1.8 Curriculum Revision
@@ -310,7 +332,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                   <Typography variant="h6">
                     {t("1.2 Stakeholder Participation")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -321,7 +343,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
@@ -648,8 +670,8 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum45.name}
-                    value={form1Curriculum45.value}
+                    name={form1Curriculum51.name}
+                    value={form1Curriculum51.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -675,8 +697,8 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum45.name}
-                    value={form1Curriculum45.value}
+                    name={form1Curriculum52.name}
+                    value={form1Curriculum52.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -689,8 +711,8 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum45.name}
-                    value={form1Curriculum45.value}
+                    name={form1Curriculum53.name}
+                    value={form1Curriculum53.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -703,8 +725,8 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum45.name}
-                    value={form1Curriculum45.value}
+                    name={form1Curriculum54.name}
+                    value={form1Curriculum54.value}
                     label={"Please Enter Number"}
                   />
                 </FormControl>
@@ -809,7 +831,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
+                    "1. Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -823,13 +845,13 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of MOOCs courses developed and implemented for Skill/Vocational courses aligned with NSQF, which are credited into the curriculumn during the last three years"
+                    "2. Number of MOOCs courses developed and implemented for Skill/Vocational courses aligned with NSQF, which are credited into the curriculumn during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form1Curriculum71.name}
-                    value={form1Curriculum71.value}
+                    name={form1Curriculum72.name}
+                    value={form1Curriculum72.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

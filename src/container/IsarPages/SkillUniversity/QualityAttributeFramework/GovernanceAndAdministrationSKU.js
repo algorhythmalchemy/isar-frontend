@@ -101,10 +101,10 @@ const GovernanceAndAdministrationSKU = ({
           "form7Field4",
           res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
         );
-        setFieldValue(
-          "form7Field3",
-          res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-        );
+        // setFieldValue(
+        //   "form7Field3",
+        //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+        // );
         setFieldValue(
           "form7Field5",
           res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
@@ -205,7 +205,7 @@ const GovernanceAndAdministrationSKU = ({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission Which are aligned with the Institutional Development Plan (IDP) / strategic plan by promoting the same through"
+                    "The Institution has clearly stated its vision and mission Which are aligned with the Institutional Development Plan (IDP) / strategic plan by promoting the same through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -291,9 +291,8 @@ const GovernanceAndAdministrationSKU = ({
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  a.{" "}
                   {t(
-                    "Total number of autonomous colleges affiliated to the University"
+                    "7.2.2.1 Total number of autonomous colleges affiliated to the University"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -313,8 +312,9 @@ const GovernanceAndAdministrationSKU = ({
                   <HelpTooltip title="Inputs on curriculum design received from stakeholders" />
                 </Box> */}
                 <Typography variant="body1" gutterBottom>
-                  b.{" "}
-                  {t("Total number of colleges affiliated to the University")}
+                  {t(
+                    "7.2.2.2 Total number of colleges affiliated to the University"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -408,8 +408,7 @@ const GovernanceAndAdministrationSKU = ({
                     t("Frequency of meetings and Minutes of meetings"),
                     t("Annual reports"),
 
-                    "Curriculum, Academic regulation, calendar, circulars, etc"
-                    ,
+                    "Curriculum, Academic regulation, calendar, circulars, etc",
                   ]}
                 />
               </Grid>
@@ -633,7 +632,9 @@ const GovernanceAndAdministrationSKU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {"7.9 National and International Collaborations and agreements"}
+                    {
+                      "7.9 National and International Collaborations and agreements"
+                    }
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
@@ -654,7 +655,7 @@ const GovernanceAndAdministrationSKU = ({
         </Card>
       </Grid>
 
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -662,7 +663,7 @@ const GovernanceAndAdministrationSKU = ({
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Box sx={{ display: "flex" }}>
+                <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">7.10 Faculty Retention</Typography>
                   <HelpTooltip
                     title={
@@ -676,13 +677,13 @@ const GovernanceAndAdministrationSKU = ({
                       </ul>
                     }
                   />
-                </Box> */}
+                </Box>
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography variant="h6">
                       {t("7.10 Faculty Retention")}
                     </Typography>
-                    {/* <HelpTooltip
+                    <HelpTooltip
                       title={
                         <ul>
                           {[
@@ -693,31 +694,31 @@ const GovernanceAndAdministrationSKU = ({
                           ))}
                         </ul>
                       }
-                    /> */}
+                    />
                   </Box>
-                  {/* <Box mb={2}>
+                  <Box mb={2}>
                     <GlobalTemplateDownload
                       questionId={"7.10"}
                       attributeType={"university"}
                     />
-                  </Box> */}
+                  </Box>
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "Percentage of full-time teachers (including Trainers/Instructors) retained during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
+                <FormControl component="fieldset">
                   <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
                   />
-                </FormControl> */}
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

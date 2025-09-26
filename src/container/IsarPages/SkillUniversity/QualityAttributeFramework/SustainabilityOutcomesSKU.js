@@ -39,7 +39,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
   const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
   const [form10Field7, errorForm10Field7] = useField("form10Field7"); // [{ year1, year2, year3 }]
-  // const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
+  const [form10Field8, errorForm10Field8] = useField("form10Field8"); // [{ year1, year2, year3 }]
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
 
@@ -96,6 +96,10 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
           res?.communityActivities?.collaborationActivities
             ?.totalCommunityActivities,
         ]);
+        setFieldValue("form10Field8", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityEnagagement,
+        ]);
         // setFieldValue("form10Field9", [
         //   res?.communityActivities?.collaborationActivities
         //     ?.collaborationActivitiesConducted,
@@ -137,6 +141,11 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
             documents: item,
           }))
         );
+
+        setFieldValue(
+          "form10FB",
+          res?.surveyfeedback ? res?.surveyfeedback : ""
+        );
       }
     } catch (err) {
       console.error(err);
@@ -172,7 +181,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("10.1 Community Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -184,7 +193,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -261,7 +270,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "a. Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
+                    "10.1.2.1 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -274,12 +283,12 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                 />
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "b. Total number of community engagement activities conducted year-wise during the last three years"
+                    "10.1.2.2 Total number of community engagement activities conducted year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField
-                  name={form10Field7.name}
-                  value={form10Field7.value}
+                  name={form10Field8.name}
+                  value={form10Field8.value}
                   option={[
                     "Total number of community engagement activities conducted",
                   ]}
@@ -458,7 +467,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("10.3 Progressing towards Net Zero")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -469,7 +478,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

@@ -104,15 +104,15 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
-            ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
             : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-            ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
         );
 
         setFieldValue(
@@ -189,7 +189,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -200,14 +200,14 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             {/* % admitted */}
-            <Typography sx={{ mb: 1 }}>
+            {/* <Typography sx={{ mb: 1 }}>
               {t(
                 "Percentage of students admitted in Short-term Training and in the first year of UG and PG programmes against the sanctioned seats during the last three years."
               )}
-            </Typography>
+            </Typography> */}
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1.name}
@@ -437,10 +437,10 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
                 {t(
-                  "8.3 Awards/Prizes/Recognitions in curricular, successful start-ups and extended curricular areas."
+                  "8.3 Awards/Prizes/Recognitions in curricular, and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>
@@ -525,7 +525,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
       </Grid>
 
       {/* Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -533,7 +533,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                 8.4 Learning Experience (Student and Alumni Feedback survey)
               </Typography>
             </Box>
-            {/* <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
+            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   {t(
@@ -547,7 +547,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                   attributeType={"university"}
                 />
               </Box>
-            </Box> */}
+            </Box>
             <Grid container>
               <Grid>
                 <Typography>
@@ -556,7 +556,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -598,11 +598,11 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid> */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

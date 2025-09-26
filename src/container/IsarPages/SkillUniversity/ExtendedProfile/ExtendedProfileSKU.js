@@ -289,7 +289,7 @@ const ExtendedProfileSKU = () => {
               {t(
                 "a. Number of students enrolled year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
@@ -297,7 +297,7 @@ const ExtendedProfileSKU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -361,7 +361,7 @@ const ExtendedProfileSKU = () => {
               {t(
                 "b. Number of full-time teachers on rolls including Trainers/Instructors year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
@@ -369,7 +369,7 @@ const ExtendedProfileSKU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -433,7 +433,7 @@ const ExtendedProfileSKU = () => {
               {t(
                 "c. Number of full-time teachers on rolls including Trainers/Instructors (without repeat count) during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
@@ -441,7 +441,7 @@ const ExtendedProfileSKU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -496,7 +496,7 @@ const ExtendedProfileSKU = () => {
               {t(
                 "d. Number of courses (without repeat count) across all the programmes during the last three years."
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section4?.map((item, index) => (
@@ -504,7 +504,7 @@ const ExtendedProfileSKU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
