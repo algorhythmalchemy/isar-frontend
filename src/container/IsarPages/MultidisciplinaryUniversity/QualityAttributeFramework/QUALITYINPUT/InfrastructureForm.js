@@ -213,7 +213,7 @@ export default function InfrastructureForm({
               };
             } else if (idx == 8) {
               return {
-                number: item.booleanValue?.isAvailable.toString(),
+                number: item.details?.capacity?.toString(),
                 details: item.booleanValue?.details,
                 supportingDocuments: item.supportingDocuments[0],
               };

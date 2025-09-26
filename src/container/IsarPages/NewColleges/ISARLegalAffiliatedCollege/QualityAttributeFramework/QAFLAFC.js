@@ -333,101 +333,76 @@ const stepSchemas = [
   }),
   // Form 6 Validations
   Yup.object().shape({
-    form6Field1: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field2: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field3: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field10: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field11: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // --- Validation for Multi-Select Checkboxes ---
+    // Ensures at least one option is selected in each group.
+    form6Field1: Yup.array().min(1, "Please select at least one option."),
+    form6Field2: Yup.array().min(1, "Please select at least one option."),
+    form6Field3: Yup.array().min(1, "Please select at least one option."),
+    form6Field10: Yup.array().min(1, "Please select at least one option."),
+    form6Field11: Yup.array().min(1, "Please select at least one option."),
+
+    // --- Validation for Value Education Number Inputs ---
     form6Field4: Yup.string()
       .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+      .matches(/^[0-9]+$/, "Only numeric values are allowed"),
     form6Field5: Yup.string()
       .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form6Field8: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year2: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year3: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-        })
-      )
-      .min(1, "At least one row is required")
-      .required("Table data is required"),
-    // form6Field6Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
-    // form6Field9Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
+      .matches(/^[0-9]+$/, "Only numeric values are allowed"),
+
+    // --- (FIXED) Validation for Sports Participation Table ---
+    // This now targets the correct field name 'form6SportsParticipationTable'
+    // and validates its object-based structure.
+    form6SportsParticipationTable: Yup.object().shape({
+      interCollegiate: Yup.object().shape({
+        year1: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year2: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year3: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+      }),
+      state: Yup.object().shape({
+        year1: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year2: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year3: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+      }),
+      regional: Yup.object().shape({
+        year1: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year2: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year3: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+      }),
+      national: Yup.object().shape({
+        year1: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year2: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+        year3: Yup.string()
+          .required("Required")
+          .matches(/^[0-9]+$/, "Must be a number"),
+      }),
+    }),
+
+    // --- (FIXED) Validation for Village Adoption Radio Group ---
+    // Changed from Yup.array() to Yup.string() to correctly validate the
+    // single string value ("Yes" or "No") from the RadioGroup.
+    form6Field12: Yup.string().required("Please select an option."),
   }),
   // Form 7 Validations
   Yup.object().shape({
@@ -1867,20 +1842,20 @@ const QAFLAFC = () => {
         (key) => checkQAFStatus[key] === true
       );
 
-      // if (!allPreviousFormsSubmitted) {
-      //   // If not all forms are submitted, show a notification and stop.
-      //   notify({
-      //     message:
-      //       "Please complete and save all previous sections before submitting the final form.",
-      //     variant: "warning",
-      //     anchorOrigin: {
-      //       vertical: "top",
-      //       horizontal: "right",
-      //     },
-      //   });
-      //   setSubmitting(false); // Stop the form's submitting state
-      //   return; // Exit the function
-      // }
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
 
       const form10Payload = {
         communityActivities: {
@@ -2004,7 +1979,7 @@ const QAFLAFC = () => {
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[collegeAFCCurrentStep]}
+        validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

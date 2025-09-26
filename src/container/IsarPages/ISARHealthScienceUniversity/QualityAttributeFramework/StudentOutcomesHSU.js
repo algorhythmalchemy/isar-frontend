@@ -99,15 +99,15 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
             "form8Student21",
             res?.graduateProgression?.progressionData != null
               ? [
-                res?.graduateProgression?.progressionData?.year1,
-                res?.graduateProgression?.progressionData?.year2,
-                res?.graduateProgression?.progressionData?.year3,
-              ]
+                  res?.graduateProgression?.progressionData?.year1,
+                  res?.graduateProgression?.progressionData?.year2,
+                  res?.graduateProgression?.progressionData?.year3,
+                ]
               : [
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-                { higherEducation: "", placed: "", entrepreneur: "" },
-              ]
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                  { higherEducation: "", placed: "", entrepreneur: "" },
+                ]
           );
           setFieldValue(
             "form8Student23",
@@ -169,7 +169,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -182,7 +182,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -193,12 +193,12 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
               {/* <AutoFieldText
@@ -209,7 +209,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -224,7 +224,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -303,7 +303,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("8.2 Graduate Progression")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -315,7 +315,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+                  "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                 )}
               </Typography>
               {/* <AutoFieldText
@@ -326,7 +326,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -344,7 +344,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -423,7 +423,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>
@@ -508,7 +508,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
       </Grid>
 
       {/* 8.4 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -519,12 +519,12 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
               </Box>
-              {/* <Box mb={2}>
+              <Box mb={2}>
                 <GlobalTemplateDownload
                   questionId={"8.4"}
                   attributeType={"university"}
                 />
-              </Box> */}
+              </Box>
             </Box>
             <Grid container>
               <Grid>
@@ -534,7 +534,7 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -576,11 +576,11 @@ const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                     </Box>
                   ))}
                 </Box>
-              </Grid> */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

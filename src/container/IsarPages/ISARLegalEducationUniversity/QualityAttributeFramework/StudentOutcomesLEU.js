@@ -47,12 +47,18 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const [form8law1, errorForm8law1] = useField("form8law1");
   const [form8law2, errorForm8law2] = useField("form8law2");
   const [form8lawDoc, errorForm8lawDoc] = useField("form8lawDoc");
+  // Section 8.3 - Corrected Name
+const [form8Student31Data, errorForm8Student31Data] = useField("form8Student31Data");
 
-  // Section 8.4 awards/prizes
-  const [form8Student3, errorForm8Student3] = useField("form8Student3");
-  const [form8Student31, errorForm8Student31] = useField("form8Student31");
-  const [form8Student3Doc, errorForm8Student3Doc] =
-    useField("form8Student3Doc");
+// Section 8.4 awards/prizes - Corrected Names
+const [form8Student41, errorForm8Student41] = useField("form8Student41");
+const [form8Student42, errorForm8Student42] = useField("form8Student42");
+
+  // // Section 8.4 awards/prizes
+  // const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  // const [form8Student31, errorForm8Student31] = useField("form8Student31");
+  // const [form8Student3Doc, errorForm8Student3Doc] =
+  //   useField("form8Student3Doc");
 
   // Final database section
   const [form8Student4Doc, errorForm8Student4Doc] =
@@ -131,42 +137,59 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
               },
             ]
           );
-          setFieldValue(
-            "form8Student3",
-            ...res?.awardsAndRecognitions?.academicAwardsCount
-          );
-          setFieldValue(
-            "form8Student31",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
-          );
-          setFieldValue(
-            "form8Student3Doc",
-            res?.awardsAndRecognitions?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.3",
-                previewUrl: "",
-              },
-            ]
-          );
-          setFieldValue(
-            "form8Student4Doc",
-            res?.learningExperienceSurvey?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.4",
-                previewUrl: "",
-              },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
-            ]
-          );
+          // Add this for section 8.3
+setFieldValue(
+  "form8Student31Data",
+  res?.independentLawPractitioner?.enrolledWithBarCouncil != null
+    ? [res?.independentLawPractitioner?.enrolledWithBarCouncil]
+    : [{ year1: "", year2: "", year3: "" }]
+);
+
+// Correct these for section 8.4
+setFieldValue(
+  "form8Student41", // Corrected name
+  res?.awardsAndRecognitions?.academicAwardsCount
+);
+setFieldValue(
+  "form8Student42", // Corrected name
+  res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+);
+          // setFieldValue(
+          //   "form8Student3",
+          //   ...res?.awardsAndRecognitions?.academicAwardsCount
+          // );
+          // setFieldValue(
+          //   "form8Student31",
+          //   ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          // );
+          // setFieldValue(
+          //   "form8Student3Doc",
+          //   res?.awardsAndRecognitions?.supportingDocuments || [
+          //     {
+          //       purpose: "",
+          //       fileId: "",
+          //       questionId: "8.3",
+          //       previewUrl: "",
+          //     },
+          //   ]
+          // );
+          // setFieldValue(
+          //   "form8Student4Doc",
+          //   res?.learningExperienceSurvey?.supportingDocuments || [
+          //     {
+          //       purpose: "",
+          //       fileId: "",
+          //       questionId: "8.4",
+          //       previewUrl: "",
+          //     },
+          //     // {
+          //     //   purpose: "",
+          //     //   fileId: "",
+          //     //   questionId: "8.5",
+          //     //   previewUrl: "",
+          //     // },
+          //   ]
+          // );
         } else {
           console.error("No data found");
         }
@@ -449,8 +472,8 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <FinancialYearField
-                  name={form8law2.name}
-                  value={form8law2.value}
+                  name={form8Student31Data.name}
+                  value={form8Student31Data.value}
                   option={[
                     "Number of graduated students enrolled with State Bar Council",
                   ]}
@@ -529,8 +552,8 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    name={form8Student3.name}
-                    value={form8Student3.value}
+                    name={form8Student41.name}
+                    value={form8Student41.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>
@@ -545,8 +568,8 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    name={form8Student31.name}
-                    value={form8Student31.value}
+                    name={form8Student42.name}
+                    value={form8Student42.value}
                     label={t("Please Enter Number")}
                   />
                 </FormControl>

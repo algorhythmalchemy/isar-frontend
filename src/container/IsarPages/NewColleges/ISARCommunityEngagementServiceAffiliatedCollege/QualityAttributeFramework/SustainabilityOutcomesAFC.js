@@ -28,7 +28,6 @@ import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
 import TextField from "@mui/material/TextField";
-const [form10FB, errorForm10FB] = useField("form10FB");
 
 function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -38,6 +37,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
 
   const { values, setFieldValue } = useFormikContext();
 
+  const [form10FB, errorForm10FB] = useField("form10FB");
   const [form10Field1, errorForm10Field1] = useField("form10Field1");
   const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
@@ -173,6 +173,11 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10FB",
+            res?.surveyfeedback ? res?.surveyfeedback : ""
           );
         } else {
           console.error("No data found");
