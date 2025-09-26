@@ -224,12 +224,12 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
             "form1Curriculum81",
             res?.curriculumRevision?.revisedCoursesCount
           );
-          setFieldValue(
-            "form1Curriculum84",
-            res?.curriculumRevision?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
-            ]
-          );
+          // setFieldValue(
+          //   "form1Curriculum84",
+          //   res?.curriculumRevision?.supportingDocuments || [
+          //     { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+          //   ]
+          // );
         } else {
           console.error("No data found");
         }
@@ -237,7 +237,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -310,7 +310,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
                   <Typography variant="h6">
                     {t("1.2 Stakeholder Participation")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -321,7 +321,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
@@ -396,7 +396,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {("1.4 Practical and Field Focus")}
+                {"1.4 Practical and Field Focus"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -581,7 +581,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("1.5 Indian Knowledge System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -592,7 +592,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -631,7 +631,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("1.6 Online and Blended Learning")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -764,7 +764,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("1.7 Curriculum Revision")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -775,7 +775,7 @@ const CurriculamLEU = ({ setCountValue, onFormLoadComplete }) => {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

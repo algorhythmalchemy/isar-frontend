@@ -183,7 +183,7 @@ const GovernanceAndAdministrationLEU = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -286,7 +286,7 @@ const GovernanceAndAdministrationLEU = ({
                   <Typography variant="h6">
                     {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  {/* <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -425,7 +425,7 @@ const GovernanceAndAdministrationLEU = ({
                   <Typography variant="h6">
                     {t("7.6 Efforts for Employability")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -436,7 +436,7 @@ const GovernanceAndAdministrationLEU = ({
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <MultiSelectCheckboxField
                   name="form7Field8"
@@ -473,7 +473,7 @@ const GovernanceAndAdministrationLEU = ({
                   <Typography variant="h6">
                     {t("7.7 Grievance Handling")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -484,7 +484,7 @@ const GovernanceAndAdministrationLEU = ({
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -521,7 +521,7 @@ const GovernanceAndAdministrationLEU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">{t("7.8 e-Governance")}</Typography>
-                  <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of e-governance implementation may be asked during verification" />
+                  {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of e-governance implementation may be asked during verification" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -612,13 +612,13 @@ const GovernanceAndAdministrationLEU = ({
                     "Percentage of full-time teachers retained during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
+                {/* <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field12.name}
                     value={form7Field12.value}
                     label={t("Please Enter Number")}
                   />
-                </FormControl>
+                </FormControl> */}
               </Grid>
             </Grid>
           </CardContent>

@@ -215,7 +215,7 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -247,7 +247,7 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
                     "Technology-based learning",
                     "Peer teaching",
                     "Problem-based Learning",
-                    "Any other, please specify",
+                    "Any other",
                   ]}
                 />
               </Grid>
@@ -267,7 +267,7 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("5.2 Learning Management System")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -278,7 +278,7 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -313,13 +313,13 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.3 Field -Academia Linkage")}
+                {t("5.3 Field-Academia Linkage")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample evaluative report submitted by the students upon completion of field/industry visits may be"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -428,11 +428,11 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("5.6 Academic Grievances Redressal")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Sample documents for each option may be sought during verification"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -467,11 +467,11 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("5.7 Adherence to Academic Calendar")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Relevant proof showing timely handing over of degree certificates"
                   )}
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

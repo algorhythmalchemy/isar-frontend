@@ -48,11 +48,12 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
   const [form8law2, errorForm8law2] = useField("form8law2");
   const [form8lawDoc, errorForm8lawDoc] = useField("form8lawDoc");
   // Section 8.3 - Corrected Name
-const [form8Student31Data, errorForm8Student31Data] = useField("form8Student31Data");
+  const [form8Student31Data, errorForm8Student31Data] =
+    useField("form8Student31Data");
 
-// Section 8.4 awards/prizes - Corrected Names
-const [form8Student41, errorForm8Student41] = useField("form8Student41");
-const [form8Student42, errorForm8Student42] = useField("form8Student42");
+  // Section 8.4 awards/prizes - Corrected Names
+  const [form8Student41, errorForm8Student41] = useField("form8Student41");
+  const [form8Student42, errorForm8Student42] = useField("form8Student42");
 
   // // Section 8.4 awards/prizes
   // const [form8Student3, errorForm8Student3] = useField("form8Student3");
@@ -138,22 +139,22 @@ const [form8Student42, errorForm8Student42] = useField("form8Student42");
             ]
           );
           // Add this for section 8.3
-setFieldValue(
-  "form8Student31Data",
-  res?.independentLawPractitioner?.enrolledWithBarCouncil != null
-    ? [res?.independentLawPractitioner?.enrolledWithBarCouncil]
-    : [{ year1: "", year2: "", year3: "" }]
-);
+          setFieldValue(
+            "form8Student31Data",
+            res?.independentLawPractitioner?.enrolledWithBarCouncil != null
+              ? [res?.independentLawPractitioner?.enrolledWithBarCouncil]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
 
-// Correct these for section 8.4
-setFieldValue(
-  "form8Student41", // Corrected name
-  res?.awardsAndRecognitions?.academicAwardsCount
-);
-setFieldValue(
-  "form8Student42", // Corrected name
-  res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
-);
+          // Correct these for section 8.4
+          setFieldValue(
+            "form8Student41", // Corrected name
+            res?.awardsAndRecognitions?.academicAwardsCount
+          );
+          setFieldValue(
+            "form8Student42", // Corrected name
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          );
           // setFieldValue(
           //   "form8Student3",
           //   ...res?.awardsAndRecognitions?.academicAwardsCount
@@ -210,7 +211,7 @@ setFieldValue(
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -221,12 +222,12 @@ setFieldValue(
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
               {/* <AutoFieldText
@@ -237,7 +238,7 @@ setFieldValue(
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -252,7 +253,7 @@ setFieldValue(
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -331,7 +332,7 @@ setFieldValue(
                 <Typography variant="h6">
                   {t("8.2 Graduate Progression")}
                 </Typography>
-                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+                {/* <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -343,7 +344,7 @@ setFieldValue(
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+                  "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                 )}
               </Typography>
               {/* <AutoFieldText
@@ -354,7 +355,7 @@ setFieldValue(
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -372,7 +373,7 @@ setFieldValue(
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -539,7 +540,7 @@ setFieldValue(
                   "8.4 Awards/Prizes/Recognitions in curricular and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>

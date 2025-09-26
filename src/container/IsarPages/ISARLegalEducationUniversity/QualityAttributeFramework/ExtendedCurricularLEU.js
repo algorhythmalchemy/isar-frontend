@@ -26,6 +26,9 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getExtendedCurricularEngagements } from "../ISARLegalEducationUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 
 const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -97,29 +100,29 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
           setFieldValue(
             "form6Field2",
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
           setFieldValue(
             "form6Field3",
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
           setFieldValue(
@@ -149,11 +152,11 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
           // other‑details field
           setFieldValue(
@@ -165,23 +168,38 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
+          // setFieldValue(
+          //   "form6Field12",
+          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+          //     null
+          //     ? []
+          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+          //         (item) => ({
+          //           optionId: item?.optionId,
+          //           documents: item,
+          //         })
+          //       )
+          // );
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
+            res?.communityAndHealth?.villageAdopted?.adopted
+          );
+          setFieldValue(
+            "form6Field13",
+            res?.communityAndHealth?.supportingDocuments === null
               ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+              : res?.communityAndHealth?.legalAid?.supportingDocuments?.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
         } else {
           console.error("No data found");
@@ -190,7 +208,7 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -272,11 +290,11 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={t(
                   "Attendance certificates of selected student's and faculty members may be sought during verification"
                 )}
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -438,11 +456,11 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Typography variant="h6">
                   {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={t(
                     "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                   )}
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -561,7 +579,7 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("6.6 Community Focused Activities")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -573,7 +591,7 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -622,14 +640,30 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  {t("6.6.3 Adoption of villages (such as UBA)")}
                 </Typography>
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={["Adoption of villages (such as UBA)"]}
-                  QuestionId="6.6.3"
-                />
+
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
