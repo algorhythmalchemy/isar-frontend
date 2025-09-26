@@ -101,7 +101,26 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             ? [res?.studentEnrollment?.sanctionedSeats]
             : [{ year1: "", year2: "", year3: "" }]
         );
-
+        setFieldValue(
+          "form8Student8_1_2_1",
+          res?.studentEnrollment?.studentsAdmittedFirstYear
+        );
+        setFieldValue(
+          "form8Student8_1_2_2",
+          res?.studentEnrollment?.sanctionedSeatsFirstYear
+        );
+        setFieldValue(
+          "form8Student8_1_2_2_1",
+          res?.studentEnrollment?.sanctionedSeatsMultidisciplinary != null
+            ? [res?.studentEnrollment?.sanctionedSeatsMultidisciplinary]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+        setFieldValue(
+          "form8Student13",
+          res?.studentEnrollment?.sanctionedSeats != null
+            ? [res?.studentEnrollment?.sanctionedSeats]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
         setFieldValue(
           "form8Student1Doc",
           res?.studentEnrollment?.supportingDocuments || [
