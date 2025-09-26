@@ -2015,13 +2015,13 @@ export default function QualityFormContainer() {
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 9) {
+              } else if (index === 8) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
                   details: {
-                    text: "",
-                    capacity: "",
+                    text: null,
+                    capacity: item?.number,
                     facilitiesDescription: "",
                   },
                   booleanValue: {
@@ -2435,8 +2435,8 @@ export default function QualityFormContainer() {
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
-          studentsAdmittedForResearchFocusProg: stepValues?.form8Student15[0],
-          sanctionedSeats: stepValues?.form8Student13[0],
+          studentsAdmittedForResearchFocusProg: stepValues?.form8Student15?.[0],
+          sanctionedSeats: stepValues?.form8Student13?.[0],
           sanctionedSeatsPhdStudents: stepValues?.form8PhdStudents[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
@@ -2583,6 +2583,7 @@ export default function QualityFormContainer() {
             (item) => item?.documents
           ),
         },
+        surveyfeedback: stepValues?.form10FB,
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }

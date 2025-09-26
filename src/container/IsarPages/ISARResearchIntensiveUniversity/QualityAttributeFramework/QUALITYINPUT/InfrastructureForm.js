@@ -196,17 +196,17 @@ export default function InfrastructureForm({
 
         const essentials = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "ESSENTIAL")
-          .map((item) => {
-            if (item.facilityId === 4 || item.facilityId === 5) {
+          .map((item, idx) => {
+            if (idx == 3 || idx == 4) {
               return {
                 number: item.details?.capacity,
                 details: item.details?.facilitiesDescription,
                 supportingDocuments: item.supportingDocuments[0],
               };
-            } else if (item.facilityId === 9) {
+            } else if (idx == 8) {
               return {
-                number: item.booleanValue?.isAvailable?.toString() ?? "false",
-                details: item.booleanValue?.details ?? "",
+                number: item.details?.capacity?.toString(),
+                details: item.booleanValue?.details,
                 supportingDocuments: item.supportingDocuments[0],
               };
             } else {

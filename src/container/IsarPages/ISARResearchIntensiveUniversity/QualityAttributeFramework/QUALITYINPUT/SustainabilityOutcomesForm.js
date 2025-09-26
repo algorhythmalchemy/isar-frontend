@@ -110,7 +110,6 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form10Field11",
-
           res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
             optionId: item?.optionId,
             documents: item,
@@ -335,8 +334,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"
-                  name="form10Field12"
-                  value={form10Field12.value}
+                  name="form10Field13"
+                  value={form10Field13.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
                     t("Solar energy/Wind energy"),

@@ -172,6 +172,9 @@ const initialState = {
       },
     ],
     form4Financial2: "",
+    form4Financial4_2_2_1: [{ year1: "", year2: "", year3: "" }],
+    form4Financial4_2_3_1: [{ year1: "", year2: "", year3: "" }],
+
     form4Financial22: [{ year1: "", year2: "", year3: "" }],
     form4Financial21Doc: [
       {
@@ -288,6 +291,7 @@ const initialState = {
     form8Student1: "",
     form8Student12: [{ year1: "", year2: "", year3: "" }],
     form8Student13: [{ year1: "", year2: "", year3: "" }],
+    form8PhdStudents: [{ year1: "", year2: "", year3: "" }],
     form8Student1Doc: [
       {
         purpose: "",
@@ -314,6 +318,7 @@ const initialState = {
       },
     ],
     form8Student3: "",
+    form8Student83: "",
     form8Student31: "",
     form8Student3Doc: [
       {
@@ -377,6 +382,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form9External15: [{ year1: "", year2: "", year3: "" }],
     form9External5: "",
     form9External51: "",
     form9External5Doc: [

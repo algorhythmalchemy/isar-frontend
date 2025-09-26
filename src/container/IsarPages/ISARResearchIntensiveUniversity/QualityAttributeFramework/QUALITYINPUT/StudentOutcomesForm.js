@@ -162,12 +162,12 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form8Student83",
-          ...res?.awardsAndRecognitions?.academicAwardsCount
+          res?.awardsAndRecognitions?.academicAwardsCount
         );
 
         setFieldValue(
           "form8Student31",
-          ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
         );
 
         setFieldValue(
@@ -180,11 +180,6 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
               previewUrl: "",
             },
           ]
-        );
-
-        setFieldValue(
-          "form8Student83",
-          ...res?.awardsAndRecognitions?.academicAwardsCount
         );
 
         setFieldValue(
