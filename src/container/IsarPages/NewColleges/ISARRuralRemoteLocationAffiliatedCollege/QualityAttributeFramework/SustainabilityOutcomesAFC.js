@@ -450,7 +450,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                 t("organic farming"),
                 t("solar technician roles"),
                 t("agriculture entrepreneur"),
-                t("Any other specify"),
+                t("Any other, please specify"),
               ]}
             />
             {/* </CardContent>

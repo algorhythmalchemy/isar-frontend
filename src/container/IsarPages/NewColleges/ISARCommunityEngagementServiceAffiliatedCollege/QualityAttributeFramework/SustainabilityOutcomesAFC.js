@@ -472,7 +472,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     "organic farming ",
                     "solar technician roles",
                     "agriculture entrepreneur",
-                    "Any other specify ",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
@@ -489,7 +489,7 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                   options={[
                     " reduced energy bills ",
                     "increased income from eco friendly enterprises",
-                    "Any other specify ",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
