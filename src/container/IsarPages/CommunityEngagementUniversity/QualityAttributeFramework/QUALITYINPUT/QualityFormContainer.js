@@ -2715,7 +2715,7 @@ export default function QualityFormContainer() {
         return (
           <>
             <Form>
-              {JSON.stringify(errors)}
+              {/* {JSON.stringify(errors)} */}
               {sectionGroups.map((group, gi) => (
                 <Box key={gi} mb={4} mt={2}>
                   {/* Group header */}
