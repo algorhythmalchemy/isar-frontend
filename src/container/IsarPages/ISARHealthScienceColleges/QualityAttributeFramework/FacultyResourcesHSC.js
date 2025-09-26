@@ -58,6 +58,10 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
     errorForm2FacultyTotalFacultyTeachingExperienceYears,
   ] = useField("form2FacultyTotalFacultyTeachingExperienceYears");
   const [
+    form2FacultyTotalFacultyTeachingExperienceYears2,
+    errorForm2FacultyTotalFacultyTeachingExperienceYears2,
+  ] = useField("form2FacultyTotalFacultyTeachingExperienceYears2");
+  const [
     form2FacultyQualityExperienceDoc2,
     errorForm2FacultyQualityExperienceDoc2,
   ] = useField("form2FacultyQualityExperienceDoc2");
@@ -140,8 +144,13 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
               ?.totalFacultyTeachingExperienceYears
           );
           setFieldValue(
+            "form2FacultyTotalFacultyTeachingExperienceYears2",
+            res?.facultyNumOfFac
+              ?.form2FacultyTotalFacultyTeachingExperienceYears2
+          );
+          setFieldValue(
             "form2FacultyAverageExperienceYears",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || 0
+            res?.facultyAvgExp?.form2FacultyAverageExperienceYears || 0
           );
           setFieldValue(
             "form2FacultyQualityExperienceDoc2",
@@ -183,7 +192,7 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -269,7 +278,8 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1 Percentage of teachers with doctoral degree and other eligibilities
+                  2.2.1 Percentage of teachers with doctoral degree and other
+                  eligibilities
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
                   Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B
@@ -286,7 +296,7 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.value
                     }
                   /> */}
-                  <InputTextField
+                  {/* <InputTextField
                     name={
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.name
                     }
@@ -294,7 +304,7 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
                       form2FacultyTeachersWithDoctoralOrEquivalentPercentage.value
                     }
                     label={"Please Enter Number"}
-                  />
+                  /> */}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -444,20 +454,21 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>2.2.3 Faculty representation in National /
-                  International regulatory bodies </Typography>
+                <Typography sx={{ mb: 1 }}>
+                  2.2.3 Faculty representation in National / International
+                  regulatory bodies{" "}
+                </Typography>
 
                 <Typography sx={{ mb: 1 }}>
-                  2.2.3.1 Number of faculty in National
-                  /International Apex/Regulatory bodies or
-                  societies in last three  years
+                  2.2.3.1 Number of faculty in National /International
+                  Apex/Regulatory bodies or societies in last three years
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2FacultyTotalFacultyTeachingExperienceYears.name}
+                    name={form2FacultyTotalFacultyTeachingExperienceYears2.name}
                     value={
-                      form2FacultyTotalFacultyTeachingExperienceYears.value
+                      form2FacultyTotalFacultyTeachingExperienceYears2.value
                     }
                     label={"Please Enter Number"}
                   />
@@ -610,7 +621,14 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organization such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years.
+                  Percentage of faculty who attended orientation programme/
+                  faculty development programmes and/or refresher courses
+                  organized by Govt. of India organization such as MMTTC, AICTE,
+                  UGC and ARPIT and those who attended special training
+                  programmes such as Basic Course in Medical Education, Basic
+                  Life Support, Advanced Life Support, Research Methodology,
+                  Curriculum Implementation Support Programmes (CISP) and
+                  similar programmes during the last three years.
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -622,7 +640,7 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
                       form2FacultyTeachersInDevelopmentProgramsPercentage.value
                     }
                   /> */}
-                  <InputTextField
+                  {/* <InputTextField
                     name={
                       form2FacultyTeachersInDevelopmentProgramsPercentage.name
                     }
@@ -630,12 +648,19 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
                       form2FacultyTeachersInDevelopmentProgramsPercentage.value
                     }
                     label={"Please Enter Number"}
-                  />
+                  /> */}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organization such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years
+                  2.3.1 Number of full-time teachers who attended orientation
+                  programme/ faculty development programmes and/or refresher
+                  courses organized by Govt. of India organization such as
+                  MMTTC, AICTE, UGC and ARPIT and those who attended special
+                  training programmes such as Basic Course in Medical Education,
+                  Basic Life Support, Advanced Life Support, Research
+                  Methodology, Curriculum Implementation Support Programmes
+                  (CISP) and similar programmes during the last three years
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
