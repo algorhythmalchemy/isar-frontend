@@ -8,21 +8,21 @@ export default function ProfileOfMLTUniversity() {
   return (
     <Box>
       <Head>
-        <title>Profile of Multidisciplinary University | NAAC</title>
+        <title>Profile of College | Multidisciplinary University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Profile of Multidisciplinary University"
+          content="NAAC Profile of College | Multidisciplinary University"
         />
         <meta
           property="og:title"
-          content="Profile of Multidisciplinary University"
+          content="Profile of College | Multidisciplinary University"
         />
         <meta
           property="og:description"
-          content="NAAC Profile of Multidisciplinary University"
+          content="NAAC Profile of College | Multidisciplinary University"
         />
       </Head>
-      <p>Profile of Multidisciplinary University</p>
+      <p>Profile of College | Multidisciplinary University</p>
     </Box>
   );
 }

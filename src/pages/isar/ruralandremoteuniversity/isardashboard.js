@@ -8,21 +8,21 @@ export default function ISARDashboardRARUniversity() {
   return (
     <Box>
       <Head>
-        <title>ISAR Dashboard Rural & Remote University| NAAC</title>
+        <title>ISAR Dashboard | Rural & Remote University | NAAC</title>
         <meta
           name="description"
-          content="NAAC ISAR Dashboard Rural & Remote University"
+          content="NAAC ISAR Dashboard | Rural & Remote University"
         />
         <meta
           property="og:title"
-          content="ISAR Dashboard Rural & Remote University"
+          content="ISAR Dashboard | Rural & Remote University"
         />
         <meta
           property="og:description"
-          content="NAAC ISAR Dashboard Rural & Remote University"
+          content="NAAC ISAR Dashboard | Rural & Remote University"
         />
       </Head>
-      <p>Isar Dashboard Rural & Remote University</p>
+      <p>Isar Dashboard | Rural & Remote University</p>
     </Box>
   );
 }

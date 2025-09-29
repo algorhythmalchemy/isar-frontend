@@ -8,21 +8,23 @@ export default function ProfileOfCEUniversity() {
   return (
     <Box>
       <Head>
-        <title>Profile of Community Engagement University | NAAC</title>
+        <title>
+          Profile of College | Community Engagement University | NAAC
+        </title>
         <meta
           name="description"
-          content="NAAC Profile of Community Engagement University"
+          content="NAAC Profile of College | Community Engagement University"
         />
         <meta
           property="og:title"
-          content="Profile of Community Engagement University"
+          content="Profile of College | Community Engagement University"
         />
         <meta
           property="og:description"
-          content="NAAC Profile of Community Engagement University"
+          content="NAAC Profile of College | Community Engagement University"
         />
       </Head>
-      <p>Profile of Community Engagement University</p>
+      <p>Profile of College | Community Engagement University</p>
     </Box>
   );
 }

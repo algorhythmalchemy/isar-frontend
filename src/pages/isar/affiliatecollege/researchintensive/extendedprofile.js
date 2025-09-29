@@ -11,19 +11,19 @@ export default function ExtendedProfileRIAFC() {
     <Box>
       <Head>
         <title>
-          Extended Profile Research intensive Affiliate College | NAAC
+          Extended Profile | Research Intensive Affiliate College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Extended Profile Research intensive Affiliate College"
+          content="NAAC Extended Profile | Research Intensive Affiliate College"
         />
         <meta
           property="og:title"
-          content="Extended Profile Research intensive Affiliate College"
+          content="Extended Profile | Research Intensive Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Research intensive Affiliate College"
+          content="NAAC Extended Profile | Research Intensive Affiliate College"
         />
       </Head>
       <ExtendedProfileAFCRI />

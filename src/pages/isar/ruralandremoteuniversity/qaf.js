@@ -10,12 +10,15 @@ export default function QAFRARUniversity() {
   return (
     <Box>
       <Head>
-        <title>QAF Rural & Remote University | NAAC</title>
-        <meta name="description" content="NAAC QAF Rural & Remote University" />
-        <meta property="og:title" content="QAF Rural & Remote University" />
+        <title>QAF | Rural & Remote University | NAAC</title>
+        <meta
+          name="description"
+          content="NAAC QAF | Rural & Remote University"
+        />
+        <meta property="og:title" content="QAF | Rural & Remote University" />
         <meta
           property="og:description"
-          content="NAAC QAF Rural & Remote University"
+          content="NAAC QAF | Rural & Remote University"
         />
       </Head>
       <QAFRARU />

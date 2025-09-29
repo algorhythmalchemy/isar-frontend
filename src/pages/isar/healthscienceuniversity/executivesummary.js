@@ -10,18 +10,18 @@ export default function ExecutiveSummaryHSUniversity() {
   return (
     <Box>
       <Head>
-        <title>Executive Summary Health Science University | NAAC</title>
+        <title>Executive Summary | Health Science University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Executive Summary Health Science University"
+          content="NAAC Executive Summary | Health Science University"
         />
         <meta
           property="og:title"
-          content="Executive Summary Health Science University"
+          content="Executive Summary | Health Science University"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Health Science University"
+          content="NAAC Executive Summary | Health Science University"
         />
       </Head>
       <ExecutiveSummaryHSU />

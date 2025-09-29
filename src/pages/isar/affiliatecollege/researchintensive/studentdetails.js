@@ -9,23 +9,23 @@ export default function StudentDetailsRIAFC() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Research intensive Affiliate
+          Student Details for Satisfaction Survey | Research Intensive Affiliate
           College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Research intensive Affiliate College"
+          content="NAAC Student Details for Satisfaction Survey | Research Intensive Affiliate College"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Research intensive Affiliate College"
+          content="Student Details for Satisfaction Survey | Research Intensive Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Research intensive Affiliate College"
+          content="NAAC Student Details for Satisfaction Survey | Research Intensive Affiliate College"
         />
       </Head>
-      <p>Student Details Research intensive Affiliate College</p>
+      <p>Student Details Research Intensive Affiliate College</p>
     </Box>
   );
 }

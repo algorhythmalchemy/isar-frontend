@@ -10,18 +10,18 @@ export default function ExtendedProfileCEUniversity() {
   return (
     <Box>
       <Head>
-        <title>Extended Profile Community Engagement University | NAAC</title>
+        <title>Extended Profile | Community Engagement University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Extended Profile Community Engagement University"
+          content="NAAC Extended Profile | Community Engagement University"
         />
         <meta
           property="og:title"
-          content="Extended Profile Community Engagement University"
+          content="Extended Profile | Community Engagement University"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Community Engagement University"
+          content="NAAC Extended Profile | Community Engagement University"
         />
       </Head>
       <ExtendedProfileCEU />

@@ -1,6 +1,9 @@
 import React from "react";
-import { Box } from "@mui/material";
+
+import Box from "@mui/material/Box";
+
 import Head from "next/head";
+
 import ProfileOfAFC from "@/container/IsarPages/ISARAffiliateCollege/ProfileOfAffiliateCollege/ProfileOfAFC";
 
 export default function ProfileOfAffiliateCollege() {

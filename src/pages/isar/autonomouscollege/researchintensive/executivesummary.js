@@ -9,22 +9,22 @@ export default function ExecutiveSummaryRIATC() {
     <Box>
       <Head>
         <title>
-          Executive Summary Research intensive Autonomous College | NAAC
+          Executive Summary | Research Intensive Autonomous College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Executive Summary Research intensive Autonomous College"
+          content="NAAC Executive Summary | Research Intensive Autonomous College"
         />
         <meta
           property="og:title"
-          content="Executive Summary Research intensive Autonomous College"
+          content="Executive Summary | Research Intensive Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Research intensive Autonomous College"
+          content="NAAC Executive Summary | Research Intensive Autonomous College"
         />
       </Head>
-      <p>Executive summary Research intensive Autonomous College</p>
+      <p>Executive Summary | Research Intensive Autonomous College</p>
     </Box>
   );
 }

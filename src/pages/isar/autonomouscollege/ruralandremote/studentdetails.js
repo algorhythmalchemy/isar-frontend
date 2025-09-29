@@ -9,20 +9,20 @@ export default function StudentDetailsRARATC() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Rural & Remote Autonomous
+          Student Details for Satisfaction Survey | Rural & Remote Autonomous
           College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Rural & Remote Autonomous College"
+          content="NAAC Student Details for Satisfaction Survey | Rural & Remote Autonomous College"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Rural & Remote Autonomous College"
+          content="Student Details for Satisfaction Survey | Rural & Remote Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Rural & Remote Autonomous College"
+          content="NAAC Student Details for Satisfaction Survey | Rural & Remote Autonomous College"
         />
       </Head>
       <p>Student Details Rural & Remote Autonomous College</p>

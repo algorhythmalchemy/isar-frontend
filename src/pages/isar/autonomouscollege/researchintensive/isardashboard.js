@@ -9,22 +9,22 @@ export default function ISARDashboardRIATC() {
     <Box>
       <Head>
         <title>
-          ISAR Dashboard Research intensive Autonomous College| NAAC
+          ISAR Dashboard | Research Intensive Autonomous College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC ISAR Dashboard Research intensive Autonomous College"
+          content="NAAC ISAR Dashboard | Research Intensive Autonomous College"
         />
         <meta
           property="og:title"
-          content="ISAR Dashboard Research intensive Autonomous College"
+          content="ISAR Dashboard | Research Intensive Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC ISAR Dashboard Research intensive Autonomous College"
+          content="NAAC ISAR Dashboard | Research Intensive Autonomous College"
         />
       </Head>
-      <p>Isar Dashboard Research intensive Autonomous College</p>
+      <p>ISAR Dashboard | Research Intensive Autonomous College</p>
     </Box>
   );
 }

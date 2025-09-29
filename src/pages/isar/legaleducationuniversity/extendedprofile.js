@@ -10,18 +10,18 @@ export default function ExtendedProfileLEUniversity() {
   return (
     <Box>
       <Head>
-        <title>Extended Profile Legal Education University | NAAC</title>
+        <title>Extended Profile | Legal Education University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Extended Profile Legal Education University"
+          content="NAAC Extended Profile | Legal Education University"
         />
         <meta
           property="og:title"
-          content="Extended Profile Legal Education University"
+          content="Extended Profile | Legal Education University"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Legal Education University"
+          content="NAAC Extended Profile | Legal Education University"
         />
       </Head>
       <ExtendedProfileLEU />

@@ -10,18 +10,18 @@ export default function QAFRARAFC() {
   return (
     <Box>
       <Head>
-        <title>QAF Rural & Remote Affiliate College | NAAC</title>
+        <title>QAF | Rural & Remote Affiliate College | NAAC</title>
         <meta
           name="description"
-          content="NAAC QAF Rural & Remote Affiliate College"
+          content="NAAC QAF | Rural & Remote Affiliate College"
         />
         <meta
           property="og:title"
-          content="QAF Rural & Remote Affiliate College"
+          content="QAF | Rural & Remote Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC QAF Rural & Remote Affiliate College"
+          content="NAAC QAF | Rural & Remote Affiliate College"
         />
       </Head>
       <QAFAFCRAR />

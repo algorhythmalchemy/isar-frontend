@@ -10,18 +10,18 @@ export default function ProfileOfHSUniversity() {
   return (
     <Box>
       <Head>
-        <title>Profile of Health Science University | NAAC</title>
+        <title>Profile of College | Health Science University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Profile of Health Science University"
+          content="NAAC Profile of College | Health Science University"
         />
         <meta
           property="og:title"
-          content="Profile of Health Science University"
+          content="Profile of College | Health Science University"
         />
         <meta
           property="og:description"
-          content="NAAC Profile of Health Science University"
+          content="NAAC Profile of College | Health Science University"
         />
       </Head>
       <ProfileOfHSU />

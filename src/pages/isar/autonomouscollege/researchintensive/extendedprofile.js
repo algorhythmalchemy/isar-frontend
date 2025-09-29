@@ -11,19 +11,19 @@ export default function ExtendedProfileRIATC() {
     <Box>
       <Head>
         <title>
-          Extended Profile Research intensive Autonomous College | NAAC
+          Extended Profile | Research Intensive Autonomous College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Extended Profile Research intensive Autonomous College"
+          content="NAAC Extended Profile | Research Intensive Autonomous College"
         />
         <meta
           property="og:title"
-          content="Extended Profile Research intensive Autonomous College"
+          content="Extended Profile | Research Intensive Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Research intensive Autonomous College"
+          content="NAAC Extended Profile | Research Intensive Autonomous College"
         />
       </Head>
       <ExtendedProfileATCRI />

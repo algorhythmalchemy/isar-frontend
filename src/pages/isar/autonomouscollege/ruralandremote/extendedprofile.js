@@ -10,18 +10,20 @@ export default function ExtendedProfileRARATC() {
   return (
     <Box>
       <Head>
-        <title>Extended Profile Rural & Remote Autonomous College | NAAC</title>
+        <title>
+          Extended Profile | Rural & Remote Autonomous College | NAAC
+        </title>
         <meta
           name="description"
-          content="NAAC Extended Profile Rural & Remote Autonomous College"
+          content="NAAC Extended Profile | Rural & Remote Autonomous College"
         />
         <meta
           property="og:title"
-          content="Extended Profile Rural & Remote Autonomous College"
+          content="Extended Profile | Rural & Remote Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Rural & Remote Autonomous College"
+          content="NAAC Extended Profile | Rural & Remote Autonomous College"
         />
       </Head>
       <ExtendedProfileATCRAR />

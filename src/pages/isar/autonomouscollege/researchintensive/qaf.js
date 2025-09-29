@@ -10,18 +10,18 @@ export default function QAFRIATC() {
   return (
     <Box>
       <Head>
-        <title>QAF Research intensive Autonomous College | NAAC</title>
+        <title>QAF | Research Intensive Autonomous College | NAAC</title>
         <meta
           name="description"
-          content="NAAC QAF Research intensive Autonomous College"
+          content="NAAC QAF | Research Intensive Autonomous College"
         />
         <meta
           property="og:title"
-          content="QAF Research intensive Autonomous College"
+          content="QAF | Research Intensive Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC QAF Research intensive Autonomous College"
+          content="NAAC QAF | Research Intensive Autonomous College"
         />
       </Head>
       <QAFATCRI />

@@ -8,21 +8,21 @@ export default function ExecutiveSummaryRARUniversity() {
   return (
     <Box>
       <Head>
-        <title>Executive Summary Rural & Remote University | NAAC</title>
+        <title>Executive Summary | Rural & Remote University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Executive Summary Rural & Remote University"
+          content="NAAC Executive Summary | Rural & Remote University"
         />
         <meta
           property="og:title"
-          content="Executive Summary Rural & Remote University"
+          content="Executive Summary | Rural & Remote University"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Rural & Remote University"
+          content="NAAC Executive Summary | Rural & Remote University"
         />
       </Head>
-      <p>Executive summary Rural & Remote University</p>
+      <p>Executive summary | Rural & Remote University</p>
     </Box>
   );
 }

@@ -10,18 +10,18 @@ export default function ExecutiveSummaryLEUniversity() {
   return (
     <Box>
       <Head>
-        <title>Executive Summary Legal Education University | NAAC</title>
+        <title>Executive Summary | Legal Education University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Executive Summary Legal Education University"
+          content="NAAC Executive Summary | Legal Education University"
         />
         <meta
           property="og:title"
-          content="Executive Summary Legal Education University"
+          content="Executive Summary | Legal Education University"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Legal Education University"
+          content="NAAC Executive Summary | Legal Education University"
         />
       </Head>
       <ExecutiveSummaryLEU />

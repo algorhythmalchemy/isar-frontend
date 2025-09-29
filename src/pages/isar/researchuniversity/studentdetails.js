@@ -9,23 +9,23 @@ export default function StudentDetailsRIUniversity() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Research Intensive University|
-          NAAC
+          Student Details for Satisfaction Survey | Research Intensive
+          University | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Research Intensive University"
+          content="NAAC Student Details for Satisfaction Survey | Research Intensive University"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Research Intensive University"
+          content="Student Details for Satisfaction Survey | Research Intensive University"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Research Intensive University"
+          content="NAAC Student Details for Satisfaction Survey | Research Intensive University"
         />
       </Head>
-      <p>Student Details Research Intensive University</p>
+      <p>Student Details | Research Intensive University</p>
     </Box>
   );
 }

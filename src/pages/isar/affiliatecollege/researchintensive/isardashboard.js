@@ -8,21 +8,23 @@ export default function ISARDashboardRIAFC() {
   return (
     <Box>
       <Head>
-        <title>ISAR Dashboard Research intensive Affiliate College| NAAC</title>
+        <title>
+          ISAR Dashboard | Research Intensive Affiliate College | NAAC
+        </title>
         <meta
           name="description"
-          content="NAAC ISAR Dashboard Research intensive Affiliate College"
+          content="NAAC ISAR Dashboard | Research Intensive Affiliate College"
         />
         <meta
           property="og:title"
-          content="ISAR Dashboard Research intensive Affiliate College"
+          content="ISAR Dashboard | Research Intensive Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC ISAR Dashboard Research intensive Affiliate College"
+          content="NAAC ISAR Dashboard | Research Intensive Affiliate College"
         />
       </Head>
-      <p>Isar Dashboard Research intensive Affiliate College</p>
+      <p>Isar Dashboard | Research Intensive Affiliate College</p>
     </Box>
   );
 }

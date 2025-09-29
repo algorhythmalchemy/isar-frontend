@@ -10,15 +10,18 @@ export default function QAFRIUniversity() {
   return (
     <Box>
       <Head>
-        <title>QAF Research Intensive University | NAAC</title>
+        <title>QAF | Research Intensive University | NAAC</title>
         <meta
           name="description"
-          content="NAAC QAF Research Intensive University"
+          content="NAAC QAF | Research Intensive University"
         />
-        <meta property="og:title" content="QAF Research Intensive University" />
+        <meta
+          property="og:title"
+          content="QAF | Research Intensive University"
+        />
         <meta
           property="og:description"
-          content="NAAC QAF Research Intensive University"
+          content="NAAC QAF | Research Intensive University"
         />
       </Head>
       <QAFRI />
