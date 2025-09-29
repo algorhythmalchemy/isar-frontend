@@ -9,23 +9,23 @@ export default function StudentDetailsRIATC() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Research intensive Autonomous
-          College | NAAC
+          Student Details for Satisfaction Survey | Research Intensive
+          Autonomous College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Research intensive Autonomous College"
+          content="NAAC Student Details for Satisfaction Survey | Research Intensive Autonomous College"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Research intensive Autonomous College"
+          content="Student Details for Satisfaction Survey | Research Intensive Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Research intensive Autonomous College"
+          content="NAAC Student Details for Satisfaction Survey | Research Intensive Autonomous College"
         />
       </Head>
-      <p>Student Details Research intensive Autonomous College</p>
+      <p>Student Details Research Intensive Autonomous College</p>
     </Box>
   );
 }

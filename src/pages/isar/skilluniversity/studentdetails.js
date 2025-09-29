@@ -1,6 +1,9 @@
 import React from "react";
-import { Box } from "@mui/material";
+
+import Box from "@mui/material/Box";
+
 import Head from "next/head";
+
 import StudentDetailsSKU from "@/container/IsarPages/SkillUniversity/StudentDetails/StudentDetailsSKU";
 
 export default function StudentDetailsSkillUniversity() {
@@ -8,19 +11,19 @@ export default function StudentDetailsSkillUniversity() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Skill University| NAAC
+          Student Details for Satisfaction | Survey Skill University | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Skill University"
+          content="NAAC Student Details for Satisfaction Survey | Skill University"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Skill University"
+          content="Student Details for Satisfaction Survey | Skill University"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Skill University"
+          content="NAAC Student Details for Satisfaction Survey | Skill University"
         />
       </Head>
       <StudentDetailsSKU />

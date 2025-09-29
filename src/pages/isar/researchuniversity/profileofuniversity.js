@@ -8,21 +8,21 @@ export default function ProfileOfRIUniversity() {
   return (
     <Box>
       <Head>
-        <title>Profile of Research Intensive University | NAAC</title>
+        <title>Profile of College | Research Intensive University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Profile of Research Intensive University"
+          content="NAAC Profile of College | Research Intensive University"
         />
         <meta
           property="og:title"
-          content="Profile of Research Intensive University"
+          content="Profile of College | Research Intensive University"
         />
         <meta
           property="og:description"
-          content="NAAC Profile of Research Intensive University"
+          content="NAAC Profile of College | Research Intensive University"
         />
       </Head>
-      <p>Profile of Research Intensive University</p>
+      <p>Profile of College | Research Intensive University</p>
     </Box>
   );
 }

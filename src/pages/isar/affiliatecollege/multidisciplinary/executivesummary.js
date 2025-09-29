@@ -9,22 +9,22 @@ export default function ExecutiveSummaryMLTAFC() {
     <Box>
       <Head>
         <title>
-          Executive Summary Multidisciplinary Affiliate College | NAAC
+          Executive Summary | Multidisciplinary Affiliate College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Executive Summary Multidisciplinary Affiliate College"
+          content="NAAC Executive Summary | Multidisciplinary Affiliate College"
         />
         <meta
           property="og:title"
-          content="Executive Summary Multidisciplinary Affiliate College"
+          content="Executive Summary | Multidisciplinary Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Multidisciplinary Affiliate College"
+          content="NAAC Executive Summary | Multidisciplinary Affiliate College"
         />
       </Head>
-      <p>Executive summary Multidisciplinary Affiliate College</p>
+      <p>Executive summary | Multidisciplinary Affiliate College</p>
     </Box>
   );
 }

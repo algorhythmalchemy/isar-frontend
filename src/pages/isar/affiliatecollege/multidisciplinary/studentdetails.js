@@ -9,20 +9,20 @@ export default function StudentDetailsMLTAFC() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Multidisciplinary Affiliate
+          Student Details for Satisfaction Survey | Multidisciplinary Affiliate
           College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Multidisciplinary Affiliate College"
+          content="NAAC Student Details for Satisfaction Survey | Multidisciplinary Affiliate College"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Multidisciplinary Affiliate College"
+          content="Student Details for Satisfaction Survey | Multidisciplinary Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Multidisciplinary Affiliate College"
+          content="NAAC Student Details for Satisfaction Survey | Multidisciplinary Affiliate College"
         />
       </Head>
       <p>Student Details Multidisciplinary Affiliate College</p>

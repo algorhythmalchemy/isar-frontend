@@ -10,18 +10,18 @@ export default function ExtendedProfileHSUniversity() {
   return (
     <Box>
       <Head>
-        <title>Extended Profile Health Science University | NAAC</title>
+        <title>Extended Profile | Health Science University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Extended Profile Health Science University"
+          content="NAAC Extended Profile | Health Science University"
         />
         <meta
           property="og:title"
-          content="Extended Profile Health Science University"
+          content="Extended Profile | Health Science University"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Health Science University"
+          content="NAAC Extended Profile | Health Science University"
         />
       </Head>
       <ExtendedProfileHSU />

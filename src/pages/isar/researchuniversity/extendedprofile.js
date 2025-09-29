@@ -10,18 +10,18 @@ export default function ExtendedProfileRIUniversity() {
   return (
     <Box>
       <Head>
-        <title>Extended Profile Research Intensive University | NAAC</title>
+        <title>Extended Profile | Research Intensive University | NAAC</title>
         <meta
           name="description"
-          content="NAAC Extended Profile Research Intensive University"
+          content="NAAC Extended Profile | Research Intensive University"
         />
         <meta
           property="og:title"
-          content="Extended Profile Research Intensive University"
+          content="Extended Profile | Research Intensive University"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Research Intensive University"
+          content="NAAC Extended Profile | Research Intensive University"
         />
       </Head>
       <ExtendedProfileRI />

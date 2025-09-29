@@ -11,19 +11,19 @@ export default function ExtendedProfileMLTAFC() {
     <Box>
       <Head>
         <title>
-          Extended Profile Multidisciplinary Affiliate College | NAAC
+          Extended Profile | Multidisciplinary Affiliate College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Extended Profile Multidisciplinary Affiliate College"
+          content="NAAC Extended Profile | Multidisciplinary Affiliate College"
         />
         <meta
           property="og:title"
-          content="Extended Profile Multidisciplinary Affiliate College"
+          content="Extended Profile | Multidisciplinary Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Multidisciplinary Affiliate College"
+          content="NAAC Extended Profile | Multidisciplinary Affiliate College"
         />
       </Head>
       <ExtendedProfileAFCMLT />

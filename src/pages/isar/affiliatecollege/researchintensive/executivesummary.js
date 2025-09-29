@@ -9,22 +9,22 @@ export default function ExecutiveSummaryRIAFC() {
     <Box>
       <Head>
         <title>
-          Executive Summary Research intensive Affiliate College | NAAC
+          Executive Summary | Research Intensive Affiliate College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Executive Summary Research intensive Affiliate College"
+          content="NAAC Executive Summary | Research Intensive Affiliate College"
         />
         <meta
           property="og:title"
-          content="Executive Summary Research intensive Affiliate College"
+          content="Executive Summary | Research Intensive Affiliate College"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Research intensive Affiliate College"
+          content="NAAC Executive Summary | Research Intensive Affiliate College"
         />
       </Head>
-      <p>Executive summary Research intensive Affiliate College</p>
+      <p>Executive Summary | Research Intensive Affiliate College</p>
     </Box>
   );
 }

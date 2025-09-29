@@ -9,22 +9,22 @@ export default function ExecutiveSummaryRARATC() {
     <Box>
       <Head>
         <title>
-          Executive Summary Rural & Remote Autonomous College | NAAC
+          Executive Summary | Rural & Remote Autonomous College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Executive Summary Rural & Remote Autonomous College"
+          content="NAAC Executive Summary | Rural & Remote Autonomous College"
         />
         <meta
           property="og:title"
-          content="Executive Summary Rural & Remote Autonomous College"
+          content="Executive Summary | Rural & Remote Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Executive Summary Rural & Remote Autonomous College"
+          content="NAAC Executive Summary | Rural & Remote Autonomous College"
         />
       </Head>
-      <p>Executive summary Rural & Remote Autonomous College</p>
+      <p>Executive Summary | Rural & Remote Autonomous College</p>
     </Box>
   );
 }

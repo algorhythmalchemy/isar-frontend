@@ -1,6 +1,9 @@
 import React from "react";
-import { Box } from "@mui/material";
+
+import Box from "@mui/material/Box";
+
 import Head from "next/head";
+
 import StudentDetailsAFC from "@/container/IsarPages/ISARAffiliateCollege/StudentDetails/StudentDetailsAFC";
 
 export default function StudentDetailsAffiliateCollege() {
@@ -8,7 +11,7 @@ export default function StudentDetailsAffiliateCollege() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Affiliate College| NAAC
+          Student Details for Satisfaction Survey Affiliate College | NAAC
         </title>
         <meta
           name="description"

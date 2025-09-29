@@ -11,19 +11,19 @@ export default function ExtendedProfileMLTATC() {
     <Box>
       <Head>
         <title>
-          Extended Profile Multidisciplinary Autonomous College | NAAC
+          Extended Profile | Multidisciplinary Autonomous College | NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Extended Profile Multidisciplinary Autonomous College"
+          content="NAAC Extended Profile | Multidisciplinary Autonomous College"
         />
         <meta
           property="og:title"
-          content="Extended Profile Multidisciplinary Autonomous College"
+          content="Extended Profile | Multidisciplinary Autonomous College"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Multidisciplinary Autonomous College"
+          content="NAAC Extended Profile | Multidisciplinary Autonomous College"
         />
       </Head>
       <ExtendedProfileATCMLT />

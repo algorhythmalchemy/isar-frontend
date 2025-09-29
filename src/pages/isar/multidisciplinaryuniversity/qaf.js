@@ -10,15 +10,18 @@ export default function QAFMLTUniversity() {
   return (
     <Box>
       <Head>
-        <title>QAF Multidisciplinary University | NAAC</title>
+        <title>QAF | Multidisciplinary University | NAAC</title>
         <meta
           name="description"
-          content="NAAC QAF Multidisciplinary University"
+          content="NAAC QAF | Multidisciplinary University"
         />
-        <meta property="og:title" content="QAF Multidisciplinary University" />
+        <meta
+          property="og:title"
+          content="QAF | Multidisciplinary University"
+        />
         <meta
           property="og:description"
-          content="NAAC QAF Multidisciplinary University"
+          content="NAAC QAF | Multidisciplinary University"
         />
       </Head>
       <QAFMLTU />

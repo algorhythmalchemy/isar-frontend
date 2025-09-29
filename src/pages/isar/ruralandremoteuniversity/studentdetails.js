@@ -9,23 +9,23 @@ export default function StudentDetailsRARUniversity() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey Rural & Remote University |
+          Student Details for Satisfaction Survey | Rural & Remote University |
           NAAC
         </title>
         <meta
           name="description"
-          content="NAAC Student Details for Satisfaction Survey Rural & Remote University"
+          content="NAAC Student Details for Satisfaction Survey | Rural & Remote University"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey Rural & Remote University"
+          content="Student Details for Satisfaction Survey | Rural & Remote University"
         />
         <meta
           property="og:description"
-          content="NAAC Student Details for Satisfaction Survey Rural & Remote University"
+          content="NAAC Student Details for Satisfaction Survey | Rural & Remote University"
         />
       </Head>
-      <p>Student Details Rural & Remote University</p>
+      <p>Student Details | Rural & Remote University</p>
     </Box>
   );
 }
