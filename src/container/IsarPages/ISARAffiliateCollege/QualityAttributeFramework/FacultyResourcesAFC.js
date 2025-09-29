@@ -185,7 +185,7 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -255,7 +255,6 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                         t(
                           "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded"
                         ),
-
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}

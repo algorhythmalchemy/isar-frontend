@@ -106,6 +106,14 @@ const stepSchemas = [
   }),
   // Form 2 Validations
   Yup.object().shape({
+    form2FacultyResearchFocusPrograms: Yup.string().required(
+      "This field is required"
+    ),
+
+    form2FacultyIndustryResearchExperience: Yup.string().required(
+      "This field is required"
+    ),
+
     form2FacultyTeachersWithDoctoralOrEquivalentCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -228,6 +236,34 @@ const stepSchemas = [
   }),
   // Form 4 Validations
   Yup.object().shape({
+    form4FinancialExpenditureResearch: Yup.array().of(
+      Yup.object().shape({
+        year1: Yup.number()
+          .typeError("Year‑1 must be a number")
+          .required("Year‑1 is required"),
+        year2: Yup.number()
+          .typeError("Year‑2 must be a number")
+          .required("Year‑2 is required"),
+        year3: Yup.number()
+          .typeError("Year‑3 must be a number")
+          .required("Year‑3 is required"),
+      })
+    ),
+
+    form4FinancialFundGenerated: Yup.array().of(
+      Yup.object().shape({
+        year1: Yup.number()
+          .typeError("Year‑1 must be a number")
+          .required("Year‑1 is required"),
+        year2: Yup.number()
+          .typeError("Year‑2 must be a number")
+          .required("Year‑2 is required"),
+        year3: Yup.number()
+          .typeError("Year‑3 must be a number")
+          .required("Year‑3 is required"),
+      })
+    ),
+
     form4Financial2: Yup.array()
       .of(
         Yup.object().shape({

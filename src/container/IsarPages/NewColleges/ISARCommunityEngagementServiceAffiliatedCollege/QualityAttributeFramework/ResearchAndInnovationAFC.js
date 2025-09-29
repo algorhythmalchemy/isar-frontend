@@ -113,7 +113,6 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
             res?.researchPublications?.publicationsFocusing
           );
 
-
           setFieldValue(
             "form9External5Doc",
             res?.researchPublications?.supportingDocuments || [
@@ -127,7 +126,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -207,7 +206,7 @@ function ResearchAndInnovationAFC({ setCountValue, onFormLoadComplete }) {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.2. Number of projects in collaboration with
+                  9.1.2.2 Number of projects in collaboration with
                   community-based participatory research.
                 </Typography>
               </Grid>

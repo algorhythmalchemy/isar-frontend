@@ -793,13 +793,6 @@ const FacultyResourcesAFC = ({ setCountValue, onFormLoadComplete }) => {
                     "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
                   )}
                 </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form2FacultyResearchFocusPrograms.name}
-                    value={form2FacultyResearchFocusPrograms.value}
-                    label={t("Please Enter Number")}
-                  />
-                </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>

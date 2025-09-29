@@ -71,7 +71,10 @@ const stepSchemas = [
   Yup.object().shape({
     form1CurriculumAcademic: Yup.string()
       .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+      .matches(
+        /^\d+(\.\d+)?$/,
+        "Only numeric values (integer or decimal) are allowed"
+      ),
     // form1CurriculumAcademicDoc: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -104,10 +107,12 @@ const stepSchemas = [
       ),
   }),
   // Form 2 Validations
+
   Yup.object().shape({
     form2FacultyTeachersWithDoctoralOrEquivalentCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    // 2.2.3 Percentage of teachers having Industry/Research Experience (allow integer or decimal)
     // form2FacultyQualityDoctoralDoc1: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -149,6 +154,8 @@ const stepSchemas = [
     form2FacultySponsoredForTrainingCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    // 2.3.3 Percentage of faculty who attended programs with research focus (allow integer or decimal)
+    // 2.3.3.1 Number of full-time teachers who attended programs with research focus (integer only)
     // form2FacultyDevelopmentTrainingDoc2: Yup.array()
     //   .of(
     //     Yup.object().shape({
@@ -160,6 +167,7 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
+    form3Infrastructure4: Yup.string().required("This field is required"),
     form3Infrastructure1: Yup.array()
       .length(9, "You must add exactly 9 items Essential form.")
       .of(

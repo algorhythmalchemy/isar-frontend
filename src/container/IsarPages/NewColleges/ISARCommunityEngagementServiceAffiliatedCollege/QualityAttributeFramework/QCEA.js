@@ -71,6 +71,10 @@ const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactAFC"));
 const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
+    form1CurriculumAcademicNew1: Yup.string().required(
+      "This field is required"
+    ),
+
     form1CurriculumAcademic: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -107,6 +111,10 @@ const stepSchemas = [
   }),
   // Form 2 Validations
   Yup.object().shape({
+    form2FacultySponsoredForTrainingCountNew: Yup.string().required(
+      "This field is required"
+    ),
+
     form2FacultyTeachersWithDoctoralOrEquivalentCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -499,6 +507,8 @@ const stepSchemas = [
   }),
   // Form 8 Validations
   Yup.object().shape({
+    form8Student14New: Yup.string().required("This field is required"),
+
     form8Student2: Yup.array()
       .of(
         Yup.object().shape({
@@ -638,6 +648,22 @@ const stepSchemas = [
   }),
   // Form 9 Validations
   Yup.object().shape({
+    form9External4New: Yup.string().required("This field is required"),
+
+    form9External1New: Yup.array().of(
+      Yup.object().shape({
+        year1: Yup.number()
+          .typeError("Year‑1 must be a number")
+          .required("Year‑1 is required"),
+        year2: Yup.number()
+          .typeError("Year‑2 must be a number")
+          .required("Year‑2 is required"),
+        year3: Yup.number()
+          .typeError("Year‑3 must be a number")
+          .required("Year‑3 is required"),
+      })
+    ),
+
     form9External1: Yup.array()
       .of(
         Yup.object().shape({
