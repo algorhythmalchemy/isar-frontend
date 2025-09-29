@@ -288,14 +288,14 @@ const stepSchemas = [
     form3Infrastructure21: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
-          .typeError("Year‑1 must be a number")
-          .required("Year‑1 is required"),
+          .typeError("Year-1 must be a number")
+          .required("Year-1 is required"),
         year2: Yup.number()
-          .typeError("Year‑2 must be a number")
-          .required("Year‑2 is required"),
+          .typeError("Year-2 must be a number")
+          .required("Year-2 is required"),
         year3: Yup.number()
-          .typeError("Year‑3 must be a number")
-          .required("Year‑3 is required"),
+          .typeError("Year-3 must be a number")
+          .required("Year-3 is required"),
       })
     ),
     form3Infrastructure2Year1: Yup.string()
@@ -320,14 +320,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -335,14 +335,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -350,14 +350,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -365,14 +365,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -501,14 +501,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -516,14 +516,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -531,14 +531,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -598,15 +598,15 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -772,14 +772,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1 must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑3 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-3 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -787,14 +787,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1 must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑3 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-3 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -817,14 +817,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1  must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1  must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-1 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -873,14 +873,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -888,14 +888,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -927,14 +927,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -942,14 +942,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -957,14 +957,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -972,14 +972,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -987,14 +987,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -1002,14 +1002,14 @@ const stepSchemas = [
       .of(
         Yup.object().shape({
           year1: Yup.number()
-            .typeError("Year‑1 must be a number")
-            .required("Year‑1 is required"),
+            .typeError("Year-1 must be a number")
+            .required("Year-1 is required"),
           year2: Yup.number()
-            .typeError("Year‑2 must be a number")
-            .required("Year‑2 is required"),
+            .typeError("Year-2 must be a number")
+            .required("Year-2 is required"),
           year3: Yup.number()
-            .typeError("Year‑3 must be a number")
-            .required("Year‑3 is required"),
+            .typeError("Year-3 must be a number")
+            .required("Year-3 is required"),
         })
       )
       .min(1, "At least one financial year row is required"),
@@ -1076,14 +1076,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1 must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑3 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-3 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -1091,14 +1091,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1 must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑3 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-3 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -1106,14 +1106,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1 must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑3 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-3 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -1121,14 +1121,14 @@ const stepSchemas = [
     //   .of(
     //     Yup.object().shape({
     //       year1: Yup.number()
-    //         .typeError("Year‑1 must be a number")
-    //         .required("Year‑1 is required"),
+    //         .typeError("Year-1 must be a number")
+    //         .required("Year-1 is required"),
     //       year2: Yup.number()
-    //         .typeError("Year‑2 must be a number")
-    //         .required("Year‑2 is required"),
+    //         .typeError("Year-2 must be a number")
+    //         .required("Year-2 is required"),
     //       year3: Yup.number()
-    //         .typeError("Year‑3 must be a number")
-    //         .required("Year‑3 is required"),
+    //         .typeError("Year-3 must be a number")
+    //         .required("Year-3 is required"),
     //     })
     //   )
     //   .min(1, "At least one financial year row is required"),
@@ -1465,7 +1465,7 @@ export default function QualityFormContainer() {
     //     {
     //       key: "uniqueness",
     //       statusKey: "uniqueness",
-    //       title: t("11. Uniqueness‑Impact/Situatedness"),
+    //       title: t("11. Uniqueness-Impact/Situatedness"),
     //       questions: 4,
     //       total: uniquenessFormCount,
     //       form: UniquenessImpactForm,
@@ -2309,13 +2309,22 @@ export default function QualityFormContainer() {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments: stepValues?.form6Field12,
+            // ?.map(
+            //   (item) => item?.documents
+            // ),
+            adopted: stepValues?.form6Field12,
+            // ?.map((item) => item?.optionId).length >
+            // 0,
           },
+          // villageAdopted: {
+          //   supportingDocuments: stepValues?.form6Field12?.map(
+          //     (item) => item?.documents
+          //   ),
+          //   adopted:
+          //     stepValues?.form6Field12?.map((item) => item?.optionId).length >
+          //     0,
+          // },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -2531,96 +2540,61 @@ export default function QualityFormContainer() {
         communityActivities: {
           id: "10.1",
           nssNccActivities: {
-            activitiesConducted: stepValues?.form10Field3?.[0] || null,
-            studentsParticipated: stepValues?.form10Field5?.[0] || null,
+            activitiesConducted: stepValues?.form10Field3[0],
+            studentsParticipated: stepValues?.form10Field5[0],
           },
           collaborationActivities: {
-            totalCommunityActivities: stepValues?.form10Field7?.[0] || null,
-            collaborationActivitiesConducted:
-              stepValues?.form10Field9?.[0] || null,
+            totalCommunityActivities: stepValues?.form10Field7[0],
+            collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           heiIntervention: {
-            id: "10.1.3",
-            selectedInterventionIds: Array.isArray(stepValues?.form10Field16)
-              ? stepValues.form10Field16.map((item) => item?.optionId)
-              : [],
+            selectedheiInterventionIds: stepValues?.form10Field16?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field16?.map(
+              (item) => item?.documents
+            ),
           },
           economicBenefits: {
-            id: "10.1.4",
-            selectedBenefitIds: Array.isArray(stepValues?.form10Field12)
-              ? stepValues.form10Field12.map((item) => item?.optionId)
-              : [],
+            selectedEconomicBenefitsIds: stepValues?.form10Field17?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form10Field17?.map(
+              (item) => item?.documents
+            ),
           },
-          heiInterventionInfluence: stepValues?.form10Field10 || null,
+          heiInterventionInfluence: stepValues?.form10Field15 || null,
           sustainableDevelopmentGoals: stepValues?.form10Field14 || null,
-          // supportingDocuments:
-          //   stepValues?.form10Field10Doc?.length > 0
-          //     ? stepValues.form10Field10Doc
-          //     : [
-          //         {
-          //           purpose: "",
-          //           fileId: "",
-          //           optionId: "",
-          //           questionId: "10.1",
-          //           previewUrl: "",
-          //         },
-          //       ],
+          supportingDocuments: stepValues?.form10Field10Doc,
         },
-
         waterAndWasteManagement: {
           id: "10.2",
-          selectedMeasureIds: Array.isArray(stepValues?.form10Field15)
-            ? stepValues.form10Field15.map((item) => item?.optionId)
-            : [],
-          supportingDocuments:
-            stepValues?.form10Field15?.length > 0
-              ? stepValues.form10Field15
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "10.2",
-                    previewUrl: "",
-                  },
-                ],
+          selectedMeasureIds: stepValues?.form10Field11?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field11?.map(
+            (item) => item?.documents
+          ),
         },
         netZeroProgression: {
           id: "10.3",
-          selectedProgressionIds: Array.isArray(stepValues?.form10Field17)
-            ? stepValues.form10Field17.map((item) => item?.optionId)
-            : [],
-          otherMeasureDetails: stepValues?.form10OtherMeasureDetails || null,
-          supportingDocuments:
-            stepValues?.form10Field15Doc?.length > 0
-              ? stepValues.form10Field15Doc
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "10.3",
-                    previewUrl: "",
-                  },
-                ],
+          selectedProgressionIds: stepValues?.form10Field12?.map(
+            (item) => item?.optionId
+          ),
+          otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+          supportingDocuments: stepValues?.form10Field12?.map(
+            (item) => item?.documents
+          ),
         },
-
         greenAudits: {
           id: "10.4",
-          selectedMonitoringIds: Array.isArray(stepValues?.form10Field13)
-            ? stepValues.form10Field13.map((item) => item?.optionId)
-            : [],
-          supportingDocuments:
-            stepValues?.form10Field13Doc?.length > 0
-              ? stepValues.form10Field13Doc
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "10.4",
-                    previewUrl: "",
-                  },
-                ],
+          selectedMonitoringIds: stepValues?.form10Field13?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field13?.map(
+            (item) => item?.documents
+          ),
         },
-        newsletter: stepValues?.form10Field11 || null,
         surveyfeedback: stepValues?.form10FB,
       };
 

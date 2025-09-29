@@ -204,13 +204,13 @@ export default function FinancialResourcesForm({
               <Typography variant="h6">
                 {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              {/* <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6" gutterBottom>
+                <Typography variant="body1" gutterBottom>
                   {t(
                     "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
                   )}

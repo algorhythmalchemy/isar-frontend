@@ -207,7 +207,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -293,9 +293,8 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  a.{" "}
                   {t(
-                    "Total number of autonomous colleges affiliated to the University"
+                    "7.2.2.1. Total number of autonomous colleges affiliated to the University"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -315,8 +314,9 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                   <HelpTooltip title="Inputs on curriculum design received from stakeholders" />
                 </Box> */}
                 <Typography variant="body1" gutterBottom>
-                  b.{" "}
-                  {t("Total number of colleges affiliated to the University")}
+                  {t(
+                    "7.2.2.2. Total number of colleges affiliated to the University"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField

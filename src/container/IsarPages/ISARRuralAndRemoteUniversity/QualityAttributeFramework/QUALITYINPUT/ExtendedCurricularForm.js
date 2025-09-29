@@ -15,6 +15,10 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -187,15 +191,20 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form6Field12",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-            ? []
-            : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+          res?.communityAndHealth?.villageAdopted?.adopted
         );
+
+        // setFieldValue(
+        //   "form6Field12",
+        //   res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
+        //     ? []
+        //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+        //         (item) => ({
+        //           optionId: item?.optionId,
+        //           documents: item,
+        //         })
+        //       )
+        // );
       }
     } catch (err) {
       console.error(err);
@@ -655,15 +664,30 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  {t("6.6.3 Adoption of villages (such as UBA)")}
                 </Typography>
 
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={[t("Adoption of villages (such as UBA)")]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>

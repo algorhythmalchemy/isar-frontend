@@ -81,7 +81,6 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
         setCountValue(7);
         onFormLoadComplete();
 
-        // Community Activities
         setFieldValue("form10Field3", [
           res?.communityActivities?.nssNccActivities?.activitiesConducted,
         ]);
@@ -100,48 +99,13 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
             ?.collaborationActivitiesConducted,
         ]);
 
-        setFieldValue("form10Field10", [
+        setFieldValue("form10Field15", [
           res?.communityActivities?.heiInterventionInfluence,
         ]);
-
-        setFieldValue("form10Field11", [res?.newsletter]);
 
         setFieldValue("form10Field14", [
           res?.communityActivities?.sustainableDevelopmentGoals,
         ]);
-
-        setFieldValue(
-          "form10Field16",
-          Array.isArray(
-            res?.communityActivities?.heiIntervention?.selectedInterventionIds
-          )
-            ? res.communityActivities.heiIntervention.selectedInterventionIds.map(
-                (id) => ({ optionId: id, documents: {} })
-              )
-            : []
-        );
-
-        setFieldValue(
-          "form10Field17",
-          Array.isArray(
-            res?.communityActivities?.economicBenefits?.selectedBenefitIds
-          )
-            ? res.communityActivities.economicBenefits.selectedBenefitIds.map(
-                (id) => ({ optionId: id, documents: {} })
-              )
-            : []
-        );
-
-        setFieldValue(
-          "form10Field12",
-          Array.isArray(
-            res?.communityActivities?.economicBenefits?.selectedBenefitIds
-          )
-            ? res.communityActivities.economicBenefits.selectedBenefitIds.map(
-                (id) => ({ optionId: id, documents: {} })
-              )
-            : []
-        );
 
         setFieldValue(
           "form10Field10Doc",
@@ -150,64 +114,64 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
           ]
         );
 
-        // Water & Waste Management
         setFieldValue(
-          "form10Field15",
-          Array.isArray(res?.waterAndWasteManagement?.selectedMeasureIds)
-            ? res.waterAndWasteManagement.selectedMeasureIds.map((id) => ({
-                optionId: id,
-                documents: {},
-              }))
-            : []
-        );
-        setFieldValue(
-          "form10Field11Doc",
-          res?.waterAndWasteManagement?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "10.2", previewUrl: "" },
-          ]
+          "form10Field11",
+          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
         );
 
-        // Net Zero Progression
         setFieldValue(
-          "form10Field15",
-          Array.isArray(res?.netZeroProgression?.selectedProgressionIds)
-            ? res.netZeroProgression.selectedProgressionIds.map((id) => ({
-                optionId: id,
-                documents: {},
-              }))
-            : []
+          "form10Field12",
+          res?.netZeroProgression?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
         );
-        setFieldValue(
-          "form10Field12Doc",
-          res?.netZeroProgression?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "10.3", previewUrl: "" },
-          ]
-        );
+
         setFieldValue(
           "form10OtherMeasureDetails",
           res?.netZeroProgression?.otherMeasureDetails
         );
 
-        // Green Audits
         setFieldValue(
           "form10Field13",
-          Array.isArray(res?.greenAudits?.selectedMonitoringIds)
-            ? res.greenAudits.selectedMonitoringIds.map((id) => ({
-                optionId: id,
-                documents: {},
-              }))
-            : []
-        );
-        setFieldValue(
-          "form10Field13Doc",
-          res?.greenAudits?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "10.4", previewUrl: "" },
-          ]
+          res?.greenAudits?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
         );
 
         setFieldValue(
           "form10FB",
           res?.surveyfeedback ? res?.surveyfeedback : ""
+        );
+
+        setFieldValue(
+          "form10Field16",
+          res?.communityActivities?.heiIntervention.selectedheiInterventionIds.map(
+            (id, index) => ({
+              optionId: id,
+              documents:
+                res?.communityActivities?.heiIntervention.supportingDocuments[
+                  index
+                ] || {},
+            })
+          )
+        );
+
+        setFieldValue(
+          "form10Field17",
+          res?.communityActivities?.economicBenefits.selectedEconomicBenefitsIds.map(
+            (id, index) => ({
+              optionId: id,
+              documents:
+                res?.communityActivities?.economicBenefits.supportingDocuments[
+                  index
+                ] || {},
+            })
+          )
         );
       }
     } catch (err) {
@@ -244,7 +208,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -256,7 +220,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -416,8 +380,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   )}
                 </Typography>
                 <YesNoField
-                  name={form10Field10.name}
-                  value={form10Field10.value}
+                  name={form10Field15.name}
+                  value={form10Field15.value}
                 />
               </Grid>
 
@@ -540,8 +504,8 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
-                  name="form10Field15"
-                  value={form10Field15.value}
+                  name="form10Field11"
+                  value={form10Field11.value}
                   options={[
                     t(
                       "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
@@ -573,7 +537,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("10.3 Progressing towards Net Zero")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -584,7 +548,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -600,9 +564,9 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy/Wind energy"),
+                    "Solar energy/Wind energy",
                     t("Biogas plant"),
-                    t("Wheeling to the Grid"),
+
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
@@ -627,39 +591,26 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
-            {/* <Grid container direction="column" spacing={2}> */}
-            <Grid size={{ xs: 12 }}>
-              <Typography variant="body1" gutterBottom>
-                {t(
-                  "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
-                )}
-                :
-              </Typography>
-              <MultiSelectCheckboxField
-                QuestionId="10.4"
-                name="form10Field13"
-                value={form10Field13.value}
-                options={[
-                  t("Green Audit"),
-                  t("Energy Audit"),
-                  t("Maintaining Clean and Green Campus"),
-                  t("Use of electric vehicles"),
-                ]}
-              />
-            </Grid>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities?"
+                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
+                  :
                 </Typography>
+                <MultiSelectCheckboxField
+                  QuestionId="10.4"
+                  name="form10Field13"
+                  value={form10Field13.value}
+                  options={[
+                    t("Green Audit"),
+                    t("Energy Audit"),
+                    t("Maintaining Clean and Green Campus"),
+                    t("Use of electric vehicles"),
+                  ]}
+                />
               </Grid>
-              <YesNoField
-                name={form10Field11.name}
-                value={form10Field11.value}
-              />
             </Grid>
           </CardContent>
         </Card>
