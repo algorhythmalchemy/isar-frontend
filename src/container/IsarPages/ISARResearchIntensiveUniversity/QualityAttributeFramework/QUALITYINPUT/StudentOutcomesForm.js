@@ -217,7 +217,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   "8.1 Student Enrollment (including Ph.D and 4 year degree Programmes) (modified score) Add a row in table for capturing phd students %"
                 )}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -228,7 +228,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             {/* % admitted */}
             <Typography sx={{ mb: 1 }}>
@@ -270,7 +270,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2.1 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -286,7 +286,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.4 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
+                  "8.1.1.3 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -381,7 +381,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             {/* % progressing */}
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+                "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
               )}
             </Typography>
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -394,7 +394,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -413,7 +413,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -492,7 +492,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>

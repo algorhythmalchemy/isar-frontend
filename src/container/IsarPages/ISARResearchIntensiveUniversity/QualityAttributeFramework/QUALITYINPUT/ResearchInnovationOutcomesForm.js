@@ -256,7 +256,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.1 External Research Grants (Increase the score)")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -269,7 +269,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -421,7 +421,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.2 Research Publications")}
                 </Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -781,7 +781,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.5 Research Fellowships")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -792,7 +792,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -925,7 +925,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.6 Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+                {/* <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -1051,7 +1051,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.7 Consultancy and Training")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -1063,7 +1063,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

@@ -346,7 +346,7 @@ export default function InfrastructureForm({
               )}
             </Typography>
 
-            <Box
+            {/* <Box
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
@@ -410,7 +410,47 @@ export default function InfrastructureForm({
                 value={form3InfrastructureAuxilliary.value}
                 FACILITIES={table2}
               />
-            )}
+            )} */}
+
+            {/* Essential Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Essential Facilities")}
+            </Typography>
+
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
+
+            {/* Auxiliary Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -423,11 +463,11 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
+              {/* <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" /> */}
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             {/* <AutoFieldText
@@ -437,7 +477,7 @@ export default function InfrastructureForm({
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
@@ -466,7 +506,7 @@ export default function InfrastructureForm({
 
             <Typography>
               {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -614,7 +654,7 @@ export default function InfrastructureForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
+              {/* <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" /> */}
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -644,12 +684,18 @@ export default function InfrastructureForm({
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    form3Infrastructure41.touched && form3Infrastructure41.error
+                  )}
+                >
+                  <InputTextField
                     name={form3Infrastructure41.name}
                     value={form3Infrastructure41.value}
+                    label={t("Please Enter Number")}
                   />
-                </FormControl> */}
+                </FormControl>
               </Grid>
               <Grid>
                 <Typography>
@@ -808,7 +854,7 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.6 Innovation Resources")}
               </Typography>
-              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
+              {/* <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" /> */}
             </Box>
             <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
             <MultiSelectCheckboxField

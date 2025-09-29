@@ -10,7 +10,9 @@ import Typography from "@mui/material/Typography";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
@@ -187,15 +189,20 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
 
         setFieldValue(
           "form6Field12",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-            ? []
-            : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+          res?.communityAndHealth?.villageAdopted?.adopted
         );
+
+        // setFieldValue(
+        //   "form6Field12",
+        //   res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
+        //     ? []
+        //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+        //         (item) => ({
+        //           optionId: item?.optionId,
+        //           documents: item,
+        //         })
+        //       )
+        // );
       }
     } catch (err) {
       console.error(err);
@@ -482,7 +489,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
 
@@ -496,7 +503,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
@@ -658,12 +665,33 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                   6.6.3 Adoption of villages (such as UBA)
                 </Typography>
 
-                <MultiSelectCheckboxField
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
+                {/* <MultiSelectCheckboxField
                   name="form6Field12"
                   value={form6Field12.value}
                   options={[t("Adoption of villages (such as UBA)")]}
                   QuestionId="6.6.3"
-                />
+                /> */}
               </Grid>
             </Grid>
           </CardContent>

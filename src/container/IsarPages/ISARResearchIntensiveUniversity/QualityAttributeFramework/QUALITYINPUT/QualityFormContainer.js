@@ -598,15 +598,15 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+    // Yup.object().shape({
+    // optionId: Yup.number().required(),
+    // documents: Yup.object().shape({
+    //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //   previewUrl: Yup.string().nullable(),
+    // }),
+    // })
+    // ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -2322,13 +2322,15 @@ export default function QualityFormContainer() {
               (item) => item?.documents
             ),
           },
+
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments: stepValues?.form6Field12,
+            // ?.map(
+            //   (item) => item?.documents
+            // ),
+            adopted: stepValues?.form6Field12,
+            // ?.map((item) => item?.optionId).length >
+            // 0,
           },
         },
       };
@@ -2552,6 +2554,23 @@ export default function QualityFormContainer() {
           collaborationActivities: {
             totalCommunityActivities: stepValues?.form10Field7[0],
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
+            sustainabilityCentre: {
+              selectedMeasureIds: stepValues?.form10Field14?.map(
+                (item) => item?.optionId
+              ),
+              supportingDocuments: stepValues?.form10Field14?.map(
+                (item) => item?.documents
+              ),
+            },
+            sustainabilityResearchProjects: {
+              selectedMeasureIds: stepValues?.form10Field15?.map(
+                (item) => item?.optionId
+              ),
+              supportingDocuments: stepValues?.form10Field15?.map(
+                (item) => item?.documents
+              ),
+            },
+            // stepValues?.form10Field15[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
