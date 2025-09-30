@@ -90,7 +90,6 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
     "form3Infrastructure9"
   );
 
-
   const [form3Infrastructure9Auto, errorForm3Infrastructure9Auto] = useField(
     "form3Infrastructure9Auto"
   );
@@ -230,7 +229,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -298,7 +297,7 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                  "string" && (
+                    "string" && (
                     <Typography color="error" variant="body2" sx={{ mt: 1 }}>
                       {getIn(errors, "form3InfrastructureAuxilliary2")}
                     </Typography>
@@ -344,31 +343,30 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
             /> */}
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure on
-              purchase/subscription of
-              books, e-books and digital
-              resources/offline digital books
-              year-wise during last three years
-              (INR in Lakhs)
+              3.2.1 Expenditure on purchase/subscription of books, e-books and
+              digital resources/offline digital books year-wise during last
+              three years (INR in Lakhs)
             </Typography>
-
+            {/* 
             <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl>
+            </FormControl> */}
 
             <Typography>
-              {t("3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)")}
+              {t(
+                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
                 "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books added (INR in Lakhs) ",
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Total expenditure excluding salary (INR in Lakhs) ",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
@@ -485,7 +483,6 @@ const InfrastructureAFC = ({ setCountValue, onFormLoadComplete }) => {
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-
               ]}
             />
           </CardContent>

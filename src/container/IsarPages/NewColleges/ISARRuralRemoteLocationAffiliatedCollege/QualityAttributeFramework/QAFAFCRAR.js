@@ -161,73 +161,116 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(9, "You must add exactly 9 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
-    form3InfrastructureAuxilliary2: Yup.array()
-      .length(5, "You must add exactly 5 items in Auxilliary form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
-    form3Infrastructure5: Yup.array().of(
-      Yup.object().shape({
-        year1: Yup.number()
-          .typeError("Year‑1 must be a number")
-          .required("Year‑1 is required"),
-        year2: Yup.number()
-          .typeError("Year‑2 must be a number")
-          .required("Year‑2 is required"),
-        year3: Yup.number()
-          .typeError("Year‑3 must be a number")
-          .required("Year‑3 is required"),
-      })
+    form3InfrastructureType: Yup.string()
+      .oneOf(
+        ["Essential", "Auxilliary"],
+        "Please select either Essential or Auxiliary facilities."
+      )
+      .required("Please select the type of physical infrastructure."),
+
+    // form3Infrastructure1: Yup.array().when("form3InfrastructureType", {
+    //   is: "Essential",
+    //   then: (schema) =>
+    //     schema
+    //       .min(5, "You must provide details for all 5 Essential facilities.")
+    //       .max(5, "You must provide details for all 5 Essential facilities.")
+    //       .of(
+    //         Yup.object().shape({
+    //           number: Yup.string().required("Number is required"),
+    //           details: Yup.string().required("Details are required"),
+    //         })
+    //       )
+    //       .required("Essential facilities details are required"),
+    //   otherwise: (schema) => schema.notRequired().nullable(), // Nullable makes it undefined/null but valid
+    // }),
+
+    form3InfrastructureAuxilliary2: Yup.array().when(
+      "form3InfrastructureType",
+      {
+        is: "Auxilliary",
+        then: (schema) =>
+          schema
+            .min(8, "You must provide details for all 8 Auxiliary facilities.")
+            .max(8, "You must provide details for all 8 Auxiliary facilities.")
+            .of(
+              Yup.object().shape({
+                number: Yup.string().required("Number is required"),
+                details: Yup.string().required("Details are required"),
+              })
+            )
+            .required("Auxiliary facilities details are required"),
+        otherwise: (schema) => schema.notRequired().nullable(),
+      }
     ),
-    // form3Infrastructure6Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
-    form3Infrastructure7: Yup.array()
-      .min(1, "Please select at least one option.")
+
+    // form3Infrastructure3Auto: Yup.string().notRequired(), // If it's an auto-filled display field
+    // form3Infrastructure4: Yup.string().notRequired(), // Not used, consider removing or adding validation
+
+    form3Infrastructure5: Yup.array()
+      .min(2, "Financial year data for both categories is required")
+      .max(2, "Financial year data for both categories is required")
       .of(
         Yup.object().shape({
-          // optionId: Yup.number().required(),
-          // documents: Yup.object().shape({
-          //   fileId: Yup.string().nullable().required("please Upload Document"),
-          //   previewUrl: Yup.string().nullable(),
-          // }),
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required")
+            .min(0, "Year-1 must be a non-negative number"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required")
+            .min(0, "Year-2 must be a non-negative number"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required")
+            .min(0, "Year-3 must be a non-negative number"),
         })
-      ),
-    form3Infrastructure8: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure9: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure10: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    // form3Infrastructure11Doc: Yup.array()
+      )
+      .required("Financial year expenditure details are required"),
+
+    // form3Infrastructure6Doc: Yup.array() // Keep commented as per original requirement
     //   .of(
     //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
+    //       fileId: Yup.string().required(t("Please upload a file")),
+    //       previewUrl: Yup.string().required(t("Preview URL is required")),
     //     })
     //   )
-    //   .min(1, "At least one supporting document is required"),
+    //   .min(1, t("At least one supporting document is required")),
+
+    // form3Infrastructure7: Yup.array()
+    //   .min(1, "Please select at least one Divyangjan-friendly facility.")
+    //   .of(
+    //     Yup.string().required("Selected facility option is required") // Assuming it's an array of strings
+    //   )
+    //   .required("Divyangjan-friendly facilities selection is required"),
+
+    form3Infrastructure8: Yup.number()
+      .typeError("Total Bandwidth must be a number")
+      .required("This field is required")
+      .min(0, "Bandwidth must be a non-negative number"),
+
+    // Assuming form3Infrastructure9 is the 'number of students per computer' (e.g., 20)
+    form3Infrastructure9: Yup.number(),
+    // .typeError(t("Student-Computer ratio must be a number"))
+    // .required(t("This field is required"))
+    // .min(1, t("Student-Computer ratio must be at least 1")),
+
+    // form3Infrastructure9Auto: Yup.string().notRequired(), // If it's an auto-filled display field
+
+    form3Infrastructure10: Yup.number()
+      .typeError("Number of desktops/laptops must be a number")
+      .required("This field is required")
+      .integer("Must be a whole number")
+      .min(0, "Number of desktops/laptops must be a non-negative number"),
+
+    // form3Infrastructure11Doc: Yup.array() // Keep commented as per original requirement
+    //   .of(
+    //     Yup.object().shape({
+    //       fileId: Yup.string().required(t("Please upload a file")),
+    //       previewUrl: Yup.string().required(t("Preview URL is required")),
+    //     })
+    //   )
+    //   .min(1, t("At least one supporting
+    // document is required")),
   }),
   // Form 4 Validations
   Yup.object().shape({
