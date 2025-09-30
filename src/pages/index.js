@@ -14,26 +14,40 @@ import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 import Box from "@mui/material/Box";
 import NaacSurveyInstructions from "./test/NaacSurveyInstructions";
 import InstituteForm from "./test/InstituteForm";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 export default function Home() {
   const { t } = useTranslation();
+  const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
   const [isIsarForm, setIsIsarForm] = useState(false);
   const InstId = userInfo?.instituteId;
+  const [hasError, setHasError] = useState(false);
 
   const getInstitutestatusType = async () => {
     try {
+      setHasError(false);
       const res = await getInstitutestatusByType(InstId);
 
       if (res?.statusISAR === "new") {
         setIsIsarForm(true);
-      }
-      if (res?.statusISAR === "paid") {
+      } else if (res?.statusISAR === "paid") {
         setIsIsarForm(false);
+      } else {
+        // In case of unexpected status
+        setHasError(true);
       }
     } catch (error) {
-      console.log(error);
+      setHasError(true);
+      notify({
+        message: error?.message || `${t("Something went wrong")}`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     }
   };
 
@@ -60,14 +74,22 @@ export default function Home() {
         alignItems={"center"}
       >
         <Grid size={{ xs: 12 }}>
-          {isIsarForm ? (
+          {hasError ? (
+            <Typography
+              variant="body1"
+              mt={2}
+              sx={{ textAlign: "center", color: "red" }}
+            >
+              {t("Failed to load survey form. Please try again later.")}
+            </Typography>
+          ) : isIsarForm ? (
             <Box p={2}>
               <NaacSurveyInstructions />
               <InstituteForm />
             </Box>
           ) : (
             <Typography variant="body1" mt={2} sx={{ textAlign: "center" }}>
-              Survey Form Submitted Successfully
+              {t("Survey Form Submitted Successfully")}
             </Typography>
           )}
         </Grid>

@@ -701,7 +701,6 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <RadioGroup
-                    row
                     aria-label="form1Curriculum5"
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}

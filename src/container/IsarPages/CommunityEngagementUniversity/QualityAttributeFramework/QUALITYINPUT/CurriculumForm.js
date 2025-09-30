@@ -10,7 +10,6 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
@@ -404,7 +403,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                       t("Employers / Industry"),
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
-                       t("Representatives of Society/Community"),
+                      t("Representatives of Society/Community"),
                     ]}
                   />
                 </FormControl>
@@ -700,7 +699,6 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                 </Typography>
                 <FormControl component="fieldset">
                   <RadioGroup
-                    row
                     aria-label="form1Curriculum5"
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}

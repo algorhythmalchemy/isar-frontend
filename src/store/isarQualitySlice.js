@@ -120,7 +120,7 @@ const initialState = {
     form3Infrastructure2Year2: "",
     form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
-    // form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
+    form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure2Doc: [
       {
         purpose: "",
