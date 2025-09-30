@@ -371,7 +371,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["name"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="universityName"
                 fieldLabel="Enter Name of the University"
                 values={values}
@@ -411,7 +412,8 @@ export default function GeneralInformation({
               ref={(el) => (fieldRefs.current["aisheCertificateDocument"] = el)}
             >
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="aisheCertificate"
                 fieldLabel="Upload AISHE certificate"
                 values={values}
@@ -439,7 +441,8 @@ export default function GeneralInformation({
             <Typography variant="h6">2.3 {t("Address_Line_One")}</Typography>
             <Box ref={(el) => (fieldRefs.current["addressLine1"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="addressLine1"
                 fieldLabel="Address Line 1"
                 values={values}
@@ -467,7 +470,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["addressLine2"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="addressLine2"
                 fieldLabel="Address Line 2"
                 values={values}
@@ -491,7 +495,8 @@ export default function GeneralInformation({
             <Typography variant="h6">{t("State_UT")}</Typography>
             <Box ref={(el) => (fieldRefs.current["state"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="state"
                 fieldLabel="State/UT"
                 values={values}
@@ -516,7 +521,8 @@ export default function GeneralInformation({
             <Typography variant="h6">{t("District")}</Typography>
             <Box ref={(el) => (fieldRefs.current["district"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="district"
                 fieldLabel="District"
                 values={values}
@@ -543,7 +549,8 @@ export default function GeneralInformation({
             <Typography variant="h6">{t("Town_City")}</Typography>
             <Box ref={(el) => (fieldRefs.current["townOrCity"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="city"
                 fieldLabel="Enter Town/City Name"
                 values={values}
@@ -568,7 +575,8 @@ export default function GeneralInformation({
             <Typography variant="h6">{t("Pincode")}</Typography>
             <Box ref={(el) => (fieldRefs.current["pincode"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="pincode"
                 fieldLabel="Enter Pincode"
                 values={values}
@@ -596,7 +604,8 @@ export default function GeneralInformation({
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["locationType"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="location"
                 fieldLabel="Enter location"
                 values={values}
@@ -636,7 +645,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["websiteUrl"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="website"
                 fieldLabel="e.g https://example.com | http://example.com | www.example.com |example.com"
                 values={values}
@@ -672,7 +682,8 @@ export default function GeneralInformation({
                     ref={(el) => (fieldRefs.current["headOfInstitution"] = el)}
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="instiHeadName"
                       fieldLabel="Institution Head Name"
                       values={values}
@@ -700,7 +711,8 @@ export default function GeneralInformation({
                     ref={(el) => (fieldRefs.current["headDesignation"] = el)}
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="instiDesignation"
                       fieldLabel="Enter the Designation"
                       values={values}
@@ -779,7 +791,8 @@ export default function GeneralInformation({
                     }
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="instiAlternateMobile"
                       fieldLabel="Alternate Number (Optional)"
                       values={values}
@@ -866,7 +879,8 @@ export default function GeneralInformation({
                     ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="instiAlternateEmail"
                       fieldLabel=" Alternate e-mail (Optional)"
                       values={values}
@@ -900,7 +914,8 @@ export default function GeneralInformation({
                     ref={(el) => (fieldRefs.current["iqacDirectorName"] = el)}
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="iqacName"
                       fieldLabel="Name of the IQAC Director"
                       values={values}
@@ -930,7 +945,8 @@ export default function GeneralInformation({
                     }
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="iqacDesignation"
                       fieldLabel="Enter Designation"
                       values={values}
@@ -960,7 +976,8 @@ export default function GeneralInformation({
                     }
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="iqacMobile"
                       fieldLabel=" Mobile Number"
                       values={values}
@@ -1019,7 +1036,8 @@ export default function GeneralInformation({
                     }
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="iqacAlternateMobile"
                       fieldLabel="Alternate Number"
                       values={values}
@@ -1076,7 +1094,8 @@ export default function GeneralInformation({
                     ref={(el) => (fieldRefs.current["officialEmailId"] = el)}
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="iqacEmail"
                       fieldLabel="Official e-mail"
                       values={values}
@@ -1104,7 +1123,8 @@ export default function GeneralInformation({
                     ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
                   >
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName="iqacAlternateEmail"
                       fieldLabel=" Alternate e-mail"
                       values={values}
@@ -1132,7 +1152,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["natureByAct"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="natureOfUniversityAct"
                 fieldLabel="Select"
                 values={values}
@@ -1175,7 +1196,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["specialStatus"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="specialStatus"
                 fieldLabel="Select"
                 values={values}
@@ -1205,7 +1227,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["natureByManagement"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="natureByManagement"
                 fieldLabel="Select"
                 values={values}
@@ -1235,7 +1258,8 @@ export default function GeneralInformation({
             </Typography>
             <Box ref={(el) => (fieldRefs.current["genderClassification"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="genderSpecific"
                 fieldLabel="Select"
                 values={values}
@@ -1307,7 +1331,8 @@ fieldId={`generalInformation.`}
                 }
               >
                 <ClarifiableField
-                  fieldId={`generalInformation.`}
+                  dataQuery={`generalInformation.`}
+                  clarificationQuery={`generalInformation.`}
                   fieldName="minorityStatusYes"
                   fieldLabel="Upload file"
                   values={values}
@@ -1336,7 +1361,8 @@ fieldId={`generalInformation.`}
           <Grid size={{ xs: 12, sm: 6 }}>
             <Box ref={(el) => (fieldRefs.current["type"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="typeOfUniversity"
                 fieldLabel="Type of University"
                 values={values}
@@ -1381,7 +1407,8 @@ fieldId={`generalInformation.`}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["discipline"] = el)}>
               <ClarifiableField
-                fieldId={`generalInformation.`}
+                dataQuery={`generalInformation.`}
+                clarificationQuery={`generalInformation.`}
                 fieldName="specificType"
                 fieldLabel="Select"
                 values={values}
@@ -1450,7 +1477,8 @@ fieldId={`generalInformation.`}
                   </Typography>
                   <Box ref={(el) => (fieldRefs.current[fieldId] = el)}>
                     <ClarifiableField
-                      fieldId={`generalInformation.`}
+                      dataQuery={`generalInformation.`}
+                      clarificationQuery={`generalInformation.`}
                       fieldName={name}
                       fieldLabel={placeholder}
                       values={values}
@@ -1528,7 +1556,8 @@ fieldId={`generalInformation.`}
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.`}
+                            dataQuery={`generalInformation.`}
+                            clarificationQuery={`generalInformation.`}
                             fieldName={`previouslyAccreditedYes[${index}].cycle`}
                             fieldLabel="Enter Cycle details"
                             values={values}
@@ -1554,7 +1583,8 @@ fieldId={`generalInformation.`}
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.`}
+                            dataQuery={`generalInformation.`}
+                            clarificationQuery={`generalInformation.`}
                             fieldName={`previouslyAccreditedYes[${index}].grade`}
                             fieldLabel="Select Grade"
                             values={values}
@@ -1591,7 +1621,8 @@ fieldId={`generalInformation.`}
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.`}
+                            dataQuery={`generalInformation.`}
+                            clarificationQuery={`generalInformation.`}
                             fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                             fieldLabel="Enter CGPA"
                             values={values}
@@ -1616,7 +1647,8 @@ fieldId={`generalInformation.`}
                           }
                         >
                           <ClarifiableField
-                            fieldId={`generalInformation.`}
+                            dataQuery={`generalInformation.`}
+                            clarificationQuery={`generalInformation.`}
                             fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                             fieldLabel="Date of Declaration"
                             values={values}

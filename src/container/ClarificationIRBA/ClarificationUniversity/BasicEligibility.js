@@ -264,7 +264,8 @@ export default function BasicEligibility({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
               <ClarifiableField
-                fieldId={`basicEligibility.`}
+                dataQuery={`basicEligibility.`}
+                clarificationQuery={`basicEligibility.`}
                 fieldName="doeotuDate"
                 fieldLabel="Month and Year of Establishment"
                 values={values}
@@ -300,7 +301,8 @@ export default function BasicEligibility({
                 width="100%"
               >
                 <ClarifiableField
-                  fieldId={`basicEligibility.`}
+                  dataQuery={`basicEligibility.`}
+                  clarificationQuery={`basicEligibility.`}
                   fieldName="doeotu"
                   fieldLabel="Choose a file"
                   values={values}
@@ -368,7 +370,8 @@ export default function BasicEligibility({
                 </Box>
                 <Box ref={(el) => (fieldRefs.current["startYear1"] = el)}>
                   <ClarifiableField
-                    fieldId={`basicEligibility.`}
+                    dataQuery={`basicEligibility.`}
+                    clarificationQuery={`basicEligibility.`}
                     fieldName="startYear1"
                     fieldLabel="Academic Year1"
                     values={values}
@@ -396,7 +399,8 @@ export default function BasicEligibility({
                 </Box>
                 <Box ref={(el) => (fieldRefs.current["startYear2"] = el)}>
                   <ClarifiableField
-                    fieldId={`basicEligibility.`}
+                    dataQuery={`basicEligibility.`}
+                    clarificationQuery={`basicEligibility.`}
                     fieldName="startYear2"
                     fieldLabel="Academic Year2"
                     values={values}
