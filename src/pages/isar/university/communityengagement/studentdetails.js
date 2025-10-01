@@ -9,25 +9,25 @@ export default function StudentDetailsCommunityEngagementUniversity() {
     <Box>
       <Head>
         <title>
-          Student Details for Satisfaction Survey | Community Engagement
-          University | NAAC
+          Student Details for Satisfaction Survey | Community Engagement and
+          Service University | NAAC
         </title>
         <meta
           name="description"
-          content="Student Details for Satisfaction Survey | Community Engagement University | NAAC"
+          content="Student Details for Satisfaction Survey | Community Engagement and Service University | NAAC"
         />
         <meta
           property="og:title"
-          content="Student Details for Satisfaction Survey | Community Engagement University | NAAC"
+          content="Student Details for Satisfaction Survey | Community Engagement and Service University | NAAC"
         />
         <meta
           property="og:description"
-          content="Student Details for Satisfaction Survey | Community Engagement University | NAAC"
+          content="Student Details for Satisfaction Survey | Community Engagement and Service University | NAAC"
         />
       </Head>
       <p>
-        Student Details for Satisfaction Survey | Community Engagement
-        University | NAAC
+        Student Details for Satisfaction Survey | Community Engagement and
+        Service University | NAAC
       </p>
     </Box>
   );
