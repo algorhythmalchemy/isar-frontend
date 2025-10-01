@@ -237,11 +237,10 @@ const InfrastructureAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
-              <HelpTooltip title={t("Physical infrastructure facilities")} />
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution include"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -322,11 +321,15 @@ const InfrastructureAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip title={t("Resources expenditure")} />
+              <HelpTooltip
+                title={t(
+                  "Expenditure on purchase of Newspapers and Magazines to be excluded"
+                )}
+              />
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on books, e-books and digital resources (INR in lakhs)"
+                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -335,7 +338,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
             />
 
             {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure year-wise during last three years (INR in lakhs)
+              3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
 
             <FormControl>
@@ -347,14 +350,16 @@ const InfrastructureAFC = ({ setCountValue }) => {
             </FormControl> */}
 
             <Typography>
-              {t("3.2.2 Total revenue expenditure excluding salary year-wise")}
+              {t(
+                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
-                "Total revenueexpenditure excluding salary (INR in Lakhs)",
+                "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
               InputMode="decimal"
@@ -365,7 +370,20 @@ const InfrastructureAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resources",
+                          "Invoices of the purchases/subscriptions",
+                          "Duly certified extract of expenditure in the prescribed format (Refer Annexure III)",
+                          "Library advisory committee report for assessment period",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure6Doc.value.map((item, idx) => (
@@ -449,7 +467,6 @@ const InfrastructureAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("3.3 Divyangjan-friendly Facilities")}
               </Typography>
-              <HelpTooltip title="Accessibility facilities" />
             </Box>
             <Typography variant="h6">
               {t(
@@ -486,7 +503,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip title="IT infrastructure facilities" />
+              <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -541,7 +558,18 @@ const InfrastructureAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Bills with GST numbers of the latest completed academic year highlighting internet connection plan, speed and bandwidth",
+                          "Purchase bills with GST numbers of the purchases/Stock registers accounting for the number of computers claimed",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure11Doc.value.map((item, idx) => (

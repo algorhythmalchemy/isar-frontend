@@ -353,7 +353,7 @@ function ResearchAndInnovationAFC({ setCountValue }) {
                           t(
                             "First page of books/chapters showing author affiliation and ISBN to be provided"
                           ),
-                          t("any other document in support the claim, if any"),
+                          t("Any other document in support the claim, if any"),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

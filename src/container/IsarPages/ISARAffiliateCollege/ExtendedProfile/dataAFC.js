@@ -81,7 +81,7 @@ export const validationSchemaEPAFC = Yup.object().shape({
 export const section1 = [
   "Include the total number of students on roll across all the programmes (consider 1st, 2nd, 3rd years etc. for UG and 1st and 2nd years for PG). This is for all programmes and all disciplines",
   "Exclude the students of UG Diploma, Certificate and Doctoral programmes",
-  "Online and ODL students to be excluded",
+  "Online and ODL programme students to be excluded",
 ];
 export const section1SD = [
   "List of students on roll in each of the programmes year-wise, duly certified by the Registrar",
@@ -89,9 +89,10 @@ export const section1SD = [
 
 // Section 2 Help Texts
 export const section2 = [
+  "Random 5% sample (system-generated) appointment letters will be asked for validation",
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
-  "Teachers who have taught less than two semesters/ten months to be excluded for all assessment years",
-  "Librarian, Director of Physical Education not to be considered",
+  "Teachers who have taught less than two semesters/ten months to be excluded from all assessment years",
+  "Librarian, Director of Physical Education, etc. not to be considered ",
 ];
 export const section2SD = [
   "List of all full-time teachers on rolls department-wise during the last three years, authenticated by the Registrar.",
@@ -99,11 +100,12 @@ export const section2SD = [
 
 // Section 3 Help Texts
 export const section3 = [
+  "Random 5% sample (system-generated) appointment letters will be asked for validation",
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
   "“Without repeat count” means one full-time teacher to be counted only once during last three years",
-  "Teachers who have taught less than two semesters/ten months to be excluded for all assessment years",
-  "Librarian, Director of Physical Education not to be considered",
+  "Teachers who have taught less than two semesters/ten months to be excluded from all assessment years",
+  "Librarian, Director of Physical Education, etc. not to be considered",
 ];
 export const section3SD = [
-  "List of all full-time teachers department-wise during the last three years (without repeat count) as certified by the Registrar.",
+  "List of all full-time teachers department-wise during the last three years (left the institution) as certified by the Registrar.",
 ];

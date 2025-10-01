@@ -226,7 +226,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                     {[
                       "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
                       "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included",
+                      "Honorary Doctorate Degrees are not to be included/considered",
                       "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                       "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                     ].map((item, index) => (
@@ -249,7 +249,9 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
                         t(
                           "Previous experience of the teachers may be considered"
                         ),
-                        t("Honorary Doctorate Degrees are not to be included"),
+                        t(
+                          "Honorary Doctorate Degrees are not to be included/considered"
+                        ),
                         t(
                           "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded"
                         ),
@@ -298,7 +300,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
+                    "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

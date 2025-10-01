@@ -216,7 +216,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs, Activities and Festivals")}
+                {t("6.1 Domain-related Clubs and Activities")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -233,7 +233,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                   options={[
                     t("Domain Clubs"),
                     t(
-                      "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
+                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
                       "Participation of other institutions in the activities of the clubs"
@@ -300,7 +300,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip
                 title={t(
-                  "Attendance certificates of selected students’ and faculty members may be sought during verification"
+                  "Attendance certificates of selected student's and faculty members may be sought during verification"
                 )}
               />
             </Box>
@@ -309,7 +309,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well-being of students/faculty/staff"
+                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
 
@@ -389,7 +389,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                             "List of courses offers related to Value Education certified by the competent authority"
                           ),
                           t(
-                            "Circular, time table, syllabus, attendance of students’ participation may be asked during verification"
+                            "Circular, time table, syllabus, attendance of student's participation may be asked during verification"
                           ),
                           t("Proofs for lectures/ seminars on Value Education"),
                         ].map((item, index) => (
@@ -472,7 +472,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Typography variant="h6">
                 6.5 Sports Clubs/Teams and Activities
               </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+              <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -481,7 +481,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                 </Typography>
                 <HelpTooltip
                   title={t(
-                    "Random 5% sample (system generated) certificate of students’ participation may be asked during validation"
+                    "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
                   )}
                 />
               </Box>
