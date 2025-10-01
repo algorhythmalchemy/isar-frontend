@@ -1622,8 +1622,8 @@ fieldId={`generalInformation.`}
                           }
                         >
                           <ClarifiableField
-                            dataQuery={`generalInformation.`}
-                            clarificationQuery={`generalInformation.`}
+                            dataQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.cgpa`}
+                            clarificationQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.cgpa`}
                             fieldName={`previouslyAccreditedYes[${index}].cgpa`}
                             fieldLabel="Enter CGPA"
                             values={values}
@@ -1648,8 +1648,8 @@ fieldId={`generalInformation.`}
                           }
                         >
                           <ClarifiableField
-                            dataQuery={`generalInformation.`}
-                            clarificationQuery={`generalInformation.`}
+                            dataQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.declarationDate`}
+                            clarificationQuery={`generalInformation.previousAccreditation.accreditationRecords.${index}.declarationDate`}
                             fieldName={`previouslyAccreditedYes[${index}].declarationDate`}
                             fieldLabel="Date of Declaration"
                             values={values}
