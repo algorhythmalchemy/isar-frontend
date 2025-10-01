@@ -9,22 +9,26 @@ export default function ProfileOfCommunityEngagementUniversity() {
     <Box>
       <Head>
         <title>
-          Profile of Uinversity | Community Engagement University | NAAC
+          Profile of Uinversity | Community Engagement and Service University |
+          NAAC
         </title>
         <meta
           name="description"
-          content="Profile of Uinversity | Community Engagement University | NAAC"
+          content="Profile of Uinversity | Community Engagement and Service University | NAAC"
         />
         <meta
           property="og:title"
-          content="Profile of Uinversity | Community Engagement University | NAAC"
+          content="Profile of Uinversity | Community Engagement and Service University | NAAC"
         />
         <meta
           property="og:description"
-          content="Profile of Uinversity | Community Engagement University | NAAC"
+          content="Profile of Uinversity | Community Engagement and Service University | NAAC"
         />
       </Head>
-      <p>Profile of Uinversity | Community Engagement University | NAAC</p>
+      <p>
+        Profile of Uinversity | Community Engagement and Service University |
+        NAAC
+      </p>
     </Box>
   );
 }
