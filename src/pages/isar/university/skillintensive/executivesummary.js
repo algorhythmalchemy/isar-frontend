@@ -1,0 +1,28 @@
+import React from "react";
+
+import Box from "@mui/material/Box";
+
+import Head from "next/head";
+
+export default function ExecutiveSummarySkillIntensiveUniversity() {
+  return (
+    <Box>
+      <Head>
+        <title>Executive Summary | Skill Intensive University | NAAC</title>
+        <meta
+          name="description"
+          content="Executive Summary | Skill Intensive University | NAAC"
+        />
+        <meta
+          property="og:title"
+          content="Executive Summary | Skill Intensive University | NAAC"
+        />
+        <meta
+          property="og:description"
+          content="Executive Summary | Skill Intensive University | NAAC"
+        />
+      </Head>
+      <p>Executive Summary | Skill Intensive University | NAAC</p>
+    </Box>
+  );
+}
