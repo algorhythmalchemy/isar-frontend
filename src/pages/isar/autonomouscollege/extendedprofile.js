@@ -1,27 +1,30 @@
 import React from "react";
-import { Box } from "@mui/material";
+
+import Box from "@mui/material/Box";
+
 import Head from "next/head";
+
 import ExtendedProfileATC from "@/container/IsarPages/ISARAutonomousCollege/ExtendedProfile/ExtendedProfileATC";
 
 export default function ExtendedProfileAutonomousCollege() {
   return (
     <Box>
       <Head>
-        <title>Extended Profile Autonomous College | NAAC</title>
+        <title>Extended Profile | Autonomous College | NAAC</title>
         <meta
           name="description"
-          content="NAAC Extended Profile Autonomous College"
+          content="Extended Profile | Autonomous College | NAAC"
         />
         <meta
           property="og:title"
-          content="Extended Profile Autonomous College"
+          content="Extended Profile | Autonomous College | NAAC"
         />
         <meta
           property="og:description"
-          content="NAAC Extended Profile Autonomous College"
+          content="Extended Profile | Autonomous College | NAAC"
         />
       </Head>
-      <ExtendedProfileATC/>
+      <ExtendedProfileATC />
     </Box>
   );
 }

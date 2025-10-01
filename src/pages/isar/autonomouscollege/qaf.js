@@ -1,16 +1,22 @@
 import React from "react";
-import { Box } from "@mui/material";
+
+import Box from "@mui/material/Box";
+
 import Head from "next/head";
+
 import QAFATC from "@/container/IsarPages/ISARAutonomousCollege/QualityAttributeFramework/QAFATC";
 
 export default function QAFAutonomousCollege() {
   return (
     <Box>
       <Head>
-        <title>QAF Autonomous College | NAAC</title>
-        <meta name="description" content="NAAC QAF Autonomous College" />
-        <meta property="og:title" content="QAF Autonomous College" />
-        <meta property="og:description" content="NAAC QAF Autonomous College" />
+        <title>QAF | Autonomous College | NAAC</title>
+        <meta name="description" content="QAF | Autonomous College | NAAC" />
+        <meta property="og:title" content="QAF | Autonomous College | NAAC" />
+        <meta
+          property="og:description"
+          content="QAF | Autonomous College | NAAC"
+        />
       </Head>
       <QAFATC />
     </Box>

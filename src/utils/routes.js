@@ -77,8 +77,7 @@ const routes = {
 
   // ISAR - Affiliate College
   ISAR_COLLEGE_DASHBOARD: "/isar/affiliatecollege/isardashboard",
-  ISAR_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/profileofaffiliatecollege",
+  ISAR_COLLEGE_PROFILE_OF_COLLEGE: "/isar/affiliatecollege/profileofcollege",
   ISAR_COLLEGE_EXECUTIVE_SUMMARY: "/isar/affiliatecollege/executivesummary",
   ISAR_COLLEGE_EXTENDED_PROFILE: "/isar/affiliatecollege/extendedprofile",
   ISAR_COLLEGE_QAF: "/isar/affiliatecollege/qaf",
@@ -87,7 +86,7 @@ const routes = {
   // ISAR - Autonomous College
   ISAR_AUTO_COLLEGE_DASHBOARD: "/isar/autonomouscollege/isardashboard",
   ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/profileofautonomouscollege",
+    "/isar/autonomouscollege/profileofcollege",
   ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/autonomouscollege/executivesummary",
   ISAR_AUTO_COLLEGE_EXTENDED_PROFILE: "/isar/autonomouscollege/extendedprofile",
