@@ -16,6 +16,7 @@ export const sidebarItems = [
       { text: "irba_preview", path: routes?.MAINCONTENT },
       { text: "View Clarifications", path: routes?.CLARIFICATION },
       { text: "irba_report", path: routes?.IRBAREPORT },
+      { text: "manage_meeting", path: routes?.MANAGE_MEETINGS },
     ],
   },
   {

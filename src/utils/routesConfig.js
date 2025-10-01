@@ -276,6 +276,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.MANAGE_MEETINGS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
 
   // Admin , Dean , TeamLead
   [routes?.ASSESSOR]: {

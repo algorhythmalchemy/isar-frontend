@@ -124,6 +124,8 @@ const routes = {
 
   //issues management from admin side Routes
   TICKET_OVERVIEW: "/ticket/overview",
+  //manage meeting
+  MANAGE_MEETINGS: "/meeting/manage-meetings",
 };
 
 export default routes;
