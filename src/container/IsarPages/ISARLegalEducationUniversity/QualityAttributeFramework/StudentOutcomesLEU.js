@@ -157,11 +157,11 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
           );
           // setFieldValue(
           //   "form8Student3",
-          //   ...res?.awardsAndRecognitions?.academicAwardsCount
+          //   res?.awardsAndRecognitions?.academicAwardsCount
           // );
           // setFieldValue(
           //   "form8Student31",
-          //   ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+          //   res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
           // );
           // setFieldValue(
           //   "form8Student3Doc",
