@@ -1717,7 +1717,7 @@ const QAFLEU = () => {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_HS_UNIVERSITY_STUDENT_DETAILS);
+        router.push(routes?.ISAR_LE_UNIVERSITY_STUDENT_DETAILS);
       }
     } catch (err) {
       console.error("Error submitting form:", err);

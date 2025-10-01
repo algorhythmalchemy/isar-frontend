@@ -21,3 +21,17 @@ export const ATTRIBUTE_TYPE = {
   AUTONOMOUS: "autonomous college",
   STANDALONE: "stand-alone institution",
 };
+
+export const UNIVERSITY_SOB = {
+  GENERAL: "general",
+  HEALTH_SCIENCE: "health science",
+  SKILL_INTENSIVE: "skill intensive",
+  LEGAL_EDUCATION: "legal education",
+  RESEARCH_INTENSIVE: "research intensive",
+  COMMUNITY_ENGAGEMENT_AND_SERVICE: "community engagement and service",
+  TEACHING_INTENSIVE: "teaching intensive",
+  TEACHER_EDUCATION: "teacher education",
+  MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE:
+    "multi disciplinary education and research intensive",
+  RURAL_AND_REMOTE_LOCATION: "rural and remote location",
+};
