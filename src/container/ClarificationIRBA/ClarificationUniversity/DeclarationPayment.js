@@ -250,8 +250,8 @@ export default function DeclarationPayment({
                 width="100%"
               >
                 <ClarifiableField
-                  dataQuery={`declarationAndPayment.`}
-                  clarificationQuery={`declarationAndPayment.`}
+                  dataQuery={`declarationAndPayment.affidavitDocument`}
+                  clarificationQuery={`declarationAndPayment.affidavitDocument`}
                   fieldName="affidavitUgcOthr"
                   fieldLabel="Affidavit"
                   values={values}
@@ -284,8 +284,8 @@ export default function DeclarationPayment({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["gstNumber"] = el)}>
               <ClarifiableField
-                dataQuery={`declarationAndPayment.`}
-                clarificationQuery={`declarationAndPayment.`}
+                dataQuery={`declarationAndPayment.gstNumber`}
+                clarificationQuery={`declarationAndPayment.gstNumber`}
                 fieldName="gstNumber"
                 fieldLabel="GST number"
                 values={values}

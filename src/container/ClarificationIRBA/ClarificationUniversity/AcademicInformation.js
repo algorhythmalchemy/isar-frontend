@@ -490,8 +490,8 @@ fieldId={`academicInformation.`}
                             }
                           >
                             <ClarifiableField
-                              dataQuery={`academicInformation.`}
-                              clarificationQuery={`academicInformation.`}
+                              dataQuery={`academicInformation.sraCompliance.recognizedPrograms.selectedSra`}
+                              clarificationQuery={`academicInformation.sraCompliance.recognizedPrograms.selectedSra`}
                               fieldName={`sraRecognitions[${index}].sraRecognition`}
                               fieldLabel="Select"
                               values={values}
@@ -544,8 +544,8 @@ fieldId={`academicInformation.`}
                               }
                             >
                               <ClarifiableField
-                                dataQuery={`academicInformation.`}
-                                clarificationQuery={`academicInformation.`}
+                                dataQuery={`academicInformation.sraCompliance.recognizedPrograms.recognitionDocument`}
+                                clarificationQuery={`academicInformation.sraCompliance.recognizedPrograms.recognitionDocument`}
                                 fieldName={`sraRecognitions[${index}].isSRAFile`}
                                 fieldLabel="Choose a file"
                                 values={values}
@@ -641,8 +641,8 @@ fieldId={`academicInformation.`}
                         }
                       >
                         <ClarifiableField
-                          dataQuery={`academicInformation.`}
-                          clarificationQuery={`academicInformation.`}
+                          dataQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.campusName`}
+                          clarificationQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.campusName`}
                           fieldName={`campuses[${index}].nameofcampus`}
                           fieldLabel="Name of the University"
                           values={values}
@@ -681,8 +681,8 @@ fieldId={`academicInformation.`}
                           }
                         >
                           <ClarifiableField
-                            dataQuery={`academicInformation.`}
-                            clarificationQuery={`academicInformation.`}
+                            dataQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.approvalDocument`}
+                            clarificationQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.approvalDocument`}
                             fieldName={`campuses[${index}].uploadUGC`}
                             fieldLabel="Upload UGC/MoE approval letter/provision in the
                         university act"
@@ -718,8 +718,8 @@ fieldId={`academicInformation.`}
                         }
                       >
                         <ClarifiableField
-                          dataQuery={`academicInformation.`}
-                          clarificationQuery={`academicInformation.`}
+                          dataQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.country`}
+                          clarificationQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.country`}
                           fieldName={`campuses[${index}].country`}
                           fieldLabel="country"
                           values={values}
@@ -761,8 +761,8 @@ fieldId={`academicInformation.`}
                         ref={(el) => (fieldRefs.current[`state-${index}`] = el)}
                       >
                         <ClarifiableField
-                          dataQuery={`academicInformation.`}
-                          clarificationQuery={`academicInformation.`}
+                          dataQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.state`}
+                          clarificationQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.state`}
                           fieldName={`campuses[${index}].state`}
                           fieldLabel="Select"
                           values={values}
@@ -816,8 +816,8 @@ fieldId={`academicInformation.`}
                         }
                       >
                         <ClarifiableField
-                          dataQuery={`academicInformation.`}
-                          clarificationQuery={`academicInformation.`}
+                          dataQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.address`}
+                          clarificationQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.address`}
                           fieldName={`campuses[${index}].address`}
                           fieldLabel="Address"
                           values={values}
@@ -901,8 +901,8 @@ fieldId={`academicInformation.`}
                       ref={(el) => (fieldRefs.current[section.docFieldId] = el)}
                     >
                       <ClarifiableField
-                        dataQuery={`academicInformation.`}
-                        clarificationQuery={`academicInformation.`}
+                        dataQuery={`academicInformation.ugcRecognitionDetails.recognitionDocument`}
+                        clarificationQuery={`academicInformation.ugcRecognitionDetails.recognitionDocument`}
                         fieldName={`${section.name}File`}
                         fieldLabel={section.label}
                         values={values}
@@ -932,8 +932,8 @@ fieldId={`academicInformation.`}
                       }
                     >
                       <ClarifiableField
-                        dataQuery={`academicInformation.`}
-                        clarificationQuery={`academicInformation.`}
+                        dataQuery={`academicInformation.ugcRecognitionDetails.dateOfRecognition`}
+                        clarificationQuery={`academicInformation.ugcRecognitionDetails.dateOfRecognition`}
                         fieldName={dateKey}
                         fieldLabel={`Select date for ${section.label}`}
                         values={values}
@@ -1012,8 +1012,8 @@ fieldId={`academicInformation.`}
             <Grid size={12}>
               <Box ref={(el) => (fieldRefs.current["jurisdictionType"] = el)}>
                 <ClarifiableField
-                  dataQuery={`academicInformation.`}
-                  clarificationQuery={`academicInformation.`}
+                  dataQuery={`academicInformation.parentMinistryJurisdiction.jurisdictionType`}
+                  clarificationQuery={`academicInformation.parentMinistryJurisdiction.jurisdictionType`}
                   fieldName="isUniversitystatecentral"
                   fieldLabel="is university state central"
                   values={values}
@@ -1052,8 +1052,8 @@ fieldId={`academicInformation.`}
                   ref={(el) => (fieldRefs.current["nameOfTheMinistry"] = el)}
                 >
                   <ClarifiableField
-                    dataQuery={`academicInformation.`}
-                    clarificationQuery={`academicInformation.`}
+                    dataQuery={`academicInformation.parentMinistryJurisdiction.nameOfTheMinistry`}
+                    clarificationQuery={`academicInformation.parentMinistryJurisdiction.nameOfTheMinistry`}
                     fieldName="nameofministry"
                     fieldLabel="Select"
                     values={values}
@@ -1105,8 +1105,8 @@ fieldId={`academicInformation.`}
                     }
                   >
                     <ClarifiableField
-                      dataQuery={`academicInformation.`}
-                      clarificationQuery={`academicInformation.`}
+                      dataQuery={`academicInformation.parentMinistryJurisdiction.jurisdictionDocument`}
+                      clarificationQuery={`academicInformation.parentMinistryJurisdiction.jurisdictionDocument`}
                       fieldName="isministryFile"
                       fieldLabel="Upload proof of establishment"
                       values={values}
@@ -1155,8 +1155,8 @@ fieldId={`academicInformation.`}
                         }
                       >
                         <ClarifiableField
-                          dataQuery={`academicInformation.`}
-                          clarificationQuery={`academicInformation.`}
+                          dataQuery={`academicInformation.academicProgramDetails.totalProgramsByLevel.${pIndex}.level`}
+                          clarificationQuery={`academicInformation.academicProgramDetails.totalProgramsByLevel.${pIndex}.level`}
                           fieldName={`programmes[${pIndex}].level`}
                           fieldLabel="Level"
                           values={values}
@@ -1187,8 +1187,8 @@ fieldId={`academicInformation.`}
                         }
                       >
                         <ClarifiableField
-                          dataQuery={`academicInformation.`}
-                          clarificationQuery={`academicInformation.`}
+                          dataQuery={`academicInformation.academicProgramDetails.totalProgramsByLevel.numberOfPrograms`}
+                          clarificationQuery={`academicInformation.academicProgramDetails.totalProgramsByLevel.numberOfPrograms`}
                           fieldName={`programmes[${pIndex}].numberOfProgrammes`}
                           fieldLabel="No. of Programmes"
                           values={values}
@@ -1241,8 +1241,8 @@ fieldId={`academicInformation.`}
                                   }
                                 >
                                   <ClarifiableField
-                                    dataQuery={`academicInformation.`}
-                                    clarificationQuery={`academicInformation.`}
+                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.degreeName`}
+                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.degreeName`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
                                     fieldLabel="Degree"
                                     values={values}
@@ -1282,8 +1282,8 @@ fieldId={`academicInformation.`}
                                   }
                                 >
                                   <ClarifiableField
-                                    dataQuery={`academicInformation.`}
-                                    clarificationQuery={`academicInformation.`}
+                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.specializationName`}
+                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.specializationName`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
                                     fieldLabel="Specialization"
                                     values={values}
@@ -1320,8 +1320,8 @@ fieldId={`academicInformation.`}
                                   }
                                 >
                                   <ClarifiableField
-                                    dataQuery={`academicInformation.`}
-                                    clarificationQuery={`academicInformation.`}
+                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.departmentName`}
+                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.departmentName`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
                                     fieldLabel="Department"
                                     values={values}
@@ -1351,8 +1351,8 @@ fieldId={`academicInformation.`}
                                   }
                                 >
                                   <ClarifiableField
-                                    dataQuery={`academicInformation.`}
-                                    clarificationQuery={`academicInformation.`}
+                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.sraRecognitionStatus`}
+                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.sraRecognitionStatus`}
                                     fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
                                     fieldLabel=" SRA Recognition"
                                     values={values}

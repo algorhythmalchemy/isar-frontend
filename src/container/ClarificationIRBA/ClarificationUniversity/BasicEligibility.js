@@ -264,8 +264,8 @@ export default function BasicEligibility({
           <Grid size={{ xs: 12, md: 6 }}>
             <Box ref={(el) => (fieldRefs.current["doeotuDate"] = el)}>
               <ClarifiableField
-                dataQuery={`basicEligibility.`}
-                clarificationQuery={`basicEligibility.`}
+                dataQuery={`basicEligibility.establishmentInfo.establishmentDate`}
+                clarificationQuery={`basicEligibility.establishmentInfo.establishmentDate`}
                 fieldName="doeotuDate"
                 fieldLabel="Month and Year of Establishment"
                 values={values}
@@ -301,8 +301,8 @@ export default function BasicEligibility({
                 width="100%"
               >
                 <ClarifiableField
-                  dataQuery={`basicEligibility.`}
-                  clarificationQuery={`basicEligibility.`}
+                  dataQuery={`basicEligibility.establishmentInfo.establishmentDocument`}
+                  clarificationQuery={`basicEligibility.establishmentInfo.establishmentDocument`}
                   fieldName="doeotu"
                   fieldLabel="Choose a file"
                   values={values}
@@ -370,8 +370,8 @@ export default function BasicEligibility({
                 </Box>
                 <Box ref={(el) => (fieldRefs.current["startYear1"] = el)}>
                   <ClarifiableField
-                    dataQuery={`basicEligibility.`}
-                    clarificationQuery={`basicEligibility.`}
+                    dataQuery={`basicEligibility.graduationRecord.latestGraduationYear`}
+                    clarificationQuery={`basicEligibility.graduationRecord.latestGraduationYear`}
                     fieldName="startYear1"
                     fieldLabel="Academic Year1"
                     values={values}
@@ -399,8 +399,8 @@ export default function BasicEligibility({
                 </Box>
                 <Box ref={(el) => (fieldRefs.current["startYear2"] = el)}>
                   <ClarifiableField
-                    dataQuery={`basicEligibility.`}
-                    clarificationQuery={`basicEligibility.`}
+                    dataQuery={`basicEligibility.graduationRecord.secondLatestGraduationYear`}
+                    clarificationQuery={`basicEligibility.graduationRecord.secondLatestGraduationYear`}
                     fieldName="startYear2"
                     fieldLabel="Academic Year2"
                     values={values}

@@ -156,8 +156,6 @@ const VersionDialogTable = React.memo(
           variant: "error",
           anchorOrigin: { vertical: "top", horizontal: "center" },
         });
-        setOriginal(versionData[0]);
-        setClarifications(versionData.slice(1));
       } finally {
         setLoading(false);
       }
