@@ -106,18 +106,16 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
           "form8Student21",
           res?.graduateProgression?.progressionData != null
             ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
-            ]
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
             : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-            ]
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
         );
-
-        console.log(" res?.graduateProgression?.studentsEmployed", res?.graduateProgression?.studentsGraduated);
 
         setFieldValue(
           "form8Student23",

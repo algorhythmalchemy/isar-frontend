@@ -32,6 +32,7 @@ const initialState = {
     form1Curriculum5: "",
     form1Curriculum6: "",
     form1Curriculam61: "",
+    form1Curriculum61: "",
     form1Curriculum6Doc: [
       {
         purpose: "",

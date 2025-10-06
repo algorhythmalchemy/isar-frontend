@@ -101,6 +101,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form2FacultyResearchExperience: "",
 
     // Form 3 - Infrastructure
     form3InfrastructureType: "Essential",

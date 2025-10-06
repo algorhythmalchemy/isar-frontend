@@ -1878,12 +1878,8 @@ export default function QualityFormContainer() {
   // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
-    console.log("setup", currentStep);
-
     if (currentStep == 0) {
       // Curriculum Form
-      console.log("stepValues", stepValues);
-
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
@@ -1995,7 +1991,6 @@ export default function QualityFormContainer() {
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (currentStep == 2) {
       // Infrastructure Form
-      console.log("currentStep == 2", stepValues);
 
       const form3PayLoad = {
         physicalInfrastructure: {

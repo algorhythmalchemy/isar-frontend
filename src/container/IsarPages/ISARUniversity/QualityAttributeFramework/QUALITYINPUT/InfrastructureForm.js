@@ -102,6 +102,7 @@ export default function InfrastructureForm({
   const [form3Infrastructure2Year2] = useField("form3Infrastructure2Year2");
   const [form3Infrastructure2Year3] = useField("form3Infrastructure2Year3");
   const [form3Infrastructure21] = useField("form3Infrastructure21");
+  const [form3Infrastructure22] = useField("form3Infrastructure22");
   const [form3Infrastructure2Doc] = useField("form3Infrastructure2Doc");
   const [form3Infrastructure3] = useField("form3Infrastructure3");
   const [form3Infrastructure3Other] = useField("form3Infrastructure3Other");
@@ -185,18 +186,21 @@ export default function InfrastructureForm({
         setFieldValue("form3Infrastructure1", essentials);
         setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-        setFieldValue(
-          "form3Infrastructure2Year1",
-          res?.learningResources?.expenditureOnBooks?.year1
-        );
-        setFieldValue(
-          "form3Infrastructure2Year2",
-          res?.learningResources?.expenditureOnBooks?.year2
-        );
-        setFieldValue(
-          "form3Infrastructure2Year3",
-          res?.learningResources?.expenditureOnBooks?.year3
-        );
+        setFieldValue("form3Infrastructure22", [
+          res?.learningResources?.expenditureOnBooks ?? {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
+        ]);
+        setFieldValue("form3Infrastructure21", [
+          res?.learningResources?.totalExpenditureExcludingSalary ?? {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
+        ]);
+
         setFieldValue("form3Infrastructure21", [
           res?.learningResources?.totalExpenditureExcludingSalary,
         ]);
@@ -352,18 +356,38 @@ export default function InfrastructureForm({
                 )}
               /> */}
             </Box>
-            <Typography sx={{ mt: 1 }}>
-              {t(
-                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
-            </Typography>
 
-            <Typography sx={{ mt: 2 }}>
-              {t(
-                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
-            </Typography>
-            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
+            <Grid container>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                  )}
+                </Typography>
+                {/* <AutoFieldText
+                  name={form3Infrastructure2.name}
+                  value={form3Infrastructure2.value}
+                /> */}
+              </Grid>
+            </Grid>
+
+            <Grid size={{ xs: 12 }}>
+              <Typography sx={{ mt: 2 }}>
+                {t(
+                  "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form3Infrastructure22.name}
+                value={form3Infrastructure22.value}
+                option={[
+                  "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
+                ]}
+                label={t("Financial Year")}
+              />
+            </Grid>
+
+            {/* <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
               <YearField
                 name={form3Infrastructure2Year1.name}
                 value={form3Infrastructure2Year1.value}
@@ -385,23 +409,25 @@ export default function InfrastructureForm({
                 InputMode="decimal"
                 Pattern="[0-9]*[.,]?[0-9]*"
               />
-            </Box>
+            </Box> */}
 
-            <Typography>
-              {t(
-                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
-            </Typography>
-            <FinancialYearField
-              name={form3Infrastructure21.name}
-              value={form3Infrastructure21.value}
-              option={[
-                "Total revenue expenditure excluding salary (INR in Lakhs)",
-              ]}
-              label={t("Financial Year")}
-              InputMode="decimal"
-              Pattern="[0-9]*[.,]?[0-9]*"
-            />
+            <Grid size={{ xs: 12 }}>
+              <Typography>
+                {t(
+                  "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form3Infrastructure21.name}
+                value={form3Infrastructure21.value}
+                option={[
+                  "Total revenue expenditure excluding salary (INR in Lakhs)",
+                ]}
+                label={t("Financial Year")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
+              />
+            </Grid>
           </CardContent>
         </Card>
       </Grid>

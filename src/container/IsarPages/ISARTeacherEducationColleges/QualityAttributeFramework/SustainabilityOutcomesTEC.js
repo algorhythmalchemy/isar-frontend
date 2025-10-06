@@ -134,7 +134,6 @@ function SustainabilityOutcomesTEC({ setCountValue }) {
             }))
           );
           setFieldValue("form10FB", res?.feedBack?.text);
-          console.log("form10FB", res?.feedBack?.text);
         } else {
           console.error("No data found");
         }

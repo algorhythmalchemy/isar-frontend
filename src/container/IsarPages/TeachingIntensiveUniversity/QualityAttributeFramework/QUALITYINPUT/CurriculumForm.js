@@ -131,9 +131,9 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
         //1.1.2
         setFieldValue(
           "form1Curriculum1_1_2",
-          data?.outcomeBasedCurriculum?.form1Curriculum1_1_2?.form1Curriculum1_1_2
+          data?.outcomeBasedCurriculum?.form1Curriculum1_1_2
+            ?.form1Curriculum1_1_2
         );
-        console.log("data?.stakeholderParticipation?.stakeholderDocuments=====", data?.stakeholderParticipation?.stakeholderDocuments);
 
         // 1.2 Stakeholder Participation
         setFieldValue(
@@ -143,8 +143,6 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
             documents: item,
           }))
         );
-        console.log("form1Curriculum2=====", form1Curriculum2);
-
 
         // 1.3 Curriculum Flexibility
         setFieldValue(

@@ -93,8 +93,9 @@ export default function FinancialYearField({
                     touched?.[name]?.[rowIndex]?.[fieldKey] &&
                     errors?.[name]?.[rowIndex]?.[fieldKey];
 
-                  const customHelperText = fieldError ? `Year ${colIndex + 1} is required` : undefined;
-
+                  const customHelperText = fieldError
+                    ? `Year ${colIndex + 1} is required`
+                    : undefined;
 
                   return (
                     <TableCell key={colIndex}>
@@ -117,7 +118,7 @@ export default function FinancialYearField({
                         inputProps={{
                           inputMode: InputMode,
                           pattern: Pattern,
-                          maxLength: 6,
+                          maxLength: 8,
                         }}
                         sx={{
                           "& .MuiOutlinedInput-root": {

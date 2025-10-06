@@ -22,10 +22,6 @@ export default function LevelTableField({
   placeholder,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
-  console.log("name===", name);
-  console.log("value====", value);
-  console.log("fieldKeys===", fieldKeys);
-  console.log("colLabels====", colLabels);
   // const placeholder = ['2022-23', '2023-24', '2024-25']
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>

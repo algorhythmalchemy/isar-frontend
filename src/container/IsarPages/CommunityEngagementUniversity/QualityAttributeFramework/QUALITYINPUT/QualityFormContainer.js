@@ -222,15 +222,15 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(12, "You must add exactly 12 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(12, "You must add exactly 12 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     // form3InfrastructureAuxilliary: Yup.array()
     //   .length(8, "You must add exactly 9 items in Auxilliary form.")
     //   .of(
@@ -2436,8 +2436,6 @@ export default function QualityFormContainer() {
       };
       submitGovernanceAdministrationForm7(form7Payload);
     } else if (currentStep == 7) {
-      console.log("form8Payload", stepValues);
-
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -2691,22 +2689,24 @@ export default function QualityFormContainer() {
       onSubmit={handleNext}
       enableReinitialize
     >
-      {/* {({ isSubmitting, submitForm }) => { */}
-      {({ isSubmitting, submitForm, errors, submitCount }) => {
-        // useEffect(() => {
-        //   // `submitCount` is a number that increments each time submission is attempted.
-        //   // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
-        //   // We then check if the `errors` object is not empty.
-        //   if (submitCount > 0 && Object.keys(errors).length > 0) {
-        //     console.log("--- FORM VALIDATION FAILED ---");
-        //     console.log("Current Step:", currentStep);
-        //     console.log("Validation Errors:", errors);
-        //     notify({
-        //       message: "Please fill out all required fields correctly.",
-        //       variant: "error",
-        //     });
-        //   }
-        // }, [submitCount]); // This effect runs whenever submitCount changes
+      {({ isSubmitting, submitForm }) => {
+        {
+          /* {({ isSubmitting, submitForm, errors, submitCount }) => {
+        useEffect(() => {
+          // `submitCount` is a number that increments each time submission is attempted.
+          // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
+          // We then check if the `errors` object is not empty.
+          if (submitCount > 0 && Object.keys(errors).length > 0) {
+            console.log("--- FORM VALIDATION FAILED ---");
+            console.log("Current Step:", currentStep);
+            console.log("Validation Errors:", errors);
+            notify({
+              message: "Please fill out all required fields correctly.",
+              variant: "error",
+            });
+          }
+        }, [submitCount]); // This effect runs whenever submitCount changes */
+        }
 
         const handleConfirmSubmit = () => {
           handleCloseConfirmDialog();

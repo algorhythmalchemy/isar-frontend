@@ -218,15 +218,15 @@ const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
-    form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
-      .of(
-        Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
-          number: Yup.string().required("Required"),
-          details: Yup.string().required("Required"),
-        })
-      ),
+    // form3Infrastructure1: Yup.array()
+    //   .length(10, "You must add exactly 11 items Essential form.")
+    //   .of(
+    //     Yup.object().shape({
+    //       // Define the shape of each object in the array, e.g.:
+    //       number: Yup.string().required("Required"),
+    //       details: Yup.string().required("Required"),
+    //     })
+    //   ),
     form3InfrastructureAuxilliary: Yup.array()
       .length(9, "You must add exactly 9 items in Auxilliary form.")
       .of(
@@ -2601,8 +2601,9 @@ const QAFLEU = () => {
         onSubmit={handleNext}
         enableReinitialize
       >
-        {/* {({ isSubmitting, submitForm }) => { */}
-        {({ isSubmitting, submitForm, errors, submitCount }) => {
+        {({ isSubmitting, submitForm }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
           useEffect(() => {
             // `submitCount` is a number that increments each time submission is attempted.
             // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -2616,7 +2617,8 @@ const QAFLEU = () => {
                 variant: "error",
               });
             }
-          }, [submitCount]); // This effect runs whenever submitCount changes
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
 
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();

@@ -2078,17 +2078,17 @@ const QAFATCRAR = () => {
               (item) => item?.documents
             ),
           },
-           adoption: [
-              {
-                optionId: stepValues?.form6Field12,
-                // ?.map((item) =>
-                //   item?.optionId.toString()
-                // ),
-                // documents: stepValues?.form1Curriculum5?.map(
-                //   (item) => item?.documents
-                // ),
-              },
-            ],
+          adoption: [
+            {
+              optionId: stepValues?.form6Field12,
+              // ?.map((item) =>
+              //   item?.optionId.toString()
+              // ),
+              // documents: stepValues?.form1Curriculum5?.map(
+              //   (item) => item?.documents
+              // ),
+            },
+          ],
           healthRelated: {
             healthRelatedOptionIds: stepValues?.form6Field11?.map(
               (item) => item?.optionId
@@ -2263,20 +2263,20 @@ const QAFATCRAR = () => {
       //   (key) => checkQAFStatus[key] === true
       // );
 
-      // if (!allPreviousFormsSubmitted) {
-      //   // If not all forms are submitted, show a notification and stop.
-      //   notify({
-      //     message:
-      //       "Please complete and save all previous sections before submitting the final form.",
-      //     variant: "warning",
-      //     anchorOrigin: {
-      //       vertical: "top",
-      //       horizontal: "right",
-      //     },
-      //   });
-      //   setSubmitting(false); // Stop the form's submitting state
-      //   return; // Exit the function
-      // }
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
 
       const form10Payload = {
         communityActivities: {

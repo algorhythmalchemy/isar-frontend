@@ -50,8 +50,6 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
   const [form1CurriculumAcademicNwe1Doc, errorForm1CurriculumAcademicNwe1Doc] =
     useField("form1CurriculumAcademicNwe1Doc");
 
-  console.log("form1CurriculumAcademicNwe1====", form1CurriculumAcademicNwe1);
-
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -76,10 +74,6 @@ const CurriculamAFC = ({ setCountValue, onFormLoadComplete }) => {
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
       fetchCurriculum();
-      console.log(
-        "======form1CurriculumAcademicNwe1====",
-        form1CurriculumAcademicNwe1
-      );
     }
   }, [InstId]);
 

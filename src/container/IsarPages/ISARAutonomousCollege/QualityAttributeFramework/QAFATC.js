@@ -1178,8 +1178,6 @@ const QAFATC = () => {
 
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
 
-  console.log("collegATCCurrentStep=====  ", collegATCCurrentStep);
-
   // Group sections under headings
   const sectionGroups = [
     {
@@ -1703,12 +1701,6 @@ const QAFATC = () => {
   // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
-    console.log("handle next clicked====>", stepValues);
-    console.log(
-      "collegATCCurrentStep in  handleNext ====>",
-      collegATCCurrentStep
-    );
-
     if (collegATCCurrentStep == 0) {
       // Curriculum Form
       const form1PayLoad = {
@@ -2023,8 +2015,6 @@ const QAFATC = () => {
       };
       submitLearningTeachingForm5(form5PayLoad);
     } else if (collegATCCurrentStep == 5) {
-      console.log("stepValues======", stepValues);
-
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -2376,8 +2366,6 @@ const QAFATC = () => {
   const handleCloseConfirmDialog = () => {
     setOpenConfirmDialog(false);
   };
-
-  console.log(collegATCCurrentStep, "collegATCCurrentStep");
 
   return (
     <Box>

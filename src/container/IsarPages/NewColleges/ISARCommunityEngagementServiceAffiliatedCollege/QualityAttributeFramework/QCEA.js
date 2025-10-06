@@ -1365,8 +1365,6 @@ const QCEA = () => {
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
-    console.log("payloaddddddd====", payload);
-
     try {
       const res = await submitAllDataForm(payload, InstId, 8);
       if (res) {

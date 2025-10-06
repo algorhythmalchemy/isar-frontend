@@ -1624,12 +1624,6 @@ const QAFLAFC = () => {
       };
       submitLearningTeachingForm5(form5PayLoad);
     } else if (collegeAFCCurrentStep == 5) {
-      console.log("stepvalues====", stepValues);
-      console.log(
-        "stepValues?.form6SportsParticipationTable===",
-        stepValues?.form6SportsParticipationTable
-      );
-
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
