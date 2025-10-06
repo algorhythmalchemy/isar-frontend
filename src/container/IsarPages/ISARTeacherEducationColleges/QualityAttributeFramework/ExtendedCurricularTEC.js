@@ -138,11 +138,20 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                 }))
           );
 
-          setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
           setFieldValue(
-            "form6Field5",
-            res?.valueEducation?.lecturesSeminarsCount
+            "form6Field4",
+            res?.valueEducation?.supportingDocuments === null
+              ? []
+              : res?.valueEducation?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
+
+          // setFieldValue(
+          //   "form6Field5",
+          //   res?.valueEducation?.lecturesSeminarsCount
+          // );
 
           // if you still want the raw docs array
           setFieldValue(
@@ -196,18 +205,18 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                 )
           );
 
-          setFieldValue(
-            "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
-          );
+          // setFieldValue(
+          //   "form6Field12",
+          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+          //     null
+          //     ? []
+          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+          //         (item) => ({
+          //           optionId: item?.optionId,
+          //           documents: item,
+          //         })
+          //       )
+          // );
         } else {
           console.error("No data found");
         }
@@ -412,8 +421,8 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
                 </Typography>
                 {/* FIXED: Changed from form6Field3 to form6Field4Activities */}
                 <MultiSelectCheckboxField
-                  name="form6Field4Activities"
-                  value={form6Field4Activities.value}
+                  name="form6Field4"
+                  value={form6Field4.value}
                   options={[
                     "Courses on Value Education (credit)",
                     "Lectures/seminars on Value Education",
@@ -442,7 +451,7 @@ const ExtendedCurricularTEC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                    "6.5.1 Community focused social awareness activities conducted by the institution can be illustrated through"
                   )}
                 </Typography>
 

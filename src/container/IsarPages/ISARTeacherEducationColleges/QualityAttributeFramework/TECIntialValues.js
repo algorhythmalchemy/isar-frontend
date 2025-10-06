@@ -64,8 +64,12 @@ const TECIntialValues = {
   form3InfrastructureType: "Essential",
   form3Infrastructure1: [],
   form3InfrastructureAuxilliary2: [],
+  form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
+  form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
   form3Infrastructure3Auto: "",
   form3Infrastructure4: "",
+  form3Infrastructure41: "",
+  form3Infrastructure42: "",
   form3Infrastructure5: [
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
@@ -137,10 +141,7 @@ const TECIntialValues = {
   form6Field1: [],
   form6Field2: [],
   form6Field3: [],
-  form6Field4: "",
-  form6Field4Activities: [],
-  form6Field5Community: [],
-  form6Field5Health: [],
+  form6Field4: [],
   form6Field5: "",
   form6Field6Doc: [
     {
@@ -153,17 +154,10 @@ const TECIntialValues = {
   ],
   form6Field7: "",
   form6Field8: [
-    { year1: "", year2: "", year3: "" },
-    { year1: "", year2: "", year3: "" },
-    { year1: "", year2: "", year3: "" },
-  ],
-  form6Field8sports: [
-    // Row for Year 1
-    { interCollegiate: "", state: "", regional: "", national: "" },
-    // Row for Year 2
-    { interCollegiate: "", state: "", regional: "", national: "" },
-    // Row for Year 3
-    { interCollegiate: "", state: "", regional: "", national: "" },
+    { year1: "", year2: "", year3: "", year4: "" },
+    { year1: "", year2: "", year3: "", year4: "" },
+    { year1: "", year2: "", year3: "", year4: "" },
+    { year1: "", year2: "", year3: "", year4: "" },
   ],
   form6Field9Doc: [
     {
@@ -286,10 +280,7 @@ const TECIntialValues = {
   form10Field4: "",
   form10Field5: [{ year1: "", year2: "", year3: "" }],
   form10Field6: "",
-  form10Field7: [
-    { year1: "", year2: "", year3: "" },
-    { year1: "", year2: "", year3: "" },
-  ],
+  form10Field7: [{ year1: "", year2: "", year3: "" }],
   form10Field8: "",
   form10Field9: [{ year1: "", year2: "", year3: "" }],
   form10Field10Doc: [
