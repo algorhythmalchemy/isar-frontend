@@ -172,6 +172,10 @@ const InfrastructureTEC = ({ setCountValue }) => {
             res?.learningResources?.percentageOfExpenditure
           );
 
+          setFieldValue("form3Infrastructure4", 
+            res?.learningResources?.expenditureOnBooks1
+          );
+
           setFieldValue("form3Infrastructure5", [
             res?.learningResources?.expenditureOnBooks,
             res?.learningResources?.totalExpenditureExcludingSalary,
