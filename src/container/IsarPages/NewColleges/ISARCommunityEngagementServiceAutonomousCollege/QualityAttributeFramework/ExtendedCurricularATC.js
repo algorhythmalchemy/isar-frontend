@@ -19,7 +19,7 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LevelTableField from "@/components/InputFields/LevelTableField";
+import LevelTableFieldV2 from "@/components/InputFields/LevelTableFieldV2";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
 
@@ -97,11 +97,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.domainRelatedEngagements?.supportingDocuments === null
               ? []
               : res?.domainRelatedEngagements?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -109,9 +109,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.culturalEngagements?.supportingDocuments === null
               ? []
               : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue(
@@ -119,9 +119,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.mentalWellbeing?.supportingDocuments === null
               ? []
               : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              }))
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
@@ -157,11 +157,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           // other‑details field
@@ -175,11 +175,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
 
           setFieldValue(
@@ -188,11 +188,11 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
               null
               ? []
               : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                (item) => ({
-                  optionId: item?.optionId,
-                  documents: item,
-                })
-              )
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
           );
         } else {
           console.error("No data found");
@@ -201,7 +201,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -535,7 +535,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     `${currentYear - 2}-${String(currentYear - 1).slice(-2)}`, // "2022-23"
                   ]}
                 /> */}
-                <LevelTableField
+                <LevelTableFieldV2
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year3", "year2", "year1"]}
@@ -549,13 +549,19 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   // THIS IS THE CORRECTED LOGIC
                   colLabels={[
                     // Most Recent Year: "2024-25"
-                    `${currentCalendarYear}-${String(currentCalendarYear + 1).slice(-2)}`,
+                    `${currentCalendarYear}-${String(
+                      currentCalendarYear + 1
+                    ).slice(-2)}`,
 
                     // Previous Year: "2023-24"
-                    `${currentCalendarYear - 1}-${String(currentCalendarYear).slice(-2)}`,
+                    `${currentCalendarYear - 1}-${String(
+                      currentCalendarYear
+                    ).slice(-2)}`,
 
                     // Year Before That: "2022-23"
-                    `${currentCalendarYear - 2}-${String(currentCalendarYear - 1).slice(-2)}`,
+                    `${currentCalendarYear - 2}-${String(
+                      currentCalendarYear - 1
+                    ).slice(-2)}`,
                   ]}
                 />
               </Grid>
@@ -683,12 +689,8 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t(
                       "Research on livelihood, education or digital inclusion "
                     ),
-                    t(
-                      "Socio-Economic Impact Studies"
-                    ),
-                    t(
-                      "Cultural and Linguistic Documentation"
-                    ),
+                    t("Socio-Economic Impact Studies"),
+                    t("Cultural and Linguistic Documentation"),
                     t("Research-backed recommendations for local authorities"),
                     t("Any other, please specify"),
                   ]}
