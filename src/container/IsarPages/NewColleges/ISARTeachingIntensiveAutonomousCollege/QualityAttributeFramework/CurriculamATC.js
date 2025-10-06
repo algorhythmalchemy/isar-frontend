@@ -38,7 +38,8 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const { values, setFieldValue } = useFormikContext();
+  // const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue, setValues } = useFormikContext(); // ✅ Add setValues
 
   const [form1Curriculum11, errorForm1Curriculum11] =
     useField("form1Curriculum11");
@@ -130,128 +131,59 @@ const CurriculamATC = ({ setCountValue, onFormLoadComplete }) => {
       .then((res) => {
         if (res) {
           setCountValue(8);
-
           onFormLoadComplete();
 
-          // 1.1.1 Outcome-based curriculum
-          setFieldValue(
-            "form1Curriculum11",
-            res?.outcomeBasedCurriculum?.isObeAligned
-          );
-          setFieldValue(
-            "form1Curriculum1New1",
-            res?.outcomeBasedCurriculum?.isObeAligned1
-          );
-          setFieldValue(
-            "form1Curriculum1New2",
-            res?.outcomeBasedCurriculum?.isObeAligned2
-          );
-          setFieldValue(
-            "form1Curriculum11Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
-          );
-
-          // 1.1.2 Assessment Mapping
-          setFieldValue(
-            "form1Curriculum12",
-            res?.outcomeBasedCurriculum?.hasAssessmentMapping
-          );
-          setFieldValue(
-            "form1Curriculum12Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[1]
-          );
-
-          // 1.2 Stakeholder Participation
-          setFieldValue(
-            "form1Curriculum2",
-            res?.stakeholderParticipation?.stakeholderDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          // 1.3 Curriculum Flexibility
-          setFieldValue(
-            "form1Curriculum3",
-            res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          // 1.4 Practical and Industry Focus
-          setFieldValue(
-            "form1Curriculum42",
-            res?.practicalAndIndustryFocus?.skillBasedCoursesCount
-          );
-          setFieldValue(
-            "form1Curriculum44",
-            res?.practicalAndIndustryFocus?.programsWithProjectsCount
-          );
-          setFieldValue(
-            "form1Curriculum45",
-            res?.practicalAndIndustryFocus?.totalProgramsCount
-          );
-          setFieldValue(
-            "form1Curriculum4Doc",
-            res?.practicalAndIndustryFocus?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
-            ]
-          );
-
-          // 1.5 Skill Orientation
-
-          setFieldValue(
-            "form1Curriculum5",
-            res?.skillOrientation?.frameworkDocuments?.[0]?.optionId || ""
-          )
-
-          // 1.6 Indian Knowledge System
-          setFieldValue(
-            "form1Curriculum6",
-            res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
-              (item, index) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          // 1.7 Online and Blended Learning
-          setFieldValue(
-            "form1Curriculum71",
-            res?.onlineAndBlendedLearning?.onlineCoursesCount
-          );
-          setFieldValue(
-            "form1Curriculum7Doc",
-            res?.onlineAndBlendedLearning?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
-            ]
-          );
-
-          // 1.8 Curriculum Revision
-          setFieldValue(
-            "form1Curriculum81",
-            res?.curriculumRevision?.revisedCoursesCount
-          );
-          setFieldValue(
-            "form1Curriculum84",
-            res?.curriculumRevision?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
-            ]
-          );
-        } else {
-          console.error("No data found");
+          // ✅ Use setValues to update multiple fields at once
+          setValues(
+            {
+              ...values, // Keep existing values
+              form1Curriculum1New1: res?.outcomeBasedCurriculum?.isObeAligned1,
+              form1Curriculum1New2: res?.outcomeBasedCurriculum?.isObeAligned2,
+              form1Curriculum2:
+                res?.stakeholderParticipation?.stakeholderDocuments?.map(
+                  (item) => ({ optionId: item?.optionId, documents: item })
+                ) || [],
+              form1Curriculum3:
+                res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+                  (item) => ({ optionId: item?.optionId, documents: item })
+                ) || [],
+              form1Curriculum42:
+                res?.practicalAndIndustryFocus?.skillBasedCoursesCount || "",
+              form1Curriculum44:
+                res?.practicalAndIndustryFocus?.programsWithProjectsCount || "",
+              form1Curriculum45:
+                res?.practicalAndIndustryFocus?.totalProgramsCount || "",
+              form1Curriculum5:
+                res?.skillOrientation?.frameworkDocuments?.[0]?.optionId?.toString() ||
+                "",
+              form1Curriculum6:
+                res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents?.map(
+                  (item) => ({ optionId: item?.optionId, documents: item })
+                ) || [],
+              form1Curriculum71:
+                res?.onlineAndBlendedLearning?.onlineCoursesCount || "",
+              form1Curriculum81:
+                res?.curriculumRevision?.revisedCoursesCount || "",
+              form1Curriculum4Doc: res?.practicalAndIndustryFocus
+                ?.supportingDocuments || [
+                { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+              ],
+              form1Curriculum7Doc: res?.onlineAndBlendedLearning
+                ?.supportingDocuments || [
+                { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+              ],
+              form1Curriculum84: res?.curriculumRevision
+                ?.supportingDocuments || [
+                { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
+              ],
+            },
+            false
+          ); // ✅ false = don't validate immediately
         }
       })
       .catch((err) => {
         console.error(err);
-      })
-      .finally(() => { });
+      });
   };
 
   return (
