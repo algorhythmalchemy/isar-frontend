@@ -329,7 +329,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
             {/* % progressing */}
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Percentage of Certified/pass out students progressing to higher education/placement/employment, self-employment/entrepreneur research and social work"
+                "8.2.1 Percentage of Certified/pass out students progressing to higher education/placement/employment, self-employment/entrepreneur research and social work"
               )}
             </Typography>
             {/* <FormControl fullWidth sx={{ mb: 3 }}>
@@ -342,7 +342,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of Certified/pass out students progressed to higher education/placements/ employment, selfemployment/entrepreneur, research and social work in the last three years"
+                  "8.2.1.1 Number of Certified/pass out students progressed to higher education/placements/ employment, selfemployment/entrepreneur, research and social work in the last three years"
                 )}
               </Typography>
 
@@ -361,7 +361,7 @@ const StudentOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of Certified/pass out students graduated year wise during the last three years"
+                  "8.2.1.2 Number of Certified/pass out students graduated year wise during the last three years"
                 )}
               </Typography>
               <FinancialYearField

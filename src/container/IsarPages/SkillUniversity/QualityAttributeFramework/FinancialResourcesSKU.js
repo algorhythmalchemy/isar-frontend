@@ -196,7 +196,7 @@ const FinancialResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "1. The amount received towards Capital-Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1 The amount received towards Capital-Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -307,7 +307,7 @@ const FinancialResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "2. The expenditure on infrastructure like Instructional building, academic infrastructure including library, hostels, laboratory, workshops, centers of excellence, equipment, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.2 The expenditure on infrastructure like Instructional building, academic infrastructure including library, hostels, laboratory, workshops, centers of excellence, equipment, residence, amenities, payment of rentals (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl

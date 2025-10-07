@@ -830,7 +830,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1. Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
+                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -844,7 +844,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2. Number of MOOCs courses developed and implemented for Skill/Vocational courses aligned with NSQF, which are credited into the curriculumn during the last three years"
+                    "1.7.2 Number of MOOCs courses developed and implemented for Skill/Vocational courses aligned with NSQF, which are credited into the curriculumn during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -1003,7 +1003,7 @@ const CurriculamSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "a. Number of new skill-based / vocational courses (NSQF aligned) in association with Industry introduced or revised across all programmes during the last three years"
+                    "1.8.1 Number of new skill-based / vocational courses (NSQF aligned) in association with Industry introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

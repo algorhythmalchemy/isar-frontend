@@ -351,7 +351,7 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -489,7 +489,7 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
 
@@ -503,18 +503,19 @@ const ExtendedCurricularSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
+                  placeholder={["2024-25", "2023-24", "2022-23"]}
                   colLabels={[
                     t("Level"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
+                    t("State (2024-25)"),
+                    t("Regional (2023-2024)"),
+                    t("National (2022-2023)"),
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
