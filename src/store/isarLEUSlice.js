@@ -326,6 +326,7 @@ const initialState = {
     ],
     form8Student3: "",
     form8Student31: "",
+    form8Student31Data: [{ year1: "", year2: "", year3: "" }],
     form8Student3Doc: [
       {
         purpose: "",

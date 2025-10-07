@@ -473,7 +473,7 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
                 {/* <FormControl component="fieldset">
@@ -486,14 +486,20 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={["Level", "State", "Regional", "National"]}
+                  placeholder={["2024-25", "2023-24", "2022-23"]}
+                  colLabels={[
+                    "Level",
+                    "State (2024-25)",
+                    "Regional (2023-2024)",
+                    "National (2022-2023)",
+                  ]}
                   rowHeader={t("Number of students who participated")}
                 />
               </Grid>
