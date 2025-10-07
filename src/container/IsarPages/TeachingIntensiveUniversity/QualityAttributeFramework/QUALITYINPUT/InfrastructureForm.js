@@ -202,7 +202,6 @@ export default function InfrastructureForm({
         const essentials = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "ESSENTIAL")
           .map((item, idx) => {
-            // now `idx` is the index *within* the filtered list
             if (idx == 3 || idx == 4) {
               return {
                 number: item.details?.capacity,
@@ -227,7 +226,6 @@ export default function InfrastructureForm({
         const auxiliaries = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "AUXILIARY")
           .map((item, idx) => {
-            // you can consolidate the multiple `index === ...` checks here too
             const useCapacity = idx >= 3 && idx <= 8;
             return {
               number: useCapacity ? item.details?.capacity : item.details?.text,
@@ -239,29 +237,21 @@ export default function InfrastructureForm({
         setFieldValue("form3Infrastructure1", essentials);
         setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-        // setFieldValue(
-        //   "form3Infrastructure2",
-        //   res?.learningResources?.percentageOfExpenditure
-        // );
-
-        setFieldValue(
-          "form3Infrastructure2Year1",
-          res?.learningResources?.expenditureOnBooks?.year1
-        );
-        setFieldValue(
-          "form3Infrastructure2Year2",
-          res?.learningResources?.expenditureOnBooks?.year2
-        );
-        setFieldValue(
-          "form3Infrastructure2Year3",
-          res?.learningResources?.expenditureOnBooks?.year3
-        );
-        setFieldValue("form3Infrastructure21", [
-          res?.learningResources?.totalExpenditureExcludingSalary,
-        ]);
         setFieldValue("form3Infrastructure22", [
-          res?.learningResources?.totalExpenditureExcludingSalaryLast3Yr,
+          res?.learningResources?.expenditureOnBooks ?? {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
         ]);
+        setFieldValue("form3Infrastructure21", [
+          res?.learningResources?.totalExpenditureExcludingSalary ?? {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
+        ]);
+
         setFieldValue(
           "form3Infrastructure2Doc",
           res?.learningResources?.supportingDocuments || [
@@ -285,14 +275,13 @@ export default function InfrastructureForm({
           res?.researchResources?.otherResourceDetails
         );
 
-        // setFieldValue(
-        //   "form3Infrastructure41",
-        //   res?.itInfrastructure?.studentComputerRatio
-        // );
-
         setFieldValue(
           "form3Infrastructure4",
           res?.itInfrastructure?.totalBandwidthMbps
+        );
+        setFieldValue(
+          "form3Infrastructure41",
+          res?.itInfrastructure?.studentComputerRatio
         );
         setFieldValue(
           "form3Infrastructure42",
@@ -344,82 +333,57 @@ export default function InfrastructureForm({
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
             </Box>
+
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
+            {/* Essential Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
+              {t("Essential Facilities")}
+            </Typography>
 
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
 
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
+            {/* Auxiliary Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -432,78 +396,58 @@ export default function InfrastructureForm({
               <Typography variant="h6">
                 {t("3.2 Learning Resources")}
               </Typography>
-              <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
+              {/* <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" /> */}
             </Box>
-            <Typography sx={{ mt: 1 }}>
-              {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
-            </Typography>
-            {/* <AutoFieldText
-              name={form3Infrastructure2.name}
-              value={form3Infrastructure2.value}
-            /> */}
 
-            {/* <Typography sx={{ mt: 2 }}>
-              {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
-            </Typography> */}
-            {/* <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}> */}
-            {/* <YearField
-                name={form3Infrastructure2Year1.name}
-                value={form3Infrastructure2Year1.value}
-                label={t("2024-25")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-              <YearField
-                name={form3Infrastructure2Year2.name}
-                value={form3Infrastructure2Year2.value}
-                label={t("2023-24")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-              <YearField
-                name={form3Infrastructure2Year3.name}
-                value={form3Infrastructure2Year3.value}
-                label={t("2022-23")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              /> */}
-            {/* </Box> */}
-            <Typography>
-              {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
-            </Typography>
-            <FinancialYearField
-              name={form3Infrastructure21.name}
-              value={form3Infrastructure21.value}
-              option={[
-                "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
-              ]}
-              label={t("Financial Year")}
-            />
-
-            <Typography>
-              {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
-            </Typography>
-            <FinancialYearField
-              name={form3Infrastructure22.name}
-              value={form3Infrastructure22.value}
-              option={[
-                "Total revenue expenditure excluding salary (INR in Lakhs)",
-              ]}
-              label={t("Financial Year")}
-              InputMode="decimal"
-              Pattern="[0-9]*[.,]?[0-9]*"
-            />
-
-            {/* <Grid container>
+            <Grid container>
               <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                  )}
+                </Typography>
+                {/* <AutoFieldText
+                  name={form3Infrastructure2.name}
+                  value={form3Infrastructure2.value}
+                /> */}
+              </Grid>
+            </Grid>
+
+            <Grid size={{ xs: 12 }}>
+              <Typography sx={{ mt: 2 }}>
+                {t(
+                  "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form3Infrastructure22.name}
+                value={form3Infrastructure22.value}
+                option={[
+                  "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
+                ]}
+                label={t("Financial Year")}
+              />
+            </Grid>
+
+            <Grid size={{ xs: 12 }}>
+              <Typography>
+                {t(
+                  "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form3Infrastructure21.name}
+                value={form3Infrastructure21.value}
+                option={[
+                  "Total revenue expenditure excluding salary (INR in Lakhs)",
+                ]}
+                label={t("Financial Year")}
+                InputMode="decimal"
+                Pattern="[0-9]*[.,]?[0-9]*"
+              />
+            </Grid>
+
+            {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -589,7 +533,6 @@ export default function InfrastructureForm({
                       )}
                   </Box>
                 ))}
-              </Grid>
             </Grid> */}
           </CardContent>
         </Card>
@@ -634,7 +577,7 @@ export default function InfrastructureForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
-              <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
+              {/* <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" /> */}
             </Box>
 
             <Typography sx={{ mt: 1 }}>
@@ -664,12 +607,18 @@ export default function InfrastructureForm({
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    form3Infrastructure41.touched && form3Infrastructure41.error
+                  )}
+                >
+                  <InputTextField
                     name={form3Infrastructure41.name}
                     value={form3Infrastructure41.value}
+                    label={t("Please Enter Number")}
                   />
-                </FormControl> */}
+                </FormControl>
               </Grid>
               <Grid>
                 <Typography>

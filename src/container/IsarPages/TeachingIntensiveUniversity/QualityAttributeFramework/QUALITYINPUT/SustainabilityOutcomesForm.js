@@ -176,7 +176,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -188,7 +188,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -441,7 +441,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("10.3 Progressing towards Net Zero")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -452,7 +452,7 @@ function SustainabilityOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

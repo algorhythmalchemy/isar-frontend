@@ -276,10 +276,11 @@ const ExtendedProfileTEIU = () => {
           noteItems={noteItems}
         /> */}
         <Typography variant="h6">Basic Questions</Typography>
-        <Typography variant="body1">
-          <b>Note:</b>The form does not need to be completed in a single
-          session. You may log in at a later time to continue your submission as
-          information becomes available.
+        <Typography variant="body1" style={{ color: "red" }}>
+          <b>Note:</b>
+          The form does not need to be completed in a single session. You may
+          log in at a later time to continue your submission as information
+          becomes available.
         </Typography>
 
         <form onSubmit={formik.handleSubmit}>
@@ -289,7 +290,7 @@ const ExtendedProfileTEIU = () => {
               {t(
                 "Number of students on roll year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
@@ -297,7 +298,7 @@ const ExtendedProfileTEIU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -361,7 +362,7 @@ const ExtendedProfileTEIU = () => {
               {t(
                 "Number of full-time teachers on rolls year-wise during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
@@ -369,7 +370,7 @@ const ExtendedProfileTEIU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
@@ -433,7 +434,7 @@ const ExtendedProfileTEIU = () => {
               {t(
                 "Number of full-time teachers on rolls (without repeat count) during the last three years"
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
@@ -441,7 +442,7 @@ const ExtendedProfileTEIU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
@@ -496,7 +497,7 @@ const ExtendedProfileTEIU = () => {
               {t(
                 "Number of courses (without repeat count) across all the programmes during the last three years."
               )}
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {section4?.map((item, index) => (
@@ -504,7 +505,7 @@ const ExtendedProfileTEIU = () => {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>

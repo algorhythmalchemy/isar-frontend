@@ -271,7 +271,7 @@ export const intialFormvalue = {
   // form6OtherCommunityOptions: [],
   // form6OtherCommunityFile: [],
   form6Field11: [],
-  form6Field12: [],
+  form6Field12: "",
 
   // Form 7 - Governance & Administration
   form7Field1: [],
