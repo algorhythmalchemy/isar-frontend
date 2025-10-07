@@ -201,7 +201,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
-              <HelpTooltip
+              {/* <HelpTooltip
                 title={
                   <ul>
                     {[
@@ -212,7 +212,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                     ))}
                   </ul>
                 }
-              />
+              /> */}
             </Box>
             {/* % admitted */}
             <Typography sx={{ mb: 1 }}>
@@ -373,7 +373,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -471,7 +471,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
                 )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              {/* <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" /> */}
             </Box>
 
             <Grid container direction={"column"}>
@@ -509,7 +509,7 @@ function StudentOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid>
                 <Typography>
                   {t(
-                    "8.3.2 Number of external received  (eg. Communal harmony, litigation free community, crime free community etc.,)by the students during the last three years"
+                    "8.3.3 Number of external received  (eg. Communal harmony, litigation free community, crime free community etc.,)by the students during the last three years"
                   )}
                 </Typography>
 

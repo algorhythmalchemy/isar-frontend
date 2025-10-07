@@ -211,7 +211,7 @@ export default function FinancialResourcesForm({
                   "4.1 Ratio of Capital/ Plan Income Vs  Capital/ Plan Expenditure"
                 )}
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              {/* <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>

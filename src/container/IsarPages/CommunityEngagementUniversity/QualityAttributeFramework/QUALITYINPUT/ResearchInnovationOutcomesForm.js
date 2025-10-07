@@ -278,7 +278,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.1 External Research Grants")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -290,7 +290,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -441,7 +441,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.2 Research Publications")}
                 </Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -467,7 +467,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External2.name}
                     value={form9External2.value}
-                    placeholder="Enter total publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -488,7 +488,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -502,7 +502,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="No of publication"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -660,12 +660,12 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1 PhDs awarded per recognized guide during the last three years"
+                    "PhDs awarded per recognized guide during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1.1 Number of PhDs awarded by the institution during the last three years"
+                    "9.4.1 Number of PhDs awarded by the institution during the last three years"
                   )}
                 </Typography>
 
@@ -686,7 +686,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
                       {t(
-                        "9.4.1.2 Number of full-time teachers recognized as guides"
+                        "9.4.2 Number of full-time teachers recognized as guides"
                       )}
                     </Typography>
                   </Box>
@@ -714,7 +714,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
                       {t(
-                        "9.4.2 Number of PhDs awarded per recognized guide in social science research, water, health, climate change, crises etc by the institution during the last three years"
+                        "9.4.3 Number of PhDs awarded per recognized guide in social science research, water, health, climate change, crises etc by the institution during the last three years"
                       )}
                     </Typography>
                   </Box>
@@ -742,7 +742,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
                       {t(
-                        "9.4.2.1 Number of PhDs awarded in social science research, water, health, climate change, crises etc by the institution during the last three years"
+                        "9.4.4 Number of PhDs awarded in social science research, water, health, climate change, crises etc by the institution during the last three years"
                       )}
                     </Typography>
                   </Box>
@@ -871,7 +871,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.5 Research Fellowships")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -882,7 +882,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -896,12 +896,12 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.5.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.5.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "9.5.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
 
@@ -917,7 +917,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
-                    "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
+                    "9.5.2 Number of PhD Scholars enrolled during the last three years"
                   )}
                 </Typography>
 
@@ -933,12 +933,12 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
-                    "9.5.2 Percentage of PhD scholars focussing on Social Issues/ Equity and Justice  during the last three years"
+                    "9.5.3 Percentage of PhD scholars focussing on Social Issues/ Equity and Justice  during the last three years"
                   )}
                 </Typography>
                 <Typography>
                   {t(
-                    "9.5.2.1 Number of PhD scholars focussing on Social Issues/ Equity and Justice  during the last three years"
+                    "9.5.4 Number of PhD scholars focussing on Social Issues/ Equity and Justice  during the last three years"
                   )}
                 </Typography>
 
@@ -1036,7 +1036,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.6 Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+                {/* <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -1162,7 +1162,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.7 Consultancy and Training")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -1174,7 +1174,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
