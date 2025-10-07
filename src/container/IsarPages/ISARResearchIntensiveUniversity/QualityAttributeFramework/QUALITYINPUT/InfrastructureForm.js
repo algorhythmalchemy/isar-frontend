@@ -49,7 +49,12 @@ const table1 = [
 
 const table2 = [
   { id: 12, label: "Language Lab", maxDigits: 2 },
-  { id: 13, label: "Auditoriums", maxDigits: 1 },
+  {
+    id: 13,
+    label: "Auditoriums",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
   { id: 14, label: "Gymnasium", maxDigits: 1 },
   {
     id: 15,

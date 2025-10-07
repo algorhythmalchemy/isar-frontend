@@ -351,7 +351,7 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -510,11 +510,12 @@ function ExtendedCurricularForm({ setCountValue, onFormLoadComplete }) {
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
+                  placeholder={["2024-25", "2023-24", "2022-23"]}
                   colLabels={[
                     t("Level"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
+                    "State (2024-25)",
+                    "Regional (2023-2024)",
+                    "National (2022-2023)",
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
