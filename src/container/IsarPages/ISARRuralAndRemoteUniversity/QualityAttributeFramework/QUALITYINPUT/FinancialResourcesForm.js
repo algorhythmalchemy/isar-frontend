@@ -443,7 +443,7 @@ export default function FinancialResourcesForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.2.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -453,7 +453,7 @@ export default function FinancialResourcesForm({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                    "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -564,7 +564,7 @@ export default function FinancialResourcesForm({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                    "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -606,7 +606,7 @@ export default function FinancialResourcesForm({
           <Box sx={{ display: "flex" }}>
             <Typography variant="h6">
               {t(
-                "4.2.2 Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income "
+                "4.2.3 Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income "
               )}
             </Typography>
             {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
@@ -615,7 +615,7 @@ export default function FinancialResourcesForm({
           <Grid size={{ xs: 12 }}>
             <Typography variant="body2" gutterBottom>
               {t(
-                "4.2.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                "4.2.3.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
               )}
             </Typography>
           </Grid>
