@@ -25,6 +25,9 @@ import { getExtendedCurricularEngagements } from "../ISARHealthSeienceUniversity
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 
 const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -170,18 +173,23 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                   })
                 )
           );
+          // setFieldValue(
+          //   "form6Field12",
+          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+          //     null
+          //     ? []
+          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+          //         (item) => ({
+          //           optionId: item?.optionId,
+          //           documents: item,
+          //         })
+          //       )
+          // );
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+            res?.communityAndHealth?.villageAdopted?.adopted
           );
+
           setFieldValue(
             "form6Field13",
             res?.communityAndHealth?.teachinghospital?.supportingDocuments ===
@@ -492,6 +500,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
+                  placeholder={["2024-25", "2023-24", "2022-23"]}
                   colLabels={[
                     "Level",
                     "State (2024-25)",
@@ -644,14 +653,35 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  {t("6.6.3 Adoption of villages (such as UBA)")}
                 </Typography>
-                <MultiSelectCheckboxField
+                {/* <MultiSelectCheckboxField
                   name="form6Field12"
                   value={form6Field12.value}
                   options={["Adoption of villages (such as UBA)"]}
                   QuestionId="6.6.3"
-                />
+                /> */}
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    row
+                    name="form6Field12"
+                    value={form6Field12.value || ""}
+                    onChange={(e) =>
+                      setFieldValue("form6Field12", e.target.value)
+                    }
+                  >
+                    <FormControlLabel
+                      value="Yes"
+                      control={<Radio />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      value="No"
+                      control={<Radio />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
