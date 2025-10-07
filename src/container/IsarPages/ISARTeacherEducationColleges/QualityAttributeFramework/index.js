@@ -441,72 +441,66 @@ const stepSchemas = [
   }),
   // Form 7 Validations
   Yup.object().shape({
-    form7Field1: Yup.array()
-      .min(1, "Please select at least one option."),
-      // .of(
-      //   Yup.object().shape({
-      //     optionId: Yup.number().required(),
-      //     documents: Yup.object().shape({
-      //       fileId: Yup.string().nullable().required("please Upload Document"),
-      //       previewUrl: Yup.string().nullable(),
-      //     }),
-      //   })
-      // ),
-    form7Field2: Yup.array()
-      .min(1, "Please select at least one option."),
-      // .of(
-      //   Yup.object().shape({
-      //     optionId: Yup.number().required(),
-      //     // documents: Yup.object().shape({
-      //     //   fileId: Yup.string().nullable().required("please Upload Document"),
-      //     //   previewUrl: Yup.string().nullable(),
-      //     // }),
-      //   })
-      // ),
-    form7Field3: Yup.array()
-      .min(1, "Please select at least one option."),
-      // .of(
-      //   Yup.object().shape({
-      //     optionId: Yup.number().required(),
-      //     // documents: Yup.object().shape({
-      //     //   fileId: Yup.string().nullable().required("please Upload Document"),
-      //     //   previewUrl: Yup.string().nullable(),
-      //     // }),
-      //   })
-      // ),
-    form7Field4: Yup.array()
-      .min(1, "Please select at least one option."),
-      // .of(
-      //   Yup.object().shape({
-      //     optionId: Yup.number().required(),
-      //     //   documents: Yup.object().shape({
-      //     //     fileId: Yup.string().nullable().required("please Upload Document"),
-      //     //     previewUrl: Yup.string().nullable(),
-      //     //   }),
-      //   })
-      // ),
-    form7Field5: Yup.array()
-      .min(1, "Please select at least one option."),
-      // .of(
-      //   Yup.object().shape({
-      //     optionId: Yup.number().required(),
-      //     // documents: Yup.object().shape({
-      //     //   fileId: Yup.string().nullable().required("please Upload Document"),
-      //     //   previewUrl: Yup.string().nullable(),
-      //     // }),
-      //   })
-      // ),
-    form7Field6: Yup.array()
-      .min(1, "Please select at least one option."),
-      // .of(
-      //   Yup.object().shape({
-      //     optionId: Yup.number().required(),
-      //     // documents: Yup.object().shape({
-      //     //   fileId: Yup.string().nullable().required("please Upload Document"),
-      //     //   previewUrl: Yup.string().nullable(),
-      //     // }),
-      //   })
-      // ),
+    form7Field1: Yup.array().min(1, "Please select at least one option."),
+    // .of(
+    //   Yup.object().shape({
+    //     optionId: Yup.number().required(),
+    //     documents: Yup.object().shape({
+    //       fileId: Yup.string().nullable().required("please Upload Document"),
+    //       previewUrl: Yup.string().nullable(),
+    //     }),
+    //   })
+    // ),
+    form7Field2: Yup.array().min(1, "Please select at least one option."),
+    // .of(
+    //   Yup.object().shape({
+    //     optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
+    form7Field3: Yup.array().min(1, "Please select at least one option."),
+    // .of(
+    //   Yup.object().shape({
+    //     optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
+    form7Field4: Yup.array().min(1, "Please select at least one option."),
+    // .of(
+    //   Yup.object().shape({
+    //     optionId: Yup.number().required(),
+    //     //   documents: Yup.object().shape({
+    //     //     fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //     previewUrl: Yup.string().nullable(),
+    //     //   }),
+    //   })
+    // ),
+    form7Field5: Yup.array().min(1, "Please select at least one option."),
+    // .of(
+    //   Yup.object().shape({
+    //     optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
+    form7Field6: Yup.array().min(1, "Please select at least one option."),
+    // .of(
+    //   Yup.object().shape({
+    //     optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     // form7Field7: Yup.array().min(1, "Please select at least one option."),
     // .of(
     //   Yup.object().shape({
@@ -1055,7 +1049,7 @@ const QAFTEC = () => {
           error?.response?.data?.message ||
           error?.message ||
           "An unexpected server error occurred."
-          }`,
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -1519,8 +1513,19 @@ const QAFTEC = () => {
             (item) => item?.optionId
           ),
         },
+        // learningDiversitySupport: {
+        //   id: "5.4",
+        //   selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
+        //     (item) => item?.optionId
+        //   ),
+        //   supportingDocuments: stepValues?.form5LearningDiversitySupport?.map(
+        //     (item) => item?.documents
+        //   ),
+        // },
+
         learningDiversitySupport: {
-          id: "5.4",
+          // Corrected ID from 5.4 to 5.3 to match the UI title
+          id: "5.3",
           selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
             (item) => item?.optionId
           ),
@@ -1528,12 +1533,92 @@ const QAFTEC = () => {
             (item) => item?.documents
           ),
         },
-        ojtAndInternships: {
-          id: "5.3",
-          data: stepValues?.form5ResultToDegreeDays[0],
-          supportingDocuments: stepValues?.form5Learning7Doc,
-          ojtPercentage: 0,
+        // 5.4 Internal Assessment
+        internalAssessment: {
+          id: "5.4",
+          selectedMechanismIds: stepValues?.form5InternalAssessment?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5InternalAssessment?.map(
+            (item) => item?.documents
+          ),
         },
+
+        // 5.5.1 Internship Activities
+        internshipActivities: {
+          id: "5.5.1",
+          selectedActivityIds: stepValues?.form5InternshipActivities?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5InternshipActivities?.map(
+            (item) => item?.documents
+          ),
+        },
+
+        // 5.5.2 Internship Planning
+        internshipPlanning: {
+          id: "5.5.2",
+          selectedPlanningIds: stepValues?.form5InternshipPlanning?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5InternshipPlanning?.map(
+            (item) => item?.documents
+          ),
+        },
+
+        // 5.5.3 Internship Engagement
+        internshipEngagement: {
+          id: "5.5.3",
+          selectedEngagementIds: stepValues?.form5InternshipEngagement?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5InternshipEngagement?.map(
+            (item) => item?.documents
+          ),
+        },
+
+        // 5.5.4 Internship Performance Assessment
+        internshipPerformanceAssessment: {
+          id: "5.5.4",
+          selectedAssessmentIds:
+            stepValues?.form5InternshipPerformanceAssessment?.map(
+              (item) => item?.optionId
+            ),
+          supportingDocuments:
+            stepValues?.form5InternshipPerformanceAssessment?.map(
+              (item) => item?.documents
+            ),
+        },
+
+        // 5.5.5 Internship Appraisal Criteria
+        internshipAppraisalCriteria: {
+          id: "5.5.5",
+          selectedCriteriaIds:
+            stepValues?.form5InternshipAppraisalCriteria?.map(
+              (item) => item?.optionId
+            ),
+          supportingDocuments:
+            stepValues?.form5InternshipAppraisalCriteria?.map(
+              (item) => item?.documents
+            ),
+        },
+
+        // 5.6 Capacity Building
+        capacityBuilding: {
+          id: "5.6",
+          selectedInitiativeIds: stepValues?.form5CapacityBuilding?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5CapacityBuilding?.map(
+            (item) => item?.documents
+          ),
+        },
+        // ojtAndInternships: {
+        //   id: "5.3",
+        //   data: stepValues?.form5ResultToDegreeDays[0],
+        //   supportingDocuments: stepValues?.form5Learning7Doc,
+        //   ojtPercentage: 0,
+        // },
       };
       submitLearningTeachingForm5(form5PayLoad);
     } else if (collegeAFCCurrentStep == 5) {
@@ -1589,13 +1674,21 @@ const QAFTEC = () => {
         communityAndHealth: {
           id: "6.6",
           communityFocus: {
-            selectedOptionIds: stepValues?.communityFocusSelectedOptionIds,
+            selectedOptionIds: stepValues?.form6Field10?.map(
+              (item) => item?.optionId
+            ),
             otherCommunityDetails: stepValues?.form6OtherCommunityDetails,
-            supportingDocuments: stepValues?.communityFocusSupportingDocuments,
+            supportingDocuments: stepValues?.form6Field10?.map(
+              (item) => item?.documents
+            ),
           },
           healthRelated: {
-            healthRelatedOptionIds: stepValues?.healthRelatedOptionIds,
-            supportingDocuments: stepValues?.healthRelatedSupportingDocuments,
+            healthRelatedOptionIds: stepValues?.form6Field11?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field11?.map(
+              (item) => item?.documents
+            ),
           },
         },
       };
@@ -1905,7 +1998,8 @@ const QAFTEC = () => {
         enableReinitialize
       >
         {({ isSubmitting, submitForm }) => {
-        {/* {({ isSubmitting, submitForm, errors, submitCount }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
           useEffect(() => {
             // `submitCount` is a number that increments each time submission is attempted.
             // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
@@ -1919,7 +2013,8 @@ const QAFTEC = () => {
                 variant: "error",
               });
             }
-          }, [submitCount]); // This effect runs whenever submitCount changes */}
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
 
           const handleConfirmSubmit = () => {
             handleCloseConfirmDialog();

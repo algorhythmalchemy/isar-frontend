@@ -43,6 +43,17 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
     "form5ResultToDegreeDays"
   );
 
+  const [form5InternalAssessment] = useField("form5InternalAssessment");
+  const [form5InternshipActivities] = useField("form5InternshipActivities");
+  const [form5InternshipPlanning] = useField("form5InternshipPlanning");
+  const [form5InternshipEngagement] = useField("form5InternshipEngagement");
+  const [form5InternshipPerformanceAssessment] = useField(
+    "form5InternshipPerformanceAssessment"
+  );
+  const [form5InternshipAppraisalCriteria] = useField(
+    "form5InternshipAppraisalCriteria"
+  );
+  const [form5CapacityBuilding] = useField("form5CapacityBuilding");
   const [form5Learning7Doc, errorForm5Learning7Doc] =
     useField("form5Learning7Doc");
 
@@ -105,6 +116,59 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
               documents: item,
             }))
           );
+          setFieldValue(
+            "form5InternalAssessment",
+            res?.internalAssessment?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5InternshipActivities",
+            res?.internshipActivities?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5InternshipPlanning",
+            res?.internshipPlanning?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5InternshipEngagement",
+            res?.internshipEngagement?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form5InternshipPerformanceAssessment",
+            res?.internshipPerformanceAssessment?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5InternshipAppraisalCriteria",
+            res?.internshipAppraisalCriteria?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5CapacityBuilding",
+            res?.capacityBuilding?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
 
           setFieldValue("form5ResultToDegreeDays", [
             res?.ojtAndInternships?.data != null
@@ -130,7 +194,7 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -162,7 +226,9 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
                     t("Individualized /self study / notional learning"),
                     t("Peer teaching"),
                     t("Problem solving/ Experiential learning"),
-                    t("Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities"),
+                    t(
+                      "Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities"
+                    ),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -277,8 +343,8 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
                   evaluation
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternalAssessment"
+                  value={form5InternalAssessment.value}
                   options={[
                     "Display of internal assessment marks before the term end examination",
                     "Timely feedback on individual/group performance",
@@ -317,8 +383,8 @@ post */}
                   such as
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternshipActivities"
+                  value={form5InternshipActivities.value}
                   options={[
                     "Formulating learning outcomes",
                     "Content mapping",
@@ -340,8 +406,8 @@ post */}
                   necessary preparedness
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternshipPlanning"
+                  value={form5InternshipPlanning.value}
                   options={[
                     "Selection/identification of schools for internship:participative/on request / MOU with schools",
                     "Orientation to school principal/teachers",
@@ -360,8 +426,8 @@ post */}
                   of
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternshipEngagement"
+                  value={form5InternshipEngagement.value}
                   options={[
                     "Classroom teaching",
                     "Mentoring",
@@ -380,13 +446,13 @@ post */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.5.4 Performance of students during internship is
-                  assessed by the institution in terms of
-                  observations prepared by of different persons such as
+                  5.5.4 Performance of students during internship is assessed by
+                  the institution in terms of observations prepared by of
+                  different persons such as
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternshipPerformanceAssessment"
+                  value={form5InternshipPerformanceAssessment.value}
                   options={[
                     "Self",
                     "Peers(fellow interns)",
@@ -400,7 +466,6 @@ post */}
                       </Typography>
                     </>,
                   ]}
-
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -410,8 +475,8 @@ post */}
                   persons assessment include
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternshipAppraisalCriteria"
+                  value={form5InternshipAppraisalCriteria.value}
                   options={[
                     "Effectiveness in class room teaching",
                     "Competency acquired in evaluation process in schools",
@@ -445,8 +510,8 @@ post */}
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5CapacityBuilding"
+                  value={form5CapacityBuilding.value}
                   options={[
                     "Career Counselling including focus on job search strategies, CV writing, interview skills",
                     "Gender sensitivity in classroom",
