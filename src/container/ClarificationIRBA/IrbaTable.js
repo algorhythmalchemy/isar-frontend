@@ -152,7 +152,6 @@ const IrbaTable = () => {
               horizontal: "center",
             },
           });
-          initFetch(institution);
         })
         .finally(() => {
           dispatch(setLoader(false));
@@ -202,7 +201,9 @@ const IrbaTable = () => {
 
           if (institution && res?.data?.length > 0) {
             const updatedInstitution = res?.data.find(
-              (el) => el.instituteId === institution?.instituteId
+              (el) =>
+                el.instituteId === institution?.instituteId &&
+                el.status === STATUS_INSTITUTE.INPROGRESS
             );
 
             if (updatedInstitution) {
