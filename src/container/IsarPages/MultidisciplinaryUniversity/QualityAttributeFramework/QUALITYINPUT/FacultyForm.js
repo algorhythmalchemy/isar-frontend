@@ -146,7 +146,8 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
         );
         setFieldValue(
           "form2Faculty2_3_3_1",
-          data?.facultyMultiDisciplinarityDto?.facultySponsoredForTrainingCount ?? ""
+          data?.facultyMultiDisciplinarityDto
+            ?.facultySponsoredForTrainingCount ?? ""
         );
         setFieldValue(
           "form2Faculty10Doc",
@@ -389,7 +390,7 @@ export default function FacultyForm({ setCountValue, onFormLoadComplete }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.2.1Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
+                    "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

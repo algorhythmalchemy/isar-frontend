@@ -298,18 +298,19 @@ const stepSchemas = [
           .required("Year‑3 is required"),
       })
     ),
-    form3Infrastructure2Year1: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure2Year2: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure2Year3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form3Infrastructure2Year1: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form3Infrastructure2Year2: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form3Infrastructure2Year3: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form3Infrastructure41: Yup.string().required("This field is required"),
     form3Infrastructure42: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -598,15 +599,15 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form6Field12: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -2088,11 +2089,7 @@ export default function QualityFormContainer() {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           multidisciplinaryLearning: stepValues?.form3Infrastructure3_2_5,
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
@@ -2110,6 +2107,7 @@ export default function QualityFormContainer() {
         itInfrastructure: {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
+          studentComputerRatio: stepValues?.form3Infrastructure41,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
@@ -2647,7 +2645,7 @@ export default function QualityFormContainer() {
       initialValues={{
         ...intialFormvalue,
       }}
-      // validationSchema={stepSchemas[currentStep]}
+      validationSchema={stepSchemas[currentStep]}
       onSubmit={handleNext}
       enableReinitialize
     >

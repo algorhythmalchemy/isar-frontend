@@ -140,7 +140,7 @@ export const intialFormvalue = {
   form8Student8_1_2_2_1: [{ year1: "", year2: "", year3: "" }],
   form9External9_1_3_1: [{ year1: "", year2: "", year3: "" }],
   form9External9_7_1_3: [{ year1: "", year2: "", year3: "" }],
-  // form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
+  form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
   form3Infrastructure2Doc: [
     {
       purpose: "",

@@ -207,7 +207,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -569,7 +569,7 @@ function GovernanceAdministrationForm({ setCountValue, onFormLoadComplete }) {
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                     t("Specify if, there is any other Cell"),
+                    t("Specify if, there is any other Cell"),
                   ]}
                 />
               </Grid>

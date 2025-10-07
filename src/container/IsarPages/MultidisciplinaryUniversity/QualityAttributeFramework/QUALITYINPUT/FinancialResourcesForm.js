@@ -142,7 +142,8 @@ export default function FinancialResourcesForm({
 
         setFieldValue("form4Financial4_1_2_2", [
           res?.capitalData?.capitalMultidiscipline?.received,
-        ]); setFieldValue("form4Financial4_1_2_2_1", [
+        ]);
+        setFieldValue("form4Financial4_1_2_2_1", [
           res?.capitalData?.capitalMultidiscipline?.incurred,
         ]);
 
@@ -207,9 +208,9 @@ export default function FinancialResourcesForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              {/* <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -217,7 +218,7 @@ export default function FinancialResourcesForm({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -328,7 +329,7 @@ export default function FinancialResourcesForm({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl

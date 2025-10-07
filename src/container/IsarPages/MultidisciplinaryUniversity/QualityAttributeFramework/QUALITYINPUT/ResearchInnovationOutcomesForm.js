@@ -284,7 +284,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.1 External Research Grants")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -296,7 +296,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -345,7 +345,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External9_1_3.name}
                     value={form9External9_1_3.value}
-                    placeholder="Enter total publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -451,7 +451,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.2 Research Publications")}
                 </Typography>
-                <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
+                {/* <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -477,7 +477,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External2.name}
                     value={form9External2.value}
-                    placeholder="Enter total publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -498,7 +498,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -512,7 +512,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External9_2_3.name}
                     value={form9External9_2_3.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -526,7 +526,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External9_2_3_1.name}
                     value={form9External9_2_3_1.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -857,7 +857,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.5 Research Fellowships")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -868,7 +868,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -1001,7 +1001,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.6 Intellectual Property")}
                 </Typography>
-                <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
+                {/* <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload
@@ -1127,7 +1127,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                 <Typography variant="h6">
                   {t("9.7 Consultancy and Training")}
                 </Typography>
-                <HelpTooltip
+                {/* <HelpTooltip
                   title={
                     <ul>
                       {[
@@ -1139,7 +1139,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                       ))}
                     </ul>
                   }
-                />
+                /> */}
               </Box>
               {/* <Box mb={2}>
                 <GlobalTemplateDownload

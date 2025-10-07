@@ -7,7 +7,6 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
@@ -20,6 +19,9 @@ import YesNoField from "@/components/InputFields/YesNoField";
 import { getCurriculum } from "../../ISARUniversityAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
 
 export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
@@ -317,7 +319,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   <Typography variant="h6">
                     {t("1.2 Stakeholder Participation")}
                   </Typography>
-                  <HelpTooltip
+                  {/* <HelpTooltip
                     title={
                       <ul>
                         {[
@@ -328,7 +330,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                         ))}
                       </ul>
                     }
-                  />
+                  /> */}
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
@@ -511,7 +513,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   component="fieldset"
                   error={Boolean(
                     errorForm1Curriculum1_4_3.touched &&
-                    errorForm1Curriculum1_4_3.error
+                      errorForm1Curriculum1_4_3.error
                   )}
                 >
                   <YesNoField
@@ -630,16 +632,30 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
+                  <RadioGroup
+                    aria-label="form1Curriculum5"
                     name="form1Curriculum5"
                     value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
+                    onChange={(event) => {
+                      setFieldValue("form1Curriculum5", event.target.value);
+                    }}
+                  >
+                    <FormControlLabel
+                      value="0"
+                      control={<Radio />}
+                      label={t("NSQF only")}
+                    />
+                    <FormControlLabel
+                      value="1"
+                      control={<Radio />}
+                      label={t("NHEQF only")}
+                    />
+                    <FormControlLabel
+                      value="2"
+                      control={<Radio />}
+                      label={t("NSQF & NHEQF")}
+                    />
+                  </RadioGroup>
                 </FormControl>
               </Grid>
             </Grid>
@@ -920,7 +936,7 @@ export default function CurriculumForm({ setCountValue, onFormLoadComplete }) {
                   component="fieldset"
                   error={Boolean(
                     errorForm1Curriculum1_8_2.touched &&
-                    errorForm1Curriculum1_8_2.error
+                      errorForm1Curriculum1_8_2.error
                   )}
                 >
                   <YesNoField
