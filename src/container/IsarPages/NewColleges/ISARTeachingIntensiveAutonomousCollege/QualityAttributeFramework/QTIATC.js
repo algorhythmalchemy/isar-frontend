@@ -1837,8 +1837,8 @@ const QTIATC = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
-          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          expenditureOnBooks: stepValues?.form3Infrastructure21[0],
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure22[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {

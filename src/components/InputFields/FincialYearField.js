@@ -118,7 +118,7 @@ export default function FinancialYearField({
                         inputProps={{
                           inputMode: InputMode,
                           pattern: Pattern,
-                          maxLength: 8,
+                          maxLength: 12,
                         }}
                         sx={{
                           "& .MuiOutlinedInput-root": {
