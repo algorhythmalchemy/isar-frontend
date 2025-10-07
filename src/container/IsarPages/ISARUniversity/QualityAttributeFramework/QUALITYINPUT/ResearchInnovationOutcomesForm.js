@@ -426,7 +426,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External2.name}
                     value={form9External2.value}
-                    placeholder="Enter total publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -447,7 +447,7 @@ function ResearchInnovationOutcomesForm({ setCountValue, onFormLoadComplete }) {
                   <InputTextField
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>

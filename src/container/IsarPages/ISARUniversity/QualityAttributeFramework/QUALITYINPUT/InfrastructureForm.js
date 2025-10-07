@@ -201,9 +201,6 @@ export default function InfrastructureForm({
           },
         ]);
 
-        setFieldValue("form3Infrastructure21", [
-          res?.learningResources?.totalExpenditureExcludingSalary,
-        ]);
         setFieldValue(
           "form3Infrastructure2Doc",
           res?.learningResources?.supportingDocuments || [
@@ -278,7 +275,6 @@ export default function InfrastructureForm({
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* 3.1 Physical Infrastructure */}
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card
