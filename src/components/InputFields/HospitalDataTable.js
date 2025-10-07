@@ -166,7 +166,7 @@ const HospitalDataTable = ({ name, value }) => {
                   border: "1px solid rgba(224, 224, 224, 1)",
                 }}
               >
-                Year-1
+                2024-25
               </TableCell>
               <TableCell
                 align="center"
@@ -175,7 +175,7 @@ const HospitalDataTable = ({ name, value }) => {
                   border: "1px solid rgba(224, 224, 224, 1)",
                 }}
               >
-                Year-2
+                2023-24
               </TableCell>
               <TableCell
                 align="center"
@@ -184,7 +184,7 @@ const HospitalDataTable = ({ name, value }) => {
                   border: "1px solid rgba(224, 224, 224, 1)",
                 }}
               >
-                Year-3
+                2022-23
               </TableCell>
             </TableRow>
           </TableHead>
@@ -201,7 +201,7 @@ const HospitalDataTable = ({ name, value }) => {
 
                 {row.type === "standard" && (
                   <>
-                    {["year1", "year2", "year3"].map((year) => (
+                    {["2024-25", "2023-24", "2022-23"].map((year) => (
                       <TableCell
                         key={year}
                         sx={{ border: "1px solid rgba(224, 224, 224, 1)" }}
@@ -211,6 +211,7 @@ const HospitalDataTable = ({ name, value }) => {
                           size="small"
                           fullWidth
                           value={formData[row.label]?.[year] || ""}
+                          placeholder={`${year}`}
                           onChange={(e) =>
                             handleStandardChange(
                               row.label,

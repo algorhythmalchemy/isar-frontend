@@ -297,7 +297,7 @@ const NaacSurveyInstructions = () => {
           followed up with a phone call +919945827707, if strictly required.
         </p>
         <p style={styles.redText}>
-          It is requested to submit the survey on or before 6<sup>th</sup>{" "}
+          It is requested to submit the survey on or before 10<sup>th</sup>{" "}
           October 2025.
         </p>
       </div>
