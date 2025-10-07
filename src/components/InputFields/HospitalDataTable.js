@@ -201,7 +201,7 @@ const HospitalDataTable = ({ name, value }) => {
 
                 {row.type === "standard" && (
                   <>
-                    {["2024-25", "2023-24", "2022-23"].map((year) => (
+                    {["year1", "year2", "year3"].map((year) => (
                       <TableCell
                         key={year}
                         sx={{ border: "1px solid rgba(224, 224, 224, 1)" }}
@@ -211,7 +211,6 @@ const HospitalDataTable = ({ name, value }) => {
                           size="small"
                           fullWidth
                           value={formData[row.label]?.[year] || ""}
-                          placeholder={`${year}`}
                           onChange={(e) =>
                             handleStandardChange(
                               row.label,
