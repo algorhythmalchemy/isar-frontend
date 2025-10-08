@@ -35,3 +35,34 @@ export const UNIVERSITY_SOB = {
     "multi disciplinary education and research intensive",
   RURAL_AND_REMOTE_LOCATION: "rural and remote location",
 };
+
+export const API_VARIANT_TYPE = {
+  // All University Variants
+  UNIVERSITY: "university",
+  HS_UNIVERSITY: "health-science-university",
+  SK_UNIVERSITY: "skill-intensive-university",
+  LE_UNIVERSITY: "legal-education-university",
+  RS_UNIVERSITY: "research-intensive-university",
+  CE_UNIVERSITY: "community-engagement-university",
+  TEI_UNIVERSITY: "teaching-intensive-university",
+  MLT_UNIVERSITY: "multidisciplinary-education-university",
+  RAR_UNIVERSITY: "ruralandremote-university",
+  // All Affiliate College Variants
+  COLLEGE: "college",
+  AFFILIATE: "affiliated-college",
+  HS_COLLEGE: "health-science-affiliated-college",
+  LE_COLLEGE: "legal-education-affiliated-college",
+  TE_COLLEGE: "teachere-ducation-affiliated-college",
+  TEI_COLLEGE: "teaching-intensive-affiliated-college",
+  CE_COLLEGE: "community-engagement-affiliated-college",
+  RAR_COLLEGE: "ruralandremote-affiliated-college",
+  MLT_COLLEGE: "multidisciplinary-education-affiliated-college",
+  RS_COLLEGE: "research-intensive-affiliated-college",
+  // All Autonomous College Variants
+  AUTONOMOUS: "autonomous-college",
+  TEI_AUTO_COLLEGE: "teaching-intensive-autonomouscollege",
+  CE_AUTO_COLLEGE: "community-engagement-autonomouscollege",
+  RAR_AUTO_COLLEGE: "ruralandremote-autonomouscollege",
+  MLT_AUTO_COLLEGE: "multidisciplinary-education-autonomouscollege",
+  RS_AUTO_COLLEGE: "research-intensive-autonomouscollege",
+};
