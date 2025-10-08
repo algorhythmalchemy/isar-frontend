@@ -1,28 +1,35 @@
 import { useAuth } from "@/context/AuthContext";
-import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 import { ATTRIBUTE_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 function IsarPages() {
   const router = useRouter();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const getInstitutestatusType = async () => {
     try {
-      const res = await getInstitutestatusByType(InstId);
-      if (res?.institutionType?.toLowerCase() === ATTRIBUTE_TYPE?.UNIVERSITY) {
+      if (
+        instituteData?.institutionType?.toLowerCase() ===
+        ATTRIBUTE_TYPE?.UNIVERSITY
+      ) {
         router.push(`${routes?.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY}`);
       } else if (
-        res?.institutionType?.toLowerCase() === ATTRIBUTE_TYPE?.COLLEGE
+        instituteData?.institutionType?.toLowerCase() ===
+        ATTRIBUTE_TYPE?.COLLEGE
       ) {
-        if (res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AFFILIATE) {
+        if (
+          instituteData?.subCategory?.toLowerCase() ===
+          ATTRIBUTE_TYPE?.AFFILIATE
+        ) {
           router.push(`${routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY}`);
         } else if (
-          res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AUTONOMOUS ||
-          res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.STANDALONE
+          instituteData?.subCategory?.toLowerCase() ===
+            ATTRIBUTE_TYPE?.AUTONOMOUS ||
+          instituteData?.subCategory?.toLowerCase() ===
+            ATTRIBUTE_TYPE?.STANDALONE
         ) {
           router.push(`${routes?.ISAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY}`);
         }
@@ -38,11 +45,6 @@ function IsarPages() {
     }
   }, [InstId, userInfo?.instRole]);
 
-  // useEffect(() => {
-  //   if (InstId !== undefined) {
-  //     getInstitutestatusType();
-  //   }
-  // }, [InstId]);
   return <></>;
 }
 

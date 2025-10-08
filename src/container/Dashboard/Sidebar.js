@@ -11,7 +11,6 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { useRouter } from "next/router";
 import { useAuth } from "@/context/AuthContext";
-import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 import { useTranslation } from "react-i18next";
 
 const Sidebar = ({ items, activeView, setActiveView }) => {
@@ -20,34 +19,8 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
   const [currentPath, setCurrentPath] = useState("");
   const routes = useRouter();
   const { pathname } = routes;
-  const { roles, userInfo } = useAuth();
+  const { roles, userInfo, instituteData } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
-  const [isIsarForm, setIsIsarForm] = useState(false);
-  const InstId = userInfo?.instituteId;
-
-  const getInstitutestatusType = async () => {
-    try {
-      const res = await getInstitutestatusByType(InstId);
-
-      if (res?.status === "accepted") {
-        setIsIsarForm(true);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    if (userInfo?.instRole === "hei" && InstId !== undefined) {
-      getInstitutestatusType();
-    }
-  }, [InstId, userInfo?.instRole]);
-
-  // useEffect(() => {
-  //   if (InstId !== undefined) {
-  //     getInstitutestatusType();
-  //   }
-  // }, [InstId]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -118,7 +91,10 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
         {filteredItems
           ?.filter((main) => {
             // only show “Manage ISAR” when isIsarForm is true
-            if (main.text === "manage_isar" && isIsarForm) {
+            if (
+              main.text === "manage_isar" &&
+              instituteData?.status === "accepted"
+            ) {
               return true;
             }
             // hide “Manage ISAR” when isIsarForm is false

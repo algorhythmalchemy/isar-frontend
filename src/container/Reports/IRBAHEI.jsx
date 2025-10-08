@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -24,7 +24,6 @@ import {
   Save as SaveIcon,
 } from "@mui/icons-material";
 import {
-  getInstitutestatusByType,
   getInstituteIRBAReport,
   PreviewFilePdf,
   getPaymentDetailsMediaId,
@@ -173,36 +172,12 @@ const StatusIndicator = ({ status }) => {
 const IRBAReportHEI = () => {
   const theme = useTheme();
   const { t } = useTranslation();
-  const [institute, setInstitute] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [reportLoading, setReportLoading] = useState(false);
   const [hovered, setHovered] = useState(false);
 
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData, loading } = useAuth();
   const instituteId = userInfo?.instituteId;
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const data = await getInstitutestatusByType(instituteId);
-        if (data) {
-          setInstitute(data);
-        } else {
-          setError("No data received");
-        }
-      } catch (err) {
-        setError(err.message || "Failed to fetch institute data");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (userInfo?.instRole === "hei" && instituteId !== undefined) {
-      fetchData();
-    }
-  }, [instituteId, userInfo?.instRole]);
 
   const handleViewReport = async () => {
     if (!instituteId) return;
@@ -255,7 +230,7 @@ const IRBAReportHEI = () => {
   };
 
   const renderActionButtons = () => {
-    const status = institute?.status?.toLowerCase();
+    const status = instituteData?.status?.toLowerCase();
 
     // Statuses that should only show icon (no buttons)
     const iconOnlyStatuses = ["new", "saved", "rejected"];
@@ -379,7 +354,7 @@ const IRBAReportHEI = () => {
     );
   }
 
-  if (!institute) {
+  if (!instituteData) {
     return (
       <Box sx={{ maxWidth: 1200, mx: "auto", my: 4, px: 2 }}>
         <Paper elevation={3} sx={{ p: 3, borderRadius: 3 }}>
@@ -434,17 +409,18 @@ const IRBAReportHEI = () => {
                     mr: 2,
                   }}
                 >
-                  {institute.nameOfInstitute?.charAt(0) || "N"}
+                  {instituteData?.nameOfInstitute?.charAt(0) || "N"}
                 </Avatar>
               </StatusBadge>
             </Box>
 
             <Box sx={{ flexGrow: 1 }}>
               <Typography variant="h5" fontWeight="bold" sx={{ mb: 0.5 }}>
-                {institute.nameOfInstitute || "Not provided"}
+                {instituteData?.nameOfInstitute || "Not provided"}
               </Typography>
               <Typography variant="body2" color="text.secondary">
-                {t("TRACKING_ID")}: {institute.instituteTrackingId || "N/A"}
+                {t("TRACKING_ID")}:{" "}
+                {instituteData?.instituteTrackingId || "N/A"}
               </Typography>
             </Box>
 
@@ -468,23 +444,26 @@ const IRBAReportHEI = () => {
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem
                 label={t("Institution_Type")}
-                value={institute.institutionType}
+                value={instituteData?.institutionType}
               />
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem
                 label={t("Sub_Category")}
-                value={institute.subCategory}
+                value={instituteData?.subCategory}
               />
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <DetailItem
                 label={t("Institute_Discipline")}
-                value={institute.instituteDiscipline}
+                value={instituteData?.instituteDiscipline}
               />
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-              <DetailItem label={t("Aishe_ID")} value={institute.mhrdAisheId} />
+              <DetailItem
+                label={t("Aishe_ID")}
+                value={instituteData?.mhrdAisheId}
+              />
             </Grid>
           </Grid>
 
@@ -503,7 +482,7 @@ const IRBAReportHEI = () => {
               {t("Application Status")}
             </Typography>
             <Box sx={{ display: "flex", alignItems: "center" }}>
-              <StatusIndicator status={institute.status} />
+              <StatusIndicator status={instituteData?.status} />
             </Box>
           </Box>
         </CardContent>

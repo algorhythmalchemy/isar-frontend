@@ -1,5 +1,4 @@
 "use client";
-import React, { useEffect, useState } from "react";
 import {
   Typography,
   Box,
@@ -7,18 +6,11 @@ import {
   Paper,
   IconButton,
   LinearProgress,
-  Button,
   Card,
   CardContent,
 } from "@mui/material";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Square as SquareIcon,
-} from "@mui/icons-material";
-import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+import { ChevronLeft, ChevronRight } from "@mui/icons-material";
 import { useSelector } from "react-redux";
-import { getInstitutestatusByType } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import {
   getClarificationStatusLabel,
@@ -134,26 +126,20 @@ const StatusCard = ({ title, status, date, progress }) => {
 
 // --- Main Dashboard Component ---
 const DashboardView = () => {
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const { t } = useTranslation();
   const InstId = userInfo?.instituteId;
-  const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
-    useState({});
+
   const cardData = [
     {
       title: t("IRBA"),
       status:
-        dashboardInstitutionDetails?.status == STATUS_CLARIFICATIONS.CREATE ||
-        dashboardInstitutionDetails?.status ==
-          STATUS_CLARIFICATIONS.CREATE?.CLOSED
+        instituteData?.status == STATUS_CLARIFICATIONS.CREATE ||
+        instituteData?.status == STATUS_CLARIFICATIONS.CREATE?.CLOSED
           ? "InProgress"
-          : t(
-              `${getClarificationStatusLabel(
-                dashboardInstitutionDetails?.status
-              )}`
-            ),
+          : t(`${getClarificationStatusLabel(instituteData?.status)}`),
     },
-    { title: t("ISAR"), status: dashboardInstitutionDetails?.statusISAR },
+    { title: t("ISAR"), status: instituteData?.statusISAR },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage Assessment", status: "Pending", progress: 40 },
     // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },
@@ -168,27 +154,6 @@ const DashboardView = () => {
     { name: "Issues Closed", value: 30 },
   ];
   const CHART_COLORS = ["#1E40AF", "#60A5FA"];
-
-  const getInstitutestatusType = async () => {
-    try {
-      const res = await getInstitutestatusByType(InstId);
-      setDashboardInstitutionDetails(res);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    if (userInfo?.instRole === "hei" && InstId !== undefined) {
-      getInstitutestatusType();
-    }
-  }, [InstId, userInfo?.instRole]);
-
-  // useEffect(() => {
-  //   if (InstId !== undefined) {
-  //     getInstitutestatusType();
-  //   }
-  // }, [InstId]);
 
   return (
     <Box
@@ -299,7 +264,7 @@ const DashboardView = () => {
                     color="text.secondary"
                   >
                     <strong>{t("TRACKING_ID")}</strong> :{" "}
-                    {dashboardInstitutionDetails?.instituteTrackingId}
+                    {instituteData?.instituteTrackingId}
                   </Typography>
                 </Box>
 
@@ -307,8 +272,7 @@ const DashboardView = () => {
                   {[
                     {
                       label: t("Institution_Type"),
-                      value:
-                        dashboardInstitutionDetails?.institutionType || "-",
+                      value: instituteData?.institutionType || "-",
                     },
                     {
                       label: t("Current_Cycle"),

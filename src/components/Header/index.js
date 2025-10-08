@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AppBar,
   Toolbar,
@@ -34,7 +34,7 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useAuth } from "@/context/AuthContext";
 import { sidebarItems } from "@/container/Dashboard/data";
 import Sidebar from "@/container/Dashboard/Sidebar";
-import { getInstitutestatusByType, getUserInfo } from "@/lib/axiosApiServices";
+import { getUserInfo } from "@/lib/axiosApiServices";
 import i18next from "i18next";
 import LangMenu from "./LangMenu";
 import { LANGUAGE_KEY_SESSION } from "@/utils/langHelper";
@@ -58,6 +58,7 @@ const Header = () => {
     loading,
     profile,
     roles,
+    instituteData,
     userInfo,
     login,
     logout,
@@ -66,8 +67,7 @@ const Header = () => {
   const isMenuOpen = Boolean(anchorEl);
   const [isProfileDialogOpen, setProfileDialogOpen] = useState(false);
   const sidebarItemsData = sidebarItems;
-  const [dashboardInstitutionDetails, setDashboardInstitutionDetails] =
-    useState({});
+
   const InstId = userInfo?.instituteId;
 
   const [language, setLanguage] = useState("en");
@@ -78,15 +78,6 @@ const Header = () => {
       i18next.changeLanguage(storedLanguage);
     }
   }, []);
-
-  const getInstitutestatusType = async () => {
-    try {
-      const res = await getInstitutestatusByType(InstId);
-      setDashboardInstitutionDetails(res);
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
   const getCordinatedetails = () => {
     getUserInfo()
@@ -102,16 +93,14 @@ const Header = () => {
 
   useEffect(() => {
     if (InstId !== undefined) {
-      if (userInfo?.instRole == "hei") {
-        getInstitutestatusType();
-      } else {
+      if (userInfo?.instRole !== "hei") {
         getCordinatedetails();
       }
     }
   }, [InstId]);
 
   const institutionLogo =
-    dashboardInstitutionDetails?.institutionType === "College"
+    instituteData?.institutionType === "College"
       ? collegeLogoUrl
       : universityLogoUrl;
 
@@ -232,22 +221,21 @@ const Header = () => {
       <DialogContent>
         {(user || userInfo?.instRole === "hei") && (
           <Box sx={{ minWidth: 400 }}>
-            {userInfo?.instRole === "hei" && dashboardInstitutionDetails && (
+            {userInfo?.instRole === "hei" && instituteData && (
               <>
                 <Typography variant="h6" gutterBottom>
-                  {dashboardInstitutionDetails.nameOfInstitute}
+                  {instituteData.nameOfInstitute}
                 </Typography>
                 <DialogContentText>
                   <strong>{t("Institution_Type")}:</strong>{" "}
-                  {dashboardInstitutionDetails?.institutionType}
+                  {instituteData?.institutionType}
                 </DialogContentText>{" "}
                 <DialogContentText>
-                  <strong>{t("Mobile")}:</strong>{" "}
-                  {dashboardInstitutionDetails?.mobileNo}
+                  <strong>{t("Mobile")}:</strong> {instituteData?.mobileNo}
                 </DialogContentText>{" "}
                 <DialogContentText>
                   <strong>{t("Sub_Category")}:</strong>{" "}
-                  {dashboardInstitutionDetails?.subCategory}
+                  {instituteData?.subCategory}
                 </DialogContentText>
               </>
             )}
@@ -309,7 +297,7 @@ const Header = () => {
               >
                 {userInfo?.instRole !== "hei"
                   ? user?.firstName
-                  : dashboardInstitutionDetails?.nameOfInstitute}
+                  : instituteData?.nameOfInstitute}
               </Typography>
             </Box>
 
@@ -396,7 +384,7 @@ const Header = () => {
                   >
                     {userInfo?.instRole !== "hei"
                       ? user?.firstName
-                      : dashboardInstitutionDetails?.nameOfInstitute}
+                      : instituteData?.nameOfInstitute}
                   </Button>
                 </>
               ) : (
