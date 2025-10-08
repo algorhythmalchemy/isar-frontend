@@ -253,16 +253,16 @@ const routes = {
 
   // ISAR - Research Intensive Affiliate College
   ISAR_RS_COLLEGE_DASHBOARD:
-    "/isar/affiliatecollege/multidisciplinaryeducation/isardashboard",
+    "/isar/affiliatecollege/researchintensive/isardashboard",
   ISAR_RS_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/multidisciplinaryeducation/profileofuniversity",
+    "/isar/affiliatecollege/researchintensive/profileofuniversity",
   ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY:
-    "/isar/affiliatecollege/multidisciplinaryeducation/executivesummary",
+    "/isar/affiliatecollege/researchintensive/executivesummary",
   ISAR_RS_COLLEGE_EXTENDED_PROFILE:
-    "/isar/affiliatecollege/multidisciplinaryeducation/extendedprofile",
-  ISAR_RS_COLLEGE_QAF: "/isar/affiliatecollege/multidisciplinaryeducation/qaf",
+    "/isar/affiliatecollege/researchintensive/extendedprofile",
+  ISAR_RS_COLLEGE_QAF: "/isar/affiliatecollege/researchintensive/qaf",
   ISAR_RS_COLLEGE_STUDENT_DETAILS:
-    "/isar/affiliatecollege/multidisciplinaryeducation/studentdetails",
+    "/isar/affiliatecollege/researchintensive/studentdetails",
 
   // ISAR - Autonomous College - General
   ISAR_AUTO_COLLEGE_DASHBOARD: "/isar/autonomouscollege/isardashboard",
@@ -329,17 +329,16 @@ const routes = {
 
   // ISAR - Research Intensive Autonomous College
   ISAR_RS_AUTO_COLLEGE_DASHBOARD:
-    "/isar/autonomouscollege/multidisciplinaryeducation/isardashboard",
+    "/isar/autonomouscollege/researchintensive/isardashboard",
   ISAR_RS_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/multidisciplinaryeducation/profileofuniversity",
+    "/isar/autonomouscollege/researchintensive/profileofuniversity",
   ISAR_RS_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
-    "/isar/autonomouscollege/multidisciplinaryeducation/executivesummary",
+    "/isar/autonomouscollege/researchintensive/executivesummary",
   ISAR_RS_AUTO_COLLEGE_EXTENDED_PROFILE:
-    "/isar/autonomouscollege/multidisciplinaryeducation/extendedprofile",
-  ISAR_RS_AUTO_COLLEGE_QAF:
-    "/isar/autonomouscollege/multidisciplinaryeducation/qaf",
+    "/isar/autonomouscollege/researchintensive/extendedprofile",
+  ISAR_RS_AUTO_COLLEGE_QAF: "/isar/autonomouscollege/researchintensive/qaf",
   ISAR_RS_AUTO_COLLEGE_STUDENT_DETAILS:
-    "/isar/autonomouscollege/multidisciplinaryeducation/studentdetails",
+    "/isar/autonomouscollege/researchintensive/studentdetails",
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
