@@ -1619,6 +1619,10 @@ const QAFHSC = () => {
             (item) => item.documents
           ),
         },
+        clinicalEnrichment: {
+          id: "5.1.2",
+          strategy: stepValues?.form51Strategy,
+        },
         learningManagementSystem: {
           id: "5.2",
           effectiveUses: [
@@ -1648,6 +1652,15 @@ const QAFHSC = () => {
           data: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
           ojtPercentage: 0,
+        },
+        holisticExperientialLearning: {
+          id: "5.3.1",
+          supportingDocuments: stepValues?.form53ResultToDegreeDays?.map(
+            (item) => item?.documents
+          ),
+          selectedLMSIds: stepValues?.form53ResultToDegreeDays?.map(
+            (item) => item?.optionId
+          ),
         },
       };
       submitLearningTeachingForm5(form5PayLoad);

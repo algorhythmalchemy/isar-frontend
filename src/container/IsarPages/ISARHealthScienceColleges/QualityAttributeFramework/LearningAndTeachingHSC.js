@@ -121,16 +121,15 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
 
           setFieldValue(
             "form53ResultToDegreeDays",
-            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            res?.holisticExperientialLearning?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
 
-          setFieldValue(
-            "form51Strategy",
-            res?.academicEnrichment?.nonCreditCoursesCount
-          );
+          setFieldValue("form51Strategy", res?.clinicalEnrichment?.strategy);
 
           setFieldValue(
             "form52Strategy",
