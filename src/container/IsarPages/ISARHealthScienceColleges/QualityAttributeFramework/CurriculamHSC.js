@@ -25,7 +25,7 @@ import { getCurriculum } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-const CurriculamHSC = ({ setCountValue }) => {
+const CurriculamHSC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -77,6 +77,8 @@ const CurriculamHSC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(3);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form1CurriculumAcademic",

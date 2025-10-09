@@ -502,10 +502,10 @@ const ExtendedCurricularEAC = ({ setCountValue }) => {
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
-                    "Inter Collegiate (University)/District (0.5) ",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
+                    "Inter Collegiate (University)/District  ",
+                    "State (2024-2025)",
+                    "Regional (2023-2024)",
+                    "National (2022-2023)",
                   ]}
                   rowHeader="Number of students who participated"
                 />

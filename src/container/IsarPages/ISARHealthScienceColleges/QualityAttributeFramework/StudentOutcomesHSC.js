@@ -26,7 +26,7 @@ import { getStudentOutcomes } from "../ISARHscAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-function StudentOutcomesHSC({ setCountValue }) {
+function StudentOutcomesHSC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -95,6 +95,8 @@ function StudentOutcomesHSC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(5);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form8Student2",

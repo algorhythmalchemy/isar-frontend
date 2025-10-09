@@ -28,7 +28,7 @@ import { getSustainabilityOutcomes } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-function SustainabilityOutcomesHSC({ setCountValue }) {
+function SustainabilityOutcomesHSC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -80,6 +80,8 @@ function SustainabilityOutcomesHSC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(4);
+
+          onFormLoadComplete();
 
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,

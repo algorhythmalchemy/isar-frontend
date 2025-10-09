@@ -28,7 +28,7 @@ import { getExtendedCurricularEngagements } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-const ExtendedCurricularHSC = ({ setCountValue }) => {
+const ExtendedCurricularHSC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -89,6 +89,8 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(6);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form6Field7",
@@ -503,9 +505,9 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
                     "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
+                    "State (2024-2025)",
+                    "Regional (2023-2024)",
+                    "National (2022-2023)",
                   ]}
                   rowHeader="Number of students who participated"
                 />

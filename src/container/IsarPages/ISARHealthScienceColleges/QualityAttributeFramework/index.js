@@ -891,6 +891,7 @@ const QAFHSC = () => {
       sections: [
         {
           key: "curriculum",
+          statusKey: "curriculum",
           title: "1. Curriculum",
           questions: 3,
           form: CurriculamHSC,
@@ -899,6 +900,7 @@ const QAFHSC = () => {
         },
         {
           key: "faculty",
+          statusKey: "faculty_resources",
           title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesHSC,
@@ -907,6 +909,7 @@ const QAFHSC = () => {
         },
         {
           key: "infrastructure",
+          statusKey: "infrastructure",
           title: "3. Infrastructure",
           questions: 4,
           form: InfrastructureHSC,
@@ -915,6 +918,7 @@ const QAFHSC = () => {
         },
         {
           key: "financial",
+          statusKey: "financial_resources",
           title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesHSC,
@@ -928,6 +932,7 @@ const QAFHSC = () => {
       sections: [
         {
           key: "learningTeaching",
+          statusKey: "learning_teaching",
           title: "5. Learning & Teaching",
           questions: 4,
           form: LearningAndTeachingHSC,
@@ -936,6 +941,7 @@ const QAFHSC = () => {
         },
         {
           key: "Extended",
+          statusKey: "extended_curricular",
           title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularHSC,
@@ -944,6 +950,7 @@ const QAFHSC = () => {
         },
         {
           key: "Governance",
+          statusKey: "governance_administration",
           title: "7. Governance & Administration",
           questions: 7,
           form: GovernanceAndAdministrationHSC,
@@ -957,6 +964,7 @@ const QAFHSC = () => {
       sections: [
         {
           key: "studentOutcomes",
+          statusKey: "student_outcomes",
           title: "8. Student Outcomes",
           questions: 5,
           form: StudentOutcomesHSC,
@@ -965,6 +973,7 @@ const QAFHSC = () => {
         },
         {
           key: "researchInnovation",
+          statusKey: "research_innovation",
           title: "9. Research & Innovation Outcomes",
           questions: 2,
           form: ResearchAndInnovationHSC,
@@ -973,6 +982,7 @@ const QAFHSC = () => {
         },
         {
           key: "Sustainability",
+          statusKey: "sustainability_outcomes",
           title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesHSC,
@@ -986,6 +996,7 @@ const QAFHSC = () => {
     //   sections: [
     //     {
     //       key: "uniqueness",
+    //       statusKey: "uniqueness",
     //       title: "11. Uniqueness-Impact/Situatedness",
     //       questions: 1,
     //       form: UniquenessImpactHSC,
@@ -1031,6 +1042,8 @@ const QAFHSC = () => {
     sustainability_outcomes: false,
     // uniqueness: false,
   });
+
+  console.log("checkQAFStatus----->", checkQAFStatus);
 
   const handleFormLoadComplete = (statusKey) => {
     setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
@@ -1621,7 +1634,19 @@ const QAFHSC = () => {
         },
         clinicalEnrichment: {
           id: "5.1.2",
-          strategy: stepValues?.form51Strategy,
+          disciplinary: {
+            id: "1",
+            data: stepValues?.form51Strategy,
+          },
+          competencies: {
+            id: "1",
+            selectedStrategyIds: stepValues?.form52Strategy.map(
+              (item) => item.optionId
+            ),
+            supportingDocuments: stepValues?.form52Strategy.map(
+              (item) => item.documents
+            ),
+          },
         },
         learningManagementSystem: {
           id: "5.2",
@@ -1903,6 +1928,11 @@ const QAFHSC = () => {
       // Check if all previous forms have been successfully submitted
       const allPreviousFormsSubmitted = keysToCheck.every(
         (key) => checkQAFStatus[key] === true
+      );
+
+      console.log(
+        "allPreviousFormsSubmitted ----->",
+        allPreviousFormsSubmitted
       );
 
       if (!allPreviousFormsSubmitted) {

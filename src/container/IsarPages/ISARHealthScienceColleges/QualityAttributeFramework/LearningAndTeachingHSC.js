@@ -25,7 +25,7 @@ import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-const LearningAndTeachingHSC = ({ setCountValue }) => {
+const LearningAndTeachingHSC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -86,6 +86,8 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
         if (res) {
           setCountValue(4);
 
+          onFormLoadComplete();
+
           setFieldValue(
             "form5OtherStrategyDetails",
             res?.pedagogicalApproaches?.otherStrategyDetails
@@ -129,14 +131,19 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
             )
           );
 
-          setFieldValue("form51Strategy", res?.clinicalEnrichment?.strategy);
+          setFieldValue(
+            "form51Strategy",
+            res?.clinicalEnrichment?.disciplinary?.data
+          );
 
           setFieldValue(
             "form52Strategy",
-            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            res?.clinicalEnrichment?.competencies?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
 
           setFieldValue(
@@ -221,10 +228,10 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
                   name="form52Strategy"
                   value={form52Strategy.value}
                   options={[
-                    " Attitude, Ethics Communication and Humanities",
+                    "Attitude, Ethics Communication and Humanities",
                     "Interdisciplinary and trans-disciplinary knowledge and skills",
                     "Clinical clerkship (learner doctor method of clinical training) to expose every  learner to all aspects of clinical care ",
-                    " Knowledge and complementary role of  Indian System of Medicine in healthcare ",
+                    "Knowledge and complementary role of  Indian System of Medicine in healthcare ",
                   ]}
                 />
               </Grid>

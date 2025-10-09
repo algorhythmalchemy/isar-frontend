@@ -304,6 +304,7 @@ const HSCIntialValues = {
   form10OtherMeasureFile: null,
   form10OtherMeasureOption: [],
   form10Field13: [],
+  form10FB: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",

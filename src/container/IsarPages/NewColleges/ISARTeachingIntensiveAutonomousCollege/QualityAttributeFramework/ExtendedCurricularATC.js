@@ -516,9 +516,9 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   colLabels={[
                     t("Level"),
                     t("University"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
+                    t("State (2024-2025)"),
+                    t("Regional (2023-2024)"),
+                    t("National (2022-2023)"),
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />

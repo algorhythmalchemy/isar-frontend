@@ -25,7 +25,7 @@ import { getResearchInnovationOutcomes } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-function ResearchAndInnovationHsc({ setCountValue }) {
+function ResearchAndInnovationHsc({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -73,6 +73,9 @@ function ResearchAndInnovationHsc({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(2);
+
+          onFormLoadComplete();
+
           setFieldValue("form9External1", [
             res?.externalResearchGrants?.projectsCount,
           ]);
@@ -106,7 +109,7 @@ function ResearchAndInnovationHsc({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -163,11 +166,10 @@ function ResearchAndInnovationHsc({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.1 Total grants received from government/non
-                  government sources such as industry, corporate
-                  houses, national and international bodies (for
-                  non- govt. grants not less than Rs. 25 thousand
-                  per project) for research project during the last
+                  9.1.1 Total grants received from government/non government
+                  sources such as industry, corporate houses, national and
+                  international bodies (for non- govt. grants not less than Rs.
+                  25 thousand per project) for research project during the last
                   three years
                 </Typography>
               </Grid>
@@ -291,11 +293,10 @@ function ResearchAndInnovationHsc({ setCountValue }) {
                   (external) during the last three years.
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1.1 Total number of publications in peer-reviewed
-                  journals listed in Scopus/WoS/ PubMed/ Journal identified
-                  by the University as per UGC guidelines and in indexed
-                  conference proceedings (external) during the last three
-                  years.
+                  9.2.1.1 Total number of publications in peer-reviewed journals
+                  listed in Scopus/WoS/ PubMed/ Journal identified by the
+                  University as per UGC guidelines and in indexed conference
+                  proceedings (external) during the last three years.
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -309,16 +310,16 @@ function ResearchAndInnovationHsc({ setCountValue }) {
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2 Number of books published per teacher including
-                  Op-Ed articles, Research Reports/ policy documents
-                  /book chapters and/or translated  in Bhartiya Bhashas
-                  during the last three years
+                  9.2.2 Number of books published per teacher including Op-Ed
+                  articles, Research Reports/ policy documents /book chapters
+                  and/or translated in Bhartiya Bhashas during the last three
+                  years
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2.1  Number of books published per teacher including
-                  Op-Ed articles, Research Reports/ policy documents /book
-                  chapters and/or  translated  in Bhartiya Bhashas during
-                  the last three years
+                  9.2.2.1 Number of books published per teacher including Op-Ed
+                  articles, Research Reports/ policy documents /book chapters
+                  and/or translated in Bhartiya Bhashas during the last three
+                  years
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField

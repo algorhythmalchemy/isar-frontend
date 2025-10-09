@@ -25,7 +25,7 @@ import { getFacultyResources } from "../ISARHscAPIServices";
 import { useAuth } from "@/context/AuthContext";
 // import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-const FacultyResourcesHSC = ({ setCountValue }) => {
+const FacultyResourcesHSC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -120,6 +120,8 @@ const FacultyResourcesHSC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(3);
+
+          onFormLoadComplete();
 
           setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
 

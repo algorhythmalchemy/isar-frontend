@@ -19,7 +19,7 @@ import { useAuth } from "@/context/AuthContext";
 import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
-function GovernanceAndAdministrationHSC({ setCountValue }) {
+function GovernanceAndAdministrationHSC({ setCountValue, onFormLoadComplete }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -54,6 +54,8 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
       .then((res) => {
         if (res) {
           setCountValue(7);
+
+          onFormLoadComplete();
 
           setFieldValue(
             "form7Field1",
@@ -161,7 +163,7 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -350,9 +352,9 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for
-                  teaching and non-teaching staff and other
-                  beneficiaries which include the following:
+                  The Institution has effective welfare measures for teaching
+                  and non-teaching staff and other beneficiaries which include
+                  the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field4"
@@ -482,7 +484,8 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
                   {/* <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has implemented policy on Digital India and its e-governance activities are reflected through:
+                  The Institution has implemented policy on Digital India and
+                  its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
@@ -502,7 +505,6 @@ function GovernanceAndAdministrationHSC({ setCountValue }) {
           </CardContent>
         </Card>
       </Grid>
-
     </Grid>
   );
 }

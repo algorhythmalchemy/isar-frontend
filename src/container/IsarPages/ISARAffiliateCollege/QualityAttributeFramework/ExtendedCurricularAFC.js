@@ -542,9 +542,9 @@ const ExtendedCurricularAFC = ({ setCountValue, onFormLoadComplete }) => {
                   colLabels={[
                     t("Level"),
                     "Inter - Collegiate(University) / District",
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
+                    t("State (2024-2025)"),
+                    t("Regional (2023-2024)"),
+                    t("National (2022-2023)"),
                   ]}
                   rowHeader="Number of students who participated"
                 />
