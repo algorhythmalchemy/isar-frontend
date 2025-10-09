@@ -22,9 +22,10 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getLearningTeaching } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 export default function LearningSectionForm({
   setCountValue,
@@ -118,7 +119,10 @@ export default function LearningSectionForm({
 
   const fetchLearningAndTeaching = async () => {
     try {
-      const res = await getLearningTeaching(InstId);
+      const res = await getLearningTeaching(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
 
       setFieldValue(
         "form5OtherStrategyDetails",

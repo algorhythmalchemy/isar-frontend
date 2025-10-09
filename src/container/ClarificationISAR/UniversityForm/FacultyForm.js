@@ -21,9 +21,10 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getFacultyResources } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 export default function FacultyForm({
   setCountValue,
@@ -86,7 +87,10 @@ export default function FacultyForm({
 
   const fetchFacultyResources = async () => {
     try {
-      const data = await getFacultyResources(InstId);
+      const data = await getFacultyResources(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       setCountValue(3);
       if (data) {
         // Faculty-Student Ratio

@@ -23,9 +23,10 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function ExtendedCurricularForm({
   setCountValue,
@@ -91,7 +92,10 @@ function ExtendedCurricularForm({
 
   const fetchExtendedCurricular = async () => {
     try {
-      const res = await getExtendedCurricularEngagements(InstId);
+      const res = await getExtendedCurricularEngagements(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
 
       setFieldValue(
         "form6Field7",

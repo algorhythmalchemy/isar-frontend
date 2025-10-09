@@ -7,9 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-import { submitPaymentForISARAFC } from "./ISARAffiliateCollege/ISARAffiliateAPIServices";
-import { submitPaymentForISARATC } from "./ISARAutonomousCollege/ISARAutonomousAPIServices";
-import { submitPaymentForISARU } from "./ISARUniversity/ISARUniversityAPIServices";
+import { submitPaymentForISAR } from "./ISARAPIServices";
 
 import { GATEWAY_URL } from "@/lib/apiConstant";
 
@@ -37,17 +35,17 @@ function PaymentForISAR({ disabledForThePayment, type }) {
 
       switch (type) {
         case "autonomous":
-          response = await submitPaymentForISARATC();
+          response = await submitPaymentForISAR();
           break;
         case "affiliate":
-          response = await submitPaymentForISARAFC();
+          response = await submitPaymentForISAR();
           break;
         case "university":
-          response = await submitPaymentForISARU();
+          response = await submitPaymentForISAR();
           break;
         default:
           // throw new Error("Invalid type for payment");
-          response = await submitPaymentForISARU();
+          response = await submitPaymentForISAR();
       }
 
       if (response) {

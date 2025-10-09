@@ -16,10 +16,11 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { useAuth } from "@/context/AuthContext";
-import { getGovernanceAdministration } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import { Dosis } from "next/font/google";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function GovernanceAdministrationForm({
   setCountValue,
@@ -74,7 +75,10 @@ function GovernanceAdministrationForm({
 
   const fetchGovernanceAndAdministration = async () => {
     try {
-      const res = await getGovernanceAdministration(InstId);
+      const res = await getGovernanceAdministration(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
 
       setFieldValue(
         "form7Field1",

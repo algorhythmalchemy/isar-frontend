@@ -11,7 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import { uploadFile } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { uploadFile } from "@/container/IsarPages/ISARAPIServices";
 
 function AnyOtherField({
   optionFieldName, // e.g. "form5OtherStrategyOptions"

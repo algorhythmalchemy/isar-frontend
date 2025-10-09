@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import ExtendedProfileATC from "@/container/IsarPages/ISARAutonomousCollege/ExtendedProfile/ExtendedProfileATC";
+import ExtendedProfileATC from "@/container/IsarPages/ISARAutonomousCollege/General/ExtendedProfile/ExtendedProfileATC";
 
 export default function ExtendedProfileAutonomousCollege() {
   return (

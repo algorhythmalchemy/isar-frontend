@@ -27,12 +27,13 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
-} from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
 import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 // Section A Forms
 const CurriculumForm = lazy(() => import("./CurriculumForm"));
@@ -1486,7 +1487,11 @@ export default function UniversityForm({
 
   const submitCurriculumForm1 = async (payload) => {
     try {
-      const res = await submitCurriculum(payload, InstId);
+      const res = await submitCurriculum(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setCurriculumFormCount(8);
         // dispatch(setStep(null))
@@ -1509,7 +1514,11 @@ export default function UniversityForm({
 
   const submitFacultyResourcesForm2 = async (payload) => {
     try {
-      const res = await submitFacultyResources(payload, InstId);
+      const res = await submitFacultyResources(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setFacultyFormCount(3);
         // dispatch(setStep(null));
@@ -1532,7 +1541,11 @@ export default function UniversityForm({
 
   const submitInfrastructureForm3 = async (payload) => {
     try {
-      const res = await submitInfrastructure(payload, InstId);
+      const res = await submitInfrastructure(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setInfrastructureFormCount(6);
         // dispatch(setStep(null));
@@ -1555,7 +1568,11 @@ export default function UniversityForm({
 
   const submitFinancialResourcesManagementForm4 = async (payload) => {
     try {
-      const res = await submitFinancialResourcesManagement(payload, InstId);
+      const res = await submitFinancialResourcesManagement(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setFinancialFormCount(3);
         // dispatch(setStep(null));
@@ -1577,7 +1594,11 @@ export default function UniversityForm({
   };
   const submitSubmitLearningTeachingForm5 = async (payload) => {
     try {
-      const res = await submitLearningTeaching(payload, InstId);
+      const res = await submitLearningTeaching(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setLearningTeachingFormCount(7);
         // dispatch(setStep(null));
@@ -1600,7 +1621,11 @@ export default function UniversityForm({
 
   const submitExtendedCurricularEngagementsForm6 = async (payload) => {
     try {
-      const res = await submitExtendedCurricularEngagements(payload, InstId);
+      const res = await submitExtendedCurricularEngagements(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setExtendedFormCount(7);
         // dispatch(setStep(null));
@@ -1623,7 +1648,11 @@ export default function UniversityForm({
 
   const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
-      const res = await submitGovernanceAdministration(payload, InstId);
+      const res = await submitGovernanceAdministration(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setGovernanceFormCount(7);
         // dispatch(setStep(null));
@@ -1646,7 +1675,11 @@ export default function UniversityForm({
 
   const submitStudentOutcomesForm8 = async (payload) => {
     try {
-      const res = await submitStudentOutcomes(payload, InstId);
+      const res = await submitStudentOutcomes(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setStudentOutcomesFormCount(10);
         // dispatch(setStep(null));
@@ -1669,7 +1702,11 @@ export default function UniversityForm({
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
     try {
-      const res = await submitResearchInnovationOutcomes(payload, InstId);
+      const res = await submitResearchInnovationOutcomes(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setResearchInnovationFormCount(7);
         // dispatch(setStep(null));
@@ -1692,7 +1729,11 @@ export default function UniversityForm({
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
     try {
-      const res = await submitSustainabilityOutcomes(payload, InstId);
+      const res = await submitSustainabilityOutcomes(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setSustainabilityFormCount(7);
         // dispatch(setStep(null));
@@ -1715,7 +1756,11 @@ export default function UniversityForm({
 
   const submitUniquenessImpactForm11 = async (payload) => {
     try {
-      const res = await submitUniquenessImpact(payload, InstId);
+      const res = await submitUniquenessImpact(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       if (res) {
         setUniquenessFormCount(4);
         // dispatch(setStep(null));

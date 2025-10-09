@@ -15,7 +15,7 @@ import {
   PreviewFilePdf,
   uploadFile,
   uploadExcelFile,
-} from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 import { useTranslation } from "react-i18next";
 
 // Allowed MIME types

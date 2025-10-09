@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import ExecutiveSummaryU from "@/container/IsarPages/ISARUniversity/ExecutiveSummary/ExecutiveSummaryU";
+import ExecutiveSummaryU from "@/container/IsarPages/ISARUniversity/General/ExecutiveSummary/ExecutiveSummaryU";
 
 export default function ExecutiveSummaryUniversity() {
   return (

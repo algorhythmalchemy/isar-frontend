@@ -16,9 +16,10 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getStudentOutcomes } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function StudentOutcomesForm({
   SubmitForm,
@@ -67,7 +68,10 @@ function StudentOutcomesForm({
 
   const fetchStudentOutcomes = async () => {
     try {
-      const res = await getStudentOutcomes(InstId);
+      const res = await getStudentOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
 
       setFieldValue(
         "form8Student1",

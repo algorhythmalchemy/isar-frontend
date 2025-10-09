@@ -14,7 +14,7 @@ import {
   PreviewFilePdf,
   uploadExcelFile,
   uploadFile,
-} from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import * as XLSX from "xlsx";
 

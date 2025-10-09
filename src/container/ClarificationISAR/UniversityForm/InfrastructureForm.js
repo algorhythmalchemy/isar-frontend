@@ -23,9 +23,10 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import YearField from "@/components/InputFields/YearField";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getInfrastructure } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
@@ -185,7 +186,7 @@ export default function InfrastructureForm({
 
   const fetchInfrastructure = async () => {
     try {
-      const res = await getInfrastructure(InstId);
+      const res = await getInfrastructure(InstId, API_VARIANT_TYPE?.UNIVERSITY);
 
       const essentials = res?.physicalInfrastructure?.facilities
         .filter((item) => item.facilityType === "ESSENTIAL")

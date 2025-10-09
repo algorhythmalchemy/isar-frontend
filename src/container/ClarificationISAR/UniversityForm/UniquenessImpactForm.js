@@ -12,7 +12,8 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getUniquenessImpact } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getUniquenessImpact } from "@/container/IsarPages/ISARAPIServices";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const UniquenessImpactForm = ({ setCountValue, disabled }) => {
   const { t } = useTranslation();
@@ -106,7 +107,7 @@ const UniquenessImpactForm = ({ setCountValue, disabled }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact(InstId)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form11AttributeType", res?.reportAttributeType);

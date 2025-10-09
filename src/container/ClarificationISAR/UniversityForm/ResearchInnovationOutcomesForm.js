@@ -18,9 +18,10 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function ResearchInnovationOutcomesForm({
   SubmitForm,
@@ -108,7 +109,10 @@ function ResearchInnovationOutcomesForm({
 
   const fetchResearchAndInnovation = async () => {
     try {
-      const res = await getResearchInnovationOutcomes(InstId);
+      const res = await getResearchInnovationOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       setFieldValue("form9External12", [
         res?.externalResearchGrants?.projectsCount,
       ]);
@@ -141,7 +145,7 @@ function ResearchInnovationOutcomesForm({
         ]
       );
 
-      setFieldValue("form9External3", [res?.researchQuality?.highIndex || "0"]);
+      setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
 
       setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 

@@ -24,9 +24,10 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import YesNoField from "@/components/InputFields/YesNoField";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getCurriculum } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 export default function CurriculumForm({
   SubmitForm,
@@ -116,7 +117,7 @@ export default function CurriculumForm({
 
   const fetchCurriculum = async () => {
     try {
-      const data = await getCurriculum(InstId);
+      const data = await getCurriculum(InstId, API_VARIANT_TYPE?.UNIVERSITY);
       setCountValue(8);
 
       if (data) {

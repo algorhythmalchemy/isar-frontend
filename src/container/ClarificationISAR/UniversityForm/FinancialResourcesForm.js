@@ -16,9 +16,10 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 export default function FinancialResourcesForm({
   setCountValue,
@@ -92,7 +93,10 @@ export default function FinancialResourcesForm({
 
   const fetchFinancialResources = async () => {
     try {
-      const res = await getFinancialResourcesManagement(InstId);
+      const res = await getFinancialResourcesManagement(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
       setFieldValue("form4Financial12", [
         res?.capitalData?.capitalIncome?.data,
       ]);

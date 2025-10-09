@@ -23,9 +23,10 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARUniversity/ISARUniversityAPIServices";
+import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function SustainabilityOutcomesForm({
   SubmitForm,
@@ -82,7 +83,10 @@ function SustainabilityOutcomesForm({
 
   const fetchSustainabilityOutcomes = async () => {
     try {
-      const res = await getSustainabilityOutcomes(InstId);
+      const res = await getSustainabilityOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
 
       // setFieldValue("form10Field1",res?.)
 

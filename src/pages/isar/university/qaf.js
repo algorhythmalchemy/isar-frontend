@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import QAFU from "@/container/IsarPages/ISARUniversity/QualityAttributeFramework/QAFU";
+import QAFU from "@/container/IsarPages/ISARUniversity/General/QualityAttributeFramework/QAFU";
 
 export default function QAFUniversity() {
   return (

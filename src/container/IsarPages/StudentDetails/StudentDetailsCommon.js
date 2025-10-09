@@ -44,7 +44,7 @@ import {
   PreviewFilePdf,
   submitStudentDetails,
   uploadSurveyFile,
-} from "../ISARUniversity/ISARUniversityAPIServices";
+} from "../ISARAPIServices";
 
 const StudentDetailsCommon = () => {
   const { t } = useTranslation();

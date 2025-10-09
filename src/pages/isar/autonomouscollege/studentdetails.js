@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import StudentDetailsATC from "@/container/IsarPages/ISARAutonomousCollege/StudentDetails/StudentDetailsATC";
+import StudentDetailsATC from "@/container/IsarPages/ISARAutonomousCollege/General/StudentDetails/StudentDetailsATC";
 
 export default function StudentDetailsAutonomousCollege() {
   return (
