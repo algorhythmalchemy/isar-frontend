@@ -164,7 +164,7 @@ const routes = {
   ISAR_HS_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/healthscience/isardashboard",
   ISAR_HS_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/healthscience/profileofuniversity",
+    "/isar/affiliatecollege/healthscience/profileofcollege",
   ISAR_HS_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/healthscience/executivesummary",
   ISAR_HS_COLLEGE_EXTENDED_PROFILE:
@@ -177,7 +177,7 @@ const routes = {
   ISAR_LE_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/legaleducation/isardashboard",
   ISAR_LE_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/legaleducation/profileofuniversity",
+    "/isar/affiliatecollege/legaleducation/profileofcollege",
   ISAR_LE_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/legaleducation/executivesummary",
   ISAR_LE_COLLEGE_EXTENDED_PROFILE:
@@ -190,7 +190,7 @@ const routes = {
   ISAR_TE_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/teachereducation/isardashboard",
   ISAR_TE_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/teachereducation/profileofuniversity",
+    "/isar/affiliatecollege/teachereducation/profileofcollege",
   ISAR_TE_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/teachereducation/executivesummary",
   ISAR_TE_COLLEGE_EXTENDED_PROFILE:
@@ -203,7 +203,7 @@ const routes = {
   ISAR_TEI_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/teachingintensive/isardashboard",
   ISAR_TEI_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/teachingintensive/profileofuniversity",
+    "/isar/affiliatecollege/teachingintensive/profileofcollege",
   ISAR_TEI_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/teachingintensive/executivesummary",
   ISAR_TEI_COLLEGE_EXTENDED_PROFILE:
@@ -216,7 +216,7 @@ const routes = {
   ISAR_CE_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/communityengagement/isardashboard",
   ISAR_CE_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/communityengagement/profileofuniversity",
+    "/isar/affiliatecollege/communityengagement/profileofcollege",
   ISAR_CE_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/communityengagement/executivesummary",
   ISAR_CE_COLLEGE_EXTENDED_PROFILE:
@@ -229,7 +229,7 @@ const routes = {
   ISAR_RAR_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/ruralandremote/isardashboard",
   ISAR_RAR_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/ruralandremote/profileofuniversity",
+    "/isar/affiliatecollege/ruralandremote/profileofcollege",
   ISAR_RAR_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/ruralandremote/executivesummary",
   ISAR_RAR_COLLEGE_EXTENDED_PROFILE:
@@ -242,7 +242,7 @@ const routes = {
   ISAR_MLT_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/multidisciplinaryeducation/isardashboard",
   ISAR_MLT_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/multidisciplinaryeducation/profileofuniversity",
+    "/isar/affiliatecollege/multidisciplinaryeducation/profileofcollege",
   ISAR_MLT_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/multidisciplinaryeducation/executivesummary",
   ISAR_MLT_COLLEGE_EXTENDED_PROFILE:
@@ -255,7 +255,7 @@ const routes = {
   ISAR_RS_COLLEGE_DASHBOARD:
     "/isar/affiliatecollege/researchintensive/isardashboard",
   ISAR_RS_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/affiliatecollege/researchintensive/profileofuniversity",
+    "/isar/affiliatecollege/researchintensive/profileofcollege",
   ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/affiliatecollege/researchintensive/executivesummary",
   ISAR_RS_COLLEGE_EXTENDED_PROFILE:
@@ -278,7 +278,7 @@ const routes = {
   ISAR_TEI_AUTO_COLLEGE_DASHBOARD:
     "/isar/autonomouscollege/teachingintensive/isardashboard",
   ISAR_TEI_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/teachingintensive/profileofuniversity",
+    "/isar/autonomouscollege/teachingintensive/profileofcollege",
   ISAR_TEI_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/autonomouscollege/teachingintensive/executivesummary",
   ISAR_TEI_AUTO_COLLEGE_EXTENDED_PROFILE:
@@ -291,7 +291,7 @@ const routes = {
   ISAR_CE_AUTO_COLLEGE_DASHBOARD:
     "/isar/autonomouscollege/communityengagement/isardashboard",
   ISAR_CE_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/communityengagement/profileofuniversity",
+    "/isar/autonomouscollege/communityengagement/profileofcollege",
   ISAR_CE_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/autonomouscollege/communityengagement/executivesummary",
   ISAR_CE_AUTO_COLLEGE_EXTENDED_PROFILE:
@@ -304,7 +304,7 @@ const routes = {
   ISAR_RAR_AUTO_COLLEGE_DASHBOARD:
     "/isar/autonomouscollege/ruralandremote/isardashboard",
   ISAR_RAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/ruralandremote/profileofuniversity",
+    "/isar/autonomouscollege/ruralandremote/profileofcollege",
   ISAR_RAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/autonomouscollege/ruralandremote/executivesummary",
   ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE:
@@ -317,7 +317,7 @@ const routes = {
   ISAR_MLT_AUTO_COLLEGE_DASHBOARD:
     "/isar/autonomouscollege/multidisciplinaryeducation/isardashboard",
   ISAR_MLT_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/multidisciplinaryeducation/profileofuniversity",
+    "/isar/autonomouscollege/multidisciplinaryeducation/profileofcollege",
   ISAR_MLT_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/autonomouscollege/multidisciplinaryeducation/executivesummary",
   ISAR_MLT_AUTO_COLLEGE_EXTENDED_PROFILE:
@@ -331,7 +331,7 @@ const routes = {
   ISAR_RS_AUTO_COLLEGE_DASHBOARD:
     "/isar/autonomouscollege/researchintensive/isardashboard",
   ISAR_RS_AUTO_COLLEGE_PROFILE_OF_COLLEGE:
-    "/isar/autonomouscollege/researchintensive/profileofuniversity",
+    "/isar/autonomouscollege/researchintensive/profileofcollege",
   ISAR_RS_AUTO_COLLEGE_EXECUTIVE_SUMMARY:
     "/isar/autonomouscollege/researchintensive/executivesummary",
   ISAR_RS_AUTO_COLLEGE_EXTENDED_PROFILE:
