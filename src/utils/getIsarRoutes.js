@@ -38,7 +38,16 @@ export default function getIsarRoutes(
     !instituteType?.toLowerCase().includes("university")
       ? "profileofcollege"
       : "profileofuniversity";
-
+  if (disciplineSlug === "general") {
+    return {
+      DASHBOARD: `${isarAccessMap}/${ROUTE_TEMPLATES.DASHBOARD}`,
+      PROFILE: `${isarAccessMap}/${profileKey}`,
+      EXEC_SUMMARY: `${isarAccessMap}/${ROUTE_TEMPLATES.EXEC_SUMMARY}`,
+      EXTENDED_PROFILE: `${isarAccessMap}/${ROUTE_TEMPLATES.EXTENDED_PROFILE}`,
+      QAF: `${isarAccessMap}/${ROUTE_TEMPLATES.QAF}`,
+      STUDENTS: `${isarAccessMap}/${ROUTE_TEMPLATES.STUDENTS}`,
+    };
+  }
   return {
     DASHBOARD: `${isarAccessMap}/${disciplineSlug}/${ROUTE_TEMPLATES.DASHBOARD}`,
     PROFILE: `${isarAccessMap}/${disciplineSlug}/${profileKey}`,
