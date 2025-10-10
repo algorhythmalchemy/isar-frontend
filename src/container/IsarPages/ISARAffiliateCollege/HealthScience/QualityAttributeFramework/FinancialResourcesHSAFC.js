@@ -16,13 +16,15 @@ import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-
-import { getFinancialResourcesManagement } from "../ISARHscAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FinancialResourcesHSC = ({ setCountValue }) => {
+import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const FinancialResourcesHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -67,7 +69,7 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId)
+    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);
@@ -374,4 +376,4 @@ const FinancialResourcesHSC = ({ setCountValue }) => {
   );
 };
 
-export default FinancialResourcesHSC;
+export default FinancialResourcesHSAFC;

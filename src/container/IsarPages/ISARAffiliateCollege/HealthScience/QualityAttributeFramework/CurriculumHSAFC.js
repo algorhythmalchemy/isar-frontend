@@ -19,13 +19,15 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getCurriculum } from "../ISARHscAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const CurriculamHSC = ({ setCountValue }) => {
+import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const CurriculumHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -73,7 +75,7 @@ const CurriculamHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getCurriculum(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
@@ -366,4 +368,4 @@ const CurriculamHSC = ({ setCountValue }) => {
   );
 };
 
-export default CurriculamHSC;
+export default CurriculumHSAFC;

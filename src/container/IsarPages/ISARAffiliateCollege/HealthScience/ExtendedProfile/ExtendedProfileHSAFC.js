@@ -16,28 +16,29 @@ import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import {
-  initalValuesEPHSC,
+  initalValuesEPHSAFC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPHSC,
-} from "./dataHSC";
+  validationSchemaEPHSAFC,
+} from "./dataHSAFC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
-} from "../ISARHscAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ExtendedProfileAFC = () => {
+const ExtendedProfileHSAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -45,8 +46,8 @@ const ExtendedProfileAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPHSC,
-    validationSchema: validationSchemaEPHSC,
+    initialValues: initalValuesEPHSAFC,
+    validationSchema: validationSchemaEPHSAFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -103,7 +104,7 @@ const ExtendedProfileAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId)
+    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -139,7 +140,7 @@ const ExtendedProfileAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -464,4 +465,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileHSAFC;

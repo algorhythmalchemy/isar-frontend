@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ISARDashboardHSAFC from "@/container/IsarPages/ISARAffiliateCollege/HealthScience/ISARDashboard/ISARDashboardHSAFC";
+
 export default function ISARDashboardHealthScienceAffiliateCollege() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ISARDashboardHealthScienceAffiliateCollege() {
           content="ISAR Dashboard | Health Science Affiliate College | NAAC"
         />
       </Head>
-      <p>ISAR Dashboard | Health Science Affiliate College | NAAC</p>
+      <ISARDashboardHSAFC />
     </Box>
   );
 }

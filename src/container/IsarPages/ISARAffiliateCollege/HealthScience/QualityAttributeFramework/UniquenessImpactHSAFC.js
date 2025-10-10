@@ -14,13 +14,14 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getUniquenessImpact } from "../ISARHscAPIServices";
+import { getUniquenessImpact } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
-const UniquenessImpactHSC = ({ setCountValue }) => {
+const UniquenessImpactHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -112,7 +113,7 @@ const UniquenessImpactHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact(InstId)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);
@@ -1139,4 +1140,4 @@ const UniquenessImpactHSC = ({ setCountValue }) => {
   );
 };
 
-export default UniquenessImpactHSC;
+export default UniquenessImpactHSAFC;

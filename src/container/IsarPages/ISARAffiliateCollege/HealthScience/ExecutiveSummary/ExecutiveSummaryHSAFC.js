@@ -20,14 +20,15 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
-} from "../ISARHscAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
-const ExecutiveSummaryAFC = () => {
+const ExecutiveSummaryHSAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -97,7 +98,7 @@ const ExecutiveSummaryAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload, InstId)
+    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -134,7 +135,7 @@ const ExecutiveSummaryAFC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary(InstId)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -317,4 +318,4 @@ const ExecutiveSummaryAFC = () => {
   );
 };
 
-export default ExecutiveSummaryAFC;
+export default ExecutiveSummaryHSAFC;

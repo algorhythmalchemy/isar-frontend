@@ -8,8 +8,6 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
-import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
@@ -23,13 +21,17 @@ import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 import InputTextField from "@/components/InputFields/InputTextField";
+import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getInfrastructure } from "../ISARHscAPIServices";
+import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -63,7 +65,7 @@ const table2 = [
   { id: 18, label: "Ladies 	common room" },
 ];
 
-const InfrastructureHSC = ({ setCountValue }) => {
+const InfrastructureHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -162,7 +164,7 @@ const InfrastructureHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
-    getInfrastructure(InstId)
+    getInfrastructure(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -713,4 +715,4 @@ const InfrastructureHSC = ({ setCountValue }) => {
   );
 };
 
-export default InfrastructureHSC;
+export default InfrastructureHSAFC;

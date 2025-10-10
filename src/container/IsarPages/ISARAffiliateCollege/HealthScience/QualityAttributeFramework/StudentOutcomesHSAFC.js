@@ -22,11 +22,13 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getStudentOutcomes } from "../ISARHscAPIServices";
+import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function StudentOutcomesHSC({ setCountValue }) {
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const StudentOutcomesHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -91,7 +93,7 @@ function StudentOutcomesHSC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getStudentOutcomes(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(5);
@@ -855,6 +857,6 @@ function StudentOutcomesHSC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default StudentOutcomesHSC;
+export default StudentOutcomesHSAFC;

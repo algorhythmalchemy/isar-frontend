@@ -17,13 +17,15 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getLearningTeaching } from "../ISARHscAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const LearningAndTeachingHSC = ({ setCountValue }) => {
+import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const LearningAndTeachingHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -80,7 +82,7 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getLearningTeaching(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -469,4 +471,4 @@ const LearningAndTeachingHSC = ({ setCountValue }) => {
   );
 };
 
-export default LearningAndTeachingHSC;
+export default LearningAndTeachingHSAFC;

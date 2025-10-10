@@ -22,13 +22,15 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getExtendedCurricularEngagements } from "../ISARHscAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ExtendedCurricularHSC = ({ setCountValue }) => {
+import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const ExtendedCurricularHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -85,7 +87,7 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId)
+    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(6);
@@ -669,4 +671,4 @@ const ExtendedCurricularHSC = ({ setCountValue }) => {
   );
 };
 
-export default ExtendedCurricularHSC;
+export default ExtendedCurricularHSAFC;
