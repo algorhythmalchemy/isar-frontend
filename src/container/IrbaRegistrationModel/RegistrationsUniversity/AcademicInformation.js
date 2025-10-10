@@ -139,8 +139,18 @@ export default function AcademicInformation({
         `programDisciplinesByLevel`,
         requireToUpadte?.academicProgramDetails?.programDisciplinesByLevel || {}
       );
+
+      setFieldValue(
+        "recognizedRegionalUnitsList",
+        requireToUpadte?.recognizedRegionalUnits?.recognizedRegionalUnitsList
+      );
     }
   }, [requireToUpadte]);
+
+  console.log(
+    requireToUpadte?.recognizedRegionalUnits?.recognizedRegionalUnitsList,
+    "requireToUpadte?.recognizedRegionalUnits?.recognizedRegionalUnitsList"
+  );
 
   const ClarificationSchema = Yup.lazy((value) => {
     // if flag is true, require clarificationResponse
@@ -519,6 +529,15 @@ export default function AcademicInformation({
       })
     ),
 
+    // recognizedRegionalUnitsList: Yup.array().of(
+    //   Yup.object({
+    //     address: ClarificationSchema, // only runs your clarification logic
+    //     approvalDocument: ClarificationSchema, // same here
+    //     campusName: ClarificationSchema, // same here
+    //     country: ClarificationSchema, // same here
+    //   })
+    // ),
+
     programDisciplinesByLevel: ProgramDisciplinesByLevelSchema,
 
     parentMinistryJurisdiction: Yup.object({
@@ -565,6 +584,8 @@ export default function AcademicInformation({
       ],
 
       uploadUGCFileSize: 2,
+
+      recognizedRegionalUnitsList: [],
 
       ugcRecognitionDetails: {},
 
@@ -1911,7 +1932,11 @@ export default function AcademicInformation({
                           {t("Name_of_the_Campus_Centre")}
                         </Typography>
                         <TextField
-                          disabled={true}
+                          disabled={
+                            !formik?.values?.recognizedRegionalUnitsList?.[
+                              index
+                            ]?.campusName?.isClarificationRequired || status
+                          }
                           autoComplete="off"
                           fullWidth
                           label="Name of the University"
@@ -1929,6 +1954,89 @@ export default function AcademicInformation({
                           size="medium"
                           sx={textField}
                         />
+                        {/* Clarification on document */}
+                        {formik?.values?.recognizedRegionalUnitsList?.[index]
+                          ?.campusName?.isClarificationRequired && !status ? (
+                          <>
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
+                              {
+                                formik?.values?.recognizedRegionalUnitsList?.[
+                                  index
+                                ]?.campusName?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                multiline
+                                rows={2}
+                                name={`recognizedRegionalUnitsList.${[
+                                  index,
+                                ]}.campusName.clarificationResponse`}
+                                value={
+                                  values[
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.campusName.clarificationResponse`
+                                  ]
+                                }
+                                onChange={(e) =>
+                                  formik.setFieldValue(
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.campusName.clarificationResponse`,
+                                    e.target.value
+                                  )
+                                }
+                                error={Boolean(
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.campusName.clarificationResponse`
+                                  ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `recognizedRegionalUnitsList.${[
+                                        index,
+                                      ]}.campusName.clarificationResponse`
+                                    )
+                                )}
+                                helperText={
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.campusName.clarificationResponse`
+                                  ) &&
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.campusName.clarificationResponse`
+                                  )
+                                }
+                              />
+                            </FormControl>
+                          </>
+                        ) : formik?.values?.recognizedRegionalUnitsList?.[index]
+                            ?.campusName?.isClarificationRequired && status ? (
+                          <CommonMessageBox
+                            message={
+                              formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.approvalDocument?.clarificationMessage
+                            }
+                            reply={getIn(
+                              formik.values,
+                              `recognizedRegionalUnitsList.${[
+                                index,
+                              ]}.campusName.clarificationResponse`
+                            )}
+                          />
+                        ) : null}
                       </Grid>
 
                       <Grid size={{ xs: 12, md: 6 }}>
@@ -1944,7 +2052,12 @@ export default function AcademicInformation({
                           mt={1}
                         >
                           <MuiFileUploadComponent
-                            disabled={true}
+                            disabled={
+                              !formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.approvalDocument?.isClarificationRequired ||
+                              status
+                            }
                             name={`campuses[${index}].uploadUGC`}
                             // value={values?.[`campuses[${index}].uploadUGC`]}
                             value={campus.uploadUGC || null}
@@ -1997,12 +2110,99 @@ export default function AcademicInformation({
                             formik={formik}
                           />
                         </Box>
+                        {/* Clarification on document */}
+                        {formik?.values?.recognizedRegionalUnitsList?.[index]
+                          ?.campusName?.isClarificationRequired && !status ? (
+                          <>
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
+                              {
+                                formik?.values?.recognizedRegionalUnitsList?.[
+                                  index
+                                ]?.approvalDocument?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                multiline
+                                rows={2}
+                                name={`recognizedRegionalUnitsList.${[
+                                  index,
+                                ]}.approvalDocument.clarificationResponse`}
+                                value={
+                                  values[
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.approvalDocument.clarificationResponse`
+                                  ]
+                                }
+                                onChange={(e) =>
+                                  formik.setFieldValue(
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.approvalDocument.clarificationResponse`,
+                                    e.target.value
+                                  )
+                                }
+                                error={Boolean(
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.approvalDocument.clarificationResponse`
+                                  ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `recognizedRegionalUnitsList.${[
+                                        index,
+                                      ]}.approvalDocument.clarificationResponse`
+                                    )
+                                )}
+                                helperText={
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.approvalDocument.clarificationResponse`
+                                  ) &&
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.approvalDocument.clarificationResponse`
+                                  )
+                                }
+                              />
+                            </FormControl>
+                          </>
+                        ) : formik?.values?.recognizedRegionalUnitsList?.[index]
+                            ?.campusName?.isClarificationRequired && status ? (
+                          <CommonMessageBox
+                            message={
+                              formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.approvalDocument?.clarificationMessage
+                            }
+                            reply={getIn(
+                              formik.values,
+                              `recognizedRegionalUnitsList.${[
+                                index,
+                              ]}.approvalDocument.clarificationResponse`
+                            )}
+                          />
+                        ) : null}
                       </Grid>
 
                       <Grid size={{ xs: 12, md: 6 }}>
                         <FormControl component="fieldset">
                           <RadioGroup
-                            disabled={true}
+                            disabled={
+                              !formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.country?.isClarificationRequired || status
+                            }
                             sx={{ color: "grey" }}
                             row
                             name={`campuses[${index}].country`}
@@ -2022,19 +2222,31 @@ export default function AcademicInformation({
                               value="yes"
                               control={<Radio sx={{ color: "grey" }} />}
                               label={t("India")}
-                              disabled={true}
+                              disabled={
+                                !formik?.values?.recognizedRegionalUnitsList?.[
+                                  index
+                                ]?.country?.isClarificationRequired || status
+                              }
                             />
                             <FormControlLabel
                               value="no"
                               control={<Radio sx={{ color: "grey" }} />}
                               label={t("Other")}
-                              disabled={true}
+                              disabled={
+                                !formik?.values?.recognizedRegionalUnitsList?.[
+                                  index
+                                ]?.country?.isClarificationRequired || status
+                              }
                             />
                           </RadioGroup>
                         </FormControl>
                         {campus.country === "yes" ? (
                           <SelectDropdown
-                            disabled={true}
+                            disabled={
+                              !formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.country?.isClarificationRequired || status
+                            }
                             fullWidth
                             label={t("select")}
                             name={`campuses[${index}].state`}
@@ -2066,7 +2278,11 @@ export default function AcademicInformation({
                           />
                         ) : (
                           <TextField
-                            disabled={true}
+                            disabled={
+                              !formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.country?.isClarificationRequired || status
+                            }
                             fullWidth
                             label="Enter Country Name"
                             name={`campuses[${index}].state`}
@@ -2083,12 +2299,99 @@ export default function AcademicInformation({
                             sx={textField}
                           />
                         )}
+
+                        {formik?.values?.recognizedRegionalUnitsList?.[index]
+                          ?.country?.isClarificationRequired && !status ? (
+                          <>
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
+                              {
+                                formik?.values?.recognizedRegionalUnitsList?.[
+                                  index
+                                ]?.country?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                multiline
+                                rows={2}
+                                name={`recognizedRegionalUnitsList.${[
+                                  index,
+                                ]}.country.clarificationResponse`}
+                                value={
+                                  values[
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.country.clarificationResponse`
+                                  ]
+                                }
+                                onChange={(e) =>
+                                  formik.setFieldValue(
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.country.clarificationResponse`,
+                                    e.target.value
+                                  )
+                                }
+                                error={Boolean(
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.country.clarificationResponse`
+                                  ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `recognizedRegionalUnitsList.${[
+                                        index,
+                                      ]}.country.clarificationResponse`
+                                    )
+                                )}
+                                helperText={
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.country.clarificationResponse`
+                                  ) &&
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.country.clarificationResponse`
+                                  )
+                                }
+                              />
+                            </FormControl>
+                          </>
+                        ) : formik?.values?.recognizedRegionalUnitsList?.[index]
+                            ?.country?.isClarificationRequired && status ? (
+                          <CommonMessageBox
+                            message={
+                              formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.country?.clarificationMessage
+                            }
+                            reply={getIn(
+                              formik.values,
+                              `recognizedRegionalUnitsList.${[
+                                index,
+                              ]}.country.clarificationResponse`
+                            )}
+                          />
+                        ) : null}
                       </Grid>
 
                       <Grid size={{ xs: 12, md: 6 }} mt={1.5}>
                         <Typography variant="h6">{t("Address")}</Typography>
                         <TextField
-                          disabled={true}
+                          disabled={
+                            !formik?.values?.recognizedRegionalUnitsList?.[
+                              index
+                            ]?.address?.isClarificationRequired || status
+                          }
                           autoComplete="off"
                           fullWidth
                           label={t("Address")}
@@ -2106,6 +2409,88 @@ export default function AcademicInformation({
                           size="medium"
                           sx={textField}
                         />
+                        {formik?.values?.recognizedRegionalUnitsList?.[index]
+                          ?.address?.isClarificationRequired && !status ? (
+                          <>
+                            <Typography sx={clarificationMessageStyle}>
+                              Clarification Requested:{" "}
+                              {
+                                formik?.values?.recognizedRegionalUnitsList?.[
+                                  index
+                                ]?.address?.clarificationMessage
+                              }
+                            </Typography>
+                            <FormControl component="fieldset" fullWidth>
+                              <TextField
+                                sx={textAreaStyle}
+                                label="clarification message"
+                                multiline
+                                rows={2}
+                                name={`recognizedRegionalUnitsList.${[
+                                  index,
+                                ]}.address.clarificationResponse`}
+                                value={
+                                  values[
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.address.clarificationResponse`
+                                  ]
+                                }
+                                onChange={(e) =>
+                                  formik.setFieldValue(
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.address.clarificationResponse`,
+                                    e.target.value
+                                  )
+                                }
+                                error={Boolean(
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.address.clarificationResponse`
+                                  ) &&
+                                    getIn(
+                                      formik.errors,
+                                      `recognizedRegionalUnitsList.${[
+                                        index,
+                                      ]}.address.clarificationResponse`
+                                    )
+                                )}
+                                helperText={
+                                  getIn(
+                                    formik.touched,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.address.clarificationResponse`
+                                  ) &&
+                                  getIn(
+                                    formik.errors,
+                                    `recognizedRegionalUnitsList.${[
+                                      index,
+                                    ]}.address.clarificationResponse`
+                                  )
+                                }
+                              />
+                            </FormControl>
+                          </>
+                        ) : formik?.values?.recognizedRegionalUnitsList?.[index]
+                            ?.country?.isClarificationRequired && status ? (
+                          <CommonMessageBox
+                            message={
+                              formik?.values?.recognizedRegionalUnitsList?.[
+                                index
+                              ]?.address?.clarificationMessage
+                            }
+                            reply={getIn(
+                              formik.values,
+                              `recognizedRegionalUnitsList.${[
+                                index,
+                              ]}.address.clarificationResponse`
+                            )}
+                          />
+                        ) : null}
                       </Grid>
                       {/* {index === values?.campuses.length - 1 && (
                       <Grid
@@ -3173,13 +3558,21 @@ export default function AcademicInformation({
                                     <Typography variant="subtitle1">
                                       {t("Degree")}
                                     </Typography>
+
                                     <SelectDropdown
                                       disabled={
-                                        !formik?.values
+                                        formik?.values
                                           ?.programDisciplinesByLevel?.[
                                           prog?.level
                                         ]?.[dIndex]?.degreeName
                                           ?.isClarificationRequired || status
+                                          ? false
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[0]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : true
                                       }
                                       autoComplete="off"
                                       fullWidth
@@ -3325,11 +3718,18 @@ export default function AcademicInformation({
                                     </Typography>
                                     <TextField
                                       disabled={
-                                        !formik?.values
+                                        formik?.values
                                           ?.programDisciplinesByLevel?.[
                                           prog?.level
                                         ]?.[dIndex]?.specializationName
                                           ?.isClarificationRequired || status
+                                          ? false
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[0]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : true
                                       }
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
@@ -3466,11 +3866,18 @@ export default function AcademicInformation({
                                     </Typography>
                                     <TextField
                                       disabled={
-                                        !formik?.values
+                                        formik?.values
                                           ?.programDisciplinesByLevel?.[
-                                          prog.level
+                                          prog?.level
                                         ]?.[dIndex]?.departmentName
                                           ?.isClarificationRequired || status
+                                          ? false
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[0]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : true
                                       }
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
@@ -3596,11 +4003,18 @@ export default function AcademicInformation({
                                     </Typography>
                                     <SelectDropdown
                                       disabled={
-                                        !formik?.values
+                                        formik?.values
                                           ?.programDisciplinesByLevel?.[
                                           prog?.level
                                         ]?.[dIndex]?.sraRecognitionStatus
                                           ?.isClarificationRequired || status
+                                          ? false
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[0]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
+                                          ? false
+                                          : true
                                       }
                                       fullWidth
                                       name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
