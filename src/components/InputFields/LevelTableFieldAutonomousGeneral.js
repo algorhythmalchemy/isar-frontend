@@ -41,57 +41,63 @@ export default function LevelTableFieldAutonomousGeneral({
             <TableCell rowSpan={value.length + 1}>{rowHeader}</TableCell>
           </TableRow>
 
-          {value.slice(0, 3).map((row, rowIndex) => (
-            <TableRow key={rowIndex}>
-              {fieldKeys.map((key) => {
-                const fieldName = `${name}[${rowIndex}].${key}`;
-                const hasError = Boolean(
-                  touched?.[name]?.[rowIndex]?.[key] &&
-                    errors?.[name]?.[rowIndex]?.[key]
-                );
-                return (
-                  <TableCell key={key}>
-                    <TextField
-                      disabled={disabled}
-                      name={fieldName}
-                      placeholder={`Year ${rowIndex + 1}`}
-                      value={row?.[key] ?? ""}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        // ✅ Only allow digits (0–9)
-                        if (/^\d*$/.test(val)) {
-                          setFieldValue(
-                            fieldName,
-                            val === "" ? "" : Number(val)
-                          );
+          {value.slice(0, 3).map((row, rowIndex) => {
+            const startYear = 2024 - rowIndex;
+            const endYear = startYear + 1;
+            const placeholder = `${startYear}-${endYear.toString().slice(-2)}`;
+
+            return (
+              <TableRow key={rowIndex}>
+                {fieldKeys.map((key) => {
+                  const fieldName = `${name}[${rowIndex}].${key}`;
+                  const hasError = Boolean(
+                    touched?.[name]?.[rowIndex]?.[key] &&
+                      errors?.[name]?.[rowIndex]?.[key]
+                  );
+                  return (
+                    <TableCell key={key}>
+                      <TextField
+                        disabled={disabled}
+                        name={fieldName}
+                        placeholder={placeholder}
+                        value={row?.[key] ?? ""}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          // ✅ Only allow digits (0–9)
+                          if (/^\d*$/.test(val)) {
+                            setFieldValue(
+                              fieldName,
+                              val === "" ? "" : Number(val)
+                            );
+                          }
+                        }}
+                        error={hasError}
+                        helperText={
+                          hasError ? errors[name][rowIndex][key] : undefined
                         }
-                      }}
-                      error={hasError}
-                      helperText={
-                        hasError ? errors[name][rowIndex][key] : undefined
-                      }
-                      variant="outlined"
-                      size="small"
-                      fullWidth
-                      slotProps={{
-                        input: {
-                          readOnly: false,
-                          inputMode: "numeric",
-                          pattern: "[0-9]*",
-                          maxLength: 5,
-                        },
-                      }}
-                      sx={{
-                        "& .MuiOutlinedInput-root": {
-                          borderRadius: "10px",
-                        },
-                      }}
-                    />
-                  </TableCell>
-                );
-              })}
-            </TableRow>
-          ))}
+                        variant="outlined"
+                        size="small"
+                        fullWidth
+                        slotProps={{
+                          input: {
+                            readOnly: false,
+                            inputMode: "numeric",
+                            pattern: "[0-9]*",
+                            maxLength: 5,
+                          },
+                        }}
+                        sx={{
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: "10px",
+                          },
+                        }}
+                      />
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>

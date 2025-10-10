@@ -22,7 +22,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
-
+import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
 import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
@@ -509,7 +509,25 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+
+                <LevelTableFieldAutonomousGeneral
+                  name="form6Field8"
+                  // value={form6Field8sports.value}
+                  value={values.form6Field8}
+                  // CORRECTED: Match these keys to your data structure
+                  fieldKeys={["university", "state", "regional", "national"]}
+                  // CORRECTED: These are the headers for the data columns
+                  colLabels={[
+                    "Level",
+                    "University",
+                    "State",
+                    "Regional",
+                    "National",
+                  ]}
+                  rowHeader="Number of students who participated"
+                />
+
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3", "year4"]}
@@ -521,7 +539,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     t("National (2022-2023)"),
                   ]}
                   rowHeader={t("Number of students who participated")}
-                />
+                /> */}
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
