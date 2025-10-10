@@ -661,18 +661,18 @@ const stepSchemas = [
   }),
   // Form 7 Validations
   Yup.object().shape({
-    form7Field12: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form7Field1: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
+    // form7Field12: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form7Field1: Yup.array().min(1, "Please select at least one option.").of(
+    //   Yup.object().shape({
+    //     // optionId: Yup.number().required(),
+    //     // documents: Yup.object().shape({
+    //     //   fileId: Yup.string().nullable().required("please Upload Document"),
+    //     //   previewUrl: Yup.string().nullable(),
+    //     // }),
+    //   })
+    // ),
     form7Field2: Yup.array().min(1, "Please select at least one option.").of(
       Yup.object().shape({
         // optionId: Yup.number().required(),
