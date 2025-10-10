@@ -107,6 +107,10 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
             res?.communityActivities?.collaborationActivities
               ?.collaborationActivitiesConducted,
           ]);
+          setFieldValue(
+            "form10Field17OtherDetails",
+            res?.communityActivities?.otherDetails
+          );
 
           setFieldValue(
             "form10Field10Doc",
@@ -183,7 +187,7 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => { });
+      .finally(() => {});
   };
 
   return (
@@ -343,10 +347,11 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
                     QuestionId="10.4"
                     name="form10Field17"
                     value={form10Field17.value}
+                    otherDetailsName={"form10Field17OtherDetails"}
                     options={[
-                      t("  organic farming "),
-                      t(" solar technician roles "),
-                      t(" agriculture entrepreneur "),
+                      t("organic farming "),
+                      t("solar technician roles "),
+                      t("agriculture entrepreneur "),
                       t("Any other, please specify"),
                     ]}
                   />
@@ -620,7 +625,6 @@ const SustainabilityOutcomesATC = ({ setCountValue, onFormLoadComplete }) => {
           </CardContent>
         </Card>
       </Grid>
-
 
       {/*  feedback servey */}
       <Grid size={{ xs: 12 }}>

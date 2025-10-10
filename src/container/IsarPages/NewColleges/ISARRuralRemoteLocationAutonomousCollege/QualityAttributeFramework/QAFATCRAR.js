@@ -2259,9 +2259,9 @@ const QAFATCRAR = () => {
       const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
 
       // Check if all previous forms have been successfully submitted
-      // const allPreviousFormsSubmitted = keysToCheck.every(
-      //   (key) => checkQAFStatus[key] === true
-      // );
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
 
       if (!allPreviousFormsSubmitted) {
         // If not all forms are submitted, show a notification and stop.
@@ -2290,6 +2290,7 @@ const QAFATCRAR = () => {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
+          otherDetails: stepValues?.form10Field17OtherDetails,
         },
         waterAndWasteManagement: {
           id: "10.2",
