@@ -1963,6 +1963,7 @@ export default function AcademicInformation({
                           size="medium"
                           sx={textField}
                         />
+
                         {/* Clarification on document */}
                         {formik?.values?.recognizedRegionalUnitsList?.[index]
                           ?.campusName?.isClarificationRequired && !status ? (
@@ -1985,13 +1986,10 @@ export default function AcademicInformation({
                                   `recognizedRegionalUnitsList`[index]
                                     ?.campusName?.clarificationResponse
                                 }
-                                value={
-                                  values[
-                                    `recognizedRegionalUnitsList.${[
-                                      index,
-                                    ]}.campusName.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `recognizedRegionalUnitsList.${index}.campusName.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
@@ -2142,13 +2140,10 @@ export default function AcademicInformation({
                                   `recognizedRegionalUnitsList`[index]
                                     ?.approvalDocument?.clarificationResponse
                                 }
-                                value={
-                                  values[
-                                    `recognizedRegionalUnitsList.${[
-                                      index,
-                                    ]}.approvalDocument.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `recognizedRegionalUnitsList.${index}.approvalDocument.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
@@ -2274,13 +2269,10 @@ export default function AcademicInformation({
                                   `recognizedRegionalUnitsList`[index]?.country
                                     ?.clarificationResponse
                                 }
-                                value={
-                                  values[
-                                    `recognizedRegionalUnitsList.${[
-                                      index,
-                                    ]}.country.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `recognizedRegionalUnitsList.${index}.country.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
@@ -2418,13 +2410,10 @@ export default function AcademicInformation({
                                   `recognizedRegionalUnitsList`[index]?.state
                                     ?.clarificationResponse
                                 }
-                                value={
-                                  values[
-                                    `recognizedRegionalUnitsList.${[
-                                      index,
-                                    ]}.state.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `recognizedRegionalUnitsList.${index}.state.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
@@ -2528,13 +2517,10 @@ export default function AcademicInformation({
                                   `recognizedRegionalUnitsList`[index]?.address
                                     ?.clarificationResponse
                                 }
-                                value={
-                                  values[
-                                    `recognizedRegionalUnitsList.${[
-                                      index,
-                                    ]}.address.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `recognizedRegionalUnitsList.${index}.address.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `recognizedRegionalUnitsList.${[
