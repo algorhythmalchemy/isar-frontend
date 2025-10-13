@@ -143,7 +143,11 @@ const ClarifiableField = ({
             <VersionDialogTable
               open={versionDialogOpen}
               handleClose={() => setVersionDialogOpen(false)}
-              title={`Version History for "${fieldLabel}"`}
+              title={
+                <>
+                  Version History for <strong>"{fieldLabel}"</strong>
+                </>
+              }
               dataQuery={dataQuery}
               clarificationQuery={clarificationQuery}
               clarificationMessage={clarification?.clarificationMessage}

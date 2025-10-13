@@ -13,6 +13,7 @@ import {
   Box,
   Button,
   Divider,
+  Grid,
 } from "@mui/material";
 import {
   PreviewFile,
@@ -26,6 +27,7 @@ import NaaCLoader from "../NaaCLoader";
 import CloseIcon from "@mui/icons-material/Close";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { useTranslation } from "react-i18next";
+import style from "@mui/system/style";
 
 function FieldRenderer({ value }) {
   const [isPreviewing, setIsPreviewing] = useState(false);
@@ -180,98 +182,136 @@ const VersionDialogTable = React.memo(
           <NaaCLoader />
         ) : (
           <DialogContent>
-            <Table component={"table"} border={1}>
-              <TableHead>
-                <TableRow>
-                  <TableCell>Original Data</TableCell>
-                  {clarifications.map((_, index) => (
-                    <TableCell key={index}>{`${
-                      index + 1
-                    } Clarification`}</TableCell>
-                  ))}
-                </TableRow>
-              </TableHead>
-
-              <TableBody>
-                <TableRow>
-                  <TableCell>
+            <Box mb={2}>
+              {/* Title Sections in Two Columns with Vertical Divider */}
+              <Grid container spacing={2} alignItems="flex-start">
+                {/* Original Data Block */}
+                <Grid item xs={6}>
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ color: "#8e8e8e" }}
+                    fontWeight="bold"
+                  >
+                    Original Data
+                  </Typography>
+                  <Divider sx={{ my: 1 }} />
+                  <Box mt={1}>
                     <FieldRenderer value={original?.data} />
-                  </TableCell>
+                  </Box>
+                </Grid>
 
-                  {clarifications.map((ele, index) => (
-                    <TableCell key={index}>
-                      <FieldRenderer value={ele?.data} />
+                {/* Vertical Divider */}
+                <Divider orientation="vertical" flexItem sx={{ mx: 2 }} />
 
-                      {ele?.clarificationMessage && (
-                        <Typography
-                          variant="caption"
-                          color="success.main"
-                          display="block"
-                          sx={{
-                            whiteSpace: "pre-wrap",
-                            wordBreak: "break-word",
-                          }}
-                        >
-                          <u>You Asked Clarification</u>:{" "}
-                          {ele.clarificationMessage}
-                        </Typography>
-                      )}
-                      <Divider />
-                      {ele?.clarificationResponse && (
-                        <Typography
-                          variant="caption"
-                          color="error.main"
-                          display="block"
-                          sx={{
-                            whiteSpace: "pre-wrap",
-                            wordBreak: "break-word",
-                          }}
-                        >
-                          <u>HEI Reply</u>: {ele.clarificationResponse}
-                        </Typography>
-                      )}
-                    </TableCell>
-                  ))}
-                </TableRow>
+                {/* Current Version Block */}
+                <Grid item xs={5}>
+                  <Typography
+                    variant="subtitle2"
+                    sx={{ color: "#8e8e8e" }}
+                    fontWeight="bold"
+                  >
+                    Current Version for the{" "}
+                    <strong>
+                      clarification version-{clarificationVersion}
+                    </strong>
+                  </Typography>
+                  <Divider sx={{ my: 1 }} />
+                  <Box mt={1}>{children}</Box>
 
-                <TableRow>
-                  <TableCell colSpan={1 + clarifications.length}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      Current Version for the clarification version{" "}
-                      {clarificationVersion}
+                  {/* Clarification message */}
+                  {clarificationMessage && (
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "green", mt: 1, wordBreak: "break-word" }}
+                    >
+                      <strong style={{ color: "#8e8e8e", fontWeight: "bold" }}>
+                        You Asked Clarification:
+                      </strong>
+
+                      {clarificationMessage}
                     </Typography>
-                    <Box mb={1}>{children}</Box>
-                    {clarificationMessage && (
-                      <Typography
-                        variant="caption"
-                        color="success.main"
-                        display="block"
-                        sx={{
-                          whiteSpace: "pre-wrap",
-                          wordBreak: "break-word",
-                        }}
-                      >
-                        <u>You Asked Clarification</u>: {clarificationMessage}
-                      </Typography>
-                    )}
-                    <Divider />
-                    {clarificationResponse && (
-                      <Typography
-                        variant="caption"
-                        color="error.main"
-                        display="block"
-                        sx={{
-                          whiteSpace: "pre-wrap",
-                          wordBreak: "break-word",
-                        }}
-                      >
-                        <u>HEI Reply</u>:{clarificationResponse}
-                      </Typography>
-                    )}
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
+                  )}
+
+                  {/* HEI reply */}
+                  {clarificationResponse && (
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "blue", mt: 0.5, wordBreak: "break-word" }}
+                    >
+                      <strong style={{ color: "#8e8e8e", fontWeight: "bold" }}>
+                        HEI Reply:
+                      </strong>{" "}
+                      {clarificationResponse}
+                    </Typography>
+                  )}
+                </Grid>
+              </Grid>
+
+              {/* Horizontal Divider Between Top Block and Clarification Table */}
+              <Divider sx={{ my: 3 }} />
+
+              {/* Table Header */}
+              <Box
+                display="flex"
+                alignItems="center"
+                mb={1}
+                px={1}
+                sx={{ color: "#8e8e8e" }}
+                fontWeight="bold"
+              >
+                <Box flex={1}>Clarification</Box>
+                <Box flex={2}>You Asked Clarification</Box>
+                <Box flex={2}>HEI Reply</Box>
+                <Box flex={1}>Data</Box>
+              </Box>
+
+              {/* Clarification Rows */}
+              {clarifications.map((ele, index) => (
+                <Box
+                  key={index}
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="flex-start"
+                  px={1}
+                  py={2}
+                  sx={{
+                    borderTop: "1px solid #e0e0e0",
+                  }}
+                >
+                  {/* Clarification Number */}
+                  <Box flex={1}>
+                    <Typography variant="body2" fontWeight="bold">
+                      Clarification-{index + 1}
+                    </Typography>
+                  </Box>
+
+                  {/* You Asked Clarification */}
+                  <Box flex={2}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "green", whiteSpace: "pre-wrap" }}
+                    >
+                      {ele?.clarificationMessage || "-"}
+                    </Typography>
+                  </Box>
+
+                  {/* HEI Reply */}
+                  <Box flex={2}>
+                    <Typography
+                      variant="body2"
+                      sx={{ color: "blue", whiteSpace: "pre-wrap" }}
+                    >
+                      {ele?.clarificationResponse || "-"}
+                    </Typography>
+                  </Box>
+
+                  {/* Data */}
+                  <Box flex={1}>
+                    {ele?.data ? <FieldRenderer value={ele.data} /> : "-"}
+                  </Box>
+                </Box>
+              ))}
+            </Box>
           </DialogContent>
         )}
       </Dialog>
