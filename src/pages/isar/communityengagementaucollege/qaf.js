@@ -4,7 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import QCEAU from "@/container/IsarPages/NewColleges/ISARCommunityEngagementServiceAutonomousCollege/QualityAttributeFramework/QCEAU";
+// import QCEAU from "@/container/IsarPages/NewColleges/ISARCommunityEngagementServiceAutonomousCollege/QualityAttributeFramework/QCEAU";
+import QCEAU from "@/container/IsarPages/communityAutonomousWithSupportingDocs/QualityAttributeFramework/QCEAU";
 
 export default function QAFAffiliateCollege() {
   return (
