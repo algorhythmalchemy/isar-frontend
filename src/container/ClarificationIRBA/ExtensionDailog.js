@@ -1,25 +1,27 @@
 import * as React from "react";
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import { useSelector } from "react-redux";
-import Box from "@mui/system/Box";
-import IconButton from "@mui/material/IconButton";
-
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  TextField,
+  Typography,
+  MenuItem,
+} from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import Typography from "@mui/material/Typography";
-import Grid from "@mui/system/Grid";
-import SelectDropdown from "@/components/SelectDropdown";
-import { styeleTextDropdwon } from "@/styles/TextFieldStyle";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import { extendDateForClarification } from "@/lib/axiosApiServices";
 
 const validationSchema = Yup.object({
-  numberOfDays: Yup.string().required(
-    "Selection for number days to give Ectention is  required"
-  ),
+  numberOfDays: Yup.number()
+    .required("Please enter number of days")
+    .min(0, "Number of days cannot be negative"),
+  message: Yup.string().required("Message is required"),
 });
 
 export default function ExtensionDailog({ open, setOpen, data, clearData }) {
@@ -32,24 +34,45 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
   const formik = useFormik({
     initialValues: {
       numberOfDays: "",
+      message: "",
     },
     validationSchema,
     validateOnBlur: true,
     validateOnChange: true,
 
     onSubmit: (values) => {
-      let payload = {
-        numberOfDays: values?.numberOfDays,
+      const payload = {
+        daysToExtend: values.numberOfDays,
+        coordinatorMessage: values.message,
       };
       finalSubmit(payload);
     },
   });
 
-  const finalSubmit = () => {
-    setLoading(true);
-    handleClose();
-    setLoading(false);
-    // api Calla
+  const finalSubmit = async (payload) => {
+    if (!institutionData) return;
+
+    try {
+      setLoading(true);
+      console.log("Submitting:", payload);
+
+      // ✅ Correct order: payload first
+      const response = await extendDateForClarification(
+        payload,
+        institutionData?.instituteId,
+        institutionData?.extensionId
+      );
+
+      console.log("Extension API response:", response);
+
+      // ✅ Only open the success dialog if API call succeeds
+      setOpenExtention(true);
+    } catch (error) {
+      console.error("Failed to extend clarification:", error);
+      // TODO: Optionally show a toast or alert to the user here
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleClose = () => {
@@ -59,88 +82,88 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
 
   return (
     <React.Fragment>
-      <Dialog
-        open={open}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-        maxWidth="xs"
-        fullWidth
-      >
-        <Box
-          display="flex"
-          alignItems={"baseline"}
-          justifyContent={"space-between"}
+      <Dialog open={open} onClose={handleClose} maxWidth="xs" fullWidth>
+        <DialogTitle
           sx={{
-            bgcolor: "#dfe6fd",
+            backgroundColor: "#dfe6fd",
             color: "#1b2f75",
-            borderRadius: 2,
             fontWeight: 600,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
             px: 2,
             py: 1,
           }}
         >
-          <Typography variant="body1">{`Give Extention For ${institutionData?.firstName}`}</Typography>
-
-          <IconButton onClick={handleClose} color="error">
+          <Typography variant="subtitle1">
+            {`Give Extension for ${
+              institutionData?.firstName ?? "Institution"
+            }`}
+          </Typography>
+          <IconButton onClick={handleClose} color="error" size="small">
             <CloseIcon />
           </IconButton>
-        </Box>
-        <DialogContent>
-          {/* <DialogContentText id="alert-dialog-description">
-            {JSON.stringify(data)}
-          </DialogContentText> */}
-          <Grid container spacing={2}>
-            <Grid size={12}>
-              <SelectDropdown
-                fullwidth
-                name="numberOfDays"
-                placeholder="Select Number Of Days"
-                label="Select Number of Days"
-                value={formik?.values?.numberOfDays || ""}
-                onChange={formik?.handleChange}
-                onBlur={formik?.handleBlur}
-                error={
-                  formik?.touched?.numberOfDays && formik?.errors?.numberOfDays
-                }
-                options={[
-                  {
-                    label: "Select Number of Days",
-                    value: "",
-                    disabled: true,
-                  },
-                  ...Array.from({ length: 15 }, (_, i) => {
-                    const day = i + 1;
-                    return {
-                      label: `${day} ${day === 1 ? "Day" : "Days"}`,
-                      value: `${day} ${day === 1 ? "Day" : "Days"}`,
-                    };
-                  }),
-                ]}
-                sx={{
-                  ...styeleTextDropdwon,
-                  width: { xs: "100%", sm: "100%", md: "100%" },
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: "10px",
-                    boxShadow: "0px 2px 6px rgba(0,0,0,0.1)",
-                  },
-                }}
-                size="small"
-              />
-            </Grid>
-          </Grid>
-        </DialogContent>
-        <DialogActions>
-          <Button
-            onClick={formik.handleSubmit}
-            autoFocus
-            variant="contained"
-            color="success"
-            loading={loading}
-            disabled={formik.isSubmitting || !formik.dirty}
-          >
-            {t("Extend")}
-          </Button>
-        </DialogActions>
+        </DialogTitle>
+
+        <form onSubmit={formik.handleSubmit}>
+          <DialogContent sx={{ pt: 2 }}>
+            <TextField
+              fullWidth
+              name="numberOfDays"
+              type="number"
+              label="Number of Days"
+              placeholder="Enter number of days"
+              value={formik.values.numberOfDays}
+              onChange={(e) => {
+                const value = Math.max(0, parseInt(e.target.value || "0")); // prevent negative
+                formik.setFieldValue("numberOfDays", value);
+              }}
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.numberOfDays &&
+                Boolean(formik.errors.numberOfDays)
+              }
+              helperText={
+                formik.touched.numberOfDays && formik.errors.numberOfDays
+              }
+              margin="normal"
+              size="small"
+              inputProps={{
+                min: 0,
+                inputMode: "numeric",
+                pattern: "[0-9]*",
+              }}
+            />
+
+            <TextField
+              fullWidth
+              multiline
+              rows={3}
+              name="message"
+              label="Message"
+              placeholder="Enter your reason or message here..."
+              value={formik.values.message}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.touched.message && Boolean(formik.errors.message)}
+              helperText={formik.touched.message && formik.errors.message}
+              margin="normal"
+              size="small"
+            />
+          </DialogContent>
+
+          <DialogActions sx={{ px: 3, pb: 2 }}>
+            <Button
+              type="submit"
+              variant="contained"
+              color="primary"
+              disabled={loading || !formik.dirty || !formik.isValid}
+              fullWidth
+            >
+              {loading ? "Submitting..." : t("Extend")}
+            </Button>
+          </DialogActions>
+        </form>
       </Dialog>
     </React.Fragment>
   );

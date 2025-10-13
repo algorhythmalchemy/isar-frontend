@@ -1582,3 +1582,17 @@ export const toMappedTheQuestions = async (payload) => {
   const res = await axiosInstance(FILTER_URL).post(path, payload);
   return res && res.data ? res.data : null;
 };
+
+// Corrected API function
+export const extendDateForClarification = async (
+  payload,
+  institutionId,
+  dueDate
+) => {
+  console.log("payload", payload);
+  console.log("institutionId", institutionId);
+  console.log("dueDate", dueDate);
+  const path = `features/due-date/req/db/take-action/v1?institutionId=${institutionId}&extensionId=${dueDate}`;
+  const res = await axiosInstance(FILTER_URL).post(path, payload);
+  return res && res.data ? res.data : null;
+};
