@@ -214,15 +214,23 @@ export default function AcademicInformation({
     uploadUGCFileId: Yup.string().required(
       t("File is required and must be a PDF")
     ),
-    country: Yup.string()
-      .required(t("Country is required"))
-      .min(2, t("Minimum 2 characters required"))
-      .max(500, t("Maximum 500 characters allowed")),
+    country: Yup.string().required(t("Country is required")),
 
-    state: Yup.string()
-      .required(t("State is required"))
-      .min(2, t("Minimum 2 characters required"))
-      .max(50, t("Maximum 50 characters allowed")),
+    state: Yup.string().when("country", {
+      is: (country) => country === "yes",
+      then: (schema) => schema.required(t("State is required")), // for dropdown
+      otherwise: (schema) =>
+        schema
+          .required(t("State name is required"))
+          .min(2, t("Minimum 2 characters required"))
+          .max(50, t("Maximum 50 characters allowed"))
+          .matches(
+            /^[A-Za-z.\-()/,'& ]+$/,
+            t(
+              "Only alphabets and the characters . - ( ) / , ' & space are allowed"
+            )
+          ),
+    }),
     // .test('state-condition', 'Invalid or missing state', function (value) {
     //   const { country } = this.parent;
     //   const regex = /^[A-Za-z.\-(),\/ ]+$/;
