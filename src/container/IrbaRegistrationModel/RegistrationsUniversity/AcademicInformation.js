@@ -1644,6 +1644,10 @@ export default function AcademicInformation({
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
                                     name={`sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`}
+                                    value={getIn(
+                                      values,
+                                      `sraCompliance.recognizedPrograms.${index}.selectedSra.clarificationResponse`
+                                    )}
                                     onChange={(e) => {
                                       const value = e.target.value;
                                       setFieldValue(
@@ -1776,6 +1780,10 @@ export default function AcademicInformation({
                                     sx={textAreaStyle}
                                     label="clarification message"
                                     name={`sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`}
+                                    value={getIn(
+                                      values,
+                                      `sraCompliance.recognizedPrograms.${index}.recognitionDocument.clarificationResponse`
+                                    )}
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
                                     onChange={(e) => {
@@ -2803,11 +2811,10 @@ export default function AcademicInformation({
                                 multiline
                                 rows={2}
                                 name={`ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`}
-                                value={
-                                  values[
-                                    `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
-                                  ]
-                                }
+                                value={getIn(
+                                  values,
+                                  `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`
+                                )}
                                 onChange={(e) =>
                                   formik.setFieldValue(
                                     `ugcRecognitionDetails.${section.label}.recognitionDocument.clarificationResponse`,
@@ -2923,11 +2930,10 @@ export default function AcademicInformation({
                                   multiline
                                   rows={2}
                                   name={`ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`}
-                                  value={
-                                    values[
-                                      `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
-                                    ]
-                                  }
+                                  value={getIn(
+                                    values,
+                                    `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`
+                                  )}
                                   onChange={(e) =>
                                     formik.setFieldValue(
                                       `ugcRecognitionDetails.${section.label}.dateOfRecognition.clarificationResponse`,
