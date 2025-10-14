@@ -31,52 +31,44 @@ export const validationSchemaEPHFC = Yup.object().shape({
   lastThreeYearStudentsCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
     .required("Year 1 is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(99999, "Cannot be more than 5 digits"),
   lastThreeYearStudentsCountYear2: Yup.number()
     .typeError("Year 2 must be a number")
     .required("Year 2 is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(99999, "Cannot be more than 5 digits"),
   lastThreeYearStudentsCountYear3: Yup.number()
     .typeError("Year 3 must be a number")
     .required("Year 3 is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(99999, "Cannot be more than 5 digits"),
-  // studentFileDesc: Yup.string().required("File description is required"),
-  // studentMediaId: Yup.string().required("File is required"),
 
   // Section 2: Max 4 digits
   lastThreeYearTeachersCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
     .required("Year 1 is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(9999, "Cannot be more than 4 digits"),
   lastThreeYearTeachersCountYear2: Yup.number()
     .typeError("Year 2 must be a number")
     .required("Year 2 is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(9999, "Cannot be more than 4 digits"),
   lastThreeYearTeachersCountYear3: Yup.number()
     .typeError("Year 3 must be a number")
     .required("Year 3 is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(9999, "Cannot be more than 4 digits"),
-  // teacherFileDesc: Yup.string().required("File description is required"),
-  // teacherMediaId: Yup.string().required("File is required"),
 
   // Section 3: Max 4 digits
   lastThreeYearTeachersWithoutRepeatCount: Yup.number()
     .typeError("Teacher count must be a number")
     .required("Number of full-time teachers is required")
-    .positive("Must be positive")
+    .min(0, "Must be zero or more")
     .max(9999, "Cannot be more than 4 digits"),
-  // noRepeatTeacherFileDesc: Yup.string().required(
-  //   "File description is required"
-  // ),
-  // noRepeatTeacherMediaId: Yup.string().required("File is required"),
 });
-
+  
 // Section 1 Help Texts
 export const section1 = [
   "Include the total number of students on roll across all the programmes (consider 1st, 2nd, 3rd years etc. for UG and 1st and 2nd years for PG). This is for all programmes and all disciplines",
