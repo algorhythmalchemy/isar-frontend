@@ -447,15 +447,6 @@ const stepSchemas = [
         // }),
       })
     ),
-    form6Field12: Yup.array().min(1, "Please select at least one option.").of(
-      Yup.object().shape({
-        // optionId: Yup.number().required(),
-        // documents: Yup.object().shape({
-        //   fileId: Yup.string().nullable().required("please Upload Document"),
-        //   previewUrl: Yup.string().nullable(),
-        // }),
-      })
-    ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
