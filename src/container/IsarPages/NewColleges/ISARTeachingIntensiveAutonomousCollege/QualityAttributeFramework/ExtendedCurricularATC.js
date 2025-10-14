@@ -5,26 +5,19 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
-import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LevelTableField from "@/components/InputFields/LevelTableField";
+
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import { getExtendedCurricularEngagements } from "../ISARAutonomousAPIServices";
+
 import LevelTableFieldAutonomousGeneral from "@/components/InputFields/LevelTableFieldAutonomousGeneral";
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getAllDataFormNew } from "@/lib/axiosApiServices";
 const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
@@ -86,11 +79,6 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
 
           onFormLoadComplete();
 
-          // setFieldValue(
-          //   "form6Field7",
-          //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
-
           setFieldValue(
             "form6Field1",
             res?.domainRelatedEngagements?.supportingDocuments === null
@@ -137,12 +125,19 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
             ]
           );
 
-          setFieldValue("form6Field8", [
-            res?.sportsParticipation?.participationData?.state,
-            res?.sportsParticipation?.participationData?.university,
-            res?.sportsParticipation?.participationData?.regional,
-            res?.sportsParticipation?.participationData?.national,
-          ]);
+          // setFieldValue("form6Field8", [
+          //   res?.sportsParticipation?.participationData?.state,
+          //   res?.sportsParticipation?.participationData?.university,
+          //   res?.sportsParticipation?.participationData?.regional,
+          //   res?.sportsParticipation?.participationData?.national,
+          // ]);
+
+          setFieldValue(
+            "form6Field8",
+            Array.isArray(res?.sportsParticipation?.participationData)
+              ? res.sportsParticipation.participationData.filter(Boolean)
+              : []
+          );
 
           setFieldValue(
             "form6Field9Doc",
@@ -377,78 +372,6 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of courses offers related to Value Education certified by the Head of the institution",
-                          "Proofs for lectures/ seminars on Value Education",
-                        ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-                {form6Field6Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form6Field6Doc[${idx}].fileId`}
-                      namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
-                      namePurpose={`form6Field6Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
-                    />
-                    {form6Field6Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form6Field6Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form6Field6Doc.value.length - 1 &&
-                      form6Field6Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form6Field6Doc", "6.4")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -461,33 +384,12 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("6.5 Sports Clubs/Teams and Activities")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
                   {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
-                {/* <HelpTooltip
-                  title={t(
-                    "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                  )}
-                /> */}
               </Box>
-              {/* <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"6.5"}
-                  attributeType={"autonomous"}
-                />
-              </Box> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -496,12 +398,6 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                     "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form6Field7.name}
-                    value={form6Field7.value}
-                  />
-                </FormControl> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -526,87 +422,7 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
                   ]}
                   rowHeader="Number of students who participated"
                 />
-
-                {/* <LevelTableField
-                  name="form6Field8"
-                  value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3", "year4"]}
-                  colLabels={[
-                    t("Level"),
-                    t("University"),
-                    t("State (2024-2025)"),
-                    t("Regional (2023-2024)"),
-                    t("National (2022-2023)"),
-                  ]}
-                  rowHeader={t("Number of students who participated")}
-                /> */}
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Certified list of students who participated in sports events organized by other institutions at the State, Regional and National"
-                    )}
-                  />
-                </Box>
-                {form6Field9Doc.value.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"6.5"}
-                      nameFile={`form6Field9Doc[${idx}].fileId`}
-                      namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
-                      namePurpose={`form6Field9Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
-                    />
-                    {form6Field9Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form6Field9Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-                    {idx === form6Field9Doc.value.length - 1 &&
-                      form6Field9Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() => handleAdd("form6Field9Doc")}
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -623,19 +439,6 @@ const ExtendedCurricularATC = ({ setCountValue, onFormLoadComplete }) => {
               <Typography variant="h6">
                 {t("6.6 Community Focused Activities")}
               </Typography>
-              {/* <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Sample Certified reports on the activities conducted may be asked",
-                      "Geo-tagged Photographs, media articles for randomly selected social awareness activities conducted with dates and captions year-wise may be asked during verification",
-                      "Relevant documents for adoption of villages, geotagged photographs may be asked during verification",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

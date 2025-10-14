@@ -465,15 +465,19 @@ const stepSchemas = [
     form6Field8: Yup.array()
       .of(
         Yup.object().shape({
-          year1: Yup.number()
+          university: Yup.number()
             .typeError("Must be a number")
             .required("Required")
             .min(0, "Cannot be negative"),
-          year2: Yup.number()
+          state: Yup.number()
             .typeError("Must be a number")
             .required("Required")
             .min(0, "Cannot be negative"),
-          year3: Yup.number()
+          regional: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+          national: Yup.number()
             .typeError("Must be a number")
             .required("Required")
             .min(0, "Cannot be negative"),
@@ -481,22 +485,6 @@ const stepSchemas = [
       )
       .min(1, "At least one row is required")
       .required("Table data is required"),
-    // form6Field6Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
-    // form6Field9Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 7 Validations
   Yup.object().shape({
@@ -1994,12 +1982,13 @@ const QTIATC = () => {
         sportsParticipation: {
           id: "6.5",
           percentageOfStudentParticipated: 0,
-          participationData: {
-            university: stepValues?.form6Field8[0],
-            state: stepValues?.form6Field8[1],
-            regional: stepValues?.form6Field8[2],
-            national: stepValues?.form6Field8[3],
-          },
+          participationData: stepValues.form6Field8,
+          // participationData: {
+          //   university: stepValues?.form6Field8[0],
+          //   state: stepValues?.form6Field8[1],
+          //   regional: stepValues?.form6Field8[2],
+          //   national: stepValues?.form6Field8[3],
+          // },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
         communityAndHealth: {
