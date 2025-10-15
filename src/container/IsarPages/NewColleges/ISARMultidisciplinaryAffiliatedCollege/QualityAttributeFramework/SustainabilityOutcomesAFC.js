@@ -436,7 +436,6 @@ function SustainabilityOutcomesAFC({ setCountValue, onFormLoadComplete }) {
                     t("Segregation of Solid Waste at Source"),
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
-                    t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
                   ]}
                 />
