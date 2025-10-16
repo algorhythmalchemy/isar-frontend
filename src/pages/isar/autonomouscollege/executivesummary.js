@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import ExecutiveSummaryATC from "@/container/IsarPages/ISARAutonomousCollege/General/ExecutiveSummary/ExecutiveSummaryATC";
+import ExecutiveSummaryATC from "@/container/IsarPages/AutonomousCollege/General/ExecutiveSummary/ExecutiveSummaryATC";
 
 export default function ExecutiveSummaryAutonomousCollege() {
   return (
