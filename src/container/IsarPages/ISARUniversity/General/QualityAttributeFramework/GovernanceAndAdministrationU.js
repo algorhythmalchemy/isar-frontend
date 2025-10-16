@@ -75,109 +75,113 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
+      if (res) {
+        setCountValue(10);
 
-      setFieldValue(
-        "form7Field1",
-        res?.institutionalDevelopmentPlan?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form7Field2",
-        res?.effectiveLeadership?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field1",
+          res?.institutionalDevelopmentPlan?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form7Field2",
+          res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field3",
-        res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-      );
-      setFieldValue(
-        "form7Field4",
-        res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
-      );
-      setFieldValue(
-        "form7Field3",
-        res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-      );
-      setFieldValue(
-        "form7Field5",
-        res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field3",
+          res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+        );
+        setFieldValue(
+          "form7Field4",
+          res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
+        );
+        setFieldValue(
+          "form7Field3",
+          res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+        );
+        setFieldValue(
+          "form7Field5",
+          res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field6",
-        res?.statutoryCompliance?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field6",
+          res?.statutoryCompliance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field7",
-        res?.employeeWelfare?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field7",
+          res?.employeeWelfare?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field7OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
-      setFieldValue(
-        "form7Field8",
-        res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field7OtherDetails",
+          res?.employeeWelfare?.otherWelfareDetails
+        );
+        setFieldValue(
+          "form7Field8",
+          res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field8OtherDetails",
-        res?.effortsForEmployability?.otherEmployabilityDetails
-      );
+        setFieldValue(
+          "form7Field8OtherDetails",
+          res?.effortsForEmployability?.otherEmployabilityDetails
+        );
 
-      setFieldValue(
-        "form7Field7OtherDetails",
-        res?.employeeWelfare?.otherWelfareDetails
-      );
-      setFieldValue(
-        "form7Field9",
-        res?.grievanceHandling?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field7OtherDetails",
+          res?.employeeWelfare?.otherWelfareDetails
+        );
+        setFieldValue(
+          "form7Field9",
+          res?.grievanceHandling?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field9OtherDetails",
-        res?.grievanceHandling?.otherCellDetails
-      );
+        setFieldValue(
+          "form7Field9OtherDetails",
+          res?.grievanceHandling?.otherCellDetails
+        );
 
-      setFieldValue(
-        "form7Field10",
-        res?.egovernance?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form7Field10",
+          res?.egovernance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form7Field10OtherDetails",
-        res?.egovernance?.otherEgovDetails
-      );
+        setFieldValue(
+          "form7Field10OtherDetails",
+          res?.egovernance?.otherEgovDetails
+        );
 
-      setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
+        setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
 
-      // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
-      setCountValue(7);
+        // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+      }
     } catch (err) {
       console.error(err);
     }
@@ -185,6 +189,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
 
   return (
     <Grid container direction="column" spacing={3}>
+      {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -197,7 +202,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.1 Institutional Development Plan")}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -205,6 +209,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.1"
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
@@ -241,7 +246,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.2 Effective Leadership")}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -249,6 +253,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.2"
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
@@ -284,7 +289,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                       "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges"
                     )}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   a.{" "}
@@ -301,13 +305,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    7.2.2 Percentage of Autonomous colleges out of the total
-                    number of Colleges (Not applicable for Unitary Universities)
-                  </Typography>
-                  <HelpTooltip title="Inputs on curriculum design received from stakeholders" />
-                </Box> */}
                 <Typography variant="body1" gutterBottom>
                   b.{" "}
                   {t("Total number of colleges affiliated to the University")}
@@ -346,6 +343,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.3"
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
@@ -383,7 +381,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.4 Act, Statutory Compliance and Public Disclosure")}
                   </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field7]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -391,6 +388,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.4"
                   name="form7Field6"
                   value={form7Field6.value}
                   options={[
@@ -426,7 +424,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.5 Student and Employee Welfare")}
                   </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -434,6 +431,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.5"
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
@@ -497,6 +495,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   and non-teaching staff which include the following:
                 </Typography> */}
                 <MultiSelectCheckboxField
+                  QuestionId="7.6"
                   name="form7Field8"
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
@@ -550,6 +549,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.7"
                   name="form7Field9"
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
@@ -587,6 +587,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.8"
                   name="form7Field10"
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
@@ -626,7 +627,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.9 National and International Collaborations")}
                   </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -653,21 +653,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.10 Faculty Retention</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box> */}
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography variant="h6">

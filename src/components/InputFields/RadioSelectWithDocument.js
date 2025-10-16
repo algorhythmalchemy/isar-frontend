@@ -1,0 +1,324 @@
+import React, { useRef, useState } from "react";
+import { getIn, useFormikContext } from "formik";
+import {
+  FormControl,
+  FormHelperText,
+  FormControlLabel,
+  Radio,
+  RadioGroup,
+  Box,
+  TextField,
+  InputAdornment,
+  IconButton,
+  Typography,
+  Button,
+} from "@mui/material";
+import CloudUploadIcon from "@mui/icons-material/CloudUpload";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import ClearIcon from "@mui/icons-material/Clear";
+import {
+  PreviewFilePdf,
+  uploadFile,
+  uploadExcelFile,
+} from "@/container/IsarPages/ISARAPIServices";
+import { useTranslation } from "react-i18next";
+
+const RadioSelectWithDocument = ({
+  QuestionId,
+  name,
+  options = [],
+  otherDetailsName,
+  disabled = false,
+  acceptedFileTypes = ".pdf,.xls,.xlsx",
+}) => {
+  const { values, setFieldValue, touched, errors } = useFormikContext();
+  const { t } = useTranslation();
+
+  const selectedData = getIn(values, name) || null;
+  const selectedOptionId = selectedData?.optionId ?? null;
+
+  const fieldTouched = getIn(touched, name);
+  const fieldError = getIn(errors, name);
+
+  const inputRef = useRef(null);
+  const [fileObj, setFileObj] = useState(null);
+  const [fileType, setFileType] = useState(null);
+  const [message, setMessage] = useState(
+    `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`
+  );
+  const [disabledUpload, setDisabledUpload] = useState(false);
+
+  const handleRadioChange = (purpose, idx) => {
+    setMessage(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`);
+    setFileObj(null);
+    setFileType(null);
+    setDisabledUpload(false);
+
+    // Set the selected option with empty document structure
+    setFieldValue(name, {
+      optionId: idx,
+      documents: {
+        purpose,
+        fileId: null,
+        previewUrl: "",
+        uploaded: false,
+        questionId: QuestionId,
+        optionId: idx,
+      },
+    });
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    if (!file) return;
+
+    // Validate size
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      setMessage("Please upload a file below 5 MB.");
+      return;
+    }
+
+    // Determine type
+    const type =
+      file.type === "application/pdf"
+        ? "pdf"
+        : [
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          ].includes(file.type)
+        ? "excel"
+        : null;
+    if (!type) {
+      setMessage("Only PDF or Excel files are allowed.");
+      return;
+    }
+
+    setFileObj(file);
+    setFileType(type);
+    setMessage("Click upload icon to finalize upload.");
+
+    // Update Formik entry temporarily
+    setFieldValue(name, {
+      ...selectedData,
+      documents: {
+        ...selectedData.documents,
+        fileId: file,
+      },
+    });
+  };
+
+  const handleUploadClick = async (e) => {
+    e.stopPropagation();
+    if (!fileObj) {
+      setMessage("Please select a file first.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileObj);
+    formData.append(
+      "mediaPurpose",
+      `supporting document ${QuestionId}-${selectedOptionId}`
+    );
+
+    try {
+      let res;
+      if (fileType === "excel") {
+        res = await uploadExcelFile(formData);
+      } else {
+        res = await uploadFile(formData);
+      }
+      const { mediaId, previewUrl } = res.data;
+      setMessage("File uploaded successfully.");
+      setDisabledUpload(true);
+
+      // Update Formik with returned IDs
+      setFieldValue(name, {
+        ...selectedData,
+        documents: {
+          ...selectedData.documents,
+          fileId: mediaId,
+          previewUrl,
+          uploaded: true,
+        },
+      });
+    } catch (err) {
+      console.error(err);
+      setMessage("Upload failed. Please try again.");
+    }
+  };
+
+  const handleViewFile = async (e) => {
+    e.preventDefault();
+    const mediaId = selectedData?.documents?.fileId;
+    if (!mediaId) {
+      alert("Invalid file reference.");
+      return;
+    }
+    try {
+      const result = await PreviewFilePdf(String(mediaId));
+      if (result instanceof Blob) {
+        const blobUrl = URL.createObjectURL(result);
+        window.open(blobUrl, "_blank", "noopener,noreferrer");
+      } else {
+        alert("File not available for preview.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to preview file.");
+    }
+  };
+
+  const handleClear = () => {
+    setFileObj(null);
+    setFileType(null);
+    setDisabledUpload(false);
+    setMessage(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`);
+
+    // Clear file in Formik but keep the option selected
+    setFieldValue(name, {
+      ...selectedData,
+      documents: {
+        ...selectedData.documents,
+        fileId: null,
+        previewUrl: "",
+        uploaded: false,
+      },
+    });
+  };
+
+  const openFileDialog = () => inputRef.current?.click();
+
+  const displayName = fileObj?.name || "";
+  const previewUrl = selectedData?.documents?.previewUrl;
+  const docFieldName = `${name}.documents.fileId`;
+  const touchedField = getIn(touched, docFieldName);
+  const errorField = getIn(errors, docFieldName);
+
+  return (
+    <FormControl
+      component="fieldset"
+      error={Boolean(fieldTouched && typeof fieldError === "string")}
+      sx={{ color: "#7A7A7A", width: "100%" }}
+    >
+      {fieldTouched && typeof fieldError === "string" && (
+        <FormHelperText sx={{ mb: 1 }}>{fieldError}</FormHelperText>
+      )}
+
+      <RadioGroup
+        name={name}
+        value={selectedOptionId ?? ""}
+        onChange={(e) => {
+          const idx = parseInt(e.target.value);
+          const purpose = options[idx];
+          handleRadioChange(purpose, idx);
+        }}
+      >
+        {options.map((purpose, idx) => {
+          const isSelected = selectedOptionId === idx;
+
+          return (
+            <Box key={idx} sx={{ mb: 2 }}>
+              <FormControlLabel
+                value={idx}
+                control={<Radio disabled={disabled} />}
+                label={purpose}
+              />
+              {isSelected && (
+                <Box width="100%" sx={{ ml: 4 }}>
+                  {previewUrl ? (
+                    <Box display="flex" gap={2}>
+                      <Button
+                        variant="outlined"
+                        startIcon={<VisibilityIcon />}
+                        onClick={handleViewFile}
+                      >
+                        {t("View_File")}
+                      </Button>
+                      <Button
+                        disabled={disabled}
+                        variant="text"
+                        startIcon={<ClearIcon />}
+                        onClick={handleClear}
+                      >
+                        {t("Remove")}
+                      </Button>
+                    </Box>
+                  ) : (
+                    <>
+                      <input
+                        type="file"
+                        accept={acceptedFileTypes}
+                        ref={inputRef}
+                        style={{ display: "none" }}
+                        onChange={handleFileChange}
+                        disabled={disabledUpload || disabled}
+                      />
+                      <TextField
+                        disabled={disabled}
+                        name={docFieldName}
+                        label={`Upload document for ${purpose}`}
+                        variant="outlined"
+                        margin="normal"
+                        fullWidth
+                        value={displayName}
+                        onClick={openFileDialog}
+                        error={Boolean(touchedField && errorField)}
+                        helperText={touchedField && errorField}
+                        InputProps={{
+                          readOnly: true,
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={handleUploadClick}
+                                disabled={disabledUpload}
+                                sx={{ color: "#162F6A" }}
+                              >
+                                <CloudUploadIcon />
+                              </IconButton>
+                            </InputAdornment>
+                          ),
+                        }}
+                        sx={{
+                          cursor: "pointer",
+                          "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                        }}
+                      />
+                      {message && (
+                        <Typography variant="body2" color="error">
+                          {message}
+                        </Typography>
+                      )}
+                    </>
+                  )}
+                  {purpose === "Any other, please specify" &&
+                    otherDetailsName && (
+                      <TextField
+                        disabled={disabled}
+                        label="Please specify"
+                        name={otherDetailsName}
+                        variant="outlined"
+                        margin="normal"
+                        fullWidth
+                        value={values[otherDetailsName] || ""}
+                        onChange={(e) =>
+                          setFieldValue(otherDetailsName, e.target.value)
+                        }
+                        sx={{
+                          mt: 2,
+                          "& .MuiOutlinedInput-root": { borderRadius: "10px" },
+                        }}
+                      />
+                    )}
+                </Box>
+              )}
+            </Box>
+          );
+        })}
+      </RadioGroup>
+    </FormControl>
+  );
+};
+
+export default RadioSelectWithDocument;

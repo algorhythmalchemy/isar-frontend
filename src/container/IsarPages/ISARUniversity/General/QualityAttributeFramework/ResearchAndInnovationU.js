@@ -111,111 +111,117 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
-      setFieldValue("form9External12", [
-        res?.externalResearchGrants?.projectsCount,
-      ]);
+      if (res) {
+        setCountValue(7);
 
-      setFieldValue("form9External14", [
-        res?.externalResearchGrants?.grantsReceived,
-      ]);
+        setFieldValue("form9External12", [
+          res?.externalResearchGrants?.projectsCount,
+        ]);
 
-      setFieldValue(
-        "form9External1Doc",
-        res?.externalResearchGrants?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
-        ]
-      );
+        setFieldValue("form9External14", [
+          res?.externalResearchGrants?.grantsReceived,
+        ]);
 
-      setFieldValue(
-        "form9External2",
-        res?.researchPublications?.journalAndProceedingsCount
-      );
+        setFieldValue(
+          "form9External1Doc",
+          res?.externalResearchGrants?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue(
-        "form9External21",
-        res?.researchPublications?.bookAndChapterCount
-      );
+        setFieldValue(
+          "form9External2",
+          res?.researchPublications?.journalAndProceedingsCount
+        );
 
-      setFieldValue(
-        "form9External2Doc",
-        res?.researchPublications?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form9External21",
+          res?.researchPublications?.bookAndChapterCount
+        );
 
-      setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
+        setFieldValue(
+          "form9External2Doc",
+          res?.researchPublications?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue("form9External31", res?.researchQuality?.citationIndex);
+        setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
 
-      setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+        setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
-      setFieldValue("form9External41", res?.phdsAwarded?.recognizedGuidesCount);
+        setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
 
-      setFieldValue(
-        "form9External4Doc",
-        res?.phdsAwarded?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form9External41",
+          res?.phdsAwarded?.recognizedGuidesCount
+        );
 
-      setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
+        setFieldValue(
+          "form9External4Doc",
+          res?.phdsAwarded?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue(
-        "form9External51",
-        res?.researchFellowships?.phdScholarsCount
-      );
+        setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
 
-      setFieldValue(
-        "form9External5Doc",
-        res?.researchFellowships?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form9External51",
+          res?.researchFellowships?.phdScholarsCount
+        );
 
-      setFieldValue("form9External61", [
-        res?.intellectualProperty?.iprGranted,
-        res?.intellectualProperty?.iprPublished,
-      ]);
+        setFieldValue(
+          "form9External5Doc",
+          res?.researchFellowships?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue("form9External64", [
-        res?.intellectualProperty?.oerContributed,
-      ]);
+        setFieldValue("form9External61", [
+          res?.intellectualProperty?.iprGranted,
+          res?.intellectualProperty?.iprPublished,
+        ]);
 
-      setFieldValue(
-        "form9External6Doc",
-        res?.researchFellowships?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "9.6",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form9External64", [
+          res?.intellectualProperty?.oerContributed,
+        ]);
 
-      setFieldValue("form9External71", [
-        res?.consultancyAndTraining?.consultancy?.projectsCount,
-      ]);
+        setFieldValue(
+          "form9External6Doc",
+          res?.researchFellowships?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "9.6",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue("form9External73", [
-        res?.consultancyAndTraining?.consultancy?.revenueGenerated,
-      ]);
+        setFieldValue("form9External71", [
+          res?.consultancyAndTraining?.consultancy?.projectsCount,
+        ]);
 
-      setFieldValue("form9External75", [
-        res?.consultancyAndTraining?.training?.programsCount,
-      ]);
+        setFieldValue("form9External73", [
+          res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+        ]);
 
-      setFieldValue("form9External77", [
-        res?.consultancyAndTraining?.training?.revenueGenerated,
-      ]);
+        setFieldValue("form9External75", [
+          res?.consultancyAndTraining?.training?.programsCount,
+        ]);
 
-      setFieldValue(
-        "form9External7Doc",
-        res?.consultancyAndTraining?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
-        ]
-      );
-      setCountValue(7);
+        setFieldValue("form9External77", [
+          res?.consultancyAndTraining?.training?.revenueGenerated,
+        ]);
+
+        setFieldValue(
+          "form9External7Doc",
+          res?.consultancyAndTraining?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
+          ]
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -229,22 +235,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.1 External Research Grants</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants other than research projects not to be considered",
-                      "Sponsorship to conferences / seminars, etc. to be avoided",
-                      "The duration of the grant period should fall within the assessment period",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -388,10 +378,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.2 Research Publications</Typography>
-              <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -539,7 +525,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -583,9 +568,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.4 PhDs Awarded</Typography>
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("9.4 PhDs Awarded")}</Typography>
@@ -621,9 +603,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                {/* <Typography>
-                  9.4.2 Number of full-time teachers recognized as guides
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
@@ -737,21 +716,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.5 Research Fellowships</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
-                      "Research fellowships provided by the institution equivalent to UGC norms will be considered",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -892,10 +856,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.6 Intellectual Property</Typography>
-              <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -969,7 +929,7 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"9.6"}
                         nameFile={`form9External6Doc[${idx}].fileId`}
                         namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
                         namePurpose={`form9External6Doc[${idx}].purpose`}
@@ -1006,22 +966,6 @@ const ResearchAndInnovationU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.7 Consultancy and Training</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants received for research projects are not to be included.",
-                      "Consultancy fee from any sister institution / same Trust will not be considered.",
-                      "Corporate training is inclusive of all monetized training",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

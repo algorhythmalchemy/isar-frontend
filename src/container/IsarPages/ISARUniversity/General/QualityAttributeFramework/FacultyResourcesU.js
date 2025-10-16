@@ -82,29 +82,30 @@ const FacultyResourcesU = ({ setCountValue }) => {
 
   const fetchFacultyResources = async () => {
     try {
-      const data = await getFacultyResources(
+      const res = await getFacultyResources(
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
-      setCountValue(3);
-      if (data) {
+      if (res) {
+        setCountValue(3);
+
         // Faculty-Student Ratio
-        // setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
+        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
 
         // 2.2.1 Percentage of teachers with doctoral degrees
         // setFieldValue(
         //   "form2Faculty2",
-        //   data?.facultyQualityDoctoralDto
+        //   res?.facultyQualityDoctoralDto
         //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
         // );
         setFieldValue(
           "form2Faculty3",
-          data?.facultyQualityDoctoralDto
+          res?.facultyQualityDoctoralDto
             ?.teachersWithDoctoralOrEquivalentCount || ""
         );
         setFieldValue(
           "form2Faculty4Doc",
-          data?.facultyQualityDoctoralDto?.supportingDocuments || [
+          res?.facultyQualityDoctoralDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
           ]
         );
@@ -112,16 +113,16 @@ const FacultyResourcesU = ({ setCountValue }) => {
         // 2.2.2 Average Experience
         // setFieldValue(
         //   "form2Faculty5",
-        //   data?.facultyQualityExperienceDto?.averageExperienceYears || ""
+        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
         // );
         setFieldValue(
           "form2Faculty6",
-          data?.facultyQualityExperienceDto
+          res?.facultyQualityExperienceDto
             ?.totalFacultyTeachingExperienceYears || ""
         );
         setFieldValue(
           "form2Faculty7Doc",
-          data?.facultyQualityExperienceDto?.supportingDocuments || [
+          res?.facultyQualityExperienceDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
           ]
         );
@@ -129,16 +130,16 @@ const FacultyResourcesU = ({ setCountValue }) => {
         // 2.3.1 Teachers in development programs
         // setFieldValue(
         //   "form2Faculty8",
-        //   data?.facultyDevelopmentDto
+        //   res?.facultyDevelopmentDto
         //     ?.teachersInDevelopmentProgramsPercentage || ""
         // );
         setFieldValue(
           "form2Faculty9",
-          data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+          res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
         );
         setFieldValue(
           "form2Faculty10Doc",
-          data?.facultyDevelopmentDto?.supportingDocuments || [
+          res?.facultyDevelopmentDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
           ]
         );
@@ -146,17 +147,17 @@ const FacultyResourcesU = ({ setCountValue }) => {
         // 2.3.2 Faculty Sponsored for Training
         // setFieldValue(
         //   "form2Faculty11",
-        //   data?.facultyDevelopmentTrainingDto
+        //   res?.facultyDevelopmentTrainingDto
         //     ?.facultySponsoredForTrainingPercentage || ""
         // );
         setFieldValue(
           "form2Faculty12",
-          data?.facultyDevelopmentTrainingDto
+          res?.facultyDevelopmentTrainingDto
             ?.facultySponsoredForTrainingCount || ""
         );
         setFieldValue(
           "form2Faculty13Doc",
-          data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+          res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
           ]
         );
@@ -181,7 +182,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("2.1 Faculty-Student Ratio")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <FormControl component="fieldset">
@@ -202,24 +202,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">2.2 Faculty Quality</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
-                      "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included/considered",
-                      "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
-                      "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
@@ -331,7 +313,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -343,7 +324,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
@@ -440,7 +420,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -452,7 +431,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
@@ -481,21 +459,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">2.3 Faculty Development</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
-                      "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -601,7 +564,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -613,7 +575,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
@@ -710,7 +671,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -722,7 +682,6 @@ const FacultyResourcesU = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton

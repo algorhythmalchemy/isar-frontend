@@ -118,100 +118,102 @@ const LearningAndTeachingU = ({ setCountValue }) => {
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
+      if (res) {
+        setCountValue(7);
 
-      setFieldValue(
-        "form5OtherStrategyDetails",
-        res?.pedagogicalApproaches?.otherStrategyDetails
-      );
-      setFieldValue(
-        "form5Strategy",
-        res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5EffectiveUses",
-        res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5IndustryAcademiaLinkage",
-        res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AssessmentComponents",
-        res?.assessmentComponents?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AssessmentOtherDetails",
-        res?.assessmentComponents?.otherComponentDetails
-      );
-      setFieldValue(
-        "form5LearningDiversitySupport",
-        res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AcademicGrievanceRedressal",
-        res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue("form5TeachingDays", [
-        res?.academicCalendarAdherence?.teachingDays != null
-          ? res.academicCalendarAdherence.teachingDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue(
+          "form5OtherStrategyDetails",
+          res?.pedagogicalApproaches?.otherStrategyDetails
+        );
+        setFieldValue(
+          "form5Strategy",
+          res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5EffectiveUses",
+          res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5IndustryAcademiaLinkage",
+          res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentComponents",
+          res?.assessmentComponents?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentOtherDetails",
+          res?.assessmentComponents?.otherComponentDetails
+        );
+        setFieldValue(
+          "form5LearningDiversitySupport",
+          res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AcademicGrievanceRedressal",
+          res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue("form5TeachingDays", [
+          res?.academicCalendarAdherence?.teachingDays != null
+            ? res.academicCalendarAdherence.teachingDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue("form5ExamToResultDays", [
-        res?.academicCalendarAdherence?.examToResultDays != null
-          ? res.academicCalendarAdherence.examToResultDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue("form5ExamToResultDays", [
+          res?.academicCalendarAdherence?.examToResultDays != null
+            ? res.academicCalendarAdherence.examToResultDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue("form5ResultToDegreeDays", [
-        res?.academicCalendarAdherence?.resultToDegreeDays != null
-          ? res.academicCalendarAdherence.resultToDegreeDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue("form5ResultToDegreeDays", [
+          res?.academicCalendarAdherence?.resultToDegreeDays != null
+            ? res.academicCalendarAdherence.resultToDegreeDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      // setFieldValue(
-      //   "form5Learning7",
-      //   res?.academicCalendarAdherence?.averageTeachingDays
-      // );
-      // setFieldValue(
-      //   "form5Learning72",
-      //   res?.academicCalendarAdherence?.examToResultAvg
-      // );
-      // setFieldValue(
-      //   "form5Learning74",
-      //   res?.academicCalendarAdherence?.resultToDegreeAvg
-      // );
+        // setFieldValue(
+        //   "form5Learning7",
+        //   res?.academicCalendarAdherence?.averageTeachingDays
+        // );
+        // setFieldValue(
+        //   "form5Learning72",
+        //   res?.academicCalendarAdherence?.examToResultAvg
+        // );
+        // setFieldValue(
+        //   "form5Learning74",
+        //   res?.academicCalendarAdherence?.resultToDegreeAvg
+        // );
 
-      setFieldValue(
-        "form5Learning7Doc",
-        res?.academicCalendarAdherence?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "5.7",
-            previewUrl: "",
-          },
-        ]
-      );
-      setCountValue(7);
+        setFieldValue(
+          "form5Learning7Doc",
+          res?.academicCalendarAdherence?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "5.7",
+              previewUrl: "",
+            },
+          ]
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -230,7 +232,6 @@ const LearningAndTeachingU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.1 Pedagogical Approaches")}
               </Typography>
-              {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -238,6 +239,7 @@ const LearningAndTeachingU = ({ setCountValue }) => {
                   {t("Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.1"
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
@@ -288,6 +290,7 @@ const LearningAndTeachingU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.2"
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
@@ -325,6 +328,7 @@ const LearningAndTeachingU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.3"
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
@@ -352,7 +356,6 @@ const LearningAndTeachingU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.4 Assessment Components")}
               </Typography>
-              {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -362,6 +365,7 @@ const LearningAndTeachingU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.4"
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
@@ -391,7 +395,6 @@ const LearningAndTeachingU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("5.5 Catering to Learning Diversity")}
               </Typography>
-              {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -399,6 +402,7 @@ const LearningAndTeachingU = ({ setCountValue }) => {
                   {t("Support for Differential Learning includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.5"
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
@@ -435,6 +439,7 @@ const LearningAndTeachingU = ({ setCountValue }) => {
                   {t("Academic-related grievance redressal includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.6"
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
@@ -457,12 +462,6 @@ const LearningAndTeachingU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                5.7 Adherence to Academic Calendar
-              </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

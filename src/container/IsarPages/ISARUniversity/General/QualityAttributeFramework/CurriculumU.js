@@ -21,6 +21,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -112,24 +113,24 @@ const CurriculumU = ({ setCountValue }) => {
 
   const fetchCurriculum = async () => {
     try {
-      const data = await getCurriculum(InstId, API_VARIANT_TYPE?.UNIVERSITY);
-      setCountValue(8);
+      const res = await getCurriculum(InstId, API_VARIANT_TYPE?.UNIVERSITY);
+      if (res) {
+        setCountValue(8);
 
-      if (data) {
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
-          data?.outcomeBasedCurriculum?.isObeAligned
+          res?.outcomeBasedCurriculum?.isObeAligned.toString()
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          data?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments[0]
         );
 
         // 1.2 Stakeholder Participation
         setFieldValue(
           "form1Curriculum2",
-          data?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
+          res?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
             optionId: item?.optionId,
             documents: item,
           }))
@@ -138,8 +139,8 @@ const CurriculumU = ({ setCountValue }) => {
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          data.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
-            (item, index) => ({
+          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+            (item) => ({
               optionId: item?.optionId,
               documents: item,
             })
@@ -149,48 +150,67 @@ const CurriculumU = ({ setCountValue }) => {
         // 1.4 Practical and Industry Focus
         // setFieldValue(
         //   "form1Curriculum41",
-        //   data.practicalAndIndustryFocus?.skillBasedPercentage || 0
+        //   res.practicalAndIndustryFocus?.skillBasedPercentage || 0
         // );
         // setFieldValue(
         //   "form1Curriculum43",
-        //   data.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+        //   res.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
         // );
 
         setFieldValue(
           "form1Curriculum42",
-          data.practicalAndIndustryFocus?.skillBasedCoursesCount
+          res.practicalAndIndustryFocus?.skillBasedCoursesCount
         );
         setFieldValue(
           "form1Curriculum44",
-          data.practicalAndIndustryFocus?.programsWithProjectsCount
+          res.practicalAndIndustryFocus?.programsWithProjectsCount
         );
         setFieldValue(
           "form1Curriculum45",
-          data.practicalAndIndustryFocus?.totalProgramsCount
+          res.practicalAndIndustryFocus?.totalProgramsCount
         );
         setFieldValue(
           "form1Curriculum4Doc",
-          data.practicalAndIndustryFocus?.supportingDocuments || [
+          res.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
           ]
         );
 
         // 1.5 Skill Orientation
-        setFieldValue(
-          "form1Curriculum5",
-          data.skillOrientation?.frameworkDocuments[0]?.documents.map(
-            (item, index) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })
-          )
-        );
+        const skillOrientationData =
+          res.skillOrientation?.frameworkDocuments?.[0];
+        if (skillOrientationData) {
+          const optionId = skillOrientationData.optionId?.[0]; // Extract from array
+          const document = skillOrientationData.documents?.[0]; // Extract from array
+
+          setFieldValue("form1Curriculum5", {
+            optionId: optionId ? parseInt(optionId) : null,
+            documents: document || {
+              purpose: "",
+              fileId: "",
+              optionId: "",
+              questionId: "1.5",
+              previewUrl: "",
+            },
+          });
+        } else {
+          setFieldValue("form1Curriculum5", {
+            optionId: null,
+            documents: {
+              purpose: "",
+              fileId: "",
+              optionId: "",
+              questionId: "1.5",
+              previewUrl: "",
+            },
+          });
+        }
 
         // 1.6 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          data.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
-            (item, index) => ({
+          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+            (item) => ({
               optionId: item?.optionId,
               documents: item,
             })
@@ -200,15 +220,15 @@ const CurriculumU = ({ setCountValue }) => {
         // 1.7 Online and Blended Learning
         setFieldValue(
           "form1Curriculum71",
-          data?.onlineAndBlendedLearning?.onlineCoursesCount
+          res?.onlineAndBlendedLearning?.onlineCoursesCount
         );
         // setFieldValue(
         //   "form1Curriculum7",
-        //   data?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
+        //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
         // );
         setFieldValue(
           "form1Curriculum7Doc",
-          data?.onlineAndBlendedLearning?.supportingDocuments || [
+          res?.onlineAndBlendedLearning?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
           ]
         );
@@ -216,15 +236,15 @@ const CurriculumU = ({ setCountValue }) => {
         // 1.8 Curriculum Revision
         // setFieldValue(
         //   "form1Curriculum8",
-        //   data?.curriculumRevision?.revisedCoursesPercentage
+        //   res?.curriculumRevision?.revisedCoursesPercentage
         // );
         setFieldValue(
           "form1Curriculum81",
-          data?.curriculumRevision?.revisedCoursesCount
+          res?.curriculumRevision?.revisedCoursesCount
         );
         setFieldValue(
           "form1Curriculum84",
-          data?.curriculumRevision?.supportingDocuments || [
+          res?.curriculumRevision?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
           ]
         );
@@ -270,7 +290,7 @@ const CurriculumU = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -325,7 +345,6 @@ const CurriculumU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  {/* Pass only the string name (not value) */}
                   <MultiSelectCheckboxField
                     QuestionId={"1.2"}
                     name="form1Curriculum2"
@@ -361,7 +380,6 @@ const CurriculumU = ({ setCountValue }) => {
             <Typography sx={{ mb: 1 }}>
               {t("Curriculum flexibility is reflected through the following:")}
             </Typography>
-
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
                 QuestionId={"1.3"}
@@ -408,10 +426,6 @@ const CurriculumU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  1.4.1.1 Number of courses with emphasis on skill-based
-                  training, and/or field work during the last three years
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
@@ -434,11 +448,6 @@ const CurriculumU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  1.4.2 Percentage of programmes with projects / internships,
-                  (semester-long, summer, winter, etc.) credited into the
-                  curriculum during the latest completed academic year
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {t(
@@ -591,10 +600,9 @@ const CurriculumU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
+                  <RadioSelectWithDocument
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
-                    value={form1Curriculum5.value}
                     options={[
                       t("NSQF only"),
                       t("NHEQF only"),
@@ -664,12 +672,6 @@ const CurriculumU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                1.7 Online and Blended Learning
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -803,21 +805,6 @@ const CurriculumU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.8 Curriculum Revision</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) will be asked",
-                      "Renaming/minor changes in the course content not to be claimed",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

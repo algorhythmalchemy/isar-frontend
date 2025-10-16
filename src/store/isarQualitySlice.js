@@ -28,7 +28,16 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum5: [],
+    form1Curriculum5: {
+      optionId: null,
+      documents: {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.5",
+        previewUrl: "",
+      },
+    },
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
@@ -120,7 +129,7 @@ const initialState = {
     form3Infrastructure2Year2: "",
     form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
-    // form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
+    form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure2Doc: [
       {
         purpose: "",
@@ -261,7 +270,14 @@ const initialState = {
     // form6OtherCommunityOptions: [],
     // form6OtherCommunityFile: [],
     form6Field11: [],
-    form6Field12: [],
+    form6Field12: "",
+    form6Field12Doc: {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
 
     // Form 7 - Governance & Administration
     form7Field1: [],

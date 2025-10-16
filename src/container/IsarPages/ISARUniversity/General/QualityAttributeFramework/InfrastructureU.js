@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
@@ -24,7 +23,6 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-import YearField from "@/components/InputFields/YearField";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
@@ -47,7 +45,12 @@ const table1 = [
 
 const table2 = [
   { id: 11, label: "Language lab", maxDigits: 2 },
-  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  {
+    id: 12,
+    label: "Auditoriums",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
   { id: 13, label: "Gymnasium", maxDigits: 1 },
   {
     id: 14,
@@ -86,7 +89,6 @@ const table2 = [
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
-  // { id: 20, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
 const InfrastructureU = ({ setCountValue }) => {
@@ -110,14 +112,8 @@ const InfrastructureU = ({ setCountValue }) => {
   const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
     "form3Infrastructure2"
   );
-  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
-    "form3Infrastructure2Year1"
-  );
-  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
-    "form3Infrastructure2Year2"
-  );
-  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
-    "form3Infrastructure2Year3"
+  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
+    "form3Infrastructure22"
   );
   const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
     "form3Infrastructure21"
@@ -186,132 +182,137 @@ const InfrastructureU = ({ setCountValue }) => {
     try {
       const res = await getInfrastructure(InstId, API_VARIANT_TYPE?.UNIVERSITY);
 
-      const essentials = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "ESSENTIAL")
-        .map((item, idx) => {
-          // now `idx` is the index *within* the filtered list
-          if (idx == 3 || idx == 4) {
+      if (res) {
+        setCountValue(6);
+
+        const essentials = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "ESSENTIAL")
+          .map((item, idx) => {
+            // now `idx` is the index *within* the filtered list
+            if (idx == 3 || idx == 4) {
+              return {
+                number: item.details?.capacity,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else if (idx == 8) {
+              return {
+                number: item.booleanValue?.isAvailable.toString(),
+                details: item.booleanValue?.details,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else {
+              return {
+                number: item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            }
+          });
+
+        const auxiliaries = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "AUXILIARY")
+          .map((item, idx) => {
+            // you can consolidate the multiple `index === ...` checks here too
+            const useCapacity = idx >= 3 && idx <= 8;
             return {
-              number: item.details?.capacity,
+              number: useCapacity ? item.details?.capacity : item.details?.text,
               details: item.details?.facilitiesDescription,
               supportingDocuments: item.supportingDocuments[0],
             };
-          } else if (idx == 8) {
-            return {
-              number: item.booleanValue?.isAvailable.toString(),
-              details: item.booleanValue?.details,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          } else {
-            return {
-              number: item.details?.text,
-              details: item.details?.facilitiesDescription,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          }
-        });
+          });
 
-      const auxiliaries = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "AUXILIARY")
-        .map((item, idx) => {
-          // you can consolidate the multiple `index === ...` checks here too
-          const useCapacity = idx >= 3 && idx <= 8;
-          return {
-            number: useCapacity ? item.details?.capacity : item.details?.text,
-            details: item.details?.facilitiesDescription,
-            supportingDocuments: item.supportingDocuments[0],
-          };
-        });
+        setFieldValue("form3Infrastructure1", essentials);
+        setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-      setFieldValue("form3Infrastructure1", essentials);
-      setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
-
-      // setFieldValue(
-      //   "form3Infrastructure2",
-      //   res?.learningResources?.percentageOfExpenditure
-      // );
-
-      setFieldValue(
-        "form3Infrastructure2Year1",
-        res?.learningResources?.expenditureOnBooks?.year1
-      );
-      setFieldValue(
-        "form3Infrastructure2Year2",
-        res?.learningResources?.expenditureOnBooks?.year2
-      );
-      setFieldValue(
-        "form3Infrastructure2Year3",
-        res?.learningResources?.expenditureOnBooks?.year3
-      );
-      setFieldValue("form3Infrastructure21", [
-        res?.learningResources?.totalExpenditureExcludingSalary,
-      ]);
-      setFieldValue(
-        "form3Infrastructure2Doc",
-        res?.learningResources?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.2",
-            previewUrl: "",
+        setFieldValue("form3Infrastructure22", [
+          res?.learningResources?.expenditureOnBooks ?? {
+            year1: "",
+            year2: "",
+            year3: "",
           },
-        ]
-      );
-      setFieldValue(
-        "form3Infrastructure3",
-        res?.researchResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructure3Other",
-        res?.researchResources?.otherResourceDetails
-      );
-
-      // setFieldValue(
-      //   "form3Infrastructure41",
-      //   res?.itInfrastructure?.studentComputerRatio
-      // );
-
-      setFieldValue(
-        "form3Infrastructure4",
-        res?.itInfrastructure?.totalBandwidthMbps
-      );
-      setFieldValue(
-        "form3Infrastructure42",
-        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
-      );
-      setFieldValue(
-        "form3Infrastructure4Doc",
-        res?.itInfrastructure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.4",
-            previewUrl: "",
+        ]);
+        setFieldValue("form3Infrastructure21", [
+          res?.learningResources?.totalExpenditureExcludingSalary ?? {
+            year1: "",
+            year2: "",
+            year3: "",
           },
-        ]
-      );
-      setFieldValue(
-        "form3Infrastructure5",
-        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructures6",
-        res?.innovationResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructures6Other",
-        res?.innovationResources?.otherResourcesdetails
-      );
-      setCountValue(6);
+        ]);
+
+        // setFieldValue(
+        //   "form3Infrastructure2",
+        //   res?.learningResources?.percentageOfExpenditure
+        // );
+
+        setFieldValue(
+          "form3Infrastructure2Doc",
+          res?.learningResources?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.2",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form3Infrastructure3",
+          res?.researchResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructure3Other",
+          res?.researchResources?.otherResourceDetails
+        );
+
+        // setFieldValue(
+        //   "form3Infrastructure41",
+        //   res?.itInfrastructure?.studentComputerRatio
+        // );
+
+        setFieldValue(
+          "form3Infrastructure4",
+          res?.itInfrastructure?.totalBandwidthMbps
+        );
+        setFieldValue(
+          "form3Infrastructure42",
+          res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+        );
+        setFieldValue(
+          "form3Infrastructure4Doc",
+          res?.itInfrastructure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.4",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form3Infrastructure5",
+          res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form3Infrastructures6",
+          res?.innovationResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructures6Other",
+          res?.innovationResources?.otherResourcesdetails
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -326,82 +327,56 @@ const InfrastructureU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
             </Box>
+
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
+            {/* Essential Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
+              {t("Essential Facilities")}
+            </Typography>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
 
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
+            {/* Auxiliary Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -416,62 +391,54 @@ const InfrastructureU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
-            <Typography sx={{ mt: 1 }}>
-              {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
-            </Typography>
-            <AutoFieldText
-              name={form3Infrastructure2.name}
-              value={form3Infrastructure2.value}
-            />
-
-            <Typography sx={{ mt: 2 }}>
-              {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
-            </Typography>
-            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
-              <YearField
-                name={form3Infrastructure2Year1.name}
-                value={form3Infrastructure2Year1.value}
-                label={t("Year 1")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-              <YearField
-                name={form3Infrastructure2Year2.name}
-                value={form3Infrastructure2Year2.value}
-                label={t("Year 2")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-              <YearField
-                name={form3Infrastructure2Year3.name}
-                value={form3Infrastructure2Year3.value}
-                label={t("Year 3")}
-                InputMode="decimal"
-                Pattern="[0-9]*[.,]?[0-9]*"
-              />
-            </Box>
-
-            <Typography>
-              {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
-            </Typography>
-            <FinancialYearField
-              name={form3Infrastructure21.name}
-              value={form3Infrastructure21.value}
-              option={[
-                "Total revenue expenditure excluding salary (INR in Lakhs)",
-              ]}
-              label={t("Financial Year")}
-              InputMode="decimal"
-              Pattern="[0-9]*[.,]?[0-9]*"
-            />
 
             <Grid container>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                  )}
+                </Typography>
+                <AutoFieldText
+                  name={form3Infrastructure2.name}
+                  value={form3Infrastructure2.value}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 2 }}>
+                  {t(
+                    "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                  )}
+                </Typography>
+                <FinancialYearField
+                  name={form3Infrastructure22.name}
+                  value={form3Infrastructure22.value}
+                  option={[
+                    "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
+                  ]}
+                  label={t("Financial Year")}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography>
+                  {t(
+                    "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                  )}
+                </Typography>
+                <FinancialYearField
+                  name={form3Infrastructure21.name}
+                  value={form3Infrastructure21.value}
+                  option={[
+                    "Total revenue expenditure excluding salary (INR in Lakhs)",
+                  ]}
+                  label={t("Financial Year")}
+                  InputMode="decimal"
+                  Pattern="[0-9]*[.,]?[0-9]*"
+                />
+              </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -801,6 +768,7 @@ const InfrastructureU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
             <MultiSelectCheckboxField
+              QuestionId="3.6"
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
               options={[

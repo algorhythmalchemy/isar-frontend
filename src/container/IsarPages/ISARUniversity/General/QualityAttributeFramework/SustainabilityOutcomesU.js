@@ -81,63 +81,64 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
+      if (res) {
+        setCountValue(4);
 
-      // setFieldValue("form10Field1",res?.)
+        // setFieldValue("form10Field1",res?.)
 
-      setFieldValue("form10Field3", [
-        res?.communityActivities?.nssNccActivities?.activitiesConducted,
-      ]);
-      setFieldValue("form10Field5", [
-        res?.communityActivities?.nssNccActivities?.studentsParticipated,
-      ]);
+        setFieldValue("form10Field3", [
+          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        ]);
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
 
-      setFieldValue("form10Field7", [
-        res?.communityActivities?.collaborationActivities
-          ?.totalCommunityActivities,
-      ]);
-      setFieldValue("form10Field9", [
-        res?.communityActivities?.collaborationActivities
-          ?.collaborationActivitiesConducted,
-      ]);
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
+        ]);
 
-      setFieldValue(
-        "form10Field10Doc",
-        res?.communityActivities?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form10Field10Doc",
+          res?.communityActivities?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue(
-        "form10Field11",
+        setFieldValue(
+          "form10Field11",
 
-        res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form10Field12",
-        res?.netZeroProgression?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
+        setFieldValue(
+          "form10Field12",
+          res?.netZeroProgression?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-      setFieldValue(
-        "form10OtherMeasureDetails",
-        res?.netZeroProgression?.otherMeasureDetails
-      );
+        setFieldValue(
+          "form10OtherMeasureDetails",
+          res?.netZeroProgression?.otherMeasureDetails
+        );
 
-      setFieldValue(
-        "form10Field13",
-        res?.greenAudits?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-
-      setCountValue(7);
+        setFieldValue(
+          "form10Field13",
+          res?.greenAudits?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -151,22 +152,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">10.1 Community Activities</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -219,7 +204,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
 
-              {/* fiscal-year picker for field3 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field3.name}
@@ -240,7 +224,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
 
-              {/* fiscal-year picker for field5 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field5.name}
@@ -266,7 +249,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
 
-              {/* fiscal-year picker for field7 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field7.name}
@@ -287,7 +269,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
 
-              {/* fiscal-year picker for field9 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field9.name}
@@ -300,7 +281,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
               </Grid>
 
               {/* Supporting Docs */}
-
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -393,7 +373,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("10.2 Water Conservation and Waste Management")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -419,8 +398,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
-
-              {/* reuse supporting-docs block with form10Field10Doc if needed */}
             </Grid>
           </CardContent>
         </Card>
@@ -489,7 +466,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("10.4 Green Audits and Initiatives")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>

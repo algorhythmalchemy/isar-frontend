@@ -69,112 +69,113 @@ const StudentOutcomesU = ({ setCountValue }) => {
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
+      if (res) {
+        setCountValue(4);
 
-      // setFieldValue(
-      //   "form8Student1",
-      //   res?.studentEnrollment?.studentsEnrollmentPercentage
-      // );
-      // setFieldValue(
-      //   "form8Student2",
-      //   res?.graduateProgression?.graduateProgressionPercentage
-      // );
+        // setFieldValue(
+        //   "form8Student1",
+        //   res?.studentEnrollment?.studentsEnrollmentPercentage
+        // );
+        // setFieldValue(
+        //   "form8Student2",
+        //   res?.graduateProgression?.graduateProgressionPercentage
+        // );
 
-      setFieldValue(
-        "form8Student12",
+        setFieldValue(
+          "form8Student12",
+          res?.studentEnrollment?.studentsAdmitted != null
+            ? [res?.studentEnrollment?.studentsAdmitted]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
 
-        res?.studentEnrollment?.studentsAdmitted != null
-          ? [res?.studentEnrollment?.studentsAdmitted]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
+        setFieldValue(
+          "form8Student13",
+          res?.studentEnrollment?.sanctionedSeats != null
+            ? [res?.studentEnrollment?.sanctionedSeats]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
 
-      setFieldValue(
-        "form8Student13",
-        res?.studentEnrollment?.sanctionedSeats != null
-          ? [res?.studentEnrollment?.sanctionedSeats]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
+        setFieldValue(
+          "form8Student1Doc",
+          res?.studentEnrollment?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue(
-        "form8Student1Doc",
-        res?.studentEnrollment?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form8Student21",
+          res?.graduateProgression?.progressionData != null
+            ? [
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
+            : [
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
+        );
 
-      setFieldValue(
-        "form8Student21",
-        res?.graduateProgression?.progressionData != null
-          ? [
-              res?.graduateProgression?.progressionData?.year1,
-              res?.graduateProgression?.progressionData?.year2,
-              res?.graduateProgression?.progressionData?.year3,
-            ]
-          : [
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-              { higherEducation: "", placed: "", entrepreneur: "" },
-            ]
-      );
+        setFieldValue(
+          "form8Student23",
+          res?.graduateProgression?.studentsGraduated != null
+            ? [res?.graduateProgression?.studentsGraduated]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
 
-      setFieldValue(
-        "form8Student23",
-        res?.graduateProgression?.studentsGraduated != null
-          ? [res?.graduateProgression?.studentsGraduated]
-          : [{ year1: "", year2: "", year3: "" }]
-      );
+        setFieldValue(
+          "form8Student2Doc",
+          res?.graduateProgression?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.2",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form8Student2Doc",
-        res?.graduateProgression?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "8.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue(
+          "form8Student3",
+          res?.awardsAndRecognitions?.academicAwardsCount
+        );
 
-      setFieldValue(
-        "form8Student3",
-        res?.awardsAndRecognitions?.academicAwardsCount
-      );
+        setFieldValue(
+          "form8Student31",
+          res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+        );
 
-      setFieldValue(
-        "form8Student31",
-        res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
-      );
+        setFieldValue(
+          "form8Student3Doc",
+          res?.awardsAndRecognitions?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.3",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form8Student3Doc",
-        res?.awardsAndRecognitions?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "8.3",
-            previewUrl: "",
-          },
-        ]
-      );
-
-      setFieldValue(
-        "form8Student4Doc",
-        res?.learningExperienceSurvey?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "8.4",
-            previewUrl: "",
-          },
-          // {
-          //   purpose: "",
-          //   fileId: "",
-          //   questionId: "8.5",
-          //   previewUrl: "",
-          // },
-        ]
-      );
-      setCountValue(10);
+        setFieldValue(
+          "form8Student4Doc",
+          res?.learningExperienceSurvey?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.4",
+              previewUrl: "",
+            },
+            // {
+            //   purpose: "",
+            //   fileId: "",
+            //   questionId: "8.5",
+            //   previewUrl: "",
+            // },
+          ]
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -203,7 +204,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 }
               />
             </Box>
-            {/* % admitted */}
             <Typography sx={{ mb: 1 }}>
               {t(
                 "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
@@ -215,7 +215,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 value={form8Student1.value}
               />
             </FormControl>
-            {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
@@ -231,7 +230,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 label="Academic Year"
               />
             </Box>
-            {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
@@ -309,10 +307,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.2 Graduate Progression</Typography>
-              <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -327,7 +321,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
-            {/* % progressing */}
             <Typography sx={{ mb: 1 }}>
               {t(
                 "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
@@ -339,7 +332,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 value={form8Student2.value}
               />
             </FormControl>
-            {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
@@ -358,7 +350,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 label="Academic Year"
               />
             </Box>
-            {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
@@ -402,7 +393,7 @@ const StudentOutcomesU = ({ setCountValue }) => {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"1.8"}
+                    QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student2Doc[${idx}].purpose`}
@@ -494,7 +485,7 @@ const StudentOutcomesU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.3"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student3Doc[${idx}].purpose`}
@@ -525,15 +516,9 @@ const StudentOutcomesU = ({ setCountValue }) => {
         </Card>
       </Grid>
 
-      {/* Final “Database” section */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                8.4 Learning Experience (Student and Alumni Feedback survey)
-              </Typography>
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -561,7 +546,6 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
 
                   {form8Student4Doc.value.map((item, idx) => (
@@ -575,7 +559,7 @@ const StudentOutcomesU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.4"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student4Doc[${idx}].purpose`}

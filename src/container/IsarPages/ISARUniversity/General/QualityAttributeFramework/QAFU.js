@@ -137,7 +137,7 @@ const QAFU = () => {
         {
           key: "extended",
           title: t("6. Extended Curricular Engagements"),
-          questions: 7,
+          questions: 6,
           form: ExtendedCurricularU,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
@@ -145,7 +145,7 @@ const QAFU = () => {
         {
           key: "governance",
           title: t("7. Governance & Administration"),
-          questions: 7,
+          questions: 10,
           form: GovernanceAndAdministrationU,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
@@ -158,7 +158,7 @@ const QAFU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 10,
+          questions: 4,
           form: StudentOutcomesU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -174,7 +174,7 @@ const QAFU = () => {
         {
           key: "sustainability",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
-          questions: 7,
+          questions: 4,
           form: SustainabilityOutcomesU,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
@@ -605,8 +605,10 @@ const QAFU = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          obeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments:
+            stepValues?.form1Curriculum1 === "true"
+              ? [stepValues?.form1Curriculum1Doc]
+              : null,
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -639,12 +641,8 @@ const QAFU = () => {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
+              optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+              documents: [stepValues?.form1Curriculum5?.documents],
             },
           ],
         },
@@ -796,11 +794,7 @@ const QAFU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
@@ -894,12 +888,12 @@ const QAFU = () => {
         },
         learningManagementSystem: {
           id: "5.2",
-          effectiveUses: [
-            {
-              optionId: "string",
-              details: "string",
-            },
-          ],
+          // effectiveUses: [
+          //   {
+          //     optionId: "string",
+          //     details: "string",
+          //   },
+          // ],
           supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
@@ -1024,12 +1018,11 @@ const QAFU = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };
@@ -1110,14 +1103,6 @@ const QAFU = () => {
             (item) => item?.documents
           ),
         },
-        collaborations: {
-          id: "7.9",
-          collaborationItems: stepValues?.form7Field11,
-        },
-        facultyRetention: {
-          id: "7.10",
-          retentionPercentage: stepValues?.form7Field12,
-        },
         egovernance: {
           id: "7.8",
           selectedEgovIds: stepValues?.form7Field10.map(
@@ -1127,6 +1112,14 @@ const QAFU = () => {
           supportingDocuments: stepValues?.form7Field10.map(
             (item) => item?.documents
           ),
+        },
+        collaborations: {
+          id: "7.9",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        facultyRetention: {
+          id: "7.10",
+          retentionPercentage: stepValues?.form7Field12,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);

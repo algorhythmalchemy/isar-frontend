@@ -96,80 +96,83 @@ const FinancialResourcesU = ({ setCountValue }) => {
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
-      setFieldValue("form4Financial12", [
-        res?.capitalData?.capitalIncome?.data,
-      ]);
+      if (res) {
+        setCountValue(3);
 
-      setFieldValue(
-        "form4Financial12Doc",
-        res?.capitalData?.capitalIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.1",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial12", [
+          res?.capitalData?.capitalIncome?.data,
+        ]);
 
-      setFieldValue("form4Financial14", [
-        res?.capitalData?.capitalExpenditure?.data,
-      ]);
+        setFieldValue(
+          "form4Financial12Doc",
+          res?.capitalData?.capitalIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial14Doc",
-        res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial14", [
+          res?.capitalData?.capitalExpenditure?.data,
+        ]);
 
-      setFieldValue("form4Financial22", [
-        res?.revenueData?.revenueIncome?.data,
-      ]);
+        setFieldValue(
+          "form4Financial14Doc",
+          res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.2",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial21Doc",
-        res?.revenueData?.revenueIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.2.1",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial22", [
+          res?.revenueData?.revenueIncome?.data,
+        ]);
 
-      setFieldValue("form4Financial24", [
-        res?.revenueData?.revenueExpenditure?.data,
-      ]);
+        setFieldValue(
+          "form4Financial21Doc",
+          res?.revenueData?.revenueIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial22Doc",
-        res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.2.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial24", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
 
-      setFieldValue(
-        "form4Financial3",
-        res?.financialSustainabilityControls?.supportingDocuments.map(
-          (item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          })
-        ) || []
-      );
-      setCountValue(3);
+        setFieldValue(
+          "form4Financial22Doc",
+          res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form4Financial3",
+          res?.financialSustainabilityControls?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          ) || []
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -429,7 +432,6 @@ const FinancialResourcesU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -670,7 +672,6 @@ const FinancialResourcesU = ({ setCountValue }) => {
               <Typography variant="h6">
                 {t("4.3 Financial Sustainability and Controls")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -681,6 +682,7 @@ const FinancialResourcesU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="4.3"
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
@@ -690,7 +692,6 @@ const FinancialResourcesU = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
-              {/* you can reuse the supporting‐doc block if 4.3 needs docs, mapping form4Financial3Doc */}
             </Grid>
           </CardContent>
         </Card>
