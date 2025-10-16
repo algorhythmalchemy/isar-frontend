@@ -19,13 +19,15 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-
-import { getFacultyResources } from "../ISARTecAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FacultyResourcesTEC = ({ setCountValue }) => {
+import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const FacultyResourcesTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -112,7 +114,7 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
@@ -843,4 +845,4 @@ const FacultyResourcesTEC = ({ setCountValue }) => {
   );
 };
 
-export default FacultyResourcesTEC;
+export default FacultyResourcesTEAFC;

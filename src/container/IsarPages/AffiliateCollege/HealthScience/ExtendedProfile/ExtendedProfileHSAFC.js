@@ -213,7 +213,7 @@ const ExtendedProfileHSAFC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPHFC);
+          formik.setValues(initalValuesEPHSAFC);
         }
       })
       .catch((err) => {

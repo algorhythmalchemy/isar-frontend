@@ -19,13 +19,15 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getCurriculum } from "../ISARTecAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const CurriculamTEC = ({ setCountValue }) => {
+import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const CurriculumTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -73,7 +75,7 @@ const CurriculamTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId)
+    getCurriculum(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
@@ -367,4 +369,4 @@ const CurriculamTEC = ({ setCountValue }) => {
   );
 };
 
-export default CurriculamTEC;
+export default CurriculumTEAFC;

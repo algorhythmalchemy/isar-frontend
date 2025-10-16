@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import StudentDetailsTEAFC from "@/container/IsarPages/AffiliateCollege/TeacherEducation/StudentDetails/StudentDetailsTEAFC";
+
 export default function StudentDetailsTeacherEducationAffiliateCollege() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function StudentDetailsTeacherEducationAffiliateCollege() {
           content="Student Details for Satisfaction Survey | Teacher Education Affiliate College | NAAC"
         />
       </Head>
-      <p>
-        Student Details for Satisfaction Survey | Teacher Education Affiliate
-        College | NAAC
-      </p>
+      <StudentDetailsTEAFC />
     </Box>
   );
 }

@@ -16,28 +16,29 @@ import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import {
-  initalValuesEPTEC,
+  initalValuesEPTEAFC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPTEC,
-} from "./dataTEC";
+  validationSchemaEPTEAFC,
+} from "./dataTEAFC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
-} from "../ISARTecAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const ExtendedProfileAFC = () => {
+const ExtendedProfileTEAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -45,8 +46,8 @@ const ExtendedProfileAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPTEC,
-    validationSchema: validationSchemaEPTEC,
+    initialValues: initalValuesEPTEAFC,
+    validationSchema: validationSchemaEPTEAFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -103,7 +104,7 @@ const ExtendedProfileAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId)
+    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -114,7 +115,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_TE_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -139,7 +140,7 @@ const ExtendedProfileAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -212,7 +213,7 @@ const ExtendedProfileAFC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPHFC);
+          formik.setValues(initalValuesEPTEAFC);
         }
       })
       .catch((err) => {
@@ -222,7 +223,7 @@ const ExtendedProfileAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_TE_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [
@@ -234,11 +235,11 @@ const ExtendedProfileAFC = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
-          "The actual online format seeks only data in specified manner which will be processed digitally."
+          "The actual online format seeks only data in a specified manner which will be processed digitally."
         )}
       </Typography>
     </>,
@@ -250,7 +251,7 @@ const ExtendedProfileAFC = () => {
       <Box p={2}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
-          noteTitle={t("Important Notes")}
+          noteTitle={t("Essential Note")}
           noteItems={noteItems}
         />
         <form onSubmit={formik.handleSubmit}>
@@ -464,4 +465,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileTEAFC;

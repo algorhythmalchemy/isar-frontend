@@ -52,7 +52,7 @@ export const API_VARIANT_TYPE = {
   AFFILIATE: "affiliated-college",
   HS_COLLEGE: "health-science-affiliated-college",
   LE_COLLEGE: "legal-education-affiliated-college",
-  TE_COLLEGE: "teachere-ducation-affiliated-college",
+  TE_COLLEGE: "teacher-education-affiliated-college",
   TEI_COLLEGE: "teaching-intensive-affiliated-college",
   CE_COLLEGE: "community-engagement-affiliated-college",
   RAR_COLLEGE: "ruralandremote-affiliated-college",

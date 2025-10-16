@@ -19,13 +19,15 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-
-import { getResearchInnovationOutcomes } from "../ISARTecAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function ResearchAndInnovationTEC({ setCountValue }) {
+import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const ResearchAndInnovationTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -69,7 +71,7 @@ function ResearchAndInnovationTEC({ setCountValue }) {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId)
+    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(2);
@@ -411,6 +413,6 @@ function ResearchAndInnovationTEC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default ResearchAndInnovationTEC;
+export default ResearchAndInnovationTEAFC;

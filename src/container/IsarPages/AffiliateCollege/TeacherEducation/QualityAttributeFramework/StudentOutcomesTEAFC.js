@@ -22,11 +22,13 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getStudentOutcomes } from "../ISARTecAPIServices";
+import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function StudentOutcomesTEC({ setCountValue }) {
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const StudentOutcomesTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -91,7 +93,7 @@ function StudentOutcomesTEC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getStudentOutcomes(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(5);
@@ -870,6 +872,6 @@ function StudentOutcomesTEC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default StudentOutcomesTEC;
+export default StudentOutcomesTEAFC;

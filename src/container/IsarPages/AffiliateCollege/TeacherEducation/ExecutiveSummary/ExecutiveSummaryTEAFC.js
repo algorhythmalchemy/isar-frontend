@@ -20,14 +20,15 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
-} from "../ISARTecAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
-const ExecutiveSummaryTEC = () => {
+const ExecutiveSummaryTEAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -97,7 +98,7 @@ const ExecutiveSummaryTEC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload, InstId)
+    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -108,7 +109,7 @@ const ExecutiveSummaryTEC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_TE_COLLEGE_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -134,7 +135,7 @@ const ExecutiveSummaryTEC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary(InstId)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -160,7 +161,7 @@ const ExecutiveSummaryTEC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_TE_COLLEGE_PROFILE_OF_COLLEGE);
   };
 
   const noteItems = [
@@ -172,11 +173,11 @@ const ExecutiveSummaryTEC = () => {
     ),
     <>
       {t(
-        "For the Metrics wherever formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be used."
+        "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
-          "The actual online format seeks only data in specified manner which will be processed digitally."
+          "The actual online format seeks only data in a specified manner which will be processed digitally."
         )}
       </Typography>
     </>,
@@ -317,4 +318,4 @@ const ExecutiveSummaryTEC = () => {
   );
 };
 
-export default ExecutiveSummaryTEC;
+export default ExecutiveSummaryTEAFC;

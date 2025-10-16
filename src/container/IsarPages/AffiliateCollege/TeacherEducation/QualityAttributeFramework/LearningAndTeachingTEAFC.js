@@ -4,26 +4,21 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import FinancialYearField from "@/components/InputFields/FincialYearField";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
-import { getLearningTeaching } from "../ISARTecAPIServices";
+import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const LearningAndTeachingTEC = ({ setCountValue }) => {
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const LearningAndTeachingTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -74,7 +69,7 @@ const LearningAndTeachingTEC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getLearningTeaching(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -455,4 +450,4 @@ post */}
   );
 };
 
-export default LearningAndTeachingTEC;
+export default LearningAndTeachingTEAFC;
