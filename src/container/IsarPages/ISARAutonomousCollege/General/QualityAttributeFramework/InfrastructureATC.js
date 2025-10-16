@@ -298,7 +298,7 @@ const InfrastructureATC = ({ setCountValue }) => {
   return (
     <Grid container direction="column" spacing={3}>
       {/* 3.1 Physical Infrastructure */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -377,6 +377,63 @@ const InfrastructureATC = ({ setCountValue }) => {
                 FACILITIES={table2}
               />
             )}
+          </CardContent>
+        </Card>
+      </Grid> */}
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t("3.1 Physical Infrastructure")}
+              </Typography>
+            </Box>
+            <Typography variant="body1" sx={{ mb: 2 }}>
+              {t(
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
+              )}
+            </Typography>
+
+            {/* Section for Essential Facilities */}
+            <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
+              {t("Essential Facilities")}
+            </Typography>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+
+            {/* Error message for the first table */}
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
+
+            {/* Section for Auxiliary Facilities */}
+            <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+
+            {/* Error message for the second table */}
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
         </Card>
       </Grid>

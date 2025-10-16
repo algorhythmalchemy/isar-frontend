@@ -947,12 +947,17 @@ const QAFATC = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            // supportingDocuments: stepValues?.form6Field12?.map(
+            //   (item) => item?.documents
+            // ),
+            // adopted:
+            //   stepValues?.form6Field12?.map((item) => item?.optionId).length >
+            //   0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };
@@ -1087,7 +1092,7 @@ const QAFATC = () => {
           citationIndex: stepValues?.form9External31,
         },
         consultancyAndTraining: {
-          id: "9.7",
+          id: "9.4",
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],

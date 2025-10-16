@@ -21,6 +21,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import RadioWithSupportDoc from "@/components/InputFields/RadioWithSupportDoc";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -577,7 +578,7 @@ const CurriculumATC = ({ setCountValue }) => {
       </Grid>
 
       {/* 1.5 Skill Orientation */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -605,6 +606,61 @@ const CurriculumATC = ({ setCountValue }) => {
                     ]}
                   />
                 </FormControl>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid> */}
+      <Grid item xs={12}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <Grid item xs={12}>
+                <Typography gutterBottom>
+                  {t(
+                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                  )}
+                </Typography>
+                <RadioWithSupportDoc
+                  name="form1Curriculum5"
+                  questionId="1.5"
+                  labels={[t("NSQF only"), t("NHEQF only"), t("NSQF & NHEQF")]}
+                  helpText={t(
+                    "Provide relevant documents for the selected option."
+                  )}
+                />
+                {/* {form1Curriculum5.value &&
+                  form1Curriculum5.value[0]?.optionId && (
+                    <Box sx={{ mt: 2 }}>
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", mb: 1 }}
+                      >
+                        <Typography>{t("Supporting Document")}</Typography>
+                        <HelpTooltip
+                          title={t(
+                            "Provide relevant documents for the selected option."
+                          )}
+                        />
+                      </Box>
+                      <SupportingDocument
+                        QuestionId={"1.5"}
+                        nameFile={`form1Curriculum5[0].documents.fileId`}
+                        namepreviewUrl={`form1Curriculum5[0].documents.previewUrl`}
+                        namePurpose={`form1Curriculum5[0].documents.purpose`}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        fullWidth
+                        title="Choose a file"
+                        placeholder="Choose a file"
+                      />
+                    </Box>
+                  )} */}
               </Grid>
             </Grid>
           </CardContent>

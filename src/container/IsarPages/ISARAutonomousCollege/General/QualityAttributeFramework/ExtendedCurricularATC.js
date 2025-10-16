@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
@@ -22,6 +23,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 
@@ -53,6 +55,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
   const [form6Field10, errorForm6Field10] = useField("form6Field10");
   const [form6Field11, errorForm6Field11] = useField("form6Field11");
   const [form6Field12, errorForm6Field12] = useField("form6Field12");
+  const [form6Field12Doc, errorForm6Field12Doc] = useField("form6Field12Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -181,17 +184,25 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                 )
           );
 
+          // setFieldValue(
+          //   "form6Field12",
+          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
+          //     null
+          //     ? []
+          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
+          //         (item) => ({
+          //           optionId: item?.optionId,
+          //           documents: item,
+          //         })
+          //       )
+          // );
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
+            res?.communityAndHealth?.villageAdopted?.isAdopted.toString()
+          );
+          setFieldValue(
+            "form6Field12Doc",
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
           );
         } else {
           console.error("No data found");
@@ -665,14 +676,41 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  6.6.3 Adoption of villages (such as UBA)
                 </Typography>
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={[t("Adoption of villages (such as UBA)")]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm6Field12.touched && errorForm6Field12.error
+                  )}
+                >
+                  <YesNoField
+                    name={form6Field12.name}
+                    value={form6Field12.value}
+                  />
+                  {errorForm6Field12.touched && errorForm6Field12.error && (
+                    <FormHelperText>{errorForm6Field12.error}</FormHelperText>
+                  )}
+                </FormControl>
+                {form6Field12?.value?.toString() == "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      {/* <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" /> */}
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"6.6.3"}
+                      namePurpose={`${form6Field12Doc.name}.purpose`}
+                      nameFile={`${form6Field12Doc.name}.fileId`}
+                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    />
+                  </Box>
+                )}
               </Grid>
             </Grid>
           </CardContent>

@@ -20,6 +20,8 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
 
 const UniquenessImpactATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -1089,58 +1091,62 @@ const UniquenessImpactATC = ({ setCountValue }) => {
 
       {/* Form Pages - institutional */}
       {form11AttributeType?.value === "institutional" && (
-        <Box>
-          {currentPageInstitutional === 1 && renderInstitutionalPartA()}
-          {currentPageInstitutional === 2 && renderInstitutionalPartB()}
-          {currentPageInstitutional === 3 && renderInstitutionalPartC()}
-          <Box display="flex" justifyContent="space-between" mt={3}>
-            <Button
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12 }}>
+            <Card
               variant="outlined"
-              disabled={currentPageInstitutional === 1}
-              onClick={handlePrevInstitutional}
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Previous")}
-            </Button>
-            <Typography fontWeight="bold">
-              {t("Page")} {currentPageInstitutional} {t("of")} 3
-            </Typography>
-            <Button
-              variant="contained"
-              onClick={handleNextInstitutional}
-              disabled={currentPageInstitutional === 3}
+              <CardContent>{renderInstitutionalPartA()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Next")}
-            </Button>
-          </Box>
-        </Box>
+              <CardContent>{renderInstitutionalPartB()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+            >
+              <CardContent>{renderInstitutionalPartC()}</CardContent>
+            </Card>
+          </Grid>
+        </Grid>
       )}
 
       {/* Form Pages - situatedness */}
       {form11AttributeType?.value === "situatedness" && (
-        <Box>
-          {currentPageSituatedness === 1 && renderSituatednessPartA()}
-          {currentPageSituatedness === 2 && renderSituatednessPartB()}
-          {currentPageSituatedness === 3 && renderSituatednessPartC()}
-          <Box display="flex" justifyContent="space-between" mt={3}>
-            <Button
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12 }}>
+            <Card
               variant="outlined"
-              disabled={currentPageSituatedness === 1}
-              onClick={handlePrevSituatedness}
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Previous")}
-            </Button>
-            <Typography fontWeight="bold">
-              {t("Page")} {currentPageSituatedness} {t("of")} 3
-            </Typography>
-            <Button
-              variant="contained"
-              onClick={handleNextSituatedness}
-              disabled={currentPageSituatedness === 3}
+              <CardContent>{renderSituatednessPartA()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Next")}
-            </Button>
-          </Box>
-        </Box>
+              <CardContent>{renderSituatednessPartB()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+            >
+              <CardContent>{renderSituatednessPartC()}</CardContent>
+            </Card>
+          </Grid>
+        </Grid>
       )}
     </Box>
   );

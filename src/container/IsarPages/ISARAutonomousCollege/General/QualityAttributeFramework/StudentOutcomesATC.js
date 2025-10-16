@@ -132,12 +132,12 @@ const StudentOutcomesATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form8Student3",
-            ...res?.awardsAndRecognitions?.academicAwardsCount
+            res?.awardsAndRecognitions?.academicAwardsCount
           );
 
           setFieldValue(
             "form8Student31",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
           );
 
           setFieldValue(
@@ -463,7 +463,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                    "8.3.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/ University/ inter-University / state/ national events for students during the last three years"
                   )}
                 </Typography>
                 {/* 8.3.2 sports & extended curricular */}
