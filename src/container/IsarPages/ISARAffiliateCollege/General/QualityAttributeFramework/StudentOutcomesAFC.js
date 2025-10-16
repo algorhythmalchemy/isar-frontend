@@ -720,7 +720,7 @@ function StudentOutcomesAFC({ setCountValue }) {
               <Grid>
                 <Typography>
                   {t(
-                    "8.4.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                    "8.4.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/University/ Inter university/State/National events for students during the last three years"
                   )}
                 </Typography>
 

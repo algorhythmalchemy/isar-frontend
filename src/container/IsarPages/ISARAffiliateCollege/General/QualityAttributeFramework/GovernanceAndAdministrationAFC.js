@@ -161,18 +161,19 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
+                    // t(
+                    //   "Stakeholder’s involvement in the formulation of IDP/strategic plan"
+                    // ),
+
                     t(
                       "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
                     ),
                     t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
                     ),
+                    // t(
+                    //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                    // ),
                   ]}
                 />
               </Grid>
@@ -248,19 +249,17 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    t(
-                      "IQAS/IQAFC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
-                    ),
+                    t("IQAS/IQAC involves all relevant stakeholders."),
 
                     t(
-                      "IQAFC/IQAS/CIQA intertwines its activities with various committees of the institution"
+                      " IQAC/IQAS intertwines its activities through various committees of the institution "
                     ),
                     t(
-                      "IQAFC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
+                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc."
                     ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    ),
+                    // t(
+                    //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                    // ),
                     t("Practice of Quality Circles"),
                   ]}
                 />
@@ -297,22 +296,26 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
                     t(
-                      "Subsidized interest/interest free loans for student and employee welfare"
+                      "Subsidized interest/interest free loans for student and employee welfare "
+                    ),
+                    t(
+                      " Provisions/Reservations for employees' dependents in admission"
                     ),
                     t("Health and life insurance schemes"),
                     t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
+                      "Scholarships for needy students, freeships/ fee waivers"
                     ),
-                    t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    ),
+                    // t(
+                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
+                    // ),
+                    // t(
+                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
+                    // ),
                     t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
-                    ),
+                    // t(
+                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
+                    // ),
+
                     t("Any other, please specify"),
                   ]}
                 />
@@ -420,7 +423,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     t("Complaints committee"),
                     t("Anti-Ragging Cell"),
                     t("Grievance redressal Cell"),
-                    t("Ombudsperson"),
+                    // t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Any other, please specify"),
@@ -464,14 +467,14 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                       "Administration including complaint management and paperless office"
                     ),
                     t("Finance and Accounts through digital systems"),
-                    t(
-                      "Student Admission and Support through e-governance platforms"
-                    ),
-                    t("Digital services in augmenting examination section"),
+                    // t(
+                    //   "Student Admission and Support through e-governance platforms"
+                    // ),
+                    // t("Digital services in augmenting examination section"),
                     t(
                       "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
                     ),
-                    t("Secured IT System"),
+                    // t("Secured IT System"),
                     t("Any other, please specify"),
                   ]}
                 />

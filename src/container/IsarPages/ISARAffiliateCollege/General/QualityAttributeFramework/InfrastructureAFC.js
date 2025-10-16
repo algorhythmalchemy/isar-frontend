@@ -339,8 +339,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
               value={form3Infrastructure3Auto.value}
             />
 
-            {/* <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)
+            <Typography sx={{ mt: 2 }}>
+              3.2.1{" "}
+              {t(
+                "Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              )}
             </Typography>
 
             <FormControl>
@@ -349,11 +352,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
               {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -490,9 +493,9 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
                 ),
-                t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                ),
+                // t(
+                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                // ),
               ]}
             />
           </CardContent>

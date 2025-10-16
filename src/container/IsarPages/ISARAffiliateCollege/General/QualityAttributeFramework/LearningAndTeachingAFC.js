@@ -160,9 +160,9 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
+                    // t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
-                    t("Technology-based learning"),
+                    // t("Technology-based learning"),
                     t("Peer teaching"),
                     t("Problem-based Learning"),
                     t("Any other, please specify"),
@@ -217,7 +217,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
-                    t("Blended learning support"),
+                    // t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -398,7 +398,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                   options={[
                     t("Remedial Teaching"),
                     t("Bridge Courses"),
-                    t("Advanced Courses"),
+                    // t("Advanced Courses"),
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),

@@ -311,7 +311,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "Activities or clubs involved in promoting mental well- being for students/faculty/staff"
                   )}
                 </Typography>
 
@@ -499,7 +499,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
                   )}
                 </Typography>
 
@@ -523,7 +523,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1 Number of students who  participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels year-wise during the last three years "
                   )}
                 </Typography>
                 <LevelTableField

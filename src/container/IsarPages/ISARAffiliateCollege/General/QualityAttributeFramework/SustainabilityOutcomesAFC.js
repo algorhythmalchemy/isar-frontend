@@ -430,7 +430,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                     t("Segregation of Solid Waste at Source"),
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
-                    t("Bio-Medical Waste management"),
+                    // t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
                   ]}
                 />
@@ -485,7 +485,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                   options={[
                     t("Solar energy"),
                     t("Biogas plant"),
-                    t("Wheeling to the Grid"),
+                    // t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
@@ -522,10 +522,10 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    t("Green Audit"),
+                    // t("Green Audit"),
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
-                    t("Use of electric vehicles"),
+                    // t("Use of electric vehicles"),
                   ]}
                 />
               </Grid>
