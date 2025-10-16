@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import ExtendedProfileU from "@/container/IsarPages/ISARUniversity/General/ExtendedProfile/ExtendedProfileU";
+import ExtendedProfileU from "@/container/IsarPages/University/General/ExtendedProfile/ExtendedProfileU";
 
 export default function ExtendedProfileUniversity() {
   return (

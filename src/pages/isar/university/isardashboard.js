@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import ISARDashboardU from "@/container/IsarPages/ISARUniversity/General/ISARDashboard/ISARDashboardU";
+import ISARDashboardU from "@/container/IsarPages/University/General/ISARDashboard/ISARDashboardU";
 
 export default function ISARDashboardUniversity() {
   return (
