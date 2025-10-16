@@ -23,11 +23,13 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getInfrastructure } from "../ISAREacAPIServices";
+import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -49,7 +51,7 @@ const table2 = [
   { id: 14, label: "Ladies 	common room" },
 ];
 
-const InfrastructureEAC = ({ setCountValue }) => {
+const InfrastructureLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -128,7 +130,7 @@ const InfrastructureEAC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
-    getInfrastructure(InstId)
+    getInfrastructure(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -623,4 +625,4 @@ const InfrastructureEAC = ({ setCountValue }) => {
   );
 };
 
-export default InfrastructureEAC;
+export default InfrastructureLEAFC;

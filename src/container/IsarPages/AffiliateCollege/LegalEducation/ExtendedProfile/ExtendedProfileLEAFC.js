@@ -16,28 +16,29 @@ import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-
-import {
-  getExtendedProfile,
-  submitExtendedProfile,
-} from "../ISARHscAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
-
-import routes from "@/utils/routes";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import {
-  initalValuesEPEAC,
-  initalValuesEPEACsection1,
+  initalValuesEPLEAFC,
+  section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPEAC,
-} from "./dataEAC";
+  validationSchemaEPLEAFC,
+} from "./dataLEAFC";
+import {
+  getExtendedProfile,
+  submitExtendedProfile,
+} from "@/container/IsarPages/ISARAPIServices";
 
-const ExtendedProfileAFC = () => {
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+import routes from "@/utils/routes";
+
+const ExtendedProfileLEAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -45,8 +46,8 @@ const ExtendedProfileAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPEAC,
-    validationSchema: validationSchemaEPEAC,
+    initialValues: initalValuesEPLEAFC,
+    validationSchema: validationSchemaEPLEAFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -103,7 +104,7 @@ const ExtendedProfileAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId)
+    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -114,7 +115,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_LE_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -139,7 +140,7 @@ const ExtendedProfileAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -222,7 +223,7 @@ const ExtendedProfileAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_LE_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [
@@ -464,4 +465,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileLEAFC;

@@ -20,14 +20,15 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
-} from "../ISAREacAPIServices";
+} from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
-const ExecutiveSummaryAFC = () => {
+const ExecutiveSummaryLEAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -97,7 +98,7 @@ const ExecutiveSummaryAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload, InstId)
+    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -108,7 +109,7 @@ const ExecutiveSummaryAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_LE_COLLEGE_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -134,7 +135,7 @@ const ExecutiveSummaryAFC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary(InstId)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -160,7 +161,7 @@ const ExecutiveSummaryAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_LE_COLLEGE_PROFILE_OF_COLLEGE);
   };
 
   const noteItems = [
@@ -317,4 +318,4 @@ const ExecutiveSummaryAFC = () => {
   );
 };
 
-export default ExecutiveSummaryAFC;
+export default ExecutiveSummaryLEAFC;

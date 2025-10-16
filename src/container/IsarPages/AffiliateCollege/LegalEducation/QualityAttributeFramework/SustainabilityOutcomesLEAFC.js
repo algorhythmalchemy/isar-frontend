@@ -21,13 +21,15 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getSustainabilityOutcomes } from "../ISAREacAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function SustainabilityOutcomesEAC({ setCountValue }) {
+import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const SustainabilityOutcomesLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -74,7 +76,7 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId)
+    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -509,6 +511,6 @@ function SustainabilityOutcomesEAC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default SustainabilityOutcomesEAC;
+export default SustainabilityOutcomesLEAFC;

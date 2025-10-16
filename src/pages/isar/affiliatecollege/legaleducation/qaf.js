@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/QualityAttributeFramework/QAFLEAFC";
+
 export default function QAFLegalEducationAffiliateCollege() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFLegalEducationAffiliateCollege() {
           content="QAF | Legal Education Affiliate College | NAAC"
         />
       </Head>
-      <p>QAF | Legal Education Affiliate College | NAAC</p>
+      <QAFLEAFC />
     </Box>
   );
 }

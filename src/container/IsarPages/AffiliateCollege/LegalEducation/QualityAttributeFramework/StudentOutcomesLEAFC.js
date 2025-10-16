@@ -22,11 +22,13 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-import { getStudentOutcomes } from "../ISAREacAPIServices";
+import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function StudentOutcomesEAC({ setCountValue }) {
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const StudentOutcomesLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -91,7 +93,7 @@ function StudentOutcomesEAC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId)
+    getStudentOutcomes(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(5);
@@ -856,6 +858,6 @@ function StudentOutcomesEAC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default StudentOutcomesEAC;
+export default StudentOutcomesLEAFC;

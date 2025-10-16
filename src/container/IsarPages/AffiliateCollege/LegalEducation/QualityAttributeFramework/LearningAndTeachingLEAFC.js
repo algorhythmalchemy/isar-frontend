@@ -17,13 +17,15 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { getLearningTeaching } from "../ISAREacAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const LearningAndTeachingEAC = ({ setCountValue }) => {
+import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const LearningAndTeachingLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -74,7 +76,7 @@ const LearningAndTeachingEAC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId)
+    getLearningTeaching(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -385,4 +387,4 @@ const LearningAndTeachingEAC = ({ setCountValue }) => {
   );
 };
 
-export default LearningAndTeachingEAC;
+export default LearningAndTeachingLEAFC;

@@ -373,7 +373,7 @@ const StudentDetailsHSAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_QAF);
+    router.push(routes?.ISAR_HS_COLLEGE_QAF);
   };
 
   const noteItems = [

@@ -16,13 +16,15 @@ import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
-
-import { getFinancialResourcesManagement } from "../ISAREacAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-const FinancialResourcesEAC = ({ setCountValue }) => {
+import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const FinancialResourcesLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -67,7 +69,7 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId)
+    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);
@@ -374,4 +376,4 @@ const FinancialResourcesEAC = ({ setCountValue }) => {
   );
 };
 
-export default FinancialResourcesEAC;
+export default FinancialResourcesLEAFC;

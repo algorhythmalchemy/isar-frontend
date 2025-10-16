@@ -19,13 +19,15 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-
-import { getResearchInnovationOutcomes } from "../ISAREacAPIServices";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
-function ResearchAndInnovationEAC({ setCountValue }) {
+import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const ResearchAndInnovationLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -69,7 +71,7 @@ function ResearchAndInnovationEAC({ setCountValue }) {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId)
+    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(2);
@@ -411,6 +413,6 @@ function ResearchAndInnovationEAC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default ResearchAndInnovationEAC;
+export default ResearchAndInnovationLEAFC;

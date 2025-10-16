@@ -109,7 +109,7 @@ const ExecutiveSummaryHSU = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_HS_UNIVERSITY_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -161,7 +161,7 @@ const ExecutiveSummaryHSU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_HS_UNIVERSITY_PROFILE_OF_UNIVERSITY);
   };
 
   const noteItems = [

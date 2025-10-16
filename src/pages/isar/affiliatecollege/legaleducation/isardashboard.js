@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ISARDashboardLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/ISARDashboard/ISARDashboardLEAFC";
+
 export default function ISARDashboardLegalEducationAffiliateCollege() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ISARDashboardLegalEducationAffiliateCollege() {
           content="ISAR Dashboard | Legal Education Affiliate College | NAAC"
         />
       </Head>
-      <p>ISAR Dashboard | Legal Education Affiliate College | NAAC</p>
+      <ISARDashboardLEAFC />
     </Box>
   );
 }

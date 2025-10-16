@@ -13,11 +13,13 @@ import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
-import { getGovernanceAdministration } from "../ISAREacAPIServices";
+import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-function GovernanceAndAdministrationEAC({ setCountValue }) {
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
+const GovernanceAndAdministrationLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -43,7 +45,7 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId)
+    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(7);
@@ -409,6 +411,6 @@ function GovernanceAndAdministrationEAC({ setCountValue }) {
       </Grid>
     </Grid>
   );
-}
+};
 
-export default GovernanceAndAdministrationEAC;
+export default GovernanceAndAdministrationLEAFC;

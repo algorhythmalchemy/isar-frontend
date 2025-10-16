@@ -109,7 +109,7 @@ const ExecutiveSummaryHSAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_HS_COLLEGE_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -161,7 +161,7 @@ const ExecutiveSummaryHSAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_HS_COLLEGE_PROFILE_OF_COLLEGE);
   };
 
   const noteItems = [
