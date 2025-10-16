@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import QAFHSAFC from "@/container/IsarPages/ISARAffiliateCollege/HealthScience/QualityAttributeFramework/QAFHSAFC";
+import QAFHSAFC from "@/container/IsarPages/AffiliateCollege/HealthScience/QualityAttributeFramework/QAFHSAFC";
 
 export default function QAFHealthScienceAffiliateCollege() {
   return (

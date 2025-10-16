@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import QAFAFC from "@/container/IsarPages/ISARAffiliateCollege/General/QualityAttributeFramework/QAFAFC";
+import QAFAFC from "@/container/IsarPages/AffiliateCollege/General/QualityAttributeFramework/QAFAFC";
 
 export default function QAFAffiliateCollege() {
   return (

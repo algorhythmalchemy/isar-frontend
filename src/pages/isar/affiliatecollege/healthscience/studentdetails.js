@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
-import StudentDetailsHSAFC from "@/container/IsarPages/ISARAffiliateCollege/HealthScience/StudentDetails/StudentDetailsHSAFC";
+import StudentDetailsHSAFC from "@/container/IsarPages/AffiliateCollege/HealthScience/StudentDetails/StudentDetailsHSAFC";
 
 export default function StudentDetailsHealthScienceAffiliateCollege() {
   return (
