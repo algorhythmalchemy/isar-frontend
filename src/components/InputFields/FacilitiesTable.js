@@ -67,7 +67,7 @@ export default function FacilitiesTable({
       optionId: fac.id,
     };
     return {
-      number: row.number || "",
+      number: row.number,
       details: row.details || "",
       fileName: support.fileName || "",
       supportingDocuments: support,

@@ -588,7 +588,7 @@ export const handleAcademicInfoUni = async (
     let degreeOptions = [];
     try {
       const degreeRes = await getAcdamicDegree(levelId);
-      console.log("degreeRes",degreeRes)
+      // console.log("degreeRes",degreeRes)
       degreeOptions =
         degreeRes?.data?.map((deg) => ({
           label: deg.programName,

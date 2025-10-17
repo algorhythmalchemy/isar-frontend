@@ -1307,28 +1307,28 @@ export const UpadateIsarHeiResponse = async (
   payload
 ) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.4/update-question/hei/v1?institutionId=${institutionId}&groupId=${groupId}&sectionId=${sectionId}&questionId=${questionId}`;
+  const path = `/clarification/v4.1.7/update-question/hei/v1?institutionId=${institutionId}&groupId=${groupId}&sectionId=${sectionId}&questionId=${questionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
 
 export const getIsarHeiResponse = async (institutionId) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.4/get-hei-data/v1?institutionId=${institutionId}`;
+  const path = `/clarification/v4.1.7/get-hei-data/v1?institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const getIsarHeiSummary = async (institutionId) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.4/get-summary/hei/v1?institutionId=${institutionId}`;
+  const path = `/clarification/v4.1.7/get-summary/hei/v1?institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const UpdateIsarHeiStatus = async (institutionId, payload) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.4/update-global-status/v1?institutionId=${institutionId}`;
+  const path = `/clarification/v4.1.7/update-global-status/v1?institutionId=${institutionId}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
   return res && res.data ? res.data : null;
 };

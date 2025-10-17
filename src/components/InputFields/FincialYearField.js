@@ -85,7 +85,7 @@ export default function FinancialYearField({
                         name={fieldName}
                         type="text"
                         variant="outlined"
-                        value={row?.[fieldKey] || ""}
+                        value={row?.[fieldKey]}
                         onChange={(e) =>
                           setFieldValue(fieldName, e.target.value)
                         }
