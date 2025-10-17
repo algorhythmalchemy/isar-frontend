@@ -7,11 +7,11 @@ import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-import { submitPaymentForISAR } from "./ISARAPIServices";
+import { submitPaymentForISAR } from "../ISARAPIServices";
 
 import { GATEWAY_URL } from "@/lib/apiConstant";
 
-function PaymentForISAR({ disabledForThePayment, type }) {
+const PaymentForISAR = ({ disabledForThePayment }) => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const [loader, setLoader] = useState(false);
@@ -31,22 +31,7 @@ function PaymentForISAR({ disabledForThePayment, type }) {
     };
 
     try {
-      let response;
-
-      switch (type) {
-        case "autonomous":
-          response = await submitPaymentForISAR();
-          break;
-        case "affiliate":
-          response = await submitPaymentForISAR();
-          break;
-        case "university":
-          response = await submitPaymentForISAR();
-          break;
-        default:
-          // throw new Error("Invalid type for payment");
-          response = await submitPaymentForISAR();
-      }
+      const response = await submitPaymentForISAR();
 
       if (response) {
         notify({
@@ -57,6 +42,7 @@ function PaymentForISAR({ disabledForThePayment, type }) {
             horizontal: "right",
           },
         });
+
         const form = document.createElement("form");
         form.method = "post";
         form.action = GATEWAY_URL;
@@ -121,5 +107,6 @@ function PaymentForISAR({ disabledForThePayment, type }) {
       </Button>
     </Box>
   );
-}
+};
+
 export default PaymentForISAR;

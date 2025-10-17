@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ISARDashboardLEU from "@/container/IsarPages/University/LegalEducation/ISARDashboard/ISARDashboardLEU";
+
 export default function ISARDashboardLegalEducationUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ISARDashboardLegalEducationUniversity() {
           content="ISAR Dashboard | Legal Education University | NAAC"
         />
       </Head>
-      <p>ISAR Dashboard | Legal Education University | NAAC</p>
+      <ISARDashboardLEU />
     </Box>
   );
 }

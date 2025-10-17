@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileLEU from "@/container/IsarPages/University/LegalEducation/ExtendedProfile/ExtendedProfileLEU";
+
 export default function ExtendedProfileLegalEducationUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ExtendedProfileLegalEducationUniversity() {
           content="Extended Profile | Legal Education University | NAAC"
         />
       </Head>
-      <p>Extended Profile | Legal Education University | NAAC</p>
+      <ExtendedProfileLEU />
     </Box>
   );
 }

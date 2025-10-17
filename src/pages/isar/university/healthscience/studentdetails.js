@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import StudentDetailsHSU from "@/container/IsarPages/University/HealthScience/StudentDetails/StudentDetailsHSU";
+
 export default function StudentDetailsHealthScienceUniversity() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function StudentDetailsHealthScienceUniversity() {
           content="Student Details for Satisfaction Survey | Health Science University | NAAC"
         />
       </Head>
-      <p>
-        Student Details for Satisfaction Survey | Health Science University |
-        NAAC
-      </p>
+      <StudentDetailsHSU />
     </Box>
   );
 }

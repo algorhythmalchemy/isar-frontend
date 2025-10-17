@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFLEU from "@/container/IsarPages/University/LegalEducation/QualityAttributeFramework/QAFLEU";
+
 export default function QAFLegalEducationUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFLegalEducationUniversity() {
           content="QAF | Legal Education University | NAAC"
         />
       </Head>
-      <p>QAF | Legal Education University | NAAC</p>
+      <QAFLEU />
     </Box>
   );
 }

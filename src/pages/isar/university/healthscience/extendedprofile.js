@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileHSU from "@/container/IsarPages/University/HealthScience/ExtendedProfile/ExtendedProfileHSU";
+
 export default function ExtendedProfileHealthScienceUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ExtendedProfileHealthScienceUniversity() {
           content="Extended Profile | Health Science University | NAAC"
         />
       </Head>
-      <p>Extended Profile | Health Science University | NAAC</p>
+      <ExtendedProfileHSU />
     </Box>
   );
 }

@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFHSU from "@/container/IsarPages/University/HealthScience/QualityAttributeFramework/QAFHSU";
+
 export default function QAFHealthScienceUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFHealthScienceUniversity() {
           content="QAF | Health Science University | NAAC"
         />
       </Head>
-      <p>QAF | Health Science University | NAAC</p>
+      <QAFHSU />
     </Box>
   );
 }

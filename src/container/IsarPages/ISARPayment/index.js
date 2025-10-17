@@ -6,19 +6,15 @@ import Container from "@mui/material/Container";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Typography from "@mui/material/Typography";
 
-import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 
-import PaymentForISAR from "../PaymentForISAR";
+import PaymentForISAR from "./PaymentForISAR";
 
-const ISARPayment = () => {
+const ISARPaymentUI = () => {
   const { t } = useTranslation();
   const [checked, setChecked] = useState(false);
-
-  const router = useRouter();
-  const { attributeType } = router?.query;
 
   const handleCheckboxChange = (event) => {
     setChecked(event.target.checked);
@@ -93,10 +89,10 @@ const ISARPayment = () => {
             </Typography>
           }
         />
-        <PaymentForISAR disabledForThePayment={!checked} type={attributeType} />
+        <PaymentForISAR disabledForThePayment={!checked} />
       </Box>
     </Container>
   );
 };
 
-export default ISARPayment;
+export default ISARPaymentUI;

@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExecutiveSummaryLEU from "@/container/IsarPages/University/LegalEducation/ExecutiveSummary/ExecutiveSummaryLEU";
+
 export default function ExecutiveSummaryLegalEducationUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ExecutiveSummaryLegalEducationUniversity() {
           content="Executive Summary | Legal Education University | NAAC"
         />
       </Head>
-      <p>Executive Summary | Legal Education University | NAAC</p>
+      <ExecutiveSummaryLEU />
     </Box>
   );
 }

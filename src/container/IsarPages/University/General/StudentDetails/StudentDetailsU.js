@@ -57,6 +57,7 @@ const StudentDetailsU = () => {
 
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
+  const [paymentStatus, setPaymentStatus] = useState(false);
 
   const initialValues = {
     uploads: [
@@ -139,10 +140,7 @@ const StudentDetailsU = () => {
           },
         });
         if (res) {
-          router.push({
-            pathname: routes?.ISAR_PAYMENT,
-            query: { attributeType: "university" },
-          });
+          router.push(routes?.ISAR_PAYMENT);
         }
       })
       .catch((err) => {
@@ -290,7 +288,13 @@ const StudentDetailsU = () => {
     getStudentDetails(InstId, API_VARIANT_TYPE?.UNIVERSITY)
       .then((res) => {
         if (res) {
-          const { studentData = [], alumniData = [] } = res;
+          const {
+            studentData = [],
+            alumniData = [],
+            paymentStatus = false,
+          } = res;
+
+          setPaymentStatus(paymentStatus);
 
           // Create uploads array with existing data
           const uploads = [
@@ -646,14 +650,35 @@ const StudentDetailsU = () => {
                 <Button variant="outlined" onClick={handleBack}>
                   {t("Back")}
                 </Button>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  endIcon={<ArrowForwardIcon />}
-                  disabled={isSubmitDisabled}
-                >
-                  {t("Save & Next")}
-                </Button>
+
+                {!paymentStatus && (
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    endIcon={<ArrowForwardIcon />}
+                    disabled={isSubmitDisabled}
+                  >
+                    {t("Save & Next")}
+                  </Button>
+                )}
+
+                {paymentStatus && (
+                  <Button
+                    variant="contained"
+                    color="success"
+                    onClick={() => {
+                      notify({
+                        message:
+                          "ISAR Submission has been completed successfully",
+                        variant: "success",
+                        anchorOrigin: { vertical: "top", horizontal: "right" },
+                      });
+                      router.push(routes?.HOME);
+                    }}
+                  >
+                    {t("Submit")}
+                  </Button>
+                )}
               </Box>
             </form>
           </FormikProvider>
