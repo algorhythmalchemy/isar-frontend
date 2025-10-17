@@ -11,6 +11,11 @@ import {
   Typography,
   Box,
   Grid,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField,
 } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { setLoader } from "@/store/uiHelperSlice";
@@ -18,6 +23,7 @@ import {
   getAllClarification,
   getInstituteDetails,
   getSummaryData,
+  requestextendDateForClarification,
 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -27,7 +33,7 @@ import {
 } from "@/components/Clarification/clarificationConstants";
 import SummaryTableHEI from "./SummaryTableHEI";
 import { useTranslation } from "react-i18next";
-
+import dayjs from "dayjs";
 const ClarificationTableHei = () => {
   const [summaryData, setSummaryData] = useState({});
   const { t } = useTranslation();
@@ -41,6 +47,9 @@ const ClarificationTableHei = () => {
   const userRegId = userInfo?.family_name;
   const institutionData = userInfo?.instituteId;
   const [statusHei, setStatusHei] = useState("");
+  const [isExtendModalOpen, setIsExtendModalOpen] = useState(false);
+  const [extensionMessage, setExtensionMessage] = useState("");
+  const [selectedClarificationId, setSelectedClarificationId] = useState(null);
 
   useEffect(() => {
     if (institutionData) {
@@ -135,6 +144,7 @@ const ClarificationTableHei = () => {
                   <TableCell>{t("Status")}</TableCell>
                   <TableCell>{t("Created_At")}</TableCell>
                   <TableCell>{t("Updated_At")}</TableCell>
+                  <TableCell>{t("Due Date")}</TableCell>
                   <TableCell align="center">{t("Actions")}</TableCell>
                 </TableRow>
               </TableHead>
@@ -158,6 +168,10 @@ const ClarificationTableHei = () => {
                         </TableCell>
                         <TableCell>{row.createdAt}</TableCell>
                         <TableCell>{row.updatedAt}</TableCell>
+                        <TableCell>
+                          {dayjs(row.dueDateData.dueDate).format("DD/MM/YYYY")}(
+                          {row.dueDateData.timeLeftMessage})
+                        </TableCell>
                         <TableCell align="center">
                           <Box
                             sx={{
@@ -178,6 +192,21 @@ const ClarificationTableHei = () => {
                             >
                               {t("View_Summary")}
                             </Button>
+
+                            {row.dueDateData?.isDueDateExpired && (
+                              <Button
+                                variant="outlined"
+                                color="secondary"
+                                size="small"
+                                onClick={() => {
+                                  setSelectedClarificationId(row.id);
+                                  setIsExtendModalOpen(true);
+                                  setExtensionMessage("");
+                                }}
+                              >
+                                {t("Extend Date")}
+                              </Button>
+                            )}
                           </Box>
                         </TableCell>
                       </TableRow>
@@ -219,6 +248,71 @@ const ClarificationTableHei = () => {
           </TableContainer>
         </Grid>
       )}
+
+      <Dialog
+        open={isExtendModalOpen}
+        onClose={() => setIsExtendModalOpen(false)}
+      >
+        <DialogTitle>{t("Request Date Extension")}</DialogTitle>
+        <DialogContent>
+          <TextField
+            label={t("Extension Message")}
+            fullWidth
+            multiline
+            rows={4}
+            value={extensionMessage}
+            onChange={(e) => setExtensionMessage(e.target.value)}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setIsExtendModalOpen(false)}>
+            {t("Cancel")}
+          </Button>
+          <Button
+            variant="contained"
+            onClick={async () => {
+              try {
+                if (!extensionMessage.trim()) {
+                  notify({
+                    message: t("Extension message is required."),
+                    variant: "warning",
+                  });
+                  return;
+                }
+
+                dispatch(setLoader(true));
+
+                await requestextendDateForClarification(
+                  institutionData,
+                  selectedClarificationId,
+                  { extensionMessage }
+                );
+
+                notify({
+                  message: t("Extension request submitted successfully."),
+                  variant: "success",
+                });
+
+                setIsExtendModalOpen(false);
+                setExtensionMessage("");
+                getInitData(); // Refresh table
+              } catch (error) {
+                notify({
+                  message:
+                    error?.response?.data?.message ||
+                    error?.message ||
+                    "An error occurred.",
+                  variant: "error",
+                });
+              } finally {
+                dispatch(setLoader(false));
+              }
+            }}
+          >
+            {t("Submit")}
+          </Button>
+        </DialogActions>
+      </Dialog>
 
       {summaryData && Object.keys(summaryData).length > 0 && (
         <Grid item>

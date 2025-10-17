@@ -54,17 +54,13 @@ export default function ExtensionDailog({ open, setOpen, data, clearData }) {
 
     try {
       setLoading(true);
-      console.log("Submitting:", payload);
 
       // ✅ Correct order: payload first
       const response = await extendDateForClarification(
         payload,
         institutionData?.instituteId,
-        institutionData?.extensionId
+        data?.extensionId
       );
-
-      console.log("Extension API response:", response);
-
       // ✅ Only open the success dialog if API call succeeds
       setOpenExtention(true);
     } catch (error) {

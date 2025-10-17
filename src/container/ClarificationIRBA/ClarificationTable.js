@@ -14,7 +14,10 @@ import {
   styled,
   Grid,
 } from "@mui/material";
-import { createClarification } from "@/lib/axiosApiServices";
+import {
+  createClarification,
+  getListOfAllExtensions,
+} from "@/lib/axiosApiServices";
 import { useSelector } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
@@ -67,6 +70,9 @@ const ClarificationTable = ({
   );
   const [openExtention, setOpenExtention] = useState(false);
   const [extentionData, setExtentionData] = useState({});
+  const [extensionsByClarification, setExtensionsByClarification] = useState(
+    {}
+  );
 
   useEffect(() => {
     if (!Array.isArray(data)) return;
@@ -87,6 +93,43 @@ const ClarificationTable = ({
       !hasCreated && !hasRequired && !hasSubmitted && hasClosed
     );
   }, [data]);
+
+  useEffect(() => {
+    if (!institutionData?.instituteId || !Array.isArray(data)) return;
+
+    const fetchExtensionsForAll = async () => {
+      try {
+        setLoading(true);
+
+        const promises = data.map((clarification) =>
+          getListOfAllExtensions(institutionData.instituteId, clarification.id)
+        );
+
+        const results = await Promise.all(promises);
+
+        const extensionsMap = {};
+
+        data.forEach((clarification, idx) => {
+          const response = results[idx];
+          const extensions = response?.data || [];
+
+          extensionsMap[clarification.id] = extensions;
+        });
+
+        setExtensionsByClarification(extensionsMap);
+      } catch (error) {
+        console.error("Error fetching extensions:", error);
+        notify({
+          message: t("Error_fetching_extensions"),
+          variant: "error",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchExtensionsForAll();
+  }, [data, institutionData]);
 
   const handleCreateClarification = () => {
     if (institutionData) {
@@ -292,9 +335,30 @@ const ClarificationTable = ({
   // };
 
   const handleExtend = (row) => {
-    setExtentionData(row);
-    setOpenExtention(true);
+    const extensions = extensionsByClarification[row.id] || [];
+
+    if (extensions.length > 0) {
+      const latest = extensions[0];
+
+      // if (latest?.extensionStatus !== "pending") {
+      //   notify({
+      //     message: t("This extension has already been processed."),
+      //     variant: "info",
+      //   });
+      //   return;
+      // }
+
+      const extensionId = latest._id;
+      setExtentionData({ ...row, extensionId });
+      setOpenExtention(true);
+    } else {
+      notify({
+        message: t("No extension request found."),
+        variant: "warning",
+      });
+    }
   };
+
   return (
     <>
       <TableContainer component={Paper} sx={{ mt: 2 }}>
@@ -354,20 +418,20 @@ const ClarificationTable = ({
                             </Button>
                           )}
                       </Grid>
-                      {/* {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && ( */}
-                      <Grid size="auto">
-                        <Button
-                          variant="contained"
-                          color="warning"
-                          size="small"
-                          onClick={() => handleExtend(row)}
-                          startIcon={<MoreTimeIcon />}
-                          loading={loading}
-                        >
-                          {t("Extend")}
-                        </Button>
-                      </Grid>
-                      {/*  )} */}
+                      {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
+                        <Grid size="auto">
+                          <Button
+                            variant="contained"
+                            color="warning"
+                            size="small"
+                            onClick={() => handleExtend(row)}
+                            startIcon={<MoreTimeIcon />}
+                            loading={loading}
+                          >
+                            {t("Extend")}
+                          </Button>
+                        </Grid>
+                      )}
                       {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
                         index === data.length - 1 && (
                           <Grid size="auto">

@@ -1380,7 +1380,6 @@ export const createTicketCategorySettings = async (categoryId, payload) => {
 };
 
 export const getTicketCategorySettings = async (settingId = "all") => {
-  console.log("settingIdfetch", settingId);
   const token = getAuthToken();
   const path = `/ticketing/category-settings/fetch/${settingId}`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
@@ -1583,16 +1582,34 @@ export const toMappedTheQuestions = async (payload) => {
   return res && res.data ? res.data : null;
 };
 
-// Corrected API function
 export const extendDateForClarification = async (
   payload,
   institutionId,
-  dueDate
+  extensionId
 ) => {
-  console.log("payload", payload);
-  console.log("institutionId", institutionId);
-  console.log("dueDate", dueDate);
-  const path = `features/due-date/req/db/take-action/v1?institutionId=${institutionId}&extensionId=${dueDate}`;
-  const res = await axiosInstance(FILTER_URL).post(path, payload);
+  const token = getAuthToken();
+  const path = `due-date/req3/db2.0.0/take-action/v1?institutionId=${institutionId}&extensionId=${extensionId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const requestextendDateForClarification = async (
+  institutionId,
+  clarificationId,
+  payload
+) => {
+  const token = getAuthToken();
+  const path = `due-date/req3/db2.0.0/extend/v1?institutionId=${institutionId}&clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getListOfAllExtensions = async (
+  institutionId,
+  clarificationId
+) => {
+  const token = getAuthToken();
+  const path = `due-date/req3/db2.0.0/get-list-of-all-extensions/v1?institutionId=${institutionId}&clarificationId=${clarificationId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
