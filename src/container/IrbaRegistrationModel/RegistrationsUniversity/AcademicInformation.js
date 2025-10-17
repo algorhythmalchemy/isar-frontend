@@ -3660,15 +3660,17 @@ export default function AcademicInformation({
 
                                     <SelectDropdown
                                       disabled={
-                                        formik?.values
-                                          ?.programDisciplinesByLevel?.[
-                                          prog?.level
-                                        ]?.[dIndex]?.degreeName
-                                          ?.isClarificationRequired || status
+                                        status
+                                          ? true
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
                                           ? false
                                           : formik?.values
-                                              ?.totalProgramsByLevel?.[0]
-                                              ?.numberOfPrograms
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.degreeName
                                               ?.isClarificationRequired
                                           ? false
                                           : true
@@ -3817,15 +3819,17 @@ export default function AcademicInformation({
                                     </Typography>
                                     <TextField
                                       disabled={
-                                        formik?.values
-                                          ?.programDisciplinesByLevel?.[
-                                          prog?.level
-                                        ]?.[dIndex]?.specializationName
-                                          ?.isClarificationRequired || status
+                                        status
+                                          ? true
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
                                           ? false
                                           : formik?.values
-                                              ?.totalProgramsByLevel?.[0]
-                                              ?.numberOfPrograms
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.specializationName
                                               ?.isClarificationRequired
                                           ? false
                                           : true
@@ -3965,15 +3969,17 @@ export default function AcademicInformation({
                                     </Typography>
                                     <TextField
                                       disabled={
-                                        formik?.values
-                                          ?.programDisciplinesByLevel?.[
-                                          prog?.level
-                                        ]?.[dIndex]?.departmentName
-                                          ?.isClarificationRequired || status
+                                        status
+                                          ? true
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
                                           ? false
                                           : formik?.values
-                                              ?.totalProgramsByLevel?.[0]
-                                              ?.numberOfPrograms
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.departmentName
                                               ?.isClarificationRequired
                                           ? false
                                           : true
@@ -4102,15 +4108,17 @@ export default function AcademicInformation({
                                     </Typography>
                                     <SelectDropdown
                                       disabled={
-                                        formik?.values
-                                          ?.programDisciplinesByLevel?.[
-                                          prog?.level
-                                        ]?.[dIndex]?.sraRecognitionStatus
-                                          ?.isClarificationRequired || status
+                                        status
+                                          ? true
+                                          : formik?.values
+                                              ?.totalProgramsByLevel?.[pIndex]
+                                              ?.numberOfPrograms
+                                              ?.isClarificationRequired
                                           ? false
                                           : formik?.values
-                                              ?.totalProgramsByLevel?.[0]
-                                              ?.numberOfPrograms
+                                              ?.programDisciplinesByLevel?.[
+                                              prog?.level
+                                            ]?.[dIndex]?.sraRecognitionStatus
                                               ?.isClarificationRequired
                                           ? false
                                           : true

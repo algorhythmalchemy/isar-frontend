@@ -324,17 +324,22 @@ export const stepSchemas = [
           }),
         })
       ),
-    form6Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
+    form6Field12: Yup.boolean().required("Please select Yes or No"),
+    form6Field12Doc: Yup.object().shape({
+      purpose: Yup.string().when("form6Field12", {
+        is: true,
+        then: (schema) =>
+          schema.required("Purpose is required when it is selected"),
+        otherwise: (schema) => schema.notRequired(),
+      }),
+      fileId: Yup.string().when("form6Field12", {
+        is: true,
+        then: (schema) => schema.required("Please upload a file"),
+        otherwise: (schema) => schema.notRequired(),
+      }),
+      questionId: Yup.string(),
+      previewUrl: Yup.string(),
+    }),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),

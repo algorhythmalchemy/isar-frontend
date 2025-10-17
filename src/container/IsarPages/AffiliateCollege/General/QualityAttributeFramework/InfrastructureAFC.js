@@ -246,7 +246,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
               )}
             </Typography>
 
-            <Box
+            {/* <Box
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
@@ -296,9 +296,9 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     </Typography>
                   )}
               </Box>
-            </Box>
+            </Box> */}
 
-            {values?.form3InfrastructureType === "Essential" ? (
+            {/* {values?.form3InfrastructureType === "Essential" ? (
               <FacilitiesTable
                 name={form3Infrastructure1.name}
                 value={form3Infrastructure1.value}
@@ -310,7 +310,23 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 value={form3InfrastructureAuxilliary2.value}
                 FACILITIES={table2}
               />
-            )}
+            )} */}
+            <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
+              {t("Essential Facilities")}
+            </Typography>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary2.name}
+              value={form3InfrastructureAuxilliary2.value}
+              FACILITIES={table2}
+            />
           </CardContent>
         </Card>
       </Grid>
