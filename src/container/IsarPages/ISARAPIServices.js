@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  // BASE_URL_ISAR,
+  BASE_URL_ISAR,
   BASE_URL_MEDIA,
   BASE_URL_PAYMENT_ISAR,
   CONTENT_TYPE_MULTIPART_FORM_DATA,
@@ -11,15 +11,15 @@ import { axiosInstance } from "@/lib/axiosApiServices";
 
 import { getAuthToken } from "@/utils/authTokenManager";
 
-const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar/";
+// const BASE_URL_ISAR = "http://10.244.2.97:8011/api/auth/isar/";
 // const BASE_URL_ISAR_ANEESH = "http://10.244.2.97:8011/api/auth/isar/";
 // const BASE_URL_ISAR_SANDIP = "http://10.244.3.138:8011/api/auth/isar/";
 
-// UNIVERSITY - Dashboard
+// ISAR MODULE - Dashboard
 
-// UNIVERSITY - Profile Of University
+// ISAR MODULE - Profile Of University
 
-// UNIVERSITY - Executive Summary
+// ISAR MODULE - Executive Summary
 export const submitExecutiveSummary = async (payload, id, variantType) => {
   const token = getAuthToken();
   const path = `${variantType}/submitExecutiveSummary/${id}`;
@@ -34,7 +34,7 @@ export const getExecutiveSummary = async (id, variantType) => {
   return res && res.data ? res.data : null;
 };
 
-// UNIVERSITY - Extended Profile
+// ISAR MODULE - Extended Profile
 export const submitExtendedProfile = async (payload, id, variantType) => {
   const token = getAuthToken();
   const path = `${variantType}/submitExtendedProfile/${id}`;
@@ -49,7 +49,7 @@ export const getExtendedProfile = async (id, variantType) => {
   return res && res.data ? res.data : null;
 };
 
-// UNIVERSITY - Quality Attributes Framework (OAF)
+// ISAR MODULE - Quality Attributes Framework (OAF)
 // SECTION: A
 // 1. Curriculum
 export const submitCurriculum = async (payload, id, variantType) => {
@@ -239,7 +239,7 @@ export const getUniquenessImpact = async (id, variantType) => {
   return res && res.data ? res.data : null;
 };
 
-// UNIVERSITY - Student Details
+// ISAR MODULE - Student Details
 export const submitStudentDetails = async (payload, id, variantType) => {
   const token = getAuthToken();
   const path = `${variantType}/submitSurveyDetails/${id}`;
