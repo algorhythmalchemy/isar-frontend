@@ -418,20 +418,22 @@ const ClarificationTable = ({
                             </Button>
                           )}
                       </Grid>
-                      {row?.status === STATUS_CLARIFICATIONS?.REQUIRED && (
-                        <Grid size="auto">
-                          <Button
-                            variant="contained"
-                            color="warning"
-                            size="small"
-                            onClick={() => handleExtend(row)}
-                            startIcon={<MoreTimeIcon />}
-                            loading={loading}
-                          >
-                            {t("Extend")}
-                          </Button>
-                        </Grid>
-                      )}
+                      {row?.status === STATUS_CLARIFICATIONS?.REQUIRED &&
+                        row?.pendingExtentionRequestData && (
+                          <Grid size="auto">
+                            <Button
+                              variant="contained"
+                              color="warning"
+                              size="small"
+                              onClick={() => handleExtend(row)}
+                              startIcon={<MoreTimeIcon />}
+                              loading={loading}
+                            >
+                              {t("Extend")}
+                            </Button>
+                          </Grid>
+                        )}
+
                       {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
                         index === data.length - 1 && (
                           <Grid size="auto">

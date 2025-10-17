@@ -193,20 +193,22 @@ const ClarificationTableHei = () => {
                               {t("View_Summary")}
                             </Button>
 
-                            {row.dueDateData?.isDueDateExpired && (
-                              <Button
-                                variant="outlined"
-                                color="secondary"
-                                size="small"
-                                onClick={() => {
-                                  setSelectedClarificationId(row.id);
-                                  setIsExtendModalOpen(true);
-                                  setExtensionMessage("");
-                                }}
-                              >
-                                {t("Extend Date")}
-                              </Button>
-                            )}
+                            {row.dueDateData?.isDueDateExpired &&
+                              row.status ===
+                                STATUS_CLARIFICATIONS?.REQUIRED && (
+                                <Button
+                                  variant="outlined"
+                                  color="secondary"
+                                  size="small"
+                                  onClick={() => {
+                                    setSelectedClarificationId(row.id);
+                                    setIsExtendModalOpen(true);
+                                    setExtensionMessage("");
+                                  }}
+                                >
+                                  {t("Extend Date")}
+                                </Button>
+                              )}
                           </Box>
                         </TableCell>
                       </TableRow>
