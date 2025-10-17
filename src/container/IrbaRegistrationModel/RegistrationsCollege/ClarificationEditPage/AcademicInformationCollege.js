@@ -3017,7 +3017,6 @@ export default function AcademicInformationCollege({
                           </Box>
                         )}
                       </Grid> */}
-
                         {/* Discipline Section */}
                         <Grid size={12}>
                           <Box>
@@ -3052,11 +3051,20 @@ export default function AcademicInformationCollege({
                                       </Typography>
                                       <SelectDropdown
                                         disabled={
-                                          !formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.degreeName
-                                            ?.isClarificationRequired || status
+                                          status
+                                            ? true
+                                            : formik?.values
+                                                ?.totalProgramsByLevel?.[pIndex]
+                                                ?.numberOfPrograms
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.degreeName
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                         }
                                         autoComplete="off"
                                         fullWidth
@@ -3204,11 +3212,20 @@ export default function AcademicInformationCollege({
 
                                       <TextField
                                         disabled={
-                                          !formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.specializationName
-                                            ?.isClarificationRequired || status
+                                          status
+                                            ? true
+                                            : formik?.values
+                                                ?.totalProgramsByLevel?.[pIndex]
+                                                ?.numberOfPrograms
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.specializationName
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                         }
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
@@ -3347,11 +3364,20 @@ export default function AcademicInformationCollege({
 
                                       <TextField
                                         disabled={
-                                          !formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog.level
-                                          ]?.[dIndex]?.departmentName
-                                            ?.isClarificationRequired || status
+                                          status
+                                            ? true
+                                            : formik?.values
+                                                ?.totalProgramsByLevel?.[pIndex]
+                                                ?.numberOfPrograms
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.departmentName
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                         }
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
@@ -3486,12 +3512,22 @@ export default function AcademicInformationCollege({
                                         </Typography>
                                         <SelectDropdown
                                           disabled={
-                                            !formik?.values
-                                              ?.programDisciplinesByLevel?.[
-                                              prog.level
-                                            ]?.[dIndex]?.universityAffiliated
-                                              ?.isClarificationRequired ||
                                             status
+                                              ? true
+                                              : formik?.values
+                                                  ?.totalProgramsByLevel?.[
+                                                  pIndex
+                                                ]?.numberOfPrograms
+                                                  ?.isClarificationRequired
+                                              ? false
+                                              : formik?.values
+                                                  ?.programDisciplinesByLevel?.[
+                                                  prog?.level
+                                                ]?.[dIndex]
+                                                  ?.universityAffiliated
+                                                  ?.isClarificationRequired
+                                              ? false
+                                              : true
                                           }
                                           autoComplete="off"
                                           fullWidth
@@ -3635,11 +3671,20 @@ export default function AcademicInformationCollege({
                                       </Typography>
                                       <SelectDropdown
                                         disabled={
-                                          !formik?.values
-                                            ?.programDisciplinesByLevel?.[
-                                            prog?.level
-                                          ]?.[dIndex]?.sraRecognitionStatus
-                                            ?.isClarificationRequired || status
+                                          status
+                                            ? true
+                                            : formik?.values
+                                                ?.totalProgramsByLevel?.[pIndex]
+                                                ?.numberOfPrograms
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : formik?.values
+                                                ?.programDisciplinesByLevel?.[
+                                                prog?.level
+                                              ]?.[dIndex]?.sraRecognitionStatus
+                                                ?.isClarificationRequired
+                                            ? false
+                                            : true
                                         }
                                         fullWidth
                                         name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
@@ -3789,11 +3834,21 @@ export default function AcademicInformationCollege({
                                         </Typography>
                                         <SelectDropdown
                                           disabled={
-                                            !formik?.values
-                                              .programDisciplinesByLevel?.[
-                                              prog.level
-                                            ]?.[dIndex]?.affiliationStatus
-                                              ?.clarificationMessage || status
+                                            status
+                                              ? true
+                                              : formik?.values
+                                                  ?.totalProgramsByLevel?.[
+                                                  pIndex
+                                                ]?.numberOfPrograms
+                                                  ?.isClarificationRequired
+                                              ? false
+                                              : formik?.values
+                                                  ?.programDisciplinesByLevel?.[
+                                                  prog?.level
+                                                ]?.[dIndex]?.affiliationStatus
+                                                  ?.isClarificationRequired
+                                              ? false
+                                              : true
                                           }
                                           autoComplete="off"
                                           fullWidth
