@@ -150,34 +150,34 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
 
           setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
-          setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+          // setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+
+          // setFieldValue(
+          //   "form9External41",
+          //   res?.phdsAwarded?.recognizedGuidesCount
+          // );
+
+          // setFieldValue(
+          //   "form9External4Doc",
+          //   res?.phdsAwarded?.supportingDocuments || [
+          //     { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+          //   ]
+          // );
 
           setFieldValue(
-            "form9External41",
-            res?.phdsAwarded?.recognizedGuidesCount
-          );
-
-          setFieldValue(
-            "form9External4Doc",
-            res?.phdsAwarded?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
-            ]
-          );
-
-          setFieldValue(
-            "form9External5",
+            "form9External4",
             res?.researchFellowships?.jrfSrfCount
           );
 
           setFieldValue(
-            "form9External51",
+            "form9External41",
             res?.researchFellowships?.phdScholarsCount
           );
 
           setFieldValue(
-            "form9External5Doc",
+            "form9External4Doc",
             res?.researchFellowships?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
+              { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
             ]
           );
 
@@ -524,6 +524,7 @@ const ResearchAndInnovationHSU = ({ setCountValue, onFormLoadComplete }) => {
           </CardContent>
         </Card>
       </Grid>
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

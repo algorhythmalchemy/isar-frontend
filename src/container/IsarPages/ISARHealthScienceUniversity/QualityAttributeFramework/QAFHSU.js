@@ -2554,27 +2554,27 @@ const QAFHSU = () => {
           highIndex: stepValues?.form9External3,
           citationIndex: stepValues?.form9External31,
         },
-        phdsAwarded: {
-          id: "9.4",
-          phdsAwardedCount: stepValues?.form9External4,
-          recognizedGuidesCount: stepValues?.form9External41,
-          supportingDocuments: stepValues?.form9External4Doc,
-        },
+        // phdsAwarded: {
+        //   id: "9.4",
+        //   phdsAwardedCount: stepValues?.form9External4,
+        //   recognizedGuidesCount: stepValues?.form9External41,
+        //   supportingDocuments: stepValues?.form9External4Doc,
+        // },
         researchFellowships: {
-          id: "9.5",
-          jrfSrfCount: stepValues?.form9External5,
-          phdScholarsCount: stepValues?.form9External51,
+          id: "9.4",
+          jrfSrfCount: stepValues?.form9External4,
+          phdScholarsCount: stepValues?.form9External41,
           supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
-          id: "9.6",
+          id: "9.5",
           iprGranted: stepValues?.form9External61[0],
           iprPublished: stepValues?.form9External61[1],
           oerContributed: stepValues?.form9External64[0],
           supportingDocuments: stepValues?.form9External6Doc,
         },
         consultancyAndTraining: {
-          id: "9.7",
+          id: "9.6",
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],
