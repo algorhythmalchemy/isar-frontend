@@ -21,6 +21,7 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import { Dosis } from "next/font/google";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
 
 function GovernanceAdministrationForm({
   setCountValue,
@@ -854,32 +855,16 @@ function GovernanceAdministrationForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="7.10"
-          key={"7.10"}
-          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.10 Faculty Retention</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box> */}
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
-                    <Typography variant="h6">7.10 Faculty Retention</Typography>
-                    <HelpTooltip
+                    <Typography variant="h6">
+                      {t("7.10 Faculty Retention")}
+                    </Typography>
+                    {/* <HelpTooltip
                       title={
                         <ul>
                           {[
@@ -890,7 +875,7 @@ function GovernanceAdministrationForm({
                           ))}
                         </ul>
                       }
-                    />
+                    /> */}
                   </Box>
                   <Box mb={2}>
                     <GlobalTemplateDownload
@@ -900,42 +885,18 @@ function GovernanceAdministrationForm({
                   </Box>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  Percentage of full-time teachers retained during the last
-                  three years
+                  {t(
+                    "Percentage of full-time teachers retained during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField
+                  <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
-                    label={"Please Enter Number"}
-                    disabled={
-                      disabled ||
-                      QuestionData?.["7.10"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                   />
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData?.["7.10"]?.review2?.reviewer2Decision == "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`7.questions[7.10]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["7.10"]?.review2?.reviewer2Message
-                  }
-                />
-              )}
-
-            {QuestionData?.["7.10"]?.review2?.reviewer2Decision ===
-              "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["7.10"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.10"]?.review2?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>

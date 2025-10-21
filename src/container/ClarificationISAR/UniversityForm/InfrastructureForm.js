@@ -102,6 +102,9 @@ export default function InfrastructureForm({
   const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
     "form3InfrastructureType"
   );
+  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
+    "form3Infrastructure22"
+  );
 
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
@@ -233,18 +236,14 @@ export default function InfrastructureForm({
         res?.learningResources?.percentageOfExpenditure
       );
 
-      setFieldValue(
-        "form3Infrastructure2Year1",
-        res?.learningResources?.expenditureOnBooks?.year1
-      );
-      setFieldValue(
-        "form3Infrastructure2Year2",
-        res?.learningResources?.expenditureOnBooks?.year2
-      );
-      setFieldValue(
-        "form3Infrastructure2Year3",
-        res?.learningResources?.expenditureOnBooks?.year3
-      );
+      setFieldValue("form3Infrastructure22", [
+        res?.learningResources?.expenditureOnBooks ?? {
+          year1: "",
+          year2: "",
+          year3: "",
+        },
+      ]);
+
       setFieldValue("form3Infrastructure21", [
         res?.learningResources?.totalExpenditureExcludingSalary,
       ]);
@@ -331,91 +330,57 @@ export default function InfrastructureForm({
           ref={Ref}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.1 Physical Infrastructure</Typography>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <Typography variant="h6">
+                {t("3.1 Physical Infrastructure")}
+              </Typography>
             </Box>
+
             <Typography variant="body1" sx={{ mb: 2 }}>
-              The physical infrastructure facilities available in the
-              institution include:
+              {t(
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+              )}
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
+            {/* Essential Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  Essential
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
+              {t("Essential Facilities")}
+            </Typography>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
 
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  Auxilliary
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-                disabled={
-                  disabled ||
-                  QuestionData?.["3.1"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-                disabled={
-                  disabled ||
-                  QuestionData?.["3.1"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
-              />
-            )}
+            {/* Auxiliary Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
-
           {QuestionData?.["3.1"]?.review2?.reviewer2Decision == "rejected" &&
             !disabled && (
               <CommonClarificationField
@@ -447,76 +412,62 @@ export default function InfrastructureForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.2 Learning Resources</Typography>
+              <Typography variant="h6">
+                {t("3.2 Learning Resources")}
+              </Typography>
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
-            <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on books, e-books and digital resources
-              (INR in lakhs)
-            </Typography>
-            <AutoFieldText
-              name={form3Infrastructure2.name}
-              value={form3Infrastructure2.value}
-            />
-
-            <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure on purchase/subscription of books, e-books and
-              digital resources year-wise during last three years (INR in Lakhs)
-            </Typography>
-            <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
-              <YearField
-                name={form3Infrastructure2Year1.name}
-                value={form3Infrastructure2Year1.value}
-                label="Year 1"
-                disabled={
-                  disabled ||
-                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
-              />
-              <YearField
-                name={form3Infrastructure2Year2.name}
-                value={form3Infrastructure2Year2.value}
-                label="Year 2"
-                disabled={
-                  disabled ||
-                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
-              />
-              <YearField
-                name={form3Infrastructure2Year3.name}
-                value={form3Infrastructure2Year3.value}
-                label="Year 3"
-                disabled={
-                  disabled ||
-                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
-              />
-            </Box>
-
-            <Typography>
-              3.2.2 Total Revenue Expenditure excluding salary year-wise during
-              the last three years (INR in Lakhs)
-            </Typography>
-            <FinancialYearField
-              name={form3Infrastructure21.name}
-              value={form3Infrastructure21.value}
-              option={[
-                "Total revenue expenditure excluding salary (INR in Lakhs)",
-              ]}
-              label="Financial Year"
-              disabled={
-                disabled ||
-                QuestionData?.["3.2"]?.review2?.reviewer2Decision != "rejected"
-              }
-            />
 
             <Grid container>
               <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 1 }}>
+                  {t(
+                    "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                  )}
+                </Typography>
+                <AutoFieldText
+                  name={form3Infrastructure2.name}
+                  value={form3Infrastructure2.value}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mt: 2 }}>
+                  {t(
+                    "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                  )}
+                </Typography>
+                <FinancialYearField
+                  name={form3Infrastructure22.name}
+                  value={form3Infrastructure22.value}
+                  option={[
+                    "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
+                  ]}
+                  label={t("Financial Year")}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography>
+                  {t(
+                    "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                  )}
+                </Typography>
+                <FinancialYearField
+                  name={form3Infrastructure21.name}
+                  value={form3Infrastructure21.value}
+                  option={[
+                    "Total revenue expenditure excluding salary (INR in Lakhs)",
+                  ]}
+                  label={t("Financial Year")}
+                  InputMode="decimal"
+                  Pattern="[0-9]*[.,]?[0-9]*"
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -544,11 +495,6 @@ export default function InfrastructureForm({
                     }}
                   >
                     <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
@@ -579,11 +525,6 @@ export default function InfrastructureForm({
 
                     {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form3Infrastructure2Doc", idx)
@@ -598,11 +539,6 @@ export default function InfrastructureForm({
                     {idx === form3Infrastructure2Doc.value.length - 1 &&
                       form3Infrastructure2Doc.value.length < 5 && (
                         <IconButton
-                          disabled={
-                            disabled ||
-                            QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
-                              "rejected"
-                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form3Infrastructure2Doc", "3.2")

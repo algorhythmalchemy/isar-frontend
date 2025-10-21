@@ -28,6 +28,7 @@ import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
 
 export default function CurriculumForm({
   SubmitForm,
@@ -117,24 +118,24 @@ export default function CurriculumForm({
 
   const fetchCurriculum = async () => {
     try {
-      const data = await getCurriculum(InstId, API_VARIANT_TYPE?.UNIVERSITY);
-      setCountValue(8);
+      const res = await getCurriculum(InstId, API_VARIANT_TYPE?.UNIVERSITY);
+      if (res) {
+        setCountValue(8);
 
-      if (data) {
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
-          data?.outcomeBasedCurriculum?.isObeAligned
+          res?.outcomeBasedCurriculum?.isObeAligned.toString()
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          data?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments[0]
         );
 
         // 1.2 Stakeholder Participation
         setFieldValue(
           "form1Curriculum2",
-          data?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
+          res?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
             optionId: item?.optionId,
             documents: item,
           }))
@@ -143,8 +144,8 @@ export default function CurriculumForm({
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          data.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
-            (item, index) => ({
+          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+            (item) => ({
               optionId: item?.optionId,
               documents: item,
             })
@@ -152,50 +153,69 @@ export default function CurriculumForm({
         );
 
         // 1.4 Practical and Industry Focus
-        setFieldValue(
-          "form1Curriculum41",
-          data.practicalAndIndustryFocus?.skillBasedPercentage || 0
-        );
-        setFieldValue(
-          "form1Curriculum43",
-          data.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-        );
+        // setFieldValue(
+        //   "form1Curriculum41",
+        //   res.practicalAndIndustryFocus?.skillBasedPercentage || 0
+        // );
+        // setFieldValue(
+        //   "form1Curriculum43",
+        //   res.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+        // );
 
         setFieldValue(
           "form1Curriculum42",
-          data.practicalAndIndustryFocus?.skillBasedCoursesCount
+          res.practicalAndIndustryFocus?.skillBasedCoursesCount
         );
         setFieldValue(
           "form1Curriculum44",
-          data.practicalAndIndustryFocus?.programsWithProjectsCount
+          res.practicalAndIndustryFocus?.programsWithProjectsCount
         );
         setFieldValue(
           "form1Curriculum45",
-          data.practicalAndIndustryFocus?.totalProgramsCount
+          res.practicalAndIndustryFocus?.totalProgramsCount
         );
         setFieldValue(
           "form1Curriculum4Doc",
-          data.practicalAndIndustryFocus?.supportingDocuments || [
+          res.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
           ]
         );
 
         // 1.5 Skill Orientation
-        setFieldValue(
-          "form1Curriculum5",
-          data.skillOrientation?.frameworkDocuments[0]?.documents.map(
-            (item, index) => ({
-              optionId: item?.optionId,
-              documents: item,
-            })
-          )
-        );
+        const skillOrientationData =
+          res.skillOrientation?.frameworkDocuments?.[0];
+        if (skillOrientationData) {
+          const optionId = skillOrientationData.optionId?.[0]; // Extract from array
+          const document = skillOrientationData.documents?.[0]; // Extract from array
+
+          setFieldValue("form1Curriculum5", {
+            optionId: optionId ? parseInt(optionId) : null,
+            documents: document || {
+              purpose: "",
+              fileId: "",
+              optionId: "",
+              questionId: "1.5",
+              previewUrl: "",
+            },
+          });
+        } else {
+          setFieldValue("form1Curriculum5", {
+            optionId: null,
+            documents: {
+              purpose: "",
+              fileId: "",
+              optionId: "",
+              questionId: "1.5",
+              previewUrl: "",
+            },
+          });
+        }
 
         // 1.6 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          data.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
-            (item, index) => ({
+          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+            (item) => ({
               optionId: item?.optionId,
               documents: item,
             })
@@ -205,31 +225,31 @@ export default function CurriculumForm({
         // 1.7 Online and Blended Learning
         setFieldValue(
           "form1Curriculum71",
-          data?.onlineAndBlendedLearning?.onlineCoursesCount
+          res?.onlineAndBlendedLearning?.onlineCoursesCount
         );
-        setFieldValue(
-          "form1Curriculum7",
-          data?.onlineAndBlendedLearning?.onlineCoursesCount || 0
-        );
+        // setFieldValue(
+        //   "form1Curriculum7",
+        //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
+        // );
         setFieldValue(
           "form1Curriculum7Doc",
-          data?.onlineAndBlendedLearning?.supportingDocuments || [
+          res?.onlineAndBlendedLearning?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
           ]
         );
 
         // 1.8 Curriculum Revision
-        setFieldValue(
-          "form1Curriculum8",
-          data?.curriculumRevision?.revisedCoursesPercentage
-        );
+        // setFieldValue(
+        //   "form1Curriculum8",
+        //   res?.curriculumRevision?.revisedCoursesPercentage
+        // );
         setFieldValue(
           "form1Curriculum81",
-          data?.curriculumRevision?.revisedCoursesCount
+          res?.curriculumRevision?.revisedCoursesCount
         );
         setFieldValue(
           "form1Curriculum84",
-          data?.curriculumRevision?.supportingDocuments || [
+          res?.curriculumRevision?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
           ]
         );
@@ -240,7 +260,6 @@ export default function CurriculumForm({
       console.error(err);
     }
   };
-
   return (
     <Grid container direction="column" spacing={3}>
       {/* 1.1 Outcome-based curriculum */}
@@ -743,58 +762,31 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="1.5"
-          key={"1.5"}
-          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.5 Skill Orientation</Typography>
+              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Skill-oriented Courses as per NCrF and offered by the
-                  institution are aligned with:
+                  {t(
+                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["1.5"]?.review2?.reviewer2Decision ===
-                        undefined ||
-                      QuestionData?.["1.5"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
+                  <RadioSelectWithDocument
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
-                    value={form1Curriculum5.value}
-                    options={["NSQF only", "NHEQF only", "NSQF & NHEQF"]}
+                    options={[
+                      t("NSQF only"),
+                      t("NHEQF only"),
+                      t("NSQF & NHEQF"),
+                    ]}
                   />
                 </FormControl>
               </Grid>
             </Grid>
-            {QuestionData?.["1.5"]?.review2?.reviewer2Decision == "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`1.questions[1.5]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["1.5"]?.review2?.reviewer2Message
-                  }
-                  groupId="a"
-                  sectionId="1"
-                  questionId="1.5"
-                />
-              )}
-
-            {QuestionData?.["1.5"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["1.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["1.5"]?.review2?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>

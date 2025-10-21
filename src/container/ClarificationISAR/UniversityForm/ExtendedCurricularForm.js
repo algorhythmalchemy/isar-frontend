@@ -27,6 +27,8 @@ import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIS
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import FormHelperText from "@mui/material/FormHelperText";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 function ExtendedCurricularForm({
   setCountValue,
@@ -62,6 +64,7 @@ function ExtendedCurricularForm({
   const [form6Field10, errorForm6Field10] = useField("form6Field10");
   const [form6Field11, errorForm6Field11] = useField("form6Field11");
   const [form6Field12, errorForm6Field12] = useField("form6Field12");
+  const [form6Field12Doc, errorForm6Field12Doc] = useField("form6Field12Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -96,107 +99,112 @@ function ExtendedCurricularForm({
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
+      if (res) {
+        setCountValue(6);
 
-      setFieldValue(
-        "form6Field7",
-        res?.sportsParticipation?.percentageOfStudentParticipated
-      );
+        // setFieldValue(
+        //   "form6Field7",
+        //   res?.sportsParticipation?.percentageOfStudentParticipated
+        // );
 
-      setFieldValue(
-        "form6Field1",
-        res?.domainRelatedEngagements?.supportingDocuments === null
-          ? []
-          : res?.domainRelatedEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
+        setFieldValue(
+          "form6Field1",
+          res?.domainRelatedEngagements?.supportingDocuments === null
+            ? []
+            : res?.domainRelatedEngagements?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
 
-      setFieldValue(
-        "form6Field2",
-        res?.culturalEngagements?.supportingDocuments === null
-          ? []
-          : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
-
-      setFieldValue(
-        "form6Field3",
-        res?.mentalWellbeing?.supportingDocuments === null
-          ? []
-          : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-      );
-
-      setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
-      setFieldValue("form6Field5", res?.valueEducation?.lecturesSeminarsCount);
-
-      // if you still want the raw docs array
-      setFieldValue(
-        "form6Field6Doc",
-        res?.valueEducation?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
-        ]
-      );
-
-      setFieldValue("form6Field8", [
-        res?.sportsParticipation?.participationData?.state,
-        res?.sportsParticipation?.participationData?.regional,
-        res?.sportsParticipation?.participationData?.national,
-      ]);
-
-      setFieldValue(
-        "form6Field9Doc",
-        res?.sportsParticipation?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
-        ]
-      );
-
-      setFieldValue(
-        "form6Field10",
-        res?.communityAndHealth?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-              (item) => ({
+        setFieldValue(
+          "form6Field2",
+          res?.culturalEngagements?.supportingDocuments === null
+            ? []
+            : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
                 optionId: item?.optionId,
                 documents: item,
-              })
-            )
-      );
+              }))
+        );
 
-      // other‑details field
-      setFieldValue(
-        "form6OtherCommunityDetails",
-        res?.communityAndHealth?.communityFocus?.otherCommunityDetails
-      );
-
-      setFieldValue(
-        "form6Field11",
-        res?.communityAndHealth?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-              (item) => ({
+        setFieldValue(
+          "form6Field3",
+          res?.mentalWellbeing?.supportingDocuments === null
+            ? []
+            : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
                 optionId: item?.optionId,
                 documents: item,
-              })
-            )
-      );
+              }))
+        );
 
-      setFieldValue(
-        "form6Field12",
-        res?.communityAndHealth?.villageAdopted?.supportingDocuments === null
-          ? []
-          : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-      );
+        setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+        setFieldValue(
+          "form6Field5",
+          res?.valueEducation?.lecturesSeminarsCount
+        );
+
+        // if you still want the raw docs array
+        setFieldValue(
+          "form6Field6Doc",
+          res?.valueEducation?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue("form6Field8", [
+          res?.sportsParticipation?.participationData?.state,
+          res?.sportsParticipation?.participationData?.regional,
+          res?.sportsParticipation?.participationData?.national,
+        ]);
+
+        setFieldValue(
+          "form6Field9Doc",
+          res?.sportsParticipation?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form6Field10",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        // other‑details field
+        setFieldValue(
+          "form6OtherCommunityDetails",
+          res?.communityAndHealth?.communityFocus?.otherCommunityDetails
+        );
+
+        setFieldValue(
+          "form6Field11",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        setFieldValue(
+          "form6Field12",
+          res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
+        );
+        setFieldValue(
+          "form6Field12Doc",
+          res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+        );
+      }
       setCountValue(7);
     } catch (err) {
       console.error(err);
@@ -815,20 +823,40 @@ function ExtendedCurricularForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  6.6.3 Adoption of villages (such as UBA)
                 </Typography>
-
-                <MultiSelectCheckboxField
-                  disabled={
-                    disabled ||
-                    QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
-                      "rejected"
-                  }
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={["Adoption of villages (such as UBA"]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm6Field5.touched && errorForm6Field5.error
+                  )}
+                >
+                  <YesNoField
+                    name={form6Field12.name}
+                    value={form6Field12.value}
+                  />
+                  {errorForm6Field5.touched && errorForm6Field5.error && (
+                    <FormHelperText>{errorForm6Field5.error}</FormHelperText>
+                  )}
+                </FormControl>
+                {form6Field12?.value?.toString() == "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"6.6.3"}
+                      namePurpose={`${form6Field12Doc.name}.purpose`}
+                      nameFile={`${form6Field12Doc.name}.fileId`}
+                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    />
+                  </Box>
+                )}
               </Grid>
             </Grid>
             {QuestionData?.["6.6"]?.review2?.reviewer2Decision == "rejected" &&

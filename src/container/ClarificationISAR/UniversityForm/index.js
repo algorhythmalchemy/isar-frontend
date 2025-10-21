@@ -157,17 +157,17 @@ const stepSchemas = [
           }),
         })
       ),
-    form1Curriculum5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
+    // form1Curriculum5: Yup.array()
+    //   .min(1, "Please select at least one option.")
+    //   .of(
+    //     Yup.object().shape({
+    //       optionId: Yup.number().required(),
+    //       documents: Yup.object().shape({
+    //         fileId: Yup.string().nullable().required("please Upload Document"),
+    //         previewUrl: Yup.string().nullable(),
+    //       }),
+    //     })
+    //   ),
     form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -621,17 +621,17 @@ const stepSchemas = [
           }),
         })
       ),
-    form6Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
+    // form6Field12: Yup.array()
+    //   .min(1, "Please select at least one option.")
+    //   .of(
+    //     Yup.object().shape({
+    //       optionId: Yup.number().required(),
+    //       documents: Yup.object().shape({
+    //         fileId: Yup.string().nullable().required("please Upload Document"),
+    //         previewUrl: Yup.string().nullable(),
+    //       }),
+    //     })
+    //   ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -1819,16 +1819,13 @@ export default function UniversityForm({
           totalProgramsCount: stepValues?.form1Curriculum45,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
+
         skillOrientation: {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
+              optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+              documents: [stepValues?.form1Curriculum5?.documents],
             },
           ],
         },
@@ -1981,11 +1978,7 @@ export default function UniversityForm({
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
@@ -2209,12 +2202,11 @@ export default function UniversityForm({
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };

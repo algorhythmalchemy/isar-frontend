@@ -26,6 +26,7 @@ export default function FinancialResourcesForm({
   disabled,
   QuestionData,
   SubmitForm,
+  Ref,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
