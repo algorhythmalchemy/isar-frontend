@@ -467,6 +467,9 @@ export default function FinancialResourcesForm({
                   ClarificationMessage={
                     QuestionData?.["4.1"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.1"
                 />
               )}
 
@@ -771,6 +774,9 @@ export default function FinancialResourcesForm({
                   ClarificationMessage={
                     QuestionData?.["4.2"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.2"
                 />
               )}
 
@@ -833,6 +839,9 @@ export default function FinancialResourcesForm({
                   ClarificationMessage={
                     QuestionData?.["4.3"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.3"
                 />
               )}
 

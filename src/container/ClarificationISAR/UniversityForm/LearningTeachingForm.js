@@ -271,6 +271,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.1"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.1"
                 />
               )}
 
@@ -344,6 +347,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.2"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.2"
                 />
               )}
 
@@ -404,6 +410,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.3"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.3"
                 />
               )}
 
@@ -465,6 +474,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.4"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.4"
                 />
               )}
 
@@ -527,6 +539,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.5"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.5"
                 />
               )}
 
@@ -587,6 +602,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.6"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.6"
                 />
               )}
 
@@ -838,6 +856,9 @@ export default function LearningSectionForm({
                   ClarificationMessage={
                     QuestionData?.["5.7"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.7"
                 />
               )}
 

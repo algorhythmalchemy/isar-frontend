@@ -230,7 +230,7 @@ const stepSchemas = [
   // Form 3 Validations
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
+      .length(10, "You must add exactly 10 items Essential form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -239,7 +239,7 @@ const stepSchemas = [
         })
       ),
     form3InfrastructureAuxilliary: Yup.array()
-      .length(10, "You must add exactly 11 items in Auxilliary form.")
+      .length(10, "You must add exactly 10 items in Auxilliary form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -309,15 +309,6 @@ const stepSchemas = [
           .required("Year‑3 is required"),
       })
     ),
-    form3Infrastructure2Year1: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure2Year2: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form3Infrastructure2Year3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -676,9 +667,9 @@ const stepSchemas = [
   }),
   // Form 7 Validations
   Yup.object().shape({
-    form7Field12: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form7Field12: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     form7Field1: Yup.array()
       .min(1, "Please select at least one option.")
       .of(

@@ -524,6 +524,9 @@ export default function FacultyForm({
                   ClarificationMessage={
                     QuestionData?.["2.2"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.2"
                 />
               )}
 
@@ -857,6 +860,9 @@ export default function FacultyForm({
                   ClarificationMessage={
                     QuestionData?.["2.3"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.3"
                 />
               )}
 

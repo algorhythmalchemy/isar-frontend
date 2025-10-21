@@ -389,6 +389,9 @@ export default function InfrastructureForm({
                 ClarificationMessage={
                   QuestionData?.["3.1"]?.review2?.reviewer2Message
                 }
+                groupId="a"
+                sectionId="3"
+                questionId="3.1"
               />
             )}
           {QuestionData?.["3.1"]?.review2?.reviewer2Decision === "rejected" &&
@@ -561,6 +564,9 @@ export default function InfrastructureForm({
                   ClarificationMessage={
                     QuestionData?.["3.2"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.2"
                 />
               )}
 
@@ -617,6 +623,9 @@ export default function InfrastructureForm({
                   ClarificationMessage={
                     QuestionData?.["3.3"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.3"
                 />
               )}
 
@@ -814,6 +823,9 @@ export default function InfrastructureForm({
                   ClarificationMessage={
                     QuestionData?.["3.4"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.4"
                 />
               )}
 
@@ -872,6 +884,9 @@ export default function InfrastructureForm({
                   ClarificationMessage={
                     QuestionData?.["3.5"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.5"
                 />
               )}
             {QuestionData?.["3.5"]?.review2?.reviewer2Decision === "rejected" &&
@@ -922,6 +937,9 @@ export default function InfrastructureForm({
                   ClarificationMessage={
                     QuestionData?.["3.6"]?.review2?.reviewer2Message
                   }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.6"
                 />
               )}
 

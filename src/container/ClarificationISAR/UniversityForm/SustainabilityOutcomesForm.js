@@ -427,6 +427,9 @@ function SustainabilityOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["10.1"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.1"
                 />
               )}
 
@@ -496,6 +499,9 @@ function SustainabilityOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["10.2"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.2"
                 />
               )}
 
@@ -574,6 +580,9 @@ function SustainabilityOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["10.3"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.3"
                 />
               )}
             {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
@@ -637,6 +646,9 @@ function SustainabilityOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["10.4"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.4"
                 />
               )}
             {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===

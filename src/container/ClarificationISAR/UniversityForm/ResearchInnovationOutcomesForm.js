@@ -419,6 +419,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.1"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.1"
                 />
               )}
 
@@ -616,6 +619,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.2"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.2"
                 />
               )}
 
@@ -690,6 +696,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.3"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.3"
                 />
               )}
 
@@ -884,6 +893,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.4"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.4"
                 />
               )}
 
@@ -1080,6 +1092,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.5"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.5"
                 />
               )}
 
@@ -1222,6 +1237,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.6"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.6"
                 />
               )}
 
@@ -1480,6 +1498,9 @@ function ResearchInnovationOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["9.7"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.7"
                 />
               )}
 

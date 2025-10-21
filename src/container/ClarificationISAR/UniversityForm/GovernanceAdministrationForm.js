@@ -237,6 +237,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.1"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.1"
                 />
               )}
 
@@ -297,6 +300,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.2"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.2"
                 />
               )}
 
@@ -377,6 +383,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.2"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.2"
                 />
               )}
 
@@ -439,6 +448,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.3"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.3"
                 />
               )}
 
@@ -502,6 +514,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.4"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.4"
                 />
               )}
 
@@ -568,6 +583,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.5"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.5"
                 />
               )}
 
@@ -644,6 +662,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.6"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.6"
                 />
               )}
 
@@ -717,6 +738,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.7"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.7"
                 />
               )}
 
@@ -781,6 +805,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.8"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.8"
                 />
               )}
 
@@ -837,6 +864,9 @@ function GovernanceAdministrationForm({
                   ClarificationMessage={
                     QuestionData?.["7.9"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.9"
                 />
               )}
 

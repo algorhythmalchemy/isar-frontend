@@ -329,6 +329,9 @@ function StudentOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["8.1"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.1"
                 />
               )}
 
@@ -484,6 +487,9 @@ function StudentOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["8.2"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.2"
                 />
               )}
 
@@ -616,6 +622,9 @@ function StudentOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["8.3"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.3"
                 />
               )}
 
@@ -720,6 +729,9 @@ function StudentOutcomesForm({
                   ClarificationMessage={
                     QuestionData?.["8.4"]?.review2?.reviewer2Message
                   }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.4"
                 />
               )}
 

@@ -260,6 +260,9 @@ function ExtendedCurricularForm({
                   ClarificationMessage={
                     QuestionData?.["6.1"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.1"
                 />
               )}
             {QuestionData?.["6.1"]?.review2?.reviewer2Decision === "rejected" &&
@@ -319,6 +322,9 @@ function ExtendedCurricularForm({
                   ClarificationMessage={
                     QuestionData?.["6.2"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.2"
                 />
               )}
 
@@ -381,6 +387,9 @@ function ExtendedCurricularForm({
                   ClarificationMessage={
                     QuestionData?.["6.3"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.3"
                 />
               )}
 
@@ -553,6 +562,9 @@ function ExtendedCurricularForm({
                   ClarificationMessage={
                     QuestionData?.["6.4"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.4"
                 />
               )}
 
@@ -724,6 +736,9 @@ function ExtendedCurricularForm({
                   ClarificationMessage={
                     QuestionData?.["6.5"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.5"
                 />
               )}
 
@@ -867,6 +882,9 @@ function ExtendedCurricularForm({
                   ClarificationMessage={
                     QuestionData?.["6.6"]?.review2?.reviewer2Message
                   }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.6"
                 />
               )}
 
