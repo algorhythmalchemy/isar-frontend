@@ -27,8 +27,16 @@ import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-function StudentOutcomesAFC({ setCountValue }) {
+function StudentOutcomesAFC({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -261,6 +269,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student2.name}
                 value={form8Student2.value}
                 option={[
@@ -314,6 +327,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"3.4"}
                     nameFile={`form8Student4Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
@@ -362,6 +380,27 @@ function StudentOutcomesAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.1"
+                />
+              )}
+
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.1"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -427,6 +466,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
@@ -442,6 +486,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
@@ -480,7 +529,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"3.4"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
+                    QuestionId={"8.2"}
                     nameFile={`form8Student8Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student8Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student8Doc[${idx}].purpose`}
@@ -505,6 +559,11 @@ function StudentOutcomesAFC({ setCountValue }) {
 
                   {form8Student8Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student8Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -517,6 +576,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                   {idx === form8Student8Doc.value.length - 1 &&
                     form8Student8Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleAdd("form8Student8Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -528,6 +592,27 @@ function StudentOutcomesAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.2"
+                />
+              )}
+
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.2"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -574,6 +659,11 @@ function StudentOutcomesAFC({ setCountValue }) {
               </Typography>
 
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student10.name}
                 value={form8Student10.value}
                 option={[
@@ -591,6 +681,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
@@ -632,7 +727,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"3.4"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
+                    QuestionId={"8.3"}
                     nameFile={`form8Student12Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student12Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student12Doc[${idx}].purpose`}
@@ -657,6 +757,11 @@ function StudentOutcomesAFC({ setCountValue }) {
 
                   {form8Student12Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student12Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -669,6 +774,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                   {idx === form8Student12Doc.value.length - 1 &&
                     form8Student12Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleAdd("form8Student12Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -680,6 +790,27 @@ function StudentOutcomesAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.3"
+                />
+              )}
+
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.3"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -711,6 +842,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student13.name}
                     value={form8Student13.value}
                     label={t("Please Enter Number")}
@@ -727,6 +863,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student14.name}
                     value={form8Student14.value}
                     label={t("Please Enter Number")}
@@ -755,7 +896,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"3.4"}
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"8.4"}
                         nameFile={`form8Student15Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student15Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student15Doc[${idx}].purpose`}
@@ -780,6 +926,11 @@ function StudentOutcomesAFC({ setCountValue }) {
 
                       {form8Student15Doc.value.length > 1 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleRemove("form8Student15Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -792,6 +943,11 @@ function StudentOutcomesAFC({ setCountValue }) {
                       {idx === form8Student15Doc.value.length - 1 &&
                         form8Student15Doc.value.length < 5 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["8.4"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
                               handleAdd("form8Student15Doc", "3.4")
@@ -807,6 +963,27 @@ function StudentOutcomesAFC({ setCountValue }) {
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.4"
+                />
+              )}
+
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.4"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -863,7 +1040,12 @@ function StudentOutcomesAFC({ setCountValue }) {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.5"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"8.5"}
                         nameFile={`form8Student16Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student16Doc[${idx}].purpose`}
@@ -890,6 +1072,27 @@ function StudentOutcomesAFC({ setCountValue }) {
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.5"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.5"
+                />
+              )}
+
+            {QuestionData?.["8.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.5"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

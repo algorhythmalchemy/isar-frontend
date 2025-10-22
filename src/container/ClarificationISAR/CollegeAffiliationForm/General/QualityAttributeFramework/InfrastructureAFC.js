@@ -30,6 +30,8 @@ import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -51,7 +53,13 @@ const table2 = [
   { id: 14, label: "Ladies 	common room" },
 ];
 
-const InfrastructureAFC = ({ setCountValue }) => {
+const InfrastructureAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -315,6 +323,10 @@ const InfrastructureAFC = ({ setCountValue }) => {
               {t("Essential Facilities")}
             </Typography>
             <FacilitiesTable
+              disabled={
+                disabled ||
+                QuestionData?.["3.1"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3Infrastructure1.name}
               value={form3Infrastructure1.value}
               FACILITIES={table1}
@@ -323,11 +335,35 @@ const InfrastructureAFC = ({ setCountValue }) => {
               {t("Auxiliary Facilities")}
             </Typography>
             <FacilitiesTable2
+              disabled={
+                disabled ||
+                QuestionData?.["3.1"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3InfrastructureAuxilliary2.name}
               value={form3InfrastructureAuxilliary2.value}
               FACILITIES={table2}
             />
           </CardContent>
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision == "rejected" &&
+            !disabled && (
+              <CommonClarificationField
+                SubmitForm={SubmitForm}
+                FormName={`3.questions[3.1]clarification.heiResponse`}
+                ClarificationMessage={
+                  QuestionData?.["3.1"]?.review2?.reviewer2Message
+                }
+                groupId="a"
+                sectionId="3"
+                questionId="3.1"
+              />
+            )}
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision === "rejected" &&
+            disabled && (
+              <CommonCalrificationReplay
+                message={QuestionData?.["3.1"]?.review2?.reviewer2Message}
+                reply={QuestionData?.["3.1"]?.review2?.heiResponse}
+              />
+            )}
         </Card>
       </Grid>
 
@@ -364,6 +400,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
 
             <FormControl>
               <InputTextField
+                disabled={
+                  disabled ||
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
@@ -376,6 +417,10 @@ const InfrastructureAFC = ({ setCountValue }) => {
               )}
             </Typography>
             <FinancialYearField
+              disabled={
+                disabled ||
+                QuestionData?.["3.2"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
@@ -418,6 +463,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure6Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure6Doc[${idx}].previewUrl`}
@@ -448,6 +498,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
 
                     {form3Infrastructure6Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form3Infrastructure6Doc", idx)
@@ -462,6 +517,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     {idx === form3Infrastructure6Doc.value.length - 1 &&
                       form3Infrastructure6Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form3Infrastructure6Doc", "3.2")
@@ -476,6 +536,27 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.2"
+                />
+              )}
+
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.2"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -496,6 +577,10 @@ const InfrastructureAFC = ({ setCountValue }) => {
             </Typography>
 
             <MultiSelectCheckboxField
+              disabled={
+                disabled ||
+                QuestionData?.["3.3"]?.review2?.reviewer2Decision != "rejected"
+              }
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
@@ -514,6 +599,27 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 // ),
               ]}
             />
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.3"
+                />
+              )}
+
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.3"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -545,6 +651,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     name={form3Infrastructure8.name}
                     value={form3Infrastructure8.value}
                     label={"Please Enter Number"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                   />
                 </FormControl>
               </Grid>
@@ -572,6 +683,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
                     label={t("Please Enter Number")}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                   />
                 </FormControl>
               </Grid>
@@ -604,6 +720,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"3.4"}
                       nameFile={`form3Infrastructure11Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure11Doc[${idx}].previewUrl`}
@@ -634,6 +755,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
 
                     {form3Infrastructure11Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form3Infrastructure11Doc", idx)
@@ -648,6 +774,11 @@ const InfrastructureAFC = ({ setCountValue }) => {
                     {idx === form3Infrastructure11Doc.value.length - 1 &&
                       form3Infrastructure11Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form3Infrastructure11Doc", "3.4")
@@ -662,6 +793,27 @@ const InfrastructureAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.4"
+                />
+              )}
+
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.4"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

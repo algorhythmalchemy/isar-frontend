@@ -693,8 +693,12 @@ function StudentOutcomesForm({
                       }}
                     >
                       <SupportingDocument
-                        disabled={true}
-                        QuestionId={"1.8"}
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"8.4"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student4Doc[${idx}].purpose`}

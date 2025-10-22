@@ -847,6 +847,11 @@ function ExtendedCurricularForm({
                   )}
                 >
                   <YesNoField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form6Field12.name}
                     value={form6Field12.value}
                   />
@@ -860,6 +865,11 @@ function ExtendedCurricularForm({
                       <Typography>{t("Supporting Document")}</Typography>
                     </Box>
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"6.6.3"}
                       namePurpose={`${form6Field12Doc.name}.purpose`}
                       nameFile={`${form6Field12Doc.name}.fileId`}

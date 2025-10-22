@@ -350,6 +350,10 @@ export default function InfrastructureForm({
               {t("Essential Facilities")}
             </Typography>
             <FacilitiesTable
+              disabled={
+                disabled ||
+                QuestionData?.["3.1"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3Infrastructure1.name}
               value={form3Infrastructure1.value}
               FACILITIES={table1}
@@ -369,6 +373,10 @@ export default function InfrastructureForm({
               {t("Auxiliary Facilities")}
             </Typography>
             <FacilitiesTable2
+              disabled={
+                disabled ||
+                QuestionData?.["3.1"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3InfrastructureAuxilliary.name}
               value={form3InfrastructureAuxilliary.value}
               FACILITIES={table2}
@@ -441,6 +449,11 @@ export default function InfrastructureForm({
                   )}
                 </Typography>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form3Infrastructure22.name}
                   value={form3Infrastructure22.value}
                   option={[
@@ -457,6 +470,11 @@ export default function InfrastructureForm({
                   )}
                 </Typography>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form3Infrastructure21.name}
                   value={form3Infrastructure21.value}
                   option={[
@@ -498,6 +516,11 @@ export default function InfrastructureForm({
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure2Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure2Doc[${idx}].previewUrl`}
@@ -528,6 +551,11 @@ export default function InfrastructureForm({
 
                     {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form3Infrastructure2Doc", idx)
@@ -542,6 +570,11 @@ export default function InfrastructureForm({
                     {idx === form3Infrastructure2Doc.value.length - 1 &&
                       form3Infrastructure2Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form3Infrastructure2Doc", "3.2")
