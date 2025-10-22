@@ -1780,8 +1780,10 @@ export default function UniversityForm({
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          obeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments:
+            stepValues?.form1Curriculum1 === "true"
+              ? [stepValues?.form1Curriculum1Doc]
+              : null,
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -1810,7 +1812,6 @@ export default function UniversityForm({
           totalProgramsCount: stepValues?.form1Curriculum45,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
-
         skillOrientation: {
           id: "1.5",
           frameworkDocuments: [
