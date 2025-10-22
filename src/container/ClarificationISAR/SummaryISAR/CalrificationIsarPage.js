@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/system/Box";
-import UniversityForm from "../UniversityForm";
 import { useAuth } from "@/context/AuthContext";
 import { getIsarHeiResponse, getIsarHeiSummary } from "@/lib/axiosApiServices";
 import Grid from "@mui/system/Grid";
@@ -10,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { setStep } from "@/store/isarQualitySlice";
+import UniversityForm from "../UniversityForm/General";
 
 function CalrificationIsarPage() {
   const router = useRouter();

@@ -1,0 +1,259 @@
+import React, { useState } from "react";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Chip from "@mui/material/Chip";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Typography from "@mui/material/Typography";
+
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
+import { useTranslation } from "react-i18next";
+
+import NaaCLoader from "@/components/NaaCLoader";
+
+import { PreviewFile } from "@/lib/axiosApiServices";
+
+const PreviewLearningAndTeachingHSAFC = ({ formData }) => {
+  const { t } = useTranslation();
+  const [isPreviewing, setIsPreviewing] = useState(false);
+
+  const renderSelectedOptions = (documents) => {
+    if (!documents || documents.length === 0) return "None selected";
+    const selectedOptions = documents.map((doc) => doc.purpose);
+    return (
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 1 }}>
+        {selectedOptions.map((option, index) => (
+          <Chip
+            key={index}
+            label={option}
+            variant="outlined"
+            color="primary"
+            onClick={() => {}}
+          />
+        ))}
+      </Box>
+    );
+  };
+
+  const formatDisplayValue = (value, fieldType) => {
+    if (value === null || value === undefined || value === "") return "N/A";
+    if (fieldType === "file") {
+      const handlePreview = async (e) => {
+        e.preventDefault();
+        setIsPreviewing(true);
+        try {
+          const mediaId = String(value);
+          if (!mediaId) {
+            alert("Invalid file reference.");
+            return;
+          }
+          const result = await PreviewFile(mediaId);
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            alert("File not available for preview.");
+          }
+        } catch (err) {
+          alert("Failed to preview file.");
+        } finally {
+          setIsPreviewing(false);
+        }
+      };
+
+      return (
+        <>
+          {isPreviewing && <NaaCLoader />}
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<OpenInNewIcon />}
+            onClick={handlePreview}
+            disabled={isPreviewing}
+          >
+            {t("View_File")}
+          </Button>
+        </>
+      );
+    }
+  };
+
+  const renderDocuments = (documents, showPurpose = false) => {
+    if (!documents || documents.length === 0) return "No documents uploaded";
+    return documents.map((doc, index) => (
+      <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
+        {showPurpose && (
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            {doc.purpose}:
+          </Typography>
+        )}
+        {formatDisplayValue(doc.fileId, "file")}
+      </Box>
+    ));
+  };
+
+  return (
+    <Grid container direction="column" spacing={2}>
+      {/* 5.1 Pedagogical Approaches */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("5.1 Pedagogical Approaches")}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {t("Teaching-learning strategies include")}
+            </Typography>
+            {renderSelectedOptions(
+              formData?.pedagogicalApproaches?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.pedagogicalApproaches?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.2 Learning Management System */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("5.2 Learning Management System")}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {t(
+                "Effective use of the Institution’s LMS is reflected through the following:"
+              )}
+            </Typography>
+            {renderSelectedOptions(
+              formData?.learningManagementSystem?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.learningManagementSystem?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.3 Internships,Projects, etc */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("5.3 Internships,Projects, etc")}
+            </Typography>
+            <Typography variant="subtitle1" color="text.secondary" gutterBottom>
+              {t(
+                "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+              )}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
+                    )}
+                  </Typography>
+                  <TableContainer component={Paper}>
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{t("Academic Year")}</TableCell>
+                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          <TableCell align="right">{t("Year-2")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {t(
+                              "Number of students undertaking projects, internships and on-thejob-training (OJT)"
+                            )}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.ojtAndInternships?.data?.year1}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.ojtAndInternships?.data?.year2}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.ojtAndInternships?.data?.year3}
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+            </Grid>
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.ojtAndInternships?.supportingDocuments
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.4 Catering to Learning Diversity */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("5.4 Catering to Learning Diversity")}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {t("Support for Differential Learning includes:")}
+            </Typography>
+            {renderSelectedOptions(
+              formData?.learningDiversitySupport?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.learningDiversitySupport?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
+  );
+};
+
+export default PreviewLearningAndTeachingHSAFC;
