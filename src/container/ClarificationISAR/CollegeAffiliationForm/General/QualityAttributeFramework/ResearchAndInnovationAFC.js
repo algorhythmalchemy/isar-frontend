@@ -125,6 +125,9 @@ function ResearchAndInnovationAFC({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.1"
+          key={"9.1"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -321,6 +324,9 @@ function ResearchAndInnovationAFC({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.2"
+          key={"9.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>

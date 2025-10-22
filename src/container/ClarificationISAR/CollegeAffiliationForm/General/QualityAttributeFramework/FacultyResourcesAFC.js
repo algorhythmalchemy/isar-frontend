@@ -203,6 +203,9 @@ const FacultyResourcesAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.1"
+          key={"2.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -226,6 +229,9 @@ const FacultyResourcesAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.2"
+          key={"2.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -625,6 +631,9 @@ const FacultyResourcesAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.3"
+          key={"2.3"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>

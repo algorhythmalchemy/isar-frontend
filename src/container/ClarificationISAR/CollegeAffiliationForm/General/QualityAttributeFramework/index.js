@@ -994,6 +994,9 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       <Formik
         initialValues={{
           ...valuesA,
+          ...data["a"],
+          ...data["b"],
+          ...data["c"],
         }}
         validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}

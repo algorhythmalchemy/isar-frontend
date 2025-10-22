@@ -220,6 +220,9 @@ const ExtendedCurricularAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.1"
+          key={"6.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -285,6 +288,9 @@ const ExtendedCurricularAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.2"
+          key={"6.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -351,6 +357,9 @@ const ExtendedCurricularAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.3"
+          key={"6.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -418,6 +427,9 @@ const ExtendedCurricularAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.4"
+          key={"6.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -597,6 +609,9 @@ const ExtendedCurricularAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.5"
+          key={"6.5"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -786,6 +801,9 @@ const ExtendedCurricularAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.6"
+          key={"6.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>

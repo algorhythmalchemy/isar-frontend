@@ -231,7 +231,13 @@ function StudentOutcomesAFC({
     <Grid container direction="column" spacing={3}>
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.1"
+          key={"8.1"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -407,7 +413,13 @@ function StudentOutcomesAFC({
 
       {/* 8.2 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.2"
+          key={"8.2"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.2 Pass Percentage</Typography>
@@ -619,7 +631,13 @@ function StudentOutcomesAFC({
 
       {/* 8.3 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.3"
+          key={"8.3"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.3 Graduate Progression</Typography>
@@ -817,7 +835,13 @@ function StudentOutcomesAFC({
 
       {/* 8.4 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.4"
+          key={"8.4"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -990,7 +1014,13 @@ function StudentOutcomesAFC({
 
       {/* 8.5 Final “Database” section */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.5"
+          key={"8.5"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">

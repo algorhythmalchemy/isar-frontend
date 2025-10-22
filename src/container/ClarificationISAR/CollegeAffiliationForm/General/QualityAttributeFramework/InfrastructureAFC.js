@@ -241,6 +241,9 @@ const InfrastructureAFC = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="3.1"
+          key={"3.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -369,7 +372,13 @@ const InfrastructureAFC = ({
 
       {/* 3.2 Learning Resources */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="3.2"
+          key={"3.2"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
@@ -563,7 +572,13 @@ const InfrastructureAFC = ({
 
       {/* 3.5 Divyangjan-friendly Facilities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="3.3"
+          key={"3.3"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
@@ -626,7 +641,13 @@ const InfrastructureAFC = ({
 
       {/* 3.4 IT Infrastructure */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="3.4"
+          key={"3.4"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
