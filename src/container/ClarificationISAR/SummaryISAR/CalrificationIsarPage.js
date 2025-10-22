@@ -10,6 +10,7 @@ import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
 import { setStep } from "@/store/isarQualitySlice";
 import UniversityForm from "../UniversityForm/General";
+import AffiliateGeneral from "../CollegeAffiliationForm/General/QualityAttributeFramework";
 
 function CalrificationIsarPage() {
   const router = useRouter();
@@ -49,7 +50,14 @@ function CalrificationIsarPage() {
             ISAR Clarification
           </Typography>
           <Divider />
-          <UniversityForm
+          {/* <UniversityForm
+            disabled={false}
+            data={heiData}
+            SectinKey={section}
+            FieldId={field}
+          /> */}
+
+          <AffiliateGeneral
             disabled={false}
             data={heiData}
             SectinKey={section}

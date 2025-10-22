@@ -7,14 +7,11 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-
 import CheckIcon from "@mui/icons-material/Check";
-
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -38,6 +35,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
+import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculumAFC = lazy(() => import("./CurriculumAFC"));
@@ -61,7 +59,7 @@ const SustainabilityOutcomesAFC = lazy(() =>
 // Section D Form
 const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactAFC"));
 
-const QAFAFC = () => {
+const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -84,6 +82,36 @@ const QAFAFC = () => {
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
+  const FinalDataHeiUpdate = async () => {
+    const payload = {
+      status: "r2-marking-pending",
+    };
+    try {
+      const res = await UpdateIsarHeiStatus(InstId, payload);
+      notify({
+        message: res?.message || "Submitted Successfully",
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (error) {
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const sectionRefs = useRef({});
 
   // Group sections under headings
@@ -92,36 +120,44 @@ const QAFAFC = () => {
       header: t("A. Input Attribute"),
       sections: [
         {
+          id: 1,
           key: "curriculum",
           title: t("1. Curriculum"),
           questions: 3,
           form: CurriculumAFC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          questionData: data?.["a"]?.["1"]?.questions,
         },
         {
+          id: 2,
           key: "faculty",
           title: t("2. Faculty Resources"),
           questions: 3,
           form: FacultyResourcesAFC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          questionData: data?.["a"]?.["2"]?.questions,
         },
         {
+          id: 3,
           key: "infrastructure",
           title: t("3. Infrastructure"),
           questions: 4,
           form: InfrastructureAFC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          questionData: data?.["a"]?.["3"]?.questions,
         },
         {
+          id: 4,
           key: "financial",
           title: t("4. Financial Resources & Management"),
           questions: 1,
           form: FinancialResourcesAFC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          questionData: data?.["a"]?.["4"]?.questions,
         },
       ],
     },
@@ -129,28 +165,34 @@ const QAFAFC = () => {
       header: t("B. Process Attribute"),
       sections: [
         {
+          id: 5,
           key: "learningTeaching",
           title: t("5. Learning & Teaching"),
           questions: 4,
           form: LearningAndTeachingAFC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          questionData: data?.["b"]?.["5"]?.questions,
         },
         {
+          id: 6,
           key: "extended",
           title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularAFC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          questionData: data?.["b"]?.["6"]?.questions,
         },
         {
+          id: 7,
           key: "governance",
           title: t("7. Governance & Administration"),
           questions: 7,
           form: GovernanceAndAdministrationAFC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          questionData: data?.["b"]?.["7"]?.questions,
         },
       ],
     },
@@ -158,62 +200,60 @@ const QAFAFC = () => {
       header: t("C. Outcome Attribute"),
       sections: [
         {
+          id: 8,
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
           questions: 5,
           form: StudentOutcomesAFC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          questionData: data?.["c"]?.["8"]?.questions,
         },
         {
+          id: 9,
           key: "researchInnovation",
           title: t("9. Research & Innovation Outcomes"),
           questions: 2,
           form: ResearchAndInnovationAFC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          questionData: data?.["c"]?.["9"]?.questions,
         },
         {
+          id: 10,
           key: "sustainability",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesAFC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
+          questionData: data?.["c"]?.["10"]?.questions,
         },
       ],
     },
-    {
-      header: t("D. Extended Attribute"),
-      sections: [
-        {
-          key: "uniqueness",
-          title: t("11. Uniqueness‑Impact/Situatedness"),
-          questions: 1,
-          form: UniquenessImpactAFC,
-          total: uniquenessFormCount,
-          setCount: setUniquenessFormCount,
-        },
-      ],
-    },
+    // {
+    //   header: t("D. Extended Attribute"),
+    //   sections: [
+    //     {
+    //       key: "uniqueness",
+    //       title: t("11. Uniqueness‑Impact/Situatedness"),
+    //       questions: 1,
+    //       form: UniquenessImpactAFC,
+    //       total: uniquenessFormCount,
+    //       setCount: setUniquenessFormCount,
+    //     },
+    //   ],
+    // },
   ];
 
   useEffect(() => {
-    // Find which sectionKey corresponds to collegeAFCCurrentStep
-    let count = 0;
-    outer: for (const group of sectionGroups) {
-      for (const section of group.sections) {
-        if (count === collegeAFCCurrentStep) {
-          const node = sectionRefs.current[section.key];
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          break outer;
-        }
-        count++;
-      }
+    if (FieldId && sectionRefs.current[FieldId]) {
+      sectionRefs.current[FieldId].scrollIntoView({
+        behavior: "smooth",
+        block: "start", // or "center", "nearest"
+      });
     }
-  }, [collegeAFCCurrentStep]);
+  }, [FieldId]);
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -224,15 +264,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setCurriculumFormCount(3);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -256,15 +288,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -288,15 +312,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setInfrastructureFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -320,15 +336,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -352,15 +360,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setLearningTeachingFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -384,15 +384,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -416,15 +408,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setGovernanceFormCount(7);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -448,15 +432,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setStudentOutcomesFormCount(5);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -480,15 +456,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setResearchInnovationFormCount(2);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -512,15 +480,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -544,15 +504,7 @@ const QAFAFC = () => {
       );
       if (res) {
         setUniquenessFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeAFCStep(null));
         router.push(routes?.ISAR_COLLEGE_STUDENT_DETAILS);
       }
     } catch (error) {
@@ -1039,9 +991,6 @@ const QAFAFC = () => {
 
   return (
     <Box>
-      <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
-      </Typography>
       <Formik
         initialValues={{
           ...valuesA,
@@ -1155,9 +1104,15 @@ const QAFAFC = () => {
                           <Suspense
                             fallback={<Typography>Loading form…</Typography>}
                           >
-                            <FormComponent setCountValue={item?.setCount} />
+                            <FormComponent
+                              setCountValue={item?.setCount}
+                              QuestionData={item?.questionData}
+                              disabled={disabled}
+                              SubmitForm={submitForm}
+                              Ref={(el) => (sectionRefs.current[FieldId] = el)}
+                            />
                           </Suspense>
-                          <Box mt={2} display="flex" justifyContent="flex-end">
+                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
                             {globalIndex > 0 && (
                               <Button
                                 variant="outlined"
@@ -1176,7 +1131,7 @@ const QAFAFC = () => {
                             >
                               {t("Save & Next")}
                             </Button>
-                          </Box>
+                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
@@ -1187,8 +1142,24 @@ const QAFAFC = () => {
           </Form>
         )}
       </Formik>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Button
+          variant="contained"
+          onClick={() => {
+            FinalDataHeiUpdate();
+          }}
+        >
+          Submit To Coordinator
+        </Button>
+      </Box>
     </Box>
   );
 };
 
-export default QAFAFC;
+export default AffiliateGeneral;
