@@ -38,6 +38,7 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
+import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 
 // Section A Forms
 const CurriculumATC = lazy(() => import("./CurriculumATC"));
@@ -61,7 +62,13 @@ const SustainabilityOutcomesATC = lazy(() =>
 // Section D Form
 const UniquenessImpactATC = lazy(() => import("./UniquenessImpactATC"));
 
-const QAFATC = () => {
+const AutonomousGeneralClarification = ({
+  disabled,
+  status,
+  data,
+  SectinKey,
+  FieldId,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -84,6 +91,36 @@ const QAFATC = () => {
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
+  const FinalDataHeiUpdate = async () => {
+    const payload = {
+      status: "r2-marking-pending",
+    };
+    try {
+      const res = await UpdateIsarHeiStatus(InstId, payload);
+      notify({
+        message: res?.message || "Submitted Successfully",
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (error) {
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const sectionRefs = useRef({});
 
   // Group sections under headings
@@ -98,6 +135,7 @@ const QAFATC = () => {
           form: CurriculumATC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          questionData: data?.["a"]?.["1"]?.questions,
         },
         {
           key: "faculty",
@@ -106,6 +144,7 @@ const QAFATC = () => {
           form: FacultyResourcesATC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          questionData: data?.["a"]?.["2"]?.questions,
         },
         {
           key: "infrastructure",
@@ -114,6 +153,7 @@ const QAFATC = () => {
           form: InfrastructureATC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          questionData: data?.["a"]?.["3"]?.questions,
         },
         {
           key: "financial",
@@ -122,6 +162,7 @@ const QAFATC = () => {
           form: FinancialResourcesATC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          questionData: data?.["a"]?.["4"]?.questions,
         },
       ],
     },
@@ -135,6 +176,7 @@ const QAFATC = () => {
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          questionData: data?.["b"]?.["5"]?.questions,
         },
         {
           key: "extended",
@@ -143,6 +185,7 @@ const QAFATC = () => {
           form: ExtendedCurricularATC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          questionData: data?.["b"]?.["6"]?.questions,
         },
         {
           key: "governance",
@@ -151,6 +194,7 @@ const QAFATC = () => {
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          questionData: data?.["b"]?.["7"]?.questions,
         },
       ],
     },
@@ -164,6 +208,7 @@ const QAFATC = () => {
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          questionData: data?.["c"]?.["8"]?.questions,
         },
         {
           key: "researchInnovation",
@@ -172,6 +217,7 @@ const QAFATC = () => {
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          questionData: data?.["c"]?.["9"]?.questions,
         },
         {
           key: "sustainability",
@@ -180,40 +226,33 @@ const QAFATC = () => {
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
+          questionData: data?.["c"]?.["10"]?.questions,
         },
       ],
     },
-    {
-      header: t("D. Extended Attribute"),
-      sections: [
-        {
-          key: "uniqueness",
-          title: t("11. Uniqueness & Impact"),
-          questions: 1,
-          form: UniquenessImpactATC,
-          total: uniquenessFormCount,
-          setCount: setUniquenessFormCount,
-        },
-      ],
-    },
+    // {
+    //   header: t("D. Extended Attribute"),
+    //   sections: [
+    //     {
+    //       key: "uniqueness",
+    //       title: t("11. Uniqueness & Impact"),
+    //       questions: 1,
+    //       form: UniquenessImpactATC,
+    //       total: uniquenessFormCount,
+    //       setCount: setUniquenessFormCount,
+    //     },
+    //   ],
+    // },
   ];
 
   useEffect(() => {
-    // Find which sectionKey corresponds to collegATCCurrentStep
-    let count = 0;
-    outer: for (const group of sectionGroups) {
-      for (const section of group.sections) {
-        if (count === collegATCCurrentStep) {
-          const node = sectionRefs.current[section.key];
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          break outer;
-        }
-        count++;
-      }
+    if (FieldId && sectionRefs.current[FieldId]) {
+      sectionRefs.current[FieldId].scrollIntoView({
+        behavior: "smooth",
+        block: "start", // or "center", "nearest"
+      });
     }
-  }, [collegATCCurrentStep]);
+  }, [FieldId]);
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -224,15 +263,7 @@ const QAFATC = () => {
       );
       if (res) {
         setCurriculumFormCount(8);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -256,15 +287,7 @@ const QAFATC = () => {
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -288,15 +311,7 @@ const QAFATC = () => {
       );
       if (res) {
         setInfrastructureFormCount(5);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -320,15 +335,7 @@ const QAFATC = () => {
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -352,15 +359,7 @@ const QAFATC = () => {
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -384,15 +383,7 @@ const QAFATC = () => {
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -416,15 +407,7 @@ const QAFATC = () => {
       );
       if (res) {
         setGovernanceFormCount(8);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -448,15 +431,7 @@ const QAFATC = () => {
       );
       if (res) {
         setStudentOutcomesFormCount(4);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -480,15 +455,7 @@ const QAFATC = () => {
       );
       if (res) {
         setResearchInnovationFormCount(4);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -512,15 +479,7 @@ const QAFATC = () => {
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -535,38 +494,38 @@ const QAFATC = () => {
     }
   };
 
-  const submitUniquenessImpactForm11 = async (payload) => {
-    try {
-      const res = await submitUniquenessImpact(
-        payload,
-        InstId,
-        API_VARIANT_TYPE?.AUTONOMOUS
-      );
-      if (res) {
-        setUniquenessFormCount(1);
-        dispatch(setCollegeATCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        router.push(routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS);
-      }
-    } catch (err) {
-      console.error("Error submitting form:", err);
-      notify({
-        message: err?.message || "Something went wrong",
-        variant: "error",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-    }
-  };
+  // const submitUniquenessImpactForm11 = async (payload) => {
+  //   try {
+  //     const res = await submitUniquenessImpact(
+  //       payload,
+  //       InstId,
+  //       API_VARIANT_TYPE?.AUTONOMOUS
+  //     );
+  //     if (res) {
+  //       setUniquenessFormCount(1);
+  //       dispatch(setCollegeATCStep(null));
+  //       notify({
+  //         message: res?.message || "Submitted Successfully",
+  //         variant: "success",
+  //         anchorOrigin: {
+  //           vertical: "top",
+  //           horizontal: "right",
+  //         },
+  //       });
+  //       router.push(routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS);
+  //     }
+  //   } catch (err) {
+  //     console.error("Error submitting form:", err);
+  //     notify({
+  //       message: err?.message || "Something went wrong",
+  //       variant: "error",
+  //       anchorOrigin: {
+  //         vertical: "top",
+  //         horizontal: "right",
+  //       },
+  //     });
+  //   }
+  // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegATCCurrentStep == 0) {
@@ -1194,12 +1153,12 @@ const QAFATC = () => {
 
   return (
     <Box>
-      <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
-      </Typography>
       <Formik
         initialValues={{
           ...valuesA,
+          ...data["a"],
+          ...data["b"],
+          ...data["c"],
         }}
         validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
@@ -1309,9 +1268,15 @@ const QAFATC = () => {
                           <Suspense
                             fallback={<Typography>Loading form…</Typography>}
                           >
-                            <FormComponent setCountValue={item?.setCount} />
+                            <FormComponent
+                              setCountValue={item?.setCount}
+                              QuestionData={item?.questionData}
+                              disabled={disabled}
+                              SubmitForm={submitForm}
+                              Ref={(el) => (sectionRefs.current[FieldId] = el)}
+                            />
                           </Suspense>
-                          <Box mt={2} display="flex" justifyContent="flex-end">
+                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
                             {globalIndex > 0 && (
                               <Button
                                 variant="outlined"
@@ -1330,7 +1295,7 @@ const QAFATC = () => {
                             >
                               {t("Save & Next")}
                             </Button>
-                          </Box>
+                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
@@ -1341,8 +1306,24 @@ const QAFATC = () => {
           </Form>
         )}
       </Formik>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Button
+          variant="contained"
+          onClick={() => {
+            FinalDataHeiUpdate();
+          }}
+        >
+          Submit To Coordinator
+        </Button>
+      </Box>
     </Box>
   );
 };
 
-export default QAFATC;
+export default AutonomousGeneralClarification;

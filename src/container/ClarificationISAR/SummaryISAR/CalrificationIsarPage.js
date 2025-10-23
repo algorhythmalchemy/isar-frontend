@@ -11,6 +11,7 @@ import { useDispatch } from "react-redux";
 import { setStep } from "@/store/isarQualitySlice";
 import UniversityForm from "../UniversityForm/General";
 import AffiliateGeneral from "../CollegeAffiliationForm/General/QualityAttributeFramework";
+import AutonomousGeneralClarification from "../CollegeAutomation/General/QualityAttributeFramework";
 
 function CalrificationIsarPage() {
   const router = useRouter();
@@ -57,7 +58,14 @@ function CalrificationIsarPage() {
             FieldId={field}
           /> */}
 
-          <AffiliateGeneral
+          {/* <AffiliateGeneral
+            disabled={false}
+            data={heiData}
+            SectinKey={section}
+            FieldId={field}
+          /> */}
+
+          <AutonomousGeneralClarification
             disabled={false}
             data={heiData}
             SectinKey={section}

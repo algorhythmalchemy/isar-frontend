@@ -260,6 +260,7 @@ export default function CurriculumForm({
       console.error(err);
     }
   };
+
   return (
     <Grid container direction="column" spacing={3}>
       {/* 1.1 Outcome-based curriculum */}
@@ -762,6 +763,9 @@ export default function CurriculumForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.5"
+          key={"1.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -776,6 +780,13 @@ export default function CurriculumForm({
                 </Typography>
                 <FormControl component="fieldset">
                   <RadioSelectWithDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.5"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.5"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
                     options={[
@@ -787,6 +798,27 @@ export default function CurriculumForm({
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.5"
+                />
+              )}
+
+            {QuestionData?.["1.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.5"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

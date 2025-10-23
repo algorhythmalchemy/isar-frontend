@@ -26,8 +26,16 @@ import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServ
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const ResearchAndInnovationATC = ({ setCountValue }) => {
+const ResearchAndInnovationATC = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -173,6 +181,9 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.1"
+          key={"9.1"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -229,6 +240,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External12.name}
                   value={form9External12.value}
                   option={["Number of projects"]}
@@ -243,6 +259,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External14.name}
                   value={form9External14.value}
                   option={["Grants (INR in Lakhs)"]}
@@ -275,6 +296,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.1"
                       nameFile={`form9External1Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
@@ -299,6 +325,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     />
                     {form9External1Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External1Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -310,6 +341,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     {idx === form9External1Doc.value.length - 1 &&
                       form9External1Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External1Doc", "9.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -322,6 +358,27 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.1"
+                />
+              )}
+
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.1"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -331,6 +388,9 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.2"
+          key={"9.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -375,6 +435,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External2.name}
                     value={form9External2.value}
                     placeholder="Enter total publications"
@@ -395,6 +460,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External21.name}
                     value={form9External21.value}
                     placeholder="Enter total books/publications"
@@ -430,6 +500,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.2.2"
                       nameFile={`form9External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
@@ -454,6 +529,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     />
                     {form9External2Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -465,6 +545,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     {idx === form9External2Doc.value.length - 1 &&
                       form9External2Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External2Doc", "9.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -477,6 +562,27 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.2"
+                />
+              )}
+
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.2"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -486,6 +592,9 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.3"
+          key={"9.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -501,6 +610,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External3.name}
                     value={form9External3.value}
                     label={"Please Enter Number"}
@@ -515,6 +629,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External31.name}
                     value={form9External31.value}
                     label={"Please Enter Number"}
@@ -522,6 +641,27 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["9.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.3"
+                />
+              )}
+
+            {QuestionData?.["9.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.3"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -531,6 +671,9 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.4"
+          key={"9.4"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -596,6 +739,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External71.name}
                   value={form9External71.value}
                   option={["Number of consultancy projects"]}
@@ -611,6 +759,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External73.name}
                   value={form9External73.value}
                   option={[
@@ -633,6 +786,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External75.name}
                   value={form9External75.value}
                   option={["Number of Training Programmes conducted"]}
@@ -648,6 +806,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External77.name}
                   value={form9External77.value}
                   option={[
@@ -685,6 +848,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.4.2.2"
                       nameFile={`form9External7Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
@@ -709,6 +877,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     />
                     {form9External7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -720,6 +893,11 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     {idx === form9External7Doc.value.length - 1 &&
                       form9External7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External7Doc", "9.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -732,6 +910,27 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.4"
+                />
+              )}
+
+            {QuestionData?.["9.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.4"]?.review2?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
