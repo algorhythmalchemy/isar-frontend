@@ -17,6 +17,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
+  submitExtendedProfile,
   submitFacultyResources,
   submitFinancialResourcesManagement,
   submitGovernanceAdministration,
@@ -36,6 +37,8 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+
+const ExtendedProfileAFC = lazy(() => import("./ExtendedProfileAFC"));
 
 // Section A Forms
 const CurriculumAFC = lazy(() => import("./CurriculumAFC"));
@@ -68,6 +71,8 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
   const router = useRouter();
 
   const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+
+  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -116,6 +121,21 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
 
   // Group sections under headings
   const sectionGroups = [
+    {
+      header: "Extended Profile",
+      sections: [
+        {
+          id: 0,
+          key: "Extended Profile",
+          title: "0. Extended Profile",
+          questions: 3,
+          form: ExtendedProfileAFC,
+          total: extendProfileFormCount,
+          setCount: setExtendProfileFormCount,
+          questionData: data?.["extendedProfile"]?.["0"]?.questions,
+        },
+      ],
+    },
     {
       header: t("A. Input Attribute"),
       sections: [
@@ -254,6 +274,30 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       });
     }
   }, [FieldId]);
+
+  const submitCurriculumForm0 = async (payload) => {
+    try {
+      const res = await submitExtendedProfile(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.AFFILIATE
+      );
+      if (res) {
+        setCurriculumFormCount(3);
+        // dispatch(setCollegeAFCStep(null));
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -522,6 +566,32 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
+      const payload = {
+        lastThreeYearStudentsCountYear1: Number(
+          stepValues?.form0Field1[0]?.year1
+        ),
+        lastThreeYearStudentsCountYear2: Number(
+          stepValues?.form0Field1[0]?.year2
+        ),
+        lastThreeYearStudentsCountYear3: Number(
+          stepValues?.form0Field1[0]?.year3
+        ),
+        sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
+        lastThreeYearTeachersCountYear1: Number(
+          stepValues?.form0Field2[0]?.year1
+        ),
+        lastThreeYearTeachersCountYear2: Number(
+          stepValues?.form0Field2[0]?.year2
+        ),
+        lastThreeYearTeachersCountYear3: Number(
+          stepValues?.form0Field2[0]?.year3
+        ),
+        sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
+        lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
+        sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
+      };
+      submitCurriculumForm0(payload);
+    } else if (collegeAFCCurrentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         academicEnrichment: {
@@ -549,7 +619,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (collegeAFCCurrentStep == 1) {
+    } else if (collegeAFCCurrentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -578,7 +648,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (collegeAFCCurrentStep == 2) {
+    } else if (collegeAFCCurrentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -637,7 +707,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (collegeAFCCurrentStep == 3) {
+    } else if (collegeAFCCurrentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         revenueData: {
@@ -654,7 +724,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (collegeAFCCurrentStep == 4) {
+    } else if (collegeAFCCurrentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -699,7 +769,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (collegeAFCCurrentStep == 5) {
+    } else if (collegeAFCCurrentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -774,7 +844,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (collegeAFCCurrentStep == 6) {
+    } else if (collegeAFCCurrentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -848,7 +918,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (collegeAFCCurrentStep == 7) {
+    } else if (collegeAFCCurrentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -886,7 +956,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (collegeAFCCurrentStep == 8) {
+    } else if (collegeAFCCurrentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -902,7 +972,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (collegeAFCCurrentStep == 9) {
+    } else if (collegeAFCCurrentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -947,7 +1017,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (collegeAFCCurrentStep == 10) {
+    } else if (collegeAFCCurrentStep == 11) {
       // Uniqueness & Impact Form
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
@@ -994,6 +1064,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
       <Formik
         initialValues={{
           ...valuesA,
+          ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],
           ...data["c"],
