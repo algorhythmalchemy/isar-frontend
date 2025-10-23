@@ -55,19 +55,19 @@ function CalrificationIsarPage() {
             ISAR Clarification
           </Typography>
           <Divider />
-          {/* <UniversityForm
-            disabled={false}
-            data={heiData}
-            SectinKey={section}
-            FieldId={field}
-          /> */}
-
-          <AffiliateGeneral
+          <UniversityForm
             disabled={false}
             data={heiData}
             SectinKey={section}
             FieldId={field}
           />
+
+          {/* <AffiliateGeneral
+            disabled={false}
+            data={heiData}
+            SectinKey={section}
+            FieldId={field}
+          /> */}
 
           {/* <AutonomousGeneralClarification
             disabled={false}

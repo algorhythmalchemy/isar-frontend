@@ -20,6 +20,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
+  submitExtendedProfile,
   submitFacultyResources,
   submitFinancialResourcesManagement,
   submitGovernanceAdministration,
@@ -39,6 +40,8 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+
+const ExtendedProfileATC = lazy(() => import("./ExtendedProfileATC"));
 
 // Section A Forms
 const CurriculumATC = lazy(() => import("./CurriculumATC"));
@@ -77,6 +80,7 @@ const AutonomousGeneralClarification = ({
   const router = useRouter();
 
   const { collegATCCurrentStep, valuesA } = useSelector((s) => s.isaratcform);
+  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -125,6 +129,21 @@ const AutonomousGeneralClarification = ({
 
   // Group sections under headings
   const sectionGroups = [
+    {
+      header: "Extended Profile",
+      sections: [
+        {
+          id: 0,
+          key: "Extended Profile",
+          title: "0. Extended Profile",
+          questions: 3,
+          form: ExtendedProfileATC,
+          total: extendProfileFormCount,
+          setCount: setExtendProfileFormCount,
+          questionData: data?.["extendedProfile"]?.["0"]?.questions,
+        },
+      ],
+    },
     {
       header: t("A. Input Attribute"),
       sections: [
@@ -253,6 +272,30 @@ const AutonomousGeneralClarification = ({
       });
     }
   }, [FieldId]);
+
+  const submitCurriculumForm0 = async (payload) => {
+    try {
+      const res = await submitExtendedProfile(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.AFFILIATE
+      );
+      if (res) {
+        setCurriculumFormCount(3);
+        // dispatch(setCollegeAFCStep(null));
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -529,6 +572,32 @@ const AutonomousGeneralClarification = ({
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegATCCurrentStep == 0) {
+      const payload = {
+        lastThreeYearStudentsCountYear1: Number(
+          stepValues?.form0Field1[0]?.year1
+        ),
+        lastThreeYearStudentsCountYear2: Number(
+          stepValues?.form0Field1[0]?.year2
+        ),
+        lastThreeYearStudentsCountYear3: Number(
+          stepValues?.form0Field1[0]?.year3
+        ),
+        sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
+        lastThreeYearTeachersCountYear1: Number(
+          stepValues?.form0Field2[0]?.year1
+        ),
+        lastThreeYearTeachersCountYear2: Number(
+          stepValues?.form0Field2[0]?.year2
+        ),
+        lastThreeYearTeachersCountYear3: Number(
+          stepValues?.form0Field2[0]?.year3
+        ),
+        sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
+        lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
+        sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
+      };
+      submitCurriculumForm0(payload);
+    } else if (collegATCCurrentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
@@ -600,7 +669,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (collegATCCurrentStep == 1) {
+    } else if (collegATCCurrentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -629,7 +698,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (collegATCCurrentStep == 2) {
+    } else if (collegATCCurrentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -754,7 +823,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (collegATCCurrentStep == 3) {
+    } else if (collegATCCurrentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         revenueData: {
@@ -771,7 +840,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (collegATCCurrentStep == 4) {
+    } else if (collegATCCurrentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -840,7 +909,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (collegATCCurrentStep == 5) {
+    } else if (collegATCCurrentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -921,7 +990,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (collegATCCurrentStep == 6) {
+    } else if (collegATCCurrentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -999,7 +1068,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (collegATCCurrentStep == 7) {
+    } else if (collegATCCurrentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -1030,7 +1099,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (collegATCCurrentStep == 8) {
+    } else if (collegATCCurrentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -1064,7 +1133,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (collegATCCurrentStep == 9) {
+    } else if (collegATCCurrentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1109,7 +1178,7 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (collegATCCurrentStep == 10) {
+    } else if (collegATCCurrentStep == 11) {
       // Uniqueness & Impact Form
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
@@ -1156,6 +1225,7 @@ const AutonomousGeneralClarification = ({
       <Formik
         initialValues={{
           ...valuesA,
+          ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],
           ...data["c"],
