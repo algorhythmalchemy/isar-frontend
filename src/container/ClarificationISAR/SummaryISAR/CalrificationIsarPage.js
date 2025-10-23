@@ -12,6 +12,8 @@ import { setStep } from "@/store/isarQualitySlice";
 import UniversityForm from "../UniversityForm/General";
 import AffiliateGeneral from "../CollegeAffiliationForm/General/QualityAttributeFramework";
 import AutonomousGeneralClarification from "../CollegeAutomation/General/QualityAttributeFramework";
+import { setCollegeAFCStep } from "@/store/isarAFCSlice";
+import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 function CalrificationIsarPage() {
   const router = useRouter();
@@ -41,6 +43,8 @@ function CalrificationIsarPage() {
     getDataCalrificationHei();
     getSummaryData();
     dispatch(setStep(section - 1));
+    dispatch(setCollegeATCStep(section - 1));
+    dispatch(setCollegeAFCStep(section - 1));
   }, []);
 
   return (
@@ -58,19 +62,19 @@ function CalrificationIsarPage() {
             FieldId={field}
           /> */}
 
-          {/* <AffiliateGeneral
-            disabled={false}
-            data={heiData}
-            SectinKey={section}
-            FieldId={field}
-          /> */}
-
-          <AutonomousGeneralClarification
+          <AffiliateGeneral
             disabled={false}
             data={heiData}
             SectinKey={section}
             FieldId={field}
           />
+
+          {/* <AutonomousGeneralClarification
+            disabled={false}
+            data={heiData}
+            SectinKey={section}
+            FieldId={field}
+          /> */}
         </Box>
       </Grid>
     </Grid>

@@ -1199,7 +1199,6 @@ const AutonomousGeneralClarification = ({
                         width: "95%",
                         mx: "auto",
                       }}
-                      ref={(el) => (sectionRefs.current[item.key] = el)}
                     >
                       <Accordion
                         expanded={collegATCCurrentStep === globalIndex}
