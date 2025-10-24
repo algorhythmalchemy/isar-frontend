@@ -90,27 +90,19 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
       <List component="nav" sx={{ pt: 2, px: 2 }}>
         {filteredItems
           ?.filter((main) => {
-            // only show “Manage ISAR” when isIsarForm is true
-            console.log(
-              main.text === "manage_isar" && instituteData?.status === "new",
-              "manage_isar"
-            );
             if (
               main.text === "manage_isar" &&
-              instituteData?.statusISAR === "new"
+              (instituteData?.statusISAR === "new" ||
+                instituteData?.statusISAR === "saved")
             ) {
               return true;
             } else if (
               main.text === "ISAR" &&
-              instituteData?.statusISAR === "accepted"
+              instituteData?.statusISAR !== "new" &&
+              instituteData?.statusISAR !== "saved"
             ) {
               return true;
-            } else if (main.text === "manage_isar") {
-              return false;
-            } else if (
-              main.text === "ISAR" &&
-              instituteData?.statusISAR === "new"
-            ) {
+            } else if (main.text === "manage_isar" || main.text === "ISAR") {
               return false;
             }
             // show all the other items
