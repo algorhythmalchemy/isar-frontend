@@ -91,14 +91,26 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
         {filteredItems
           ?.filter((main) => {
             // only show “Manage ISAR” when isIsarForm is true
+            console.log(
+              main.text === "manage_isar" && instituteData?.status === "new",
+              "manage_isar"
+            );
             if (
               main.text === "manage_isar" &&
-              instituteData?.status === "accepted"
+              instituteData?.statusISAR === "new"
             ) {
               return true;
-            }
-            // hide “Manage ISAR” when isIsarForm is false
-            if (main.text === "manage_isar") {
+            } else if (
+              main.text === "ISAR" &&
+              instituteData?.statusISAR === "accepted"
+            ) {
+              return true;
+            } else if (main.text === "manage_isar") {
+              return false;
+            } else if (
+              main.text === "ISAR" &&
+              instituteData?.statusISAR === "new"
+            ) {
               return false;
             }
             // show all the other items
