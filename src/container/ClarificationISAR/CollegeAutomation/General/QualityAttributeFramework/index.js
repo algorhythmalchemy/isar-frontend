@@ -1271,11 +1271,11 @@ const AutonomousGeneralClarification = ({
                       }}
                     >
                       <Accordion
-                        expanded={collegATCCurrentStep === globalIndex}
+                        expanded={collegATCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeATCStep(
-                              collegATCCurrentStep === globalIndex
+                              collegATCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )

@@ -43,9 +43,9 @@ function CalrificationIsarPage() {
   useEffect(() => {
     getDataCalrificationHei();
     getSummaryData();
-    dispatch(setStep(section - 1));
-    dispatch(setCollegeATCStep(section - 1));
-    dispatch(setCollegeAFCStep(section - 1));
+    dispatch(setStep(section));
+    dispatch(setCollegeATCStep(section));
+    dispatch(setCollegeAFCStep(section));
   }, []);
 
   return (

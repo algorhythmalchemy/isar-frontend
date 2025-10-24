@@ -1110,11 +1110,11 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
                       }}
                     >
                       <Accordion
-                        expanded={collegeAFCCurrentStep === globalIndex}
+                        expanded={collegeAFCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeAFCStep(
-                              collegeAFCCurrentStep === globalIndex
+                              collegeAFCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )

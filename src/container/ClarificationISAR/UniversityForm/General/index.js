@@ -1351,6 +1351,7 @@ export default function UniversityForm({
   const { currentStep, valuesA, valuesB } = useSelector(
     (s) => s.isarqualityform
   );
+
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -2642,6 +2643,8 @@ export default function UniversityForm({
                     sectionGroups
                       .slice(0, gi)
                       .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
+
+                  console.log();
                   const answered = getAnsweredCount(item.key);
                   const FormComponent = item?.form;
                   return (
@@ -2657,11 +2660,11 @@ export default function UniversityForm({
                       }}
                     >
                       <Accordion
-                        expanded={currentStep === globalIndex}
+                        expanded={currentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setStep(
-                              currentStep === globalIndex ? null : globalIndex
+                              currentStep == globalIndex ? null : globalIndex
                             )
                           )
                         }
