@@ -20,8 +20,9 @@ function CalrificationIsarPage() {
   const { section, field } = router.query;
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const [heiData, setHeiData] = useState({});
+  console.log(instituteData);
   const getDataCalrificationHei = async () => {
     try {
       const res = await getIsarHeiResponse(userInfo?.instituteId);
@@ -55,26 +56,31 @@ function CalrificationIsarPage() {
             ISAR Clarification
           </Typography>
           <Divider />
-          <UniversityForm
-            disabled={false}
-            data={heiData}
-            SectinKey={section}
-            FieldId={field}
-          />
 
-          {/* <AffiliateGeneral
-            disabled={false}
-            data={heiData}
-            SectinKey={section}
-            FieldId={field}
-          /> */}
-
-          {/* <AutonomousGeneralClarification
-            disabled={false}
-            data={heiData}
-            SectinKey={section}
-            FieldId={field}
-          /> */}
+          {instituteData?.institutionType === "College" ? (
+            instituteData?.subCategory === "Autonomous College" ? (
+              <AutonomousGeneralClarification
+                disabled={false}
+                data={heiData}
+                SectinKey={section}
+                FieldId={field}
+              />
+            ) : (
+              <AffiliateGeneral
+                disabled={false}
+                data={heiData}
+                SectinKey={section}
+                FieldId={field}
+              />
+            )
+          ) : (
+            <UniversityForm
+              disabled={false}
+              data={heiData}
+              SectinKey={section}
+              FieldId={field}
+            />
+          )}
         </Box>
       </Grid>
     </Grid>
