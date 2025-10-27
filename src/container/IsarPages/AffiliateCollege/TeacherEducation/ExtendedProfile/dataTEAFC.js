@@ -23,10 +23,19 @@ export const initalValuesEPTEAFC = {
   noRepeatTeacherFileDesc: "",
   noRepeatTeacherMediaId: "",
   noRepeatTeacherPreviewUrl: "",
+
+  lastThreeYearGraduatedCountYear1: "",
+  lastThreeYearGraduatedCountYear2: "",
+  lastThreeYearGraduatedCountYear3: "",
+  selectedGraduatedFileName: "",
+  graduatedFileDesc: "",
+  graduatedMediaId: "",
+  graduatedPreviewUrl: "",
 };
 
 // formik ValidationSchema
 export const validationSchemaEPTEAFC = Yup.object().shape({
+  // Section 1: Max 5 digits
   // Section 1: Max 5 digits
   lastThreeYearStudentsCountYear1: Yup.number()
     .typeError("Year 1 must be a number")
@@ -75,6 +84,26 @@ export const validationSchemaEPTEAFC = Yup.object().shape({
     "File description is required"
   ),
   noRepeatTeacherMediaId: Yup.string().required("File is required"),
+
+  // Section 4: Max 5 digits - Multiple files support
+  lastThreeYearGraduatedCountYear1: Yup.number()
+    .typeError("Year 1 must be a number")
+    .required("Year 1 is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
+  lastThreeYearGraduatedCountYear2: Yup.number()
+    .typeError("Year 2 must be a number")
+    .required("Year 2 is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
+  lastThreeYearGraduatedCountYear3: Yup.number()
+    .typeError("Year 3 must be a number")
+    .required("Year 3 is required")
+    .positive("Must be positive")
+    .max(99999, "Cannot be more than 5 digits"),
+
+  graduatedFileDesc: Yup.string().required("File description is required"),
+  graduatedMediaId: Yup.string().required("File is required"),
 });
 
 // Section 1 Help Texts
@@ -92,7 +121,7 @@ export const section2 = [
   "Random 5% sample (system-generated) appointment letters will be asked for validation",
   "Part-time / Ad-hoc / Visiting faculty not to be included / considered",
   "Teachers who have taught less than two semesters/ten months to be excluded from all assessment years",
-  "Librarian, Director of Physical Education, etc. not to be considered",
+  "Librarian, Director of Physical Education, etc. not to be considered ",
 ];
 export const section2SD = [
   "List of all full-time teachers on rolls department-wise during the last three years, authenticated by the Registrar.",
@@ -108,4 +137,15 @@ export const section3 = [
 ];
 export const section3SD = [
   "List of all full-time teachers department-wise during the last three years (left the institution) as certified by the Registrar.",
+];
+
+// Section 4 Help Texts
+export const section4 = [
+  "“Without repeat count” means one course to be counted only once during last three years.",
+  "Electives are not to be considered",
+  "Refer to the Glossary in the Manual to understand the terminologies: Programme, Course, etc.",
+];
+export const section4SD = [
+  "List of courses with course code under each programme (without repeat count) as certified by the competent authority.",
+  "Consolidated mark list of any one student for each of the programmes offered indicating the list of courses.",
 ];
