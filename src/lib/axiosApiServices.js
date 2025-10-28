@@ -1582,6 +1582,21 @@ export const toMappedTheQuestions = async (payload) => {
   return res && res.data ? res.data : null;
 };
 
+export const getHeiMeetingDates = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `api/meeting/meetinggroup/fetch-byinstitute/${instituteId}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const submitHeiMeetingDates = async (payload) => {
+  const token = getAuthToken();
+  const path = `api/meeting/meetinggroup/saveFinalMeetingDate?finalDate=${payload}`;
+  const res = await axiosInstance(BASE_URL, token).post(path);
+  return res && res.data ? res.data : null;
+};
+
+
 export const extendDateForClarification = async (
   payload,
   institutionId,

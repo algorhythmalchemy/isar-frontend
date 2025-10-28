@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { format } from "date-fns";
 import {
   Card,
@@ -23,21 +23,49 @@ import {
   TableCell,
   TableBody,
   Paper,
+  Stack,
 } from "@mui/material";
-
-const meetingDates = {
-  meetingDate1: "2025-09-22T00:00:00",
-  meetingDate2: "2025-09-23T00:00:00",
-  meetingDate3: "2025-09-24T00:00:00",
-  meetingDate4: "2025-09-30T00:00:00",
-};
+import {
+  getHeiMeetingDates,
+  submitHeiMeetingDates,
+} from "@/lib/axiosApiServices";
+import { useAuth } from "@/context/AuthContext";
 
 export default function MeetingDates() {
   const [selectedDate, setSelectedDate] = useState(null);
   const [openDialog, setOpenDialog] = useState(false);
   const [confirmDate, setConfirmDate] = useState(false);
+  const [meetingDates, setMeetingDates] = useState([]);
+  const [submittingDate, setSubmittingDate] = useState(false);
+  const [afterSubmitDateRes, setAfterSubmitDateRes] = useState([]);
+  const [finalMeetingDateSelected, setFinalMeetingDateSelected] = useState([]);
+  const [checkStatus, setCheckStatus] = useState([]);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+  // ✅ Fetch meeting dates on load
+  useEffect(() => {
+    const fetchHeiDate = async () => {
+      try {
+        const res = await getHeiMeetingDates(InstId);
+
+        if (res?.data) {
+          // ✅ Extract only keys starting with "meetingDate" and not null
+          const filteredDates = Object.entries(res.data)
+            .filter(([key, value]) => key.startsWith("meetingDate") && value)
+            .map(([_, value]) => value);
+          setMeetingDates(filteredDates);
+          setFinalMeetingDateSelected(res?.data);
+          setCheckStatus(res?.data?.status);
+        }
+      } catch (error) {
+        console.error("Error fetching meeting dates:", error);
+      }
+    };
+
+    if (InstId) fetchHeiDate();
+  }, [InstId]);
 
   const handleSelect = (date) => {
     setSelectedDate(date);
@@ -47,14 +75,23 @@ export default function MeetingDates() {
   const handleClose = () => {
     setOpenDialog(false);
   };
-  const rows = [
-    { asheid: "C-12323", meetingDate: "2025-09-22T00:00:00", status: true },
-  ];
-  const handleConfirm = () => {
-    setOpenDialog(false);
-    setConfirmDate(true);
-    // Add your confirmation logic here
-    console.log("Confirmed date:", selectedDate);
+
+  const handleConfirm = async () => {
+    if (!selectedDate) return;
+    setSubmittingDate(true);
+    try {
+      setOpenDialog(false);
+      const payload = { instituteId: InstId, selectedDate };
+      const res = await submitHeiMeetingDates(selectedDate);
+      setAfterSubmitDateRes(res?.data);
+      if (res?.success) {
+        setConfirmDate(true);
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setSubmittingDate(false);
+    }
   };
 
   return (
@@ -70,9 +107,9 @@ export default function MeetingDates() {
           backgroundColor: "background.default",
         }}
       >
-        {!confirmDate && (
+        {checkStatus !== "HEISELECTED" && (
           <>
-            {/* Header Section */}
+            {/* Header */}
             <Box sx={{ textAlign: "center", mb: { xs: 4, md: 6 } }}>
               <Typography
                 variant={isMobile ? "h4" : "h3"}
@@ -94,7 +131,7 @@ export default function MeetingDates() {
               </Typography>
             </Box>
 
-            {/* Date Cards Grid */}
+            {/* Date Cards */}
             <Box sx={{ width: "100%", maxWidth: 900 }}>
               <Grid
                 container
@@ -102,7 +139,7 @@ export default function MeetingDates() {
                 justifyContent="center"
                 alignItems="stretch"
               >
-                {Object.values(meetingDates).map((date, index) => {
+                {meetingDates.map((date, index) => {
                   const d = new Date(date);
                   const isSelected = selectedDate === date;
                   return (
@@ -130,31 +167,20 @@ export default function MeetingDates() {
                           transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                           position: "relative",
                           overflow: "visible",
-
-                          // Default state
-                          boxShadow: isSelected ? 4 : 2,
-                          border: isSelected ? 2 : 1,
-                          borderColor: isSelected ? "primary.main" : "divider",
+                          border: isSelected
+                            ? "2px solid green"
+                            : "1px solid #ddd",
                           backgroundColor: isSelected
-                            ? "primary.50"
+                            ? "rgba(0,255,0,0.05)"
                             : "background.paper",
-
-                          // Hover effects
+                          boxShadow: isSelected ? 4 : 2,
                           "&:hover": {
                             transform: "translateY(-4px)",
                             boxShadow: 6,
-                            borderColor: isSelected
-                              ? "primary.main"
-                              : "primary.light",
-                          },
-
-                          // Active state
-                          "&:active": {
-                            transform: "translateY(-2px)",
+                            borderColor: "green",
                           },
                         }}
                         onClick={() => handleSelect(date)}
-                        elevation={isSelected ? 4 : 2}
                       >
                         <CardContent
                           sx={{
@@ -163,81 +189,36 @@ export default function MeetingDates() {
                             display: "flex",
                             flexDirection: "column",
                             justifyContent: "center",
-                            py: { xs: 2, sm: 3 },
-                            px: 2,
                           }}
                         >
                           <Typography
                             variant="caption"
                             sx={{
-                              fontSize: { xs: "0.75rem", sm: "0.875rem" },
-                              fontWeight: 600,
-                              color: isSelected
-                                ? "primary.main"
-                                : "text.secondary",
-                              letterSpacing: 1,
+                              color: "text.secondary",
                               mb: 1,
+                              fontWeight: 600,
                             }}
                           >
                             {format(d, "MMM").toUpperCase()}
                           </Typography>
-
                           <Typography
                             variant="h2"
-                            sx={{
-                              fontSize: {
-                                xs: "2.5rem",
-                                sm: "3rem",
-                                md: "2.5rem",
-                              },
-                              fontWeight: 800,
-                              lineHeight: 1,
-                              color: isSelected
-                                ? "primary.main"
-                                : "text.primary",
-                              mb: 1,
-                            }}
+                            sx={{ fontWeight: 800, color: "text.primary" }}
                           >
                             {format(d, "dd")}
                           </Typography>
-
                           <Typography
                             variant="subtitle1"
-                            sx={{
-                              fontSize: { xs: "0.875rem", sm: "1rem" },
-                              fontWeight: 500,
-                              color: isSelected
-                                ? "primary.main"
-                                : "text.secondary",
-                            }}
+                            sx={{ color: "text.secondary" }}
                           >
                             {format(d, "EEE")}
                           </Typography>
                         </CardContent>
-
-                        <CardActions
-                          sx={{
-                            justifyContent: "center",
-                            pb: { xs: 2, sm: 2.5 },
-                            px: 2,
-                          }}
-                        >
+                        <CardActions sx={{ justifyContent: "center", pb: 2 }}>
                           <Button
                             variant={isSelected ? "contained" : "outlined"}
                             color="primary"
-                            size={isMobile ? "medium" : "small"}
-                            sx={{
-                              px: { xs: 3, sm: 2.5 },
-                              py: 1,
-                              borderRadius: 2,
-                              fontWeight: 600,
-                              textTransform: "none",
-                              minWidth: { xs: 100, sm: 80 },
-                              boxShadow: isSelected ? 2 : 0,
-                              "&:hover": {
-                                boxShadow: isSelected ? 4 : 1,
-                              },
-                            }}
+                            sx={{ borderRadius: 2 }}
                           >
                             {isSelected ? "Selected" : "Select"}
                           </Button>
@@ -252,44 +233,16 @@ export default function MeetingDates() {
         )}
 
         {/* Confirmation Dialog */}
-        <Dialog
-          open={openDialog}
-          onClose={handleClose}
-          maxWidth="sm"
-          fullWidth
-          PaperProps={{
-            sx: {
-              borderRadius: 3,
-              mx: 2,
-            },
-          }}
-        >
-          <DialogTitle
-            sx={{
-              textAlign: "center",
-              pb: 2,
-              fontSize: { xs: "1.25rem", sm: "1.5rem" },
-              fontWeight: 600,
-            }}
-          >
+        <Dialog open={openDialog} onClose={handleClose} maxWidth="sm" fullWidth>
+          <DialogTitle sx={{ textAlign: "center", fontWeight: 600 }}>
             Confirm Meeting Date
           </DialogTitle>
-
-          <DialogContent sx={{ px: 3, pb: 2 }}>
-            <Typography
-              sx={{
-                textAlign: "center",
-                fontSize: { xs: "1rem", sm: "1.125rem" },
-                lineHeight: 1.6,
-              }}
-            >
+          <DialogContent>
+            <Typography align="center">
               Are you sure you want to select{" "}
               <Typography
                 component="span"
-                sx={{
-                  fontWeight: 700,
-                  color: "primary.main",
-                }}
+                sx={{ color: "primary.main", fontWeight: 700 }}
               >
                 {selectedDate &&
                   format(new Date(selectedDate), "MMMM dd, yyyy (EEEE)")}
@@ -297,82 +250,64 @@ export default function MeetingDates() {
               ?
             </Typography>
           </DialogContent>
-
-          <DialogActions
-            sx={{
-              justifyContent: "center",
-              gap: 2,
-              pb: 3,
-              px: 3,
-            }}
-          >
-            <Button
-              onClick={handleClose}
-              variant="outlined"
-              size="large"
-              sx={{
-                px: 4,
-                py: 1,
-                borderRadius: 2,
-                textTransform: "none",
-                fontWeight: 600,
-                minWidth: 100,
-              }}
-            >
+          <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+            <Button variant="outlined" onClick={handleClose}>
               Cancel
             </Button>
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleConfirm}
-              size="large"
-              sx={{
-                px: 4,
-                py: 1,
-                borderRadius: 2,
-                textTransform: "none",
-                fontWeight: 600,
-                minWidth: 100,
-                boxShadow: 2,
-                "&:hover": {
-                  boxShadow: 4,
-                },
-              }}
-            >
-              Confirm
+            <Button variant="contained" onClick={handleConfirm}>
+              {submittingDate ? "Submitting..." : "Confirm"}
             </Button>
           </DialogActions>
         </Dialog>
-        {confirmDate && (
+
+        {/* After Confirm */}
+        {checkStatus === "HEISELECTED" && (
           <>
-          <Typography variant="h5" fontWeight={500}> <strong>Schedule Meeting Details</strong> </Typography>
-            <TableContainer component={Paper}>
-              <Table sx={{ minWidth: 350 }} aria-label="simple table">
-                <TableHead>
-                  <TableRow>
-                    <TableCell>Asheid </TableCell>
-                    <TableCell>Meeting Date</TableCell>
-                    <TableCell>Action</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {rows.map((row) => (
-                    <TableRow
-                      key={row.asheid}
-                      sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                    >
-                      <TableCell component="th" scope="row">
-                        {row.asheid}
-                      </TableCell>
-                      <TableCell>{row.meetingDate}</TableCell>
-                      <TableCell><Button variant="contained" disabled={!row.status}>
-                        Join Meeting
-                        </Button></TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
+            <Typography variant="h5" fontWeight={600} mt={4} mb={2}>
+              Scheduled Meeting Details
+            </Typography>
+
+            <Card
+              sx={{
+                p: 3,
+                borderRadius: 3,
+                boxShadow: 3,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+              }}
+            >
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Typography variant="subtitle1" color="text.secondary">
+                  Meeting Date:
+                </Typography>
+                <Typography variant="h6" fontWeight={600}>
+                  {finalMeetingDateSelected?.finalMeetingDate
+                    ? new Date(
+                        finalMeetingDateSelected.finalMeetingDate
+                      ).toLocaleDateString("en-GB", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })
+                    : "-"}
+                </Typography>
+              </Stack>
+
+              <Button
+                variant="contained"
+                disabled
+                sx={{
+                  textTransform: "none",
+                  px: 6,
+                  ml: 2,
+                  borderRadius: 2,
+                }}
+              >
+                Join Meeting
+              </Button>
+            </Card>
           </>
         )}
       </Box>

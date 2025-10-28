@@ -27,7 +27,7 @@ export const sidebarItems = [
       { text: "ISAR preview", path: routes?.MAINCONTENT },
       { text: "View Clarifications", path: routes?.ISAR_SUMMARY },
       { text: "ISAR report", path: routes?.ISARREPORT },
-      { text: "manage meeting", path: routes?.MANAGE_MEETINGS },
+      { text: "Manage Meeting", path: routes?.MANAGE_MEETINGS },
     ],
   },
   {
