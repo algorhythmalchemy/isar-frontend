@@ -30,6 +30,7 @@ import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIS
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
 const ExtendedCurricularAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -146,9 +147,26 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
           );
 
           setFieldValue("form6Field8", [
-            res?.sportsParticipation?.participationData?.state,
-            res?.sportsParticipation?.participationData?.regional,
-            res?.sportsParticipation?.participationData?.national,
+            res?.sportsParticipation?.participationData?.interCollegiate || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.state || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.regional || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.national || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
           ]);
 
           setFieldValue(
@@ -521,20 +539,12 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who  participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels year-wise during the last three years "
+                    "6.5.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                <LevelTableFieldAffiliated
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State W1 "),
-                    t("Regional W2 "),
-                    t("National W3 "),
-                  ]}
-                  rowHeader="Number of students who participated"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
