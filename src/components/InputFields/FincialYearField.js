@@ -24,7 +24,7 @@ import { useTranslation } from "react-i18next";
 export default function FinancialYearField({
   name,
   value,
-  option,
+  option = [],
   label = "Financial Year",
   disabled = false,
   InputMode,
@@ -35,8 +35,16 @@ export default function FinancialYearField({
 
   // Determine which keys to use for the 3 columns
   const getKeys = () => {
-    if (!value || value.length === 0) return ["year1", "year2", "year3"];
-    const keys = Object.keys(value[0]);
+    if (
+      typeof value === "undefined" ||
+      !value ||
+      value.length === 0 ||
+      (value.length === 1 && typeof value[0] === "undefined")
+    ) {
+      return ["year1", "year2", "year3"];
+    }
+
+    const keys = value?.[0] ? Object.keys(value?.[0]) : [];
     if (
       keys.includes("higherEducation") &&
       keys.includes("placed") &&
@@ -54,21 +62,29 @@ export default function FinancialYearField({
       <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
         <TableHead>
           <TableRow>
-            <TableCell>{t(label)}</TableCell>
+            <TableCell>
+              {/* If the label contains a colon, display it directly. Otherwise, translate it. */}
+              <Typography variant="body2">
+                {label.includes(":") ? label : t(label)}
+              </Typography>
+            </TableCell>
             <TableCell>{t("Year-1")}</TableCell>
             <TableCell>{t("Year-2")}</TableCell>
             <TableCell>{t("Year-3")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {value.map((row, rowIndex) => {
+          {value?.map((row, rowIndex) => {
             const label =
               option?.[rowIndex] || option?.[0] || `Row ${rowIndex + 1}`;
 
             return (
               <TableRow key={rowIndex}>
                 <TableCell>
-                  <Typography variant="body2">{t(label)}</Typography>
+                  {/* If the label contains a colon, display it directly. Otherwise, translate it. */}
+                  <Typography variant="body2">
+                    {label.includes(":") ? label : t(label)}
+                  </Typography>
                 </TableCell>
 
                 {fieldKeys.map((fieldKey, colIndex) => {
@@ -76,6 +92,10 @@ export default function FinancialYearField({
                   const fieldError =
                     touched?.[name]?.[rowIndex]?.[fieldKey] &&
                     errors?.[name]?.[rowIndex]?.[fieldKey];
+
+                  const customHelperText = fieldError
+                    ? `Year ${colIndex + 1} is required`
+                    : undefined;
 
                   return (
                     <TableCell key={colIndex}>
@@ -85,12 +105,12 @@ export default function FinancialYearField({
                         name={fieldName}
                         type="text"
                         variant="outlined"
-                        value={row?.[fieldKey]}
+                        value={row?.[fieldKey] ?? ""}
                         onChange={(e) =>
                           setFieldValue(fieldName, e.target.value)
                         }
                         error={Boolean(fieldError)}
-                        helperText={fieldError}
+                        helperText={customHelperText}
                         fullWidth
                         InputLabelProps={{
                           shrink: true,
@@ -98,7 +118,7 @@ export default function FinancialYearField({
                         inputProps={{
                           inputMode: InputMode,
                           pattern: Pattern,
-                          maxLength: 5,
+                          maxLength: 12,
                         }}
                         sx={{
                           "& .MuiOutlinedInput-root": {

@@ -37,7 +37,7 @@ export default function FacilitiesTable({
 }) {
   const { t } = useTranslation();
 
-  const { values, setFieldValue } = useFormikContext();
+  const { values, setFieldValue, errors, touched } = useFormikContext();
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
   const [fileTypes, setFileTypes] = useState({});
@@ -247,18 +247,18 @@ export default function FacilitiesTable({
                     <RadioGroup
                       row
                       name={`${name}[${idx}].number`}
-                      value={facilitiesArr[idx].number}
+                      value={String(facilitiesArr[idx].number)}
                       onChange={handleChange(idx, "number")}
                     >
                       <FormControlLabel
                         disabled={disabled}
-                        value={true}
+                        value="true"
                         control={<Radio />}
                         label="Yes"
                       />
                       <FormControlLabel
                         disabled={disabled}
-                        value={false}
+                        value="false"
                         control={<Radio />}
                         label="No"
                       />
@@ -268,11 +268,22 @@ export default function FacilitiesTable({
                       disabled={disabled}
                       size="small"
                       fullWidth
+                      required
                       type="number"
                       inputProps={{ maxLength: 2 }}
                       name={`${name}[${idx}].number`}
                       value={facilitiesArr[idx].number}
                       onChange={handleChange(idx, "number")}
+                      error={Boolean(
+                        touched[name]?.[idx]?.number &&
+                          errors[name]?.[idx]?.number
+                      )}
+                      helperText={
+                        touched[name]?.[idx]?.number &&
+                        errors[name]?.[idx]?.number
+                          ? errors[name][idx].number
+                          : ""
+                      }
                     />
                   )}
                 </TableCell>
@@ -280,6 +291,7 @@ export default function FacilitiesTable({
                   <TextField
                     disabled={disabled}
                     size="small"
+                    required
                     fullWidth
                     multiline
                     rows={2}
@@ -288,6 +300,16 @@ export default function FacilitiesTable({
                     name={`${name}[${idx}].details`}
                     value={facilitiesArr[idx].details}
                     onChange={handleChange(idx, "details")}
+                    error={Boolean(
+                      touched[name]?.[idx]?.details &&
+                        errors[name]?.[idx]?.details
+                    )}
+                    helperText={
+                      touched[name]?.[idx]?.details &&
+                      errors[name]?.[idx]?.details
+                        ? errors[name][idx].details
+                        : ""
+                    }
                   />
                 </TableCell>
                 <TableCell>

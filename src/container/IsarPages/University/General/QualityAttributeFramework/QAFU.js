@@ -396,7 +396,7 @@ const QAFU = () => {
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(7);
+        setExtendedFormCount(6);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -431,7 +431,7 @@ const QAFU = () => {
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(7);
+        setGovernanceFormCount(10);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -466,7 +466,7 @@ const QAFU = () => {
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(10);
+        setStudentOutcomesFormCount(4);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -536,7 +536,7 @@ const QAFU = () => {
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(7);
+        setSustainabilityFormCount(4);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -571,7 +571,7 @@ const QAFU = () => {
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setUniquenessFormCount(4);
+        setUniquenessFormCount(1);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",

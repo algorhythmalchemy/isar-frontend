@@ -175,7 +175,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
           // ]);
           // setFieldValue(
           //   "form9External6Doc",
-          //   res?.researchFellowships?.supportingDocuments || [
+          //   res?.intellectualProperty?.supportingDocuments || [
           //     {
           //       purpose: "",
           //       fileId: "",
