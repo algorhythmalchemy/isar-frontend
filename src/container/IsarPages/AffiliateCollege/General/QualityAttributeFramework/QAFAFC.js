@@ -395,9 +395,9 @@ const QAFAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -459,9 +459,9 @@ const QAFAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -666,6 +666,7 @@ const QAFAFC = () => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
+          expenditureYearWise: stepValues?.form3Infrastructure4,
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {

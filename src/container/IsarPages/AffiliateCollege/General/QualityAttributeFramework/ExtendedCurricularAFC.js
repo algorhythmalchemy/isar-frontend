@@ -236,7 +236,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs "
                     ),
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
@@ -351,7 +351,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1Number of courses on Value Education (non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -530,9 +530,9 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
                     t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
+                    t("State W1 "),
+                    t("Regional W2 "),
+                    t("National W3 "),
                   ]}
                   rowHeader="Number of students who participated"
                 />
@@ -645,7 +645,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                    "6.6.1 Community focused  social awareness activities conducted by the institution on communities can be illustrated through   "
                   )}
                 </Typography>
 
