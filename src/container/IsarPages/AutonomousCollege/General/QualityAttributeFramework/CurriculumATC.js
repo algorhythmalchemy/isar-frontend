@@ -912,7 +912,7 @@ const CurriculumATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years "
                   }
                 </Typography>
                 <FormControl component="fieldset">

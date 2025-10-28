@@ -279,7 +279,7 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities "
                   )}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>

@@ -30,6 +30,7 @@ import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIS
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
 const ExtendedCurricularATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -141,10 +142,33 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
             ]
           );
 
+          // setFieldValue("form6Field8", [
+          //   res?.sportsParticipation?.participationData?.state,
+          //   res?.sportsParticipation?.participationData?.regional,
+          //   res?.sportsParticipation?.participationData?.national,
+          // ]);
+
           setFieldValue("form6Field8", [
-            res?.sportsParticipation?.participationData?.state,
-            res?.sportsParticipation?.participationData?.regional,
-            res?.sportsParticipation?.participationData?.national,
+            res?.sportsParticipation?.participationData?.interCollegiate || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.state || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.regional || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.national || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
           ]);
 
           setFieldValue(
@@ -243,7 +267,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
@@ -520,7 +544,12 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+
+                <LevelTableFieldAffiliated
+                  name="form6Field8"
+                  value={values.form6Field8}
+                />
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -531,7 +560,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     t("National W3 (0.3)"),
                   ]}
                   rowHeader={t("Number of students who participated")}
-                />
+                /> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>

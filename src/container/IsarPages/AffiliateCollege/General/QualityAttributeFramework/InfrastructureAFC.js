@@ -507,8 +507,9 @@ const InfrastructureAFC = ({ setCountValue }) => {
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                  "Assistive technology and facilities for Divyangjan- accessible "
                 ),
+                t(" website, screen-reading software, mechanized equipment"),
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),
@@ -527,7 +528,7 @@ const InfrastructureAFC = ({ setCountValue }) => {
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
-            <Typography sx={{ mt: 1 }}>
+            <Typography gutterBottom sx={{ mt: 1 }}>
               {t(
                 "The IT infrastructure facilities available in the institution viz:"
               )}

@@ -430,7 +430,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of students admitted in the first year of various programmes",
+                  "Number of final year students who passed the university examination ",
                 ]}
               />
             </Box>
@@ -445,7 +445,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of final year students who appeared for the university examination ",
                 ]}
               />
             </Box>

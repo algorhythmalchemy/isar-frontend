@@ -394,7 +394,7 @@ const InfrastructureATC = ({ setCountValue }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -797,7 +797,7 @@ const InfrastructureATC = ({ setCountValue }) => {
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                  "Assistive technology and facilities for Divyangjan- accessible"
                 ),
                 t("website, screen-reading software, mechanized equipment"),
                 t(

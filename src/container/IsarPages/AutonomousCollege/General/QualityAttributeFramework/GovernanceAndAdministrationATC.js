@@ -178,7 +178,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -222,7 +222,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.2 Effective leadership is reflected in various Institutional practices through:"
+                    "7.2 Effective leadership is reflected in various Institutional practices through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -281,7 +281,7 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
                       "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
                     ),
                     t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                      "Conducts Academic and Administrative Audits by external experts to assess the performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
                   ]}

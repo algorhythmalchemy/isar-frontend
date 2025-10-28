@@ -276,7 +276,13 @@ const initialState = {
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
+      { year1: "", year2: "", year3: "" },
     ],
+    // form6Field8: [
+    //   { year1: "", year2: "", year3: "" },
+    //   { year1: "", year2: "", year3: "" },
+    //   { year1: "", year2: "", year3: "" },
+    // ],
     form6Field9Doc: [
       {
         purpose: "",

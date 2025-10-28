@@ -287,7 +287,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following "
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -472,7 +472,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     // ),
                     // t("Digital services in augmenting examination section"),
                     t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
+                      "Use of e-governance/Institutional MIS/ERP or similar platform"
                     ),
                     // t("Secured IT System"),
                     t("Any other, please specify"),

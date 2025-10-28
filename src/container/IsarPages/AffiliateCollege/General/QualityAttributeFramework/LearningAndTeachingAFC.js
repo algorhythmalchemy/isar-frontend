@@ -24,10 +24,12 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import { useDispatch } from "react-redux";
 
 const LearningAndTeachingAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
+  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
@@ -116,14 +118,16 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form5Learning7Doc",
-            res?.ojtAndInternships?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "5.3",
-                previewUrl: "",
-              },
-            ]
+            res?.ojtAndInternships?.supportingDocuments?.length > 0
+              ? res.ojtAndInternships.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "5.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
