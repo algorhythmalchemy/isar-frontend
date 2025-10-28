@@ -27,6 +27,8 @@ import {
   section3,
   section3SD,
   validationSchemaEPTEAFC,
+  section4,
+  section4SD,
 } from "./dataTEAFC";
 import {
   getExtendedProfile,
@@ -96,6 +98,25 @@ const ExtendedProfileTEAFC = () => {
             optionId: `opt-${values?.noRepeatTeacherMediaId}`,
             questionId: `opt-${values?.noRepeatTeacherMediaId}`,
             previewUrl: values?.noRepeatTeacherPreviewUrl,
+          },
+        ],
+
+        lastThreeYearGraduatedCountYear1: Number(
+          values?.lastThreeYearGraduatedCountYear1
+        ),
+        lastThreeYearGraduatedCountYear2: Number(
+          values?.lastThreeYearGraduatedCountYear2
+        ),
+        lastThreeYearGraduatedCountYear3: Number(
+          values?.lastThreeYearGraduatedCountYear3
+        ),
+        sd_lastThreeYearGraduatedCount: [
+          {
+            purpose: values?.graduatedFileDesc,
+            fileId: values?.teacherMediaId,
+            optionId: `opt-${values?.graduatedMediaId}`,
+            questionId: `opt-${values?.graduatedMediaId}`,
+            previewUrl: values?.graduatedPreviewUrl,
           },
         ],
       };
@@ -191,26 +212,21 @@ const ExtendedProfileTEAFC = () => {
                 ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
                 ?.previewUrl ?? "",
 
-            numberOfCoursesWithoutRepeatCount:
-              res?.numberOfCoursesWithoutRepeatCount,
-            noRepeatCourseFiles:
-              res?.numberOfCoursesWithoutRepeatCountSupportingDocuments?.map(
-                (file) => ({
-                  description: file?.purpose || "",
-                  mediaId: file?.fileId || "",
-                  previewUrl: file?.previewUrl ?? "",
-                  file: null,
-                  fileName: file?.fileName || "",
-                })
-              ) || [
-                {
-                  description: "",
-                  mediaId: "",
-                  file: null,
-                  fileName: "",
-                  previewUrl: "",
-                },
-              ],
+            lastThreeYearGraduatedCountYear1:
+              res?.lastThreeYearGraduatedCountYear1,
+            lastThreeYearGraduatedCountYear2:
+              res?.lastThreeYearGraduatedCountYear2,
+            lastThreeYearGraduatedCountYear3:
+              res?.lastThreeYearGraduatedCountYear3,
+            graduatedFileDesc:
+              res?.lastThreeYearStudentCountSupportingDocuments?.[0]?.purpose ||
+              "",
+            graduatedMediaId:
+              res?.lastThreeYearStudentCountSupportingDocuments?.[0]?.fileId ||
+              "",
+            graduatedPreviewUrl:
+              res?.lastThreeYearStudentCountSupportingDocuments?.[0]
+                ?.previewUrl ?? "",
           });
         } else {
           formik.setValues(initalValuesEPTEAFC);
@@ -251,7 +267,7 @@ const ExtendedProfileTEAFC = () => {
       <Box p={2}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
-          noteTitle={t("Essential Note")}
+          noteTitle={t("Important Notes")}
           noteItems={noteItems}
         />
         <form onSubmit={formik.handleSubmit}>
@@ -299,7 +315,12 @@ const ExtendedProfileTEAFC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
+                    // helperText={formik.touched[field] && formik.errors[field]}
                   />
                 </Grid>
               ))}
@@ -366,13 +387,18 @@ const ExtendedProfileTEAFC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
@@ -421,9 +447,15 @@ const ExtendedProfileTEAFC = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -442,6 +474,78 @@ const ExtendedProfileTEAFC = () => {
                     nameFile="noRepeatTeacherMediaId"
                   />
                 </Grid>
+              </Grid>
+            </Grid>
+          </Paper>
+
+          {/* Section 4 */}
+          <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
+            <Typography variant="h6" fontWeight="bold" mb={2}>
+              {t(
+                "4. Number of students graduated year-wise during the last three years "
+              )}
+              <HelpTooltip
+                title={
+                  <ul>
+                    {section4?.map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
+              {["Year-1", "Year-2", "Year-3"].map((label) => (
+                <Grid size={{ xs: 4, md: 3 }} key={label}>
+                  <Typography variant="subtitle2">{t(label)}</Typography>
+                </Grid>
+              ))}
+              <Grid size={{ xs: 12, md: 3 }}>
+                <Typography variant="subtitle2">
+                  {t("Number of students")}
+                </Typography>
+              </Grid>
+              {[
+                "lastThreeYearStudentsCountYear1",
+                "lastThreeYearStudentsCountYear2",
+                "lastThreeYearStudentsCountYear3",
+              ].map((field) => (
+                <Grid size={{ xs: 4, md: 3 }} key={field}>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    name={field}
+                    value={formik.values[field]}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={
+                      formik.touched[field] && Boolean(formik.errors[field])
+                    }
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                  />
+                </Grid>
+              ))}
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t("Supporting Document")}
+                  </Typography>
+                  <HelpTooltip title={t(section4SD)} />
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="graduated"
+                  namePurpose="graduatedFileDesc"
+                  namepreviewUrl="graduatedPreviewUrl"
+                  nameFile="graduatedMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>

@@ -315,7 +315,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Grievance redressal Cell",
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
-                    "Specify if, there is any other Cell",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>

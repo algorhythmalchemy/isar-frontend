@@ -951,7 +951,7 @@ const routesConfig = {
   [routes?.ISARREPORT]: {
     guestOnly: false,
     protected: true,
-    allowedRoles: [ROLES?.ADMIN],
+    allowedRoles: [ROLES?.ADMIN, ROLES?.HEI],
   },
   [routes?.TRANSACTIONREPORT]: {
     guestOnly: false,
