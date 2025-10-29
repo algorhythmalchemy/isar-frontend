@@ -3,8 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
-
-import ExtendedProfileLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/ExtendedProfile/ExtendedProfileLEAFC";
+import ExtendedProfileLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/ExtendedProfile/ExtendedProfileAFC";
 
 export default function ExtendedProfileLegalEducationAffiliateCollege() {
   return (

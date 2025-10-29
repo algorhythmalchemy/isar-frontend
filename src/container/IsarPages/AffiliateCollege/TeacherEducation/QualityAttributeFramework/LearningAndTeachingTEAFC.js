@@ -34,12 +34,27 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
   const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
     useField("form5LearningDiversitySupport");
 
-  const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
-    "form5ResultToDegreeDays"
+  const [form5InternalAssessment, errorForm5InternalAssessment] = useField(
+    "form5InternalAssessment"
   );
-
-  const [form5Learning7Doc, errorForm5Learning7Doc] =
-    useField("form5Learning7Doc");
+  const [form5FieldEngagement, errorForm5FieldEngagement] = useField(
+    "form5FieldEngagement"
+  );
+  const [form5FieldEngagement1, errorForm5FieldEngagement1] = useField(
+    "form5FieldEngagement1"
+  );
+  const [form5FieldEngagement2, errorForm5FieldEngagement2] = useField(
+    "form5FieldEngagement2"
+  );
+  const [form5FieldEngagement3, errorForm5FieldEngagement3] = useField(
+    "form5FieldEngagement3"
+  );
+  const [form5FieldEngagement4, errorForm5FieldEngagement4] = useField(
+    "form5FieldEngagement4"
+  );
+  const [form5FieldEngagement5, errorForm5FieldEngagement5] = useField(
+    "form5FieldEngagement5"
+  );
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -76,47 +91,95 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form5OtherStrategyDetails",
-            res?.pedagogicalApproaches?.otherStrategyDetails
+            res?.pedagogicalApproachesDto?.otherStrategyDetails
           );
           setFieldValue(
             "form5Strategy",
-            res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+            res?.pedagogicalApproachesDto?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
           setFieldValue(
             "form5EffectiveUses",
-            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            res?.learningManagementSystemDto?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
 
           setFieldValue(
             "form5LearningDiversitySupport",
-            res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+            res?.learningDiversitySupportDto?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          setFieldValue(
+            "form5InternalAssessment",
+            res?.internalAssessmentDto?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
-
-          setFieldValue("form5ResultToDegreeDays", [
-            res?.ojtAndInternships?.data != null
-              ? res.ojtAndInternships.data
-              : { year1: "", year2: "", year3: "" },
-          ]);
-
           setFieldValue(
-            "form5Learning7Doc",
-            res?.ojtAndInternships?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "5.3",
-                previewUrl: "",
-              },
-            ]
+            "form5FieldEngagement",
+            res?.fieldEngagementDto?.preInternshipActivities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5FieldEngagement1",
+            res?.fieldEngagementDto?.internshipPlanning?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5FieldEngagement2",
+            res?.fieldEngagementDto?.interneeEngagement?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5FieldEngagement3",
+            res?.fieldEngagementDto?.internshipPerformanceAssessment?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5FieldEngagement4",
+            res?.fieldEngagementDto?.comprehensiveInternAppraisal?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form5FieldEngagement5",
+            res?.capacityBuildingAndSkillEnhancementDto?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
         } else {
           console.error("No data found");

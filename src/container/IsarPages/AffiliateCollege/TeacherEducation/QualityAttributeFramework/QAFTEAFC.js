@@ -708,7 +708,7 @@ const QAFTEAFC = () => {
     } else if (collegeAFCCurrentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
-        pedagogicalApproaches: {
+        pedagogicalApproachesDto: {
           id: "5.1",
           selectedStrategyIds: stepValues?.form5Strategy.map(
             (item) => item.optionId
@@ -718,7 +718,7 @@ const QAFTEAFC = () => {
             (item) => item.documents
           ),
         },
-        learningManagementSystem: {
+        learningManagementSystemDto: {
           id: "5.2",
           effectiveUses: [
             {
@@ -733,7 +733,7 @@ const QAFTEAFC = () => {
             (item) => item?.optionId
           ),
         },
-        learningDiversitySupport: {
+        learningDiversitySupportDto: {
           id: "5.4",
           selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
             (item) => item?.optionId
@@ -742,11 +742,71 @@ const QAFTEAFC = () => {
             (item) => item?.documents
           ),
         },
-        ojtAndInternships: {
-          id: "5.3",
-          data: stepValues?.form5ResultToDegreeDays[0],
-          supportingDocuments: stepValues?.form5Learning7Doc,
-          ojtPercentage: 0,
+        internalAssessmentDto: {
+          id: "5.4",
+          selectedOptionIds: stepValues?.form5InternalAssessment?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocumentDtos: stepValues?.form5InternalAssessment?.map(
+            (item) => item?.documents
+          ),
+        },
+        fieldEngagementDto: {
+          id: "5.5",
+          preInternshipActivities: {
+            id: "5.5.1",
+            selectedOptions: stepValues?.form5FieldEngagement?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5FieldEngagement?.map(
+              (item) => item?.documents
+            ),
+          },
+          internshipPlanning: {
+            id: "5.5.2",
+            selectedOptions: stepValues?.form5FieldEngagement1?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5FieldEngagement1?.map(
+              (item) => item?.documents
+            ),
+          },
+          interneeEngagement: {
+            id: "5.5.3",
+            selectedOptions: stepValues?.form5FieldEngagement2?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5FieldEngagement2?.map(
+              (item) => item?.documents
+            ),
+          },
+          internshipPerformanceAssessment: {
+            id: "5.5.4",
+            selectedOptions: stepValues?.form5FieldEngagement3?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5FieldEngagement3?.map(
+              (item) => item?.documents
+            ),
+          },
+          comprehensiveInternAppraisal: {
+            id: "5.5.5",
+            selectedOptions: stepValues?.form5FieldEngagement4?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5FieldEngagement4?.map(
+              (item) => item?.documents
+            ),
+          },
+        },
+        capacityBuildingAndSkillEnhancementDto: {
+          id: "5.6",
+          selectedOptions: stepValues?.form5FieldEngagement5?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5FieldEngagement5?.map(
+            (item) => item?.documents
+          ),
         },
       };
       submitLearningTeachingForm5(form5PayLoad);

@@ -3,7 +3,6 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
-
 import ExecutiveSummaryLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/ExecutiveSummary/ExecutiveSummaryLEAFC";
 
 export default function ExecutiveSummaryLegalEducationAffiliateCollege() {
