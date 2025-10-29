@@ -85,7 +85,8 @@ const PreviewQAFTEIAFC = () => {
           if (!previewData?.studentOutcome) fetchStudentOutcomesTEIAFC();
           break;
         case "researchInnovation":
-          if (!previewData?.researchInnovation) fetchResearchAndInnovationTEIAFC();
+          if (!previewData?.researchInnovation)
+            fetchResearchAndInnovationTEIAFC();
           break;
         case "sustainabilityOutcomes":
           if (!previewData?.sustainabilityOutcomes)
@@ -449,7 +450,7 @@ const PreviewQAFTEIAFC = () => {
             <Typography>{t("1. Curriculum")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewCurriculumAFC formData={previewData?.curriculum} />
+            <PreviewCurriculumTEIAFC formData={previewData?.curriculum} />
           </AccordionDetails>
         </Accordion>
 
@@ -491,7 +492,9 @@ const PreviewQAFTEIAFC = () => {
             <Typography>{t("3. Infrastructure")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewInfrastructureTEIAFC formData={previewData?.infrastructure} />
+            <PreviewInfrastructureTEIAFC
+              formData={previewData?.infrastructure}
+            />
           </AccordionDetails>
         </Accordion>
 
@@ -614,7 +617,9 @@ const PreviewQAFTEIAFC = () => {
             <Typography>{t("8. Student Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewStudentOutcomesTEIAFC formData={previewData?.studentOutcome} />
+            <PreviewStudentOutcomesTEIAFC
+              formData={previewData?.studentOutcome}
+            />
           </AccordionDetails>
         </Accordion>
 
