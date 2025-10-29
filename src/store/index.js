@@ -10,7 +10,7 @@ import isarqualityform from "./isarQualitySlice";
 import irbaClarificationReducer from "./irbaClarificationSlice";
 import universityBasicSlice from "./universityBasicEligibilitySlice";
 import uiHelperSlice from "./uiHelperSlice";
-import RARATCSLICE from "./ISARSlices/Autonomous/ruralandremote";
+import RARATCSLICE from "./ISARSlices/AutonomousCollege/ruralandremote";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 

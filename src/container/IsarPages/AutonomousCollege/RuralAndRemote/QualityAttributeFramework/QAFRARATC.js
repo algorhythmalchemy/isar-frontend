@@ -34,7 +34,7 @@ import { stepSchemas } from "./ValidationsRARATC";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setRARATCStep } from "@/store/ISARSlices/Autonomous/ruralandremote";
+import { setRARATCStep } from "@/store/ISARSlices/AutonomousCollege/ruralandremote";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
