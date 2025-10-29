@@ -14,7 +14,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { getInstituteDetails } from "@/lib/axiosApiServices";
 
-const PreviewProfileOfAFC = () => {
+const PreviewProfileOfLEAFC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -77,4 +77,4 @@ const PreviewProfileOfAFC = () => {
   );
 };
 
-export default PreviewProfileOfAFC;
+export default PreviewProfileOfLEAFC;

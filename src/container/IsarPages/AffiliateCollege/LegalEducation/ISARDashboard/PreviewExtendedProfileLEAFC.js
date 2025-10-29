@@ -30,7 +30,7 @@ import { PreviewFile } from "@/lib/axiosApiServices";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const PreviewExtendedProfileAFC = () => {
+const PreviewExtendedProfileLEAFC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -103,7 +103,7 @@ const PreviewExtendedProfileAFC = () => {
 
   const fetchExtendedProfile = () => {
     setLoading(true);
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);
@@ -314,4 +314,4 @@ const PreviewExtendedProfileAFC = () => {
   );
 };
 
-export default PreviewExtendedProfileAFC;
+export default PreviewExtendedProfileLEAFC;

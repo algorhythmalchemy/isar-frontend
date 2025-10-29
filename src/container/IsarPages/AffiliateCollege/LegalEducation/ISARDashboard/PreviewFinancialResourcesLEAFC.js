@@ -23,7 +23,7 @@ import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-const PreviewFinancialResourcesAFC = ({ formData }) => {
+const PreviewFinancialResourcesLEAFC = ({ formData }) => {
   const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -261,4 +261,4 @@ const PreviewFinancialResourcesAFC = ({ formData }) => {
   );
 };
 
-export default PreviewFinancialResourcesAFC;
+export default PreviewFinancialResourcesLEAFC;

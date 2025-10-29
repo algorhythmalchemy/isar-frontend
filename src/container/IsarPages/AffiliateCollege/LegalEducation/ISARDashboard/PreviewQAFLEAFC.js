@@ -28,23 +28,23 @@ import {
   getUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
-import PreviewCurriculumAFC from "./PreviewCurriculumAFC";
-import PreviewExtendedCurricularAFC from "./PreviewExtendedCurricularAFC";
-import PreviewFacultyResourcesAFC from "./PreviewFacultyResourcesAFC";
-import PreviewFinancialResourcesAFC from "./PreviewFinancialResourcesAFC";
-import PreviewGovernanceAndAdministrationAFC from "./PreviewGovernanceAndAdministrationAFC";
-import PreviewInfrastructureAFC from "./PreviewInfrastructureAFC";
-import PreviewLearningAndTeachingAFC from "./PreviewLearningAndTeachingAFC";
-import PreviewResearchAndInnovationAFC from "./PreviewResearchAndInnovationAFC";
-import PreviewStudentOutcomesAFC from "./PreviewStudentOutcomesAFC";
-import PreviewSustainabilityOutcomesAFC from "./PreviewSustainabilityOutcomesAFC";
-import PreviewUniquenessImpactAFC from "./PreviewUniquenessImpactAFC";
+import PreviewCurriculumLEAFC from "./PreviewCurriculumLEAFC";
+import PreviewExtendedCurricularLEAFC from "./PreviewExtendedCurricularLEAFC";
+import PreviewFacultyResourcesLEAFC from "./PreviewFacultyResourcesLEAFC";
+import PreviewFinancialResourcesLEAFC from "./PreviewFinancialResourcesLEAFC";
+import PreviewGovernanceAndAdministrationLEAFC from "./PreviewGovernanceAndAdministrationLEAFC";
+import PreviewInfrastructureLEAFC from "./PreviewInfrastructureLEAFC";
+import PreviewLearningAndTeachingLEAFC from "./PreviewLearningAndTeachingLEAFC";
+import PreviewResearchAndInnovationLEAFC from "./PreviewResearchAndInnovationLEAFC";
+import PreviewStudentOutcomesLEAFC from "./PreviewStudentOutcomesLEAFC";
+import PreviewSustainabilityOutcomesLEAFC from "./PreviewSustainabilityOutcomesLEAFC";
+import PreviewUniquenessImpactLEAFC from "./PreviewUniquenessImpactLEAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const PreviewQAFAFC = () => {
+const PreviewQAFLEAFC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -60,39 +60,40 @@ const PreviewQAFAFC = () => {
     if (isExpanded) {
       switch (panel) {
         case "curriculum":
-          if (!previewData?.curriculum) fetchCurriculumAFC();
+          if (!previewData?.curriculum) fetchCurriculumLEAFC();
           break;
         case "faculty":
-          if (!previewData?.faculty) fetchFacultyResourcesAFC();
+          if (!previewData?.faculty) fetchFacultyResourcesLEAFC();
           break;
         case "infrastructure":
-          if (!previewData?.infrastructure) fetchInfrasturctureAFC();
+          if (!previewData?.infrastructure) fetchInfrasturctureLEAFC();
           break;
         case "financialResource":
-          if (!previewData?.financialResource) fetchFinancialResourcesAFC();
+          if (!previewData?.financialResource) fetchFinancialResourcesLEAFC();
           break;
         case "learningTeaching":
-          if (!previewData?.learningTeaching) fetchLearningAndTeachingAFC();
+          if (!previewData?.learningTeaching) fetchLearningAndTeachingLEAFC();
           break;
         case "extendedCurricular":
-          if (!previewData?.extendedCurricular) fetchExtendedCurricularAFC();
+          if (!previewData?.extendedCurricular) fetchExtendedCurricularLEAFC();
           break;
         case "governanceAdministration":
           if (!previewData?.governanceAdministration)
-            fetchGovernanceAndAdministrationAFC();
+            fetchGovernanceAndAdministrationLEAFC();
           break;
         case "studentOutcome":
-          if (!previewData?.studentOutcome) fetchStudentOutcomesAFC();
+          if (!previewData?.studentOutcome) fetchStudentOutcomesLEAFC();
           break;
         case "researchInnovation":
-          if (!previewData?.researchInnovation) fetchResearchAndInnovationAFC();
+          if (!previewData?.researchInnovation)
+            fetchResearchAndInnovationLEAFC();
           break;
         case "sustainabilityOutcomes":
           if (!previewData?.sustainabilityOutcomes)
-            fetchSustainabilityOutcomesAFC();
+            fetchSustainabilityOutcomesLEAFC();
           break;
         case "uniquenessImpact":
-          if (!previewData?.uniquenessImpact) fetchUniquenessImpactAFC();
+          if (!previewData?.uniquenessImpact) fetchUniquenessImpactLEAFC();
           break;
         default:
           break;
@@ -100,10 +101,10 @@ const PreviewQAFAFC = () => {
     }
   };
 
-  const fetchCurriculumAFC = () => {
+  const fetchCurriculumLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getCurriculum(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getCurriculum(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, curriculum: res }));
@@ -128,10 +129,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchFacultyResourcesAFC = () => {
+  const fetchFacultyResourcesLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getFacultyResources(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, faculty: res }));
@@ -156,10 +157,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchInfrasturctureAFC = () => {
+  const fetchInfrasturctureLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getInfrastructure(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getInfrastructure(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, infrastructure: res }));
@@ -184,10 +185,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchFinancialResourcesAFC = () => {
+  const fetchFinancialResourcesLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, financialResource: res }));
@@ -212,10 +213,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchLearningAndTeachingAFC = () => {
+  const fetchLearningAndTeachingLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getLearningTeaching(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getLearningTeaching(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, learningTeaching: res }));
@@ -240,10 +241,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchExtendedCurricularAFC = () => {
+  const fetchExtendedCurricularLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, extendedCurricular: res }));
@@ -268,10 +269,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchGovernanceAndAdministrationAFC = () => {
+  const fetchGovernanceAndAdministrationLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -299,10 +300,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchStudentOutcomesAFC = () => {
+  const fetchStudentOutcomesLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getStudentOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getStudentOutcomes(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -330,10 +331,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchResearchAndInnovationAFC = () => {
+  const fetchResearchAndInnovationLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -361,10 +362,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchSustainabilityOutcomesAFC = () => {
+  const fetchSustainabilityOutcomesLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -392,10 +393,10 @@ const PreviewQAFAFC = () => {
       });
   };
 
-  const fetchUniquenessImpactAFC = () => {
+  const fetchUniquenessImpactLEAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getUniquenessImpact(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -449,7 +450,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("1. Curriculum")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewCurriculumAFC formData={previewData?.curriculum} />
+            <PreviewCurriculumLEAFC formData={previewData?.curriculum} />
           </AccordionDetails>
         </Accordion>
 
@@ -470,7 +471,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("2. Faculty Resources")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewFacultyResourcesAFC formData={previewData?.faculty} />
+            <PreviewFacultyResourcesLEAFC formData={previewData?.faculty} />
           </AccordionDetails>
         </Accordion>
 
@@ -491,7 +492,9 @@ const PreviewQAFAFC = () => {
             <Typography>{t("3. Infrastructure")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewInfrastructureAFC formData={previewData?.infrastructure} />
+            <PreviewInfrastructureLEAFC
+              formData={previewData?.infrastructure}
+            />
           </AccordionDetails>
         </Accordion>
 
@@ -512,7 +515,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("4. Financial Resources & Management")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewFinancialResourcesAFC
+            <PreviewFinancialResourcesLEAFC
               formData={previewData?.financialResource}
             />
           </AccordionDetails>
@@ -540,7 +543,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("5. Learning & Teaching")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewLearningAndTeachingAFC
+            <PreviewLearningAndTeachingLEAFC
               formData={previewData?.learningTeaching}
             />
           </AccordionDetails>
@@ -563,7 +566,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("6. Extended Curricular Engagements")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewExtendedCurricularAFC
+            <PreviewExtendedCurricularLEAFC
               formData={previewData?.extendedCurricular}
             />
           </AccordionDetails>
@@ -586,7 +589,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("7. Governance & Administration")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewGovernanceAndAdministrationAFC
+            <PreviewGovernanceAndAdministrationLEAFC
               formData={previewData?.governanceAdministration}
             />
           </AccordionDetails>
@@ -614,7 +617,9 @@ const PreviewQAFAFC = () => {
             <Typography>{t("8. Student Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewStudentOutcomesAFC formData={previewData?.studentOutcome} />
+            <PreviewStudentOutcomesLEAFC
+              formData={previewData?.studentOutcome}
+            />
           </AccordionDetails>
         </Accordion>
 
@@ -635,7 +640,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("9. Research & Innovation Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewResearchAndInnovationAFC
+            <PreviewResearchAndInnovationLEAFC
               formData={previewData?.researchInnovation}
             />
           </AccordionDetails>
@@ -660,7 +665,7 @@ const PreviewQAFAFC = () => {
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewSustainabilityOutcomesAFC
+            <PreviewSustainabilityOutcomesLEAFC
               formData={previewData?.sustainabilityOutcomes}
             />
           </AccordionDetails>
@@ -688,7 +693,7 @@ const PreviewQAFAFC = () => {
             <Typography>{t("11. Uniqueness‑Impact/Situatedness")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewUniquenessImpactAFC
+            <PreviewUniquenessImpactLEAFC
               formData={previewData?.uniquenessImpact}
             />
           </AccordionDetails>
@@ -698,4 +703,4 @@ const PreviewQAFAFC = () => {
   );
 };
 
-export default PreviewQAFAFC;
+export default PreviewQAFLEAFC;

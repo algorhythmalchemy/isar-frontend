@@ -16,11 +16,11 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { useTranslation } from "react-i18next";
 
-import PreviewExecutiveSummaryAFC from "./PreviewExecutiveSummaryAFC";
-import PreviewExtendedProfileAFC from "./PreviewExtendedProfileAFC";
-import PreviewProfileOfAFC from "./PreviewProfileOfAFC";
-import PreviewQAFAFC from "./PreviewQAFAFC";
-import PreviewStudentDetailsAFC from "./PreviewStudentDetailsAFC";
+import PreviewExecutiveSummaryLEAFC from "./PreviewExecutiveSummaryLEAFC";
+import PreviewExtendedProfileLEAFC from "./PreviewExtendedProfileLEAFC";
+import PreviewProfileOfLEAFC from "./PreviewProfileOfLEAFC";
+import PreviewQAFLEAFC from "./PreviewQAFLEAFC";
+import PreviewStudentDetailsLEAFC from "./PreviewStudentDetailsLEAFC";
 
 const isarSections = [
   "Profile of Affiliate College",
@@ -32,7 +32,7 @@ const isarSections = [
   "Submit ISAR",
 ];
 
-const ISARDashboardAFC = () => {
+const ISARDashboardLEAFC = () => {
   const { t } = useTranslation();
   const [openDialog, setOpenDialog] = useState(false);
   const [currentSection, setCurrentSection] = useState(null);
@@ -49,31 +49,31 @@ const ISARDashboardAFC = () => {
     setCurrentSection(null);
   };
 
-  const renderProfileOfAFC = () => {
-    return <PreviewProfileOfAFC />;
+  const renderProfileOfLEAFC = () => {
+    return <PreviewProfileOfLEAFC />;
   };
 
-  const renderExecutiveSummaryAFC = () => {
-    return <PreviewExecutiveSummaryAFC />;
+  const renderExecutiveSummaryLEAFC = () => {
+    return <PreviewExecutiveSummaryLEAFC />;
   };
 
-  const renderExtendedProfileAFC = () => {
-    return <PreviewExtendedProfileAFC />;
+  const renderExtendedProfileLEAFC = () => {
+    return <PreviewExtendedProfileLEAFC />;
   };
 
-  const renderQAFAFC = () => {
-    return <PreviewQAFAFC />;
+  const renderQAFLEAFC = () => {
+    return <PreviewQAFLEAFC />;
   };
 
-  const renderPaymentAFC = () => {
+  const renderPaymentLEAFC = () => {
     return <p>{t("Payment")}</p>;
   };
 
-  const renderStudentDetailsAFC = () => {
-    return <PreviewStudentDetailsAFC />;
+  const renderStudentDetailsLEAFC = () => {
+    return <PreviewStudentDetailsLEAFC />;
   };
 
-  const renderSubmitISARAFC = () => {
+  const renderSubmitISARLEAFC = () => {
     return <p>{t("Successfully Submitted")}</p>;
   };
 
@@ -81,19 +81,19 @@ const ISARDashboardAFC = () => {
   const renderSectionContent = () => {
     switch (currentSection) {
       case "Profile of Affiliate College":
-        return renderProfileOfAFC();
+        return renderProfileOfLEAFC();
       case "Executive Summary":
-        return renderExecutiveSummaryAFC();
+        return renderExecutiveSummaryLEAFC();
       case "Extended Profile":
-        return renderExtendedProfileAFC();
+        return renderExtendedProfileLEAFC();
       case "Quality Attribute Framework (QAF)":
-        return renderQAFAFC();
+        return renderQAFLEAFC();
       case "Payment":
-        return renderPaymentAFC();
+        return renderPaymentLEAFC();
       case "Student Details for Survey":
-        return renderStudentDetailsAFC();
+        return renderStudentDetailsLEAFC();
       case "Submit ISAR":
-        return renderSubmitISARAFC();
+        return renderSubmitISARLEAFC();
       default:
         return <p>Section content not found.</p>;
     }
@@ -175,4 +175,4 @@ const ISARDashboardAFC = () => {
   );
 };
 
-export default ISARDashboardAFC;
+export default ISARDashboardLEAFC;

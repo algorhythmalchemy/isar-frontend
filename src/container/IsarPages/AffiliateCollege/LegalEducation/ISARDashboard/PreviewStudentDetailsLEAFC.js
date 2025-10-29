@@ -20,7 +20,7 @@ import { PreviewFile } from "@/lib/axiosApiServices";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const PreviewStudentDetailsAFC = () => {
+const PreviewStudentDetailsLEAFC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -98,7 +98,7 @@ const PreviewStudentDetailsAFC = () => {
 
   const fetchStudentDetails = () => {
     setLoading(true);
-    getStudentDetails(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getStudentDetails(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);
@@ -182,4 +182,4 @@ const PreviewStudentDetailsAFC = () => {
   );
 };
 
-export default PreviewStudentDetailsAFC;
+export default PreviewStudentDetailsLEAFC;

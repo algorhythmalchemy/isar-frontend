@@ -20,7 +20,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const PreviewExecutiveSummaryAFC = () => {
+const PreviewExecutiveSummaryLEAFC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -45,7 +45,7 @@ const PreviewExecutiveSummaryAFC = () => {
 
   const fetchExecutiveSummary = () => {
     setLoading(true);
-    getExecutiveSummary(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);
@@ -192,4 +192,4 @@ const PreviewExecutiveSummaryAFC = () => {
   );
 };
 
-export default PreviewExecutiveSummaryAFC;
+export default PreviewExecutiveSummaryLEAFC;

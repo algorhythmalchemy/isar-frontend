@@ -23,7 +23,7 @@ import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
+const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
   const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -104,27 +104,25 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
 
   return (
     <Grid container direction="column" spacing={2}>
-      {/* 7.1 Institutional Development Plan */}
+      {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.1 Institutional Development Plan")}
+              {t("5.1 Pedagogical Approaches")}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
-              )}
+              {t("Teaching-learning strategies include")}
             </Typography>
             {renderSelectedOptions(
-              formData?.institutionalDevelopmentPlan?.supportingDocuments
+              formData?.pedagogicalApproaches?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
                 {t("Supporting Documents")}:
               </Typography>
               {renderDocuments(
-                formData?.institutionalDevelopmentPlan?.supportingDocuments,
+                formData?.pedagogicalApproaches?.supportingDocuments,
                 true
               )}
             </Box>
@@ -132,166 +130,122 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 7.2 Effective Leadership */}
+      {/* 5.2 Learning Management System */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.2 Effective Leadership")}
+              {t("5.2 Learning Management System")}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {t(
+                "Effective use of the Institution’s LMS is reflected through the following:"
+              )}
+            </Typography>
+            {renderSelectedOptions(
+              formData?.learningManagementSystem?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.learningManagementSystem?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 5.3 Internships,Projects, etc */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("5.3 Internships,Projects, etc")}
+            </Typography>
+            <Typography variant="subtitle1" color="text.secondary" gutterBottom>
+              {t(
+                "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+              )}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "7.2.1 Effective leadership is reflected in various Institutional practices through"
+                      "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
                     )}
                   </Typography>
-                  {renderSelectedOptions(
-                    formData?.effectiveLeadership?.supportingDocuments
-                  )}
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.effectiveLeadership?.supportingDocuments,
-                      true
-                    )}
-                  </Box>
+                  <TableContainer component={Paper}>
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{t("Academic Year")}</TableCell>
+                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          <TableCell align="right">{t("Year-2")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {t(
+                              "Number of students undertaking projects, internships and on-thejob-training (OJT)"
+                            )}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.ojtAndInternships?.data?.year1}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.ojtAndInternships?.data?.year2}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.ojtAndInternships?.data?.year3}
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
                 </Box>
               </Grid>
             </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 7.3 Quality Assurance System */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
-              {t("7.3 Quality Assurance System")}
-            </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
-              )}
-            </Typography>
-            {renderSelectedOptions(
-              formData?.qualityAssuranceSystem?.supportingDocuments
-            )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
                 {t("Supporting Documents")}:
               </Typography>
               {renderDocuments(
-                formData?.qualityAssuranceSystem?.supportingDocuments,
-                true
+                formData?.ojtAndInternships?.supportingDocuments
               )}
             </Box>
           </CardContent>
         </Card>
       </Grid>
 
-      {/* 7.4 Student and Employee Welfare */}
+      {/* 5.4 Catering to Learning Diversity */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.4 Student and Employee Welfare")}
+              {t("5.4 Catering to Learning Diversity")}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
-              )}
+              {t("Support for Differential Learning includes:")}
             </Typography>
             {renderSelectedOptions(
-              formData?.employeeWelfare?.supportingDocuments
+              formData?.learningDiversitySupport?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
                 {t("Supporting Documents")}:
               </Typography>
               {renderDocuments(
-                formData?.employeeWelfare?.supportingDocuments,
-                true
-              )}
-            </Box>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 7.5 Efforts for Employability */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
-              {t("7.5 Efforts for Employability")}
-            </Typography>
-            {renderSelectedOptions(
-              formData?.effortsForEmployability?.supportingDocuments
-            )}
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
-              </Typography>
-              {renderDocuments(
-                formData?.effortsForEmployability?.supportingDocuments,
-                true
-              )}
-            </Box>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 7.6 Grievance Handling */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
-              {t("7.6 Grievance Handling")}
-            </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The Institution has the following redressal cells to resolve grievances"
-              )}
-            </Typography>
-            {renderSelectedOptions(
-              formData?.grievanceHandling?.supportingDocuments
-            )}
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
-              </Typography>
-              {renderDocuments(
-                formData?.grievanceHandling?.supportingDocuments,
-                true
-              )}
-            </Box>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 7.7 e-Governance */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
-              {t("7.7 e-Governance")}
-            </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
-              )}
-            </Typography>
-            {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
-              </Typography>
-              {renderDocuments(
-                formData?.egovernance?.supportingDocuments,
+                formData?.learningDiversitySupport?.supportingDocuments,
                 true
               )}
             </Box>
@@ -302,4 +256,4 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
   );
 };
 
-export default PreviewGovernanceAndAdministrationAFC;
+export default PreviewLearningAndTeachingLEAFC;

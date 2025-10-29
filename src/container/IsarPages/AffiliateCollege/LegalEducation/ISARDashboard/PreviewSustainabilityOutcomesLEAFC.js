@@ -23,7 +23,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-const PreviewSustainabilityOutcomesAFC = ({ formData }) => {
+const PreviewSustainabilityOutcomesLEAFC = ({ formData }) => {
   const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -498,4 +498,4 @@ const PreviewSustainabilityOutcomesAFC = ({ formData }) => {
   );
 };
 
-export default PreviewSustainabilityOutcomesAFC;
+export default PreviewSustainabilityOutcomesLEAFC;

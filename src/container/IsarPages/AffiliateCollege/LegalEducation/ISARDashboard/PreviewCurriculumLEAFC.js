@@ -16,7 +16,7 @@ import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-const PreviewCurriculumAFC = ({ formData }) => {
+const PreviewCurriculumLEAFC = ({ formData }) => {
   const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -198,4 +198,4 @@ const PreviewCurriculumAFC = ({ formData }) => {
   );
 };
 
-export default PreviewCurriculumAFC;
+export default PreviewCurriculumLEAFC;

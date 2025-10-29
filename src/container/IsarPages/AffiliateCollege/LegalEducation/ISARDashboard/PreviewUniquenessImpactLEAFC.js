@@ -15,7 +15,7 @@ import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-const PreviewUniquenessImpactAFC = ({ formData }) => {
+const PreviewUniquenessImpactLEAFC = ({ formData }) => {
   const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -766,4 +766,4 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
   );
 };
 
-export default PreviewUniquenessImpactAFC;
+export default PreviewUniquenessImpactLEAFC;

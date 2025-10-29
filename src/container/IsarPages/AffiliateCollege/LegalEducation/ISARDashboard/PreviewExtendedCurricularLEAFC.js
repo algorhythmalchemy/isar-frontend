@@ -23,7 +23,7 @@ import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-const PreviewExtendedCurricularAFC = ({ formData }) => {
+const PreviewExtendedCurricularLEAFC = ({ formData }) => {
   const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -465,4 +465,4 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
   );
 };
 
-export default PreviewExtendedCurricularAFC;
+export default PreviewExtendedCurricularLEAFC;
