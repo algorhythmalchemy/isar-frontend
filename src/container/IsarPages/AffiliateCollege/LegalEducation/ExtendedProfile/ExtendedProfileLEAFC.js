@@ -27,7 +27,7 @@ import {
   section3,
   section3SD,
   validationSchemaEPLEAFC,
-} from "./dataAFC";
+} from "./dataLEAFC";
 import {
   getExtendedProfile,
   submitExtendedProfile,

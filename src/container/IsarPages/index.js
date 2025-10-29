@@ -18,42 +18,42 @@ function IsarPages() {
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.HEALTH_SCIENCE
         ) {
-          router.push(`${routes?.ISAR_HS_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_HS_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.SKILL_INTENSIVE
         ) {
-          router.push(`${routes?.ISAR_SK_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_SK_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.RESEARCH_INTENSIVE
         ) {
-          router.push(`${routes?.ISAR_RS_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_RS_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE
         ) {
-          router.push(`${routes?.ISAR_CE_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_CE_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.TEACHING_INTENSIVE
         ) {
-          router.push(`${routes?.ISAR_TEI_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_TEI_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE
         ) {
-          router.push(`${routes?.ISAR_MLT_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_MLT_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.LEGAL_EDUCATION
         ) {
-          router.push(`${routes?.ISAR_LE_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_LE_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else if (
           res?.instituteDiscipline?.toLowerCase() ===
           UNIVERSITY_SOB.RURAL_AND_REMOTE_LOCATION
         ) {
-          router.push(`${routes?.ISAR_RAR_UNIVERSITY_EXTENDED_PROFILE}`);
+          router.push(`${routes?.ISAR_RAR_UNIVERSITY_EXECUTIVE_SUMMARY}`);
         } else {
           router.push(`${routes?.ISAR_UNIVERSITY_EXTENDED_PROFILE}`);
         }
@@ -62,7 +62,7 @@ function IsarPages() {
       ) {
         if (res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AFFILIATE) {
           if (res?.instituteDiscipline?.toLowerCase() === "legal education") {
-            router.push(`${routes?.ISAR_LE_COLLEGE_PROFILE_OF_COLLEGE}`);
+            router.push(`${routes?.ISAR_LE_COLLEGE_EXTENDED_PROFILE}`);
           } else if (res?.instituteDiscipline?.toLowerCase() === "general") {
             router.push(`${routes?.ISAR_COLLEGE_EXTENDED_PROFILE}`);
           } else if (

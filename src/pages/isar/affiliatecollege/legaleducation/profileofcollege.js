@@ -3,7 +3,6 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
-
 import ProfileOfLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/ProfileOfAffiliateCollege/ProfileOfLEAFC";
 
 export default function ProfileOfLegalEducationAffiliateCollege() {

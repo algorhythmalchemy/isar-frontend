@@ -27,7 +27,7 @@ const profileSections = [
   { title: "Declaration & Payment", answered: 0, total: 8 },
 ];
 
-const ProfileOfAFC = () => {
+const ProfileOfLEAFC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -40,11 +40,11 @@ const ProfileOfAFC = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForAFC();
+      fetchProfileForLEAFC();
     }
   }, [InstId]);
 
-  const fetchProfileForAFC = () => {
+  const fetchProfileForLEAFC = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {
@@ -128,4 +128,4 @@ const ProfileOfAFC = () => {
   );
 };
 
-export default ProfileOfAFC;
+export default ProfileOfLEAFC;
