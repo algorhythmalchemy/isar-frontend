@@ -30,7 +30,6 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -38,6 +37,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
+import { stepSchemas } from "./ValidationsLEAFC";
 
 // Section A Forms
 const CurriculumAFC = lazy(() => import("./CurriculumLEAFC"));

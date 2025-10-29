@@ -109,7 +109,7 @@ const ExecutiveSummaryLEAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_LE_COLLEGE_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {

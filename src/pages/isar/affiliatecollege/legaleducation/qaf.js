@@ -3,7 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
-import QAFLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/QualityAttributeFramework/QAFAFC";
+import QAFLEAFC from "@/container/IsarPages/AffiliateCollege/LegalEducation/QualityAttributeFramework/QAFLEAFC";
 
 export default function QAFLegalEducationAffiliateCollege() {
   return (
