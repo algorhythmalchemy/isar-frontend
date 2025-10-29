@@ -101,16 +101,16 @@ const ExtendedProfileTEAFC = () => {
           },
         ],
 
-        lastThreeYearGraduatedCountYear1: Number(
+        studentsGraduatedYear1: Number(
           values?.lastThreeYearGraduatedCountYear1
         ),
-        lastThreeYearGraduatedCountYear2: Number(
+        studentsGraduatedYear2: Number(
           values?.lastThreeYearGraduatedCountYear2
         ),
-        lastThreeYearGraduatedCountYear3: Number(
+        studentsGraduatedYear3: Number(
           values?.lastThreeYearGraduatedCountYear3
         ),
-        sd_lastThreeYearGraduatedCount: [
+        sd_studentsGraduated: [
           {
             purpose: values?.graduatedFileDesc,
             fileId: values?.teacherMediaId,
@@ -212,21 +212,13 @@ const ExtendedProfileTEAFC = () => {
                 ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
                 ?.previewUrl ?? "",
 
-            lastThreeYearGraduatedCountYear1:
-              res?.lastThreeYearGraduatedCountYear1,
-            lastThreeYearGraduatedCountYear2:
-              res?.lastThreeYearGraduatedCountYear2,
-            lastThreeYearGraduatedCountYear3:
-              res?.lastThreeYearGraduatedCountYear3,
-            graduatedFileDesc:
-              res?.lastThreeYearStudentCountSupportingDocuments?.[0]?.purpose ||
-              "",
-            graduatedMediaId:
-              res?.lastThreeYearStudentCountSupportingDocuments?.[0]?.fileId ||
-              "",
+            lastThreeYearGraduatedCountYear1: res?.studentsGraduatedYear1,
+            lastThreeYearGraduatedCountYear2: res?.studentsGraduatedYear2,
+            lastThreeYearGraduatedCountYear3: res?.studentsGraduatedYear3,
+            graduatedFileDesc: res?.sd_studentsGraduated?.[0]?.purpose || "",
+            graduatedMediaId: res?.sd_studentsGraduated?.[0]?.fileId || "",
             graduatedPreviewUrl:
-              res?.lastThreeYearStudentCountSupportingDocuments?.[0]
-                ?.previewUrl ?? "",
+              res?.sd_studentsGraduated?.[0]?.previewUrl ?? "",
           });
         } else {
           formik.setValues(initalValuesEPTEAFC);
