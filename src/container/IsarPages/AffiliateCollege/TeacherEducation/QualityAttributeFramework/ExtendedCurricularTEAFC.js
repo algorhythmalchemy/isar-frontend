@@ -9,6 +9,9 @@ import Typography from "@mui/material/Typography";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
+import IconButton from "@mui/material/IconButton";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import AddIcon from "@mui/icons-material/Add";
 
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -20,6 +23,7 @@ import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIS
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 const ExtendedCurricularTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -32,14 +36,12 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
   const [form6Field1, errorForm6Field1] = useField("form6Field1");
   const [form6Field2, errorForm6Field2] = useField("form6Field2");
   const [form6Field3, errorForm6Field3] = useField("form6Field3");
-  const [form6Field4, errorForm6Field4] = useField("form6Field4");
-  const [form6Field5, errorForm6Field5] = useField("form6Field5");
 
   // Document arrays
-  const [form6Field6Doc, errorForm6Field6Doc] = useField("form6Field6Doc");
+  const [form6Field4Mulity, errorForm6Field4Mulity] =
+    useField("form6Field4Mulity");
 
   // Nested object arrays
-  const [form6Field7, errorForm6Field7] = useField("form6Field7");
   const [form6Field8, errorForm6Field8] = useField("form6Field8");
 
   // Another document array
@@ -48,7 +50,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
   // More arrays
   const [form6Field10, errorForm6Field10] = useField("form6Field10");
   const [form6Field11, errorForm6Field11] = useField("form6Field11");
-  const [form6Field12, errorForm6Field12] = useField("form6Field12");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -69,25 +70,19 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
     }
   };
 
-  useEffect(() => {
-    const isValidInstId =
-      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
-    if (isValidInstId) {
-      fetchExtendedCurricular();
-    }
-  }, [InstId]);
+  // useEffect(() => {
+  //   const isValidInstId =
+  //     InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+  //   if (isValidInstId) {
+  //     fetchExtendedCurricular();
+  //   }
+  // }, [InstId]);
 
   const fetchExtendedCurricular = () => {
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(6);
-
-          setFieldValue(
-            "form6Field7",
-            res?.sportsParticipation?.percentageOfStudentParticipated
-          );
-
           setFieldValue(
             "form6Field1",
             res?.domainRelatedEngagements?.supportingDocuments === null
@@ -120,21 +115,16 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 }))
           );
 
-          setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
-          setFieldValue(
-            "form6Field5",
-            res?.valueEducation?.lecturesSeminarsCount
-          );
-
           // if you still want the raw docs array
           setFieldValue(
-            "form6Field6Doc",
+            "form6Field4Mulity",
             res?.valueEducation?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
             ]
           );
 
           setFieldValue("form6Field8", [
+            res?.sportsParticipation?.participationData?.interCollegiate,
             res?.sportsParticipation?.participationData?.state,
             res?.sportsParticipation?.participationData?.regional,
             res?.sportsParticipation?.participationData?.national,
@@ -143,7 +133,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
           setFieldValue(
             "form6Field9Doc",
             res?.sportsParticipation?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+              { purpose: "", fileId: "", questionId: "6.2.2", previewUrl: "" },
             ]
           );
 
@@ -170,19 +160,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
             res?.communityAndHealth?.supportingDocuments === null
               ? []
               : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-                  (item) => ({
-                    optionId: item?.optionId,
-                    documents: item,
-                  })
-                )
-          );
-
-          setFieldValue(
-            "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-              null
-              ? []
-              : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
                   (item) => ({
                     optionId: item?.optionId,
                     documents: item,
@@ -246,13 +223,11 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.2.1 Institution has established Cultural Clubs
                 </Typography>
-
                 <MultiSelectCheckboxField
                   name="form6Field2"
                   value={form6Field2.value}
@@ -280,7 +255,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
+                  fieldKeys={["year1", "year2", "year3", "year4"]}
                   colLabels={[
                     "Level",
                     "Inter-Collegiate (University) /District (0.5)",
@@ -290,6 +265,82 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   ]}
                   rowHeader="Number of students who participated"
                 />
+                <Grid size={{ xs: 12 }}>
+                  <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                    <Typography>Supporting Document</Typography>
+                    <HelpTooltip
+                      title={
+                        <ul>
+                          {[
+                            "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
+                            "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
+                          ].map((item, index) => (
+                            <li key={index}>{item}</li>
+                          ))}
+                        </ul>
+                      }
+                    />
+                  </Box>
+
+                  {form6Field9Doc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        QuestionId="6.2.2"
+                        nameFile={`form6Field9Doc[${idx}].fileId`}
+                        namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
+                        namePurpose={`form6Field9Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".xlsx,.xls"
+                        maxFileSizeMB={2}
+                        title="Choose a file"
+                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        onChange={(file) => {
+                          const updated = form6Field9Doc.value.map((d, i) =>
+                            i === idx ? { ...d, fileId: file } : d
+                          );
+                          dispatch(saveStep({ form6Field9Doc: updated }));
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = form6Field9Doc.value.map((d, i) =>
+                            i === idx ? { ...d, purpose: desc } : d
+                          );
+                          dispatch(saveStep({ form6Field9Doc: updated }));
+                        }}
+                      />
+
+                      {form6Field9Doc.value.length > 1 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleRemove("form6Field9Doc", idx)}
+                          sx={{ ml: 1, color: "error.main" }}
+                          aria-label="Remove this documents"
+                        >
+                          <DeleteOutlineOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      )}
+
+                      {idx === form6Field9Doc.value.length - 1 &&
+                        form6Field9Doc.value.length < 5 && (
+                          <IconButton
+                            size="small"
+                            onClick={() => handleAdd("form6Field9Doc", "10.1")}
+                            sx={{ color: "#162F6A", ml: 1 }}
+                            aria-label="Add another documents"
+                          >
+                            <AddIcon fontSize="small" />
+                          </IconButton>
+                        )}
+                    </Box>
+                  ))}
+                </Grid>
               </Grid>
             </Grid>
           </CardContent>
@@ -307,7 +358,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="Attendance certificates of selected students’ and faculty members may be sought during verification" />
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -349,8 +399,8 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   etc., during the last three years.
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form6Field3"
-                  value={form6Field3.value}
+                  name="form6Field4Mulity"
+                  value={form6Field4Mulity.value}
                   options={[
                     "Courses on Value Education (credit)",
                     "Lectures/seminars on Value Education",
@@ -396,8 +446,8 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   by the institution on communities can be illustrated through
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form6Field3"
-                  value={form6Field3.value}
+                  name="form6Field10"
+                  value={form6Field10.value}
                   options={[
                     "Improved gender ratio",
                     "Improved GER",
@@ -420,8 +470,8 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   6.5.2 Health and Hygiene-related activities
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form6Field3"
-                  value={form6Field3.value}
+                  name="form6Field11"
+                  value={form6Field11.value}
                   options={[
                     "Medical camps",
                     "Blood donation camps",

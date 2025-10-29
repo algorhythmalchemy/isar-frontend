@@ -175,6 +175,7 @@ const initialState = {
     form6Field3: [],
     form6Field4: "",
     form6Field5: "",
+    form6Field4Mulity: [],
     form6Field6Doc: [
       {
         purpose: "",

@@ -499,9 +499,9 @@ const ExtendedProfileTEAFC = () => {
                 </Typography>
               </Grid>
               {[
-                "lastThreeYearStudentsCountYear1",
-                "lastThreeYearStudentsCountYear2",
-                "lastThreeYearStudentsCountYear3",
+                "lastThreeYearGraduatedCountYear1",
+                "lastThreeYearGraduatedCountYear2",
+                "lastThreeYearGraduatedCountYear3",
               ].map((field) => (
                 <Grid size={{ xs: 4, md: 3 }} key={field}>
                   <TextField

@@ -77,10 +77,6 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
-
-          setFieldValue("form10Field3", [
-            res?.communityActivities?.nssNccActivities?.activitiesConducted,
-          ]);
           setFieldValue("form10Field5", [
             res?.communityActivities?.nssNccActivities?.studentsParticipated,
           ]);
@@ -88,10 +84,6 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
           setFieldValue("form10Field7", [
             res?.communityActivities?.collaborationActivities
               ?.totalCommunityActivities,
-          ]);
-          setFieldValue("form10Field9", [
-            res?.communityActivities?.collaborationActivities
-              ?.collaborationActivitiesConducted,
           ]);
 
           setFieldValue(

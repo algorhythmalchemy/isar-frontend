@@ -782,17 +782,18 @@ const QAFTEAFC = () => {
         },
         valueEducation: {
           id: "6.4",
-          coursesCount: stepValues?.form6Field4,
-          lecturesSeminarsCount: stepValues?.form6Field5,
-          supportingDocuments: stepValues?.form6Field6Doc,
+          supportingDocuments: stepValues?.form6Field4Mulity?.map(
+            (item) => item?.documents
+          ),
         },
         sportsParticipation: {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            interCollegiate: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -814,14 +815,6 @@ const QAFTEAFC = () => {
             supportingDocuments: stepValues?.form6Field11?.map(
               (item) => item?.documents
             ),
-          },
-          villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
           },
         },
       };
@@ -960,7 +953,6 @@ const QAFTEAFC = () => {
         communityActivities: {
           id: "10.1",
           nssNccActivities: {
-            activitiesConducted: stepValues?.form10Field3[0],
             studentsParticipated: stepValues?.form10Field5[0],
           },
           collaborationActivities: {
