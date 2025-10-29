@@ -18,6 +18,8 @@ import { useAuth } from "@/context/AuthContext";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
+
 const PreviewStudentDetailsATC = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();

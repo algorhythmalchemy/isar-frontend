@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ISARDashboardRARATC from "@/container/IsarPages/AutonomousCollege/RuralAndRemote/ISARDashboard/ISARDashboardRARATC";
+
 export default function ISARDashboardRuralAndRemoteAutonomousCollege() {
   return (
     <Box>
@@ -24,7 +26,7 @@ export default function ISARDashboardRuralAndRemoteAutonomousCollege() {
           content="ISAR Dashboard | Rural And Remote Autonomous College | NAAC"
         />
       </Head>
-      <p>ISAR Dashboard | Rural And Remote Autonomous College | NAAC</p>
+      <ISARDashboardRARATC />
     </Box>
   );
 }

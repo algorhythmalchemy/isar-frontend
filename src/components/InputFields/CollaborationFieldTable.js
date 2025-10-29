@@ -35,6 +35,11 @@ const ITEMS = [
   { id: "d", label: "Mentorship programmes" },
   { id: "e", label: "Research Collaboration" },
   { id: "f", label: "Industry/Community collaboration" },
+  {
+    id: "g",
+    label:
+      "Special collaborations to overcome disadvantage of Rural and remote location",
+  },
 ];
 
 export default function CollaborationTable({
