@@ -145,9 +145,35 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
             "form2FacultyAverageExperienceYears",
             res?.facultyQualityExperienceDto?.averageExperienceYears || 0
           );
+
+          console.log(
+            res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityExperienceDto?.supportingDocuments != null
+              ? res?.facultyQualityExperienceDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
+          );
           setFieldValue(
             "form2FacultyQualityExperienceDoc2",
-            res?.facultyQualityExperienceDto?.supportingDocuments
+            res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityExperienceDto?.supportingDocuments != null
+              ? res?.facultyQualityExperienceDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -159,9 +185,21 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
             res?.facultyDevelopmentDto
               ?.teachersInDevelopmentProgramsPercentage || 0
           );
+
           setFieldValue(
             "form2FacultyDevelopmentDoc",
-            res?.facultyDevelopmentDto?.supportingDocuments || 0
+            res?.facultyDevelopmentDto?.supportingDocuments?.length > 0 &&
+              res?.facultyDevelopmentDto?.supportingDocuments != null
+              ? res?.facultyDevelopmentDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -174,9 +212,22 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
             res?.facultyDevelopmentTrainingDto
               ?.form2FacultySponsoredForTrainingPercentage || 0
           );
+
           setFieldValue(
             "form2FacultyDevelopmentTrainingDoc2",
-            res?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments !== null &&
+              res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length >
+                0
+              ? res?.facultyDevelopmentTrainingDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");

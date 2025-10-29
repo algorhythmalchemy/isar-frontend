@@ -50,14 +50,7 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form2faculty7Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+
     form2FacultyTotalFacultyTeachingExperienceYears: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
