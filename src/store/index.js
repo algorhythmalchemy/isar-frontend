@@ -10,6 +10,7 @@ import isarqualityform from "./isarQualitySlice";
 import irbaClarificationReducer from "./irbaClarificationSlice";
 import universityBasicSlice from "./universityBasicEligibilitySlice";
 import uiHelperSlice from "./uiHelperSlice";
+import RARATCSLICE from "./ISARSlices/Autonomous/ruralandremote";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -26,6 +27,7 @@ const store = configureStore({
     isaratcform: isarATCSlice,
     isarhsuform: isarHSUSlice,
     isarleuform: isarLEUSlice,
+    isarraratcform: RARATCSLICE,
   },
   // preloadedState: {
   //   ui: persistedThemeState,
