@@ -24,6 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
 const ExtendedCurricularTEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -70,13 +71,13 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
     }
   };
 
-  // useEffect(() => {
-  //   const isValidInstId =
-  //     InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
-  //   if (isValidInstId) {
-  //     fetchExtendedCurricular();
-  //   }
-  // }, [InstId]);
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedCurricular();
+    }
+  }, [InstId]);
 
   const fetchExtendedCurricular = () => {
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
@@ -115,21 +116,42 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 }))
           );
 
+          console.log(res?.valueEducation?.supportingDocuments);
+
           // if you still want the raw docs array
           setFieldValue(
             "form6Field4Mulity",
-            res?.valueEducation?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
-            ]
+
+            res?.valueEducation?.supportingDocuments === null
+              ? []
+              : res?.valueEducation?.supportingDocuments?.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
           );
 
           setFieldValue("form6Field8", [
-            res?.sportsParticipation?.participationData?.interCollegiate,
-            res?.sportsParticipation?.participationData?.state,
-            res?.sportsParticipation?.participationData?.regional,
-            res?.sportsParticipation?.participationData?.national,
+            res?.sportsParticipation?.participationData?.interCollegiate || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.state || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.regional || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.national || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
           ]);
-
           setFieldValue(
             "form6Field9Doc",
             res?.sportsParticipation?.supportingDocuments || [
@@ -252,18 +274,9 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   6.2.2.1 Number of students who participated in sports
                 </Typography>
 
-                <LevelTableField
+                <LevelTableFieldAffiliated
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3", "year4"]}
-                  colLabels={[
-                    "Level",
-                    "Inter-Collegiate (University) /District (0.5)",
-                    "State (0.3)",
-                    "Regional (0.1)",
-                    "National (0.1)",
-                  ]}
-                  rowHeader="Number of students who participated"
                 />
                 <Grid size={{ xs: 12 }}>
                   <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>

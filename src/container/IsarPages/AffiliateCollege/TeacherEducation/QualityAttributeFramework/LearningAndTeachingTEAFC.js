@@ -270,8 +270,8 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                   evaluation
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5InternalAssessment"
+                  value={form5InternalAssessment.value}
                   options={[
                     "Display of internal assessment marks before the term end examination",
                     "Timely feedback on individual/group performance",
@@ -310,8 +310,8 @@ post */}
                   such as
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5FieldEngagement"
+                  value={form5FieldEngagement.value}
                   options={[
                     "Formulating learning outcomes",
                     "Content mapping",
@@ -333,8 +333,8 @@ post */}
                   necessary preparedness
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5FieldEngagement1"
+                  value={form5FieldEngagement1.value}
                   options={[
                     "Selection/identification of schools for internship:participative/on request / MOU with schools",
                     "Orientation to school principal/teachers",
@@ -353,8 +353,8 @@ post */}
                   of
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5FieldEngagement2"
+                  value={form5FieldEngagement2.value}
                   options={[
                     "Classroom teaching",
                     "Mentoring",
@@ -378,8 +378,8 @@ post */}
                   observations prepared by of different persons such as
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5FieldEngagement3"
+                  value={form5FieldEngagement3.value}
                   options={[
                     "Self",
                     "Peers(fellow interns)",
@@ -397,8 +397,8 @@ post */}
                   persons assessment include
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5FieldEngagement4"
+                  value={form5FieldEngagement4.value}
                   options={[
                     "Effectiveness in class room teaching",
                     "Competency acquired in evaluation process in schools",
@@ -432,8 +432,8 @@ post */}
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <MultiSelectCheckboxField
-                  name="form5LearningDiversitySupport"
-                  value={form5LearningDiversitySupport.value}
+                  name="form5FieldEngagement5"
+                  value={form5FieldEngagement5.value}
                   options={[
                     "Career Counselling including focus on job search strategies, CV writing, interview skills",
                     "Gender sensitivity in classroom",

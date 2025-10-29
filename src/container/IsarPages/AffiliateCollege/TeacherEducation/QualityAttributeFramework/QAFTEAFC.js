@@ -782,6 +782,9 @@ const QAFTEAFC = () => {
         },
         valueEducation: {
           id: "6.4",
+          selectedOptions: stepValues?.form6Field4Mulity?.map(
+            (item) => item?.optionId
+          ),
           supportingDocuments: stepValues?.form6Field4Mulity?.map(
             (item) => item?.documents
           ),
@@ -815,6 +818,11 @@ const QAFTEAFC = () => {
             supportingDocuments: stepValues?.form6Field11?.map(
               (item) => item?.documents
             ),
+          },
+
+          villageAdopted: {
+            supportingDocuments: null,
+            isAdopted: false,
           },
         },
       };

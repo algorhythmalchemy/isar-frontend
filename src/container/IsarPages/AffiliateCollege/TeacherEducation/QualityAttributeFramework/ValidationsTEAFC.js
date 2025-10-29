@@ -339,10 +339,6 @@ export const stepSchemas = [
             .typeError("Must be a number")
             .required("Required")
             .min(0, "Cannot be negative"),
-          year4: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
         })
       )
       .min(1, "At least one row is required")
