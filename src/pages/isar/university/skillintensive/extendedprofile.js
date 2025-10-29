@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileSKU from "@/container/IsarPages/University/SkillIntensive/ExtendedProfile/ExtendedProfileSKU";
+
 export default function ExtendedProfileSkillIntensiveUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ExtendedProfileSkillIntensiveUniversity() {
           content="Extended Profile | Skill Intensive University | NAAC"
         />
       </Head>
-      <p>Extended Profile | Skill Intensive University | NAAC</p>
+      <ExtendedProfileSKU />
     </Box>
   );
 }

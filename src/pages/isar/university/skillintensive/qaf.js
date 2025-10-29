@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFSKU from "@/container/IsarPages/University/SkillIntensive/QualityAttributeFramework/QAFSKU";
+
 export default function QAFSkillIntensiveUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFSkillIntensiveUniversity() {
           content="QAF | Skill Intensive University | NAAC"
         />
       </Head>
-      <p>QAF | Skill Intensive University | NAAC</p>
+      <QAFSKU />
     </Box>
   );
 }
