@@ -26,7 +26,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { useDispatch } from "react-redux";
 
-const LearningAndTeachingAFC = ({ setCountValue }) => {
+const LearningAndTeachingLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const dispatch = useDispatch();
@@ -417,4 +417,4 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
   );
 };
 
-export default LearningAndTeachingAFC;
+export default LearningAndTeachingLEAFC;

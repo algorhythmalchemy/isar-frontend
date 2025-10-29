@@ -19,7 +19,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-function GovernanceAndAdministrationAFC({ setCountValue }) {
+function GovernanceAndAdministrationLEAFC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -487,4 +487,4 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
   );
 }
 
-export default GovernanceAndAdministrationAFC;
+export default GovernanceAndAdministrationLEAFC;

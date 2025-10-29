@@ -24,7 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const FinancialResourcesAFC = ({ setCountValue }) => {
+const FinancialResourcesLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -386,4 +386,4 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
   );
 };
 
-export default FinancialResourcesAFC;
+export default FinancialResourcesLEAFC;

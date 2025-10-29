@@ -27,7 +27,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-function ResearchAndInnovationAFC({ setCountValue }) {
+function ResearchAndInnovationLEAFC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -431,4 +431,4 @@ function ResearchAndInnovationAFC({ setCountValue }) {
   );
 }
 
-export default ResearchAndInnovationAFC;
+export default ResearchAndInnovationLEAFC;

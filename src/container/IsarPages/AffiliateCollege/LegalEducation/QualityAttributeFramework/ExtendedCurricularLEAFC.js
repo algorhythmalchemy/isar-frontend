@@ -32,7 +32,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
-const ExtendedCurricularAFC = ({ setCountValue }) => {
+const ExtendedCurricularLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -741,4 +741,4 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
   );
 };
 
-export default ExtendedCurricularAFC;
+export default ExtendedCurricularLEAFC;

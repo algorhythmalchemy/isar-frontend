@@ -23,7 +23,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
-const UniquenessImpactAFC = ({ setCountValue }) => {
+const UniquenessImpactLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -1125,4 +1125,4 @@ const UniquenessImpactAFC = ({ setCountValue }) => {
   );
 };
 
-export default UniquenessImpactAFC;
+export default UniquenessImpactLEAFC;

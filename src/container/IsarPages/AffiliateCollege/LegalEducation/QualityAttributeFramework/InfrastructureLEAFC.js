@@ -51,7 +51,7 @@ const table2 = [
   { id: 14, label: "Ladies 	common room" },
 ];
 
-const InfrastructureAFC = ({ setCountValue }) => {
+const InfrastructureLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -670,4 +670,4 @@ const InfrastructureAFC = ({ setCountValue }) => {
   );
 };
 
-export default InfrastructureAFC;
+export default InfrastructureLEAFC;

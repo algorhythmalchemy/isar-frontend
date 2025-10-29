@@ -40,28 +40,28 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 // Section A Forms
-const CurriculumAFC = lazy(() => import("./CurriculumAFC"));
-const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesAFC"));
-const InfrastructureAFC = lazy(() => import("./InfrastructureAFC"));
-const FinancialResourcesAFC = lazy(() => import("./FinancialResourcesAFC"));
+const CurriculumAFC = lazy(() => import("./CurriculumLEAFC"));
+const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesLEAFC"));
+const InfrastructureAFC = lazy(() => import("./InfrastructureLEAFC"));
+const FinancialResourcesAFC = lazy(() => import("./FinancialResourcesLEAFC"));
 // Section B Forms
-const LearningAndTeachingAFC = lazy(() => import("./LearningAndTeachingAFC"));
-const ExtendedCurricularAFC = lazy(() => import("./ExtendedCurricularAFC"));
+const LearningAndTeachingAFC = lazy(() => import("./LearningAndTeachingLEAFC"));
+const ExtendedCurricularAFC = lazy(() => import("./ExtendedCurricularLEAFC"));
 const GovernanceAndAdministrationAFC = lazy(() =>
-  import("./GovernanceAndAdministrationAFC")
+  import("./GovernanceAndAdministrationLEAFC")
 );
 // Section C Forms
-const StudentOutcomesAFC = lazy(() => import("./StudentOutcomesAFC"));
+const StudentOutcomesAFC = lazy(() => import("./StudentOutcomesLEAFC"));
 const ResearchAndInnovationAFC = lazy(() =>
-  import("./ResearchAndInnovationAFC")
+  import("./ResearchAndInnovationLEAFC")
 );
 const SustainabilityOutcomesAFC = lazy(() =>
-  import("./SustainabilityOutcomesAFC")
+  import("./SustainabilityOutcomesLEAFC")
 );
 // Section D Form
-const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactAFC"));
+const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactLEAFC"));
 
-const QAFAFC = () => {
+const QAFLEAFC = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -1193,4 +1193,4 @@ const QAFAFC = () => {
   );
 };
 
-export default QAFAFC;
+export default QAFLEAFC;

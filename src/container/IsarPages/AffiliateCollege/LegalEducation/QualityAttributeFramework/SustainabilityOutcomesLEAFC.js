@@ -29,7 +29,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-function SustainabilityOutcomesAFC({ setCountValue }) {
+function SustainabilityOutcomesLEAFC({ setCountValue }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -537,4 +537,4 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
   );
 }
 
-export default SustainabilityOutcomesAFC;
+export default SustainabilityOutcomesLEAFC;

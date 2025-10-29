@@ -27,7 +27,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const FacultyResourcesAFC = ({ setCountValue }) => {
+const FacultyResourcesLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -869,4 +869,4 @@ const FacultyResourcesAFC = ({ setCountValue }) => {
   );
 };
 
-export default FacultyResourcesAFC;
+export default FacultyResourcesLEAFC;

@@ -27,7 +27,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const CurriculumAFC = ({ setCountValue }) => {
+const CurriculumLEAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -387,4 +387,4 @@ const CurriculumAFC = ({ setCountValue }) => {
   );
 };
 
-export default CurriculumAFC;
+export default CurriculumLEAFC;
