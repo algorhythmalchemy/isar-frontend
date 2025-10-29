@@ -28,6 +28,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import YesNoField from "@/components/InputFields/YesNoField";
+import FormHelperText from "@mui/material/FormHelperText";
 
 const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
   const { t } = useTranslation();
