@@ -28,7 +28,7 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
-const ExecutiveSummaryAFC = () => {
+const ExecutiveSummaryRRLAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -318,4 +318,4 @@ const ExecutiveSummaryAFC = () => {
   );
 };
 
-export default ExecutiveSummaryAFC;
+export default ExecutiveSummaryRRLAFC;
