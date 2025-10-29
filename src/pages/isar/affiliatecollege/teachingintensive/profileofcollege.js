@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ProfileOfAFC from "@/container/IsarPages/AffiliateCollege/General/ProfileOfAffiliateCollege/ProfileOfAFC";
+
 export default function ProfileOfTeachingIntensiveAffiliateCollege() {
   return (
     <Box>
@@ -24,7 +26,7 @@ export default function ProfileOfTeachingIntensiveAffiliateCollege() {
           content="Profile of College | Teaching Intensive Affiliate College | NAAC"
         />
       </Head>
-      <p>Profile of College | Teaching Intensive Affiliate College | NAAC</p>
+      <ProfileOfAFC />
     </Box>
   );
 }
