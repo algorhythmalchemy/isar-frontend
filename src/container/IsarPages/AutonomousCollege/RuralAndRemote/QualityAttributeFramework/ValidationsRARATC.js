@@ -594,7 +594,7 @@ export const stepSchemas = [
         })
       ),
     form7Field11: Yup.array()
-      .length(6, "You must provide exactly 6 collaboration entries")
+      .length(7, "You must provide exactly 7 collaboration entries")
       .of(
         Yup.object()
           .shape({
