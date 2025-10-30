@@ -41,7 +41,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
   // Section 8.2
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student21, errorForm8Student21] = useField("form8Student21");
-  const [yearsGradSeats, errorForm8Student23] = useField("form8Student23");
+  const [form8Student23, errorForm8Student23] = useField("form8Student23");
   const [form8Student2Doc, errorForm8Student2Doc] =
     useField("form8Student2Doc");
 
@@ -68,113 +68,140 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(5);
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student12",
-          //   res?.studentEnrollment?.studentsAdmitted != null
-          //     ? [res?.studentEnrollment?.studentsAdmitted]
-          //     : [{ year1: "", year2: "", year3: "" }]
-          // );
-          // setFieldValue(
-          //   "form8Student13",
-          //   res?.studentEnrollment?.sanctionedSeats != null
-          //     ? [res?.studentEnrollment?.sanctionedSeats]
-          //     : [{ year1: "", year2: "", year3: "" }]
-          // );
-          // setFieldValue(
-          //   "form8Student1Doc",
-          //   res?.studentEnrollment?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form8Student21",
-          //   res?.graduateProgression?.progressionData != null
-          //     ? [
-          //         res?.graduateProgression?.progressionData?.year1,
-          //         res?.graduateProgression?.progressionData?.year2,
-          //         res?.graduateProgression?.progressionData?.year3,
-          //       ]
-          //     : [
-          //         { higherEducation: "", placed: "", entrepreneur: "" },
-          //         { higherEducation: "", placed: "", entrepreneur: "" },
-          //         { higherEducation: "", placed: "", entrepreneur: "" },
-          //       ]
-          // );
-          // setFieldValue(
-          //   "form8Student23",
-          //   res?.graduateProgression?.studentsGraduated != null
-          //     ? [res?.graduateProgression?.studentsGraduated]
-          //     : [{ year1: "", year2: "", year3: "" }]
-          // );
-          // setFieldValue(
-          //   "form8Student2Doc",
-          //   res?.graduateProgression?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "8.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form8Student3",
-          //   ...res?.awardsAndRecognitions?.academicAwardsCount
-          // );
-          // setFieldValue(
-          //   "form8Student31",
-          //   ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
-          // );
-          // setFieldValue(
-          //   "form8Student3Doc",
-          //   res?.awardsAndRecognitions?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "8.3",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form8Student4Doc",
-          //   res?.learningExperienceSurvey?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "8.4",
-          //       previewUrl: "",
-          //     },
-          //     // {
-          //     //   purpose: "",
-          //     //   fileId: "",
-          //     //   questionId: "8.5",
-          //     //   previewUrl: "",
-          //     // },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchStudentOutcomes = async () => {
+    try {
+      const res = await getStudentOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.LE_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(5);
+
+        // setFieldValue(
+        //   "form8Student1",
+        //   res?.studentEnrollment?.studentsEnrollmentPercentage
+        // );
+        // setFieldValue(
+        //   "form8Student2",
+        //   res?.graduateProgression?.graduateProgressionPercentage
+        // );
+
+        setFieldValue(
+          "form8Student12",
+          res?.studentEnrollment?.studentsAdmitted != null
+            ? [res?.studentEnrollment?.studentsAdmitted]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student13",
+          res?.studentEnrollment?.sanctionedSeats != null
+            ? [res?.studentEnrollment?.sanctionedSeats]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student1Doc",
+          res?.studentEnrollment?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form8Student21",
+          res?.graduateProgression?.progressionData != null
+            ? [
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
+            : [
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
+        );
+
+        setFieldValue(
+          "form8Student23",
+          res?.graduateProgression?.studentsGraduated != null
+            ? [res?.graduateProgression?.studentsGraduated]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student2Doc",
+          res?.graduateProgression?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form8law2",
+          res?.independentLaw?.studentsGraduated != null
+            ? [res?.independentLaw?.studentsGraduated]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+        setFieldValue(
+          "form8lawDoc",
+          res?.independentLaw?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.3",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form8Student3",
+          res?.awardsAndRecognitions?.academicAwardsCount
+        );
+
+        setFieldValue(
+          "form8Student31",
+          res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+        );
+
+        setFieldValue(
+          "form8Student3Doc",
+          res?.awardsAndRecognitions?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.4",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form8Student4Doc",
+          res?.learningExperienceSurvey?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.5",
+              previewUrl: "",
+            },
+            // {
+            //   purpose: "",
+            //   fileId: "",
+            //   questionId: "8.5",
+            //   previewUrl: "",
+            // },
+          ]
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -283,13 +310,17 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveLEUniversityStep({ form8Student1Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveLEUniversityStep({ form8Student1Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -353,8 +384,8 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
-                name={yearsGradSeats.name}
-                value={yearsGradSeats.value}
+                name={form8Student23.name}
+                value={form8Student23.value}
                 option={["Number of students who graduated"]}
                 label={t("Academic Year")}
               />
@@ -389,7 +420,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"1.8"}
+                    QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student2Doc[${idx}].purpose`}
@@ -402,13 +433,17 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveLEUniversityStep({ form8Student2Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveLEUniversityStep({ form8Student2Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -488,13 +523,17 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                           const updated = form8lawDoc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8lawDoc: updated }));
+                          dispatch(
+                            saveLEUniversityStep({ form8lawDoc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8lawDoc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8lawDoc: updated }));
+                          dispatch(
+                            saveLEUniversityStep({ form8lawDoc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -569,7 +608,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.4"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student3Doc[${idx}].purpose`}
@@ -582,13 +621,17 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveLEUniversityStep({ form8Student3Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveLEUniversityStep({ form8Student3Doc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -644,7 +687,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.5"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student4Doc[${idx}].purpose`}
@@ -657,13 +700,17 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveLEUniversityStep({ form8Student4Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveLEUniversityStep({ form8Student4Doc: updated })
+                          );
                         }}
                       />
                     </Box>

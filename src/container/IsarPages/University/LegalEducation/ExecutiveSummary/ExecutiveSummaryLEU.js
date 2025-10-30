@@ -32,7 +32,7 @@ const ExecutiveSummaryLEU = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
-  const maxWords = 250;
+  const maxWords = 600;
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -181,7 +181,14 @@ const ExecutiveSummaryLEU = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (

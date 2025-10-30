@@ -946,9 +946,6 @@ const QAFU = () => {
           examToResultDays: stepValues?.form5ExamToResultDays[0],
           resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
-          averageTeachingDays: 0,
-          examToResultAvg: 0,
-          resultToDegreeAvg: 0,
         },
       };
       submitLearningTeachingForm5(form5PayLoad);

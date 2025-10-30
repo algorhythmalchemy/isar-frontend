@@ -34,7 +34,7 @@ import { stepSchemas } from "./ValidationsLEU";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setLEUniversityStep } from "@/store/isarLEUSlice";
+import { setLEUniversityStep } from "@/store/ISARSlices/University/legalEducation";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
@@ -139,7 +139,7 @@ const QAFLEU = () => {
           setCount: setLearningTeachingFormCount,
         },
         {
-          key: "extendedCurricular",
+          key: "extended",
           title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularLEU,
@@ -147,7 +147,7 @@ const QAFLEU = () => {
           setCount: setExtendedFormCount,
         },
         {
-          key: "Governance",
+          key: "governance",
           title: t("7. Governance & Administration"),
           questions: 10,
           form: GovernanceAndAdministrationLEU,
@@ -168,7 +168,7 @@ const QAFLEU = () => {
           setCount: setStudentOutcomesFormCount,
         },
         {
-          key: "researchInnovationOutcomes",
+          key: "researchInnovation",
           title: t("9. Research & Innovation Outcomes"),
           questions: 7,
           form: ResearchAndInnovationLEU,
@@ -176,7 +176,7 @@ const QAFLEU = () => {
           setCount: setResearchInnovationFormCount,
         },
         {
-          key: "sustainabilityOutcomes",
+          key: "sustainability",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesLEU,
@@ -189,7 +189,7 @@ const QAFLEU = () => {
       header: t("D. Extended Attribute"),
       sections: [
         {
-          key: "uniquenessImpact",
+          key: "uniqueness",
           title: t("11. Uniqueness‑Impact/Situatedness"),
           questions: 1,
           form: UniquenessImpactLEU,
@@ -225,7 +225,7 @@ const QAFLEU = () => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(8);
+        setCurriculumFormCount(7);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -236,14 +236,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -268,14 +271,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -300,14 +306,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -321,7 +330,7 @@ const QAFLEU = () => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setFinancialFormCount(1);
+        setFinancialFormCount(3);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -332,14 +341,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -364,14 +376,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -396,14 +411,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -417,7 +435,7 @@ const QAFLEU = () => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(8);
+        setGovernanceFormCount(10);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -428,14 +446,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -449,7 +470,7 @@ const QAFLEU = () => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(5);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -460,14 +481,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -481,7 +505,7 @@ const QAFLEU = () => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setResearchInnovationFormCount(4);
+        setResearchInnovationFormCount(7);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -492,14 +516,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -524,14 +551,17 @@ const QAFLEU = () => {
           },
         });
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -557,14 +587,17 @@ const QAFLEU = () => {
         });
         router.push(routes?.ISAR_LE_UNIVERSITY_STUDENT_DETAILS);
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -576,8 +609,10 @@ const QAFLEU = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          obeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments:
+            stepValues?.form1Curriculum1 === "true"
+              ? [stepValues?.form1Curriculum1Doc]
+              : null,
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -599,28 +634,24 @@ const QAFLEU = () => {
             },
           ],
         },
-        practicalAndIndustryFocus: {
+        practicalAndFieldFocus: {
           id: "1.4",
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
-        skillOrientation: {
-          id: "1.5",
-          frameworkDocuments: [
-            {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
-            },
-          ],
-        },
+        // skillOrientation: {
+        //   id: "1.5",
+        //   frameworkDocuments: [
+        //     {
+        //       optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+        //       documents: [stepValues?.form1Curriculum5?.documents],
+        //     },
+        //   ],
+        // },
         indianKnowledgeSystem: {
-          id: "1.6",
+          id: "1.5",
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -633,12 +664,12 @@ const QAFLEU = () => {
           ],
         },
         onlineAndBlendedLearning: {
-          id: "1.7",
+          id: "1.6",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
         },
         curriculumRevision: {
-          id: "1.8",
+          id: "1.7",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
@@ -767,11 +798,7 @@ const QAFLEU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
@@ -800,16 +827,16 @@ const QAFLEU = () => {
             (item) => item?.documents
           ),
         },
-        innovationResources: {
-          id: "3.6",
-          availableResources: stepValues?.form3Infrastructures6?.map(
-            (item) => item?.optionId
-          ),
-          otherResourcesdetails: stepValues?.form3Infrastructures6Other,
-          supportingDocuments: stepValues?.form3Infrastructures6?.map(
-            (item) => item?.documents
-          ),
-        },
+        // innovationResources: {
+        //   id: "3.6",
+        //   availableResources: stepValues?.form3Infrastructures6?.map(
+        //     (item) => item?.optionId
+        //   ),
+        //   otherResourcesdetails: stepValues?.form3Infrastructures6Other,
+        //   supportingDocuments: stepValues?.form3Infrastructures6?.map(
+        //     (item) => item?.documents
+        //   ),
+        // },
       };
       submitInfrastructureForm3(form3PayLoad);
     } else if (LEUniversityCurrentStep == 3) {
@@ -865,12 +892,12 @@ const QAFLEU = () => {
         },
         learningManagementSystem: {
           id: "5.2",
-          effectiveUses: [
-            {
-              optionId: "string",
-              details: "string",
-            },
-          ],
+          // effectiveUses: [
+          //   {
+          //     optionId: "string",
+          //     details: "string",
+          //   },
+          // ],
           supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
@@ -878,7 +905,7 @@ const QAFLEU = () => {
             (item) => item?.optionId
           ),
         },
-        industryAcademiaLinkage: {
+        fieldAcademiaLinkage: {
           id: "5.3",
           selectedCollaborationIds:
             stepValues?.form5IndustryAcademiaLinkage?.map(
@@ -923,9 +950,6 @@ const QAFLEU = () => {
           examToResultDays: stepValues?.form5ExamToResultDays[0],
           resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
-          averageTeachingDays: 0,
-          examToResultAvg: 0,
-          resultToDegreeAvg: 0,
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
@@ -995,12 +1019,19 @@ const QAFLEU = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
+          },
+          legalAidCamps: {
+            legalAidCampsIds: stepValues?.form6Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field13?.map(
               (item) => item?.documents
             ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
           },
         },
       };
@@ -1024,11 +1055,11 @@ const QAFLEU = () => {
               (item) => item?.optionId
             ),
           },
-          autonomousCollegesData: {
-            autonomousCount: stepValues?.form7Field3,
-            totalAffiliatedCount: stepValues?.form7Field4,
-            autonomousPercentage: 0,
-          },
+          // autonomousCollegesData: {
+          //   autonomousCount: stepValues?.form7Field3,
+          //   totalAffiliatedCount: stepValues?.form7Field4,
+          //   autonomousPercentage: 0,
+          // },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -1081,14 +1112,6 @@ const QAFLEU = () => {
             (item) => item?.documents
           ),
         },
-        collaborations: {
-          id: "7.9",
-          collaborationItems: stepValues?.form7Field11,
-        },
-        facultyRetention: {
-          id: "7.10",
-          retentionPercentage: stepValues?.form7Field12,
-        },
         egovernance: {
           id: "7.8",
           selectedEgovIds: stepValues?.form7Field10.map(
@@ -1098,6 +1121,14 @@ const QAFLEU = () => {
           supportingDocuments: stepValues?.form7Field10.map(
             (item) => item?.documents
           ),
+        },
+        collaborations: {
+          id: "7.9",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        facultyRetention: {
+          id: "7.10",
+          retentionPercentage: stepValues?.form7Field12,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
@@ -1120,14 +1151,19 @@ const QAFLEU = () => {
           studentsGraduated: stepValues?.form8Student23[0],
           supportingDocuments: stepValues?.form8Student2Doc,
         },
-        awardsAndRecognitions: {
+        independentLaw: {
           id: "8.3",
+          studentsGraduated: stepValues?.form8law2[0],
+          supportingDocuments: stepValues?.form8lawDoc,
+        },
+        awardsAndRecognitions: {
+          id: "8.4",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
         learningExperienceSurvey: {
-          id: "8.4",
+          id: "8.5",
           supportingDocuments: stepValues?.form8Student4Doc,
         },
       };
@@ -1211,7 +1247,7 @@ const QAFLEU = () => {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
@@ -1380,7 +1416,8 @@ const QAFLEU = () => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                Answered: {item?.total} / {item.questions}
+                                {t("Answered")}: {item?.total} /{" "}
+                                {item.questions}
                               </Typography>
                             )}
                           </Box>

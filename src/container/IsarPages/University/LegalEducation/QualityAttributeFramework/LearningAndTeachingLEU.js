@@ -112,110 +112,111 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(7);
-          // setFieldValue(
-          //   "form5OtherStrategyDetails",
-          //   res?.pedagogicalApproaches?.otherStrategyDetails
-          // );
-          // setFieldValue(
-          //   "form5Strategy",
-          //   res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form5EffectiveUses",
-          //   res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form5IndustryAcademiaLinkage",
-          //   res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form5AssessmentComponents",
-          //   res?.assessmentComponents?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form5AssessmentOtherDetails",
-          //   res?.assessmentComponents?.otherComponentDetails
-          // );
-          // setFieldValue(
-          //   "form5LearningDiversitySupport",
-          //   res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form5AcademicGrievanceRedressal",
-          //   res?.academicGrievanceRedressal?.supportingDocuments.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // setFieldValue("form5TeachingDays", [
-          //   res?.academicCalendarAdherence?.teachingDays != null
-          //     ? res.academicCalendarAdherence.teachingDays
-          //     : { year1: "", year2: "", year3: "" },
-          // ]);
-          // setFieldValue("form5ExamToResultDays", [
-          //   res?.academicCalendarAdherence?.examToResultDays != null
-          //     ? res.academicCalendarAdherence.examToResultDays
-          //     : { year1: "", year2: "", year3: "" },
-          // ]);
-          // setFieldValue("form5ResultToDegreeDays", [
-          //   res?.academicCalendarAdherence?.resultToDegreeDays != null
-          //     ? res.academicCalendarAdherence.resultToDegreeDays
-          //     : { year1: "", year2: "", year3: "" },
-          // ]);
-          // setFieldValue(
-          //   "form5Learning7",
-          //   res?.academicCalendarAdherence?.averageTeachingDays
-          // );
-          // setFieldValue(
-          //   "form5Learning72",
-          //   res?.academicCalendarAdherence?.examToResultAvg
-          // );
-          // setFieldValue(
-          //   "form5Learning74",
-          //   res?.academicCalendarAdherence?.resultToDegreeAvg
-          // );
-          // setFieldValue(
-          //   "form5Learning7Doc",
-          //   res?.academicCalendarAdherence?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "5.7",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchLearningAndTeaching = async () => {
+    try {
+      const res = await getLearningTeaching(
+        InstId,
+        API_VARIANT_TYPE?.LE_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(7);
+
+        setFieldValue(
+          "form5OtherStrategyDetails",
+          res?.pedagogicalApproaches?.otherStrategyDetails
+        );
+        setFieldValue(
+          "form5Strategy",
+          res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5EffectiveUses",
+          res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5IndustryAcademiaLinkage",
+          res?.fieldAcademiaLinkage?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentComponents",
+          res?.assessmentComponents?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentOtherDetails",
+          res?.assessmentComponents?.otherComponentDetails
+        );
+        setFieldValue(
+          "form5LearningDiversitySupport",
+          res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AcademicGrievanceRedressal",
+          res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue("form5TeachingDays", [
+          res?.academicCalendarAdherence?.teachingDays != null
+            ? res.academicCalendarAdherence.teachingDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
+
+        setFieldValue("form5ExamToResultDays", [
+          res?.academicCalendarAdherence?.examToResultDays != null
+            ? res.academicCalendarAdherence.examToResultDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
+
+        setFieldValue("form5ResultToDegreeDays", [
+          res?.academicCalendarAdherence?.resultToDegreeDays != null
+            ? res.academicCalendarAdherence.resultToDegreeDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
+
+        // setFieldValue(
+        //   "form5Learning7",
+        //   res?.academicCalendarAdherence?.averageTeachingDays
+        // );
+        // setFieldValue(
+        //   "form5Learning72",
+        //   res?.academicCalendarAdherence?.examToResultAvg
+        // );
+        // setFieldValue(
+        //   "form5Learning74",
+        //   res?.academicCalendarAdherence?.resultToDegreeAvg
+        // );
+
+        setFieldValue(
+          "form5Learning7Doc",
+          res?.academicCalendarAdherence?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "5.7",
+              previewUrl: "",
+            },
+          ]
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -238,16 +239,17 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                   {t("Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.1"
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
-                    "Individual learning/self-study",
-                    "Technology-based learning",
-                    "Peer teaching",
-                    "Problem-based Learning",
-                    "Any other, please specify",
+                    t("Collaborative and Cooperative Learning"),
+                    t("Individual learning/self-study"),
+                    t("Technology-based learning"),
+                    t("Peer teaching"),
+                    t("Problem-based Learning"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -288,14 +290,15 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.2"
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    "Sharing teaching materials",
-                    "Discussion forum and chat rooms",
-                    "Submission of Assignments",
-                    "Assessment of outcomes",
-                    "Blended learning support",
+                    t("Sharing teaching materials"),
+                    t("Discussion forum and chat rooms"),
+                    t("Submission of Assignments"),
+                    t("Assessment of outcomes"),
+                    t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -329,13 +332,18 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.3"
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    "Lectures from Legal experts",
-                    "Court visit",
-                    "Collaborative workshop with industry/ Registered Society/Law firms and Legal Education stakeholders",
-                    "Police station visit/Prison visit/forensic science laboratory visit/ADR visits",
+                    t("Lectures from Legal experts"),
+                    t("Court visit"),
+                    t(
+                      "Collaborative workshop with industry/ Registered Society/Law firms and Legal Education stakeholders"
+                    ),
+                    t(
+                      "Police station visit/Prison visit/forensic science laboratory visit/ADR visits"
+                    ),
                   ]}
                 />
               </Grid>
@@ -364,16 +372,17 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.4"
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    "Quiz with MCQ",
-                    "Case Study",
-                    "Projects",
-                    "Assignments",
-                    "Seminar Presentations",
-                    "Any other, please specify",
+                    t("Quiz with MCQ"),
+                    t("Case Study"),
+                    t("Projects"),
+                    t("Assignments"),
+                    t("Seminar Presentations"),
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -400,15 +409,16 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                   {t("Support for Differential Learning includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.5"
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    "Remedial Teaching",
-                    "Bridge Courses",
-                    "Advanced Courses",
-                    "Language Proficiency Courses",
-                    "Teaching and writing examinations in Bharatiya Bhashas",
-                    "Providing textbooks in Bharatiya Bhashas",
+                    t("Remedial Teaching"),
+                    t("Bridge Courses"),
+                    t("Advanced Courses"),
+                    t("Language Proficiency Courses"),
+                    t("Teaching and writing examinations in Bharatiya Bhashas"),
+                    t("Providing textbooks in Bharatiya Bhashas"),
                   ]}
                 />
               </Grid>
@@ -440,13 +450,14 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                   {t("Academic-related grievance redressal includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.6"
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
-                    "Sharing copies of answer-scripts",
-                    "Re-totaling",
-                    "Re-evaluation",
-                    "Condonation of Shortage of attendance",
+                    t("Sharing copies of answer-scripts"),
+                    t("Re-totaling"),
+                    t("Re-evaluation"),
+                    t("Condonation of Shortage of attendance"),
                   ]}
                 />
               </Grid>
@@ -607,7 +618,7 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}
                       nameFile={`form5Learning7Doc[${idx}].fileId`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -615,13 +626,17 @@ const LearningAndTeachingLEU = ({ setCountValue }) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form5Learning7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form5Learning7Doc: updated })
+                        );
                       }}
                     />
 

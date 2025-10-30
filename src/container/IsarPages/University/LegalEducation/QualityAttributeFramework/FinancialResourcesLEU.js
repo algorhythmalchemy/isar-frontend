@@ -90,83 +90,92 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(3);
-          // // 4.1 Ratio of Capital Income Vs Capital Expenditure
-          // setFieldValue("form4Financial12", [
-          //   res?.capitalData?.capitalIncome?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial12Doc",
-          //   res?.capitalData?.capitalIncome?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+  const fetchFinancialResources = async () => {
+    try {
+      const res = await getFinancialResourcesManagement(
+        InstId,
+        API_VARIANT_TYPE?.LE_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(3);
 
-          // setFieldValue("form4Financial14", [
-          //   res?.capitalData?.capitalExpenditure?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial14Doc",
-          //   res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.1.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+        setFieldValue("form4Financial12", [
+          res?.capitalData?.capitalIncome?.data,
+        ]);
 
-          // // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
-          // // 4.2.1 Revenue Income
-          // setFieldValue("form4Financial22", [
-          //   res?.revenueData?.revenueIncome?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial21Doc",
-          //   res?.revenueData?.revenueIncome?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
+        setFieldValue(
+          "form4Financial12Doc",
+          res?.capitalData?.capitalIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-          // // 4.2.2 Revenue Expenditure
-          // setFieldValue("form4Financial24", [
-          //   res?.revenueData?.revenueExpenditure?.data,
-          // ]);
-          // setFieldValue(
-          //   "form4Financial22Doc",
-          //   res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "4.2.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+        setFieldValue("form4Financial14", [
+          res?.capitalData?.capitalExpenditure?.data,
+        ]);
+
+        setFieldValue(
+          "form4Financial14Doc",
+          res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue("form4Financial22", [
+          res?.revenueData?.revenueIncome?.data,
+        ]);
+
+        setFieldValue(
+          "form4Financial21Doc",
+          res?.revenueData?.revenueIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.1",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue("form4Financial24", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
+
+        setFieldValue(
+          "form4Financial22Doc",
+          res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form4Financial3",
+          res?.financialSustainabilityControls?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          ) || []
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -246,13 +255,17 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial12Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial12Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial12Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial12Doc: updated })
+                        );
                       }}
                     />
 
@@ -344,13 +357,17 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial14Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial14Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial14Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial14Doc: updated })
+                        );
                       }}
                     />
 
@@ -460,13 +477,17 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial21Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial21Doc: updated })
+                        );
                       }}
                     />
 
@@ -558,13 +579,17 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial22Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form4Financial22Doc: updated })
+                        );
                       }}
                     />
 
@@ -621,6 +646,7 @@ const FinancialResourcesLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="4.3"
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[

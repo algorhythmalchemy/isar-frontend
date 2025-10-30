@@ -28,7 +28,16 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum5: [],
+    // form1Curriculum5: {
+    //   optionId: null,
+    //   documents: {
+    //     purpose: "",
+    //     fileId: "",
+    //     optionId: "",
+    //     questionId: "1.5",
+    //     previewUrl: "",
+    //   },
+    // },
     form1Curriculum6: [],
     form1Curriculum7: "",
     form1Curriculum71: "",
@@ -37,7 +46,7 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "1.7",
+        questionId: "1.6",
         previewUrl: "",
       },
     ],
@@ -50,7 +59,7 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "1.8",
+        questionId: "1.7",
         previewUrl: "",
       },
     ],
@@ -120,7 +129,7 @@ const initialState = {
     form3Infrastructure2Year2: "",
     form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
-    // form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
+    form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure2Doc: [
       {
         purpose: "",
@@ -260,7 +269,14 @@ const initialState = {
     // form6OtherCommunityOptions: [],
     // form6OtherCommunityFile: [],
     form6Field11: [],
-    form6Field12: [],
+    form6Field12: "",
+    form6Field12Doc: {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
     form6Field13: [],
 
     // Form 7 - Governance & Administration
@@ -320,7 +336,7 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "8.5",
+        questionId: "8.3",
         previewUrl: "",
       },
     ],
@@ -331,7 +347,7 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "8.3",
+        questionId: "8.4",
         previewUrl: "",
       },
     ],
@@ -339,7 +355,7 @@ const initialState = {
       {
         purpose: "",
         fileId: "",
-        questionId: "8.4",
+        questionId: "8.5",
         previewUrl: "",
       },
       // {

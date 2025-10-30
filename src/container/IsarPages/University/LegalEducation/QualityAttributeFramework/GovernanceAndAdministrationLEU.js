@@ -11,10 +11,10 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
@@ -68,119 +68,106 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(10);
-          // setFieldValue(
-          //   "form7Field1",
-          //   res?.institutionalDevelopmentPlan?.supportingDocuments.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // setFieldValue(
-          //   "form7Field2",
-          //   res?.effectiveLeadership?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field3",
-          //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-          // );
-          // setFieldValue(
-          //   "form7Field4",
-          //   res?.effectiveLeadership?.autonomousCollegesData
-          //     ?.totalAffiliatedCount
-          // );
-          // setFieldValue(
-          //   "form7Field3",
-          //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-          // );
-          // setFieldValue(
-          //   "form7Field5",
-          //   res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field6",
-          //   res?.statutoryCompliance?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field7",
-          //   res?.employeeWelfare?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field7OtherDetails",
-          //   res?.employeeWelfare?.otherWelfareDetails
-          // );
-          // setFieldValue(
-          //   "form7Field8",
-          //   res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field8OtherDetails",
-          //   res?.effortsForEmployability?.otherEmployabilityDetails
-          // );
-          // setFieldValue(
-          //   "form7Field7OtherDetails",
-          //   res?.employeeWelfare?.otherWelfareDetails
-          // );
-          // setFieldValue(
-          //   "form7Field9",
-          //   res?.grievanceHandling?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field9OtherDetails",
-          //   res?.grievanceHandling?.otherCellDetails
-          // );
-          // setFieldValue(
-          //   "form7Field10",
-          //   res?.egovernance?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field10OtherDetails",
-          //   res?.egovernance?.otherEgovDetails
-          // );
-          // setFieldValue(
-          //   "form7Field11",
-          //   res?.collaborations?.collaborationItems
-          // );
-          // setFieldValue(
-          //   "form7Field12",
-          //   res?.facultyRetention?.retentionPercentage
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchGovernanceAndAdministration = async () => {
+    try {
+      const res = await getGovernanceAdministration(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
+      if (res) {
+        setCountValue(10);
+
+        setFieldValue(
+          "form7Field1",
+          res?.institutionalDevelopmentPlan?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form7Field2",
+          res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field5",
+          res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field6",
+          res?.statutoryCompliance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field7",
+          res?.employeeWelfare?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field7OtherDetails",
+          res?.employeeWelfare?.otherWelfareDetails
+        );
+        setFieldValue(
+          "form7Field8",
+          res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field8OtherDetails",
+          res?.effortsForEmployability?.otherEmployabilityDetails
+        );
+
+        setFieldValue(
+          "form7Field9",
+          res?.grievanceHandling?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field9OtherDetails",
+          res?.grievanceHandling?.otherCellDetails
+        );
+
+        setFieldValue(
+          "form7Field10",
+          res?.egovernance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field10OtherDetails",
+          res?.egovernance?.otherEgovDetails
+        );
+
+        setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
+
+        // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -204,6 +191,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.1"
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
@@ -247,6 +235,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.2"
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
@@ -291,6 +280,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.3"
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
@@ -335,6 +325,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.4"
                   name="form7Field6"
                   value={form7Field6.value}
                   options={[
@@ -377,6 +368,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.5"
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
@@ -436,6 +428,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   />
                 </Box>
                 <MultiSelectCheckboxField
+                  QuestionId="7.6"
                   name="form7Field8"
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
@@ -489,6 +482,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.7"
                   name="form7Field9"
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
@@ -526,6 +520,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.8"
                   name="form7Field10"
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
@@ -610,10 +605,9 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField
+                  <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
-                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>

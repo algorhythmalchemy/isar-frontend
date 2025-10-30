@@ -63,8 +63,8 @@ const CurriculumLEU = ({ setCountValue }) => {
     "form1Curriculum4Doc"
   );
 
-  const [form1Curriculum5, errorForm1Curriculum5] =
-    useField("form1Curriculum5");
+  // const [form1Curriculum5, errorForm1Curriculum5] =
+  //   useField("form1Curriculum5");
   const [form1Curriculum6, errorForm1Curriculum6] =
     useField("form1Curriculum6");
 
@@ -110,134 +110,149 @@ const CurriculumLEU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchCurriculum = () => {
-    getCurriculum(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(7);
-          // // 1.1 Outcome-based curriculum
-          // setFieldValue(
-          //   "form1Curriculum1",
-          //   data?.outcomeBasedCurriculum?.isObeAligned
-          // );
-          // setFieldValue(
-          //   "form1Curriculum1Doc",
-          //   data?.outcomeBasedCurriculum?.supportingDocuments[0]
-          // );
+  const fetchCurriculum = async () => {
+    try {
+      const res = await getCurriculum(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY);
+      if (res) {
+        setCountValue(7);
 
-          // // 1.2 Stakeholder Participation
-          // setFieldValue(
-          //   "form1Curriculum2",
-          //   data?.stakeholderParticipation?.stakeholderDocuments?.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
+        // 1.1 Outcome-based curriculum
+        setFieldValue(
+          "form1Curriculum1",
+          res?.outcomeBasedCurriculum?.isObeAligned.toString()
+        );
+        setFieldValue(
+          "form1Curriculum1Doc",
+          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+        );
 
-          // // 1.3 Curriculum Flexibility
-          // setFieldValue(
-          //   "form1Curriculum3",
-          //   data.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
-          //     (item, index) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
+        // 1.2 Stakeholder Participation
+        setFieldValue(
+          "form1Curriculum2",
+          res?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
 
-          // // 1.4 Practical and Industry Focus
-          // setFieldValue(
-          //   "form1Curriculum41",
-          //   data.practicalAndIndustryFocus?.skillBasedPercentage || 0
-          // );
-          // setFieldValue(
-          //   "form1Curriculum43",
-          //   data.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-          // );
+        // 1.3 Curriculum Flexibility
+        setFieldValue(
+          "form1Curriculum3",
+          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
 
-          // setFieldValue(
-          //   "form1Curriculum42",
-          //   data.practicalAndIndustryFocus?.skillBasedCoursesCount
-          // );
-          // setFieldValue(
-          //   "form1Curriculum44",
-          //   data.practicalAndIndustryFocus?.programsWithProjectsCount
-          // );
-          // setFieldValue(
-          //   "form1Curriculum45",
-          //   data.practicalAndIndustryFocus?.totalProgramsCount
-          // );
-          // setFieldValue(
-          //   "form1Curriculum4Doc",
-          //   data.practicalAndIndustryFocus?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
-          //   ]
-          // );
+        // 1.4 Practical and Industry Focus
+        // setFieldValue(
+        //   "form1Curriculum41",
+        //   res.practicalAndFieldFocus?.skillBasedPercentage || 0
+        // );
+        // setFieldValue(
+        //   "form1Curriculum43",
+        //   res.practicalAndFieldFocus?.programsWithProjectsPercentage || 0
+        // );
 
-          // // 1.5 Skill Orientation
-          // setFieldValue(
-          //   "form1Curriculum5",
-          //   data.skillOrientation?.frameworkDocuments[0]?.documents.map(
-          //     (item, index) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
+        setFieldValue(
+          "form1Curriculum42",
+          res.practicalAndFieldFocus?.skillBasedCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum44",
+          res.practicalAndFieldFocus?.programsWithProjectsCount
+        );
+        setFieldValue(
+          "form1Curriculum45",
+          res.practicalAndFieldFocus?.totalProgramsCount
+        );
+        setFieldValue(
+          "form1Curriculum4Doc",
+          res.practicalAndFieldFocus?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+          ]
+        );
 
-          // // 1.6 Indian Knowledge System
-          // setFieldValue(
-          //   "form1Curriculum6",
-          //   data.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
-          //     (item, index) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
+        // 1.5 Skill Orientation
+        // const skillOrientationData =
+        //   res.skillOrientation?.frameworkDocuments?.[0];
+        // if (skillOrientationData) {
+        //   const optionId = skillOrientationData.optionId?.[0]; // Extract from array
+        //   const document = skillOrientationData.documents?.[0]; // Extract from array
 
-          // // 1.7 Online and Blended Learning
-          // setFieldValue(
-          //   "form1Curriculum71",
-          //   data?.onlineAndBlendedLearning?.onlineCoursesCount
-          // );
-          // setFieldValue(
-          //   "form1Curriculum7",
-          //   data?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-          // );
-          // setFieldValue(
-          //   "form1Curriculum7Doc",
-          //   data?.onlineAndBlendedLearning?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
-          //   ]
-          // );
+        //   setFieldValue("form1Curriculum5", {
+        //     optionId: optionId ? parseInt(optionId) : null,
+        //     documents: document || {
+        //       purpose: "",
+        //       fileId: "",
+        //       optionId: "",
+        //       questionId: "1.5",
+        //       previewUrl: "",
+        //     },
+        //   });
+        // } else {
+        //   setFieldValue("form1Curriculum5", {
+        //     optionId: null,
+        //     documents: {
+        //       purpose: "",
+        //       fileId: "",
+        //       optionId: "",
+        //       questionId: "1.5",
+        //       previewUrl: "",
+        //     },
+        //   });
+        // }
 
-          // // 1.8 Curriculum Revision
-          // setFieldValue(
-          //   "form1Curriculum8",
-          //   data?.curriculumRevision?.revisedCoursesPercentage
-          // );
-          // setFieldValue(
-          //   "form1Curriculum81",
-          //   data?.curriculumRevision?.revisedCoursesCount
-          // );
-          // setFieldValue(
-          //   "form1Curriculum84",
-          //   data?.curriculumRevision?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+        // 1.6 Indian Knowledge System
+        setFieldValue(
+          "form1Curriculum6",
+          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        // 1.7 Online and Blended Learning
+        setFieldValue(
+          "form1Curriculum71",
+          res?.onlineAndBlendedLearning?.onlineCoursesCount
+        );
+        // setFieldValue(
+        //   "form1Curriculum7",
+        //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
+        // );
+        setFieldValue(
+          "form1Curriculum7Doc",
+          res?.onlineAndBlendedLearning?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.6", previewUrl: "" },
+          ]
+        );
+
+        // 1.8 Curriculum Revision
+        // setFieldValue(
+        //   "form1Curriculum8",
+        //   res?.curriculumRevision?.revisedCoursesPercentage
+        // );
+        setFieldValue(
+          "form1Curriculum81",
+          res?.curriculumRevision?.revisedCoursesCount
+        );
+        setFieldValue(
+          "form1Curriculum84",
+          res?.curriculumRevision?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+          ]
+        );
+      } else {
+        console.error("No data found");
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -274,7 +289,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -492,9 +507,9 @@ const CurriculumLEU = ({ setCountValue }) => {
                     title={
                       <ul>
                         {[
-                          "List of courses with a focus on practical, legal-field, skill-based training, and/or field work certified by the competent authority (Max. 5MB)",
-                          "List of programmes with focus on projects/internship, certified by the competent authority (Max. 5MB)",
-                          "Approved minutes of BoS / Academic Council meeting highlighting the claims made (Max. 10MB)",
+                          "List of courses with a focus on practical, legal-field, skill-based training, and/or field work certified by the competent authority",
+                          "List of programmes with focus on projects/internship, certified by the competent authority",
+                          "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
                           "Copies of correspondence/MoUs may be sought during verification",
                         ]?.map((item, index) => (
                           <li key={index}>{t(item)}</li>
@@ -520,7 +535,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -528,13 +543,17 @@ const CurriculumLEU = ({ setCountValue }) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form1Curriculum4Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form1Curriculum4Doc: updated })
+                        );
                       }}
                     />
 
@@ -603,7 +622,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
-                    QuestionId={"1.6"}
+                    QuestionId={"1.5"}
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
@@ -710,13 +729,17 @@ const CurriculumLEU = ({ setCountValue }) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form1Curriculum7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form1Curriculum7Doc: updated })
+                        );
                       }}
                     />
 
@@ -854,13 +877,17 @@ const CurriculumLEU = ({ setCountValue }) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form1Curriculum84: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form1Curriculum84: updated })
+                        );
                       }}
                     />
 
@@ -879,7 +906,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       form1Curriculum84.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form1Curriculum84", "1.8")}
+                          onClick={() => handleAdd("form1Curriculum84", "1.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

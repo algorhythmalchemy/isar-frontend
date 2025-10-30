@@ -75,66 +75,72 @@ const SustainabilityOutcomesLEU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(4);
-          // // setFieldValue("form10Field1",res?.)
-          // setFieldValue("form10Field3", [
-          //   res?.communityActivities?.nssNccActivities?.activitiesConducted,
-          // ]);
-          // setFieldValue("form10Field5", [
-          //   res?.communityActivities?.nssNccActivities?.studentsParticipated,
-          // ]);
-          // setFieldValue("form10Field7", [
-          //   res?.communityActivities?.collaborationActivities
-          //     ?.totalCommunityActivities,
-          // ]);
-          // setFieldValue("form10Field9", [
-          //   res?.communityActivities?.collaborationActivities
-          //     ?.collaborationActivitiesConducted,
-          // ]);
-          // setFieldValue(
-          //   "form10Field10Doc",
-          //   res?.communityActivities?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form10Field11",
-          //   res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form10Field12",
-          //   res?.netZeroProgression?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form10OtherMeasureDetails",
-          //   res?.netZeroProgression?.otherMeasureDetails
-          // );
-          // setFieldValue(
-          //   "form10Field13",
-          //   res?.greenAudits?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchSustainabilityOutcomes = async () => {
+    try {
+      const res = await getSustainabilityOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.LE_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(4);
+
+        // setFieldValue("form10Field1",res?.)
+
+        setFieldValue("form10Field3", [
+          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        ]);
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
+
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
+        ]);
+
+        setFieldValue(
+          "form10Field10Doc",
+          res?.communityActivities?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form10Field11",
+          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form10Field12",
+          res?.netZeroProgression?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form10OtherMeasureDetails",
+          res?.netZeroProgression?.otherMeasureDetails
+        );
+
+        setFieldValue(
+          "form10Field13",
+          res?.greenAudits?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -306,7 +312,7 @@ const SustainabilityOutcomesLEU = ({ setCountValue }) => {
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -314,13 +320,17 @@ const SustainabilityOutcomesLEU = ({ setCountValue }) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveLEUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                     />
 
