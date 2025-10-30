@@ -184,7 +184,6 @@ const UniquenessImpactU = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: A")} */}
           {`${t("Part")} : ${t("A")}`}
         </Typography>
       </Grid>
@@ -326,7 +325,11 @@ const UniquenessImpactU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip
+            title={t(
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            )}
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -357,7 +360,6 @@ const UniquenessImpactU = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: B")} */}
           {`${t("Part")} : ${t("B")}`}
         </Typography>
       </Grid>
@@ -490,7 +492,11 @@ const UniquenessImpactU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip
+            title={t(
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            )}
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -521,7 +527,6 @@ const UniquenessImpactU = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: C")} */}
           {`${t("Part")} : ${t("C")}`}
         </Typography>
       </Grid>
@@ -616,7 +621,11 @@ const UniquenessImpactU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip
+            title={t(
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            )}
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -704,7 +713,11 @@ const UniquenessImpactU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip
+            title={t(
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            )}
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -847,7 +860,11 @@ const UniquenessImpactU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip
+            title={t(
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            )}
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -972,7 +989,11 @@ const UniquenessImpactU = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip
+            title={t(
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            )}
+          />
         </Box>
         <FormControl
           component="fieldset"
