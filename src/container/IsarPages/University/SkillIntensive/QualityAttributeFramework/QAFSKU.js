@@ -1319,7 +1319,7 @@ const QAFSKU = () => {
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[SKUniversityCurrentStep]}
+        validationSchema={stepSchemas[SKUniversityCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

@@ -112,7 +112,6 @@ const SustainabilityOutcomesSKU = ({ setCountValue }) => {
 
         setFieldValue(
           "form10Field11",
-
           res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
             optionId: item?.optionId,
             documents: item,

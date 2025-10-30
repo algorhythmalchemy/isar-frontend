@@ -5,7 +5,7 @@ import instituteSlice from "./instituteSlice";
 import isarAFCSlice from "./isarAFCSlice";
 import isarATCSlice from "./isarATCSlice";
 import isarHSUSlice from "./isarHSUSlice";
-import isarLEUSlice from "./isarLEUSlice";
+import isarLEUSlice from "./ISARSlices/University/legalEducation";
 import isarSKUSlice from "./ISARSlices/University/skillIntensive";
 import isarqualityform from "./isarQualitySlice";
 import irbaClarificationReducer from "./irbaClarificationSlice";

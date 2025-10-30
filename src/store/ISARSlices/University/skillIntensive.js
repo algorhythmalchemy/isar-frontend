@@ -105,7 +105,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    // form2Faculty11: "",
+    // form2Faculty11: "", // Auto calc
     form2Faculty12: "",
     form2Faculty13Doc: [
       {
@@ -267,7 +267,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form6Field7: "",
+    form6Field7: "", // Auto calc
     form6Field8: [
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
@@ -283,7 +283,7 @@ const initialState = {
       },
     ],
     form6Field10: [],
-    form6OtherCommunityDetails: "",
+    form6OtherCommunityDetails: "", // optional
     // form6OtherCommunityOptions: [],
     // form6OtherCommunityFile: [],
     form6Field11: [],
@@ -304,21 +304,21 @@ const initialState = {
     form7Field5: [],
     form7Field6: [],
     form7Field7: [],
-    form7Field7OtherDetails: "",
+    form7Field7OtherDetails: "", // optional
     form7Field8: [],
-    form7Field8OtherDetails: "",
+    form7Field8OtherDetails: "", // optional
     form7Field9: [],
-    form7Field9OtherDetails: "",
+    form7Field9OtherDetails: "", // optional
     form7Field10: [],
-    form7Field10OtherDetails: "",
+    form7Field10OtherDetails: "", // optional
     form7Field11: [],
     // form7Field11Doc: [
     //   { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
     // ],
-    form7Field12: "",
+    form7Field12: "", // Auto calc
 
     // Form 8 - Student Outcomes
-    form8Student1: "",
+    form8Student1: "", // Auto calc
     form8Student12: [{ year1: "", year2: "", year3: "" }],
     form8Student13: [{ year1: "", year2: "", year3: "" }],
     form8Student1Doc: [
@@ -330,7 +330,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form8Student2: "",
+    form8Student2: "", // Auto calc
     form8Student21: [
       { higherEducation: "", placed: "", entrepreneur: "" },
       { higherEducation: "", placed: "", entrepreneur: "" },
@@ -457,12 +457,12 @@ const initialState = {
     ],
 
     // Form 10 - Sustainability Outcomes
-    form10Field1: "",
+    form10Field1: "", // Auto calc
     // form10Field2: "",
     form10Field3: [{ year1: "", year2: "", year3: "" }],
     // form10Field4: "",
     form10Field5: [{ year1: "", year2: "", year3: "" }],
-    // form10Field6: "",
+    form10Field6: "", // Auto calc
     form10Field7: [{ year1: "", year2: "", year3: "" }],
     // form10Field8: "",
     form10Field9: [{ year1: "", year2: "", year3: "" }],
@@ -477,7 +477,7 @@ const initialState = {
     ],
     form10Field11: [],
     form10Field12: [],
-    form10OtherMeasureDetails: "",
+    form10OtherMeasureDetails: "", // optional
     // form10OtherMeasureFile: null,
     // form10OtherMeasureOption: [],
     form10Field13: [],
