@@ -103,10 +103,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
           "form7Field4",
           res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
         );
-        setFieldValue(
-          "form7Field3",
-          res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-        );
+
         setFieldValue(
           "form7Field5",
           res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
@@ -148,10 +145,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
           res?.effortsForEmployability?.otherEmployabilityDetails
         );
 
-        setFieldValue(
-          "form7Field7OtherDetails",
-          res?.employeeWelfare?.otherWelfareDetails
-        );
         setFieldValue(
           "form7Field9",
           res?.grievanceHandling?.supportingDocuments.map((item) => ({

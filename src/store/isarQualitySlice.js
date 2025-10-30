@@ -319,18 +319,18 @@ const initialState = {
     form7Field5: [],
     form7Field6: [],
     form7Field7: [],
-    form7Field7OtherDetails: "",
+    form7Field7OtherDetails: "", // optional
     form7Field8: [],
-    form7Field8OtherDetails: "",
+    form7Field8OtherDetails: "", // optional
     form7Field9: [],
-    form7Field9OtherDetails: "",
+    form7Field9OtherDetails: "", // optional
     form7Field10: [],
-    form7Field10OtherDetails: "",
+    form7Field10OtherDetails: "", // optional
     form7Field11: [],
     // form7Field11Doc: [
     //   { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
     // ],
-    form7Field12: "",
+    form7Field12: "", // Auto calc
 
     // Form 8 - Student Outcomes
     form8Student1: "",
