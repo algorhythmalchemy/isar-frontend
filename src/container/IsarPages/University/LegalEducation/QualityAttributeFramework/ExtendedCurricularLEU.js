@@ -710,7 +710,6 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                   QuestionId="6.6.4"
                   name="form6Field13"
                   value={form6Field13.value}
-                  otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
                     "Legal Aid Camps conducted by institution",
                     "Legal Aid Camps participated by students",

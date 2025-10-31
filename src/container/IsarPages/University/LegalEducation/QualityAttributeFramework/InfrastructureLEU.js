@@ -99,9 +99,9 @@ const InfrastructureLEU = ({ setCountValue }) => {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-    "form3InfrastructureType"
-  );
+  // const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+  //   "form3InfrastructureType"
+  // );
 
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
@@ -148,8 +148,8 @@ const InfrastructureLEU = ({ setCountValue }) => {
   // const [form3Infrastructures6, errorForm3Infrastructures6] = useField(
   //   "form3Infrastructures6"
   // );
-  const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
-    useField("form3Infrastructures6Other");
+  // const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
+  //   useField("form3Infrastructures6Other");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -311,10 +311,10 @@ const InfrastructureLEU = ({ setCountValue }) => {
         //     documents: item,
         //   }))
         // );
-        setFieldValue(
-          "form3Infrastructures6Other",
-          res?.innovationResources?.otherResourcesdetails
-        );
+        // setFieldValue(
+        //   "form3Infrastructures6Other",
+        //   res?.innovationResources?.otherResourcesdetails
+        // );
       }
     } catch (err) {
       console.error(err);

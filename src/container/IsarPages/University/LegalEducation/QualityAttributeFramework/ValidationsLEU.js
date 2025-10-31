@@ -19,46 +19,7 @@ export const stepSchemas = [
       questionId: Yup.string(), // keep as is, since static
       previewUrl: Yup.string(), // optional preview URL
     }),
-    form1Curriculum42: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum44: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum45: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum71: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum81: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form1Curriculum4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form1Curriculum7Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form1Curriculum84: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form1Curriculum6: Yup.array()
+    form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -80,6 +41,23 @@ export const stepSchemas = [
           }),
         })
       ),
+    form1Curriculum42: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum44: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum45: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum4Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     // form1Curriculum5: Yup.object().shape({
     //   optionId: Yup.number().required("Please select an option"),
     //   documents: Yup.object().shape({
@@ -87,7 +65,7 @@ export const stepSchemas = [
     //     previewUrl: Yup.string().nullable(),
     //   }),
     // }),
-    form1Curriculum2: Yup.array()
+    form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -98,19 +76,32 @@ export const stepSchemas = [
           }),
         })
       ),
+    form1Curriculum71: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum7Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form1Curriculum81: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form1Curriculum84: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
   }),
   // Form 2 Validations
   Yup.object().shape({
     form2Faculty3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Faculty9: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Faculty12: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form2Faculty6: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form2Faculty4Doc: Yup.array()
@@ -121,6 +112,9 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form2Faculty6: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form2Faculty7Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -129,6 +123,9 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form2Faculty9: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form2Faculty10Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -137,6 +134,9 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form2Faculty12: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form2Faculty13Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -152,7 +152,6 @@ export const stepSchemas = [
       .length(10, "You must add exactly 11 items Essential form.")
       .of(
         Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
           number: Yup.string().required("Required"),
           details: Yup.string().required("Required"),
         })
@@ -161,60 +160,10 @@ export const stepSchemas = [
       .length(9, "You must add exactly 9 items in Auxilliary form.")
       .of(
         Yup.object().shape({
-          // Define the shape of each object in the array, e.g.:
           number: Yup.string().required("Required"),
           details: Yup.string().required("Required"),
         })
       ),
-    form3Infrastructure3: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form3Infrastructure5: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    // form3Infrastructures6: Yup.array()
-    //   .min(1, "Please select at least one option.")
-    //   .of(
-    //     Yup.object().shape({
-    //       optionId: Yup.number().required(),
-    //       documents: Yup.object().shape({
-    //         fileId: Yup.string().nullable().required("please Upload Document"),
-    //         previewUrl: Yup.string().nullable(),
-    //       }),
-    //     })
-    //   ),
-    form3Infrastructure2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form3Infrastructure4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
     form3Infrastructure21: Yup.array().of(
       Yup.object().shape({
         year1: Yup.number()
@@ -241,12 +190,61 @@ export const stepSchemas = [
           .required("Year‑3 is required"),
       })
     ),
+    form3Infrastructure2Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form3Infrastructure3: Yup.array()
+      .min(1, "Please select at least one option.")
+      .of(
+        Yup.object().shape({
+          optionId: Yup.number().required(),
+          documents: Yup.object().shape({
+            fileId: Yup.string().nullable().required("please Upload Document"),
+            previewUrl: Yup.string().nullable(),
+          }),
+        })
+      ),
     form3Infrastructure4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure42: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form3Infrastructure4Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form3Infrastructure5: Yup.array()
+      .min(1, "Please select at least one option.")
+      .of(
+        Yup.object().shape({
+          optionId: Yup.number().required(),
+          documents: Yup.object().shape({
+            fileId: Yup.string().nullable().required("please Upload Document"),
+            previewUrl: Yup.string().nullable(),
+          }),
+        })
+      ),
+    // form3Infrastructures6: Yup.array()
+    //   .min(1, "Please select at least one option.")
+    //   .of(
+    //     Yup.object().shape({
+    //       optionId: Yup.number().required(),
+    //       documents: Yup.object().shape({
+    //         fileId: Yup.string().nullable().required("please Upload Document"),
+    //         previewUrl: Yup.string().nullable(),
+    //       }),
+    //     })
+    //   ),
   }),
   // Form 4 Validations
   Yup.object().shape({
@@ -265,6 +263,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form4Financial12Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form4Financial14: Yup.array()
       .of(
         Yup.object().shape({
@@ -280,6 +286,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form4Financial14Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form4Financial22: Yup.array()
       .of(
         Yup.object().shape({
@@ -295,6 +309,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form4Financial21Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form4Financial24: Yup.array()
       .of(
         Yup.object().shape({
@@ -310,6 +332,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form4Financial22Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form4Financial3: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -321,38 +351,6 @@ export const stepSchemas = [
           }),
         })
       ),
-    form4Financial12Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form4Financial14Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form4Financial21Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form4Financial22Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
   }),
   // Form 5 Validations
   Yup.object().shape({
@@ -367,7 +365,7 @@ export const stepSchemas = [
           }),
         })
       ),
-    form5EffectiveUses: Yup.array()
+    form5IndustryAcademiaLinkage: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -390,28 +388,6 @@ export const stepSchemas = [
         })
       ),
     form5LearningDiversitySupport: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form5AcademicGrievanceRedressal: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
-          }),
-        })
-      ),
-    form5IndustryAcademiaLinkage: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
@@ -486,6 +462,17 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form5EffectiveUses: Yup.array()
+      .min(1, "Please select at least one option.")
+      .of(
+        Yup.object().shape({
+          optionId: Yup.number().required(),
+          documents: Yup.object().shape({
+            fileId: Yup.string().nullable().required("please Upload Document"),
+            previewUrl: Yup.string().nullable(),
+          }),
+        })
+      ),
   }),
   // Form 6 Validations
   Yup.object().shape({
@@ -522,6 +509,47 @@ export const stepSchemas = [
           }),
         })
       ),
+    form6Field4: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form6Field5: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form6Field6Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form6Field8: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+          year2: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+          year3: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+        })
+      )
+      .min(1, "At least one row is required")
+      .required("Table data is required"),
+    form6Field9Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form6Field10: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -560,53 +588,20 @@ export const stepSchemas = [
       questionId: Yup.string(),
       previewUrl: Yup.string(),
     }),
-    form6Field4: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form6Field5: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form6Field8: Yup.array()
+    form6Field13: Yup.array()
+      .min(1, "Please select at least one option.")
       .of(
         Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year2: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year3: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
+          optionId: Yup.number().required(),
+          documents: Yup.object().shape({
+            fileId: Yup.string().nullable().required("please Upload Document"),
+            previewUrl: Yup.string().nullable(),
+          }),
         })
-      )
-      .min(1, "At least one row is required")
-      .required("Table data is required"),
-    form6Field6Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form6Field9Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+      ),
   }),
   // Form 7 Validations
   Yup.object().shape({
-    // form7Field12: Yup.string()
-    //   .required("This field is required")
-    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     form7Field1: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -629,6 +624,12 @@ export const stepSchemas = [
           }),
         })
       ),
+    // form7Field3: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
+    // form7Field4: Yup.string()
+    //   .required("This field is required")
+    //   .matches(/^\d+$/, "Only numeric values are allowed"),
     form7Field5: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -770,6 +771,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form8Student1Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form8Student21: Yup.array()
       .of(
         Yup.object().shape({
@@ -800,20 +809,6 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form8Student3: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form8Student31: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
-    form8Student1Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
     form8Student2Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -822,6 +817,35 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form8law2: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1  must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑1 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
+    form8lawDoc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form8Student3: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form8Student31: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form8Student3Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -871,30 +895,62 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form9External1Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External2: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form9External21: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form9External2Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form9External41: Yup.string()
+    form9External31: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form9External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form9External41: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form9External4Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External5: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form9External51: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form9External4: Yup.string()
-      .required("This field is required")
-      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form9External5Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External61: Yup.array()
       .of(
         Yup.object().shape({
@@ -925,6 +981,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form9External6Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External71: Yup.array()
       .of(
         Yup.object().shape({
@@ -985,54 +1049,6 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form9External1Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External4Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External2Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External5Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form9External6Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
     form9External7Doc: Yup.array()
       .of(
         Yup.object().shape({
@@ -1104,6 +1120,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form10Field10Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form10Field11: Yup.array()
       .min(1, "Please select at least one option.")
       .of(
@@ -1137,60 +1161,142 @@ export const stepSchemas = [
           }),
         })
       ),
-    form10Field10Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
   }),
   // Form 11 Validations
   Yup.lazy((values) => {
     const institutionalSchema = Yup.object().shape({
-      form11IUPartA1: Yup.string().required("This field is required"),
-      form11IUPartA2: Yup.string().required("This field is required"),
-      form11IUPartA3: Yup.string().required("This field is required"),
-      form11IUPartA4: Yup.string().required("This field is required"),
+      form11IUPartA1: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartA2: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartA3: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartA4: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
       form11IUPartA5: Yup.string().required("This field is required"),
       form11IUPartASD: Yup.array().min(1, "Please select at least one"),
-      form11IUPartB1: Yup.string().required("This field is required"),
-      form11IUPartB2: Yup.string().required("This field is required"),
-      form11IUPartB3: Yup.string().required("This field is required"),
-      form11IUPartB4: Yup.string().required("This field is required"),
-      form11IUPartB5: Yup.string().required("This field is required"),
-      form11IUPartB6: Yup.string().required("This field is required"),
-      form11IUPartB7: Yup.string().required("This field is required"),
+      form11IUPartB1: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartB2: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartB3: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartB4: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartB5: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartB6: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartB7: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
       form11IUPartBSD: Yup.array().min(1, "Please select at least one"),
-      form11IUPartC1: Yup.string().required("This field is required"),
-      form11IUPartC2: Yup.string().required("This field is required"),
-      form11IUPartC3: Yup.string().required("This field is required"),
-      form11IUPartC4: Yup.string().required("This field is required"),
-      form11IUPartC5: Yup.string().required("This field is required"),
+      form11IUPartC1: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartC2: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartC3: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartC4: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11IUPartC5: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
       form11IUPartCSD: Yup.array().min(1, "Please select at least one"),
     });
 
     // schema when Tab 2 is active
     const situatednessSchema = Yup.object().shape({
-      form11SPartA1: Yup.string().required("This field is required"),
-      form11SPartA2: Yup.string().required("This field is required"),
-      form11SPartA3: Yup.string().required("This field is required"),
+      form11SPartA1: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartA2: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartA3: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
       // form11SPartA4: Yup.string().required("This field is required"),
       // form11SPartA5: Yup.string().required("This field is required"),
       form11SPartASD: Yup.array().min(1, "Please select at least one"),
-      form11SPartB1: Yup.string().required("This field is required"),
-      form11SPartB2: Yup.string().required("This field is required"),
-      form11SPartB3: Yup.string().required("This field is required"),
-      form11SPartB4: Yup.string().required("This field is required"),
-      form11SPartB5: Yup.string().required("This field is required"),
-      form11SPartB6: Yup.string().required("This field is required"),
+      form11SPartB1: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartB2: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartB3: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartB4: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartB5: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartB6: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
       form11SPartBSD: Yup.array().min(1, "Please select at least one"),
-      form11SPartC1: Yup.string().required("This field is required"),
-      form11SPartC2: Yup.string().required("This field is required"),
-      form11SPartC3: Yup.string().required("This field is required"),
-      form11SPartC4: Yup.string().required("This field is required"),
-      form11SPartC5: Yup.string().required("This field is required"),
+      form11SPartC1: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartC2: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartC3: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartC4: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
+      form11SPartC5: Yup.string()
+        .required("This field is required")
+        .min(5, "Minimum 5 characters required")
+        .max(500, "Maximum 500 characters allowed"),
       form11SPartCSD: Yup.array().min(1, "Please select at least one"),
     });
 

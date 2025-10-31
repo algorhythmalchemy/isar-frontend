@@ -14,9 +14,9 @@ const initialState = {
     },
     form1Curriculum2: [],
     form1Curriculum3: [],
-    form1Curriculum41: "",
+    form1Curriculum41: "", // Auto calc
     form1Curriculum42: "",
-    form1Curriculum43: "",
+    form1Curriculum43: "", // Auto calc
     form1Curriculum44: "",
     form1Curriculum45: "",
     form1Curriculum4Doc: [
@@ -39,7 +39,7 @@ const initialState = {
     //   },
     // },
     form1Curriculum6: [],
-    form1Curriculum7: "",
+    form1Curriculum7: "", // Auto calc
     form1Curriculum71: "",
     form1Curriculum7Doc: [
       {
@@ -50,7 +50,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum8: "",
+    form1Curriculum8: "", // Auto calc
     form1Curriculum81: "",
     // form1Curriculum82: "",
     // form1Curriculum83: "",
@@ -65,8 +65,8 @@ const initialState = {
     ],
 
     // Form 2 - Faculty Resources
-    form2Faculty1: "",
-    form2Faculty2: "",
+    form2Faculty1: "", // Auto calc
+    form2Faculty2: "", // Auto calc
     form2Faculty3: "",
     form2Faculty4Doc: [
       {
@@ -77,7 +77,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form2Faculty5: "",
+    form2Faculty5: "", // Auto calc
     form2Faculty6: "",
     form2Faculty7Doc: [
       {
@@ -88,7 +88,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form2Faculty8: "",
+    form2Faculty8: "", // Auto calc
     form2Faculty9: "",
     form2Faculty10Doc: [
       {
@@ -99,7 +99,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form2Faculty11: "",
+    form2Faculty11: "", // Auto calc
     form2Faculty12: "",
     form2Faculty13Doc: [
       {
@@ -112,7 +112,7 @@ const initialState = {
     ],
 
     // Form 3 - Infrastructure
-    form3InfrastructureType: "Essential",
+    // form3InfrastructureType: "Essential",
     form3Infrastructure1: [],
     form3InfrastructureAuxilliary: [],
     // form3Infrastructure1Doc: [
@@ -124,10 +124,10 @@ const initialState = {
     //     previewUrl: "",
     //   },
     // ],
-    form3Infrastructure2: "",
-    form3Infrastructure2Year1: "",
-    form3Infrastructure2Year2: "",
-    form3Infrastructure2Year3: "",
+    form3Infrastructure2: "", // Auto calc
+    // form3Infrastructure2Year1: "",
+    // form3Infrastructure2Year2: "",
+    // form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure2Doc: [
@@ -140,9 +140,9 @@ const initialState = {
       },
     ],
     form3Infrastructure3: [],
-    form3Infrastructure3Other: "",
+    form3Infrastructure3Other: "", // optional
     form3Infrastructure4: "",
-    form3Infrastructure41: "",
+    form3Infrastructure41: "", // Auto calc
     form3Infrastructure42: "",
     form3Infrastructure4Doc: [
       {
@@ -154,11 +154,11 @@ const initialState = {
       },
     ],
     form3Infrastructure5: [],
-    form3Infrastructures6: [],
-    form3Infrastructures6Other: "",
+    // form3Infrastructures6: [],
+    // form3Infrastructures6Other: "", // optional
 
     // Form 4 - Financial Resources & Management
-    form4Financial1: "",
+    // form4Financial1: "",
     form4Financial12: [{ year1: "", year2: "", year3: "" }],
     form4Financial12Doc: [
       {
@@ -169,7 +169,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form4Financial13: "",
+    // form4Financial13: "",
     form4Financial14: [{ year1: "", year2: "", year3: "" }],
     form4Financial14Doc: [
       {
@@ -180,7 +180,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form4Financial2: "",
+    // form4Financial2: "",
     form4Financial22: [{ year1: "", year2: "", year3: "" }],
     form4Financial21Doc: [
       {
@@ -206,7 +206,7 @@ const initialState = {
 
     // Form 5 - Learning & Teaching
     form5Strategy: [],
-    form5OtherStrategyDetails: "",
+    form5OtherStrategyDetails: "", // optional
     // form5OtherStrategyFile: null,
     // form5OtherStrategyOptions: [],
     // form5OtherComponentDetails: "",
@@ -214,14 +214,14 @@ const initialState = {
     // form5OtherComponentDetailsOptions: [],
     form5IndustryAcademiaLinkage: [],
     form5AssessmentComponents: [],
-    form5AssessmentOtherDetails: "",
+    form5AssessmentOtherDetails: "", // optional
     form5LearningDiversitySupport: [],
     form5AcademicGrievanceRedressal: [],
-    form5Learning7: "",
+    form5Learning7: "", // Auto calc
     form5TeachingDays: [{ year1: "", year2: "", year3: "" }],
-    form5Learning72: "",
+    form5Learning72: "", // Auto calc
     form5ExamToResultDays: [{ year1: "", year2: "", year3: "" }],
-    form5Learning74: "",
+    form5Learning74: "", // Auto calc
     form5ResultToDegreeDays: [{ year1: "", year2: "", year3: "" }],
     form5Learning7Doc: [
       {
@@ -249,7 +249,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form6Field7: "",
+    form6Field7: "", // Auto calc
     form6Field8: [
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
@@ -265,7 +265,7 @@ const initialState = {
       },
     ],
     form6Field10: [],
-    form6OtherCommunityDetails: "",
+    form6OtherCommunityDetails: "", // optional
     // form6OtherCommunityOptions: [],
     // form6OtherCommunityFile: [],
     form6Field11: [],
@@ -282,26 +282,26 @@ const initialState = {
     // Form 7 - Governance & Administration
     form7Field1: [],
     form7Field2: [],
-    form7Field3: "",
-    form7Field4: "",
+    // form7Field3: "",
+    // form7Field4: "",
     form7Field5: [],
     form7Field6: [],
     form7Field7: [],
-    form7Field7OtherDetails: "",
+    form7Field7OtherDetails: "", // optional
     form7Field8: [],
-    form7Field8OtherDetails: "",
+    form7Field8OtherDetails: "", // optional
     form7Field9: [],
-    form7Field9OtherDetails: "",
+    form7Field9OtherDetails: "", // optional
     form7Field10: [],
-    form7Field10OtherDetails: "",
+    form7Field10OtherDetails: "", // optional
     form7Field11: [],
     // form7Field11Doc: [
     //   { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
     // ],
-    form7Field12: "",
+    form7Field12: "", // Auto calc
 
     // Form 8 - Student Outcomes
-    form8Student1: "",
+    form8Student1: "", // Auto calc
     form8Student12: [{ year1: "", year2: "", year3: "" }],
     form8Student13: [{ year1: "", year2: "", year3: "" }],
     form8Student1Doc: [
@@ -313,7 +313,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form8Student2: "",
+    form8Student2: "", // Auto calc
     form8Student21: [
       { higherEducation: "", placed: "", entrepreneur: "" },
       { higherEducation: "", placed: "", entrepreneur: "" },
@@ -329,7 +329,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form8law1: "",
+    form8law1: "", // Auto calc
     form8law2: [{ year1: "", year2: "", year3: "" }],
     form8lawDoc: [
       {
@@ -453,7 +453,7 @@ const initialState = {
     ],
 
     // Form 10 - Sustainability Outcomes
-    form10Field1: "",
+    form10Field1: "", // Auto calc
     // form10Field2: "",
     form10Field3: [{ year1: "", year2: "", year3: "" }],
     // form10Field4: "",
@@ -473,7 +473,7 @@ const initialState = {
     ],
     form10Field11: [],
     form10Field12: [],
-    form10OtherMeasureDetails: "",
+    form10OtherMeasureDetails: "", // optional
     // form10OtherMeasureFile: null,
     // form10OtherMeasureOption: [],
     form10Field13: [],
@@ -528,7 +528,6 @@ const initialState = {
         previewUrl: "",
       },
     ],
-
     // Form 11 - Uniqueness & Impact - Situatedness
     // Part A
     form11SPartA1: "",
