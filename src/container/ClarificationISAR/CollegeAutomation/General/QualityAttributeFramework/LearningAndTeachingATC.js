@@ -253,7 +253,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -330,7 +330,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -400,7 +400,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -468,7 +468,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -533,7 +533,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.5"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.5"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -600,7 +600,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.6"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.6"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -734,7 +734,7 @@ const LearningAndTeachingATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.7"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.7"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

@@ -1,6 +1,11 @@
 import { STATUS_CLARIFICATIONS } from "@/components/Clarification/clarificationConstants";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
-import { getIsarHeiSummary } from "@/lib/axiosApiServices";
+import {
+  getIsarHeiStatus,
+  getIsarHeiSummary,
+  UpdateIsarHeiStatus,
+} from "@/lib/axiosApiServices";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
@@ -22,12 +27,36 @@ function IsarSummaryTable() {
   const { t } = useTranslation();
   const router = useRouter();
   const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
+  const [globalStatus, setGlobalStatus] = useState(false);
 
   const getSummaryData = async () => {
     try {
       const res = await getIsarHeiSummary(userInfo?.instituteId);
-      console.log(res, "res data");
       setHeiSummaryData(res?.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const FinalDataHeiUpdate = async () => {
+    const payload = {
+      status: "hei-clarification-inprogress",
+    };
+    try {
+      const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const getGlobalStatus = async () => {
+    try {
+      const res = await getIsarHeiStatus(InstId);
+      if (res?.data?.status == "hei-clarification-pending") {
+        FinalDataHeiUpdate();
+      }
     } catch (error) {
       console.error(error);
     }
@@ -35,58 +64,8 @@ function IsarSummaryTable() {
 
   useEffect(() => {
     getSummaryData();
+    getGlobalStatus();
   }, []);
-
-  const backendData = {
-    a: {
-      1: {
-        questions: [
-          {
-            fieldId: "1.1",
-            review2: {
-              reviewer2Decision: "rejected",
-              reviewer2Message: "rejected by r1 and also rejected by r2",
-            },
-            clarification: { heiResponse: "I am Submitting as request " },
-          },
-          {
-            fieldId: "1.2",
-            review2: {
-              reviewer2Decision: "rejected",
-              reviewer2Message: "r1 comments updated rejected by r2",
-            },
-            clarification: { heiResponse: null },
-          },
-        ],
-      },
-      2: {
-        questions: [
-          {
-            fieldId: "2.1",
-            review2: {
-              reviewer2Decision: "rejected",
-              reviewer2Message: "rejected by r2 also",
-            },
-            clarification: { heiResponse: null },
-          },
-        ],
-      },
-    },
-    b: {
-      5: {
-        questions: [
-          {
-            fieldId: "5.1",
-            review2: {
-              reviewer2Decision: "rejected",
-              reviewer2Message: "rejected by r2 also",
-            },
-            clarification: { heiResponse: null },
-          },
-        ],
-      },
-    },
-  };
 
   const renderGroup = (groupKey, groupData) => {
     return Object.entries(groupData).map(([sectionKey, sectionData]) => (

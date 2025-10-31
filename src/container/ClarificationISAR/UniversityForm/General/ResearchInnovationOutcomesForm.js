@@ -429,7 +429,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -629,7 +629,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -706,7 +706,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -903,7 +903,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1102,7 +1102,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.5"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.5"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1247,7 +1247,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.6"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.6"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1508,7 +1508,7 @@ function ResearchInnovationOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.7"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.7"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

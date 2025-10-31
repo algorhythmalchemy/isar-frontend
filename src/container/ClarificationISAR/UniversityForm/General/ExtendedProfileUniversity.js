@@ -226,7 +226,7 @@ function ExtendedProfileUniversity({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["0.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["0.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["0.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -343,7 +343,7 @@ function ExtendedProfileUniversity({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["0.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["0.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["0.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -462,7 +462,7 @@ function ExtendedProfileUniversity({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["0.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["0.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["0.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

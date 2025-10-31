@@ -460,7 +460,7 @@ function SustainabilityOutcomesAFC({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["10.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["10.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -533,7 +533,7 @@ function SustainabilityOutcomesAFC({
                 disabled && (
                   <CommonCalrificationReplay
                     message={QuestionData?.["10.2"]?.review2?.reviewer2Message}
-                    reply={QuestionData?.["10.2"]?.review2?.heiResponse}
+                    reply={QuestionData?.["10.2"]?.clarification?.heiResponse}
                   />
                 )}
 
@@ -621,7 +621,7 @@ function SustainabilityOutcomesAFC({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["10.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["10.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -688,7 +688,7 @@ function SustainabilityOutcomesAFC({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["10.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["10.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["10.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

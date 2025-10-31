@@ -278,7 +278,7 @@ const ExtendedCurricularAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["6.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["6.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -347,7 +347,7 @@ const ExtendedCurricularAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["6.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["6.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -417,7 +417,7 @@ const ExtendedCurricularAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["6.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["6.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -599,7 +599,7 @@ const ExtendedCurricularAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["6.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["6.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -791,7 +791,7 @@ const ExtendedCurricularAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["6.5"]?.review2?.heiResponse}
+                  reply={QuestionData?.["6.5"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -952,7 +952,7 @@ const ExtendedCurricularAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["6.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["6.6"]?.review2?.heiResponse}
+                  reply={QuestionData?.["6.6"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

@@ -1326,10 +1326,17 @@ export const getIsarHeiSummary = async (institutionId) => {
   return res && res.data ? res.data : null;
 };
 
-export const UpdateIsarHeiStatus = async (institutionId, payload) => {
+export const UpdateIsarHeiStatus = async (institutionId, payload, role) => {
   const token = getAuthToken();
-  const path = `/clarification/v4.1.7/update-global-status/v1?institutionId=${institutionId}`;
+  const path = `/clarification/v4.1.7/update-global-status/v1?institutionId=${institutionId}&role=${role}`;
   const res = await axiosInstance(BASE_URL_FEATURES, token).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const getIsarHeiStatus = async (institutionId) => {
+  const token = getAuthToken();
+  const path = `/clarification/v4.1.7/get-global-status/v1?institutionId=${institutionId}`;
+  const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
 
@@ -1595,7 +1602,6 @@ export const submitHeiMeetingDates = async (payload) => {
   const res = await axiosInstance(BASE_URL, token).post(path);
   return res && res.data ? res.data : null;
 };
-
 
 export const extendDateForClarification = async (
   payload,

@@ -235,7 +235,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -305,7 +305,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -380,7 +380,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -463,7 +463,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -545,7 +545,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.5"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.5"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -624,7 +624,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.6"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.6"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.6"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -703,7 +703,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.7"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.7"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.7"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -764,7 +764,7 @@ const GovernanceAndAdministrationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["7.8"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["7.8"]?.review2?.heiResponse}
+                  reply={QuestionData?.["7.8"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

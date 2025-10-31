@@ -314,7 +314,7 @@ function ResearchAndInnovationAFC({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -522,7 +522,7 @@ function ResearchAndInnovationAFC({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

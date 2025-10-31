@@ -1372,7 +1372,7 @@ export default function UniversityForm({
       status: "r2-marking-pending",
     };
     try {
-      const res = await UpdateIsarHeiStatus(InstId, payload);
+      const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
         message: res?.message || "Submitted Successfully",
         variant: "success",
@@ -1876,7 +1876,7 @@ export default function UniversityForm({
   };
 
   const handleNext = (stepValues, { setSubmitting }) => {
-    if (collegATCCurrentStep == 0) {
+    if (currentStep == 0) {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
           stepValues?.form0Field1[0]?.year1
@@ -2644,7 +2644,6 @@ export default function UniversityForm({
                       .slice(0, gi)
                       .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
 
-                  console.log();
                   const answered = getAnsweredCount(item.key);
                   const FormComponent = item?.form;
                   return (

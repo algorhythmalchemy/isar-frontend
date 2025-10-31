@@ -339,7 +339,7 @@ function StudentOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["8.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -497,7 +497,7 @@ function StudentOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["8.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -632,7 +632,7 @@ function StudentOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -743,7 +743,7 @@ function StudentOutcomesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["8.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

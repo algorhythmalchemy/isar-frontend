@@ -204,7 +204,7 @@ const LearningAndTeachingAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -285,7 +285,7 @@ const LearningAndTeachingAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -477,7 +477,7 @@ const LearningAndTeachingAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -542,7 +542,7 @@ const LearningAndTeachingAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["5.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["5.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

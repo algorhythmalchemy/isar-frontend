@@ -477,7 +477,7 @@ export default function FinancialResourcesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["4.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -784,7 +784,7 @@ export default function FinancialResourcesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["4.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["4.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -849,7 +849,7 @@ export default function FinancialResourcesForm({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["4.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["4.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

@@ -403,7 +403,7 @@ const FinancialResourcesATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["4.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

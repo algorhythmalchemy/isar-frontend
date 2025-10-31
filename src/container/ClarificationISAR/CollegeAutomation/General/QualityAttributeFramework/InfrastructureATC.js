@@ -471,7 +471,7 @@ const InfrastructureATC = ({
             disabled && (
               <CommonCalrificationReplay
                 message={QuestionData?.["3.1"]?.review2?.reviewer2Message}
-                reply={QuestionData?.["3.1"]?.review2?.heiResponse}
+                reply={QuestionData?.["3.1"]?.clarification?.heiResponse}
               />
             )}
         </Card>
@@ -666,7 +666,7 @@ const InfrastructureATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["3.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["3.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -731,7 +731,7 @@ const InfrastructureATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["3.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["3.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -937,7 +937,7 @@ const InfrastructureATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["3.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["3.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -1005,7 +1005,7 @@ const InfrastructureATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["3.5"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["3.5"]?.review2?.heiResponse}
+                  reply={QuestionData?.["3.5"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

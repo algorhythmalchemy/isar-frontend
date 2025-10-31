@@ -376,7 +376,7 @@ const ResearchAndInnovationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.1"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.1"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -580,7 +580,7 @@ const ResearchAndInnovationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -659,7 +659,7 @@ const ResearchAndInnovationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -928,7 +928,7 @@ const ResearchAndInnovationATC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["9.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["9.4"]?.review2?.heiResponse}
+                  reply={QuestionData?.["9.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

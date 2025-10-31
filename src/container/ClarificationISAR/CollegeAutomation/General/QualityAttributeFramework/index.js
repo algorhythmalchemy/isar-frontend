@@ -100,7 +100,7 @@ const AutonomousGeneralClarification = ({
       status: "r2-marking-pending",
     };
     try {
-      const res = await UpdateIsarHeiStatus(InstId, payload);
+      const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
         message: res?.message || "Submitted Successfully",
         variant: "success",

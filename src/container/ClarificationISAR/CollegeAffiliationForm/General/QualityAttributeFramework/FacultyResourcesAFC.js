@@ -619,7 +619,7 @@ const FacultyResourcesAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["2.2"]?.review2?.heiResponse}
+                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
@@ -998,7 +998,7 @@ const FacultyResourcesAFC = ({
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["2.3"]?.review2?.heiResponse}
+                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
