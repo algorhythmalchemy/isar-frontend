@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   SKUniversityCurrentStep: 0,
   valuesA: {
+    // Form 1 - Curriculum
     form1Curriculum1: "",
     form1Curriculum1Doc: {
       purpose: "",

@@ -186,7 +186,7 @@ export const stepSchemas = [
         })
       ),
     form3InfrastructureAuxilliary: Yup.array()
-      .length(9, "You must add exactly 10 items in Auxilliary form.")
+      .length(9, "You must add exactly 9 items in Auxilliary form.")
       .of(
         Yup.object().shape({
           number: Yup.string().required("Required"),
