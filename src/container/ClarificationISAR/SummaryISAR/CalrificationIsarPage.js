@@ -23,7 +23,7 @@ function CalrificationIsarPage() {
   const router = useRouter();
   const { section, field } = router.query;
 
-  const [globalStatus, setGlobalStatus] = useState(false);
+  const [globalStatus, setGlobalStatus] = useState(true);
 
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -52,9 +52,8 @@ function CalrificationIsarPage() {
     try {
       const res = await getIsarHeiStatus(InstId);
 
-      if (res?.data?.status == "r2-marking-pending") {
-        setGlobalStatus(true);
-        console.log(true);
+      if (res?.data?.status == "hei-clarification-inprogress") {
+        setGlobalStatus(false);
       }
     } catch (error) {
       console.error(error);
