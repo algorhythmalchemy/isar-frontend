@@ -69,7 +69,7 @@ const FinancialResourcesLEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
-    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);
@@ -141,22 +141,18 @@ const FinancialResourcesLEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                4.1 Ratio of Capital Income Vs Capital Expenditure
               </Typography>
-              <HelpTooltip
-                title={t(
-                  "Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh"
-                )}
-              />
+              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
 
             <Grid container direction="column" spacing={2}>
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
-                  )}
+                  The revenue income from multiple sources like fees, R&D
+                  grants, salary grants, alumni contribution, consultancy,
+                  endowments, donation, scholarships, etc. (INR in lakhs)
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -178,24 +174,20 @@ const FinancialResourcesLEAFC = ({ setCountValue }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total revenue income from multiple sources like fees, R&D grants, salary grants,alumni contribution, consultancy, endowments, donation, scholarships, etc",
+                    "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc.",
                   ]}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -268,9 +260,11 @@ const FinancialResourcesLEAFC = ({ setCountValue }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
-                  )}
+                  The revenue expenditure on various heads like salaries,
+                  maintenance, administration, scholarships and assistance,
+                  electricity, transport, career guidance and skilling, employee
+                  benefits, extracurricular and co curricular activities, etc.
+                  (INR in lakhs)
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -292,24 +286,20 @@ const FinancialResourcesLEAFC = ({ setCountValue }) => {
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities,",
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. ",
                   ]}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

@@ -104,7 +104,7 @@ const ExtendedProfileLEAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.AFFILIATE)
+    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -140,7 +140,7 @@ const ExtendedProfileLEAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -223,7 +223,7 @@ const ExtendedProfileLEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_LE_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [

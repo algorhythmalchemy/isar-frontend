@@ -98,7 +98,7 @@ const ExecutiveSummaryLEAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.AFFILIATE)
+    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -135,7 +135,7 @@ const ExecutiveSummaryLEAFC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -161,7 +161,7 @@ const ExecutiveSummaryLEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_LE_COLLEGE_PROFILE_OF_COLLEGE);
   };
 
   const noteItems = [

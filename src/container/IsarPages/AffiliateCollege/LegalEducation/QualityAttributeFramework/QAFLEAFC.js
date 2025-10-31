@@ -30,6 +30,7 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
+import { stepSchemas } from "./ValidationsLEAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -37,29 +38,31 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
-import { stepSchemas } from "./ValidationsLEAFC";
+import intialValueLEAFC from "./intialValueLEAFC";
 
 // Section A Forms
-const CurriculumAFC = lazy(() => import("./CurriculumLEAFC"));
-const FacultyResourcesAFC = lazy(() => import("./FacultyResourcesLEAFC"));
-const InfrastructureAFC = lazy(() => import("./InfrastructureLEAFC"));
-const FinancialResourcesAFC = lazy(() => import("./FinancialResourcesLEAFC"));
+const CurriculumLEAFC = lazy(() => import("./CurriculumLEAFC"));
+const FacultyResourcesLEAFC = lazy(() => import("./FacultyResourcesLEAFC"));
+const InfrastructureLEAFC = lazy(() => import("./InfrastructureLEAFC"));
+const FinancialResourcesLEAFC = lazy(() => import("./FinancialResourcesLEAFC"));
 // Section B Forms
-const LearningAndTeachingAFC = lazy(() => import("./LearningAndTeachingLEAFC"));
-const ExtendedCurricularAFC = lazy(() => import("./ExtendedCurricularLEAFC"));
-const GovernanceAndAdministrationAFC = lazy(() =>
+const LearningAndTeachingLEAFC = lazy(() =>
+  import("./LearningAndTeachingLEAFC")
+);
+const ExtendedCurricularLEAFC = lazy(() => import("./ExtendedCurricularLEAFC"));
+const GovernanceAndAdministrationLEAFC = lazy(() =>
   import("./GovernanceAndAdministrationLEAFC")
 );
 // Section C Forms
-const StudentOutcomesAFC = lazy(() => import("./StudentOutcomesLEAFC"));
-const ResearchAndInnovationAFC = lazy(() =>
+const StudentOutcomesLEAFC = lazy(() => import("./StudentOutcomesLEAFC"));
+const ResearchAndInnovationLEAFC = lazy(() =>
   import("./ResearchAndInnovationLEAFC")
 );
-const SustainabilityOutcomesAFC = lazy(() =>
+const SustainabilityOutcomesLEAFC = lazy(() =>
   import("./SustainabilityOutcomesLEAFC")
 );
 // Section D Form
-const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactLEAFC"));
+const UniquenessImpactLEAFC = lazy(() => import("./UniquenessImpactLEAFC"));
 
 const QAFLEAFC = () => {
   const { t } = useTranslation();
@@ -69,7 +72,7 @@ const QAFLEAFC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+  const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -89,108 +92,108 @@ const QAFLEAFC = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 3,
-          form: CurriculumAFC,
+          form: CurriculumLEAFC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
-          form: FacultyResourcesAFC,
+          form: FacultyResourcesLEAFC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 4,
-          form: InfrastructureAFC,
+          form: InfrastructureLEAFC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
-          form: FinancialResourcesAFC,
+          form: FinancialResourcesLEAFC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
         },
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 4,
-          form: LearningAndTeachingAFC,
+          form: LearningAndTeachingLEAFC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
         },
         {
-          key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          key: "Extended",
+          title: "6. Extended Curricular Engagements",
           questions: 6,
-          form: ExtendedCurricularAFC,
+          form: ExtendedCurricularLEAFC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
         },
         {
-          key: "governance",
-          title: t("7. Governance & Administration"),
+          key: "Governance",
+          title: "7. Governance & Administration",
           questions: 7,
-          form: GovernanceAndAdministrationAFC,
+          form: GovernanceAndAdministrationLEAFC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
         },
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 5,
-          form: StudentOutcomesAFC,
+          form: StudentOutcomesLEAFC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 2,
-          form: ResearchAndInnovationAFC,
+          form: ResearchAndInnovationLEAFC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
         },
         {
-          key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          key: "Sustainability",
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
-          form: SustainabilityOutcomesAFC,
+          form: SustainabilityOutcomesLEAFC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
         },
       ],
     },
     {
-      header: t("D. Extended Attribute"),
+      header: "D. Extended Attribute",
       sections: [
         {
           key: "uniqueness",
-          title: t("11. Uniqueness‑Impact/Situatedness"),
+          title: "11. Uniqueness-Impact/Situatedness",
           questions: 1,
-          form: UniquenessImpactAFC,
+          form: UniquenessImpactLEAFC,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
         },
@@ -220,7 +223,7 @@ const QAFLEAFC = () => {
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -252,7 +255,7 @@ const QAFLEAFC = () => {
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setFacultyFormCount(3);
@@ -284,7 +287,7 @@ const QAFLEAFC = () => {
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setInfrastructureFormCount(4);
@@ -316,7 +319,7 @@ const QAFLEAFC = () => {
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setFinancialFormCount(1);
@@ -348,7 +351,7 @@ const QAFLEAFC = () => {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setLearningTeachingFormCount(4);
@@ -380,7 +383,7 @@ const QAFLEAFC = () => {
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setExtendedFormCount(6);
@@ -395,9 +398,9 @@ const QAFLEAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", error);
+      console.error("Error submitting form:", err);
       notify({
-        message: error?.message || "Something went wrong",
+        message: err?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -412,7 +415,7 @@ const QAFLEAFC = () => {
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setGovernanceFormCount(7);
@@ -444,7 +447,7 @@ const QAFLEAFC = () => {
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setStudentOutcomesFormCount(5);
@@ -459,9 +462,9 @@ const QAFLEAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", error);
+      console.error("Error submitting form:", err);
       notify({
-        message: error?.message || "Something went wrong",
+        message: err?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -476,7 +479,7 @@ const QAFLEAFC = () => {
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setResearchInnovationFormCount(2);
@@ -508,7 +511,7 @@ const QAFLEAFC = () => {
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setSustainabilityFormCount(4);
@@ -540,7 +543,7 @@ const QAFLEAFC = () => {
       const res = await submitUniquenessImpact(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.LE_COLLEGE
       );
       if (res) {
         setUniquenessFormCount(1);
@@ -553,7 +556,7 @@ const QAFLEAFC = () => {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_STUDENT_DETAILS);
+        router.push(routes?.ISAR_LE_COLLEGE_STUDENT_DETAILS);
       }
     } catch (error) {
       console.error("Error submitting form:", err);
@@ -666,7 +669,6 @@ const QAFLEAFC = () => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
-          expenditureYearWise: stepValues?.form3Infrastructure4,
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -788,10 +790,9 @@ const QAFLEAFC = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            interCollegiate: stepValues?.form6Field8[0],
-            state: stepValues?.form6Field8[1],
-            regional: stepValues?.form6Field8[2],
-            national: stepValues?.form6Field8[3],
+            state: stepValues?.form6Field8[0],
+            regional: stepValues?.form6Field8[1],
+            national: stepValues?.form6Field8[2],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -815,11 +816,12 @@ const QAFLEAFC = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments:
-              stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
-            isAdopted: stepValues?.form6Field12,
+            supportingDocuments: stepValues?.form6Field12?.map(
+              (item) => item?.documents
+            ),
+            adopted:
+              stepValues?.form6Field12?.map((item) => item?.optionId).length >
+              0,
           },
         },
       };
@@ -978,7 +980,7 @@ const QAFLEAFC = () => {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedProgressionIds: stepValues?.form10Field12?.map(
+          selectedMeasureIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
@@ -1046,7 +1048,7 @@ const QAFLEAFC = () => {
       </Typography>
       <Formik
         initialValues={{
-          ...valuesA,
+          ...intialValueLEAFC,
         }}
         validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
@@ -1147,8 +1149,7 @@ const QAFLEAFC = () => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                Answered: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>

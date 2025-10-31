@@ -19,14 +19,14 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import {
-  initalValuesEPRRLAFC,
+  initalValuesEPAFC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPRRLAFC,
+  validationSchemaEPAFC,
 } from "./dataAFC";
 import {
   getExtendedProfile,
@@ -38,7 +38,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
-const ExtendedProfileRRLAFC = () => {
+const ExtendedProfileAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -46,8 +46,8 @@ const ExtendedProfileRRLAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPRRLAFC,
-    validationSchema: validationSchemaEPRRLAFC,
+    initialValues: initalValuesEPAFC,
+    validationSchema: validationSchemaEPAFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -213,7 +213,7 @@ const ExtendedProfileRRLAFC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPRRLAFC);
+          formik.setValues(initalValuesEPAFC);
         }
       })
       .catch((err) => {
@@ -465,4 +465,4 @@ const ExtendedProfileRRLAFC = () => {
   );
 };
 
-export default ExtendedProfileRRLAFC;
+export default ExtendedProfileAFC;

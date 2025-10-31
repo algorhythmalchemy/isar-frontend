@@ -1,9 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
@@ -81,6 +79,27 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
   const [form11SPartC5, errorForm11SPartC5] = useField("form11SPartC5");
   const [form11SPartCSD, errorForm11SPartCSD] = useField("form11SPartCSD");
 
+  const [currentPageInstitutional, setCurrentPageInstitutional] = useState(1); // 1 = A, 2 = B, 3 = C
+  const [currentPageSituatedness, setCurrentPageSituatedness] = useState(1); // 1 = A, 2 = B, 3 = C
+
+  const handleNextInstitutional = () => {
+    if (currentPageInstitutional < 3)
+      setCurrentPageInstitutional(currentPageInstitutional + 1);
+  };
+  const handlePrevInstitutional = () => {
+    if (currentPageInstitutional > 1)
+      setCurrentPageInstitutional(currentPageInstitutional - 1);
+  };
+
+  const handleNextSituatedness = () => {
+    if (currentPageSituatedness < 3)
+      setCurrentPageSituatedness(currentPageSituatedness + 1);
+  };
+  const handlePrevSituatedness = () => {
+    if (currentPageSituatedness > 1)
+      setCurrentPageSituatedness(currentPageSituatedness - 1);
+  };
+
   const handleTextFieldChange = (e, formName) => {
     setFieldValue(formName?.name, e.target.value);
   };
@@ -94,7 +113,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);
@@ -135,6 +154,8 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
             setFieldValue("form11IUPartC4", C?.commentOrConcerns || "");
             setFieldValue("form11IUPartC5", C?.details || "");
             setFieldValue("form11IUPartCSD", C?.supportingDocuments || []);
+
+            setCurrentPageInstitutional(1);
           }
 
           if (res?.reportAttributeType === "situatedness") {
@@ -169,6 +190,8 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
             setFieldValue("form11SPartC4", C?.commentOrConcerns || "");
             setFieldValue("form11SPartC5", C?.details || "");
             setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
+
+            setCurrentPageSituatedness(1);
           }
         } else {
           console.error("Error fetching uniqueness impact");
@@ -184,8 +207,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: A")} */}
-          {`${t("Part")} ${t("A")}`}
+          {t("Part: A")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -357,8 +379,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: B")} */}
-          {`${t("Part")} ${t("B")}`}
+          {t("Part: B")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -521,8 +542,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: C")} */}
-          {`${t("Part")} ${t("C")}`}
+          {t("Part: C")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -648,8 +668,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: A")} */}
-          {`${t("Part")} ${t("A")}`}
+          {t("Part: A")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -736,8 +755,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: B")} */}
-          {`${t("Part")} ${t("B")}`}
+          {t("Part: B")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -880,8 +898,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: C")} */}
-          {`${t("Part")} ${t("C")}`}
+          {t("Part: C")}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -1017,6 +1034,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
           }
           onClick={() => {
             setFieldValue("form11AttributeType", "institutional");
+            setCurrentPageSituatedness(1);
           }}
           sx={{
             borderRadius: "12px 0 0 12px",
@@ -1044,6 +1062,7 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
           }
           onClick={() => {
             setFieldValue("form11AttributeType", "situatedness");
+            setCurrentPageInstitutional(1);
           }}
           sx={{
             borderRadius: "0 12px 12px 0",
@@ -1064,62 +1083,58 @@ const UniquenessImpactLEAFC = ({ setCountValue }) => {
 
       {/* Form Pages - institutional */}
       {form11AttributeType?.value === "institutional" && (
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12 }}>
-            <Card
+        <Box>
+          {currentPageInstitutional === 1 && renderInstitutionalPartA()}
+          {currentPageInstitutional === 2 && renderInstitutionalPartB()}
+          {currentPageInstitutional === 3 && renderInstitutionalPartC()}
+          <Box display="flex" justifyContent="space-between" mt={3}>
+            <Button
               variant="outlined"
-              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+              disabled={currentPageInstitutional === 1}
+              onClick={handlePrevInstitutional}
             >
-              <CardContent>{renderInstitutionalPartA()}</CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12 }}>
-            <Card
-              variant="outlined"
-              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+              {t("Previous")}
+            </Button>
+            <Typography fontWeight="bold">
+              {t("Page")} {currentPageInstitutional} {t("of")} 3
+            </Typography>
+            <Button
+              variant="contained"
+              onClick={handleNextInstitutional}
+              disabled={currentPageInstitutional === 3}
             >
-              <CardContent>{renderInstitutionalPartB()}</CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12 }}>
-            <Card
-              variant="outlined"
-              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-            >
-              <CardContent>{renderInstitutionalPartC()}</CardContent>
-            </Card>
-          </Grid>
-        </Grid>
+              {t("Next")}
+            </Button>
+          </Box>
+        </Box>
       )}
 
       {/* Form Pages - situatedness */}
       {form11AttributeType?.value === "situatedness" && (
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12 }}>
-            <Card
+        <Box>
+          {currentPageSituatedness === 1 && renderSituatednessPartA()}
+          {currentPageSituatedness === 2 && renderSituatednessPartB()}
+          {currentPageSituatedness === 3 && renderSituatednessPartC()}
+          <Box display="flex" justifyContent="space-between" mt={3}>
+            <Button
               variant="outlined"
-              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+              disabled={currentPageSituatedness === 1}
+              onClick={handlePrevSituatedness}
             >
-              <CardContent>{renderSituatednessPartA()}</CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12 }}>
-            <Card
-              variant="outlined"
-              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+              {t("Previous")}
+            </Button>
+            <Typography fontWeight="bold">
+              {t("Page")} {currentPageSituatedness} {t("of")} 3
+            </Typography>
+            <Button
+              variant="contained"
+              onClick={handleNextSituatedness}
+              disabled={currentPageSituatedness === 3}
             >
-              <CardContent>{renderSituatednessPartB()}</CardContent>
-            </Card>
-          </Grid>
-          <Grid size={{ xs: 12 }}>
-            <Card
-              variant="outlined"
-              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-            >
-              <CardContent>{renderSituatednessPartC()}</CardContent>
-            </Card>
-          </Grid>
-        </Grid>
+              {t("Next")}
+            </Button>
+          </Box>
+        </Box>
       )}
     </Box>
   );

@@ -33,7 +33,7 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
-  { id: 2, label: "Teaching Laboratories" },
+  { id: 2, label: "Moot Court" },
   { id: 3, label: "Hostel" },
   { id: 4, label: "Canteen" },
   { id: 5, label: "Sports 	facilities" },
@@ -130,7 +130,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
-    getInfrastructure(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getInfrastructure(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -236,17 +236,14 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
-              </Typography>
+              <Typography variant="h6">3.1 Physical Infrastructure</Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              The physical infrastructure facilities available in the
+              institution include:
             </Typography>
 
-            {/* <Box
+            <Box
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
@@ -265,7 +262,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Essential");
                   }}
                 >
-                  {t("Essential")}
+                  Essential
                 </Button>
                 {getIn(touched, "form3Infrastructure1") &&
                   typeof getIn(errors, "form3Infrastructure1") === "string" && (
@@ -286,7 +283,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Auxilliary");
                   }}
                 >
-                  {t("Auxilliary")}
+                  Auxilliary
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
@@ -296,9 +293,9 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     </Typography>
                   )}
               </Box>
-            </Box> */}
+            </Box>
 
-            {/* {values?.form3InfrastructureType === "Essential" ? (
+            {values?.form3InfrastructureType === "Essential" ? (
               <FacilitiesTable
                 name={form3Infrastructure1.name}
                 value={form3Infrastructure1.value}
@@ -310,23 +307,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                 value={form3InfrastructureAuxilliary2.value}
                 FACILITIES={table2}
               />
-            )} */}
-            <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
-              {t("Essential Facilities")}
-            </Typography>
-            <FacilitiesTable
-              name={form3Infrastructure1.name}
-              value={form3Infrastructure1.value}
-              FACILITIES={table1}
-            />
-            <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
-              {t("Auxiliary Facilities")}
-            </Typography>
-            <FacilitiesTable2
-              name={form3InfrastructureAuxilliary2.name}
-              value={form3InfrastructureAuxilliary2.value}
-              FACILITIES={table2}
-            />
+            )}
           </CardContent>
         </Card>
       </Grid>
@@ -336,30 +317,21 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Expenditure on purchase of Newspapers and Magazines to be excluded"
-                )}
-              />
+              <Typography variant="h6">3.2 Learning Resources</Typography>
+              <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
+              Percentage of expenditure on purchase/subscription of books,
+              e-books and digital resources during last three years (INR in
+              lakhs)
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
               value={form3Infrastructure3Auto.value}
             />
 
-            <Typography sx={{ mt: 2 }}>
-              3.2.1{" "}
-              {t(
-                "Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
+            {/* <Typography sx={{ mt: 2 }}>
+              3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
 
             <FormControl>
@@ -368,18 +340,17 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl>
+            </FormControl> */}
 
             <Typography>
-              {t(
-                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
+              3.2.2 Total Revenue Expenditure excluding salary year-wise during
+              the last three years (INR in Lakhs)
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)",
                 "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
@@ -390,7 +361,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -486,33 +457,23 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.3 Divyangjan-friendly Facilities")}
+                3.3 Divyangjan-friendly Facilities
               </Typography>
             </Box>
             <Typography variant="h6">
-              {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
-              )}
+              The institution has Divyangjan-friendly, barrierfree environment
+              facilities like:
             </Typography>
 
             <MultiSelectCheckboxField
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible "
-                ),
-                t(" website, screen-reading software, mechanized equipment"),
-                // t(
-                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                // ),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms.",
+                "Signage including tactile path, lights, display boards and sign posts.",
+                "Assistive technology and facilities for Divyangjan-accessible.",
+                "website, screen-reading software, mechanized equipment.",
               ]}
             />
           </CardContent>
@@ -524,22 +485,19 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">3.4 IT Infrastructure</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
-            <Typography gutterBottom sx={{ mt: 1 }}>
-              {t(
-                "The IT infrastructure facilities available in the institution viz:"
-              )}
+            <Typography sx={{ mt: 1 }}>
+              The IT infrastructure facilities available in the institution viz:
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  {t(
-                    "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  3.4.1 Total available bandwidth of internet connection in the
+                  Institution (in MBPS) for the latest completed academic year
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -551,9 +509,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
               </Grid>
               {/* <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  {t(
-                    "3.4.2.1 Number of desktops/laptops available for student usage"
-                  )}
+                  3.4.2.1 Number of desktops/laptops available for student usage
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -564,22 +520,21 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
               </Grid> */}
               <Grid>
                 <Typography>
-                  {t(
-                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  3.4.2.1 Number of desktops/laptops available for student’s
+                  usage
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   <HelpTooltip
                     title={
                       <ul>

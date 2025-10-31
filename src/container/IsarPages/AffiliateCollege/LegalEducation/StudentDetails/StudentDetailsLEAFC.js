@@ -129,7 +129,7 @@ const StudentDetailsLEAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitStudentDetails(payload, InstId, API_VARIANT_TYPE?.AFFILIATE)
+    submitStudentDetails(payload, InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -285,7 +285,7 @@ const StudentDetailsLEAFC = () => {
   }, [InstId]);
 
   const fetchStudentDetails = () => {
-    getStudentDetails(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getStudentDetails(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           const {
@@ -377,7 +377,7 @@ const StudentDetailsLEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_QAF);
+    router.push(routes?.ISAR_LE_COLLEGE_QAF);
   };
 
   const noteItems = [
