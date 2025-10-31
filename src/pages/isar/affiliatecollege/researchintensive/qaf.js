@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+import QAFRIAFC from "@/container/IsarPages/AffiliateCollege/ResearchIntensiveAFC/QualityAttributeFramework/QAFRIAFC";
 
 export default function QAFResearchIntensiveAffiliateCollege() {
   return (
@@ -22,7 +23,7 @@ export default function QAFResearchIntensiveAffiliateCollege() {
           content="QAF | Research Intensive Affiliate College | NAAC"
         />
       </Head>
-      <p>QAF | Research Intensive Affiliate College | NAAC</p>
+      <QAFRIAFC />
     </Box>
   );
 }
