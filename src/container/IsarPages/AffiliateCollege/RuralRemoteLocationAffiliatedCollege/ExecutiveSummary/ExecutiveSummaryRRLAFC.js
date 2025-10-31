@@ -98,7 +98,7 @@ const ExecutiveSummaryRRLAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.AFFILIATE)
+    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -109,7 +109,7 @@ const ExecutiveSummaryRRLAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_RAR_COLLEGE_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -135,7 +135,7 @@ const ExecutiveSummaryRRLAFC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({

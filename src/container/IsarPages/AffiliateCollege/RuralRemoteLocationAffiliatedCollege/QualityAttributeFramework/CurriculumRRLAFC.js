@@ -369,7 +369,7 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                 options={[
                   t("Students"),
                   t("Teachers"),
-                  t("Employers / Industry"),
+                  t("Employers / Local Industry"),
                   t("Alumni"),
                 ]}
               />

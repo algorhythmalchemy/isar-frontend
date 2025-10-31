@@ -38,6 +38,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
+import { intialValuesRRL } from "./intialValuesRRLAFC";
 
 // Section A Forms
 const CurriculumAFC = lazy(() => import("./CurriculumRRLAFC"));
@@ -71,7 +72,7 @@ const QAFRRLAFC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+  const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -1048,7 +1049,7 @@ const QAFRRLAFC = () => {
       </Typography>
       <Formik
         initialValues={{
-          ...valuesA,
+          ...intialValuesRRL,
         }}
         validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}

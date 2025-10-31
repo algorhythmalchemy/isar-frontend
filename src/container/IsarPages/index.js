@@ -82,6 +82,11 @@ function IsarPages() {
             res?.instituteDiscipline?.toLowerCase() === "teaching intensive"
           ) {
             router.push(`${routes?.ISAR_TEI_COLLEGE_EXECUTIVE_SUMMARY}`);
+          } else if (
+            res?.instituteDiscipline?.toLowerCase() ===
+            "rural and remote location"
+          ) {
+            router.push(`${routes?.ISAR_RAR_COLLEGE_EXECUTIVE_SUMMARY}`);
           }
         } else if (
           res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AUTONOMOUS ||

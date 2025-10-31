@@ -19,15 +19,15 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import {
-  initalValuesEPAFC,
+  initalValuesEPRRLAFC,
   section1,
   section1SD,
   section2,
   section2SD,
   section3,
   section3SD,
-  validationSchemaEPAFC,
-} from "./dataAFC";
+  validationSchemaEPRRLAFC,
+} from "./dataRRLAFC";
 import {
   getExtendedProfile,
   submitExtendedProfile,
@@ -38,7 +38,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
-const ExtendedProfileAFC = () => {
+const ExtendedProfileRRLAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
@@ -46,8 +46,8 @@ const ExtendedProfileAFC = () => {
   const InstId = userInfo?.instituteId;
 
   const formik = useFormik({
-    initialValues: initalValuesEPAFC,
-    validationSchema: validationSchemaEPAFC,
+    initialValues: initalValuesEPRRLAFC,
+    validationSchema: validationSchemaEPRRLAFC,
     onSubmit: (values) => {
       const payload = {
         lastThreeYearStudentsCountYear1: Number(
@@ -104,7 +104,7 @@ const ExtendedProfileAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.AFFILIATE)
+    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -115,7 +115,7 @@ const ExtendedProfileAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_RAR_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -140,7 +140,7 @@ const ExtendedProfileAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -213,7 +213,7 @@ const ExtendedProfileAFC = () => {
               ],
           });
         } else {
-          formik.setValues(initalValuesEPAFC);
+          formik.setValues(initalValuesEPRRLAFC);
         }
       })
       .catch((err) => {
@@ -223,7 +223,7 @@ const ExtendedProfileAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_RAR_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [
@@ -465,4 +465,4 @@ const ExtendedProfileAFC = () => {
   );
 };
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileRRLAFC;

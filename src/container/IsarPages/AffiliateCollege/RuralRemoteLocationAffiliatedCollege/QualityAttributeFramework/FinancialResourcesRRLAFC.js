@@ -40,6 +40,10 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
   const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
   const [form4Financial6Doc, errorForm4Financial6Doc] =
     useField("form4Financial6Doc");
+  const [form4Financial7, errorForm4Financial7] = useField("form4Financial7");
+
+  const [form4Financial7Doc, errorForm4Financial7Doc] =
+    useField("form4Financial7Doc");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -172,7 +176,6 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   )}
                 </FormControl> */}
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form4Financial2.name}
@@ -182,7 +185,6 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -264,12 +266,11 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-
-              {/* 4.1.2 Expenditure */}
+              {/* 4.1.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
+                    "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
                   )}
                 </Typography>
                 {/* <FormControl
@@ -286,7 +287,6 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   )}
                 </FormControl> */}
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form4Financial5.name}
@@ -296,7 +296,6 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -368,6 +367,125 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial6Doc", "4.1.2")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+              {/* 4.1.2 Expenditure */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    " 4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income"
+                  )}
+                </Typography>
+
+                <Typography gutterBottom>
+                  {t(
+                    "4.1.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                  )}
+                </Typography>
+
+                {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
+                >
+                  <InputTextField
+                    name={form4Financial13.name}
+                    value={form4Financial13.value}
+                    label=""
+                  />
+                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
+                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial7.name}
+                  value={form4Financial7.value}
+                  option={[
+                    "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          t(
+                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
+                          ),
+                          t(
+                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
+                          ),
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form4Financial6Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form4Financial7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form4Financial7Doc[${idx}].previewUrl`}
+                      namePurpose={`form4Financial7Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form4Financial7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(saveStep({ form4Financial7Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form4Financial7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(saveStep({ form4Financial7Doc: updated }));
+                      }}
+                    />
+
+                    {form4Financial7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form4Financial7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form4Financial7Doc.value.length - 1 &&
+                      form4Financial7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form4Financial7Doc", "4.1.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+import ExtendedProfileRRLAFC from "@/container/IsarPages/AffiliateCollege/RuralRemoteLocationAffiliatedCollege/ExtendedProfile/ExtendedProfileAFC";
 
 export default function ExtendedProfileRuralAndRemoteAffiliateCollege() {
   return (
@@ -24,7 +25,7 @@ export default function ExtendedProfileRuralAndRemoteAffiliateCollege() {
           content="Extended Profile | Rural And Remote Affiliate College | NAAC"
         />
       </Head>
-      <p>Extended Profile | Rural And Remote Affiliate College | NAAC</p>
+      <ExtendedProfileRRLAFC />
     </Box>
   );
 }
