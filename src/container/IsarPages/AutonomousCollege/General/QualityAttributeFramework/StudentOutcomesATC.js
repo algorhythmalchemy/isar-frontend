@@ -399,7 +399,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"1.8"}
+                    QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student2Doc[${idx}].purpose`}
@@ -496,7 +496,7 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.3"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student3Doc[${idx}].purpose`}

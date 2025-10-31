@@ -46,6 +46,17 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
     },
   ];
 
+  const ITEMS = [
+    { id: "a", label: "Student exchange" },
+    { id: "b", label: "Faculty exchange" },
+    { id: "c", label: "Networking and sharing of Resources" },
+    { id: "d", label: "Mentorship programmes" },
+    { id: "e", label: "Research Collaboration" },
+    { id: "f", label: "Industry/Community collaboration" },
+    { id: "i", label: "Community & Services collaboration programs with NGO " },
+    { id: "j", label: "Collaborative programs for community service " },
+  ];
+
   const { values, setFieldValue } = useFormikContext();
 
   const [form7Field1, errorForm7Field1] = useField("form7Field1");
@@ -532,6 +543,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 <CollaborationTable
                   name="form7Field11"
                   options={collaborationOptions}
+                  ITEMS={ITEMS}
                 />
               </Grid>
             </Grid>

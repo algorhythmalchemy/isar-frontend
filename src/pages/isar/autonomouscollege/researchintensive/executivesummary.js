@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExecutiveSummaryRSATC from "@/container/IsarPages/AutonomousCollege/ResearchIntensive/ExecutiveSummary/ExecutiveSummaryRSATC";
+
 export default function ExecutiveSummaryRuralAndRemoteAutonomousCollege() {
   return (
     <Box>
@@ -24,7 +26,7 @@ export default function ExecutiveSummaryRuralAndRemoteAutonomousCollege() {
           content="Executive Summary | Research Intensive Autonomous College | NAAC"
         />
       </Head>
-      <p>Executive Summary | Research Intensive Autonomous College | NAAC</p>
+      <ExecutiveSummaryRSATC />
     </Box>
   );
 }
