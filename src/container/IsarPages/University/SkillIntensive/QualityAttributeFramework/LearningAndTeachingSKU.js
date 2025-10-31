@@ -659,7 +659,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form5Learning7Doc: updated })
+                          saveSKUniversityStep({ form5Learning7Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -667,7 +667,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form5Learning7Doc: updated })
+                          saveSKUniversityStep({ form5Learning7Doc: updated })
                         );
                       }}
                     />

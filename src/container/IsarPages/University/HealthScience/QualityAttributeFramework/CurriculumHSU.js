@@ -528,13 +528,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                         const updated = form1Curriculum6Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveStep({ form1Curriculum6Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form1Curriculum6Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum6Doc.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveStep({ form1Curriculum6Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form1Curriculum6Doc: updated }));
                       }}
                     />
                     {form1Curriculum6Doc.value.length > 1 && (

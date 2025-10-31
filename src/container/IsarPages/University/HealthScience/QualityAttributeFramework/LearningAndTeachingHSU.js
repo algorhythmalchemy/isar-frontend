@@ -613,7 +613,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}
                       nameFile={`form5Learning7Doc[${idx}].fileId`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -621,13 +621,13 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form5Learning7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form5Learning7Doc: updated }));
                       }}
                     />
 

@@ -278,13 +278,13 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
+                      dispatch(saveHSUniversityStep({ form8Student1Doc: updated }));
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
+                      dispatch(saveHSUniversityStep({ form8Student1Doc: updated }));
                     }}
                   />
                 </Box>
@@ -384,7 +384,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"1.8"}
+                    QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student2Doc[${idx}].purpose`}
@@ -397,13 +397,13 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
+                      dispatch(saveHSUniversityStep({ form8Student2Doc: updated }));
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
+                      dispatch(saveHSUniversityStep({ form8Student2Doc: updated }));
                     }}
                   />
                 </Box>
@@ -476,7 +476,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.3"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student3Doc[${idx}].purpose`}
@@ -489,13 +489,13 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
+                          dispatch(saveHSUniversityStep({ form8Student3Doc: updated }));
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
+                          dispatch(saveHSUniversityStep({ form8Student3Doc: updated }));
                         }}
                       />
                     </Box>
@@ -551,7 +551,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.4"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student4Doc[${idx}].purpose`}
@@ -564,13 +564,13 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
+                          dispatch(saveHSUniversityStep({ form8Student4Doc: updated }));
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
+                          dispatch(saveHSUniversityStep({ form8Student4Doc: updated }));
                         }}
                       />
                     </Box>

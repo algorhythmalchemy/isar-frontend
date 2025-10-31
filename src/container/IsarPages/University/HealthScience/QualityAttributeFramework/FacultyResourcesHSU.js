@@ -318,13 +318,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty4Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty4Doc: updated }));
                       }}
                     />
                     {form2Faculty4Doc.value.length > 1 && (
@@ -445,13 +445,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         const updated = form2Faculty8Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty8Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty8Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty8Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty8Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty8Doc: updated }));
                       }}
                     />
                     {form2Faculty8Doc.value.length > 1 && (
@@ -588,13 +588,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         const updated = form2Faculty11Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty11Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty11Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty11Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty11Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty11Doc: updated }));
                       }}
                     />
                     {form2Faculty11Doc.value.length > 1 && (
@@ -678,13 +678,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty13Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form2Faculty13Doc: updated }));
                       }}
                     />
                     {form2Faculty13Doc.value.length > 1 && (

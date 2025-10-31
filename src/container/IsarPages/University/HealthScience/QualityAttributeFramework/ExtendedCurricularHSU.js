@@ -392,13 +392,13 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form6Field6Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form6Field6Doc: updated }));
                       }}
                     />
                     {form6Field6Doc.value.length > 1 && (
@@ -513,7 +513,7 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Choose a file"
@@ -521,13 +521,13 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form6Field9Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form6Field9Doc: updated }));
                       }}
                     />
                     {form6Field9Doc.value.length > 1 && (

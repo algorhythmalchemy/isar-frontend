@@ -328,7 +328,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form10Field10Doc: updated })
+                          saveSKUniversityStep({ form10Field10Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -336,7 +336,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form10Field10Doc: updated })
+                          saveSKUniversityStep({ form10Field10Doc: updated })
                         );
                       }}
                     />

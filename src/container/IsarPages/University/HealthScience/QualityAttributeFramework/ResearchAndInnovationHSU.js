@@ -310,7 +310,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -318,13 +318,13 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form9External1Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External1Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form9External1Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External1Doc: updated }));
                       }}
                     />
 
@@ -455,7 +455,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -463,13 +463,13 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form9External2Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External2Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form9External2Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External2Doc: updated }));
                       }}
                     />
 
@@ -640,7 +640,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
                       namePurpose={`form9External5Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -648,13 +648,13 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form9External5Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External5Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form9External5Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External5Doc: updated }));
                       }}
                     />
 
@@ -767,12 +767,12 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"9.6"}
                         nameFile={`form9External6Doc[${idx}].fileId`}
                         namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
                         namePurpose={`form9External6Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".xlsx,.xls"
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={2}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -780,13 +780,13 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form9External6Doc: updated }));
+                          dispatch(saveHSUniversityStep({ form9External6Doc: updated }));
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form9External6Doc: updated }));
+                          dispatch(saveHSUniversityStep({ form9External6Doc: updated }));
                         }}
                       />
                     </Box>
@@ -946,7 +946,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -954,13 +954,13 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form9External7Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form9External7Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form9External7Doc: updated }));
                       }}
                     />
 

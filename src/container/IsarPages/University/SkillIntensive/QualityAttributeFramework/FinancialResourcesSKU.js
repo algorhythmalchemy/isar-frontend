@@ -269,7 +269,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial12Doc: updated })
+                          saveSKUniversityStep({ form4Financial12Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -277,7 +277,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial12Doc: updated })
+                          saveSKUniversityStep({ form4Financial12Doc: updated })
                         );
                       }}
                     />
@@ -384,7 +384,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial14Doc: updated })
+                          saveSKUniversityStep({ form4Financial14Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -392,7 +392,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial14Doc: updated })
+                          saveSKUniversityStep({ form4Financial14Doc: updated })
                         );
                       }}
                     />
@@ -517,7 +517,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial21Doc: updated })
+                          saveSKUniversityStep({ form4Financial21Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -525,7 +525,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial21Doc: updated })
+                          saveSKUniversityStep({ form4Financial21Doc: updated })
                         );
                       }}
                     />
@@ -632,7 +632,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial22Doc: updated })
+                          saveSKUniversityStep({ form4Financial22Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -640,7 +640,7 @@ const FinancialResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form4Financial22Doc: updated })
+                          saveSKUniversityStep({ form4Financial22Doc: updated })
                         );
                       }}
                     />

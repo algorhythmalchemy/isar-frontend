@@ -315,7 +315,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -324,7 +324,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External1Doc: updated })
+                          saveSKUniversityStep({ form9External1Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -332,7 +332,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External1Doc: updated })
+                          saveSKUniversityStep({ form9External1Doc: updated })
                         );
                       }}
                     />
@@ -464,7 +464,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -473,7 +473,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External2Doc: updated })
+                          saveSKUniversityStep({ form9External2Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -481,7 +481,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External2Doc: updated })
+                          saveSKUniversityStep({ form9External2Doc: updated })
                         );
                       }}
                     />
@@ -678,7 +678,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External4Doc: updated })
+                          saveSKUniversityStep({ form9External4Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -686,7 +686,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External4Doc: updated })
+                          saveSKUniversityStep({ form9External4Doc: updated })
                         );
                       }}
                     />
@@ -824,7 +824,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External5Doc: updated })
+                          saveSKUniversityStep({ form9External5Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -832,7 +832,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External5Doc: updated })
+                          saveSKUniversityStep({ form9External5Doc: updated })
                         );
                       }}
                     />
@@ -969,7 +969,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, fileItem: file } : d
                           );
                           dispatch(
-                            saveHSUniversityStep({ form9External6Doc: updated })
+                            saveSKUniversityStep({ form9External6Doc: updated })
                           );
                         }}
                         onDescriptionChange={(desc) => {
@@ -977,7 +977,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                           );
                           dispatch(
-                            saveHSUniversityStep({ form9External6Doc: updated })
+                            saveSKUniversityStep({ form9External6Doc: updated })
                           );
                         }}
                       />
@@ -1161,7 +1161,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External7Doc: updated })
+                          saveSKUniversityStep({ form9External7Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -1169,7 +1169,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form9External7Doc: updated })
+                          saveSKUniversityStep({ form9External7Doc: updated })
                         );
                       }}
                     />

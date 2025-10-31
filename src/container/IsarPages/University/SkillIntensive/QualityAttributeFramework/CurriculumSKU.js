@@ -585,7 +585,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form1Curriculum4Doc: updated })
+                          saveSKUniversityStep({ form1Curriculum4Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -593,7 +593,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form1Curriculum4Doc: updated })
+                          saveSKUniversityStep({ form1Curriculum4Doc: updated })
                         );
                       }}
                     />
@@ -907,7 +907,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileItem: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form1Curriculum7Doc: updated })
+                          saveSKUniversityStep({ form1Curriculum7Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -915,7 +915,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form1Curriculum7Doc: updated })
+                          saveSKUniversityStep({ form1Curriculum7Doc: updated })
                         );
                       }}
                     />
@@ -1055,7 +1055,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileItem: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form1Curriculum84: updated })
+                          saveSKUniversityStep({ form1Curriculum84: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -1063,7 +1063,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form1Curriculum84: updated })
+                          saveSKUniversityStep({ form1Curriculum84: updated })
                         );
                       }}
                     />

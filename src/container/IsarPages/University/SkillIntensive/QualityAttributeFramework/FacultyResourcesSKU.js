@@ -319,7 +319,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty4Doc: updated })
+                          saveSKUniversityStep({ form2Faculty4Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -327,7 +327,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty4Doc: updated })
+                          saveSKUniversityStep({ form2Faculty4Doc: updated })
                         );
                       }}
                     />
@@ -429,7 +429,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty7Doc: updated })
+                          saveSKUniversityStep({ form2Faculty7Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -437,7 +437,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty7Doc: updated })
+                          saveSKUniversityStep({ form2Faculty7Doc: updated })
                         );
                       }}
                     />
@@ -539,7 +539,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty16Doc: updated })
+                          saveSKUniversityStep({ form2Faculty16Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -547,7 +547,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty16Doc: updated })
+                          saveSKUniversityStep({ form2Faculty16Doc: updated })
                         );
                       }}
                     />
@@ -687,7 +687,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty10Doc: updated })
+                          saveSKUniversityStep({ form2Faculty10Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -695,7 +695,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty10Doc: updated })
+                          saveSKUniversityStep({ form2Faculty10Doc: updated })
                         );
                       }}
                     />
@@ -797,7 +797,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty13Doc: updated })
+                          saveSKUniversityStep({ form2Faculty13Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -805,7 +805,7 @@ const FacultyResourcesSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form2Faculty13Doc: updated })
+                          saveSKUniversityStep({ form2Faculty13Doc: updated })
                         );
                       }}
                     />

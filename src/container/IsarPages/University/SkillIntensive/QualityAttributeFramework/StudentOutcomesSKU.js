@@ -289,7 +289,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                         i === idx ? { ...d, fileItem: file } : d
                       );
                       dispatch(
-                        saveHSUniversityStep({ form8Student1Doc: updated })
+                        saveSKUniversityStep({ form8Student1Doc: updated })
                       );
                     }}
                     onDescriptionChange={(desc) => {
@@ -297,7 +297,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                         i === idx ? { ...d, discription: desc } : d
                       );
                       dispatch(
-                        saveHSUniversityStep({ form8Student1Doc: updated })
+                        saveSKUniversityStep({ form8Student1Doc: updated })
                       );
                     }}
                   />
@@ -411,7 +411,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                         i === idx ? { ...d, fileItem: file } : d
                       );
                       dispatch(
-                        saveHSUniversityStep({ form8Student2Doc: updated })
+                        saveSKUniversityStep({ form8Student2Doc: updated })
                       );
                     }}
                     onDescriptionChange={(desc) => {
@@ -419,7 +419,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                         i === idx ? { ...d, discription: desc } : d
                       );
                       dispatch(
-                        saveHSUniversityStep({ form8Student2Doc: updated })
+                        saveSKUniversityStep({ form8Student2Doc: updated })
                       );
                     }}
                   />
@@ -507,7 +507,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, fileItem: file } : d
                           );
                           dispatch(
-                            saveHSUniversityStep({ form8Student3Doc: updated })
+                            saveSKUniversityStep({ form8Student3Doc: updated })
                           );
                         }}
                         onDescriptionChange={(desc) => {
@@ -515,7 +515,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                           );
                           dispatch(
-                            saveHSUniversityStep({ form8Student3Doc: updated })
+                            saveSKUniversityStep({ form8Student3Doc: updated })
                           );
                         }}
                       />
@@ -585,7 +585,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, fileItem: file } : d
                           );
                           dispatch(
-                            saveHSUniversityStep({ form8Student4Doc: updated })
+                            saveSKUniversityStep({ form8Student4Doc: updated })
                           );
                         }}
                         onDescriptionChange={(desc) => {
@@ -593,7 +593,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                           );
                           dispatch(
-                            saveHSUniversityStep({ form8Student4Doc: updated })
+                            saveSKUniversityStep({ form8Student4Doc: updated })
                           );
                         }}
                       />

@@ -489,7 +489,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveHSUniversityStep({
+                          saveSKUniversityStep({
                             form3Infrastructure2Doc: updated,
                           })
                         );
@@ -500,7 +500,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({
+                          saveSKUniversityStep({
                             form3Infrastructure2Doc: updated,
                           })
                         );
@@ -682,7 +682,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveHSUniversityStep({
+                          saveSKUniversityStep({
                             form3Infrastructure4Doc: updated,
                           })
                         );
@@ -693,7 +693,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({
+                          saveSKUniversityStep({
                             form3Infrastructure4Doc: updated,
                           })
                         );

@@ -306,7 +306,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
@@ -314,13 +314,13 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form10Field10Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form10Field10Doc: updated }));
                       }}
                     />
 

@@ -246,13 +246,13 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial12Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial12Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial12Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial12Doc: updated }));
                       }}
                     />
 
@@ -344,13 +344,13 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial14Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial14Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial14Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial14Doc: updated }));
                       }}
                     />
 
@@ -460,13 +460,13 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial21Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial21Doc: updated }));
                       }}
                     />
 
@@ -558,13 +558,13 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial22Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
+                        dispatch(saveHSUniversityStep({ form4Financial22Doc: updated }));
                       }}
                     />
 

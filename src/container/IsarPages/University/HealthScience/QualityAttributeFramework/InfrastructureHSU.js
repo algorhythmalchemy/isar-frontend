@@ -580,7 +580,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
+                          saveHSUniversityStep({ form3Infrastructure2Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -589,7 +589,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
+                          saveHSUniversityStep({ form3Infrastructure2Doc: updated })
                         );
                       }}
                     />
@@ -843,7 +843,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
+                          saveHSUniversityStep({ form3Infrastructure4Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -852,7 +852,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
+                          saveHSUniversityStep({ form3Infrastructure4Doc: updated })
                         );
                       }}
                     />

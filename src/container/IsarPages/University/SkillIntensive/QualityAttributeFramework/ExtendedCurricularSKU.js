@@ -421,7 +421,7 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form6Field6Doc: updated })
+                          saveSKUniversityStep({ form6Field6Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -429,7 +429,7 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form6Field6Doc: updated })
+                          saveSKUniversityStep({ form6Field6Doc: updated })
                         );
                       }}
                     />
@@ -549,7 +549,7 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form6Field9Doc: updated })
+                          saveSKUniversityStep({ form6Field9Doc: updated })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -557,7 +557,7 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
-                          saveHSUniversityStep({ form6Field9Doc: updated })
+                          saveSKUniversityStep({ form6Field9Doc: updated })
                         );
                       }}
                     />
