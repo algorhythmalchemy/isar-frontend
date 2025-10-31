@@ -99,9 +99,9 @@ const InfrastructureU = ({ setCountValue }) => {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-    "form3InfrastructureType"
-  );
+  // const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+  //   "form3InfrastructureType"
+  // );
 
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"

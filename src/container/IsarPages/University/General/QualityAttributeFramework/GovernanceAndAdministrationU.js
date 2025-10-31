@@ -30,21 +30,6 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const collaborationOptions = [
-    { collaborationId: "collab_student_exchange", label: "Student exchange" },
-    { collaborationId: "collab_faculty_exchange", label: "Faculty exchange" },
-    {
-      collaborationId: "collab_networking",
-      label: "Networking and sharing of resources",
-    },
-    { collaborationId: "collab_mentorship", label: "Mentorship programmes" },
-    { collaborationId: "collab_research", label: "Research Collaboration" },
-    {
-      collaborationId: "collab_industry_community",
-      label: "Industry / Community collaboration",
-    },
-  ];
-
   const { values, setFieldValue } = useFormikContext();
 
   const [form7Field1, errorForm7Field1] = useField("form7Field1");
@@ -628,10 +613,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationTable
-                  name="form7Field11"
-                  options={collaborationOptions}
-                />
+                <CollaborationTable name="form7Field11" />
               </Grid>
             </Grid>
           </CardContent>

@@ -41,7 +41,7 @@ const StudentOutcomesU = ({ setCountValue }) => {
   // Section 8.2
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student21, errorForm8Student21] = useField("form8Student21");
-  const [yearsGradSeats, errorForm8Student23] = useField("form8Student23");
+  const [form8Student23, errorForm8Student23] = useField("form8Student23");
   const [form8Student2Doc, errorForm8Student2Doc] =
     useField("form8Student2Doc");
 
@@ -357,8 +357,8 @@ const StudentOutcomesU = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
-                name={yearsGradSeats.name}
-                value={yearsGradSeats.value}
+                name={form8Student23.name}
+                value={form8Student23.value}
                 option={["Number of students who graduated"]}
                 label="Academic Year"
               />

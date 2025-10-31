@@ -33,11 +33,11 @@ const FinancialResourcesU = ({ setCountValue }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
+  // const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
-  const [form4Financial13, errorForm4Financial13] =
-    useField("form4Financial13");
+  // const [form4Financial13, errorForm4Financial13] =
+  //   useField("form4Financial13");
   const [form4Financial14, errorForm4Financial14] =
     useField("form4Financial14");
   const [form4Financial12Doc, errorForm4Financial12Doc] = useField(
@@ -47,7 +47,7 @@ const FinancialResourcesU = ({ setCountValue }) => {
     "form4Financial14Doc"
   );
 
-  const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
+  // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
   // const [form4Financial23, errorForm4Financial23] =

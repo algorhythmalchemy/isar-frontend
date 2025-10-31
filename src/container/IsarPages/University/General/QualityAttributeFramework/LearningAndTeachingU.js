@@ -37,8 +37,8 @@ const LearningAndTeachingU = ({ setCountValue }) => {
   const { values, setFieldValue } = useFormikContext();
 
   const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
-  const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
-    "OtherStrategyDetails"
+  const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
+    "form5OtherStrategyDetails"
   );
   // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
   //   "OtherStrategyDetails"
