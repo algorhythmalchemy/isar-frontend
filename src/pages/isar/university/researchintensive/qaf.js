@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFRSU from "@/container/IsarPages/University/ResearchIntensive/QualityAttributeFramework/QAFRSU";
+
 export default function QAFResearchIntensiveUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFResearchIntensiveUniversity() {
           content="QAF | Research Intensive University | NAAC"
         />
       </Head>
-      <p>QAF | Research Intensive University | NAAC</p>
+      <QAFRSU />
     </Box>
   );
 }

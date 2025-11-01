@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ISARDashboardRSU from "@/container/IsarPages/University/ResearchIntensive/ISARDashboard/ISARDashboardRSU";
+
 export default function ISARDashboardResearchIntensiveUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ISARDashboardResearchIntensiveUniversity() {
           content="ISAR Dashboard | Research Intensive University | NAAC"
         />
       </Head>
-      <p>ISAR Dashboard | Research Intensive University | NAAC</p>
+      <ISARDashboardRSU />
     </Box>
   );
 }

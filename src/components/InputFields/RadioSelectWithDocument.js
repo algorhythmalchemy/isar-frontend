@@ -1,27 +1,29 @@
 import React, { useRef, useState } from "react";
-import { getIn, useFormikContext } from "formik";
-import {
-  FormControl,
-  FormHelperText,
-  FormControlLabel,
-  Radio,
-  RadioGroup,
-  Box,
-  TextField,
-  InputAdornment,
-  IconButton,
-  Typography,
-  Button,
-} from "@mui/material";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormHelperText from "@mui/material/FormHelperText";
+import IconButton from "@mui/material/IconButton";
+import InputAdornment from "@mui/material/InputAdornment";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import ClearIcon from "@mui/icons-material/Clear";
+
+import { getIn, useFormikContext } from "formik";
+import { useTranslation } from "react-i18next";
+
 import {
   PreviewFilePdf,
   uploadFile,
   uploadExcelFile,
 } from "@/container/IsarPages/ISARAPIServices";
-import { useTranslation } from "react-i18next";
 
 const RadioSelectWithDocument = ({
   QuestionId,
@@ -30,6 +32,7 @@ const RadioSelectWithDocument = ({
   otherDetailsName,
   disabled = false,
   acceptedFileTypes = ".pdf,.xls,.xlsx",
+  skipDocumentForIndex = [],
 }) => {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
@@ -54,7 +57,16 @@ const RadioSelectWithDocument = ({
     setFileType(null);
     setDisabledUpload(false);
 
-    // Set the selected option with empty document structure
+    // Skip document setup if this index is in the skip list
+    if (skipDocumentForIndex.includes(idx)) {
+      setFieldValue(name, {
+        optionId: idx,
+        documents: null,
+      });
+      return;
+    }
+
+    // Otherwise normal document setup
     setFieldValue(name, {
       optionId: idx,
       documents: {
@@ -227,71 +239,80 @@ const RadioSelectWithDocument = ({
               />
               {isSelected && (
                 <Box width="100%" sx={{ ml: 4 }}>
-                  {previewUrl ? (
-                    <Box display="flex" gap={2}>
-                      <Button
-                        variant="outlined"
-                        startIcon={<VisibilityIcon />}
-                        onClick={handleViewFile}
-                      >
-                        {t("View_File")}
-                      </Button>
-                      <Button
-                        disabled={disabled}
-                        variant="text"
-                        startIcon={<ClearIcon />}
-                        onClick={handleClear}
-                      >
-                        {t("Remove")}
-                      </Button>
-                    </Box>
-                  ) : (
+                  {/* Only show upload if not in skipDocumentForIndex */}
+                  {!skipDocumentForIndex.includes(idx) && (
                     <>
-                      <input
-                        type="file"
-                        accept={acceptedFileTypes}
-                        ref={inputRef}
-                        style={{ display: "none" }}
-                        onChange={handleFileChange}
-                        disabled={disabledUpload || disabled}
-                      />
-                      <TextField
-                        disabled={disabled}
-                        name={docFieldName}
-                        label={`Upload document for ${purpose}`}
-                        variant="outlined"
-                        margin="normal"
-                        fullWidth
-                        value={displayName}
-                        onClick={openFileDialog}
-                        error={Boolean(touchedField && errorField)}
-                        helperText={touchedField && errorField}
-                        InputProps={{
-                          readOnly: true,
-                          endAdornment: (
-                            <InputAdornment position="end">
-                              <IconButton
-                                onClick={handleUploadClick}
-                                disabled={disabledUpload}
-                                sx={{ color: "#162F6A" }}
-                              >
-                                <CloudUploadIcon />
-                              </IconButton>
-                            </InputAdornment>
-                          ),
-                        }}
-                        sx={{
-                          cursor: "pointer",
-                          "& .MuiOutlinedInput-root": { borderRadius: "10px" },
-                        }}
-                      />
-                      {message && (
-                        <Typography variant="body2" color="error">
-                          {message}
-                        </Typography>
+                      {previewUrl ? (
+                        <Box display="flex" gap={2}>
+                          <Button
+                            variant="outlined"
+                            startIcon={<VisibilityIcon />}
+                            onClick={handleViewFile}
+                          >
+                            {t("View_File")}
+                          </Button>
+                          <Button
+                            disabled={disabled}
+                            variant="text"
+                            startIcon={<ClearIcon />}
+                            onClick={handleClear}
+                          >
+                            {t("Remove")}
+                          </Button>
+                        </Box>
+                      ) : (
+                        <>
+                          <input
+                            type="file"
+                            accept={acceptedFileTypes}
+                            ref={inputRef}
+                            style={{ display: "none" }}
+                            onChange={handleFileChange}
+                            disabled={disabledUpload || disabled}
+                          />
+                          <TextField
+                            disabled={disabled}
+                            name={docFieldName}
+                            label={`Upload document for ${purpose}`}
+                            variant="outlined"
+                            margin="normal"
+                            fullWidth
+                            value={displayName}
+                            onClick={openFileDialog}
+                            error={Boolean(touchedField && errorField)}
+                            helperText={touchedField && errorField}
+                            InputProps={{
+                              readOnly: true,
+                              endAdornment: (
+                                <InputAdornment position="end">
+                                  <IconButton
+                                    onClick={handleUploadClick}
+                                    disabled={disabledUpload}
+                                    sx={{ color: "#162F6A" }}
+                                  >
+                                    <CloudUploadIcon />
+                                  </IconButton>
+                                </InputAdornment>
+                              ),
+                            }}
+                            sx={{
+                              cursor: "pointer",
+                              "& .MuiOutlinedInput-root": {
+                                borderRadius: "10px",
+                              },
+                            }}
+                          />
+                          {message && (
+                            <Typography variant="body2" color="error">
+                              {message}
+                            </Typography>
+                          )}
+                        </>
                       )}
                     </>
                   )}
+
+                  {/* "Any other, please specify" case stays unchanged */}
                   {purpose === "Any other, please specify" &&
                     otherDetailsName && (
                       <TextField

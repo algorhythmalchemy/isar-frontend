@@ -14,6 +14,7 @@ import uiHelperSlice from "./uiHelperSlice";
 import RARATCSLICE from "./ISARSlices/AutonomousCollege/ruralandremote";
 import TEIAFCSLICE from "./ISARSlices/AffiliateCollege/teachingIntensive";
 import RSATCSLICE from "./ISARSlices/AutonomousCollege/researchintensive";
+import RSUSlice from "./ISARSlices/University/researchIntensive";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -34,6 +35,7 @@ const store = configureStore({
     isarteiafcform: TEIAFCSLICE,
     isarskuform: isarSKUSlice,
     isarrsatcform: RSATCSLICE,
+    rs_university: RSUSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,
