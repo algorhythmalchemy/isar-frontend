@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileTEIU from "@/container/IsarPages/University/TeachingIntensive/ExtendedProfile/ExtendedProfileTEIU";
+
 export default function ExtendedProfileTeachingIntensiveUniversity() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function ExtendedProfileTeachingIntensiveUniversity() {
           content="Extended Profile | Teaching Intensive University | NAAC"
         />
       </Head>
-      <p>Extended Profile | Teaching Intensive University | NAAC</p>
+      <ExtendedProfileTEIU />
     </Box>
   );
 }
