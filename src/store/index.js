@@ -16,6 +16,7 @@ import TEIAFCSLICE from "./ISARSlices/AffiliateCollege/teachingIntensive";
 import RSATCSLICE from "./ISARSlices/AutonomousCollege/researchintensive";
 import RSUSlice from "./ISARSlices/University/researchIntensive";
 import TEIUSlice from "./ISARSlices/University/teachingIntensive";
+import MLTUSlice from "./ISARSlices/University/multidiscplinary";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -38,6 +39,7 @@ const store = configureStore({
     isarrsatcform: RSATCSLICE,
     rs_university: RSUSlice,
     tei_university: TEIUSlice,
+    mlt_university: MLTUSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,

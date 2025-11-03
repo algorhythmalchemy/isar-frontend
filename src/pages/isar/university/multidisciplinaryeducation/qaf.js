@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFMLTU from "@/container/IsarPages/University/Multidiscplinary/QualityAttributeFramework/QAFMLTU";
+
 export default function QAFMultidisciplinaryEducationUniversity() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function QAFMultidisciplinaryEducationUniversity() {
           content="QAF | Multi disciplinary Education and Research Intensive University | NAAC"
         />
       </Head>
-      <p>
-        QAF | Multi disciplinary Education and Research Intensive University |
-        NAAC
-      </p>
+      <QAFMLTU />
     </Box>
   );
 }
