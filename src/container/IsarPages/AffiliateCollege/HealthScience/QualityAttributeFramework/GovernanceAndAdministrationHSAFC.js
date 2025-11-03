@@ -18,6 +18,14 @@ import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServic
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import FormControl from "@mui/material/FormControl";
+import InputTextField from "@/components/InputFields/InputTextField";
+import FormHelperText from "@mui/material/FormHelperText";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import IconButton from "@mui/material/IconButton";
+
+import AddIcon from "@mui/icons-material/Add";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -27,6 +35,25 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
   const [form7Field1, errorForm7Field1] = useField("form7Field1");
   const [form7Field2, errorForm7Field2] = useField("form7Field2");
   const [form7Field3, errorForm7Field3] = useField("form7Field3");
@@ -35,6 +62,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
   const [form7Field6, errorForm7Field6] = useField("form7Field6");
   const [form7Field7, errorForm7Field7] = useField("form7Field7");
   const [form7Field8, errorForm7Field8] = useField("form7Field8");
+
+  const [form7Field41Doc, errorForm7Field41Doc] = useField("form7Field41Doc");
+  const [form7Field41, errorForm7Field41] = useField("form7Field41");
+  const [form7Field42, errorForm7Field42] = useField("form7Field42");
+  const [form7Field43, errorForm7Field43] = useField("form7Field43");
 
   useEffect(() => {
     const isValidInstId =
@@ -49,7 +81,6 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(7);
-
           setFieldValue(
             "form7Field1",
             res?.institutionalDevelopmentPlan?.supportingDocuments.map(
@@ -66,7 +97,6 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
               documents: item,
             }))
           );
-
           setFieldValue(
             "form7Field3",
             res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
@@ -74,35 +104,58 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
               documents: item,
             }))
           );
-
           setFieldValue(
-            "form7Field4",
-            res?.employeeWelfare?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            "form7Field41",
+            res?.hospitalQualityAssurance?.accreditations?.accreditationCount
           );
-
           setFieldValue(
-            "form7Field4OtherDetails",
+            "form7Field41Doc",
+            res?.hospitalQualityAssurance?.accreditations?.supportingDocuments
+          );
+          setFieldValue(
+            "form7Field42",
+            res?.hospitalQualityAssurance?.infectionControlPractices?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form7Field43",
+            res?.hospitalQualityAssurance?.hqacMonitoringActivities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+          setFieldValue(
+            "form7Field5OtherDetails",
             res?.employeeWelfare?.otherWelfareDetails
           );
 
           setFieldValue(
             "form7Field5",
-            res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+            res?.employeeWelfare?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
-
           setFieldValue(
-            "form7Field5OtherDetails",
+            "form7Field6OtherDetails",
             res?.effortsForEmployability?.otherEmployabilityDetails
           );
 
           setFieldValue(
             "form7Field6",
+            res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+          setFieldValue(
+            "form7Field7",
             res?.grievanceHandling?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -110,12 +163,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
           );
 
           setFieldValue(
-            "form7Field6OtherDetails",
-            res?.grievanceHandling?.otherCellDetails
+            "form7Field7OtherDetails",
+            res?.grievanceHandling?.otherEgovDetails
           );
-
           setFieldValue(
-            "form7Field7",
+            "form7Field8",
             res?.egovernance?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -123,7 +175,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
           );
 
           setFieldValue(
-            "form7Field7OtherDetails",
+            "form7Field8OtherDetails",
             res?.egovernance?.otherEgovDetails
           );
         } else {
@@ -254,21 +306,118 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
-                <Typography variant="body1" gutterBottom>
-                  7.4.1 Accreditations certifications received by the teaching
-                  hospital attached to the institute from various bodies, such
-                  as NABH, NABL, ISO and other national and international
-                  agencies of repute
-                </Typography>
+              </Grid>
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography sx={{ mb: 1 }}>
+                    Number of non-credit (Value-added courses outside the
+                    curriculum) courses offered during the last three years.
+                  </Typography>
+                  <FormControl
+                    component="fieldset"
+                    error={Boolean(
+                      errorForm7Field41.touched && errorForm7Field41.error
+                    )}
+                  >
+                    <InputTextField
+                      name={form7Field41.name}
+                      value={form7Field41.value}
+                    />
+                    {errorForm7Field41.touched && errorForm7Field41.error && (
+                      <FormHelperText>{errorForm7Field41.error}</FormHelperText>
+                    )}
+                  </FormControl>
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                  <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                    <Typography>Supporting Document</Typography>
+                    <HelpTooltip
+                      title={
+                        <ul>
+                          {[
+                            "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
+                            "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
+                          ].map((item, index) => (
+                            <li key={index}>{item}</li>
+                          ))}
+                        </ul>
+                      }
+                    />
+                  </Box>
+
+                  {form7Field41Doc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        QuestionId={"1.8"}
+                        nameFile={`form7Field41Doc[${idx}].fileId`}
+                        namepreviewUrl={`form7Field41Doc[${idx}].previewUrl`}
+                        namePurpose={`form7Field41Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        onChange={(file) => {
+                          const updated = form7Field41Doc.value.map((d, i) =>
+                            i === idx ? { ...d, fileItem: file } : d
+                          );
+                          dispatch(saveStep({ form7Field41Doc: updated }));
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = form7Field41Doc.value.map((d, i) =>
+                            i === idx ? { ...d, discription: desc } : d
+                          );
+                          dispatch(saveStep({ form7Field41Doc: updated }));
+                        }}
+                      />
+
+                      {form7Field41Doc.value.length > 1 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleRemove("form7Field41Doc", idx)}
+                          sx={{ ml: 1, color: "error.main" }}
+                          aria-label="Remove this document"
+                        >
+                          <DeleteOutlineOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      )}
+
+                      {idx === form7Field41Doc.value.length - 1 &&
+                        form7Field41Doc.value.length < 5 && (
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              handleAdd("form7Field41Doc", "7.4.1")
+                            }
+                            sx={{ color: "#162F6A", ml: 1 }}
+                            aria-label="Add another document"
+                          >
+                            <AddIcon fontSize="small" />
+                          </IconButton>
+                        )}
+                    </Box>
+                  ))}
+                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   7.4.2 Infection prevention and control practices are
                   implemented in the hospital and campus premises to ensure the
                   safety and well-being of staff, students, and visitors:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form7Field4"
-                  value={form7Field4.value}
-                  otherDetailsName={"form7Field4OtherDetails"}
+                  name="form7Field42"
+                  value={form7Field42.value}
+                  otherDetailsName={"form7Field42OtherDetails"}
                   options={[
                     "Bio-Medical Waste disposal practices",
                     "Periodic sterilization and disinfection of all clinical areas",
@@ -277,14 +426,16 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Patient Safety Manuals",
                   ]}
                 />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   7.4.3 Hospital Quality Assurance Committee (HQAC) periodically
                   conducts and monitors:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form7Field4"
-                  value={form7Field4.value}
-                  otherDetailsName={"form7Field4OtherDetails"}
+                  name="form7Field43"
+                  value={form7Field43.value}
+                  otherDetailsName={"form7Field43OtherDetails"}
                   options={[
                     "Hospital safety and quality facility audits",
                     "PTraining and awareness in Hospital infection control, Patient safety etc",
@@ -450,9 +601,9 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form7Field7"
-                  value={form7Field7.value}
-                  otherDetailsName="form7Field7OtherDetails"
+                  name="form7Field8"
+                  value={form7Field8.value}
+                  otherDetailsName="form7Field8OtherDetails"
                   options={[
                     "NAD implementation",
                     "ABC implementation",

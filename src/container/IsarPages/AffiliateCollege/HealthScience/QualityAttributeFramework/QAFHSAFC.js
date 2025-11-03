@@ -38,6 +38,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
+import { intialValuesHsc } from "./intialValuesHsc";
 
 // Section A Forms
 const CurriculumHSAFC = lazy(() => import("./CurriculumHSAFC"));
@@ -71,7 +72,7 @@ const QAFHSAFC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+  const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -857,43 +858,68 @@ const QAFHSAFC = () => {
             (item) => item?.documents
           ),
         },
+        hospitalQualityAssurance: {
+          accreditations: {
+            id: "7.4.1",
+            accreditationCount: stepValues?.form7Field41,
+            supportingDocuments: stepValues?.form7Field41Doc,
+          },
+          infectionControlPractices: {
+            id: "7.4.2",
+            selectedPractices: stepValues?.form7Field42.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field42.map(
+              (item) => item?.documents
+            ),
+          },
+          hqacMonitoringActivities: {
+            id: "7.4.3",
+            selectedPractices: stepValues?.form7Field43.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field43.map(
+              (item) => item?.documents
+            ),
+          },
+        },
         employeeWelfare: {
-          id: "7.4",
-          selectedWelfareIds: stepValues?.form7Field4.map(
+          id: "7.5",
+          selectedWelfareIds: stepValues?.form7Field5.map(
             (item) => item?.optionId
           ),
-          otherWelfareDetails: stepValues?.form7Field4OtherDetails,
-          supportingDocuments: stepValues?.form7Field4.map(
+          otherWelfareDetails: stepValues?.form7Field5OtherDetails,
+          supportingDocuments: stepValues?.form7Field5.map(
             (item) => item?.documents
           ),
         },
         effortsForEmployability: {
-          id: "7.5",
-          selectedEmployabilityIds: stepValues?.form7Field5.map(
+          id: "7.6",
+          selectedEmployabilityIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
-          otherEmployabilityDetails: stepValues?.form7Field5OtherDetails,
+          otherEmployabilityDetails: stepValues?.form7Field6OtherDetails,
           supportingDocuments: stepValues?.form7Field5.map(
             (item) => item?.documents
           ),
         },
         grievanceHandling: {
-          id: "7.6",
-          selectedRedressalCellIds: stepValues?.form7Field6.map(
+          id: "7.7",
+          selectedRedressalCellIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
-          otherCellDetails: stepValues?.form7Field6OtherDetails,
-          supportingDocuments: stepValues?.form7Field6.map(
+          otherCellDetails: stepValues?.form7Field7OtherDetails,
+          supportingDocuments: stepValues?.form7Field7.map(
             (item) => item?.documents
           ),
         },
         egovernance: {
-          id: "7.7",
-          selectedEgovIds: stepValues?.form7Field7.map(
+          id: "7.8",
+          selectedEgovIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
-          otherEgovDetails: stepValues?.form7Field7OtherDetails,
-          supportingDocuments: stepValues?.form7Field7.map(
+          otherEgovDetails: stepValues?.form7Field8OtherDetails,
+          supportingDocuments: stepValues?.form7Field8.map(
             (item) => item?.documents
           ),
         },
@@ -1047,7 +1073,7 @@ const QAFHSAFC = () => {
       </Typography>
       <Formik
         initialValues={{
-          ...valuesA,
+          ...intialValuesHsc,
         }}
         validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
