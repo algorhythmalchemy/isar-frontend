@@ -55,6 +55,15 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
     form2FacultyAverageExperienceYears,
     errorForm2FacultyAverageExperienceYears,
   ] = useField("form2FacultyAverageExperienceYears");
+
+  const [form2FacultyResearchExperience, errorForm2FacultyResearchExperience] =
+    useField("form2FacultyResearchExperience");
+
+  const [
+    form2FacultyResearchExperienceDoc,
+    errorForm2FacultyResearchExperienceDoc,
+  ] = useField("form2FacultyResearchExperienceDoc");
+
   const [
     form2FacultyTotalFacultyTeachingExperienceYears,
     errorForm2FacultyTotalFacultyTeachingExperienceYears,
@@ -86,6 +95,13 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
     errorForm2FacultyDevelopmentTrainingDoc2,
   ] = useField("form2FacultyDevelopmentTrainingDoc2");
 
+  const [form2FacultyResearchFocus, errorForm2FacultyResearchFocus] = useField(
+    "form2FacultyResearchFocus"
+  );
+
+  const [form2FacultyResearchFocusDoc, errorForm2Form2FacultyResearchFocusDoc] =
+    useField("form2FacultyResearchFocusDoc");
+
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -114,26 +130,29 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
-
-          setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
-
           setFieldValue(
             "form2FacultyTeachersWithDoctoralOrEquivalentCount",
             res?.facultyQualityDoctoralDto
               ?.teachersWithDoctoralOrEquivalentCount
           );
           setFieldValue(
-            "form2FacultyTeachersWithDoctoralOrEquivalentPercentage",
-            res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyQualityDoctoralDoc1",
-            res?.facultyQualityDoctoralDto?.supportingDocuments
+            res?.facultyQualityDoctoralDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityDoctoralDto?.supportingDocuments != null
+              ? res?.facultyQualityDoctoralDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -142,12 +161,20 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
               ?.totalFacultyTeachingExperienceYears
           );
           setFieldValue(
-            "form2FacultyAverageExperienceYears",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || 0
-          );
-          setFieldValue(
             "form2FacultyQualityExperienceDoc2",
-            res?.facultyQualityExperienceDto?.supportingDocuments
+
+            res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityExperienceDto?.supportingDocuments != null
+              ? res?.facultyQualityExperienceDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -155,28 +182,90 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
           );
           setFieldValue(
-            "form2FacultyTeachersInDevelopmentProgramsPercentage",
-            res?.facultyDevelopmentDto
-              ?.teachersInDevelopmentProgramsPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyDevelopmentDoc",
-            res?.facultyDevelopmentDto?.supportingDocuments || 0
-          );
 
+            res?.facultyDevelopmentDto?.supportingDocuments?.length > 0 &&
+              res?.facultyDevelopmentDto?.supportingDocuments != null
+              ? res?.facultyDevelopmentDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
+          );
           setFieldValue(
             "form2FacultySponsoredForTrainingCount",
             res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingCount || 0
-          );
-          setFieldValue(
-            "form2FacultySponsoredForTrainingPercentage",
-            res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingPercentage || 0
+              ?.facultySponsoredForTrainingCount || 0
           );
           setFieldValue(
             "form2FacultyDevelopmentTrainingDoc2",
-            res?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
+
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length >
+              0 &&
+              res?.facultyDevelopmentTrainingDto?.supportingDocuments != null
+              ? res?.facultyDevelopmentTrainingDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
+          );
+
+          setFieldValue(
+            "form2FacultyResearchExperience",
+            res?.facultyQualityIndustryExperienceDto
+              ?.totalFacultyIndustryExperience || 0
+          );
+          setFieldValue(
+            "form2FacultyQualityExperienceDoc2",
+
+            res?.facultyQualityIndustryExperienceDto?.supportingDocuments
+              ?.length > 0 &&
+              res?.facultyQualityIndustryExperienceDto?.supportingDocuments !=
+                null
+              ? res?.facultyQualityIndustryExperienceDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.3",
+                    previewUrl: "",
+                  },
+                ]
+          );
+
+          setFieldValue(
+            "form2FacultyResearchExperience",
+            res?.facultyDevelopmentResearchFocusDto
+              ?.teachersInResearchDevelopmentProgramsCount || 0
+          );
+          setFieldValue(
+            "form2FacultyQualityExperienceDoc2",
+
+            res?.facultyDevelopmentResearchFocusDto?.supportingDocuments
+              ?.length > 0 &&
+              res?.facultyDevelopmentResearchFocusDto?.supportingDocuments !=
+                null
+              ? res?.facultyDevelopmentResearchFocusDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.3.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -546,6 +635,111 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+
+              {/* {2.2.3} New */}
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3 Percentage of teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2FacultyAverageExperienceYears.name}
+                    value={form2FacultyAverageExperienceYears.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3.1 Number of full-time teachers having Industry/Research Experience during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyResearchExperience.name}
+                    value={form2FacultyResearchExperience.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              {form2FacultyResearchExperienceDoc.value?.map((item, idx) => (
+                <Box
+                  key={idx}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    mb: 2,
+                    position: "relative",
+                  }}
+                >
+                  <SupportingDocument
+                    nameFile={`form2FacultyResearchExperienceDoc[${idx}].fileId`}
+                    namepreviewUrl={`form2FacultyResearchExperienceDoc[${idx}].previewUrl`}
+                    namePurpose={`form2FacultyResearchExperienceDoc[${idx}].purpose`}
+                    value={item.fileId}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    onChange={(file) => {
+                      const updated =
+                        form2FacultyResearchExperienceDoc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                      dispatch(
+                        setCollegeAFCStep({
+                          form2FacultyResearchExperienceDoc: updated,
+                        })
+                      );
+                    }}
+                    onDescriptionChange={(desc) => {
+                      const updated =
+                        form2FacultyResearchExperienceDoc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                      dispatch(
+                        setCollegeAFCStep({
+                          form2FacultyResearchExperienceDoc: updated,
+                        })
+                      );
+                    }}
+                  />
+
+                  {/* 2. Always show a remove button for every item */}
+                  {form2FacultyResearchExperienceDoc.value.length > 1 && (
+                    <IconButton
+                      size="small"
+                      onClick={() =>
+                        handleRemove("form2FacultyResearchExperienceDoc", idx)
+                      }
+                      sx={{ ml: 1, color: "error.main" }}
+                      aria-label="Remove this document"
+                    >
+                      <DeleteOutlineOutlinedIcon fontSize="small" />
+                    </IconButton>
+                  )}
+
+                  {/* 3. Only show the Add button on the last item up to a max of 5 */}
+                  {idx === form2FacultyResearchExperienceDoc.value.length - 1 &&
+                    form2FacultyResearchExperienceDoc.value.length < 5 && (
+                      <IconButton
+                        size="small"
+                        onClick={() =>
+                          handleAdd(
+                            "form2FacultyResearchExperienceDoc",
+                            "2.2.3"
+                          )
+                        }
+                        sx={{ color: "#162F6A", ml: 1 }}
+                        aria-label="Add another document"
+                      >
+                        <AddIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                </Box>
+              ))}
             </Grid>
           </CardContent>
         </Card>
@@ -758,7 +952,6 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -851,6 +1044,128 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
                               "form2FacultyDevelopmentTrainingDoc2",
                               "2.3.2.1"
                             )
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
+              {/* {2.3.3} New */}
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3 Percentage of faculty who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2FacultyAverageExperienceYears.name}
+                    value={form2FacultyAverageExperienceYears.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3.1 Number of full-time teachers who attended programs with research focus during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2FacultyResearchFocus.name}
+                    value={form2FacultyResearchFocus.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          t(
+                            "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority"
+                          ),
+                          t(
+                            "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority"
+                          ),
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form2FacultyResearchFocusDoc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form2FacultyResearchFocusDoc[${idx}].fileId`}
+                      namepreviewUrl={`form2FacultyResearchFocusDoc[${idx}].previewUrl`}
+                      namePurpose={`form2FacultyResearchFocusDoc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form2FacultyResearchFocusDoc.value.map(
+                          (d, i) => (i === idx ? { ...d, fileId: file } : d)
+                        );
+                        dispatch(
+                          setCollegeAFCStep({
+                            form2FacultyResearchFocusDoc: updated,
+                          })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form2FacultyResearchFocusDoc.value.map(
+                          (d, i) => (i === idx ? { ...d, purpose: desc } : d)
+                        );
+                        dispatch(
+                          setCollegeAFCStep({
+                            form2FacultyResearchFocusDoc: updated,
+                          })
+                        );
+                      }}
+                    />
+
+                    {/* 2. Always show a remove button for every item */}
+                    {form2FacultyResearchFocusDoc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() =>
+                          handleRemove("form2FacultyResearchFocusDoc", idx)
+                        }
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
+                    {idx === form2FacultyResearchFocusDoc.value.length - 1 &&
+                      form2FacultyResearchFocusDoc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form2FacultyResearchFocusDoc", "2.3.3")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

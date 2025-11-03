@@ -71,7 +71,7 @@ function ResearchAndInnovationRIAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(2);

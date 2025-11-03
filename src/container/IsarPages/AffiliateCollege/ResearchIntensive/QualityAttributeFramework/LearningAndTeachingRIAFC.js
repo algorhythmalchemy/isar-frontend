@@ -78,7 +78,7 @@ const LearningAndTeachingRIAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
-    getLearningTeaching(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getLearningTeaching(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
@@ -406,6 +406,7 @@ const LearningAndTeachingRIAFC = ({ setCountValue }) => {
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("Research proposal /publications writing Courses"),
                   ]}
                 />
               </Grid>

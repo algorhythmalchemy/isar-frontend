@@ -114,26 +114,17 @@ const FacultyResourcesRRLAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
-
-          setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
-
           setFieldValue(
             "form2FacultyTeachersWithDoctoralOrEquivalentCount",
             res?.facultyQualityDoctoralDto
               ?.teachersWithDoctoralOrEquivalentCount
           );
           setFieldValue(
-            "form2FacultyTeachersWithDoctoralOrEquivalentPercentage",
-            res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyQualityDoctoralDoc1",
-
             res?.facultyQualityDoctoralDto?.supportingDocuments?.length > 0 &&
               res?.facultyQualityDoctoralDto?.supportingDocuments != null
               ? res?.facultyQualityDoctoralDto?.supportingDocuments
@@ -152,10 +143,6 @@ const FacultyResourcesRRLAFC = ({ setCountValue }) => {
             "form2FacultyTotalFacultyTeachingExperienceYears",
             res?.facultyQualityExperienceDto
               ?.totalFacultyTeachingExperienceYears
-          );
-          setFieldValue(
-            "form2FacultyAverageExperienceYears",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || 0
           );
           setFieldValue(
             "form2FacultyQualityExperienceDoc2",
@@ -179,11 +166,6 @@ const FacultyResourcesRRLAFC = ({ setCountValue }) => {
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
           );
           setFieldValue(
-            "form2FacultyTeachersInDevelopmentProgramsPercentage",
-            res?.facultyDevelopmentDto
-              ?.teachersInDevelopmentProgramsPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyDevelopmentDoc",
 
             res?.facultyDevelopmentDto?.supportingDocuments?.length > 0 &&
@@ -199,16 +181,10 @@ const FacultyResourcesRRLAFC = ({ setCountValue }) => {
                   },
                 ]
           );
-
           setFieldValue(
             "form2FacultySponsoredForTrainingCount",
             res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingCount || 0
-          );
-          setFieldValue(
-            "form2FacultySponsoredForTrainingPercentage",
-            res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingPercentage || 0
+              ?.facultySponsoredForTrainingCount || 0
           );
           setFieldValue(
             "form2FacultyDevelopmentTrainingDoc2",

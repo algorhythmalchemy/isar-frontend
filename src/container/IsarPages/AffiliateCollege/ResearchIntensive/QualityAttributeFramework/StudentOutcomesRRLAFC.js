@@ -27,6 +27,7 @@ import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import FormHelperText from "@mui/material/FormHelperText";
 
 function StudentOutcomesRIAFC({ setCountValue }) {
   const { t } = useTranslation();
@@ -95,7 +96,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getStudentOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(5);

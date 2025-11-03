@@ -623,7 +623,7 @@ const QAFRRLAFC = () => {
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          form2FacultySponsoredForTrainingCount:
+          facultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
@@ -694,14 +694,19 @@ const QAFRRLAFC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial2[0],
             supportingDocuments: stepValues?.form4Financial32Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
+          },
+          fundGeneration: {
+            id: "4.1.2",
+            data: stepValues?.form4Financial7[0],
+            supportingDocuments: stepValues?.form4Financial7Doc,
           },
         },
       };
@@ -909,6 +914,7 @@ const QAFRRLAFC = () => {
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
           supportingDocuments: stepValues?.form8Student4Doc,
+          studentAdmittedInRuralAndRemoteProgram: stepValues?.form8Student4[0],
         },
 
         passPercentage: {
@@ -969,6 +975,27 @@ const QAFRRLAFC = () => {
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
+
+          livelihoodOppurtunities: {
+            id: "10.1.3",
+            selectedLivelihoodOptions: stepValues?.form10Field14?.map(
+              (item) => item?.optionId
+            ),
+            otherLivelihoodDetails: stepValues?.form10Field14OtherDetails,
+            supportingDocuments: stepValues?.form10Field14?.map(
+              (item) => item?.documents
+            ),
+          },
+          economicBenefits: {
+            id: "10.1.4",
+            selectedBenefits: stepValues?.form10Field15?.map(
+              (item) => item?.optionId
+            ),
+
+            supportingDocuments: stepValues?.form10Field15?.map(
+              (item) => item?.documents
+            ),
+          },
         },
         waterAndWasteManagement: {
           id: "10.2",
@@ -997,6 +1024,12 @@ const QAFRRLAFC = () => {
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
+
+          newsletterPublication: {
+            id: "string",
+            isPublished: Boolean(stepValues?.form10Field17),
+            supportingDocuments: stepValues?.form10Field17Doc,
+          },
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);

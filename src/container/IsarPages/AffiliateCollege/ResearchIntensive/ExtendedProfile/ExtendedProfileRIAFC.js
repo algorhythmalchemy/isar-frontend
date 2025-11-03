@@ -104,7 +104,7 @@ const ExtendedProfileRIAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -115,7 +115,7 @@ const ExtendedProfileRIAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_RAR_COLLEGE_QAF);
+          router.push(routes?.ISAR_RS_COLLEGE_QAF);
         }
       })
       .catch((err) => {
@@ -140,7 +140,7 @@ const ExtendedProfileRIAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({
@@ -223,7 +223,7 @@ const ExtendedProfileRIAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_RAR_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [

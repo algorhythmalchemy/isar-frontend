@@ -59,6 +59,7 @@ export const intialValuesRI = {
   ],
   form2FacultyAverageExperienceYears: "",
   form2FacultyTotalFacultyTeachingExperienceYears: "",
+  form2FacultyResearchExperience: "",
   form2FacultyQualityExperienceDoc2: [
     {
       purpose: "",
@@ -68,6 +69,16 @@ export const intialValuesRI = {
       previewUrl: "",
     },
   ],
+  form2FacultyResearchExperienceDoc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.2.3",
+      previewUrl: "",
+    },
+  ],
+
   form2FacultyTeachersInDevelopmentProgramsPercentage: "",
   form2FacultyTeachersInDevelopmentProgramsCount: "",
   form2FacultyDevelopmentDoc: [
@@ -87,6 +98,16 @@ export const intialValuesRI = {
       fileId: "",
       optionId: "",
       questionId: "2.2.2.1",
+      previewUrl: "",
+    },
+  ],
+  form2FacultyResearchFocus: "",
+  form2FacultyResearchFocusDoc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.3.3",
       previewUrl: "",
     },
   ],
@@ -155,6 +176,16 @@ export const intialValuesRI = {
       fileId: "",
       optionId: "",
       questionId: "4.1.2",
+      previewUrl: "",
+    },
+  ],
+  form4Financial8: [{ year1: "", year2: "", year3: "" }],
+  form4Financial8Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "4.2.22",
       previewUrl: "",
     },
   ],
@@ -229,7 +260,10 @@ export const intialValuesRI = {
 
   // Form 8 - Student Outcomes
   form8Student1Auto: "",
-  form8Student2: [{ year1: "", year2: "", year3: "" }],
+  form8Student2: [
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+  ],
   form8Student3: [{ year1: "", year2: "", year3: "" }],
   form8Student4Doc: [
     {
@@ -288,6 +322,7 @@ export const intialValuesRI = {
       previewUrl: "",
     },
   ],
+  form8Student17: "",
 
   // Form 9 - Research & Innovation Outcomes
   form9External1: [{ year1: "", year2: "", year3: "" }],

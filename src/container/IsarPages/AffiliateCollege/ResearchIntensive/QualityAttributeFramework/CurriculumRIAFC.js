@@ -75,7 +75,7 @@ const CurriculumRIAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
-    getCurriculum(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getCurriculum(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);

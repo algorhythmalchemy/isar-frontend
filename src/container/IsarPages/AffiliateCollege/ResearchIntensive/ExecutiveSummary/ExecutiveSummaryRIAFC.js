@@ -98,7 +98,7 @@ const ExecutiveSummaryRIAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -135,7 +135,7 @@ const ExecutiveSummaryRIAFC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
-    getExecutiveSummary(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           formik.setValues({

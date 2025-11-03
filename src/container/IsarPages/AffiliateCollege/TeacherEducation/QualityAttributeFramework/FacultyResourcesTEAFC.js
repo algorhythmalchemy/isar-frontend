@@ -114,26 +114,29 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);
-
-          setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
-
           setFieldValue(
             "form2FacultyTeachersWithDoctoralOrEquivalentCount",
             res?.facultyQualityDoctoralDto
               ?.teachersWithDoctoralOrEquivalentCount
           );
           setFieldValue(
-            "form2FacultyTeachersWithDoctoralOrEquivalentPercentage",
-            res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyQualityDoctoralDoc1",
-            res?.facultyQualityDoctoralDto?.supportingDocuments
+            res?.facultyQualityDoctoralDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityDoctoralDto?.supportingDocuments != null
+              ? res?.facultyQualityDoctoralDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -142,26 +145,8 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
               ?.totalFacultyTeachingExperienceYears
           );
           setFieldValue(
-            "form2FacultyAverageExperienceYears",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || 0
-          );
-
-          console.log(
-            res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0 &&
-              res?.facultyQualityExperienceDto?.supportingDocuments != null
-              ? res?.facultyQualityExperienceDto?.supportingDocuments
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    optionId: "",
-                    questionId: "2.2.2.1",
-                    previewUrl: "",
-                  },
-                ]
-          );
-          setFieldValue(
             "form2FacultyQualityExperienceDoc2",
+
             res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0 &&
               res?.facultyQualityExperienceDto?.supportingDocuments != null
               ? res?.facultyQualityExperienceDto?.supportingDocuments
@@ -181,13 +166,8 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
           );
           setFieldValue(
-            "form2FacultyTeachersInDevelopmentProgramsPercentage",
-            res?.facultyDevelopmentDto
-              ?.teachersInDevelopmentProgramsPercentage || 0
-          );
-
-          setFieldValue(
             "form2FacultyDevelopmentDoc",
+
             res?.facultyDevelopmentDto?.supportingDocuments?.length > 0 &&
               res?.facultyDevelopmentDto?.supportingDocuments != null
               ? res?.facultyDevelopmentDto?.supportingDocuments
@@ -201,23 +181,17 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
                   },
                 ]
           );
-
           setFieldValue(
             "form2FacultySponsoredForTrainingCount",
             res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingCount || 0
+              ?.facultySponsoredForTrainingCount || 0
           );
-          setFieldValue(
-            "form2FacultySponsoredForTrainingPercentage",
-            res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingPercentage || 0
-          );
-
           setFieldValue(
             "form2FacultyDevelopmentTrainingDoc2",
-            res?.facultyDevelopmentTrainingDto?.supportingDocuments !== null &&
-              res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length >
-                0
+
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length >
+              0 &&
+              res?.facultyDevelopmentTrainingDto?.supportingDocuments != null
               ? res?.facultyDevelopmentTrainingDto?.supportingDocuments
               : [
                   {

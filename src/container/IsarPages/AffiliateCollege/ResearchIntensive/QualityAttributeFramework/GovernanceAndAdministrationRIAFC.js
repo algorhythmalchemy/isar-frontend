@@ -45,7 +45,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(7);
@@ -372,6 +372,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
+                    t("Research skill workshops/trainings"),
                     t("Any other, please specify"),
                   ]}
                 />

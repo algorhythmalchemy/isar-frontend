@@ -94,7 +94,7 @@ const UniquenessImpactRIAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);

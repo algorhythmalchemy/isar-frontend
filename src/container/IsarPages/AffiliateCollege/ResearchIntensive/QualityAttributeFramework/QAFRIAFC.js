@@ -221,7 +221,7 @@ const QAFRIAFC = () => {
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -253,7 +253,7 @@ const QAFRIAFC = () => {
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setFacultyFormCount(3);
@@ -285,7 +285,7 @@ const QAFRIAFC = () => {
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setInfrastructureFormCount(4);
@@ -317,7 +317,7 @@ const QAFRIAFC = () => {
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setFinancialFormCount(1);
@@ -349,7 +349,7 @@ const QAFRIAFC = () => {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setLearningTeachingFormCount(4);
@@ -381,7 +381,7 @@ const QAFRIAFC = () => {
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setExtendedFormCount(6);
@@ -413,7 +413,7 @@ const QAFRIAFC = () => {
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setGovernanceFormCount(7);
@@ -445,7 +445,7 @@ const QAFRIAFC = () => {
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setStudentOutcomesFormCount(5);
@@ -477,7 +477,7 @@ const QAFRIAFC = () => {
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setResearchInnovationFormCount(2);
@@ -509,7 +509,7 @@ const QAFRIAFC = () => {
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setSustainabilityFormCount(4);
@@ -541,7 +541,7 @@ const QAFRIAFC = () => {
       const res = await submitUniquenessImpact(
         payload,
         InstId,
-        API_VARIANT_TYPE?.RAR_COLLEGE
+        API_VARIANT_TYPE?.RS_COLLEGE
       );
       if (res) {
         setUniquenessFormCount(1);
@@ -621,9 +621,21 @@ const QAFRIAFC = () => {
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          form2FacultySponsoredForTrainingCount:
+          facultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
+        },
+        facultyQualityIndustryExperienceDto: {
+          id: "2.2.3",
+          totalFacultyIndustryExperience:
+            stepValues?.form2FacultyResearchExperience,
+          supportingDocuments: stepValues?.form2FacultyResearchExperienceDoc,
+        },
+        facultyDevelopmentResearchFocusDto: {
+          id: "2.3.3",
+          teachersInResearchDevelopmentProgramsCount:
+            stepValues?.form2FacultyResearchFocus,
+          supportingDocuments: stepValues?.form2FacultyResearchFocusDoc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -692,14 +704,24 @@ const QAFRIAFC = () => {
       const form4PayLoad = {
         revenueData: {
           revenueIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial2[0],
             supportingDocuments: stepValues?.form4Financial32Doc,
           },
           revenueExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
+          },
+          fundGeneration: {
+            id: "4.1.2",
+            data: stepValues?.form4Financial7[0],
+            supportingDocuments: stepValues?.form4Financial7Doc,
+          },
+          researchFundExpenditure: {
+            id: "4.2.2",
+            data: stepValues?.form4Financial8[0],
+            supportingDocuments: stepValues?.form4Financial8Doc,
           },
         },
       };
@@ -907,6 +929,7 @@ const QAFRIAFC = () => {
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
           supportingDocuments: stepValues?.form8Student4Doc,
+          phdStudentsAdmittedCount: stepValues?.form8Student17,
         },
 
         passPercentage: {

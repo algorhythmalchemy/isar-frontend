@@ -76,7 +76,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);

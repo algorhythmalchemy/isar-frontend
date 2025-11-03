@@ -168,7 +168,16 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
             }))
           );
 
-          setFieldValue("form10Field17", res?.greenAudits?.feedback);
+          setFieldValue(
+            "form10Field17",
+            res?.greenAudits?.newsletterPublication?.isPublished !== null
+              ? res?.greenAudits?.newsletterPublication?.isPublished?.toString()
+              : ""
+          );
+          setFieldValue(
+            "form10Field17",
+            res?.greenAudits?.newsletterPublication?.supportingDocuments
+          );
         } else {
           console.error("No data found");
         }

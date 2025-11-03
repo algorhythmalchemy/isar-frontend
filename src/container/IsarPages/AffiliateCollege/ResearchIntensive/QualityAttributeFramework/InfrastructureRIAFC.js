@@ -34,21 +34,23 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
-  { id: 6, label: "Playground" },
-  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Smart class rooms" },
+  { id: 3, label: "Research Labs" },
+  { id: 4, label: "Specialized Research software" },
+  { id: 5, label: "Hostel" },
+  { id: 6, label: "Canteen" },
+  { id: 7, label: "Sports 	facilities" },
+  { id: 8, label: "Playground" },
+  { id: 9, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 10, label: "Potable drinking water facilities" },
+  { id: 11, label: "Smart class rooms" },
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 12, label: "Language Lab" },
+  { id: 13, label: "Gymnasium" },
+  { id: 14, label: "Seminar halls" },
+  { id: 15, label: "Faculty common room" },
+  { id: 16, label: "Ladies 	common room" },
 ];
 
 const InfrastructureRIAFC = ({ setCountValue }) => {
@@ -130,7 +132,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
-    getInfrastructure(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getInfrastructure(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);

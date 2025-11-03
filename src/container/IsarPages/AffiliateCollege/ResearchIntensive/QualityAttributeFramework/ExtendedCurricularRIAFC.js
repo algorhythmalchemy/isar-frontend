@@ -90,7 +90,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
+    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(6);
@@ -250,6 +250,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Research clubs"),
                     t(
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
