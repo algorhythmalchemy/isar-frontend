@@ -171,6 +171,9 @@ function GovernanceAndAdministrationMDAFC({ setCountValue }) {
                     t(
                       "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
                     ),
+                    t(
+                      "Special focus given in IDP for Multi-disciplinary programs and Research"
+                    ),
                     // t(
                     //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     // ),
@@ -369,9 +372,6 @@ function GovernanceAndAdministrationMDAFC({ setCountValue }) {
                     t("Life Skills workshops"),
                     t(
                       "Organizing pooled campus interviews / Job Fair/Placement Drives"
-                    ),
-                    t(
-                      "Special efforts for employability of students from Rural and Remote locations"
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),

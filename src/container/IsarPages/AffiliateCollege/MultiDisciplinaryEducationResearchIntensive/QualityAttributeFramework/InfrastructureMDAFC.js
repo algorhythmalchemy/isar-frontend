@@ -30,24 +30,33 @@ import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import YesNoField from "@/components/InputFields/YesNoField";
+import FormHelperText from "@mui/material/FormHelperText";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Playground" },
-  { id: 4, label: "Separate, clean washrooms for girls and for boys" },
-  { id: 5, label: "Potable drinking water facilities" },
+  {
+    id: 3,
+    label:
+      "Flexible Learning Spaces  for multidisciplinary and  Interdisciplinary studies and Collaboration Hubs",
+  },
+
+  { id: 4, label: "Hostel" },
+  { id: 5, label: "Canteen" },
+  { id: 6, label: "Sports 	facilities" },
+  { id: 7, label: "Playground" },
+  { id: 8, label: "Separate, 	clean washrooms for girls and for boys" },
+  { id: 9, label: "Potable drinking water facilities" },
+  { id: 10, label: "Smart class rooms" },
 ];
 
 const table2 = [
-  { id: 6, label: "Language Lab" },
-  { id: 7, label: "Seminar halls" },
-  { id: 8, label: "Faculty common room" },
-  { id: 9, label: "Ladies 	common room" },
-  { id: 10, label: "Hostel" },
-  { id: 11, label: "Sports facilities" },
-  { id: 12, label: "Smart class rooms" },
-  { id: 13, label: "Canteen" },
+  { id: 11, label: "Language Lab" },
+  { id: 12, label: "Gymnasium" },
+  { id: 13, label: "Seminar halls" },
+  { id: 14, label: "Faculty common room" },
+  { id: 15, label: "Ladies 	common room" },
 ];
 
 const InfrastructureMDAFC = ({ setCountValue }) => {
@@ -66,6 +75,14 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
   );
   const [form3InfrastructureAuxilliary2, errorForm3InfrastructureAuxilliary2] =
     useField("form3InfrastructureAuxilliary2");
+
+  const [form3Infrastructure12, errorForm3Infrastructure122] = useField(
+    "form3Infrastructure12"
+  );
+
+  const [form3Infrastructure12Doc, errorForm3Infrastructure12Doc] = useField(
+    "form3Infrastructure12Doc"
+  );
 
   const [form3Infrastructure3Auto, errorForm3Infrastructure3Auto] = useField(
     "form3Infrastructure3Auto"
@@ -178,6 +195,14 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
             res?.learningResources?.expenditureOnBooks,
             res?.learningResources?.totalExpenditureExcludingSalary,
           ]);
+
+          setFieldValue(
+            "form3Infrastructure12",
+            res?.learningResources
+              ?.upgradedLibraryForMultidisciplinaryLearning !== null
+              ? res?.learningResources?.upgradedLibraryForMultidisciplinaryLearning?.toString()
+              : ""
+          );
 
           setFieldValue(
             "form3Infrastructure6Doc",
@@ -475,6 +500,51 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+
+            {/* {new field 3.2.3 } */}
+
+            <Grid size={{ xs: 12 }}>
+              <Typography variant="body1" gutterBottom>
+                3.2.3 Whether upgraded Libraries with specific resources are
+                there to promote Multidisciplinary learning ?
+              </Typography>
+              <FormControl
+                component="fieldset"
+                error={Boolean(
+                  errorForm3Infrastructure122.touched &&
+                    errorForm3Infrastructure122.error
+                )}
+              >
+                <YesNoField
+                  name={form3Infrastructure12.name}
+                  value={form3Infrastructure12.value}
+                />
+                {errorForm3Infrastructure122.touched &&
+                  errorForm3Infrastructure122.error && (
+                    <FormHelperText>
+                      {errorForm3Infrastructure122.error}
+                    </FormHelperText>
+                  )}
+              </FormControl>
+              {/* {form3Infrastructure12?.value?.toString() == "true" && (
+                <Box>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{t("Supporting Document")}</Typography>
+                  </Box>
+                  <SupportingDocument
+                    QuestionId={"3.2.3"}
+                    namePurpose={`${form3Infrastructure12Doc.name}.purpose`}
+                    nameFile={`${form3Infrastructure12Doc.name}.fileId`}
+                    namepreviewUrl={`${form3Infrastructure12Doc.name}.previewUrl`}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    fullWidth
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  />
+                </Box>
+              )} */}
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -509,6 +579,7 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
                   "Assistive technology and facilities for Divyangjan- accessible "
                 ),
                 t(" website, screen-reading software, mechanized equipment"),
+                t("Multidisciplinary research centers/facilities"),
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),

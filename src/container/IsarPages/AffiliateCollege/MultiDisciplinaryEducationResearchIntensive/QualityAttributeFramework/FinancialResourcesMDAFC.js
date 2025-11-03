@@ -126,7 +126,7 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
           );
 
           setFieldValue("form4Financial7", [
-            res?.revenueData?.fundGeneration?.data || {
+            res?.revenueData?.researchFundExpenditure?.data || {
               year1: "",
               year2: "",
               year3: "",
@@ -135,8 +135,10 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial7Doc",
-            res?.revenueData?.fundGeneration?.supportingDocuments.length == 0 ||
-              res?.revenueData?.fundGeneration?.supportingDocuments == null
+            res?.revenueData?.researchFundExpenditure?.supportingDocuments
+              .length == 0 ||
+              res?.revenueData?.researchFundExpenditure?.supportingDocuments ==
+                null
               ? [
                   {
                     purpose: "",
@@ -145,7 +147,7 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueExpenditure?.supportingDocuments
+              : res?.revenueData?.researchFundExpenditure?.supportingDocuments
           );
         } else {
           console.error("No data found");
@@ -168,7 +170,7 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.1.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -182,7 +184,7 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
                   )}
                 </Typography>
                 {/* <FormControl
@@ -404,13 +406,13 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    " 4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income"
+                    " 4.1.2 Percentage of revenue  income through multi-disciplinary programs and researches"
                   )}
                 </Typography>
 
                 <Typography gutterBottom>
                   {t(
-                    "4.1.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                    "4.1.2.1  Total revenue  income through multi-disciplinary programs and researches during last three years"
                   )}
                 </Typography>
 
@@ -434,7 +436,7 @@ const FinancialResourcesMDAFC = ({ setCountValue }) => {
                   name={form4Financial7.name}
                   value={form4Financial7.value}
                   option={[
-                    "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments",
+                    "Total revenue  income through multidisciplinary programs and researches",
                   ]}
                 />
               </Grid>

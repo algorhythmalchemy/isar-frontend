@@ -42,6 +42,8 @@ function StudentOutcomesMDAFC({ setCountValue }) {
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
   const [form8Student4, errorForm8Student4] = useField("form8Student4");
 
+  const [form8Student5, errorForm8Student5] = useField("form8Student5");
+
   const [form8Student4Doc, errorForm2Student4Doc] =
     useField("form8Student4Doc");
 
@@ -117,9 +119,23 @@ function StudentOutcomesMDAFC({ setCountValue }) {
 
           setFieldValue(
             "form8Student4",
-            res?.studentEnrollment?.studentAdmittedInRuralAndRemoteProgram !=
-              null
-              ? [res?.studentEnrollment?.studentAdmittedInRuralAndRemoteProgram]
+            res?.studentEnrollment
+              ?.studentsAdmittedInMultidisciplinaryPrograms != null
+              ? [
+                  res?.studentEnrollment
+                    ?.studentsAdmittedInMultidisciplinaryPrograms,
+                ]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student5",
+            res?.studentEnrollment
+              ?.sanctionedSeatsInMultidisciplinaryPrograms != null
+              ? [
+                  res?.studentEnrollment
+                    ?.sanctionedSeatsInMultidisciplinaryPrograms,
+                ]
               : [{ year1: "", year2: "", year3: "" }]
           );
 
@@ -258,6 +274,11 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student1Auto.name}
                 value={form8Student1Auto.value}
@@ -267,10 +288,11 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the  first year of various programmes year-wise, during the last three years "
                 )}
               </Typography>
               <FinancialYearField
+                label="Academic year"
                 name={form8Student2.name}
                 value={form8Student2.value}
                 option={[
@@ -286,6 +308,7 @@ function StudentOutcomesMDAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                label="Academic year"
                 name={form8Student3.name}
                 value={form8Student3.value}
                 option={[
@@ -298,7 +321,7 @@ function StudentOutcomesMDAFC({ setCountValue }) {
               <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                 <Typography variant="h6">
                   {t(
-                    "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years_____ "
+                    "8.1.2 Percentage of students admitted in the first year of various multidisciplinary programmes against the sanctioned seats, during the last three years"
                   )}
                 </Typography>
               </Box>
@@ -314,14 +337,31 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.2.1 Total number students admitted in the  first year of various programmes year-wise, during the last three years "
                 )}
               </Typography>
               <FinancialYearField
+                label="Academic year"
                 name={form8Student4.name}
                 value={form8Student4.value}
                 option={[
-                  "Number of sanctioned seats in the first year of various programmes",
+                  "Number of students admitted in the first year of various programmes",
+                ]}
+              />
+            </Box>
+            {/*8.1.2.2*/}
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.2  Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                label="Academic year"
+                name={form8Student5.name}
+                value={form8Student5.value}
+                option={[
+                  "Number of sanctioned seats in the first year of various multidisciplinary programmes",
                 ]}
               />
             </Box>

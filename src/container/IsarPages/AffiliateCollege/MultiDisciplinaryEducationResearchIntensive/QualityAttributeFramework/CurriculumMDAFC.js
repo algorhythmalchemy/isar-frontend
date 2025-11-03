@@ -38,6 +38,11 @@ const CurriculumMDAFC = ({ setCountValue }) => {
   const [form1CurriculumAcademic, errorForm1CurriculumAcademic] = useField(
     "form1CurriculumAcademic"
   );
+
+  const [form1CurriculumAcademic1, errorForm1CurriculumAcademic1] = useField(
+    "form1CurriculumAcademic1"
+  );
+
   const [form1CurriculumAcademicDoc, errorForm1CurriculumAcademicDoc] =
     useField("form1CurriculumAcademicDoc");
   const [form1CurriculumIndian, errorForm1CurriculumIndian] = useField(
@@ -84,6 +89,12 @@ const CurriculumMDAFC = ({ setCountValue }) => {
             "form1CurriculumAcademic",
             res?.academicEnrichment?.nonCreditCoursesCount
           );
+
+          setFieldValue(
+            "form1CurriculumAcademic1",
+            res?.academicEnrichment?.nonCreditCoursesWithMultiDisciplinaryCount
+          );
+
           setFieldValue(
             "form1CurriculumAcademicDoc",
             res?.academicEnrichment?.supportingDocuments
@@ -168,6 +179,34 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                     errorForm1CurriculumAcademic.error && (
                       <FormHelperText>
                         {errorForm1CurriculumAcademic.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
+              </Grid>
+
+              {/* {new 1.1.2} */}
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.1.2 Number of Certificate courses (non credit) with multidisciplinary focus"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm1CurriculumAcademic1.touched &&
+                      errorForm1CurriculumAcademic1.error
+                  )}
+                >
+                  <InputTextField
+                    name={form1CurriculumAcademic1.name}
+                    value={form1CurriculumAcademic1.value}
+                  />
+                  {errorForm1CurriculumAcademic1.touched &&
+                    errorForm1CurriculumAcademic1.error && (
+                      <FormHelperText>
+                        {errorForm1CurriculumAcademic1.error}
                       </FormHelperText>
                     )}
                 </FormControl>

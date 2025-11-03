@@ -250,6 +250,7 @@ const ExtendedCurricularMDAFC = ({ setCountValue }) => {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Multi–disciplinary Clubs"),
                     t(
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
@@ -257,7 +258,7 @@ const ExtendedCurricularMDAFC = ({ setCountValue }) => {
                       "Participation of other institutions in such activities conducted by the clubs "
                     ),
                     t(
-                      "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
+                      "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -297,7 +298,7 @@ const ExtendedCurricularMDAFC = ({ setCountValue }) => {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of local Cultural/Professional organisations in such activities of the clubs "
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -664,6 +665,9 @@ const ExtendedCurricularMDAFC = ({ setCountValue }) => {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
+                    t(
+                      "Multidisciplinary  focused environmental Sustainability Projects"
+                    ),
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),
@@ -676,7 +680,6 @@ const ExtendedCurricularMDAFC = ({ setCountValue }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Vocational training"),
                     t("Any other, please specify"),
                   ]}
                 />

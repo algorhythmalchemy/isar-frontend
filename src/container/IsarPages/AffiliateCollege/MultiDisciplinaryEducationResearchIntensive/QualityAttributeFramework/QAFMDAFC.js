@@ -30,7 +30,7 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsRRLAFC";
+import { stepSchemas } from "./ValidationsMDAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -576,6 +576,8 @@ const QAFMDAFC = () => {
         academicEnrichment: {
           id: "1.1",
           nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
+          nonCreditCoursesWithMultiDisciplinaryCount:
+            stepValues?.form1CurriculumAcademic1,
           supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
         },
         indianKnowledgeSystem: {
@@ -668,6 +670,10 @@ const QAFMDAFC = () => {
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           expenditureYearWise: stepValues?.form3Infrastructure4,
+          upgradedLibraryForMultidisciplinaryLearning: Boolean(
+            stepValues?.form3Infrastructure12
+          ),
+
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -701,7 +707,7 @@ const QAFMDAFC = () => {
             data: stepValues?.form4Financial5[0],
             supportingDocuments: stepValues?.form4Financial6Doc,
           },
-          fundGeneration: {
+          researchFundExpenditure: {
             id: "4.1.2",
             data: stepValues?.form4Financial7[0],
             supportingDocuments: stepValues?.form4Financial7Doc,
@@ -912,7 +918,11 @@ const QAFMDAFC = () => {
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
           supportingDocuments: stepValues?.form8Student4Doc,
-          studentAdmittedInRuralAndRemoteProgram: stepValues?.form8Student4[0],
+          studentsAdmittedInMultidisciplinaryPrograms:
+            stepValues?.form8Student4[0],
+
+          sanctionedSeatsInMultidisciplinaryPrograms:
+            stepValues?.form8Student5[0],
         },
 
         passPercentage: {
@@ -949,6 +959,7 @@ const QAFMDAFC = () => {
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External1[0],
+          multiDisciplinaryResearchProjects: stepValues?.form9External6[0],
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchPublications: {
@@ -956,6 +967,7 @@ const QAFMDAFC = () => {
           journalAndProceedingsCount: stepValues?.form9External3,
           bookAndChapterCount: stepValues?.form9External4,
           supportingDocuments: stepValues?.form9External5Doc,
+          publicationsCount: stepValues?.form9External7,
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);

@@ -36,6 +36,10 @@ function ResearchAndInnovationMDAFC({ setCountValue }) {
   const { values, setFieldValue } = useFormikContext();
 
   const [form9External1, errorForm9External1] = useField("form9External1");
+
+  const [form9External7, errorForm9External7] = useField("form9External7");
+  const [form9External6, errorForm9External6] = useField("form9External6");
+
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
   const [form9External3, errorForm9External3] = useField("form9External3");
@@ -78,6 +82,9 @@ function ResearchAndInnovationMDAFC({ setCountValue }) {
           setFieldValue("form9External1", [
             res?.externalResearchGrants?.projectsCount,
           ]);
+          setFieldValue("form9External6", [
+            res?.externalResearchGrants?.multiDisciplinaryResearchProjects,
+          ]);
           setFieldValue(
             "form9External2Doc",
             res?.externalResearchGrants?.supportingDocuments || [
@@ -93,6 +100,11 @@ function ResearchAndInnovationMDAFC({ setCountValue }) {
           setFieldValue(
             "form9External4",
             res?.researchPublications?.bookAndChapterCount
+          );
+
+          setFieldValue(
+            "form9External7",
+            res?.researchPublications?.publicationsCount
           );
 
           setFieldValue(
@@ -181,6 +193,24 @@ function ResearchAndInnovationMDAFC({ setCountValue }) {
                   name={form9External1.name}
                   value={form9External1.value}
                   option={["Grants (INR in Lakhs) "]}
+                />
+              </Grid>
+
+              {/* {New 9.1.3} */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.1.3 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External6.name}
+                  value={form9External6.value}
+                  option={[
+                    "multidisciplinary research projects (INR in Lakhs) ",
+                  ]}
                 />
               </Grid>
 
@@ -335,6 +365,27 @@ function ResearchAndInnovationMDAFC({ setCountValue }) {
                     name={form9External4.name}
                     value={form9External4.value}
                     placeholder="Enter total books/publications"
+                  />
+                </FormControl>
+              </Grid>
+
+              {/* 9.2.3 new */}
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years.   "
+                  )}
+                </Typography>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External7.name}
+                    value={form9External7.value}
+                    placeholder="Enter total publications"
                   />
                 </FormControl>
               </Grid>

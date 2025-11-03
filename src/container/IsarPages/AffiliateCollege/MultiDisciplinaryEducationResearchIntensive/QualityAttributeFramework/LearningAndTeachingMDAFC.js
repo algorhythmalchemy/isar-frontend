@@ -165,10 +165,13 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
                     // t("Collaborative and Cooperative Learning"),
+                    t("Case-Based and Scenario-Based Learning"),
+                    t("Flipped Classroom with multidisciplinary  Content"),
+                    t("Problem-based Learning"),
                     t("Individual learning/self-study"),
                     // t("Technology-based learning"),
                     t("Peer teaching"),
-                    t("Problem-based Learning"),
+
                     t("Any other, please specify"),
                   ]}
                 />

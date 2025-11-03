@@ -32,6 +32,7 @@ export const intialValuesMD = {
   ],
   // Form 1 - Curriculum
   form1CurriculumAcademic: "",
+  form1CurriculumAcademic1: "",
   form1CurriculumAcademicDoc: [
     {
       purpose: "",
@@ -120,6 +121,17 @@ export const intialValuesMD = {
       fileId: "",
       optionId: "",
       questionId: "3.4",
+      previewUrl: "",
+    },
+  ],
+
+  form3Infrastructure12: "",
+  form3Infrastructure12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "3.2.3",
       previewUrl: "",
     },
   ],
@@ -232,6 +244,7 @@ export const intialValuesMD = {
   form8Student2: [{ year1: "", year2: "", year3: "" }],
   form8Student3: [{ year1: "", year2: "", year3: "" }],
   form8Student4: [{ year1: "", year2: "", year3: "" }],
+  form8Student5: [{ year1: "", year2: "", year3: "" }],
 
   form8Student4Doc: [
     {
@@ -313,6 +326,8 @@ export const intialValuesMD = {
       previewUrl: "",
     },
   ],
+  form9External6: [{ year1: "", year2: "", year3: "" }],
+  form9External7: "",
 
   // Form 10 - Sustainability Outcomes
   form10Field1: "",
