@@ -40,6 +40,8 @@ function StudentOutcomesRIAFC({ setCountValue }) {
     useField("form8Student1Auto");
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student17, errorForm8Student17] = useField("form8Student17");
+
   const [form8Student4Doc, errorForm2Student4Doc] =
     useField("form8Student4Doc");
 
@@ -103,7 +105,18 @@ function StudentOutcomesRIAFC({ setCountValue }) {
 
             res?.studentEnrollment?.studentsAdmitted != null
               ? [res?.studentEnrollment?.studentsAdmitted]
-              : [{ year1: "", year2: "", year3: "" }]
+              : [
+                  { year1: "", year2: "", year3: "" },
+                  { year1: "", year2: "", year3: "" },
+                ]
+          );
+
+          setFieldValue(
+            "form8Student17",
+
+            res?.studentEnrollment?.phdStudentsAdmittedCount != null
+              ? res?.studentEnrollment?.phdStudentsAdmittedCount
+              : ""
           );
 
           setFieldValue(
@@ -265,6 +278,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 value={form8Student2.value}
                 option={[
                   "Number of students admitted in the first year of various programmes",
+                  "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes",
                 ]}
               />
             </Box>
@@ -284,6 +298,31 @@ function StudentOutcomesRIAFC({ setCountValue }) {
               />
             </Box>
 
+            {/* {8.1.4} new */}
+
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "8.1.4 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm8Student17.touched && errorForm8Student17.error
+                  )}
+                >
+                  <InputTextField
+                    name={form8Student17.name}
+                    value={form8Student17.value}
+                  />
+                  {errorForm8Student17.touched && errorForm8Student17.error && (
+                    <FormHelperText>{errorForm8Student17.error}</FormHelperText>
+                  )}
+                </FormControl>
+              </Grid>
+            </Grid>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>

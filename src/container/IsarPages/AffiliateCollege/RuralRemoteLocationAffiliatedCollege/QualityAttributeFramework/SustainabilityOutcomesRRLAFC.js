@@ -28,6 +28,7 @@ import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 function SustainabilityOutcomesRRLAFC({ setCountValue }) {
   const { t } = useTranslation();
@@ -48,6 +49,13 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
+
+  const [form10Field14, errorForm10Field14] = useField("form10Field14"); // []
+  const [form10Field15, errorForm10Field15] = useField("form10Field15"); // []
+
+  const [form10Field17, errorForm10Field17] = useField("form10Field17"); // []
+  const [form10Field17Doc, errorForm10Field17Doc] =
+    useField("form10Field17Doc"); // []
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -84,6 +92,32 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,
           ]);
+
+          setFieldValue(
+            "form10Field14",
+            res?.communityActivities?.livelihoodOppurtunities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          setFieldValue(
+            "form10Field14OtherDetails",
+            res?.communityActivities?.livelihoodOppurtunities
+              ?.otherLivelihoodDetails
+          );
+          setFieldValue(
+            "form10Field15",
+            res?.communityActivities?.economicBenefits?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
           setFieldValue("form10Field5", [
             res?.communityActivities?.nssNccActivities?.studentsParticipated,
           ]);
@@ -133,6 +167,8 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
               documents: item,
             }))
           );
+
+          setFieldValue("form10Field17", res?.greenAudits?.feedback);
         } else {
           console.error("No data found");
         }
@@ -170,7 +206,7 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -393,6 +429,53 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                   </Box>
                 ))}
               </Grid>
+
+              {/* 10.1.3 */}
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "10.1.3 HEI’s intervention led to green livelihood opportunities in the rural/remote location"
+                    )}
+                  </Typography>
+                  <MultiSelectCheckboxField
+                    QuestionId="10.1.3"
+                    name="form10Field14"
+                    value={form10Field14.value}
+                    otherDetailsName={"form10Field14OtherDetails"}
+                    options={[
+                      t("organic farming"),
+                      t("solar technician roles"),
+                      t("agriculture entrepreneur"),
+                      t("Any other specify"),
+                    ]}
+                  />
+                </Grid>
+              </Grid>
+
+              {/* 10.1.4 */}
+              <Grid container direction="column" spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body1" gutterBottom>
+                    {t(
+                      "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
+                    )}
+                  </Typography>
+                  <MultiSelectCheckboxField
+                    QuestionId="10.1.3"
+                    name="form10Field15"
+                    value={form10Field15.value}
+                    options={[
+                      t("Reduced energy bills"),
+                      t("Increased income from ecofriendly enterprises"),
+                      t("Agricultural productivity"),
+                      t("Cost Savings for Households"),
+                      t("Funding and Market Linkages"),
+                      t("Entrepreneurship Development"),
+                    ]}
+                  />
+                </Grid>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -483,7 +566,7 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy / Wind energy "),
                     t("Biogas plant"),
                     // t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),
@@ -524,11 +607,53 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                   options={[
                     // t("Green Audit"),
                     t("Energy Audit"),
+                    t("Green Audit"),
                     t("Maintaining Clean and Green Campus"),
                     // t("Use of electric vehicles"),
                   ]}
                 />
               </Grid>
+            </Grid>
+
+            {/* {10.4.2} */}
+
+            <Grid size={{ xs: 12 }}>
+              <Typography variant="body1" gutterBottom>
+                10.4.2 Does HEI publish a Newsletter covering rural and remote
+                areas activities?
+              </Typography>
+              <FormControl
+                component="fieldset"
+                error={Boolean(
+                  errorForm10Field17.touched && errorForm10Field17.error
+                )}
+              >
+                <YesNoField
+                  name={form10Field17.name}
+                  value={form10Field17.value}
+                />
+                {errorForm10Field17.touched && errorForm10Field17.error && (
+                  <FormHelperText>{errorForm10Field17.error}</FormHelperText>
+                )}
+              </FormControl>
+              {form10Field17?.value?.toString() == "true" && (
+                <Box>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{t("Supporting Document")}</Typography>
+                  </Box>
+                  <SupportingDocument
+                    QuestionId={"10.4.2"}
+                    namePurpose={`${form10Field17Doc.name}.purpose`}
+                    nameFile={`${form10Field17Doc.name}.fileId`}
+                    namepreviewUrl={`${form10Field17Doc.name}.previewUrl`}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    fullWidth
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  />
+                </Box>
+              )}
             </Grid>
           </CardContent>
         </Card>

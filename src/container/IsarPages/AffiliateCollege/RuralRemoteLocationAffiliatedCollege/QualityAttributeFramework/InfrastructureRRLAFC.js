@@ -34,21 +34,20 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 const table1 = [
   { id: 1, label: "Classrooms" },
   { id: 2, label: "Teaching Laboratories" },
-  { id: 3, label: "Hostel" },
-  { id: 4, label: "Canteen" },
-  { id: 5, label: "Sports 	facilities" },
-  { id: 6, label: "Playground" },
-  { id: 7, label: "Separate, 	clean washrooms for girls and for boys" },
-  { id: 8, label: "Potable drinking water facilities" },
-  { id: 9, label: "Smart class rooms" },
+  { id: 3, label: "Playground" },
+  { id: 4, label: "Separate, clean washrooms for girls and for boys" },
+  { id: 5, label: "Potable drinking water facilities" },
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 6, label: "Language Lab" },
+  { id: 7, label: "Seminar halls" },
+  { id: 8, label: "Faculty common room" },
+  { id: 9, label: "Ladies 	common room" },
+  { id: 10, label: "Hostel" },
+  { id: 11, label: "Sports facilities" },
+  { id: 12, label: "Smart class rooms" },
+  { id: 13, label: "Canteen" },
 ];
 
 const InfrastructureRRLAFC = ({ setCountValue }) => {
@@ -347,7 +346,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "Percentage of expenditure on purchase/subscription of books, ebooks and digital resources/offline digital books during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -358,7 +357,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
             <Typography sx={{ mt: 2 }}>
               3.2.1{" "}
               {t(
-                "Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
 
@@ -379,7 +378,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books added (INR in Lakhs)",
                 "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
               label={t("Financial Year")}
@@ -504,7 +503,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
                 ),
                 t("Divyangjan-friendly washrooms"),
                 t(
-                  "Signage including tactile path, lights, display boards and sign posts"
+                  "Signage including tactilepath, lights, display boards and sign posts (in local language also)"
                 ),
                 t(
                   "Assistive technology and facilities for Divyangjan- accessible "

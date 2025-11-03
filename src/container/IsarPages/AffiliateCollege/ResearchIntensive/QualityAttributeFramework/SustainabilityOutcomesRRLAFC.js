@@ -170,7 +170,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities / Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -483,7 +483,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind energy"),
                     t("Biogas plant"),
                     // t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),

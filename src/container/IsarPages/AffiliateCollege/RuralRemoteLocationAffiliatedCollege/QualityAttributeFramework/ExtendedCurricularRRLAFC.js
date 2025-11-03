@@ -257,7 +257,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                       "Participation of other institutions in such activities conducted by the clubs "
                     ),
                     t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                      "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
                     ),
                   ]}
                 />
@@ -297,7 +297,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                      "Involvement of local Cultural/Professional organisations in such activities of the clubs "
                     ),
                   ]}
                 />
@@ -676,6 +676,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
+                    t("Vocational training"),
                     t("Any other, please specify"),
                   ]}
                 />

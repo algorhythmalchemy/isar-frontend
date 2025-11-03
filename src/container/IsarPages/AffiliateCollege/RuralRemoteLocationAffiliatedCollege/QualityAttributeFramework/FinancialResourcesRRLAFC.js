@@ -94,7 +94,7 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   {
                     purpose: "",
                     fileId: "",
-                    questionId: "4.1.1",
+                    questionId: "4.1.1.1",
                     previewUrl: "",
                   },
                 ]
@@ -114,6 +114,29 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
             res?.revenueData?.revenueExpenditure?.supportingDocuments.length ==
               0 ||
               res?.revenueData?.revenueExpenditure?.supportingDocuments == null
+              ? [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.1.2",
+                    previewUrl: "",
+                  },
+                ]
+              : res?.revenueData?.revenueExpenditure?.supportingDocuments
+          );
+
+          setFieldValue("form4Financial7", [
+            res?.revenueData?.fundGeneration?.data || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+          ]);
+
+          setFieldValue(
+            "form4Financial7Doc",
+            res?.revenueData?.fundGeneration?.supportingDocuments.length == 0 ||
+              res?.revenueData?.fundGeneration?.supportingDocuments == null
               ? [
                   {
                     purpose: "",
@@ -436,7 +459,7 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                   />
                 </Box>
 
-                {form4Financial6Doc.value.map((item, idx) => (
+                {form4Financial7Doc.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{

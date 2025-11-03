@@ -40,6 +40,8 @@ function StudentOutcomesRRLAFC({ setCountValue }) {
     useField("form8Student1Auto");
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student4, errorForm8Student4] = useField("form8Student4");
+
   const [form8Student4Doc, errorForm2Student4Doc] =
     useField("form8Student4Doc");
 
@@ -110,6 +112,14 @@ function StudentOutcomesRRLAFC({ setCountValue }) {
             "form8Student3",
             res?.studentEnrollment?.sanctionedSeats != null
               ? [res?.studentEnrollment?.sanctionedSeats]
+              : [{ year1: "", year2: "", year3: "" }]
+          );
+
+          setFieldValue(
+            "form8Student4",
+            res?.studentEnrollment?.studentAdmittedInRuralAndRemoteProgram !=
+              null
+              ? [res?.studentEnrollment?.studentAdmittedInRuralAndRemoteProgram]
               : [{ year1: "", year2: "", year3: "" }]
           );
 
@@ -272,7 +282,7 @@ function StudentOutcomesRRLAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -283,7 +293,38 @@ function StudentOutcomesRRLAFC({ setCountValue }) {
                 ]}
               />
             </Box>
+            {/*8.1.2*/}
+            <Box>
+              <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+                <Typography variant="h6">
+                  {t(
+                    "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years_____ "
+                  )}
+                </Typography>
+              </Box>
+              {/* % admitted */}
+              <FormControl fullWidth sx={{ mb: 3 }}>
+                <AutoFieldText
+                  name={form8Student1Auto.name}
+                  value={form8Student1Auto.value}
+                />
+              </FormControl>
+            </Box>
 
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student4.name}
+                value={form8Student4.value}
+                option={[
+                  "Number of sanctioned seats in the first year of various programmes",
+                ]}
+              />
+            </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
