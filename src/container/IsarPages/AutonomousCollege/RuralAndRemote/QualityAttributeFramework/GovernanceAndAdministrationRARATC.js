@@ -26,26 +26,6 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const collaborationOptions = [
-    { collaborationId: "collab_student_exchange", label: "Student exchange" },
-    { collaborationId: "collab_faculty_exchange", label: "Faculty exchange" },
-    {
-      collaborationId: "collab_networking",
-      label: "Networking and sharing of resources",
-    },
-    { collaborationId: "collab_mentorship", label: "Mentorship programmes" },
-    { collaborationId: "collab_research", label: "Research Collaboration" },
-    {
-      collaborationId: "collab_industry_community",
-      label: "Industry / Community collaboration",
-    },
-    {
-      collaborationId: "collab_special_collaboration",
-      label:
-        "Special collaborations to overcome disadvantage of Rural and remote location",
-    },
-  ];
-
   const ITEMS = [
     { id: "a", label: "Student exchange" },
     { id: "b", label: "Faculty exchange" },
@@ -540,11 +520,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationTable
-                  name="form7Field11"
-                  options={collaborationOptions}
-                  ITEMS={ITEMS}
-                />
+                <CollaborationTable name="form7Field11" ITEMS={ITEMS} />
               </Grid>
             </Grid>
           </CardContent>

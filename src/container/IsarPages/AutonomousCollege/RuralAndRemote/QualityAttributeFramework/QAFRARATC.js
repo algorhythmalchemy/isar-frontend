@@ -812,7 +812,7 @@ const QAFRARATC = () => {
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
-          fundgenerated: {
+          fundGeneration: {
             id: "4.1.2.1",
             data: stepValues?.form4Financial26[0],
             supportingDocuments: stepValues?.form4Financial26Doc,
@@ -1128,11 +1128,46 @@ const QAFRARATC = () => {
             totalCommunityActivities: stepValues?.form10Field7[0],
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
+
+          livelihoodOppurtunities: {
+            id: "10.1.3",
+            selectedLivelihoodOptions: stepValues?.form10Field12?.map(
+              (item) => item?.optionId
+            ),
+            otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+            supportingDocuments: stepValues?.form10Field12?.map(
+              (item) => item?.documents
+            ),
+          },
+
+          economicBenefits: {
+            id: "10.1.4",
+            selectedBenefits: stepValues?.form10Field22?.map(
+              (item) => item?.optionId
+            ),
+            otherEconomicBenefitsDetails:
+              stepValues?.form10EconimicbenfitsDetails,
+            supportingDocuments: stepValues?.form10Field22?.map(
+              (item) => item?.documents
+            ),
+          },
+
+          localPolicyInfluence: {
+            id: "10.1.5",
+            supportingDocuments:
+              stepValues?.form10Field29 === "true"
+                ? [stepValues?.form10Field29Doc]
+                : null,
+            hasInfluenced: stepValues?.form10Field29,
+          },
+
+          sustainableDevelopmentGoals: {
+            id: "10.1.6",
+            addressedGoals: stepValues?.form10Field96,
+            supportingDocuments: [],
+          },
+
           supportingDocuments: stepValues?.form10Field10Doc,
-        },
-        panchayatMunicipalities: {
-          id: "10.1.5",
-          planning: stepValues?.form10Field29,
         },
         waterAndWasteManagement: {
           id: "10.2",
@@ -1148,45 +1183,28 @@ const QAFRARATC = () => {
           selectedProgressionIds: stepValues?.form10Field19?.map(
             (item) => item?.optionId
           ),
-          otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+          otherMeasureDetails: stepValues?.form10NetOtherMeasureDetails,
           supportingDocuments: stepValues?.form10Field19?.map(
             (item) => item?.documents
           ),
-        },
-        heiIntervation: {
-          id: "10.1.3",
-          newsletter: stepValues?.form10Field29,
-          supportingDocuments: [stepValues?.form10Field29Doc],
-        },
-        economicBenefits: {
-          id: "10.1.4",
-          selectedProgressionIds: stepValues?.form10Field22?.map(
-            (item) => item?.optionId
-          ),
-          otherMeasureDetails: stepValues?.form10EconimicbenfitsDetails,
-          supportingDocuments: stepValues?.form10Field22?.map(
-            (item) => item?.documents
-          ),
-        },
-        heiInfluenced: {
-          id: "10.1.5",
-          selectedMonitoringIds: stepValues?.form10Field29?.map(
-            (item) => item?.optionId
-          ),
-          supportingDocuments: [stepValues?.form10Field29Doc],
         },
         greenAudits: {
           id: "10.4",
           selectedMonitoringIds: stepValues?.form10Field13?.map(
             (item) => item?.optionId
           ),
+          supportingDocuments: stepValues?.form10Field13?.map(
+            (item) => item?.documents
+          ),
 
-          supportingDocuments: stepValues?.form10Field10Doc,
-        },
-        heiPublisher: {
-          id: "10.4.2",
-          newsletter: stepValues?.form10Field18,
-          supportingDocuments: [stepValues?.form10Field18Doc],
+          newsletterPublication: {
+            id: "10.4.2",
+            supportingDocuments:
+              stepValues?.form10Field18 === "true"
+                ? [stepValues?.form10Field18Doc]
+                : null,
+            isPublished: stepValues?.form10Field18,
+          },
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
@@ -1238,10 +1256,8 @@ const QAFRARATC = () => {
         {t("Attributes of Quality (AoQ)")}
       </Typography>
       <Formik
-        initialValues={{
-          ...valuesA,
-        }}
-        validationSchema={stepSchemas[RARATCCurrentStep]}
+        initialValues={valuesA}
+        // validationSchema={stepSchemas[RARATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

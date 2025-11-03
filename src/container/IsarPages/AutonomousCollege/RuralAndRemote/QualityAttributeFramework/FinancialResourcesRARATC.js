@@ -115,11 +115,11 @@ const FinancialResourcesRARATC = ({ setCountValue }) => {
             ]
           );
           setFieldValue("form4Financial26", [
-            res?.revenueData?.fundgenerated?.data,
+            res?.revenueData?.fundGeneration?.data,
           ]);
           setFieldValue(
             "form4Financial26Doc",
-            res?.revenueData?.fundgenerated?.supportingDocuments || [
+            res?.revenueData?.fundGeneration?.supportingDocuments || [
               {
                 purpose: "",
                 fileId: "",

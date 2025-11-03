@@ -29,6 +29,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import YesNoField from "@/components/InputFields/YesNoField";
+import InputTextField from "@/components/InputFields/InputTextField";
 
 const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -61,6 +62,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
     useField("form10Field18Doc");
   const [form10Field122Doc, errorForm10Field122Doc] =
     useField("form10Field122Doc"); // [{ purpose, fileId }]
+  const [form10Field96, errorForm10Field96] = useField("form10Field96");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -114,6 +116,11 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           ]);
 
           setFieldValue(
+            "form10Field96",
+            res?.communityActivities?.sustainableDevelopmentGoals
+          );
+
+          setFieldValue(
             "form10Field10Doc",
             res?.communityActivities?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
@@ -146,16 +153,16 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           );
 
           setFieldValue(
-            "form10OtherMeasureDetails",
-            res?.netZeroProgression?.otherMeasureDetails
+            "form10EconimicbenfitsDetails",
+            res?.communityActivities?.economicBenefits
+              ?.otherEconomicBenefitsDetails
           );
-
           setFieldValue(
             "form10Field29",
-            res?.panchayatMunicipalities?.planning
+            res?.communityActivities?.localPolicyInfluence?.hasInfluenced
           );
           setFieldValue(
-            "form10EconimicbenfitsDetails",
+            "form10NetOtherMeasureDetails",
             res?.netZeroProgression?.otherMeasureDetails
           );
 
@@ -176,13 +183,22 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           );
 
           setFieldValue(
+            "form10OtherMeasureDetails",
+            res?.communityActivities?.livelihoodOppurtunities
+              ?.selectedLivelihoodOptions
+          );
+
+          setFieldValue(
             "form10Field122Doc",
             res?.communityActivities?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
             ]
           );
 
-          setFieldValue("form10Field18", res?.heiPublisher?.newsletter);
+          setFieldValue(
+            "form10Field18",
+            res?.greenAudits?.newsletterPublication?.isPublished
+          );
         } else {
           console.error("No data found");
         }
@@ -428,7 +444,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   t("organic farming"),
                   t("solar techician roles"),
                   t("agriculture entrepreneur"),
-                  t("Any other specify"),
+                  t("Any other, please specify"),
                 ]}
               />
 
@@ -442,7 +458,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
 
               <MultiSelectCheckboxField
                 QuestionId="10.1.4"
-                name="form10Field12"
+                name="form10Field22"
                 value={form10Field22.value}
                 otherDetailsName={"form10EconimicbenfitsDetails"}
                 options={[
@@ -456,51 +472,50 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
               />
 
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
+                <Typography gutterBottom>
                   {t(
                     "10.1.5 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning ?"
                   )}
                 </Typography>
-              </Grid>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm10Field29.touched && errorForm10Field29.error
+                  )}
+                >
+                  <YesNoField
+                    name={form10Field29.name}
+                    value={form10Field29.value}
+                  />
+                  {errorForm10Field29.touched && errorForm10Field29.error && (
+                    <FormHelperText>{errorForm10Field29.error}</FormHelperText>
+                  )}
+                </FormControl>
 
-              <FormControl
-                component="fieldset"
-                error={Boolean(
-                  errorForm10Field29.touched && errorForm10Field29.error
-                )}
-              >
-                <YesNoField
-                  name={form10Field29.name}
-                  value={form10Field29.value}
-                />
-                {errorForm10Field29.touched && errorForm10Field29.error && (
-                  <FormHelperText>{errorForm10Field29.error}</FormHelperText>
-                )}
-              </FormControl>
-
-              {form10Field29?.value.toString() == "true" && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                    <HelpTooltip
-                      title={t(
-                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                      )}
+                {form10Field29?.value?.toString() == "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      <HelpTooltip
+                        title={t(
+                          "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
+                        )}
+                      />
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"10.1.5"}
+                      namePurpose={`${form10Field29Doc.name}.purpose`}
+                      nameFile={`${form10Field29Doc.name}.fileId`}
+                      namepreviewUrl={`${form10Field29Doc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="Choose a file"
                     />
                   </Box>
-                  <SupportingDocument
-                    QuestionId={"1.1"}
-                    namePurpose={`${form10Field29Doc.name}.purpose`}
-                    nameFile={`${form10Field29Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field29Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
-                </Box>
-              )}
+                )}
+              </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6">
@@ -509,6 +524,14 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   )}
                 </Typography>
               </Grid>
+
+              <FormControl sx={{ mb: 3 }}>
+                <InputTextField
+                  name={form10Field96.name}
+                  value={form10Field96.value}
+                  label={"Please Enter Number"}
+                />
+              </FormControl>
             </Grid>
           </CardContent>
         </Card>
@@ -590,7 +613,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   QuestionId="10.3"
                   name="form10Field19"
                   value={form10Field19.value}
-                  otherDetailsName={"form10OtherMeasureDetails"}
+                  otherDetailsName={"form10NetOtherMeasureDetails"}
                   options={[
                     t("Solar energy/Wind energy"),
                     t("Biogas plant"),
@@ -657,19 +680,13 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   <FormHelperText>{errorForm10Field18.error}</FormHelperText>
                 )}
               </FormControl>
-              {form10Field18?.value.toString() == "true" && (
+              {form10Field18?.value == "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    <HelpTooltip
-                      title={
-                        t()
-                        // "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                      }
-                    />
                   </Box>
                   <SupportingDocument
-                    QuestionId={"1.1"}
+                    QuestionId={"10.4.2"}
                     namePurpose={`${form10Field18Doc.name}.purpose`}
                     nameFile={`${form10Field18Doc.name}.fileId`}
                     namepreviewUrl={`${form10Field18Doc.name}.previewUrl`}

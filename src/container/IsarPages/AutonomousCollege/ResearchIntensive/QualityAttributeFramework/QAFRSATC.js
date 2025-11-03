@@ -573,13 +573,14 @@ const QAFRSATC = () => {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
-          id: "1.1",
-          supportingDocuments: stepValues?.form1Curriculum1Doc,
+          id: "1.1.1",
+          supportingDocuments: [stepValues?.form1Curriculum1Doc],
           isObeAligned: stepValues?.form1Curriculum1,
-
-          id: "1.1.2",
-          supportingDocuments: stepValues?.form1Curriculum14Doc,
-          isResearchFocus: stepValues?.form1Curriculum14,
+          researchFocus: {
+            id: "1.1.2",
+            isResearchFocus: stepValues?.form1Curriculum14,
+            supportingDocuments: [stepValues?.form1Curriculum14Doc],
+          },
         },
 
         stakeholderParticipation: {
@@ -648,6 +649,7 @@ const QAFRSATC = () => {
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
+      // console.log("form 1 ---> ", form1PayLoad);
       submitCurriculumForm1(form1PayLoad);
     } else if (RSATCCurrentStep == 1) {
       // Faculty Resources Form
@@ -1144,7 +1146,6 @@ const QAFRSATC = () => {
           supportingDocuments: stepValues?.form9External7Doc,
         },
       };
-      console.log("form9Payload ---> ", form9Payload);
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (RSATCCurrentStep == 9) {
       // Sustainability Outcomes Form
@@ -1159,37 +1160,13 @@ const QAFRSATC = () => {
             totalCommunityActivities: stepValues?.form10Field7[0],
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
-
           projectCount: {
             id: "10.1.3",
-            projectCount: stepValues?.form10Field12[0]?.optionId,
-            supportingDocuments: stepValues?.form10Field22?.map(
+            projectsCount: stepValues?.form10Field12[0]?.optionId,
+            supportingDocuments: stepValues?.form10Field12?.map(
               (item) => item?.documents
             ),
           },
-
-          // economicBenefits: {
-          //   id: "10.1.4",
-          //   selectedBenefits: stepValues?.form10Field22?.map(
-          //     (item) => item?.optionId
-          //   ),
-          //   otherEconomicBenefitsDetails:
-          //     stepValues?.form10EconimicbenfitsDetails,
-          //   supportingDocuments: stepValues?.form10Field22?.map(
-          //     (item) => item?.documents
-          //   ),
-          // },
-
-          localPolicyInfluence: {
-            id: "10.1.5",
-            // supportingDocuments: stepValues?.form10Field29Doc,
-            supportingDocuments: stepValues?.form10Field29Doc?.map(
-              (item) => item?.documents
-            ),
-            hasInfluenced: stepValues?.form10Field29,
-          },
-          ruralCommunityInitiativesCount: stepValues?.form6Field44,
-
           supportingDocuments: stepValues?.form10Field10Doc,
         },
 
@@ -1217,14 +1194,9 @@ const QAFRSATC = () => {
           selectedMonitoringIds: stepValues?.form10Field13?.map(
             (item) => item?.optionId
           ),
-
-          supportingDocuments: stepValues?.form10Field10Doc,
-
-          newsletterPublication: {
-            id: "10.4",
-            isPublished: stepValues?.form10Field18,
-            supportingDocuments: [stepValues?.form10Field18Doc],
-          },
+          supportingDocuments: stepValues?.form10Field13?.map(
+            (item) => item?.documents
+          ),
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);

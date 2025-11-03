@@ -3,37 +3,6 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   RARATCCurrentStep: 0,
   valuesA: {
-    // Form 0 - Extend Profile
-    form0Field1: [{ year1: "", year2: "", year3: "" }],
-    form0Field1Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        optionId: "",
-        questionId: "0.1",
-        previewUrl: "",
-      },
-    ],
-    form0Field2: [{ year1: "", year2: "", year3: "" }],
-    form0Field2Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        optionId: "",
-        questionId: "0.2",
-        previewUrl: "",
-      },
-    ],
-    form0Field3: "",
-    form0Field3Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        optionId: "",
-        questionId: "0.3",
-        previewUrl: "",
-      },
-    ],
     // Form 1 - Curriculum
     form1Curriculum1: "",
     form1Curriculum1Doc: {
@@ -491,10 +460,18 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form10Field29Doc: {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "10.1.5",
+      previewUrl: "",
+    },
     form10Field11: [],
     form10Field12: [],
     form10Field22: [],
     form10Field29: "",
+    form10Field96: "",
     form10Field19: [],
     form10Field18: "",
     form10Field18Doc: {
@@ -515,6 +492,9 @@ const initialState = {
     ],
 
     form10OtherMeasureDetails: "",
+    form10NetOtherMeasureDetails: "",
+    form10EconimicbenfitsDetails: "",
+
     // form10OtherMeasureFile: null,
     // form10OtherMeasureOption: [],
     form10Field13: [],

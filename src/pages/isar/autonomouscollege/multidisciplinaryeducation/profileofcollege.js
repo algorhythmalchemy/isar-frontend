@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ProfileOfMLTATC from "@/container/IsarPages/AutonomousCollege/MultidisciplinaryEducation/ProfileOfAutonomousCollege/ProfileOfMLTATC";
+
 export default function ProfileOfMultidisciplinaryEducationAutonomousCollege() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function ProfileOfMultidisciplinaryEducationAutonomousCollege() {
           content="Profile of College | Multi disciplinary Education and Research Intensive Autonomous College | NAAC"
         />
       </Head>
-      <p>
-        Profile of College | Multi disciplinary Education and Research Intensive
-        Autonomous College | NAAC
-      </p>
+      <ProfileOfMLTATC />
     </Box>
   );
 }

@@ -14,6 +14,7 @@ import uiHelperSlice from "./uiHelperSlice";
 import RARATCSLICE from "./ISARSlices/AutonomousCollege/ruralandremote";
 import TEIAFCSLICE from "./ISARSlices/AffiliateCollege/teachingIntensive";
 import RSATCSLICE from "./ISARSlices/AutonomousCollege/researchintensive";
+import MLTATCSLICE from "./ISARSlices/AutonomousCollege/multidisciplinaryeducation";
 import RSUSlice from "./ISARSlices/University/researchIntensive";
 import TEIUSlice from "./ISARSlices/University/teachingIntensive";
 import MLTUSlice from "./ISARSlices/University/multidiscplinary";
@@ -38,11 +39,12 @@ const store = configureStore({
     isarteiafcform: TEIAFCSLICE,
     isarskuform: isarSKUSlice,
     isarrsatcform: RSATCSLICE,
+    isarmltatcform: MLTATCSLICE,
     rs_university: RSUSlice,
     tei_university: TEIUSlice,
     mlt_university: MLTUSlice,
     rar_university: RARUSlice,
-     isarteiatcform: TEIATCSlice,
+    isarteiatcform: TEIATCSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,

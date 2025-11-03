@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFMLTATC from "@/container/IsarPages/AutonomousCollege/MultidisciplinaryEducation/QualityAttributeFramework/QAFMLTATC";
+
 export default function QAFMultidisciplinaryEducationAutonomousCollege() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function QAFMultidisciplinaryEducationAutonomousCollege() {
           content="QAF | Multi disciplinary Education and Research Intensive Autonomous College | NAAC"
         />
       </Head>
-      <p>
-        QAF | Multi disciplinary Education and Research Intensive Autonomous
-        College | NAAC
-      </p>
+      <QAFMLTATC />
     </Box>
   );
 }

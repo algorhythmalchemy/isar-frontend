@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExecutiveSummaryMLTATC from "@/container/IsarPages/AutonomousCollege/MultidisciplinaryEducation/ExecutiveSummary/ExecutiveSummaryMLTATC";
+
 export default function ExecutiveSummaryMultidisciplinaryEducationAutonomousCollege() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function ExecutiveSummaryMultidisciplinaryEducationAutonomousColl
           content="Executive Summary | Multi disciplinary Education and Research Intensive Autonomous College | NAAC"
         />
       </Head>
-      <p>
-        Executive Summary | Multi disciplinary Education and Research Intensive
-        Autonomous College | NAAC
-      </p>
+      <ExecutiveSummaryMLTATC />
     </Box>
   );
 }

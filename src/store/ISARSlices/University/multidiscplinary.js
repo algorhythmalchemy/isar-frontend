@@ -3,38 +3,6 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   MLTUniversitycurrentStep: 0,
   valuesA: {
-    // Form 0 - Extend Profile
-    form0Field1: [{ year1: "", year2: "", year3: "" }],
-    form0Field1Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        optionId: "",
-        questionId: "0.1",
-        previewUrl: "",
-      },
-    ],
-    form0Field2: [{ year1: "", year2: "", year3: "" }],
-    form0Field2Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        optionId: "",
-        questionId: "0.2",
-        previewUrl: "",
-      },
-    ],
-    form0Field3: "",
-    form0Field3Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        optionId: "",
-        questionId: "0.3",
-        previewUrl: "",
-      },
-    ],
-
     // Form 1 - Curriculum
     form1Curriculum1: "",
     form1Curriculum1Doc: {
@@ -609,5 +577,6 @@ const formWizardSlice = createSlice({
   },
 });
 
-export const { saveMLTUniversityStep, setMLTUniversityStep } = formWizardSlice.actions;
+export const { saveMLTUniversityStep, setMLTUniversityStep } =
+  formWizardSlice.actions;
 export default formWizardSlice.reducer;

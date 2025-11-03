@@ -57,7 +57,6 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
   const [form10Field29Doc, errorForm10Field29Doc] =
     useField("form10Field29Doc");
   const [form10Field19, errorForm10Field19] = useField("form10Field19"); // []
-  const [form10Field18, errorForm10Field18] = useField("form10Field18"); // []
   const [form10Field18Doc, errorform10Field18Doc] =
     useField("form10Field18Doc");
   const [form10Field122Doc, errorForm10Field122Doc] =
@@ -186,15 +185,10 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
             ]
           );
 
-          setFieldValue(
-            "form10Field12",
-            res?.communityActivities?.projectCount
-          );
-
-          setFieldValue(
-            "form10Field18",
-            res?.greenAudits?.newsletterPublication
-          );
+          // setFieldValue(
+          //   "form10Field12",
+          //   res?.communityActivities?.projectCount?.projectsCount
+          // );
         } else {
           console.error("No data found");
         }
@@ -435,7 +429,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 QuestionId="10.1.3"
                 name="form10Field12"
                 value={form10Field12.value}
-                otherDetailsName={"form10OtherMeasureDetails"}
+                otherDetailsName={"form12OtherMeasureDetails"}
                 options={[t("None"), t("1-2"), t("3-5"), t("More than 5")]}
               />
 
@@ -644,6 +638,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                   QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
+                  otherDetailsName={"form13OtherMeasureDetails"}
                   options={[
                     t("Green Audit"),
                     t("Energy Audit"),
@@ -652,50 +647,6 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
-              <Typography variant="body1" gutterBottom>
-                {t(
-                  "10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities?"
-                )}
-              </Typography>
-
-              <FormControl
-                component="fieldset"
-                error={Boolean(
-                  errorForm10Field18.touched && errorForm10Field18.error
-                )}
-              >
-                <YesNoField
-                  name={form10Field18.name}
-                  value={form10Field18.value}
-                />
-                {errorForm10Field18.touched && errorForm10Field18.error && (
-                  <FormHelperText>{errorForm10Field18.error}</FormHelperText>
-                )}
-              </FormControl>
-              {form10Field18?.value == "true" && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                    <HelpTooltip
-                      title={
-                        t()
-                        // "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                      }
-                    />
-                  </Box>
-                  <SupportingDocument
-                    QuestionId={"10.4"}
-                    namePurpose={`${form10Field18Doc.name}.purpose`}
-                    nameFile={`${form10Field18Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field18Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
-                </Box>
-              )}
             </Grid>
           </CardContent>
         </Card>

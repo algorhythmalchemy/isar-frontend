@@ -48,7 +48,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
   const [form1Curriculum14, errorForm1Curriculum14] =
     useField("form1Curriculum14");
   const [form1Curriculum14Doc, errorForm1Curriculum14Doc] = useField(
-    "form1Curriculum1Doc"
+    "form1Curriculum14Doc"
   );
 
   const [form1Curriculum2, errorForm1Curriculum2] =
@@ -136,11 +136,11 @@ const CurriculumRSATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form1Curriculum14",
-            res?.outcomeBasedCurriculum?.isResearchFocus
+            res?.outcomeBasedCurriculum?.researchFocus?.isResearchFocus
           );
           setFieldValue(
             "form1Curriculum14Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments[1]
           );
 
           // 1.2 Stakeholder Participation
@@ -294,7 +294,8 @@ const CurriculumRSATC = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+
+            {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -306,9 +307,9 @@ const CurriculumRSATC = ({ setCountValue }) => {
                 </Box>
                 <SupportingDocument
                   QuestionId={"1.1.1"}
-                  namePurpose={`form1Curriculum1Doc[0].purpose`}
-                  nameFile={`form1Curriculum1Doc[0].fileId`}
-                  namepreviewUrl={`form1Curriculum1Doc[0].previewUrl`}
+                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
+                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
+                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
                   acceptedFileTypes=".pdf,.xls,.xlsx"
                   maxFileSizeMB={10}
                   fullWidth
@@ -340,7 +341,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {String(form1Curriculum14?.value) === "true" && (
+            {form1Curriculum14?.value?.toString() === "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -352,9 +353,9 @@ const CurriculumRSATC = ({ setCountValue }) => {
                 </Box>
                 <SupportingDocument
                   QuestionId={"1.1.2"}
-                  namePurpose={`form1Curriculum14Doc[0].purpose`}
-                  nameFile={`form1Curriculum14Doc[0].fileId`}
-                  namepreviewUrl={`form1Curriculum14Doc[0].previewUrl`}
+                  namePurpose={`${form1Curriculum14Doc.name}.purpose`}
+                  nameFile={`${form1Curriculum14Doc.name}.fileId`}
+                  namepreviewUrl={`${form1Curriculum14Doc.name}.previewUrl`}
                   acceptedFileTypes=".pdf,.xls,.xlsx"
                   maxFileSizeMB={10}
                   fullWidth

@@ -34,7 +34,7 @@ import { stepSchemas } from "./ValidationMLTU";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setMLTUniversityStep } from "@/store/ISARSlices/University/multidiscplinary";;
+import { setMLTUniversityStep } from "@/store/ISARSlices/University/multidiscplinary";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
@@ -69,7 +69,7 @@ const QAFMLTU = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { MLTUniversitycurrentStep, valuesA, valuesB } = useSelector(
+  const { MLTUniversitycurrentStep, valuesA } = useSelector(
     (s) => s.mlt_university
   );
 
@@ -1351,7 +1351,9 @@ const QAFMLTU = () => {
                         onChange={() =>
                           dispatch(
                             setMLTUniversityStep(
-                              MLTUniversitycurrentStep === globalIndex ? null : globalIndex
+                              MLTUniversitycurrentStep === globalIndex
+                                ? null
+                                : globalIndex
                             )
                           )
                         }
@@ -1419,7 +1421,9 @@ const QAFMLTU = () => {
                               <Button
                                 variant="outlined"
                                 onClick={() =>
-                                  dispatch(setMLTUniversityStep(globalIndex - 1))
+                                  dispatch(
+                                    setMLTUniversityStep(globalIndex - 1)
+                                  )
                                 }
                                 sx={{ mr: 1 }}
                               >
