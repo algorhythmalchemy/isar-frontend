@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExtendedProfileMLTU from "@/container/IsarPages/University/Multidiscplinary/ExtendedProfile/ExtendedProfileMLTU";
+
 export default function ExtendedProfileMultidisciplinaryEducationUniversity() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function ExtendedProfileMultidisciplinaryEducationUniversity() {
           content="Extended Profile | Multi disciplinary Education and Research Intensive University | NAAC"
         />
       </Head>
-      <p>
-        Extended Profile | Multi disciplinary Education and Research Intensive
-        University | NAAC
-      </p>
+      <ExtendedProfileMLTU />
     </Box>
   );
 }

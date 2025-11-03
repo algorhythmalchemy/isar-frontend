@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import StudentDetailsMLTU from "@/container/IsarPages/University/Multidiscplinary/StudentDetails/StudentDetailsMLTU";
+
 export default function StudentDetailsMultidisciplinaryEducationUniversity() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function StudentDetailsMultidisciplinaryEducationUniversity() {
           content="Student Details for Satisfaction Survey | Multi disciplinary Education and Research Intensive University | NAAC"
         />
       </Head>
-      <p>
-        Student Details for Satisfaction Survey | Multi disciplinary Education
-        and Research Intensive University | NAAC
-      </p>
+      <StudentDetailsMLTU />
     </Box>
   );
 }
