@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+import ExecutiveSummaryMDAFC from "@/container/IsarPages/AffiliateCollege/MultiDisciplinaryEducationResearchIntensive/ExecutiveSummary/ExecutiveSummaryMDAFC";
 
 export default function ExecutiveSummaryMultidisciplinaryEducationAffiliateCollege() {
   return (
@@ -25,10 +26,7 @@ export default function ExecutiveSummaryMultidisciplinaryEducationAffiliateColle
           content="Executive Summary | Multi disciplinary Education and Research Intensive Affiliate College | NAAC"
         />
       </Head>
-      <p>
-        Executive Summary | Multi disciplinary Education and Research Intensive
-        Affiliate College | NAAC
-      </p>
+      <ExecutiveSummaryMDAFC />
     </Box>
   );
 }

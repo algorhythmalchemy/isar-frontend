@@ -114,7 +114,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
-    getFacultyResources(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(3);

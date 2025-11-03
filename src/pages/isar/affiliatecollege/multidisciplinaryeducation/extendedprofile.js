@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+import ExtendedProfileMDAFC from "@/container/IsarPages/AffiliateCollege/MultiDisciplinaryEducationResearchIntensive/ExtendedProfile/ExtendedProfileMDAFC";
 
 export default function ExtendedProfileMultidisciplinaryEducationAffiliateCollege() {
   return (
@@ -25,10 +26,7 @@ export default function ExtendedProfileMultidisciplinaryEducationAffiliateColleg
           content="Extended Profile | Multi disciplinary Education and Research Intensive Affiliate College | NAAC"
         />
       </Head>
-      <p>
-        Extended Profile | Multi disciplinary Education and Research Intensive
-        Affiliate College | NAAC
-      </p>
+      <ExtendedProfileMDAFC />
     </Box>
   );
 }

@@ -91,6 +91,11 @@ function IsarPages() {
             res?.instituteDiscipline?.toLowerCase() === "research intensive"
           ) {
             router.push(`${routes?.ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY}`);
+          } else if (
+            res?.instituteDiscipline?.toLowerCase() ===
+            "multi disciplinary education and research intensive"
+          ) {
+            router.push(`${routes?.ISAR_MLT_COLLEGE_EXECUTIVE_SUMMARY}`);
           }
         } else if (
           res?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AUTONOMOUS ||
