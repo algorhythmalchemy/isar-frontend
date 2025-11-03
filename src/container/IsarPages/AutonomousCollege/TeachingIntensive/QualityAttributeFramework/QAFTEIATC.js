@@ -1,0 +1,1363 @@
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
+
+import CheckIcon from "@mui/icons-material/Check";
+
+import { Form, Formik } from "formik";
+import { useDispatch, useSelector } from "react-redux";
+import { useRouter } from "next/router";
+import { useTranslation } from "react-i18next";
+
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+
+import {
+  submitCurriculum,
+  submitExtendedCurricularEngagements,
+  submitFacultyResources,
+  submitFinancialResourcesManagement,
+  submitGovernanceAdministration,
+  submitInfrastructure,
+  submitLearningTeaching,
+  submitResearchInnovationOutcomes,
+  submitStudentOutcomes,
+  submitSustainabilityOutcomes,
+  submitUniquenessImpact,
+} from "@/container/IsarPages/ISARAPIServices";
+import { stepSchemas } from "./ValidationsTEIATC";
+
+import { useAuth } from "@/context/AuthContext";
+
+import { API_VARIANT_TYPE } from "@/utils/constant";
+import routes from "@/utils/routes";
+import { setCollegeTEIATCStep } from "@/store/ISARSlices/AutonomousCollege/teachingintensive";
+
+// Section A Forms
+const CurriculumTEIATC = lazy(() => import("./CurriculumTEIATC"));
+const FacultyResourcesTEIATC = lazy(() => import("./FacultyResourcesTEIATC"));
+const InfrastructureTEIATC = lazy(() => import("./InfrastructureTEIATC"));
+const FinancialResourcesTEIATC = lazy(() =>
+  import("./FinancialResourcesTEIATC")
+);
+// Section B Forms
+const LearningTeachingTEIATC = lazy(() =>
+  import("./LearningAndTeachingTEIATC")
+);
+const ExtendedCurricularTEIATC = lazy(() =>
+  import("./ExtendedCurricularTEIATC")
+);
+const GovernanceAndAdministrationTEIATC = lazy(() =>
+  import("./GovernanceAndAdministrationTEIATC")
+);
+// Section C Forms
+const StudentOutcomesTEIATC = lazy(() => import("./StudentOutcomesTEIATC"));
+const ResearchAndInnovationTEIATC = lazy(() =>
+  import("./ResearchAndInnovationTEIATC")
+);
+const SustainabilityOutcomesTEIATC = lazy(() =>
+  import("./SustainabilityOutcomesTEIATC")
+);
+// Section D Form
+const UniquenessImpactTEIATC = lazy(() => import("./UniquenessImpactTEIATC"));
+
+const QAFTEIATC = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
+  const router = useRouter();
+
+  const { collegeTEIATCCurrentStep, valuesA } = useSelector(
+    (s) => s.isarteiatcform
+  );
+
+  const [curriculumFormCount, setCurriculumFormCount] = useState(0);
+  const [facultyFormCount, setFacultyFormCount] = useState(0);
+  const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
+  const [financialFormCount, setFinancialFormCount] = useState(0);
+  const [learningTeachingFormCount, setLearningTeachingFormCount] = useState(0);
+  const [extendedFormCount, setExtendedFormCount] = useState(0);
+  const [governanceFormCount, setGovernanceFormCount] = useState(0);
+  const [studentOutcomesFormCount, setStudentOutcomesFormCount] = useState(0);
+  const [researchInnovationFormCount, setResearchInnovationFormCount] =
+    useState(0);
+  const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
+  const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
+
+  const sectionRefs = useRef({});
+
+  // Group sections under headings
+  const sectionGroups = [
+    {
+      header: t("A. Input Attribute"),
+      sections: [
+        {
+          key: "curriculum",
+          title: t("1. Curriculum"),
+          questions: 8,
+          form: CurriculumTEIATC,
+          total: curriculumFormCount,
+          setCount: setCurriculumFormCount,
+        },
+        {
+          key: "faculty",
+          title: t("2. Faculty Resources"),
+          questions: 3,
+          form: FacultyResourcesTEIATC,
+          total: facultyFormCount,
+          setCount: setFacultyFormCount,
+        },
+        {
+          key: "infrastructure",
+          title: t("3. Infrastructure"),
+          questions: 5,
+          form: InfrastructureTEIATC,
+          total: infrastructureFormCount,
+          setCount: setInfrastructureFormCount,
+        },
+        {
+          key: "financial",
+          title: t("4. Financial Resources & Management"),
+          questions: 1,
+          form: FinancialResourcesTEIATC,
+          total: financialFormCount,
+          setCount: setFinancialFormCount,
+        },
+      ],
+    },
+    {
+      header: t("B. Process Attribute"),
+      sections: [
+        {
+          key: "learningTeaching",
+          title: t("5. Learning & Teaching"),
+          questions: 7,
+          form: LearningTeachingTEIATC,
+          total: learningTeachingFormCount,
+          setCount: setLearningTeachingFormCount,
+        },
+        {
+          key: "extended",
+          title: t("6. Extended Curricular Engagements"),
+          questions: 6,
+          form: ExtendedCurricularTEIATC,
+          total: extendedFormCount,
+          setCount: setExtendedFormCount,
+        },
+        {
+          key: "governance",
+          title: t("7. Governance & Administration"),
+          questions: 8,
+          form: GovernanceAndAdministrationTEIATC,
+          total: governanceFormCount,
+          setCount: setGovernanceFormCount,
+        },
+      ],
+    },
+    {
+      header: t("C. Outcome Attribute"),
+      sections: [
+        {
+          key: "studentOutcomes",
+          title: t("8. Student Outcomes"),
+          questions: 4,
+          form: StudentOutcomesTEIATC,
+          total: studentOutcomesFormCount,
+          setCount: setStudentOutcomesFormCount,
+        },
+        {
+          key: "researchInnovation",
+          title: t("9. Research & Innovation Outcomes"),
+          questions: 4,
+          form: ResearchAndInnovationTEIATC,
+          total: researchInnovationFormCount,
+          setCount: setResearchInnovationFormCount,
+        },
+        {
+          key: "sustainability",
+          title: t("10. Sustainability Outcomes"),
+          questions: 4,
+          form: SustainabilityOutcomesTEIATC,
+          total: sustainabilityFormCount,
+          setCount: setSustainabilityFormCount,
+        },
+      ],
+    },
+    {
+      header: t("D. Extended Attribute"),
+      sections: [
+        {
+          key: "uniqueness",
+          title: t("11. Uniqueness & Impact"),
+          questions: 1,
+          form: UniquenessImpactTEIATC,
+          total: uniquenessFormCount,
+          setCount: setUniquenessFormCount,
+        },
+      ],
+    },
+  ];
+
+  useEffect(() => {
+    // Find which sectionKey corresponds to collegeTEIATCCurrentStep
+    let count = 0;
+    outer: for (const group of sectionGroups) {
+      for (const section of group.sections) {
+        if (count === collegeTEIATCCurrentStep) {
+          const node = sectionRefs.current[section.key];
+          if (node) {
+            node.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          break outer;
+        }
+        count++;
+      }
+    }
+  }, [collegeTEIATCCurrentStep]);
+
+  const submitCurriculumForm1 = async (payload) => {
+    try {
+      const res = await submitCurriculum(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setCurriculumFormCount(8);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitFacultyResourcesForm2 = async (payload) => {
+    try {
+      const res = await submitFacultyResources(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setFacultyFormCount(3);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitInfrastructureForm3 = async (payload) => {
+    try {
+      const res = await submitInfrastructure(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setInfrastructureFormCount(5);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitFinancialResourcesForm4 = async (payload) => {
+    try {
+      const res = await submitFinancialResourcesManagement(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setFinancialFormCount(1);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitLearningTeachingForm5 = async (payload) => {
+    try {
+      const res = await submitLearningTeaching(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setLearningTeachingFormCount(7);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitExtendedCurricularForm6 = async (payload) => {
+    try {
+      const res = await submitExtendedCurricularEngagements(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setExtendedFormCount(6);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    try {
+      const res = await submitGovernanceAdministration(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setGovernanceFormCount(8);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitStudentOutcomesForm8 = async (payload) => {
+    try {
+      const res = await submitStudentOutcomes(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setStudentOutcomesFormCount(4);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    try {
+      const res = await submitResearchInnovationOutcomes(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setResearchInnovationFormCount(4);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitSustainabilityOutcomesForm10 = async (payload) => {
+    try {
+      const res = await submitSustainabilityOutcomes(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setSustainabilityFormCount(4);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const submitUniquenessImpactForm11 = async (payload) => {
+    try {
+      const res = await submitUniquenessImpact(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
+      );
+      if (res) {
+        setUniquenessFormCount(1);
+        dispatch(setCollegeTEIATCStep(null));
+        notify({
+          message: res?.message || "Submitted Successfully",
+          variant: "success",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        router.push(routes?.ISAR_TEI_AUTO_COLLEGE_STUDENT_DETAILS);
+      }
+    } catch (err) {
+      console.error("Error submitting form:", err);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
+
+  const handleNext = (stepValues, { setSubmitting }) => {
+    if (collegeTEIATCCurrentStep == 0) {
+      // Curriculum Form
+      const form1PayLoad = {
+        outcomeBasedCurriculum: {
+          id: "1.1.1",
+          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          isObeAligned: stepValues?.form1Curriculum1,
+          assessmentMapping:{
+          id: "1.1.2",
+          supportingDocuments: [stepValues?.form1Curriculum12Doc],
+          hasProvisionForAssessmentMapping: stepValues?.form1Curriculum12,}
+          
+        },
+        stakeholderParticipation: {
+          id: "1.2",
+          stakeholderDocuments: stepValues?.form1Curriculum2?.map(
+            (item) => item?.documents
+          ),
+        },
+        curriculumFlexibility: {
+          id: "1.3",
+          flexibilityOptions: [
+            {
+              optionId: stepValues?.form1Curriculum3?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum3?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
+        },
+        practicalAndIndustryFocus: {
+          id: "1.4",
+          skillBasedCoursesCount: stepValues?.form1Curriculum42,
+          programsWithProjectsCount: stepValues?.form1Curriculum44,
+          totalProgramsCount: stepValues?.form1Curriculum45,
+          supportingDocuments: stepValues?.form1Curriculum4Doc,
+        },
+        skillOrientation: {
+          id: "1.5",
+          frameworkDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum5?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum5?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
+        },
+        indianKnowledgeSystem: {
+          id: "1.6",
+          promotionMethodDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum6?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum6?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
+        },
+        onlineAndBlendedLearning: {
+          id: "1.7",
+          onlineCoursesCount: stepValues?.form1Curriculum71,
+          supportingDocuments: stepValues?.form1Curriculum7Doc,
+        },
+        curriculumRevision: {
+          id: "1.8",
+          revisedCoursesCount: stepValues?.form1Curriculum81,
+          supportingDocuments: stepValues?.form1Curriculum84,
+        },
+      };
+      submitCurriculumForm1(form1PayLoad);
+    } else if (collegeTEIATCCurrentStep == 1) {
+      // Faculty Resources Form
+      const form2PayLoad = {
+        facultyQualityDoctoralDto: {
+          id: "2.2.1.1",
+          teachersWithDoctoralOrEquivalentCount: Number(
+            stepValues?.form2Faculty3
+          ),
+          supportingDocuments: stepValues?.form2Faculty4Doc,
+        },
+        facultyQualityExperienceDto: {
+          id: "2.2.2.1",
+          totalFacultyTeachingExperienceYears: Number(
+            stepValues?.form2Faculty6
+          ),
+          supportingDocuments: stepValues?.form2Faculty7Doc,
+        },
+        facultyDevelopmentDto: {
+          id: "2.3.1.1",
+          teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
+          supportingDocuments: stepValues?.form2Faculty10Doc,
+        },
+        facultyDevelopmentTrainingDto: {
+          id: "2.3.2.1",
+          facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
+          supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+      };
+      submitFacultyResourcesForm2(form2PayLoad);
+    } else if (collegeTEIATCCurrentStep == 2) {
+      // Infrastructure Form
+      const form3PayLoad = {
+        physicalInfrastructure: {
+          id: "3.1",
+          facilities: [
+            ...(stepValues?.form3Infrastructure1 ?? []).map((item, index) => {
+              if (index === 3 || index === 4) {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: null,
+                    capacity: item?.number,
+                    facilitiesDescription: item?.details,
+                  },
+                  booleanValue: {
+                    isAvailable: false,
+                    details: "",
+                  },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              } else if (index === 8) {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: "",
+                    capacity: "",
+                    facilitiesDescription: "",
+                  },
+                  booleanValue: {
+                    isAvailable: Boolean(item?.number),
+                    details: item?.details,
+                  },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              } else {
+                return {
+                  facilityId: index + 1,
+                  facilityType: "ESSENTIAL",
+                  details: {
+                    text: item?.number,
+                    capacity: null,
+                    facilitiesDescription: item?.details,
+                  },
+                  booleanValue: { isAvailable: false, details: "" },
+                  supportingDocuments: [item?.supportingDocuments],
+                };
+              }
+            }),
+            ...(stepValues?.form3InfrastructureAuxilliary ?? []).map(
+              (item, index) => {
+                if (
+                  index === 3 ||
+                  index === 4 ||
+                  index == 5 ||
+                  index == 6 ||
+                  index == 7 ||
+                  index == 8
+                ) {
+                  return {
+                    facilityId: index + 11,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: null,
+                      capacity: item?.number,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: {
+                      isAvailable: false,
+                      details: "",
+                    },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                } else {
+                  return {
+                    facilityId: index + 11,
+                    facilityType: "AUXILIARY",
+                    details: {
+                      text: item?.number,
+                      capacity: null,
+                      facilitiesDescription: item?.details,
+                    },
+                    booleanValue: { isAvailable: false, details: "" },
+                    supportingDocuments: [item?.supportingDocuments],
+                  };
+                }
+              }
+            ),
+          ],
+        },
+        learningResources: {
+          id: "3.2",
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          supportingDocuments: stepValues?.form3Infrastructure2Doc,
+        },
+        researchResources: {
+          id: "3.3",
+          selectedResourceIds: stepValues?.form3Infrastructure3?.map(
+            (item) => item?.optionId
+          ),
+          otherResourceDetails: stepValues?.form3Infrastructure3Other,
+          supportingDocuments: stepValues?.form3Infrastructure3?.map(
+            (item) => item?.documents
+          ),
+        },
+        itInfrastructure: {
+          id: "3.4",
+          totalBandwidthMbps: stepValues?.form3Infrastructure4,
+          desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
+          supportingDocuments: stepValues?.form3Infrastructure4Doc,
+        },
+        divyangjanFriendlyFacilities: {
+          id: "3.5",
+          selectedFacilityIds: stepValues?.form3Infrastructure5?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form3Infrastructure5?.map(
+            (item) => item?.documents
+          ),
+        },
+      };
+      submitInfrastructureForm3(form3PayLoad);
+    } else if (collegeTEIATCCurrentStep == 3) {
+      // Financial Resource & Management Form
+      const form4PayLoad = {
+        revenueData: {
+          revenueIncome: {
+            id: "4.1.1",
+            data: stepValues?.form4Financial22[0],
+            supportingDocuments: stepValues?.form4Financial21Doc,
+          },
+          revenueExpenditure: {
+            id: "4.1.2",
+            data: stepValues?.form4Financial24[0],
+            supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+        },
+      };
+      submitFinancialResourcesForm4(form4PayLoad);
+    } else if (collegeTEIATCCurrentStep == 4) {
+      // Learning & Teaching Form
+      const form5PayLoad = {
+        pedagogicalApproaches: {
+          id: "5.1",
+          selectedStrategyIds: stepValues?.form5Strategy.map(
+            (item) => item.optionId
+          ),
+          otherStrategyDetails: stepValues?.form5OtherStrategyDetails,
+          supportingDocuments: stepValues?.form5Strategy.map(
+            (item) => item.documents
+          ),
+        },
+        learningManagementSystem: {
+          id: "5.2",
+          supportingDocuments: stepValues?.form5EffectiveUses?.map(
+            (item) => item?.documents
+          ),
+          selectedLMSIds: stepValues?.form5EffectiveUses?.map(
+            (item) => item?.optionId
+          ),
+        },
+        industryAcademiaLinkage: {
+          id: "5.3",
+          selectedCollaborationIds:
+            stepValues?.form5IndustryAcademiaLinkage?.map(
+              (item) => item?.optionId
+            ),
+          supportingDocuments: stepValues?.form5IndustryAcademiaLinkage?.map(
+            (item) => item?.documents
+          ),
+        },
+        assessmentComponents: {
+          id: "5.4",
+          selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
+            (item) => item?.optionId
+          ),
+          otherComponentDetails: "string",
+          supportingDocuments: stepValues?.form5AssessmentComponents?.map(
+            (item) => item?.documents
+          ),
+        },
+        learningDiversitySupport: {
+          id: "5.5",
+          selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form5LearningDiversitySupport?.map(
+            (item) => item?.documents
+          ),
+        },
+        academicGrievanceRedressal: {
+          id: "5.6",
+          selectedRedressalIds:
+            stepValues?.form5AcademicGrievanceRedressal?.map(
+              (item) => item?.optionId
+            ),
+          supportingDocuments: stepValues?.form5AcademicGrievanceRedressal?.map(
+            (item) => item?.documents
+          ),
+        },
+        academicCalendarAdherence: {
+          id: "5.7",
+          teachingDays: stepValues?.form5TeachingDays[0],
+          examToResultDays: stepValues?.form5ExamToResultDays[0],
+          supportingDocuments: stepValues?.form5Learning7Doc,
+        },
+      };
+      submitLearningTeachingForm5(form5PayLoad);
+    } else if (collegeTEIATCCurrentStep == 5) {
+      // Extended Curricular Engagements Form
+      const form6PayLoad = {
+        domainRelatedEngagements: {
+          id: "6.1",
+          selectedActivityIds: stepValues?.form6Field1?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form6Field1?.map(
+            (item) => item?.documents
+          ),
+        },
+        culturalEngagements: {
+          id: "6.2",
+          selectedActivityIds: stepValues?.form6Field2?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form6Field2?.map(
+            (item) => item?.documents
+          ),
+        },
+        mentalWellbeing: {
+          id: "6.3",
+          selectedActivityIds: stepValues?.form6Field3?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form6Field3?.map(
+            (item) => item?.documents
+          ),
+        },
+        valueEducation: {
+          id: "6.4",
+          coursesCount: stepValues?.form6Field4,
+          lecturesSeminarsCount: stepValues?.form6Field5,
+          supportingDocuments: stepValues?.form6Field6Doc,
+        },
+        sportsParticipation: {
+          id: "6.5",
+          percentageOfStudentParticipated: 0,
+          participationData: {
+            interCollegiate: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
+          },
+          supportingDocuments: stepValues?.form6Field9Doc,
+        },
+        communityAndHealth: {
+          id: "6.6",
+          communityFocus: {
+            selectedOptionIds: stepValues?.form6Field10?.map(
+              (item) => item?.optionId
+            ),
+            otherCommunityDetails: stepValues?.form6OtherCommunityDetails,
+            supportingDocuments: stepValues?.form6Field10?.map(
+              (item) => item?.documents
+            ),
+          },
+          healthRelated: {
+            healthRelatedOptionIds: stepValues?.form6Field11?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field11?.map(
+              (item) => item?.documents
+            ),
+          },
+          villageAdopted: {
+            // supportingDocuments: stepValues?.form6Field12?.map(
+            //   (item) => item?.documents
+            // ),
+            // adopted:
+            //   stepValues?.form6Field12?.map((item) => item?.optionId).length >
+            //   0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
+          },
+        },
+      };
+      submitExtendedCurricularForm6(form6PayLoad);
+    } else if (collegeTEIATCCurrentStep == 6) {
+      // Governance and Administration Form
+      const form7Payload = {
+        institutionalDevelopmentPlan: {
+          id: "7.1",
+          selectedPlanFeatureIds: stepValues?.form7Field1.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form7Field1.map(
+            (item) => item?.documents
+          ),
+        },
+        effectiveLeadership: {
+          id: "7.2",
+          leadershipPractices: {
+            selectedPracticeIds: stepValues?.form7Field2.map(
+              (item) => item?.optionId
+            ),
+          },
+          supportingDocuments: stepValues?.form7Field2.map(
+            (item) => item?.documents
+          ),
+        },
+        qualityAssuranceSystem: {
+          id: "7.3",
+          selectedFacetIds: stepValues?.form7Field5.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form7Field5.map(
+            (item) => item?.documents
+          ),
+        },
+        employeeWelfare: {
+          id: "7.4",
+          selectedWelfareIds: stepValues?.form7Field7.map(
+            (item) => item?.optionId
+          ),
+          otherWelfareDetails: stepValues?.form7Field7OtherDetails,
+          supportingDocuments: stepValues?.form7Field7.map(
+            (item) => item?.documents
+          ),
+        },
+        effortsForEmployability: {
+          id: "7.5",
+          selectedEmployabilityIds: stepValues?.form7Field8.map(
+            (item) => item?.optionId
+          ),
+          otherEmployabilityDetails: stepValues?.form7Field8OtherDetails,
+          supportingDocuments: stepValues?.form7Field8.map(
+            (item) => item?.documents
+          ),
+        },
+        grievanceHandling: {
+          id: "7.6",
+          selectedRedressalCellIds: stepValues?.form7Field9.map(
+            (item) => item?.optionId
+          ),
+          otherCellDetails: stepValues?.form7Field9OtherDetails,
+          supportingDocuments: stepValues?.form7Field9.map(
+            (item) => item?.documents
+          ),
+        },
+        collaborations: {
+          id: "7.8",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        egovernance: {
+          id: "7.7",
+          selectedEgovIds: stepValues?.form7Field10.map(
+            (item) => item?.optionId
+          ),
+          otherEgovDetails: stepValues?.form7Field10OtherDetails,
+          supportingDocuments: stepValues?.form7Field10.map(
+            (item) => item?.documents
+          ),
+        },
+      };
+      submitGovernanceAndAdministrationForm7(form7Payload);
+    } else if (collegeTEIATCCurrentStep == 7) {
+      // Student Outcomes Form
+      const form8Payload = {
+        studentEnrollment: {
+          id: "8.1",
+          studentsAdmitted: stepValues?.form8Student12[0],
+          sanctionedSeats: stepValues?.form8Student13[0],
+          supportingDocuments: stepValues?.form8Student1Doc,
+        },
+        graduateProgression: {
+          id: "8.2",
+          progressionData: {
+            year1: stepValues?.form8Student21[0],
+            year2: stepValues?.form8Student21[1],
+            year3: stepValues?.form8Student21[2],
+          },
+          studentsGraduated: stepValues?.form8Student23[0],
+          supportingDocuments: stepValues?.form8Student2Doc,
+        },
+        awardsAndRecognitions: {
+          id: "8.3",
+          academicAwardsCount: stepValues?.form8Student3,
+          curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          supportingDocuments: stepValues?.form8Student3Doc,
+        },
+        learningExperienceSurvey: {
+          id: "8.4",
+          supportingDocuments: stepValues?.form8Student4Doc,
+        },
+      };
+      submitStudentOutcomesForm8(form8Payload);
+    } else if (collegeTEIATCCurrentStep == 8) {
+      // Research & Innovation Outcomes Form
+      const form9Payload = {
+        externalResearchGrants: {
+          id: "9.1",
+          projectsCount: stepValues?.form9External12[0],
+          grantsReceived: stepValues?.form9External14[0],
+          supportingDocuments: stepValues?.form9External1Doc,
+        },
+        researchPublications: {
+          id: "9.2",
+          journalAndProceedingsCount: stepValues?.form9External2,
+          bookAndChapterCount: stepValues?.form9External21,
+          supportingDocuments: stepValues?.form9External2Doc,
+        },
+        researchQuality: {
+          id: "9.3",
+          highIndex: stepValues?.form9External3,
+          citationIndex: stepValues?.form9External31,
+        },
+        consultancyAndTraining: {
+          id: "9.4",
+          consultancy: {
+            projectsCount: stepValues?.form9External71[0],
+            revenueGenerated: stepValues?.form9External73[0],
+          },
+          training: {
+            programsCount: stepValues?.form9External75[0],
+            revenueGenerated: stepValues?.form9External77[0],
+          },
+          supportingDocuments: stepValues?.form9External7Doc,
+        },
+      };
+      submitResearchInnovationOutcomesForm9(form9Payload);
+    } else if (collegeTEIATCCurrentStep == 9) {
+      // Sustainability Outcomes Form
+      const form10Payload = {
+        communityActivities: {
+          id: "10.1",
+          nssNccActivities: {
+            activitiesConducted: stepValues?.form10Field3[0],
+            studentsParticipated: stepValues?.form10Field5[0],
+          },
+          collaborationActivities: {
+            totalCommunityActivities: stepValues?.form10Field7[0],
+            collaborationActivitiesConducted: stepValues?.form10Field9[0],
+          },
+          supportingDocuments: stepValues?.form10Field10Doc,
+        },
+        waterAndWasteManagement: {
+          id: "10.2",
+          selectedMeasureIds: stepValues?.form10Field11?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field11?.map(
+            (item) => item?.documents
+          ),
+        },
+        netZeroProgression: {
+          id: "10.3",
+          selectedProgressionIds: stepValues?.form10Field12?.map(
+            (item) => item?.optionId
+          ),
+          otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+          supportingDocuments: stepValues?.form10Field12?.map(
+            (item) => item?.documents
+          ),
+        },
+        greenAudits: {
+          id: "10.4",
+          selectedMonitoringIds: stepValues?.form10Field13?.map(
+            (item) => item?.optionId
+          ),
+          supportingDocuments: stepValues?.form10Field13?.map(
+            (item) => item?.documents
+          ),
+        },
+      };
+      submitSustainabilityOutcomesForm10(form10Payload);
+    } else if (collegeTEIATCCurrentStep == 10) {
+      // Uniqueness & Impact Form
+      const isInstitutional =
+        stepValues?.form11AttributeType === "institutional";
+      const prefix = isInstitutional ? "form11IU" : "form11S";
+      const form11Payload = {
+        id: "11.1",
+        reportAttributeType: stepValues?.form11AttributeType || "",
+        entryA: {
+          attributeType: stepValues?.form11AttributeType || "",
+          title: stepValues?.[`${prefix}PartA1`] || "",
+          briefNote: stepValues?.[`${prefix}PartA2`] || "",
+          contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
+          conceptualization: stepValues?.[`${prefix}PartA4`] || "",
+          implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
+          implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
+          supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
+        },
+        entryB: {
+          stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
+          areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
+          stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
+          resources: stepValues?.[`${prefix}PartB4`] || "",
+          communication: stepValues?.[`${prefix}PartB5`] || "",
+          collaboration: stepValues?.[`${prefix}PartB6`] || "",
+          challenges: stepValues?.[`${prefix}PartB7`] || "",
+          supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
+        },
+        entryC: {
+          successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
+          plan: stepValues?.[`${prefix}PartC2`] || "",
+          impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
+          commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
+          details: stepValues?.[`${prefix}PartC5`] || "",
+          supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
+        },
+      };
+      submitUniquenessImpactForm11(form11Payload);
+    }
+    setSubmitting(false);
+  };
+
+  return (
+    <Box>
+      <Typography variant="h6" gutterBottom>
+        {t("Attributes of Quality (AoQ)")}
+      </Typography>
+      <Formik
+        initialValues={{
+          ...valuesA,
+        }}
+        validationSchema={stepSchemas[collegeTEIATCCurrentStep]}
+        onSubmit={handleNext}
+        enableReinitialize
+      >
+        {({ isSubmitting, submitForm }) => (
+          <Form>
+            {sectionGroups.map((group, gi) => (
+              <Box key={gi} mb={4} mt={2}>
+                {/* Group header */}
+                <Typography
+                  variant="h6"
+                  sx={{
+                    px: 2,
+                    py: 1,
+                    backgroundColor: "#f5f5f5",
+                    borderRadius: "8px",
+                  }}
+                >
+                  {group.header}
+                </Typography>
+
+                {/* Sections under this group */}
+                {group.sections.map((item, idx) => {
+                  const globalIndex =
+                    sectionGroups
+                      .slice(0, gi)
+                      .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
+                  const FormComponent = item?.form;
+                  return (
+                    <Paper
+                      key={item.key}
+                      elevation={1}
+                      sx={{
+                        borderRadius: "20px",
+                        my: 2,
+                        overflow: "hidden",
+                        width: "95%",
+                        mx: "auto",
+                      }}
+                      ref={(el) => (sectionRefs.current[item.key] = el)}
+                    >
+                      <Accordion
+                        expanded={collegeTEIATCCurrentStep === globalIndex}
+                        onChange={() =>
+                          dispatch(
+                            setCollegeTEIATCStep(
+                              collegeTEIATCCurrentStep === globalIndex
+                                ? null
+                                : globalIndex
+                            )
+                          )
+                        }
+                        TransitionProps={{ unmountOnExit: true }}
+                      >
+                        <AccordionSummary
+                          sx={{
+                            backgroundColor: "rgba(22, 47, 106, 0.1)",
+                            color: "#162F6A",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              width: "100%",
+                            }}
+                          >
+                            <Box
+                              sx={{
+                                display: "flex",
+                              }}
+                            >
+                              {item.questions == item?.total && (
+                                <Box
+                                  sx={{
+                                    width: 24,
+                                    height: 24,
+                                    bgcolor: "#4caf50", // green[500]
+                                    borderRadius: 1, // small rounded corners
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                  }}
+                                >
+                                  <CheckIcon
+                                    sx={{ fontSize: 16, color: "#fff" }}
+                                  />
+                                </Box>
+                              )}
+                              <Typography
+                                sx={{
+                                  ml: 2,
+                                }}
+                              >
+                                {item.title}
+                              </Typography>
+                            </Box>
+                            {item.questions == item?.total && (
+                              <Typography>
+                                Answered: {item?.total} / {item.questions}
+                              </Typography>
+                            )}
+                          </Box>
+                        </AccordionSummary>
+                        <AccordionDetails>
+                          <Suspense
+                            fallback={<Typography>Loading form…</Typography>}
+                          >
+                            <FormComponent setCountValue={item?.setCount} />
+                          </Suspense>
+                          <Box mt={2} display="flex" justifyContent="flex-end">
+                            {globalIndex > 0 && (
+                              <Button
+                                variant="outlined"
+                                onClick={() =>
+                                  dispatch(
+                                    setCollegeTEIATCStep(globalIndex - 1)
+                                  )
+                                }
+                                sx={{ mr: 1 }}
+                              >
+                                {t("Back")}
+                              </Button>
+                            )}
+                            <Button
+                              variant="contained"
+                              disabled={isSubmitting}
+                              onClick={submitForm}
+                            >
+                              {t("Save & Next")}
+                            </Button>
+                          </Box>
+                        </AccordionDetails>
+                      </Accordion>
+                    </Paper>
+                  );
+                })}
+              </Box>
+            ))}
+          </Form>
+        )}
+      </Formik>
+    </Box>
+  );
+};
+
+export default QAFTEIATC;

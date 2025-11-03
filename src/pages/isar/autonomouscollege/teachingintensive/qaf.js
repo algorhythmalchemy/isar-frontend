@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFTEIATC from "@/container/IsarPages/AutonomousCollege/TeachingIntensive/QualityAttributeFramework/QAFTEIATC";
+
 export default function QAFTeachingIntensiveAutonomousCollege() {
   return (
     <Box>
@@ -22,7 +24,7 @@ export default function QAFTeachingIntensiveAutonomousCollege() {
           content="QAF | Teaching Intensive Autonomous College | NAAC"
         />
       </Head>
-      <p>QAF | Teaching Intensive Autonomous College | NAAC</p>
+      <QAFTEIATC />
     </Box>
   );
 }
