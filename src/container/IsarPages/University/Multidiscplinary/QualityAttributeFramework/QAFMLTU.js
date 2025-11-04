@@ -1303,7 +1303,6 @@ const QAFMLTU = () => {
       <Formik
         initialValues={{
           ...valuesA,
-          ...valuesB,
         }}
         validationSchema={stepSchemas[MLTUniversitycurrentStep]}
         onSubmit={handleNext}

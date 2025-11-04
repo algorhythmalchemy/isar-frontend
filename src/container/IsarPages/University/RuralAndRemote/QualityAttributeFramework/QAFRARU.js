@@ -69,7 +69,7 @@ const QAFRARU = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { RARUniversityCurrentStep, valuesA, valuesB } = useSelector(
+  const { RARUniversityCurrentStep, valuesA } = useSelector(
     (s) => s.rar_university
   );
 
@@ -1350,7 +1350,6 @@ const QAFRARU = () => {
       <Formik
         initialValues={{
           ...valuesA,
-          ...valuesB,
         }}
         validationSchema={stepSchemas[RARUniversityCurrentStep]}
         onSubmit={handleNext}
