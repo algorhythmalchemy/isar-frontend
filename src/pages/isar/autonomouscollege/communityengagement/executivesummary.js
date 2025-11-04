@@ -4,13 +4,15 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExecutiveSummaryCEATC from "@/container/IsarPages/AutonomousCollege/CommunityEngagement/ExecutiveSummary/ExecutiveSummaryCEATC";
+
 export default function ExecutiveSummaryCommunityEngagementAutonomousCollege() {
   return (
     <Box>
       <Head>
         <title>
-          Executive Summary | Community Engagement and Service Autonomous College
-          | NAAC
+          Executive Summary | Community Engagement and Service Autonomous
+          College | NAAC
         </title>
         <meta
           name="description"
@@ -25,10 +27,7 @@ export default function ExecutiveSummaryCommunityEngagementAutonomousCollege() {
           content="Executive Summary | Community Engagement and Service Autonomous College | NAAC"
         />
       </Head>
-      <p>
-        Executive Summary | Community Engagement and Service Autonomous College |
-        NAAC
-      </p>
+      <ExecutiveSummaryCEATC />
     </Box>
   );
 }

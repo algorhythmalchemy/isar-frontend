@@ -1,0 +1,625 @@
+import React, { useState } from "react";
+
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Typography from "@mui/material/Typography";
+
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
+import { useTranslation } from "react-i18next";
+
+import NaaCLoader from "@/components/NaaCLoader";
+
+import { PreviewFile } from "@/lib/axiosApiServices";
+
+const PreviewResearchAndInnovationCEATC = ({ formData }) => {
+  const { t } = useTranslation();
+  const [isPreviewing, setIsPreviewing] = useState(false);
+
+  const formatDisplayValue = (value, fieldType) => {
+    if (value === null || value === undefined || value === "") return "N/A";
+    if (fieldType === "file") {
+      const handlePreview = async (e) => {
+        e.preventDefault();
+        setIsPreviewing(true);
+        try {
+          const mediaId = String(value);
+          if (!mediaId) {
+            alert("Invalid file reference.");
+            return;
+          }
+          const result = await PreviewFile(mediaId);
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            alert("File not available for preview.");
+          }
+        } catch (err) {
+          alert("Failed to preview file.");
+        } finally {
+          setIsPreviewing(false);
+        }
+      };
+
+      return (
+        <>
+          {isPreviewing && <NaaCLoader />}
+          <Button
+            variant="outlined"
+            size="small"
+            endIcon={<OpenInNewIcon />}
+            onClick={handlePreview}
+            disabled={isPreviewing}
+          >
+            {t("View_File")}
+          </Button>
+        </>
+      );
+    }
+  };
+
+  const renderDocuments = (documents, showPurpose = false) => {
+    if (!documents || documents.length === 0) return "No documents uploaded";
+    return documents.map((doc, index) => (
+      <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
+        {showPurpose && (
+          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+            {doc.purpose}:
+          </Typography>
+        )}
+        {formatDisplayValue(doc.fileId, "file")}
+      </Box>
+    ));
+  };
+
+  return (
+    <Grid container direction="column" spacing={2}>
+      {/* 9.1 External Research Grants */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("9.1 External Research Grants")}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {t(
+                      "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                    )}
+                  </Typography>
+                  <TableContainer component={Paper}>
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{t("Financial Year")}</TableCell>
+                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          <TableCell align="right">{t("Year-2")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>{t("Number of projects")}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.projectsCount
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.projectsCount
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.projectsCount
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {t(
+                      "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                    )}
+                  </Typography>
+                  <TableContainer component={Paper}>
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{t("Financial Year")}</TableCell>
+                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          <TableCell align="right">{t("Year-2")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {t(
+                              "Number of sanctioned seats in the first year of various programmes"
+                            )}
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.grantsReceived
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.grantsReceived
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.grantsReceived
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+            </Grid>
+            <Box sx={{ mt: 2 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.externalResearchGrants?.supportingDocuments
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 9.2 Research Publications */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("9.2 Research Publications")}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                    )}
+                  </Typography>
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {t(
+                            "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                          )}
+                        </Typography>
+                        <Typography
+                          variant="h5"
+                          sx={{ fontWeight: 600, color: "text.secondary" }}
+                        >
+                          {formData?.researchPublications
+                            ?.journalAndProceedingsCount || "0"}
+                        </Typography>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                    )}
+                  </Typography>
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {t(
+                            "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                          )}
+                        </Typography>
+                        <Typography
+                          variant="h5"
+                          sx={{ fontWeight: 600, color: "text.secondary" }}
+                        >
+                          {formData?.researchPublications
+                            ?.bookAndChapterCount || "0"}
+                        </Typography>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
+            </Grid>
+            <Box sx={{ mt: 2 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.researchPublications?.supportingDocuments
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 9.3 Research Quality */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("9.3 Research Quality")}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "9.3.1 Institutional h-indices from Scopus and Web of Science"
+                    )}
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.researchQuality?.highIndex || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {t(
+                      "9.3.2 Institutional citation indices from Scopus and Web of Science"
+                    )}
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.researchQuality?.citationIndex || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 9.4 Consultancy and Training */}
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {t("9.4 Consultancy and Training")}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "9.4.1 Number of consultancy projects and their revenue during the last three years"
+                    )}
+                  </Typography>
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {t(
+                            "9.4.1.1 Number of consultancy projects year-wise during the last three years"
+                          )}
+                        </Typography>
+                        <TableContainer component={Paper}>
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{t("Financial Year")}</TableCell>
+                                <TableCell align="right">
+                                  {t("Year-1")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-2")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-3")}
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {t("Number of consultancy projects")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining
+                                      ?.consultancy?.projectsCount?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining
+                                      ?.consultancy?.projectsCount?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining
+                                      ?.consultancy?.projectsCount?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                      </Box>
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {t(
+                            "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                          )}
+                        </Typography>
+                        <TableContainer component={Paper}>
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{t("Financial Year")}</TableCell>
+                                <TableCell align="right">
+                                  {t("Year-1")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-2")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-3")}
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {t(
+                                    "Number of sanctioned seats in the first year of various programmes"
+                                  )}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining
+                                      ?.consultancy?.revenueGenerated?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining
+                                      ?.consultancy?.revenueGenerated?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining
+                                      ?.consultancy?.revenueGenerated?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    )}
+                  </Typography>
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {t(
+                            "9.4.2.1 Number of training programmes year-wise during the last three years"
+                          )}
+                        </Typography>
+                        <TableContainer component={Paper}>
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{t("Financial Year")}</TableCell>
+                                <TableCell align="right">
+                                  {t("Year-1")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-2")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-3")}
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {t("Number of consultancy projects")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining?.training
+                                      ?.programsCount?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining?.training
+                                      ?.programsCount?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining?.training
+                                      ?.programsCount?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                      </Box>
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {t(
+                            "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
+                          )}
+                        </Typography>
+                        <TableContainer component={Paper}>
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{t("Financial Year")}</TableCell>
+                                <TableCell align="right">
+                                  {t("Year-1")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-2")}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {t("Year-3")}
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {t(
+                                    "Revenue generated through training programmes (INR in Lakhs)"
+                                  )}
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining?.training
+                                      ?.revenueGenerated?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining?.training
+                                      ?.revenueGenerated?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.consultancyAndTraining?.training
+                                      ?.revenueGenerated?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
+            </Grid>
+            <Box sx={{ mt: 2 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {t("Supporting Documents")}:
+              </Typography>
+              {renderDocuments(
+                formData?.consultancyAndTraining?.supportingDocuments
+              )}
+            </Box>
+          </CardContent>
+        </Card>
+      </Grid>
+    </Grid>
+  );
+};
+
+export default PreviewResearchAndInnovationCEATC;

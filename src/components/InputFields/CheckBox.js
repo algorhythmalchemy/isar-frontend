@@ -42,7 +42,8 @@ function MultiSelectCheckboxField({
 }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
-  const raw = getIn(values, name) || [];
+  // const raw = getIn(values, name) || [];
+  const raw = Array.isArray(getIn(values, name)) ? getIn(values, name) : [];
   const selected = raw
     .filter((item) => item != null && item.optionId != null)
     .filter(

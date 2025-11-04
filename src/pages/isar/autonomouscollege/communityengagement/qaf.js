@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import QAFCEATC from "@/container/IsarPages/AutonomousCollege/CommunityEngagement/QualityAttributeFramework/QAFCEATC";
+
 export default function QAFCommunityEngagementAutonomousCollege() {
   return (
     <Box>
@@ -24,7 +26,7 @@ export default function QAFCommunityEngagementAutonomousCollege() {
           content="QAF | Community Engagement and Service Autonomous College | NAAC"
         />
       </Head>
-      <p>QAF | Community Engagement and Service Autonomous College | NAAC</p>
+      <QAFCEATC />
     </Box>
   );
 }

@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import StudentDetailsCEATC from "@/container/IsarPages/AutonomousCollege/CommunityEngagement/StudentDetails/StudentDetailsCEATC";
+
 export default function StudentDetailsCommunityEngagementAutonomousCollege() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function StudentDetailsCommunityEngagementAutonomousCollege() {
           content="Student Details for Satisfaction Survey | Community Engagement and Service Autonomous College | NAAC"
         />
       </Head>
-      <p>
-        Student Details for Satisfaction Survey | Community Engagement and
-        Service Autonomous College | NAAC
-      </p>
+      <StudentDetailsCEATC />
     </Box>
   );
 }
