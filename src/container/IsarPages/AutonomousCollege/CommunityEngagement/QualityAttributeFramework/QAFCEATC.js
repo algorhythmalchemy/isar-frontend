@@ -34,7 +34,7 @@ import { stepSchemas } from "./ValidationsCEATC";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setCollegeCEATCStep } from "@/store/ISARSlice/Autonomous/communityengagement";
+import { setCollegeCEATCStep } from "@/store/ISARSlices/AutonomousCollege/communityengagement";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";

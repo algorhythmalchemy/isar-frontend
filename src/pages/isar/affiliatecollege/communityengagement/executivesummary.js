@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ExecutiveSummaryCEAFC from "@/container/IsarPages/AffiliateCollege/CommunityEngagement/ExecutiveSummary/ExecutiveSummaryCEAFC";
+
 export default function ExecutiveSummaryCommunityEngagementAffiliateCollege() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function ExecutiveSummaryCommunityEngagementAffiliateCollege() {
           content="Executive Summary | Community Engagement and Service Affiliate College | NAAC"
         />
       </Head>
-      <p>
-        Executive Summary | Community Engagement and Service Affiliate College |
-        NAAC
-      </p>
+      <ExecutiveSummaryCEAFC />
     </Box>
   );
 }
