@@ -82,13 +82,13 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
     }
   };
 
-  useEffect(() => {
-    const isValidInstId =
-      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
-    if (isValidInstId) {
-      fetchSustainabilityOutcomes();
-    }
-  }, [InstId]);
+  // useEffect(() => {
+  //   const isValidInstId =
+  //     InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+  //   if (isValidInstId) {
+  //     fetchSustainabilityOutcomes();
+  //   }
+  // }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
@@ -185,9 +185,24 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
             ]
           );
 
-          // setFieldValue(
+          setFieldValue(
+            "form10Field12",
+            res?.communityActivities?.projectCount?.projectsCount
+          );
+
+          //  setFieldValue(
           //   "form10Field12",
           //   res?.communityActivities?.projectCount?.projectsCount
+          //     ? [
+          //         {
+          //           optionId:
+          //             res?.communityActivities?.projectCount?.projectsCount,
+          //           documents:
+          //             res?.communityActivities?.projectCount
+          //               ?.supportingDocuments || [],
+          //         },
+          //       ]
+          //     : []
           // );
         } else {
           console.error("No data found");

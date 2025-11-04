@@ -140,7 +140,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form1Curriculum14Doc",
-            res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments[1]
+            res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments[0]
           );
 
           // 1.2 Stakeholder Participation

@@ -574,7 +574,7 @@ const QAFMLTATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1.1",
-          supportingDocuments: stepValues?.form1Curriculum1Doc,
+          supportingDocuments: [stepValues?.form1Curriculum1Doc],
           isObeAligned: stepValues?.form1Curriculum1,
           // programCount: stepValues?.form1Curriculum49,
         },
@@ -715,7 +715,7 @@ const QAFMLTATC = () => {
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 8) {
+              } else if (index === 9) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",

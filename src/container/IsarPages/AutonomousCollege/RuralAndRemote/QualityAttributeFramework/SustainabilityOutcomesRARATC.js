@@ -118,6 +118,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           setFieldValue(
             "form10Field96",
             res?.communityActivities?.sustainableDevelopmentGoals
+              ?.addressedGoals
           );
 
           setFieldValue(
@@ -146,10 +147,12 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form10Field22",
-            res?.economicBenefits?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            res?.communityActivities?.economicBenefits?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
 
           setFieldValue(
@@ -176,10 +179,20 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form10Field19",
-            res?.progressionTowards?.supportingDocuments.map((item) => ({
+            res?.netZeroProgression?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10Field12",
+            res?.communityActivities?.livelihoodOppurtunities?.supportingDocuments.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
 
           setFieldValue(
@@ -196,8 +209,27 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           );
 
           setFieldValue(
+            "form10Field29Doc",
+            res?.communityActivities?.localPolicyInfluence
+              ?.supportingDocuments?.[0] || [
+              { purpose: "", fileId: "", questionId: "10.1.5", previewUrl: "" },
+            ]
+          );
+
+          setFieldValue(
             "form10Field18",
             res?.greenAudits?.newsletterPublication?.isPublished
+          );
+
+          setFieldValue(
+            "form10Field18Doc",
+            res?.greenAudits?.newsletterPublication
+              ?.supportingDocuments?.[0] || {
+              purpose: "",
+              fileId: "",
+              questionId: "10.4.2",
+              previewUrl: "",
+            }
           );
         } else {
           console.error("No data found");

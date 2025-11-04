@@ -84,26 +84,24 @@ const SustainabilityOutcomesMLTATC = ({ setCountValue }) => {
           // setFieldValue("form10Field1",res?.)
 
           setFieldValue("form10Field3", [
-            res?.hei?.communityActivities?.nssNccActivities
-              ?.activitiesConducted,
+            res?.communityActivities?.nssNccActivities?.activitiesConducted,
           ]);
           setFieldValue("form10Field5", [
-            res?.hei?.communityActivities?.nssNccActivities
-              ?.studentsParticipated,
+            res?.communityActivities?.nssNccActivities?.studentsParticipated,
           ]);
 
           setFieldValue("form10Field7", [
-            res?.hei?.communityActivities?.collaborationActivities
+            res?.communityActivities?.collaborationActivities
               ?.totalCommunityActivities,
           ]);
           setFieldValue("form10Field9", [
-            res?.hei?.communityActivities?.collaborationActivities
+            res?.communityActivities?.collaborationActivities
               ?.collaborationActivitiesConducted,
           ]);
 
           setFieldValue(
             "form10Field10Doc",
-            res?.hei?.communityActivities?.supportingDocuments || [
+            res?.communityActivities?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
             ]
           );
@@ -111,17 +109,15 @@ const SustainabilityOutcomesMLTATC = ({ setCountValue }) => {
           setFieldValue(
             "form10Field11",
 
-            res?.hei?.waterAndWasteManagement?.supportingDocuments.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
+            res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
           );
 
           setFieldValue(
             "form10Field12",
-            res?.hei?.netZeroProgression?.supportingDocuments.map((item) => ({
+            res?.netZeroProgression?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
@@ -129,12 +125,12 @@ const SustainabilityOutcomesMLTATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form10OtherMeasureDetails",
-            res?.hei?.netZeroProgression?.otherMeasureDetails
+            res?.netZeroProgression?.otherMeasureDetails
           );
 
           setFieldValue(
             "form10Field13",
-            res?.hei?.greenAudits?.supportingDocuments.map((item) => ({
+            res?.greenAudits?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))

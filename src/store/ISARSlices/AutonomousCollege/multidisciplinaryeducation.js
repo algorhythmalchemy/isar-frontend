@@ -222,6 +222,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form3Infrastructure23:"",
     form3Infrastructure5: [],
     // form3Infrastructures6: [],
     // form3Infrastructures6Other: "",

@@ -456,7 +456,7 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "10.1",
+        questionId: "10.1.2.2",
         previewUrl: "",
       },
     ],

@@ -1256,7 +1256,7 @@ const QAFRARATC = () => {
         {t("Attributes of Quality (AoQ)")}
       </Typography>
       <Formik
-        initialValues={valuesA}
+        initialValues={{ ...valuesA }}
         // validationSchema={stepSchemas[RARATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize

@@ -203,7 +203,7 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
                   details: item.details?.facilitiesDescription,
                   supportingDocuments: item.supportingDocuments[0],
                 };
-              } else if (idx == 8) {
+              } else if (idx == 9) {
                 return {
                   number: item.booleanValue?.isAvailable.toString(),
                   details: item.booleanValue?.details,
@@ -549,7 +549,7 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
                     </FormHelperText>
                   )}
               </FormControl>
-              {form3Infrastructure23?.value == "true" && (
+              {/* {form3Infrastructure23?.value == "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -571,7 +571,7 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
                     placeholder="Choose a file"
                   />
                 </Box>
-              )}
+              )} */}
             </CardContent>
 
             <Grid container>

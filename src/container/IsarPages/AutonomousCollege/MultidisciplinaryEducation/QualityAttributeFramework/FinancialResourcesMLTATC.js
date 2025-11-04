@@ -118,7 +118,9 @@ const FinancialResourcesMLTATC = ({ setCountValue }) => {
           );
 
           //
-          setFieldValue("form4Financial25", [res?.revenueData?.fundGeneration]);
+          setFieldValue("form4Financial25", [
+            res?.revenueData?.fundGeneration?.data,
+          ]);
           setFieldValue(
             "form4Financial25Doc",
             res?.revenueData?.fundGeneration?.supportingDocuments || [
