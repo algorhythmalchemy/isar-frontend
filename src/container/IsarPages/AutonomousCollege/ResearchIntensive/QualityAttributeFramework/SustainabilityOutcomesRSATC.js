@@ -82,13 +82,13 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
     }
   };
 
-  // useEffect(() => {
-  //   const isValidInstId =
-  //     InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
-  //   if (isValidInstId) {
-  //     fetchSustainabilityOutcomes();
-  //   }
-  // }, [InstId]);
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchSustainabilityOutcomes();
+    }
+  }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
