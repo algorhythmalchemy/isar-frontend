@@ -22,6 +22,7 @@ import RARUSlice from "./ISARSlices/University/ruralAndRemote";
 import TEIATCSlice from "./ISARSlices/AutonomousCollege/teachingintensive";
 import CEATC from "./ISARSlices/AutonomousCollege/communityengagement";
 import CEAFC from "./ISARSlices/AffiliateCollege/communityEngagement";
+import CEUSlice from "./ISARSlices/University/communityEngagement";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -50,6 +51,7 @@ const store = configureStore({
     isarteiatcform: TEIATCSlice,
     isarceatcform: CEATC,
     ce_afc_college: CEAFC,
+    ce_university: CEUSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,

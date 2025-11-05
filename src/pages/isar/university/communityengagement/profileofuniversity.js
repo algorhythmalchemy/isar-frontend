@@ -4,6 +4,8 @@ import Box from "@mui/material/Box";
 
 import Head from "next/head";
 
+import ProfileOfCEU from "@/container/IsarPages/University/CommunityEngagement/ProfileOfUniversity/ProfileOfCEU";
+
 export default function ProfileOfCommunityEngagementUniversity() {
   return (
     <Box>
@@ -25,10 +27,7 @@ export default function ProfileOfCommunityEngagementUniversity() {
           content="Profile of Uinversity | Community Engagement and Service University | NAAC"
         />
       </Head>
-      <p>
-        Profile of Uinversity | Community Engagement and Service University |
-        NAAC
-      </p>
+      <ProfileOfCEU />
     </Box>
   );
 }

@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+import QAFCEU from "@/container/IsarPages/University/CommunityEngagement/QualityAttributeFramework/QAFCEU";
 
 export default function QAFCommunityEngagementUniversity() {
   return (
@@ -22,7 +23,7 @@ export default function QAFCommunityEngagementUniversity() {
           content="QAF | Community Engagement and Service University | NAAC"
         />
       </Head>
-      <p>QAF | Community Engagement and Service University | NAAC</p>
+      <QAFCEU />
     </Box>
   );
 }
