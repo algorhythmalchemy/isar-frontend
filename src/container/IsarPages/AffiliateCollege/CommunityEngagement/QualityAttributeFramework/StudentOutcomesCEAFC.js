@@ -195,7 +195,7 @@ function StudentOutcomesCEAFC({ setCountValue }) {
 
           setFieldValue(
             "form8Student14b",
-            res?.awardsAndRecognitions?.communityServiceAwardsCount
+            res?.awardsAndRecognitions?.communalHarmonyAwardsCount
           );
 
           setFieldValue(
@@ -788,7 +788,7 @@ function StudentOutcomesCEAFC({ setCountValue }) {
                   <InputTextField
                     name={form8Student14b.name}
                     value={form8Student14b.value}
-                    label={t("Please Enter Number")}
+                    // label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>

@@ -365,9 +365,9 @@ const QAFCEAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -574,19 +574,41 @@ const QAFCEAFC = () => {
     if (collegeCEAFCCurrentStep == 0) {
       // Curriculum Form
       const form1PayLoad = {
+        // academicEnrichment: {
+        //   id: "1.1",
+        //   nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
+        //   supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
+
+        //   communityCoursesCount: stepValues?.form1CertificateCourses,
+        //   communityProjects: {
+        //     id: "1.1.3",
+        //     hasNonCreditCommunityProjects: stepValues?.form1CommunityProjects,
+        //     supportingDocuments:
+        //       stepValues?.form1CommunityProjects === "true"
+        //         ? [stepValues?.form1CommunityProjectsDoc]
+        //         : [null],
+        //   },
+        // },
         academicEnrichment: {
           id: "1.1",
           nonCreditCoursesCount: stepValues?.form1CurriculumAcademic,
           supportingDocuments: stepValues?.form1CurriculumAcademicDoc,
 
-          communityCoursesCount: stepValues?.form1CertificateCourses,
-          communityProjects: {
+          communityCourses: {
+            id: "1.1.2",
+            communityCoursesCount: stepValues?.form1CertificateCourses,
+            supportingDocuments: stepValues?.form1CertificateCoursesDoc,
+          },
+
+          nonCreditedProjects: {
             id: "1.1.3",
-            hasNonCreditCommunityProjects: stepValues?.form1CommunityProjects,
+            hasNonCreditCommunityProjects:
+              stepValues?.form1CommunityProjects === "true",
             supportingDocuments:
-              stepValues?.form1CommunityProjects === "true"
+              stepValues?.form1CommunityProjects === "true" &&
+              stepValues?.form1CommunityProjectsDoc?.fileId
                 ? [stepValues?.form1CommunityProjectsDoc]
-                : null,
+                : [],
           },
         },
         indianKnowledgeSystem: {
@@ -641,7 +663,7 @@ const QAFCEAFC = () => {
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          form2FacultySponsoredForTrainingCount:
+          facultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
@@ -965,7 +987,7 @@ const QAFCEAFC = () => {
           id: "8.4",
           academicAwardsCount: stepValues?.form8Student13,
           curricularAndSportsAwardsCount: stepValues?.form8Student14,
-          communityServiceAwardsCount: stepValues?.form8Student14b,
+          communalHarmonyAwardsCount: stepValues?.form8Student14b,
           supportingDocuments: stepValues?.form8Student15Doc,
         },
         learningExperienceSurvey: {
@@ -1057,11 +1079,11 @@ const QAFCEAFC = () => {
           supportingDocuments: stepValues?.form10Field16?.map(
             (item) => item?.documents
           ),
-        },
-        replicatedGreenModels: {
-          id: "10.4.2",
-          noOfReplications: Number(stepValues?.form10Field17) || 0,
-          supportingDocuments: stepValues?.form10Field17Doc || [],
+          replicatedGreenModels: {
+            id: "10.4.2",
+            noOfReplications: Number(stepValues?.form10Field17) || 0,
+            supportingDocuments: stepValues?.form10Field17Doc,
+          },
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);

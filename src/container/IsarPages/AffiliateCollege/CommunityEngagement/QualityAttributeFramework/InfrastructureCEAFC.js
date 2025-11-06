@@ -46,11 +46,11 @@ const table1 = [
 ];
 
 const table2 = [
-  { id: 10, label: "Language Lab" },
-  { id: 11, label: "Gymnasium" },
-  { id: 12, label: "Seminar halls" },
-  { id: 13, label: "Faculty common room" },
-  { id: 14, label: "Ladies 	common room" },
+  { id: 12, label: "Language Lab" },
+  { id: 13, label: "Gymnasium" },
+  { id: 14, label: "Seminar halls" },
+  { id: 15, label: "Faculty common room" },
+  { id: 16, label: "Ladies 	common room" },
 ];
 
 const InfrastructureCEAFC = ({ setCountValue }) => {

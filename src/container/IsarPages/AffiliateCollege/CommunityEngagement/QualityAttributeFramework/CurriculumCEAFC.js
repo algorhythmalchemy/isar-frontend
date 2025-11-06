@@ -52,6 +52,9 @@ const CurriculumCEAFC = ({ setCountValue }) => {
   const [form1CertificateCourses, errorForm1CertificateCourses] = useField(
     "form1CertificateCourses"
   );
+  const [form1CertificateCoursesDoc, errorForm1CertificateCoursesDoc] =
+    useField("form1CertificateCoursesDoc");
+
   const [form1CommunityProjects, errorForm1CommunityProjects] = useField(
     "form1CommunityProjects"
   );
@@ -102,15 +105,19 @@ const CurriculumCEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form1CertificateCourses",
-            res?.academicEnrichment?.communityCoursesCount
+            res?.academicEnrichment?.communityCourses?.communityCoursesCount
+          );
+          setFieldValue(
+            "form1CertificateCoursesDoc",
+            res?.academicEnrichment?.communityCourses?.supportingDocuments
           );
           setFieldValue(
             "form1CommunityProjects",
-            res?.academicEnrichment?.hasNonCreditCommunityProjects.toString()
+            res?.academicEnrichment?.nonCreditedProjects?.hasNonCreditCommunityProjects.toString()
           );
           setFieldValue(
             "form1CommunityProjectsDoc",
-            res?.academicEnrichment?.supportingDocuments
+            res?.academicEnrichment?.nonCreditedProjects?.supportingDocuments[0]
           );
 
           setFieldValue(
@@ -196,76 +203,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                     )}
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
-                <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "1.1.2 Number of certificate courses with community focus"
-                  )}
-                </Typography>
-                <FormControl
-                  component="fieldset"
-                  fullWidth
-                  error={Boolean(
-                    errorForm1CertificateCourses.touched &&
-                      errorForm1CertificateCourses.error
-                  )}
-                >
-                  <InputTextField
-                    name={form1CertificateCourses.name}
-                    value={form1CertificateCourses.value}
-                  />
-                  {errorForm1CertificateCourses.touched &&
-                    errorForm1CertificateCourses.error && (
-                      <FormHelperText>
-                        {errorForm1CertificateCourses.error}
-                      </FormHelperText>
-                    )}
-                </FormControl>
-              </Grid>
-              <Grid item xs={12}>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "1.1.3 Does the institution encourage non credited projects on community issues?"
-                  )}
-                </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm1CommunityProjects.touched &&
-                      errorForm1CommunityProjects.error
-                  )}
-                >
-                  <YesNoField
-                    name={form1CommunityProjects.name}
-                    value={form1CommunityProjects.value}
-                  />
-                  {errorForm1CommunityProjects.touched &&
-                    errorForm1CommunityProjects.error && (
-                      <FormHelperText>
-                        {errorForm1CommunityProjects.error}
-                      </FormHelperText>
-                    )}
-                </FormControl>
-                {values.form1CommunityProjects?.toString() === "true" && (
-                  <Box sx={{ mt: 2 }}>
-                    <Box sx={{ display: "flex" }}>
-                      <Typography>{t("Supporting Document")}</Typography>
-                    </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1.3"}
-                      namePurpose={`${form1CommunityProjectsDoc.name}.purpose`}
-                      nameFile={`${form1CommunityProjectsDoc.name}.fileId`}
-                      namepreviewUrl={`${form1CommunityProjectsDoc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload relevant documents"
-                    />
-                  </Box>
-                )}
-              </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -358,6 +295,166 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.1.2 Number of certificate courses with community focus"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  fullWidth
+                  error={Boolean(
+                    errorForm1CertificateCourses.touched &&
+                      errorForm1CertificateCourses.error
+                  )}
+                >
+                  <InputTextField
+                    name={form1CertificateCourses.name}
+                    value={form1CertificateCourses.value}
+                  />
+                  {errorForm1CertificateCourses.touched &&
+                    errorForm1CertificateCourses.error && (
+                      <FormHelperText>
+                        {errorForm1CertificateCourses.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          t("List of certificate courses with community focus"),
+                          t("Brochures or other relevant documents"),
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {values.form1CertificateCoursesDoc &&
+                  Array.isArray(values.form1CertificateCoursesDoc) &&
+                  values.form1CertificateCoursesDoc.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        QuestionId={"1.1.2"}
+                        nameFile={`form1CertificateCoursesDoc[${idx}].fileId`}
+                        namepreviewUrl={`form1CertificateCoursesDoc[${idx}].previewUrl`}
+                        namePurpose={`form1CertificateCoursesDoc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="Upload relevant documents"
+                        onChange={(file) => {
+                          const updated = values.form1CertificateCoursesDoc.map(
+                            (d, i) => (i === idx ? { ...d, fileItem: file } : d)
+                          );
+                          dispatch(
+                            saveCollegeCEAFCStep({
+                              form1CertificateCoursesDoc: updated,
+                            })
+                          );
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = values.form1CertificateCoursesDoc.map(
+                            (d, i) =>
+                              i === idx ? { ...d, discription: desc } : d
+                          );
+                          dispatch(
+                            saveCollegeCEAFCStep({
+                              form1CertificateCoursesDoc: updated,
+                            })
+                          );
+                        }}
+                      />
+
+                      {values.form1CertificateCoursesDoc.length > 1 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleRemove("form1CertificateCoursesDoc", idx)
+                          }
+                          sx={{ ml: 1, color: "error.main" }}
+                          aria-label="Remove this document"
+                        >
+                          <DeleteOutlineOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      )}
+
+                      {idx === values.form1CertificateCoursesDoc.length - 1 &&
+                        values.form1CertificateCoursesDoc.length < 5 && (
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              handleAdd("form1CertificateCoursesDoc", "1.1.2.1")
+                            }
+                            sx={{ color: "#162F6A", ml: 1 }}
+                            aria-label="Add another document"
+                          >
+                            <AddIcon fontSize="small" />
+                          </IconButton>
+                        )}
+                    </Box>
+                  ))}
+              </Grid>
+              <Grid item xs={12}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "1.1.3 Does the institution encourage non credited projects on community issues?"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm1CommunityProjects.touched &&
+                      errorForm1CommunityProjects.error
+                  )}
+                >
+                  <YesNoField
+                    name={form1CommunityProjects.name}
+                    value={form1CommunityProjects.value}
+                  />
+                  {errorForm1CommunityProjects.touched &&
+                    errorForm1CommunityProjects.error && (
+                      <FormHelperText>
+                        {errorForm1CommunityProjects.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
+                {values.form1CommunityProjects?.toString() === "true" && (
+                  <Box sx={{ mt: 2 }}>
+                    <Box sx={{ display: "flex" }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"1.1.3"}
+                      namePurpose={`${form1CommunityProjectsDoc.name}.purpose`}
+                      nameFile={`${form1CommunityProjectsDoc.name}.fileId`}
+                      namepreviewUrl={`${form1CommunityProjectsDoc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="Upload relevant documents"
+                    />
+                  </Box>
+                )}
               </Grid>
             </Grid>
           </CardContent>

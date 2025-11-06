@@ -174,11 +174,26 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
             "form10Field17",
             res?.greenAudits?.replicatedGreenModels?.noOfReplications || ""
           );
+          // setFieldValue(
+          //   "form10Field17Doc",
+          //   res?.greenAudits?.replicatedGreenModels?.supportingDocuments || [
+          //     { purpose: "", fileId: "", questionId: "10.4.2", previewUrl: "" },
+          //   ]
+          // );
+          const greenModelDocs =
+            res?.greenAudits?.replicatedGreenModels?.supportingDocuments;
           setFieldValue(
             "form10Field17Doc",
-            res?.greenAudits?.replicatedGreenModels?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "10.4.2", previewUrl: "" },
-            ]
+            greenModelDocs && greenModelDocs.length > 0
+              ? greenModelDocs
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.4.2",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");

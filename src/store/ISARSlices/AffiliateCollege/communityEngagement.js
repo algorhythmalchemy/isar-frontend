@@ -15,6 +15,15 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form1CertificateCoursesDoc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.1.2",
+        previewUrl: "",
+      },
+    ],
     form1CommunityProjectsDoc: [
       {
         purpose: "",
