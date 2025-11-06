@@ -59,7 +59,15 @@ export default function FinancialYearField({
 
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
-      <Table sx={{ "& th, & td": { borderBottom: "none" }, border: 0 }}>
+      <Table
+        sx={{
+          border: "1px solid #000",
+          "& td, & th": {
+            border: "1px solid #000",
+            textAlign: "center",
+          },
+        }}
+      >
         <TableHead>
           <TableRow>
             <TableCell>

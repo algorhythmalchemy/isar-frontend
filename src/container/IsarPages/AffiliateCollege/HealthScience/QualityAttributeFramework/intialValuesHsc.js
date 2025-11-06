@@ -124,6 +124,104 @@ export const intialValuesHsc = {
     },
   ],
 
+  form3InfrastructuresCM1: "",
+  form3InfrastructuresCM2: [
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+  ],
+
+  form3InfrastructuresCM3: [
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+  ],
+
+  form3InfrastructuresCM4: [
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+    {
+      year1: { opd: "", lpd: "" },
+      year2: { opd: "", lpd: "" },
+      year3: { opd: "", lpd: "" },
+    },
+  ],
+
   // Form 4 - Financial Resources & Management
   // form4Financial1: "",
   form4Financial2: [{ year1: "", year2: "", year3: "" }],

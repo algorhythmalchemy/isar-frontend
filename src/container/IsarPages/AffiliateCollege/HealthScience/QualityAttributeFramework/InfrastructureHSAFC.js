@@ -20,10 +20,9 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
+import OpdLpdTable from "@/components/InputFields/OpdLpdTable";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -81,8 +80,6 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
   );
   const [form3InfrastructureAuxilliary2, errorForm3InfrastructureAuxilliary2] =
     useField("form3InfrastructureAuxilliary2");
-  const [form3InfrastructureAuxilliary, errorForm3InfrastructureAuxilliary] =
-    useField("form3InfrastructureAuxilliary");
 
   const [form3Infrastructure3Auto, errorForm3Infrastructure3Auto] = useField(
     "form3Infrastructure3Auto"
@@ -117,8 +114,6 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
   const [form3Infrastructure11Doc, errorForm3Infrastructure11Doc] = useField(
     "form3Infrastructure11Doc"
   );
-  const [form3Infrastructures6Other, errorForm3Infrastructures6Other] =
-    useField("form3Infrastructures6Other");
 
   const [form3InfrastructuresCM1, errorForm3InfrastructuresCM1] = useField(
     "form3InfrastructuresCM1"
@@ -126,14 +121,13 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
   const [form3InfrastructuresCM2, errorForm3InfrastructuresCM2] = useField(
     "form3InfrastructuresCM2"
   );
+
   const [form3InfrastructuresCM3, errorForm3InfrastructuresCM3] = useField(
     "form3InfrastructuresCM3"
   );
+
   const [form3InfrastructuresCM4, errorForm3InfrastructuresCM4] = useField(
     "form3InfrastructuresCM4"
-  );
-  const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
-    "form3Infrastructure42"
   );
 
   const handleAdd = (fieldName, Id) => {
@@ -270,16 +264,17 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.1 Physical Infrastructure</Typography>
-              <HelpTooltip title="Physical infrastructure facilities" />
+              <Typography variant="h6">
+                {t("3.1 Physical Infrastructure")}
+              </Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              The physical infrastructure facilities available in the
-              institution includes (as per the requirements stipulated by the
-              statutory authorities):
+              {t(
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+              )}
             </Typography>
 
-            <Box
+            {/* <Box
               sx={{
                 display: "flex",
                 justifyContent: "flex-end",
@@ -298,7 +293,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Essential");
                   }}
                 >
-                  Essential
+                  {t("Essential")}
                 </Button>
                 {getIn(touched, "form3Infrastructure1") &&
                   typeof getIn(errors, "form3Infrastructure1") === "string" && (
@@ -319,7 +314,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Auxilliary");
                   }}
                 >
-                  Auxilliary
+                  {t("Auxilliary")}
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
@@ -329,9 +324,9 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                     </Typography>
                   )}
               </Box>
-            </Box>
+            </Box> */}
 
-            {values?.form3InfrastructureType === "Essential" ? (
+            {/* {values?.form3InfrastructureType === "Essential" ? (
               <FacilitiesTable
                 name={form3Infrastructure1.name}
                 value={form3Infrastructure1.value}
@@ -339,11 +334,27 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
               />
             ) : (
               <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
+                name={form3InfrastructureAuxilliary2.name}
+                value={form3InfrastructureAuxilliary2.value}
                 FACILITIES={table2}
               />
-            )}
+            )} */}
+            <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
+              {t("Essential Facilities")}
+            </Typography>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary2.name}
+              value={form3InfrastructureAuxilliary2.value}
+              FACILITIES={table2}
+            />
           </CardContent>
         </Card>
       </Grid>
@@ -353,13 +364,19 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.2 Learning Resources</Typography>
-              <HelpTooltip title="Resources expenditure" />
+              <Typography variant="h6">
+                {t("3.2 Learning Resources")}
+              </Typography>
+              <HelpTooltip
+                title={t(
+                  "Expenditure on purchase of Newspapers and Magazines to be excluded"
+                )}
+              />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              3.2.1 Percentage of expenditure on purchase/subscription of books,
-              e-books and digital resources during last three years (INR in
-              lakhs)
+              {t(
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+              )}
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -367,8 +384,10 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
             />
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1.1 Expenditure on purchase/subscription of books, e-books and
-              digital resources year-wise during last three years (INR in Lakhs)
+              3.2.1.1
+              {t(
+                " Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs) "
+              )}
             </Typography>
 
             <FormControl>
@@ -380,23 +399,41 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
             </FormControl>
 
             <Typography>
-              3.2.1.2 Total expenditure excluding salary year-wise during the
-              last three years (INR in Lakhs)
+              3.2.1.2
+              {t(
+                "Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
-                "Expenditure on purchase/subscription of books, e-books and dig tal resources added (INR in Lakhs)",
-                " Total expenditure excluding salary (INR in Lakhs)",
+                "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
+                "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
+              label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resources",
+                          "Invoices of the purchases/subscriptions",
+                          "Duly certified extract of expenditure in the prescribed format (Refer Annexure III)",
+                          "Library advisory committee report for assessment period",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure6Doc.value.map((item, idx) => (
@@ -467,7 +504,6 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
                   Clinical Materials
@@ -484,22 +520,13 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 1 }}>
                   {t(
                     "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
-                  <InputTextField
-                    name={form3InfrastructuresCM2.name}
-                    value={form3InfrastructuresCM2.value}
-                    label={t("Please Enter Number")}
-                  />
-                </FormControl> */}
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 1 }}>
                   {t(
@@ -507,33 +534,73 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 {/* use this variable name 'form3InfrastructuresCM3' for HospitalDataTable */}
-                <HospitalDataTable />
+
+                <FinancialYearField
+                  name={form3InfrastructuresCM2.name}
+                  value={form3InfrastructuresCM2.value}
+                  option={[
+                    "O.P.D. attendance",
+                    "Casualty attendance",
+                    "No. of admissions",
+                    "No. of discharges",
+                    "Bed occupancy% ",
+                    "No. of Medico-legal cases",
+                    "No. of Births",
+                    "No. of Deaths",
+                    "Operative Work",
+                    "No. of major surgical operations",
+                    "No. of minor/day-care surgical procedures",
+                    "No. of normal deliveries",
+                    "No. of caesarian sections",
+                  ]}
+                  label={t("Item")}
+                  InputMode="decimal"
+                  Pattern="[0-9]*[.,]?[0-9]*"
+                />
+                <OpdLpdTable
+                  label="Radiological Investigations (No. of cases)"
+                  option={[
+                    "X-ray ",
+                    "Ultrasonography",
+                    "Contrast X-rays",
+                    "C.T. Scans",
+                    "MRI",
+                    "Angiography",
+                  ]}
+                  name={form3InfrastructuresCM3.name}
+                  value={form3InfrastructuresCM3.value}
+                />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom mt={4}>
+                <Typography sx={{ mt: 5 }}>
                   {t(
-                    "3.2.3 Average number of investigations in the teaching hospital for the last three years"
+                    "3.2.3.1 Number of investigations as outpatients in the teaching hospital year-wise during the last three years"
                   )}
                 </Typography>
-                <Typography sx={{ mt: 1 }}>
+
+                <Typography sx={{ mt: 5, mb: 2 }}>
                   {t(
-                    "3.2.3.1 Number of investigations as outpatients in the teaching hospital year-wise during the last three years."
+                    " 3.2.3.2 Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
                   )}
                 </Typography>
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form3InfrastructuresCM1.name}
-                    value={form3InfrastructuresCM1.value}
-                  />
-                </FormControl>
-                <Typography sx={{ mt: 1 }}>
-                  {t(
-                    "3.2.3.2 Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
-                  )}
-                </Typography>
-                {/* use this variable name 'form3InfrastructuresCM4' for LaboratoryInvestigationsTable */}
-                <LaboratoryInvestigationsTable />
+
+                <OpdLpdTable
+                  label="Laboratory Investigations  (No. of cases)"
+                  option={[
+                    "Biochemistry",
+                    "Microbiology",
+                    "Serology",
+                    "Virology",
+                    "Hematology",
+                    "Clinical pathology / Lab medicine",
+                    "Histopathology",
+                    "Immunohisto chemistry",
+                    "Cytopathology",
+                  ]}
+                  name={form3InfrastructuresCM4.name}
+                  value={form3InfrastructuresCM4.value}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -546,24 +613,33 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                3.3 Divyangjan-friendly Facilities
+                {t("3.3 Divyangjan-friendly Facilities")}
               </Typography>
-              <HelpTooltip title="Accessibility facilities" />
             </Box>
             <Typography variant="h6">
-              The institution has Divyangjan-friendly, barrierfree environment
-              facilities like:
+              {t(
+                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+              )}
             </Typography>
 
             <MultiSelectCheckboxField
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                "Divyangjan-friendly washrooms",
-                "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                t(
+                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
+                ),
+                t("Divyangjan-friendly washrooms"),
+                t(
+                  "Signage including tactile path, lights, display boards and sign posts"
+                ),
+                t(
+                  "Assistive technology and facilities for Divyangjan- accessible "
+                ),
+                t(" website, screen-reading software, mechanized equipment"),
+                // t(
+                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                // ),
               ]}
             />
           </CardContent>
@@ -575,19 +651,22 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.4 IT Infrastructure</Typography>
-              <HelpTooltip title="IT infrastructure facilities" />
+              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
-            <Typography sx={{ mt: 1 }}>
-              The IT infrastructure facilities available in the institution viz:
+            <Typography gutterBottom sx={{ mt: 1 }}>
+              {t(
+                "The IT infrastructure facilities available in the institution viz:"
+              )}
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  3.4.1 Total available bandwidth of internet connection in the
-                  Institution (in MBPS) for the latest completed academic year
+                  {t(
+                    "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -597,9 +676,11 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid>
+              {/* <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  3.4.2 Student-Computer ratio for completed academic year
+                  {t(
+                    "3.4.2.1 Number of desktops/laptops available for student usage"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -607,17 +688,18 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                     value={form3Infrastructure9Auto.value}
                   />
                 </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
+              </Grid> */}
+              <Grid>
                 <Typography>
-                  3.4.2.1 Number of desktops/laptops available for student’s
-                  usage
+                  {t(
+                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form3Infrastructure42.name}
-                    value={form3Infrastructure42.value}
-                    label={"Please Enter Number"}
+                    name={form3Infrastructure10.name}
+                    value={form3Infrastructure10.value}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -695,17 +777,6 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
-              <Grid>
-                <Typography sx={{ mt: 2 }}>
-                  3.4.3 Institution has the telemedicine facility : Yes/No
-                </Typography>
-                {/* <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form3Infrastructure9Auto.name}
-                    value={form3Infrastructure9Auto.value}
-                  />
-                </FormControl>*/}
               </Grid>
             </Grid>
           </CardContent>
