@@ -75,66 +75,72 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(4);
-          // // setFieldValue("form10Field1",res?.)
-          // setFieldValue("form10Field3", [
-          //   res?.communityActivities?.nssNccActivities?.activitiesConducted,
-          // ]);
-          // setFieldValue("form10Field5", [
-          //   res?.communityActivities?.nssNccActivities?.studentsParticipated,
-          // ]);
-          // setFieldValue("form10Field7", [
-          //   res?.communityActivities?.collaborationActivities
-          //     ?.totalCommunityActivities,
-          // ]);
-          // setFieldValue("form10Field9", [
-          //   res?.communityActivities?.collaborationActivities
-          //     ?.collaborationActivitiesConducted,
-          // ]);
-          // setFieldValue(
-          //   "form10Field10Doc",
-          //   res?.communityActivities?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form10Field11",
-          //   res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form10Field12",
-          //   res?.netZeroProgression?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form10OtherMeasureDetails",
-          //   res?.netZeroProgression?.otherMeasureDetails
-          // );
-          // setFieldValue(
-          //   "form10Field13",
-          //   res?.greenAudits?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchSustainabilityOutcomes = async () => {
+    try {
+      const res = await getSustainabilityOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(4);
+
+        // setFieldValue("form10Field1",res?.)
+
+        setFieldValue("form10Field3", [
+          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        ]);
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
+
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
+        ]);
+
+        setFieldValue(
+          "form10Field10Doc",
+          res?.communityActivities?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form10Field11",
+          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form10Field12",
+          res?.netZeroProgression?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form10OtherMeasureDetails",
+          res?.netZeroProgression?.otherMeasureDetails
+        );
+
+        setFieldValue(
+          "form10Field13",
+          res?.greenAudits?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -273,6 +279,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                 />
               </Grid>
 
+              {/* Supporting Docs */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -314,13 +321,17 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveHSUniversityStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveHSUniversityStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                     />
 

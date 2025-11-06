@@ -50,10 +50,10 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
   const [form9External3, errorForm9External3] = useField("form9External3");
   const [form9External31, errorForm9External31] = useField("form9External31");
 
-  const [form9External4, errorForm9External4] = useField("form9External4");
-  const [form9External41, errorForm9External41] = useField("form9External41");
-  const [form9External4Doc, errorForm9External4Doc] =
-    useField("form9External4Doc");
+  // const [form9External4, errorForm9External4] = useField("form9External4");
+  // const [form9External41, errorForm9External41] = useField("form9External41");
+  // const [form9External4Doc, errorForm9External4Doc] =
+  //   useField("form9External4Doc");
 
   const [form9External5, errorForm9External5] = useField("form9External5");
   const [form9External51, errorForm9External51] = useField("form9External51");
@@ -105,111 +105,126 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchResearchAndInnovation = () => {
-    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(6);
-          // setFieldValue("form9External12", [
-          //   res?.externalResearchGrants?.projectsCount,
-          // ]);
-          // setFieldValue("form9External14", [
-          //   res?.externalResearchGrants?.grantsReceived,
-          // ]);
-          // setFieldValue(
-          //   "form9External1Doc",
-          //   res?.externalResearchGrants?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form9External2",
-          //   res?.researchPublications?.journalAndProceedingsCount
-          // );
-          // setFieldValue(
-          //   "form9External21",
-          //   res?.researchPublications?.bookAndChapterCount
-          // );
-          // setFieldValue(
-          //   "form9External2Doc",
-          //   res?.researchPublications?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue("form9External3",
-          //   res?.researchQuality?.highIndex || "0",
-          // );
-          // setFieldValue("form9External31", res?.researchQuality?.citationIndex);
-          // setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
-          // setFieldValue(
-          //   "form9External41",
-          //   res?.phdsAwarded?.recognizedGuidesCount
-          // );
-          // setFieldValue(
-          //   "form9External4Doc",
-          //   res?.phdsAwarded?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form9External5",
-          //   res?.researchFellowships?.jrfSrfCount
-          // );
-          // setFieldValue(
-          //   "form9External51",
-          //   res?.researchFellowships?.phdScholarsCount
-          // );
-          // setFieldValue(
-          //   "form9External5Doc",
-          //   res?.researchFellowships?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue("form9External61", [
-          //   res?.intellectualProperty?.iprGranted,
-          //   res?.intellectualProperty?.iprPublished,
-          // ]);
-          // setFieldValue("form9External64", [
-          //   res?.intellectualProperty?.oerContributed,
-          // ]);
-          // setFieldValue(
-          //   "form9External6Doc",
-          //   res?.intellectualProperty?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "9.6",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue("form9External71", [
-          //   res?.consultancyAndTraining?.consultancy?.projectsCount,
-          // ]);
-          // setFieldValue("form9External73", [
-          //   res?.consultancyAndTraining?.consultancy?.revenueGenerated,
-          // ]);
-          // setFieldValue("form9External75", [
-          //   res?.consultancyAndTraining?.training?.programsCount,
-          // ]);
-          // setFieldValue("form9External77", [
-          //   res?.consultancyAndTraining?.training?.revenueGenerated,
-          // ]);
-          // setFieldValue(
-          //   "form9External7Doc",
-          //   res?.consultancyAndTraining?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchResearchAndInnovation = async () => {
+    try {
+      const res = await getResearchInnovationOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(6);
+
+        setFieldValue("form9External12", [
+          res?.externalResearchGrants?.projectsCount,
+        ]);
+
+        setFieldValue("form9External14", [
+          res?.externalResearchGrants?.grantsReceived,
+        ]);
+
+        setFieldValue(
+          "form9External1Doc",
+          res?.externalResearchGrants?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form9External2",
+          res?.researchPublications?.journalAndProceedingsCount
+        );
+
+        setFieldValue(
+          "form9External21",
+          res?.researchPublications?.bookAndChapterCount
+        );
+
+        setFieldValue(
+          "form9External2Doc",
+          res?.researchPublications?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
+
+        setFieldValue("form9External31", res?.researchQuality?.citationIndex);
+
+        // setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+
+        // setFieldValue(
+        //   "form9External41",
+        //   res?.phdsAwarded?.recognizedGuidesCount
+        // );
+
+        // setFieldValue(
+        //   "form9External4Doc",
+        //   res?.phdsAwarded?.supportingDocuments || [
+        //     { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+        //   ]
+        // );
+
+        setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
+
+        setFieldValue(
+          "form9External51",
+          res?.researchFellowships?.phdScholarsCount
+        );
+
+        setFieldValue(
+          "form9External5Doc",
+          res?.researchFellowships?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue("form9External61", [
+          res?.intellectualProperty?.iprGranted,
+          res?.intellectualProperty?.iprPublished,
+        ]);
+
+        setFieldValue("form9External64", [
+          res?.intellectualProperty?.oerContributed,
+        ]);
+
+        setFieldValue(
+          "form9External6Doc",
+          res?.intellectualProperty?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "9.5",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue("form9External71", [
+          res?.consultancyAndTraining?.consultancy?.projectsCount,
+        ]);
+
+        setFieldValue("form9External73", [
+          res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+        ]);
+
+        setFieldValue("form9External75", [
+          res?.consultancyAndTraining?.training?.programsCount,
+        ]);
+
+        setFieldValue("form9External77", [
+          res?.consultancyAndTraining?.training?.revenueGenerated,
+        ]);
+
+        setFieldValue(
+          "form9External7Doc",
+          res?.consultancyAndTraining?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
+          ]
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -318,13 +333,17 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External1Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External1Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External1Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External1Doc: updated })
+                        );
                       }}
                     />
 
@@ -463,13 +482,17 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External2Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External2Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External2Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External2Doc: updated })
+                        );
                       }}
                     />
 
@@ -635,7 +658,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      QuestionId="9.5.2"
+                      QuestionId="9.4"
                       nameFile={`form9External5Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
                       namePurpose={`form9External5Doc[${idx}].purpose`}
@@ -648,13 +671,17 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External5Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External5Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External5Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External5Doc: updated })
+                        );
                       }}
                     />
 
@@ -673,7 +700,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       form9External5Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form9External5Doc", "9.5")}
+                          onClick={() => handleAdd("form9External5Doc", "9.4")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -767,7 +794,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"9.6"}
+                        QuestionId={"9.5"}
                         nameFile={`form9External6Doc[${idx}].fileId`}
                         namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
                         namePurpose={`form9External6Doc[${idx}].purpose`}
@@ -780,13 +807,17 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveHSUniversityStep({ form9External6Doc: updated }));
+                          dispatch(
+                            saveHSUniversityStep({ form9External6Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveHSUniversityStep({ form9External6Doc: updated }));
+                          dispatch(
+                            saveHSUniversityStep({ form9External6Doc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -830,14 +861,13 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "9.6.1 Number of consultancy projects/clinical trial projects and their revenue during the last three years"
+              )}
+            </Typography>
             <Grid container direction="column" spacing={2}>
-              {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
-                    "9.6.1 Number of consultancy projects/clinical trial projects and their revenue during the last three years"
-                  )}
-                </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "9.6.1.1 Number of consultancy projects/clinical trial projects year-wise during the last three years"
@@ -911,6 +941,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                 />
               </Grid>
 
+              {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -941,7 +972,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      QuestionId="9.7.2.2"
+                      QuestionId="9.6"
                       nameFile={`form9External7Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
@@ -954,13 +985,17 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External7Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveHSUniversityStep({ form9External7Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form9External7Doc: updated })
+                        );
                       }}
                     />
 
@@ -979,7 +1014,7 @@ const ResearchAndInnovationHSU = ({ setCountValue }) => {
                       form9External7Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form9External7Doc", "9.7")}
+                          onClick={() => handleAdd("form9External7Doc", "9.6")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

@@ -34,7 +34,7 @@ import { stepSchemas } from "./ValidationHSU";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setHSUniversityStep } from "@/store/isarHSUSlice";
+import { setHSUniversityStep } from "@/store/ISARSlices/University/healthScience";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
@@ -70,7 +70,7 @@ const QAFHSU = () => {
   const router = useRouter();
 
   const { HSUniversityCurrentStep, valuesA } = useSelector(
-    (s) => s.isarhsuform
+    (s) => s.hs_university
   );
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -289,7 +289,7 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setInfrastructureFormCount(5);
+        setInfrastructureFormCount(6);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -321,7 +321,7 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setFinancialFormCount(1);
+        setFinancialFormCount(3);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -417,7 +417,7 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(8);
+        setGovernanceFormCount(11);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -481,7 +481,7 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setResearchInnovationFormCount(4);
+        setResearchInnovationFormCount(6);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -576,8 +576,10 @@ const QAFHSU = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          obeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments:
+            stepValues?.form1Curriculum1 === "true"
+              ? [stepValues?.form1Curriculum1Doc]
+              : null,
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -599,28 +601,34 @@ const QAFHSU = () => {
             },
           ],
         },
-        practicalAndIndustryFocus: {
+        skillOrientedPracticalAndIndustryFocus: {
           id: "1.4",
-          skillBasedCoursesCount: stepValues?.form1Curriculum42,
-          programsWithProjectsCount: stepValues?.form1Curriculum44,
-          totalProgramsCount: stepValues?.form1Curriculum45,
-          supportingDocuments: stepValues?.form1Curriculum4Doc,
-        },
-        skillOrientation: {
-          id: "1.5",
+          // skillBasedCoursesCount: stepValues?.form1Curriculum42,
+          // programsWithProjectsCount: stepValues?.form1Curriculum44,
+          // totalProgramsCount: stepValues?.form1Curriculum45,
+          // supportingDocuments: stepValues?.form1Curriculum4Doc,
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
+              optionId: stepValues?.form1Curriculum4?.map((item) =>
                 item?.optionId.toString()
               ),
-              documents: stepValues?.form1Curriculum5?.map(
+              documents: stepValues?.form1Curriculum4?.map(
                 (item) => item?.documents
               ),
             },
           ],
         },
+        // skillOrientation: {
+        //   id: "1.5",
+        //   frameworkDocuments: [
+        //     {
+        //       optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+        //       documents: [stepValues?.form1Curriculum5?.documents],
+        //     },
+        //   ],
+        // },
         indianKnowledgeSystem: {
-          id: "1.6",
+          id: "1.5",
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -633,16 +641,40 @@ const QAFHSU = () => {
           ],
         },
         onlineAndBlendedLearning: {
-          id: "1.7",
+          id: "1.6",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
         },
-        curriculumRevision: {
+        inclusionofCrossCuttingIssues: {
+          id: "1.7",
+          supportingDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum17?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum17?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
+        },
+        curricularEnrichment: {
           id: "1.8",
-          revisedCoursesCount: stepValues?.form1Curriculum81,
-          supportingDocuments: stepValues?.form1Curriculum84,
+          // revisedCoursesCount: stepValues?.form1Curriculum81,
+          // supportingDocuments: stepValues?.form1Curriculum84,
+          supportingDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum8?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum8?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
         },
       };
+      console.log("form 1 --> ", form1PayLoad);
       submitCurriculumForm1(form1PayLoad);
     } else if (HSUniversityCurrentStep == 1) {
       // Faculty Resources Form
@@ -661,13 +693,18 @@ const QAFHSU = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityIndustryExperienceDto: {
+          id: "2.2.3.1",
+          totalFacultyIndustryExperience: Number(stepValues?.form2Faculty7),
+          supportingDocuments: stepValues?.form2Faculty8Doc,
+        },
         facultyDevelopmentDto: {
-          id: "2.3.1.1",
+          id: "2.3.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
           supportingDocuments: stepValues?.form2Faculty10Doc,
         },
         facultyDevelopmentTrainingDto: {
-          id: "2.3.2.1",
+          id: "2.3.2",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
         },
@@ -695,7 +732,7 @@ const QAFHSU = () => {
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 8) {
+              } else if (index === 10) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -767,13 +804,23 @@ const QAFHSU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
+          clinicalMaterials: {
+            outpatientCount: {
+              id: "3.2.2.1",
+              data: stepValues?.form3InfrastructuresCM2,
+            },
+            inpatientData: {
+              id: "3.2.2.2",
+              data: stepValues?.form3InfrastructuresCM3,
+            },
+            teachingHospitalData: {
+              id: "3.2.3",
+              data: stepValues?.form3InfrastructuresCM4,
+            },
+          },
         },
         researchResources: {
           id: "3.3",
@@ -790,6 +837,14 @@ const QAFHSU = () => {
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
+          telemedicineFacility: {
+            id: "3.4.3",
+            supportingDocuments:
+              stepValues?.form3Infrastructure43 === "true"
+                ? [stepValues?.form3Infrastructure43Doc]
+                : null,
+            isTelemedicineFacility: stepValues?.form3Infrastructure43,
+          },
         },
         divyangjanFriendlyFacilities: {
           id: "3.5",
@@ -811,7 +866,8 @@ const QAFHSU = () => {
           ),
         },
       };
-      submitInfrastructureForm3(form3PayLoad);
+      console.log("form 3 --> ", form3PayLoad);
+      // submitInfrastructureForm3(form3PayLoad);
     } else if (HSUniversityCurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
@@ -865,12 +921,12 @@ const QAFHSU = () => {
         },
         learningManagementSystem: {
           id: "5.2",
-          effectiveUses: [
-            {
-              optionId: "string",
-              details: "string",
-            },
-          ],
+          // effectiveUses: [
+          //   {
+          //     optionId: "string",
+          //     details: "string",
+          //   },
+          // ],
           supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
@@ -923,9 +979,6 @@ const QAFHSU = () => {
           examToResultDays: stepValues?.form5ExamToResultDays[0],
           resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
-          averageTeachingDays: 0,
-          examToResultAvg: 0,
-          resultToDegreeAvg: 0,
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
@@ -995,12 +1048,19 @@ const QAFHSU = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
+          },
+          legalAidCamps: {
+            legalAidCampsIds: stepValues?.form6Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field13?.map(
               (item) => item?.documents
             ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
           },
         },
       };
@@ -1024,11 +1084,11 @@ const QAFHSU = () => {
               (item) => item?.optionId
             ),
           },
-          autonomousCollegesData: {
-            autonomousCount: stepValues?.form7Field3,
-            totalAffiliatedCount: stepValues?.form7Field4,
-            autonomousPercentage: 0,
-          },
+          // autonomousCollegesData: {
+          //   autonomousCount: stepValues?.form7Field3,
+          //   totalAffiliatedCount: stepValues?.form7Field4,
+          //   autonomousPercentage: 0,
+          // },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -1042,8 +1102,34 @@ const QAFHSU = () => {
             (item) => item?.documents
           ),
         },
-        statutoryCompliance: {
+        hospitalQualityAssurance: {
           id: "7.4",
+          accreditations: {
+            id: "7.4.1",
+            accreditationCount: stepValues?.form7Field41,
+            supportingDocuments: stepValues?.form7Field41Doc,
+          },
+          infectionControlPractices: {
+            id: "7.4.2",
+            selectedPractices: stepValues?.form7Field42?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field42?.map(
+              (item) => item?.documents
+            ),
+          },
+          hqacMonitoringActivities: {
+            id: "7.4.3",
+            selectedActivities: stepValues?.form7Field43?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field43?.map(
+              (item) => item?.documents
+            ),
+          },
+        },
+        statutoryCompliance: {
+          id: "7.5",
           selectedDisclosureIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
@@ -1052,7 +1138,7 @@ const QAFHSU = () => {
           ),
         },
         employeeWelfare: {
-          id: "7.5",
+          id: "7.6",
           selectedWelfareIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
@@ -1062,7 +1148,7 @@ const QAFHSU = () => {
           ),
         },
         effortsForEmployability: {
-          id: "7.6",
+          id: "7.7",
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
@@ -1072,7 +1158,7 @@ const QAFHSU = () => {
           ),
         },
         grievanceHandling: {
-          id: "7.7",
+          id: "7.8",
           selectedRedressalCellIds: stepValues?.form7Field9.map(
             (item) => item?.optionId
           ),
@@ -1081,16 +1167,8 @@ const QAFHSU = () => {
             (item) => item?.documents
           ),
         },
-        collaborations: {
-          id: "7.9",
-          collaborationItems: stepValues?.form7Field11,
-        },
-        facultyRetention: {
-          id: "7.10",
-          retentionPercentage: stepValues?.form7Field12,
-        },
         egovernance: {
-          id: "7.8",
+          id: "7.9",
           selectedEgovIds: stepValues?.form7Field10.map(
             (item) => item?.optionId
           ),
@@ -1098,6 +1176,14 @@ const QAFHSU = () => {
           supportingDocuments: stepValues?.form7Field10.map(
             (item) => item?.documents
           ),
+        },
+        collaborations: {
+          id: "7.10",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        facultyRetention: {
+          id: "7.11",
+          retentionPercentage: stepValues?.form7Field12,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
@@ -1152,27 +1238,21 @@ const QAFHSU = () => {
           highIndex: stepValues?.form9External3,
           citationIndex: stepValues?.form9External31,
         },
-        phdsAwarded: {
-          id: "9.4",
-          phdsAwardedCount: stepValues?.form9External4,
-          recognizedGuidesCount: stepValues?.form9External41,
-          supportingDocuments: stepValues?.form9External4Doc,
-        },
         researchFellowships: {
-          id: "9.5",
+          id: "9.4",
           jrfSrfCount: stepValues?.form9External5,
           phdScholarsCount: stepValues?.form9External51,
           supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
-          id: "9.6",
+          id: "9.5",
           iprGranted: stepValues?.form9External61[0],
           iprPublished: stepValues?.form9External61[1],
           oerContributed: stepValues?.form9External64[0],
           supportingDocuments: stepValues?.form9External6Doc,
         },
         consultancyAndTraining: {
-          id: "9.7",
+          id: "9.6",
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],
@@ -1183,6 +1263,12 @@ const QAFHSU = () => {
           },
           supportingDocuments: stepValues?.form9External7Doc,
         },
+        // phdsAwarded: {
+        //   id: "9.4",
+        //   phdsAwardedCount: stepValues?.form9External4,
+        //   recognizedGuidesCount: stepValues?.form9External41,
+        //   supportingDocuments: stepValues?.form9External4Doc,
+        // },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (HSUniversityCurrentStep == 9) {
@@ -1211,7 +1297,7 @@ const QAFHSU = () => {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
@@ -1281,7 +1367,7 @@ const QAFHSU = () => {
         initialValues={{
           ...valuesA,
         }}
-        validationSchema={stepSchemas[HSUniversityCurrentStep]}
+        // validationSchema={stepSchemas[HSUniversityCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

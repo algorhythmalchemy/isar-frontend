@@ -34,7 +34,7 @@ import { stepSchemas } from "./ValidationHSU";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { setHSUniversityStep } from "@/store/isarHSUSlice";
+import { setHSUniversityStep } from "@/store/ISARSlices/University/healthScience";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";

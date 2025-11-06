@@ -472,7 +472,6 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
                   {t(
                     "Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
-                  :
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.4"

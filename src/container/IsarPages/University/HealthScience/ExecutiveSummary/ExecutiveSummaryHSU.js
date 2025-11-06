@@ -9,8 +9,8 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
 
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
@@ -32,7 +32,7 @@ const ExecutiveSummaryHSU = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
-  const maxWords = 250;
+  const maxWords = 600;
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -181,7 +181,14 @@ const ExecutiveSummaryHSU = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (

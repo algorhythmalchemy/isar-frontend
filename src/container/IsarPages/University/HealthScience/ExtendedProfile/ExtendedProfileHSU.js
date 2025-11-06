@@ -122,7 +122,7 @@ const ExtendedProfileHSU = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
       .then((res) => {
         notify({
-          message: res?.message || "Submitted Successfully",
+          message: res?.message || `${t("Submitted Successfully")}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -135,7 +135,7 @@ const ExtendedProfileHSU = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: err?.message || `${t("Something went wrong")}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -258,7 +258,14 @@ const ExtendedProfileHSU = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
@@ -314,7 +321,12 @@ const ExtendedProfileHSU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
@@ -381,7 +393,12 @@ const ExtendedProfileHSU = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
@@ -392,14 +409,14 @@ const ExtendedProfileHSU = () => {
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="teacher"
-                    namePurpose="teacherFileDesc"
-                    namepreviewUrl="teacherPreviewUrl"
-                    nameFile="teacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="teacher"
+                  namePurpose="teacherFileDesc"
+                  namepreviewUrl="teacherPreviewUrl"
+                  nameFile="teacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -425,7 +442,7 @@ const ExtendedProfileHSU = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Number of full-time teachers"
+                  placeholder={t("Number of full-time teachers")}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -436,9 +453,15 @@ const ExtendedProfileHSU = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -449,14 +472,14 @@ const ExtendedProfileHSU = () => {
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="noRepeatTeacher"
-                    namePurpose="noRepeatTeacherFileDesc"
-                    namepreviewUrl="noRepeatTeacherPreviewUrl"
-                    nameFile="noRepeatTeacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="noRepeatTeacher"
+                  namePurpose="noRepeatTeacherFileDesc"
+                  namepreviewUrl="noRepeatTeacherPreviewUrl"
+                  nameFile="noRepeatTeacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -491,9 +514,15 @@ const ExtendedProfileHSU = () => {
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     Boolean(formik.errors.numberOfCoursesWithoutRepeatCount)
                   }
+                  // helperText={
+                  //   formik.touched.numberOfCoursesWithoutRepeatCount &&
+                  //   formik.errors.numberOfCoursesWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     formik.errors.numberOfCoursesWithoutRepeatCount
+                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -532,7 +561,9 @@ const ExtendedProfileHSU = () => {
                         ]);
                       } else {
                         notify({
-                          message: "You can upload a maximum of 5 files.",
+                          message: `${t(
+                            "You can upload a maximum of 5 files."
+                          )}`,
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",

@@ -4,7 +4,6 @@ import alertReducer from "./alertSlice";
 import instituteSlice from "./instituteSlice";
 import isarAFCSlice from "./isarAFCSlice";
 import isarATCSlice from "./isarATCSlice";
-import isarHSUSlice from "./isarHSUSlice";
 import isarLEUSlice from "./ISARSlices/University/legalEducation";
 import isarSKUSlice from "./ISARSlices/University/skillIntensive";
 import isarqualityform from "./isarQualitySlice";
@@ -23,6 +22,7 @@ import TEIATCSlice from "./ISARSlices/AutonomousCollege/teachingintensive";
 import CEATC from "./ISARSlices/AutonomousCollege/communityengagement";
 import CEAFC from "./ISARSlices/AffiliateCollege/communityEngagement";
 import CEUSlice from "./ISARSlices/University/communityEngagement";
+import HSUSlice from "./ISARSlices/University/healthScience";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -37,7 +37,6 @@ const store = configureStore({
     irbaClarification: irbaClarificationReducer,
     isarafcform: isarAFCSlice,
     isaratcform: isarATCSlice,
-    isarhsuform: isarHSUSlice,
     isarleuform: isarLEUSlice,
     isarraratcform: RARATCSLICE,
     isarteiafcform: TEIAFCSLICE,
@@ -52,6 +51,7 @@ const store = configureStore({
     isarceatcform: CEATC,
     ce_afc_college: CEAFC,
     ce_university: CEUSlice,
+    hs_university: HSUSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,

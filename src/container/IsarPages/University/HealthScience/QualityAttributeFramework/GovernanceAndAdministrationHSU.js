@@ -5,17 +5,23 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
+import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+
+import AddIcon from "@mui/icons-material/Add";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
+import ColloborationFieldTableHSU from "@/components/InputFields/ColloborationFieldTableHSU";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
@@ -29,21 +35,6 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const collaborationOptions = [
-    { collaborationId: "collab_student_exchange", label: "Student exchange" },
-    { collaborationId: "collab_faculty_exchange", label: "Faculty exchange" },
-    {
-      collaborationId: "collab_networking",
-      label: "Networking and sharing of resources",
-    },
-    { collaborationId: "collab_mentorship", label: "Mentorship programmes" },
-    { collaborationId: "collab_research", label: "Research Collaboration" },
-    {
-      collaborationId: "collab_industry_community",
-      label: "Industry / Community collaboration",
-    },
-  ];
-
   const { values, setFieldValue } = useFormikContext();
 
   const [form7Field1, errorForm7Field1] = useField("form7Field1");
@@ -51,6 +42,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
   const [form7Field3, errorForm7Field3] = useField("form7Field3");
   const [form7Field4, errorForm7Field4] = useField("form7Field4");
   const [form7Field41, errorForm7Field41] = useField("form7Field41");
+  const [form7Field41Doc, errorForm7Field41Doc] = useField("form7Field41Doc");
   const [form7Field42, errorForm7Field42] = useField("form7Field42");
   const [form7Field43, errorForm7Field43] = useField("form7Field43");
   const [form7Field5, errorForm7Field5] = useField("form7Field5");
@@ -71,123 +63,153 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchGovernanceAndAdministration = () => {
-    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(11);
-          // setFieldValue(
-          //   "form7Field1",
-          //   res?.institutionalDevelopmentPlan?.supportingDocuments.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // setFieldValue(
-          //   "form7Field2",
-          //   res?.effectiveLeadership?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field3",
-          //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-          // );
-          // setFieldValue(
-          //   "form7Field4",
-          //   res?.effectiveLeadership?.autonomousCollegesData
-          //     ?.totalAffiliatedCount
-          // );
-          // setFieldValue(
-          //   "form7Field3",
-          //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-          // );
-          // setFieldValue(
-          //   "form7Field5",
-          //   res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field6",
-          //   res?.statutoryCompliance?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field7",
-          //   res?.employeeWelfare?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field7OtherDetails",
-          //   res?.employeeWelfare?.otherWelfareDetails
-          // );
-          // setFieldValue(
-          //   "form7Field8",
-          //   res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field8OtherDetails",
-          //   res?.effortsForEmployability?.otherEmployabilityDetails
-          // );
-          // setFieldValue(
-          //   "form7Field7OtherDetails",
-          //   res?.employeeWelfare?.otherWelfareDetails
-          // );
-          // setFieldValue(
-          //   "form7Field9",
-          //   res?.grievanceHandling?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field9OtherDetails",
-          //   res?.grievanceHandling?.otherCellDetails
-          // );
-          // setFieldValue(
-          //   "form7Field10",
-          //   res?.egovernance?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form7Field10OtherDetails",
-          //   res?.egovernance?.otherEgovDetails
-          // );
-          // setFieldValue(
-          //   "form7Field11",
-          //   res?.collaborations?.collaborationItems
-          // );
-          // setFieldValue(
-          //   "form7Field12",
-          //   res?.facultyRetention?.retentionPercentage
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchGovernanceAndAdministration = async () => {
+    try {
+      const res = await getGovernanceAdministration(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(11);
+
+        setFieldValue(
+          "form7Field1",
+          res?.institutionalDevelopmentPlan?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form7Field2",
+          res?.effectiveLeadership?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        // setFieldValue(
+        //   "form7Field3",
+        //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
+        // );
+        // setFieldValue(
+        //   "form7Field4",
+        //   res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
+        // );
+
+        setFieldValue(
+          "form7Field5",
+          res?.qualityAssuranceSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field41",
+          res?.hospitalQualityAssurance?.accreditations?.accreditationCount || 0
+        );
+
+        setFieldValue(
+          "form7Field41Doc",
+          res?.hospitalQualityAssurance?.accreditations
+            ?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "7.4.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form7Field42",
+          res?.hospitalQualityAssurance?.infectionControlPractices?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        setFieldValue(
+          "form7Field43",
+          res?.hospitalQualityAssurance?.hqacMonitoringActivities?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+
+        setFieldValue(
+          "form7Field6",
+          res?.statutoryCompliance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field7",
+          res?.employeeWelfare?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field7OtherDetails",
+          res?.employeeWelfare?.otherWelfareDetails
+        );
+        setFieldValue(
+          "form7Field8",
+          res?.effortsForEmployability?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field8OtherDetails",
+          res?.effortsForEmployability?.otherEmployabilityDetails
+        );
+
+        setFieldValue(
+          "form7Field9",
+          res?.grievanceHandling?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field9OtherDetails",
+          res?.grievanceHandling?.otherCellDetails
+        );
+
+        setFieldValue(
+          "form7Field10",
+          res?.egovernance?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form7Field10OtherDetails",
+          res?.egovernance?.otherEgovDetails
+        );
+
+        setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
+
+        // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -207,6 +229,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.1"
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
@@ -250,6 +273,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.2"
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
@@ -291,6 +315,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.3"
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
@@ -327,67 +352,149 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.4 Hospital Quality Assurance")}
-                  </Typography>
-                  <HelpTooltip title="Administrative Audit (AA) to be conducted by external experts only" />
+                <Typography variant="h6">
+                  {t("7.4 Hospital Quality Assurance")}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.4.1 Accreditations certifications received by the teaching hospital attached to the institute from various bodies , such as NABH, NABL, ISO and other  national and international agencies of repute"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form7Field41.name}
+                    value={form7Field41.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
-                <Grid container spacing={2}>
-                  <Grid size={{ xs: 12 }}>
-                    <Typography variant="body1" gutterBottom>
-                      {t(
-                        "7.4.1 Accreditations certifications received by the teaching hospital attached to the institute from various bodies , such as NABH, NABL, ISO and other national and international agencies of repute"
-                      )}
-                    </Typography>
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <Typography variant="body1" gutterBottom>
-                      {t(
-                        "7.4.2 Infection prevention and control practices are implemented in the hospital and campus premises to ensure the safety and well-being of staff, students, and visitors"
-                      )}
-                    </Typography>
-                    <MultiSelectCheckboxField
-                      name="form7Field42"
-                      value={form7Field42.value}
-                      options={[
-                        t("Bio-Medical Waste disposal practices"),
-                        t(
-                          "Periodic sterilisation and disinfection of all clinical areas"
-                        ),
-                        t("Immunization for all care givers and trainees"),
-                        t("Documented antimicrobial usage policy"),
-                        t("Patient Safety Manuals"),
-                      ]}
+                {form7Field41Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form7Field41Doc[${idx}].fileId`}
+                      namepreviewUrl={`form7Field41Doc[${idx}].previewUrl`}
+                      namePurpose={`form7Field41Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                      onChange={(file) => {
+                        const updated = form7Field41Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveHSUniversityStep({ form7Field41Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form7Field41Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveHSUniversityStep({ form7Field41Doc: updated })
+                        );
+                      }}
                     />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <Typography variant="body1" gutterBottom>
-                      {t(
-                        "7.4.3 Hospital Quality Assurance Committee (HQAC) periodically conducts and monitors"
+
+                    {form7Field41Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form7Field41Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form7Field41Doc.value.length - 1 &&
+                      form7Field41Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() => handleAdd("form7Field41Doc", "7.4.1")}
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
                       )}
-                    </Typography>
-                    <MultiSelectCheckboxField
-                      name="form7Field43"
-                      value={form7Field43.value}
-                      options={[
-                        t("Hospital safety and quality facility audits"),
-                        t(
-                          "Training and awareness in Hospital infection control, Patient safety etc"
-                        ),
-                        t("Mock Drills"),
-                        t("Hospital quality indicators"),
-                      ]}
-                    />
-                  </Grid>
-                </Grid>
+                  </Box>
+                ))}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.4.2 Infection prevention and control practices are implemented in the hospital and campus premises to ensure the safety and well-being of staff, students, and visitors"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  QuestionId="7.4.2"
+                  name="form7Field42"
+                  value={form7Field42.value}
+                  options={[
+                    t("Bio-Medical Waste disposal practices"),
+                    t(
+                      "Periodic sterilisation and disinfection of all clinical areas"
+                    ),
+                    t("Immunization for all care givers and trainees"),
+                    t("Documented antimicrobial usage policy"),
+                    t("Patient Safety Manuals"),
+                  ]}
+                />
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.4.3 Hospital Quality Assurance Committee (HQAC) periodically conducts and monitors"
+                  )}
+                </Typography>
+                <MultiSelectCheckboxField
+                  QuestionId="7.4.3"
+                  name="form7Field43"
+                  value={form7Field43.value}
+                  options={[
+                    t("Hospital safety and quality facility audits"),
+                    t(
+                      "Training and awareness in Hospital infection control, Patient safety etc"
+                    ),
+                    t("Mock Drills"),
+                    t("Hospital quality indicators"),
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
-      {/* 7.4 Field7 */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -407,6 +514,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.5"
                   name="form7Field6"
                   value={form7Field6.value}
                   options={[
@@ -449,6 +557,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.6"
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
@@ -508,6 +617,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   />
                 </Box>
                 <MultiSelectCheckboxField
+                  QuestionId="7.7"
                   name="form7Field8"
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
@@ -561,6 +671,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.8"
                   name="form7Field9"
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
@@ -598,6 +709,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="7.9"
                   name="form7Field10"
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
@@ -649,10 +761,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationTable
-                  name="form7Field11"
-                  options={collaborationOptions}
-                />
+                <ColloborationFieldTableHSU name="form7Field11" />
               </Grid>
             </Grid>
           </CardContent>
@@ -686,10 +795,9 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField
+                  <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
-                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
