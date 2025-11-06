@@ -24,6 +24,9 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import FormControl from "@mui/material/FormControl";
+import InputTextField from "@/components/InputFields/InputTextField";
+import FormHelperText from "@mui/material/FormHelperText";
 
 const LearningAndTeachingHSAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -31,28 +34,31 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-  const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
   const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
     "form5OtherStrategyDetails"
   );
-  const [form4Financial5, errorForm4Financial5] = useField("form4Financial5");
   const [form5EffectiveUses, errorForm5effectiveUses] =
     useField("form5EffectiveUses");
   const [form5LearningDiversitySupport, errorForm5LearningDiversitySupport] =
     useField("form5LearningDiversitySupport");
 
-  const [form5ResultToDegreeDays, errorForm5ResultToDegreeDays] = useField(
-    "form5ResultToDegreeDays"
-  );
-  const [form4Financial6Doc, errorForm4Financial6Doc] =
-    useField("form4Financial6Doc");
-  const [form4Financial32Doc, errorForm4Financial32Doc] = useField(
-    "form4Financial32Doc"
+  const [form5HolisticApproach, errorForm5HolisticApproach] = useField(
+    "form5HolisticApproach"
   );
 
-  const [form5Learning7Doc, errorForm5Learning7Doc] =
-    useField("form5Learning7Doc");
+  const [form5InternshipDataYearsCount, errorForm5InternshipDataYearsCount] =
+    useField("form5InternshipDataYearsCount");
+  const [
+    form5InternshipSupportingDocument,
+    errorForm5InternshipSupportingDocument,
+  ] = useField("form5InternshipSupportingDocument");
+
+  const [form5AdvancedStrategiesCount, errorForm5AdvancedStrategiesCount] =
+    useField("form5AdvancedStrategiesCount");
+  const [form5AdvancedStrategies, errorform5AdvancedStrategies] = useField(
+    "form5AdvancedStrategies"
+  );
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -89,18 +95,72 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form5OtherStrategyDetails",
-            res?.pedagogicalApproaches?.otherStrategyDetails
+            res?.pedagogicalApproaches?.basicStrategies?.otherStrategyDetails
           );
           setFieldValue(
             "form5Strategy",
-            res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
+            res?.pedagogicalApproaches?.basicStrategies?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
           );
+
+          setFieldValue(
+            "form5AdvancedStrategiesCount",
+            res?.pedagogicalApproaches?.advancedStrategies
+              ?.interDisciplinaryCourseCount
+          );
+
+          setFieldValue(
+            "form5AdvancedStrategies",
+
+            res?.pedagogicalApproaches?.advancedStrategies?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          setFieldValue(
+            "form5HolisticApproach",
+
+            res?.holisticAndExperientialLearning?.holisticApproach?.supportingDocuments?.map(
+              (item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          setFieldValue("form5InternshipDataYearsCount", [
+            res?.holisticAndExperientialLearning?.internshipData
+              ?.numberOfStudents,
+          ]);
+          setFieldValue(
+            "form5AdvancedStrategiesDoc",
+            res?.holisticAndExperientialLearning?.internshipData
+              ?.supportingDocuments !== null &&
+              res?.holisticAndExperientialLearning?.internshipData
+                ?.supportingDocuments?.length > 0
+              ? res?.holisticAndExperientialLearning?.internshipData
+                  ?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "5.3.2",
+                    previewUrl: "",
+                  },
+                ]
+          );
+
           setFieldValue(
             "form5EffectiveUses",
-            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+            res?.learningManagementSystem?.supportingDocuments?.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
@@ -108,7 +168,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form5LearningDiversitySupport",
-            res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+            res?.learningDiversitySupport?.supportingDocuments?.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
@@ -119,18 +179,6 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
               ? res.ojtAndInternships.data
               : { year1: "", year2: "", year3: "" },
           ]);
-
-          setFieldValue(
-            "form5Learning7Doc",
-            res?.ojtAndInternships?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "5.3",
-                previewUrl: "",
-              },
-            ]
-          );
         } else {
           console.error("No data found");
         }
@@ -187,12 +235,28 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  5.1.2.1. Number of Inter-disciplinary /trans- disciplinary
-                  courses offered by the institute in AI, ML, IOT, 3D Printing,
-                  Computational Biology, Robotics, etc. across all the
-                  programmes in a year:
+                <Typography sx={{ mb: 1 }}>
+                  Number of non-credit (Value-added courses outside the
+                  curriculum) courses offered during the last three years.
                 </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm5AdvancedStrategiesCount.touched &&
+                      errorForm5AdvancedStrategiesCount.error
+                  )}
+                >
+                  <InputTextField
+                    name={form5AdvancedStrategiesCount.name}
+                    value={form5AdvancedStrategiesCount.value}
+                  />
+                  {errorForm5AdvancedStrategiesCount.touched &&
+                    errorForm5AdvancedStrategiesCount.error && (
+                      <FormHelperText>
+                        {errorForm5AdvancedStrategiesCount.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
               </Grid>
             </Grid>
 
@@ -204,8 +268,8 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   programme relating to:
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5Strategy"
-                  value={form5Strategy.value}
+                  name="form5AdvancedStrategies"
+                  value={form5AdvancedStrategies.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
                     "Attitude, Ethics Communication and Humanities",
@@ -300,8 +364,8 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   incorporating
                 </Typography>
                 <MultiSelectCheckboxField
-                  name="form5EffectiveUses"
-                  value={form5EffectiveUses.value}
+                  name="form5HolisticApproach"
+                  value={form5HolisticApproach.value}
                   options={[
                     "Foundation course",
                     "Integration of various specialties for a holistic approach to healthcare",
@@ -340,8 +404,8 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   years
                 </Typography>
                 <FinancialYearField
-                  name={form5ResultToDegreeDays.name}
-                  value={form5ResultToDegreeDays.value}
+                  name={form5InternshipDataYearsCount.name}
+                  value={form5InternshipDataYearsCount.value}
                   option={[
                     "Number of students undertaking projects, internships and on-the-job-training (OJT)",
                   ]}
@@ -369,7 +433,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   />
                 </Box>
 
-                {form5Learning7Doc.value.map((item, idx) => (
+                {form5InternshipSupportingDocument.value.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -380,33 +444,45 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      QuestionId={"5.7"}
-                      namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
-                      namePurpose={`form5Learning7Doc[${idx}].purpose`}
-                      nameFile={`form5Learning7Doc[${idx}].fileId`}
+                      QuestionId={"5.3.2"}
+                      namepreviewUrl={`form5InternshipSupportingDocument[${idx}].previewUrl`}
+                      namePurpose={`form5InternshipSupportingDocument[${idx}].purpose`}
+                      nameFile={`form5InternshipSupportingDocument[${idx}].fileId`}
                       value={item.fileId}
                       acceptedFileTypes=".xlsx,.xls"
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
+                        const updated =
+                          form5InternshipSupportingDocument.value.map((d, i) =>
+                            i === idx ? { ...d, fileId: file } : d
+                          );
+                        dispatch(
+                          saveStep({
+                            form5InternshipSupportingDocument: updated,
+                          })
                         );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
+                        const updated =
+                          form5InternshipSupportingDocument.value.map((d, i) =>
+                            i === idx ? { ...d, purpose: desc } : d
+                          );
+                        dispatch(
+                          saveStep({
+                            form5InternshipSupportingDocument: updated,
+                          })
                         );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
                       }}
                     />
 
-                    {form5Learning7Doc.value.length > 1 && (
+                    {form5InternshipSupportingDocument.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form5Learning7Doc", idx)}
+                        onClick={() =>
+                          handleRemove("form5InternshipSupportingDocument", idx)
+                        }
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -414,11 +490,17 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {idx === form5Learning7Doc.value.length - 1 &&
-                      form5Learning7Doc.value.length < 5 && (
+                    {idx ===
+                      form5InternshipSupportingDocument.value.length - 1 &&
+                      form5InternshipSupportingDocument.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
+                          onClick={() =>
+                            handleAdd(
+                              "form5InternshipSupportingDocument",
+                              "5.3.2"
+                            )
+                          }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

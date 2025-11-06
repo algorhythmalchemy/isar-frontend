@@ -151,7 +151,20 @@ export const intialValuesHsc = {
   // Form 5 - Learning & Teaching
   form5Strategy: [],
   form5OtherStrategyDetails: "",
+  form5AdvancedStrategiesCount: "",
+  form5AdvancedStrategies: [],
   form5EffectiveUses: [],
+  form5HolisticApproach: [],
+  form5InternshipDataYearsCount: [{ year1: "", year2: "", year3: "" }],
+  form5InternshipSupportingDocument: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "5.3.2",
+      previewUrl: "",
+    },
+  ],
   form5LearningDiversitySupport: [],
   form5ResultToDegreeDays: [{ year1: "", year2: "", year3: "" }],
   form5Learning7Doc: [

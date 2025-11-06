@@ -243,7 +243,7 @@ export const stepSchemas = [
           }),
         })
       ),
-    form5ResultToDegreeDays: Yup.array()
+    form5InternshipDataYearsCount: Yup.array()
       .of(
         Yup.object().shape({
           year1: Yup.number()
@@ -258,7 +258,7 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
-    form5Learning7Doc: Yup.array()
+    form5InternshipSupportingDocument: Yup.array()
       .of(
         Yup.object().shape({
           fileId: Yup.string().required("Please upload a file"),

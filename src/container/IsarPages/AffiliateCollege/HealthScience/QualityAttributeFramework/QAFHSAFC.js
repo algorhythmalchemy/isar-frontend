@@ -710,22 +710,32 @@ const QAFHSAFC = () => {
       const form5PayLoad = {
         pedagogicalApproaches: {
           id: "5.1",
-          selectedStrategyIds: stepValues?.form5Strategy.map(
-            (item) => item.optionId
-          ),
-          otherStrategyDetails: stepValues?.form5OtherStrategyDetails,
-          supportingDocuments: stepValues?.form5Strategy.map(
-            (item) => item.documents
-          ),
+          basicStrategies: {
+            id: "5.1.2.2",
+            selectedStrategyIds: stepValues?.form5Strategy.map(
+              (item) => item.optionId
+            ),
+            otherStrategyDetails: stepValues?.form5OtherStrategyDetails,
+            supportingDocuments: stepValues?.form5Strategy.map(
+              (item) => item.documents
+            ),
+          },
+          advancedStrategies: {
+            id: "5.1.2.1",
+            interDisciplinaryCourseCount:
+              stepValues?.form5AdvancedStrategiesCount,
+
+            selectedStrategyIds: stepValues?.form5AdvancedStrategies.map(
+              (item) => item.optionId
+            ),
+
+            supportingDocuments: stepValues?.form5AdvancedStrategies.map(
+              (item) => item.documents
+            ),
+          },
         },
         learningManagementSystem: {
           id: "5.2",
-          effectiveUses: [
-            {
-              optionId: "string",
-              details: "string",
-            },
-          ],
           supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
@@ -742,11 +752,23 @@ const QAFHSAFC = () => {
             (item) => item?.documents
           ),
         },
-        ojtAndInternships: {
+
+        holisticAndExperientialLearning: {
           id: "5.3",
-          data: stepValues?.form5ResultToDegreeDays[0],
-          supportingDocuments: stepValues?.form5Learning7Doc,
-          ojtPercentage: 0,
+          holisticApproach: {
+            id: "5.3.1",
+            selectedActivityIds: stepValues?.form5HolisticApproach?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5HolisticApproach?.map(
+              (item) => item?.documents
+            ),
+          },
+          internshipData: {
+            id: "5.3.2",
+            numberOfStudents: stepValues?.form5InternshipDataYearsCount[0],
+            supportingDocuments: stepValues?.form5InternshipSupportingDocument,
+          },
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
