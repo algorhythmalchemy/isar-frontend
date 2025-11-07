@@ -672,7 +672,6 @@ const QAFHSAFC = () => {
             totalExpenditureExcludingSalary:
               stepValues?.form3Infrastructure5[1],
           },
-
           clinicalMaterials: {
             opdAttendance: stepValues?.form3InfrastructuresCM2[0],
             casualtyAttendance: stepValues?.form3InfrastructuresCM2[1],

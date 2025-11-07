@@ -463,13 +463,13 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
               )}
             </Typography>
 
-            <FormControl>
+            {/* <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl>
+            </FormControl> */}
 
             <Typography>
               3.2.1.2
