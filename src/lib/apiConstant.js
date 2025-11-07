@@ -1,12 +1,12 @@
 // --------------------- ALL LOCAL URLS ---------------------
-// export const BASE_URL = "http://10.244.3.37:8000";
+export const BASE_URL = "http://10.244.3.35:8989";
 // export const PAYMENT_URL = "http://10.244.3.79:80/payment/api/";
 // export const BASE_URL_PAYMENT_ISAR = "http://10.244.2.154:8069/api/payment";
 // export const GATEWAY_URL ="https://pilot.surepay.ndml.in/SurePayPayment/sp/processRequest"
 export const FILTER_URL = "http://10.244.3.138:8011/api/public/";
 
 // --------------------- ALL STAGING URLS ---------------------
-export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in";
+// export const BASE_URL = "https://naacweb-dcstaging.hyderabad.cdac.in";
 
 export const GATEWAY_URL =
   "https://pilot.surepay.ndml.in/SurePayPayment/sp/processRequest";
