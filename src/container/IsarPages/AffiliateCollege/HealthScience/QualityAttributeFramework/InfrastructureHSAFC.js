@@ -209,21 +209,23 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
           );
 
           setFieldValue("form3Infrastructure5", [
-            res?.learningResources?.expenditureOnBooks?.expenditureOnBooks,
-            res?.learningResources?.expenditureOnBooks
-              ?.totalExpenditureExcludingSalary,
+            res?.learningResources?.expenditureOnBooks,
+            res?.learningResources?.totalExpenditureExcludingSalary,
           ]);
 
           setFieldValue(
             "form3Infrastructure6Doc",
-            res?.learningResources?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "3.2",
-                previewUrl: "",
-              },
-            ]
+            res?.learningResources?.supportingDocuments?.length > 0 &&
+              res?.learningResources?.supportingDocuments != null
+              ? res?.learningResources?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "3.2",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -238,7 +240,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
               res?.learningResources?.clinicalMaterials?.medicoLegalCases,
               res?.learningResources?.clinicalMaterials?.births,
               res?.learningResources?.clinicalMaterials?.deaths,
-              res?.learningResources?.clinicalMaterials?.opdAttendance,
+              res?.learningResources?.clinicalMaterials?.operativeWork,
               res?.learningResources?.clinicalMaterials
                 ?.majorSurgicalOperations,
               res?.learningResources?.clinicalMaterials
@@ -314,8 +316,8 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form3WifiAvailable",
-            res?.itInfrastructure?.wifiAvailable !== null &&
-              res?.itInfrastructure?.wifiAvailable.toString()
+            res?.itInfrastructure?.hasTelemedicineFacility !== null &&
+              res?.itInfrastructure?.hasTelemedicineFacility.toString()
           );
         } else {
           console.error("No data found");

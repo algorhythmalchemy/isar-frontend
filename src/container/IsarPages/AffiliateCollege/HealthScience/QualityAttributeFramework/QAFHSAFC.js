@@ -573,10 +573,6 @@ const QAFHSAFC = () => {
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
-      console.log(stepValues?.form1CurriculumIndian)
-
-    
-      
       // Curriculum Form
       const form1PayLoad = {
         academicEnrichment: {
@@ -671,11 +667,8 @@ const QAFHSAFC = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            expenditureOnBooks: stepValues?.form3Infrastructure5[0],
-            totalExpenditureExcludingSalary:
-              stepValues?.form3Infrastructure5[1],
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure5[0],
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           clinicalMaterials: {
             opdAttendance: stepValues?.form3InfrastructuresCM2[0],
             casualtyAttendance: stepValues?.form3InfrastructuresCM2[1],
@@ -685,10 +678,12 @@ const QAFHSAFC = () => {
             medicoLegalCases: stepValues?.form3InfrastructuresCM2[5],
             births: stepValues?.form3InfrastructuresCM2[6],
             deaths: stepValues?.form3InfrastructuresCM2[7],
-            majorSurgicalOperations: stepValues?.form3InfrastructuresCM2[8],
-            minorSurgicalOperations: stepValues?.form3InfrastructuresCM2[9],
-            normalDeliveries: stepValues?.form3InfrastructuresCM2[10],
-            caesarianSections: stepValues?.form3InfrastructuresCM2[11],
+            operativeWork: stepValues?.form3InfrastructuresCM2[8],
+
+            majorSurgicalOperations: stepValues?.form3InfrastructuresCM2[9],
+            minorSurgicalOperations: stepValues?.form3InfrastructuresCM2[10],
+            normalDeliveries: stepValues?.form3InfrastructuresCM2[11],
+            caesarianSections: stepValues?.form3InfrastructuresCM2[12],
             radiologicalInvestigations: {
               xray: stepValues?.form3InfrastructuresCM3[0],
               ultrasonography: stepValues?.form3InfrastructuresCM3[1],
@@ -728,7 +723,7 @@ const QAFHSAFC = () => {
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
 
-          wifiAvailable: Boolean(stepValues?.form3WifiAvailable),
+          hasTelemedicineFacility: Boolean(stepValues?.form3WifiAvailable),
         },
       };
       submitInfrastructureForm3(form3PayLoad);
