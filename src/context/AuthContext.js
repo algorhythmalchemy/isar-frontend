@@ -102,7 +102,6 @@ export const AuthProvider = ({ children }) => {
           pkceMethod: "S256",
           enableLogging: true,
         });
-
         setAuthenticated(auth);
 
         if (auth) {
@@ -110,7 +109,6 @@ export const AuthProvider = ({ children }) => {
           persistTokenInCookie(keycloak.token);
           const profileData = await keycloak.loadUserProfile();
           setProfile(profileData);
-
           const token = keycloak.tokenParsed || {};
           const realmRoles = token?.realm_access?.roles || [];
           const clientRoles =

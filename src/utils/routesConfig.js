@@ -29,6 +29,7 @@ const routesConfig = {
       ROLES?.SUPPORT,
       ROLES?.DEAN,
       ROLES?.TEAMLEAD,
+      ROLES?.PROCESSOWNER,
     ],
   },
 
@@ -51,6 +52,7 @@ const routesConfig = {
       ROLES?.FINANCE,
       ROLES?.DEAN,
       ROLES?.TEAMLEAD,
+      ROLES?.PROCESSOWNER,
     ],
   },
 
@@ -1051,6 +1053,12 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
+  },
+  //processOwner
+  [routes?.MANAGE_MEETINGS_PO]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.PROCESSOWNER],
   },
 };
 

@@ -371,8 +371,10 @@ const routes = {
 
   //issues management from admin side Routes
   TICKET_OVERVIEW: "/ticket/overview",
-  //manage meeting
+  //manage meeting hei
   MANAGE_MEETINGS: "/meeting/manage-meetings",
+  //manage meeting processowner
+  MANAGE_MEETINGS_PO: "/meeting/manage-meeting-po",
 };
 
 export default routes;
