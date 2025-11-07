@@ -540,55 +540,14 @@ export const stepSchemas = [
           }),
         })
       ),
-    form6Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            purpose: Yup.string().required(),
-            fileId: Yup.string()
-              .nullable()
-              .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
-                then: (schema) => schema.required("please Upload Document"),
-                otherwise: (schema) => schema.nullable(),
-              }),
-            previewUrl: Yup.string()
-              .nullable()
-              .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
-                then: (schema) => schema.required("Preview URL is required"),
-                otherwise: (schema) => schema.nullable(),
-              }),
-          }),
-        })
-      ),
+
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
     form6Field5: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
-    form6Field8: Yup.array()
-      .of(
-        Yup.object().shape({
-          year1: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year2: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-          year3: Yup.number()
-            .typeError("Must be a number")
-            .required("Required")
-            .min(0, "Cannot be negative"),
-        })
-      )
-      .min(1, "At least one row is required")
-      .required("Table data is required"),
+
     form6Field6Doc: Yup.array()
       .of(
         Yup.object().shape({

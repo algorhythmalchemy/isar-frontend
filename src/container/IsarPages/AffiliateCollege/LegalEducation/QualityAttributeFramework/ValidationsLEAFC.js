@@ -467,30 +467,30 @@ export const stepSchemas = [
           }),
         })
       ),
-    form6Field12: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            purpose: Yup.string().required(),
-            fileId: Yup.string()
-              .nullable()
-              .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
-                then: (schema) => schema.required("please Upload Document"),
-                otherwise: (schema) => schema.nullable(),
-              }),
-            previewUrl: Yup.string()
-              .nullable()
-              .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
-                then: (schema) => schema.required("Preview URL is required"),
-                otherwise: (schema) => schema.nullable(),
-              }),
-          }),
-        })
-      ),
+    // form6Field12: Yup.array()
+    //   .min(1, "Please select at least one option.")
+    //   .of(
+    //     Yup.object().shape({
+    //       optionId: Yup.number().required(),
+    //       documents: Yup.object().shape({
+    //         purpose: Yup.string().required(),
+    //         fileId: Yup.string()
+    //           .nullable()
+    //           .when("purpose", {
+    //             is: (purpose) => purpose !== "None of the above",
+    //             then: (schema) => schema.required("please Upload Document"),
+    //             otherwise: (schema) => schema.nullable(),
+    //           }),
+    //         previewUrl: Yup.string()
+    //           .nullable()
+    //           .when("purpose", {
+    //             is: (purpose) => purpose !== "None of the above",
+    //             then: (schema) => schema.required("Preview URL is required"),
+    //             otherwise: (schema) => schema.nullable(),
+    //           }),
+    //       }),
+    //     })
+    //   ),
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),

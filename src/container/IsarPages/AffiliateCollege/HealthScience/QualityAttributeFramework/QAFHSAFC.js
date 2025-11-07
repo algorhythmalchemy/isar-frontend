@@ -877,9 +877,7 @@ const QAFHSAFC = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
+            supportingDocuments: stepValues?.form6Field12Doc,
             adopted:
               stepValues?.form6Field12?.map((item) => item?.optionId).length >
               0,
