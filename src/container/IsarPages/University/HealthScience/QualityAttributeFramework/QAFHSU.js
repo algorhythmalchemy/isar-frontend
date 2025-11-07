@@ -808,17 +808,37 @@ const QAFHSU = () => {
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
           clinicalMaterials: {
-            outpatientCount: {
-              id: "3.2.2.1",
-              data: stepValues?.form3InfrastructuresCM2,
+            outpatients: stepValues?.form3InfrastructuresCM2,
+            opdAttendance: stepValues?.form3InfrastructuresCM3[0],
+            casualtyAttendance: stepValues?.form3InfrastructuresCM3[1],
+            admissions: stepValues?.form3InfrastructuresCM3[2],
+            discharges: stepValues?.form3InfrastructuresCM3[3],
+            bedOccupancy: stepValues?.form3InfrastructuresCM3[4],
+            medicoLegalCases: stepValues?.form3InfrastructuresCM3[5],
+            births: stepValues?.form3InfrastructuresCM3[6],
+            deaths: stepValues?.form3InfrastructuresCM3[7],
+            majorSurgicalOperations: stepValues?.form3InfrastructuresCM3[8],
+            minorSurgicalOperations: stepValues?.form3InfrastructuresCM3[9],
+            normalDeliveries: stepValues?.form3InfrastructuresCM3[10],
+            caesarianSections: stepValues?.form3InfrastructuresCM3[11],
+            radiologicalInvestigations: {
+              xray: stepValues?.form3InfrastructuresCM4[0],
+              ultrasonography: stepValues?.form3InfrastructuresCM4[1],
+              contrastXrays: stepValues?.form3InfrastructuresCM4[2],
+              ctScans: stepValues?.form3InfrastructuresCM4[3],
+              mri: stepValues?.form3InfrastructuresCM4[4],
+              angiography: stepValues?.form3InfrastructuresCM4[5],
             },
-            inpatientData: {
-              id: "3.2.2.2",
-              data: stepValues?.form3InfrastructuresCM3,
-            },
-            teachingHospitalData: {
-              id: "3.2.3",
-              data: stepValues?.form3InfrastructuresCM4,
+            laboratoryInvestigations: {
+              biochemistry: stepValues?.form3InfrastructuresCM5[0],
+              microbiology: stepValues?.form3InfrastructuresCM5[1],
+              serology: stepValues?.form3InfrastructuresCM5[2],
+              virology: stepValues?.form3InfrastructuresCM5[3],
+              hematology: stepValues?.form3InfrastructuresCM5[4],
+              clinicalPathology: stepValues?.form3InfrastructuresCM5[5],
+              histopathology: stepValues?.form3InfrastructuresCM5[6],
+              immunohistoChemistry: stepValues?.form3InfrastructuresCM5[7],
+              cytopathology: stepValues?.form3InfrastructuresCM5[8],
             },
           },
         },
@@ -837,14 +857,15 @@ const QAFHSU = () => {
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
-          telemedicineFacility: {
-            id: "3.4.3",
-            supportingDocuments:
-              stepValues?.form3Infrastructure43 === "true"
-                ? [stepValues?.form3Infrastructure43Doc]
-                : null,
-            isTelemedicineFacility: stepValues?.form3Infrastructure43,
-          },
+          hasTelemedicineFacility: stepValues?.form3Infrastructure43,
+          // telemedicineFacility: {
+          //   id: "3.4.3",
+          //   supportingDocuments:
+          //     stepValues?.form3Infrastructure43 === "true"
+          //       ? [stepValues?.form3Infrastructure43Doc]
+          //       : null,
+          //   hasTelemedicineFacility: stepValues?.form3Infrastructure43,
+          // },
         },
         divyangjanFriendlyFacilities: {
           id: "3.5",
@@ -866,8 +887,7 @@ const QAFHSU = () => {
           ),
         },
       };
-      console.log("form 3 --> ", form3PayLoad);
-      // submitInfrastructureForm3(form3PayLoad);
+      submitInfrastructureForm3(form3PayLoad);
     } else if (HSUniversityCurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {

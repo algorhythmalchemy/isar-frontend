@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
@@ -22,10 +21,9 @@ import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import OpdLpdTable from "@/components/InputFields/OpdLpdTable";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -195,6 +193,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
   const [form3InfrastructuresCM4, errorForm3InfrastructuresCM4] = useField(
     "form3InfrastructuresCM4"
   );
+  const [form3InfrastructuresCM5, errorForm3InfrastructuresCM5] = useField(
+    "form3InfrastructuresCM5"
+  );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -307,8 +308,59 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
         setFieldValue(
           "form3InfrastructuresCM2",
-          res?.learningResources?.clinicalMaterials?.outpatientCount?.data || ""
+          res?.learningResources?.clinicalMaterials?.outpatients || ""
         );
+
+        setFieldValue("form3InfrastructuresCM3", [
+          res?.learningResources?.clinicalMaterials?.opdAttendance,
+          res?.learningResources?.clinicalMaterials?.casualtyAttendance,
+          res?.learningResources?.clinicalMaterials?.admissions,
+          res?.learningResources?.clinicalMaterials?.discharges,
+          res?.learningResources?.clinicalMaterials?.bedOccupancy,
+          res?.learningResources?.clinicalMaterials?.medicoLegalCases,
+          res?.learningResources?.clinicalMaterials?.births,
+          res?.learningResources?.clinicalMaterials?.deaths,
+          res?.learningResources?.clinicalMaterials?.majorSurgicalOperations,
+          res?.learningResources?.clinicalMaterials?.minorSurgicalOperations,
+          res?.learningResources?.clinicalMaterials?.normalDeliveries,
+          res?.learningResources?.clinicalMaterials?.caesarianSections,
+        ]);
+
+        setFieldValue("form3InfrastructuresCM4", [
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.xray,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.ultrasonography,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.contrastXrays,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.ctScans,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.mri,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.angiography,
+        ]);
+
+        setFieldValue("form3InfrastructuresCM5", [
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.biochemistry,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.microbiology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.serology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.virology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.hematology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.clinicalPathology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.histopathology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.immunohistoChemistry,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.cytopathology,
+        ]);
 
         setFieldValue(
           "form3Infrastructure3",
@@ -349,12 +401,12 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
         setFieldValue(
           "form3Infrastructure43",
-          res?.itInfrastructure?.telemedicineFacility?.isTelemedicineFacility.toString()
+          res?.itInfrastructure?.hasTelemedicineFacility.toString()
         );
-        setFieldValue(
-          "form3Infrastructure43Doc",
-          res?.itInfrastructure?.telemedicineFacility?.supportingDocuments[0]
-        );
+        // setFieldValue(
+        //   "form3Infrastructure43Doc",
+        //   res?.itInfrastructure?.telemedicineFacility?.supportingDocuments[0]
+        // );
 
         setFieldValue(
           "form3Infrastructure5",
@@ -460,9 +512,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
               />
             </Box>
 
-            <Grid container>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
@@ -474,7 +526,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                   )}
@@ -490,7 +542,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                   )}
@@ -601,12 +653,12 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
-                  Clinical Materials
+                  {t("Clinical Materials")}
                 </Typography>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
                   )}
@@ -620,7 +672,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
                   )}
@@ -635,13 +687,46 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2.2 Number of patients treated as inpatients in the teaching hospital year-wise during the last three years"
                   )}
                 </Typography>
-                {/* use this variable name 'form3InfrastructuresCM3' for HospitalDataTable */}
-                <HospitalDataTable />
+                <FinancialYearField
+                  name={form3InfrastructuresCM3.name}
+                  value={form3InfrastructuresCM3.value}
+                  option={[
+                    "O.P.D. attendance",
+                    "Casualty attendance",
+                    "No. of admissions",
+                    "No. of discharges",
+                    "Bed occupancy% ",
+                    "No. of Medico-legal cases",
+                    "No. of Births",
+                    "No. of Deaths",
+                    "Operative Work",
+                    "No. of major surgical operations",
+                    "No. of minor/day-care surgical procedures",
+                    "No. of normal deliveries",
+                    "No. of caesarian sections",
+                  ]}
+                  label={t("Item")}
+                  InputMode="decimal"
+                  Pattern="[0-9]*[.,]?[0-9]*"
+                />
+                <OpdLpdTable
+                  label="Radiological Investigations (No. of cases)"
+                  option={[
+                    "X-ray ",
+                    "Ultrasonography",
+                    "Contrast X-rays",
+                    "C.T. Scans",
+                    "MRI",
+                    "Angiography",
+                  ]}
+                  name={form3InfrastructuresCM4.name}
+                  value={form3InfrastructuresCM4.value}
+                />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -650,8 +735,22 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     "3.2.3 Average number of investigations in the teaching hospital for the last three years"
                   )}
                 </Typography>
-                {/* use this variable name 'form3InfrastructuresCM4' for LaboratoryInvestigationsTable */}
-                <LaboratoryInvestigationsTable />
+                <OpdLpdTable
+                  label="Laboratory Investigations  (No. of cases)"
+                  option={[
+                    "Biochemistry",
+                    "Microbiology",
+                    "Serology",
+                    "Virology",
+                    "Hematology",
+                    "Clinical pathology / Lab medicine",
+                    "Histopathology",
+                    "Immunohisto chemistry",
+                    "Cytopathology",
+                  ]}
+                  name={form3InfrastructuresCM5.name}
+                  value={form3InfrastructuresCM5.value}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -867,7 +966,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                       </FormHelperText>
                     )}
                 </FormControl>
-                {form3Infrastructure43?.value?.toString() == "true" && (
+                {/* {form3Infrastructure43?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
                       <Typography>{t("Supporting Document")}</Typography>
@@ -889,7 +988,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                       placeholder="Choose a file"
                     />
                   </Box>
-                )}
+                )} */}
               </Grid>
             </Grid>
           </CardContent>
