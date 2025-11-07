@@ -9,4 +9,5 @@ export const ROLES = {
   HEI: "hei",
   IRBAADMIN: "irbaadmin",
   SUPPORT: "support",
+  PROCESSOWNER: "processowner",
 };
