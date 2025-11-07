@@ -12,6 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/context/AuthContext";
 
 /**
  * FinancialYearField
@@ -32,7 +33,7 @@ export default function FinancialYearField({
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
   const { t } = useTranslation();
-
+  const { instituteData } = useAuth();
   // Determine which keys to use for the 3 columns
   const getKeys = () => {
     if (
@@ -76,9 +77,13 @@ export default function FinancialYearField({
                 {label.includes(":") ? label : t(label)}
               </Typography>
             </TableCell>
-            <TableCell>{t("Year-1")}</TableCell>
+
+            {instituteData?.eligibleAcademicYears?.map((item) => (
+              <TableCell key={item}>{item}</TableCell>
+            ))}
+            {/* <TableCell>{t("Year-1")}</TableCell>
             <TableCell>{t("Year-2")}</TableCell>
-            <TableCell>{t("Year-3")}</TableCell>
+            <TableCell>{t("Year-3")}</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody>

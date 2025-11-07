@@ -11,6 +11,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useFormikContext, getIn } from "formik";
+import { useAuth } from "@/context/AuthContext";
 
 export default function OpdLpdTable({
   name,
@@ -21,6 +22,7 @@ export default function OpdLpdTable({
   Pattern,
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
+  const { instituteData } = useAuth();
 
   const years = ["year1", "year2", "year3"];
   const subFields = ["opd", "ipd"];
@@ -50,7 +52,7 @@ export default function OpdLpdTable({
             >
               {label}
             </TableCell>
-            {years.map((year, i) => (
+            {/* {years.map((year, i) => (
               <TableCell
                 key={i}
                 align="center"
@@ -58,6 +60,17 @@ export default function OpdLpdTable({
                 sx={{ fontWeight: "bold", textAlign: "center" }}
               >
                 {`Year-${i + 1}`}
+              </TableCell>
+            ))} */}
+
+            {instituteData?.eligibleAcademicYears?.map((item) => (
+              <TableCell
+                key={item}
+                align="center"
+                colSpan={2}
+                sx={{ fontWeight: "bold", textAlign: "center" }}
+              >
+                {item}
               </TableCell>
             ))}
           </TableRow>
