@@ -95,7 +95,7 @@ export const stepSchemas = [
   // Form 3 Validations
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(9, "You must add exactly 9 items Essential form.")
+      .length(11, "You must add exactly 11 items Essential form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -104,7 +104,7 @@ export const stepSchemas = [
         })
       ),
     form3InfrastructureAuxilliary2: Yup.array()
-      .length(5, "You must add exactly 5 items in Auxilliary form.")
+      .length(7, "You must add exactly 7 items in Auxilliary form.")
       .of(
         Yup.object().shape({
           // Define the shape of each object in the array, e.g.:
@@ -158,6 +158,77 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+
+    form3InfrastructuresCM2: Yup.array().of(
+      Yup.object().shape({
+        year1: Yup.number()
+          .typeError("Year‑1 must be a number")
+          .required("Year‑1 is required"),
+        year2: Yup.number()
+          .typeError("Year‑2 must be a number")
+          .required("Year‑2 is required"),
+        year3: Yup.number()
+          .typeError("Year‑3 must be a number")
+          .required("Year‑3 is required"),
+      })
+    ),
+
+    form3InfrastructuresCM4: Yup.array().of(
+      Yup.object().shape({
+        year1: Yup.object().shape({
+          opd: Yup.number()
+            .typeError("Year-1 OPD must be a number")
+            .required("Year-1 OPD is required"),
+          ipd: Yup.number()
+            .typeError("Year-1 IPD must be a number")
+            .required("Year-1 IPD is required"),
+        }),
+        year2: Yup.object().shape({
+          opd: Yup.number()
+            .typeError("Year-2 OPD must be a number")
+            .required("Year-2 OPD is required"),
+          ipd: Yup.number()
+            .typeError("Year-2 IPD must be a number")
+            .required("Year-2 IPD is required"),
+        }),
+        year3: Yup.object().shape({
+          opd: Yup.number()
+            .typeError("Year-3 OPD must be a number")
+            .required("Year-3 OPD is required"),
+          ipd: Yup.number()
+            .typeError("Year-3 IPD must be a number")
+            .required("Year-3 IPD is required"),
+        }),
+      })
+    ),
+    form3InfrastructuresCM3: Yup.array().of(
+      Yup.object().shape({
+        year1: Yup.object().shape({
+          opd: Yup.number()
+            .typeError("Year-1 OPD must be a number")
+            .required("Year-1 OPD is required"),
+          ipd: Yup.number()
+            .typeError("Year-1 IPD must be a number")
+            .required("Year-1 IPD is required"),
+        }),
+        year2: Yup.object().shape({
+          opd: Yup.number()
+            .typeError("Year-2 OPD must be a number")
+            .required("Year-2 OPD is required"),
+          ipd: Yup.number()
+            .typeError("Year-2 IPD must be a number")
+            .required("Year-2 IPD is required"),
+        }),
+        year3: Yup.object().shape({
+          opd: Yup.number()
+            .typeError("Year-3 OPD must be a number")
+            .required("Year-3 OPD is required"),
+          ipd: Yup.number()
+            .typeError("Year-3 IPD must be a number")
+            .required("Year-3 IPD is required"),
+        }),
+      })
+    ),
   }),
   // Form 4 Validations
   Yup.object().shape({

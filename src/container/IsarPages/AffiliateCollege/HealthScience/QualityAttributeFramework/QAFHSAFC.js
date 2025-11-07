@@ -667,8 +667,45 @@ const QAFHSAFC = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure5[0],
-          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
+          expenditureOnBooks: {
+            expenditureOnBooks: stepValues?.form3Infrastructure5[0],
+            totalExpenditureExcludingSalary:
+              stepValues?.form3Infrastructure5[1],
+          },
+
+          clinicalMaterials: {
+            opdAttendance: stepValues?.form3InfrastructuresCM2[0],
+            casualtyAttendance: stepValues?.form3InfrastructuresCM2[1],
+            admissions: stepValues?.form3InfrastructuresCM2[2],
+            discharges: stepValues?.form3InfrastructuresCM2[3],
+            bedOccupancy: stepValues?.form3InfrastructuresCM2[4],
+            medicoLegalCases: stepValues?.form3InfrastructuresCM2[5],
+            births: stepValues?.form3InfrastructuresCM2[6],
+            deaths: stepValues?.form3InfrastructuresCM2[7],
+            majorSurgicalOperations: stepValues?.form3InfrastructuresCM2[8],
+            minorSurgicalOperations: stepValues?.form3InfrastructuresCM2[9],
+            normalDeliveries: stepValues?.form3InfrastructuresCM2[10],
+            caesarianSections: stepValues?.form3InfrastructuresCM2[11],
+            radiologicalInvestigations: {
+              xray: stepValues?.form3InfrastructuresCM3[0],
+              ultrasonography: stepValues?.form3InfrastructuresCM3[1],
+              contrastXrays: stepValues?.form3InfrastructuresCM3[2],
+              ctScans: stepValues?.form3InfrastructuresCM3[3],
+              mri: stepValues?.form3InfrastructuresCM3[4],
+              angiography: stepValues?.form3InfrastructuresCM3[5],
+            },
+            laboratoryInvestigations: {
+              biochemistry: stepValues?.form3InfrastructuresCM4[0],
+              microbiology: stepValues?.form3InfrastructuresCM4[1],
+              serology: stepValues?.form3InfrastructuresCM4[2],
+              virology: stepValues?.form3InfrastructuresCM4[3],
+              hematology: stepValues?.form3InfrastructuresCM4[4],
+              clinicalPathology: stepValues?.form3InfrastructuresCM4[5],
+              histopathology: stepValues?.form3InfrastructuresCM4[6],
+              immunohistoChemistry: stepValues?.form3InfrastructuresCM4[7],
+              cytopathology: stepValues?.form3InfrastructuresCM4[8],
+            },
+          },
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -680,11 +717,15 @@ const QAFHSAFC = () => {
             ?.filter((item) => item.optionId != null)
             .map((item) => item.documents),
         },
+
         itInfrastructure: {
           id: "3.4",
+
           totalBandwidthMbps: stepValues?.form3Infrastructure8,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
+
+          wifiAvailable: Boolean(stepValues?.form3WifiAvailable),
         },
       };
       submitInfrastructureForm3(form3PayLoad);

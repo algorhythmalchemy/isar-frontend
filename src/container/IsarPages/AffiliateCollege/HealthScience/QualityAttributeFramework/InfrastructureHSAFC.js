@@ -25,12 +25,14 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import FormHelperText from "@mui/material/FormHelperText";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -130,6 +132,9 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
     "form3InfrastructuresCM4"
   );
 
+  const [form3WifiAvailable, errorform3WifiAvailable] =
+    useField("form3WifiAvailable");
+
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -204,8 +209,9 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
           );
 
           setFieldValue("form3Infrastructure5", [
-            res?.learningResources?.expenditureOnBooks,
-            res?.learningResources?.totalExpenditureExcludingSalary,
+            res?.learningResources?.expenditureOnBooks?.expenditureOnBooks,
+            res?.learningResources?.expenditureOnBooks
+              ?.totalExpenditureExcludingSalary,
           ]);
 
           setFieldValue(
@@ -221,8 +227,69 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
           );
 
           setFieldValue(
-            "form3Infrastructure9Auto",
-            res?.itInfrastructure?.studentComputerRatio
+            "form3InfrastructuresCM2",
+
+            [
+              res?.learningResources?.clinicalMaterials?.opdAttendance,
+              res?.learningResources?.clinicalMaterials?.casualtyAttendance,
+              res?.learningResources?.clinicalMaterials?.admissions,
+              res?.learningResources?.clinicalMaterials?.discharges,
+              res?.learningResources?.clinicalMaterials?.bedOccupancy,
+              res?.learningResources?.clinicalMaterials?.medicoLegalCases,
+              res?.learningResources?.clinicalMaterials?.births,
+              res?.learningResources?.clinicalMaterials?.deaths,
+              res?.learningResources?.clinicalMaterials?.opdAttendance,
+              res?.learningResources?.clinicalMaterials
+                ?.majorSurgicalOperations,
+              res?.learningResources?.clinicalMaterials
+                ?.minorSurgicalOperations,
+              res?.learningResources?.clinicalMaterials?.normalDeliveries,
+              res?.learningResources?.clinicalMaterials?.caesarianSections,
+            ]
+          );
+
+          setFieldValue(
+            "form3InfrastructuresCM3",
+
+            [
+              res?.learningResources?.clinicalMaterials
+                ?.radiologicalInvestigations?.xray,
+              res?.learningResources?.clinicalMaterials
+                ?.radiologicalInvestigations?.ultrasonography,
+              res?.learningResources?.clinicalMaterials
+                ?.radiologicalInvestigations?.contrastXrays,
+              res?.learningResources?.clinicalMaterials
+                ?.radiologicalInvestigations?.ctScans,
+              res?.learningResources?.clinicalMaterials
+                ?.radiologicalInvestigations?.mri,
+              res?.learningResources?.clinicalMaterials
+                ?.radiologicalInvestigations?.angiography,
+            ]
+          );
+
+          setFieldValue(
+            "form3InfrastructuresCM4",
+
+            [
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.biochemistry,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.microbiology,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.serology,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.virology,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.hematology,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.clinicalPathology,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.histopathology,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.immunohistoChemistry,
+              res?.learningResources?.clinicalMaterials
+                ?.laboratoryInvestigations?.cytopathology,
+            ]
           );
 
           setFieldValue(
@@ -243,6 +310,12 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                 previewUrl: "",
               },
             ]
+          );
+
+          setFieldValue(
+            "form3WifiAvailable",
+            res?.itInfrastructure?.wifiAvailable !== null &&
+              res?.itInfrastructure?.wifiAvailable.toString()
           );
         } else {
           console.error("No data found");
@@ -777,6 +850,30 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  3.4.3 Institution has the telemedicine facility
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorform3WifiAvailable.touched &&
+                      errorform3WifiAvailable.error
+                  )}
+                >
+                  <YesNoField
+                    name={form3WifiAvailable.name}
+                    value={form3WifiAvailable.value}
+                  />
+                  {errorform3WifiAvailable.touched &&
+                    errorform3WifiAvailable.error && (
+                      <FormHelperText>
+                        {errorform3WifiAvailable.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
               </Grid>
             </Grid>
           </CardContent>
