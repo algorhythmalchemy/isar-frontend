@@ -877,10 +877,11 @@ const QAFHSAFC = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12Doc,
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };
