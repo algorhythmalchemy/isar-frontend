@@ -47,6 +47,11 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
 
   // Section 8.3 awards/prizes
   const [form8Student3, errorForm8Student3] = useField("form8Student3");
+  const [form8Student8121, errorForm8Student8121] =
+    useField("form8Student8121");
+  const [form8Student18, errorForm8Student18] = useField("form8Student18");
+  const [form8Student8122, errorForm8Student8122] =
+    useField("form8Student8122");
   const [form8Student31, errorForm8Student31] = useField("form8Student31");
   const [form8Student3Doc, errorForm8Student3Doc] =
     useField("form8Student3Doc");
@@ -142,6 +147,19 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
         );
 
         setFieldValue(
+          "form8Student18",
+          res?.awardsAndRecognitions?.academicAwardsCount2
+        );
+        setFieldValue(
+          "form8Student8121",
+          res?.studentEnrollment?.studentsAdmittedInMultidisciplinaryPrograms
+        );
+        setFieldValue(
+          "form8Student8122",
+          res?.studentEnrollment?.sanctionedSeatsInMultidisciplinaryPrograms
+        );
+
+        setFieldValue(
           "form8Student31",
           res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
         );
@@ -206,7 +224,7 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -218,7 +236,7 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -233,7 +251,7 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -245,7 +263,48 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
                 label="Academic Year"
               />
             </Box>
-
+          </CardContent>
+          <CardContent>
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "8.1.2 Percentage of students admitted in the first year of various multidisciplinary programmesNumber of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+              )}
+            </Typography>
+            <FormControl fullWidth sx={{ mb: 3 }}>
+              <AutoFieldText
+                name={form8Student18.name}
+                value={form8Student18.value}
+              />
+            </FormControl>
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                )}
+              </Typography>
+              <FormControl sx={{ mb: 3 }}>
+                <InputTextField
+                  name={form8Student8121.name}
+                  value={form8Student8121.value}
+                  label={t("Please Enter Number")}
+                />
+              </FormControl>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.2.2 Total number of sanctioned seats in the first year of various programmes year- wise, during the last three years"
+                )}
+              </Typography>
+              <FinancialYearField
+                name={form8Student8122.name}
+                value={form8Student8122.value}
+                option={[
+                  "Number of sanctioned seats in the first year of various multidisciplinary programmes",
+                ]}
+                label="Academic Year"
+              />
+            </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
                 <Typography>{t("Supporting Document")}</Typography>
@@ -287,13 +346,17 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveMLTUniversityStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveMLTUniversityStep({ form8Student1Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveMLTUniversityStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveMLTUniversityStep({ form8Student1Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -406,13 +469,17 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveMLTUniversityStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveMLTUniversityStep({ form8Student2Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveMLTUniversityStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveMLTUniversityStep({ form8Student2Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -498,13 +565,17 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveMLTUniversityStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveMLTUniversityStep({ form8Student3Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveMLTUniversityStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveMLTUniversityStep({ form8Student3Doc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -572,13 +643,17 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveMLTUniversityStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveMLTUniversityStep({ form8Student4Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveMLTUniversityStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveMLTUniversityStep({ form8Student4Doc: updated })
+                          );
                         }}
                       />
                     </Box>

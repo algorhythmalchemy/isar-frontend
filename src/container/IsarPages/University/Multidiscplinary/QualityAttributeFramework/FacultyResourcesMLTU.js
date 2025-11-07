@@ -45,6 +45,7 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
   const [form2Faculty7Doc, errorForm2Faculty7Doc] =
     useField("form2Faculty7Doc");
   const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
+
   const [form2Faculty9, errorForm2Faculty9] = useField("form2Faculty9");
   const [form2Faculty10Doc, errorForm2Faculty10Doc] =
     useField("form2Faculty10Doc");
@@ -52,6 +53,14 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
   const [form2Faculty12, errorForm2Faculty12] = useField("form2Faculty12");
   const [form2Faculty13Doc, errorForm2Faculty13Doc] =
     useField("form2Faculty13Doc");
+  const [form2Faculty26Doc, errorForm2Faculty26Doc] =
+    useField("form2Faculty26Doc");
+  const [form2Faculty23, errorForm2Faculty23] = useField("form2Faculty23");
+  const [form2Faculty24, errorForm2Faculty24] = useField("form2Faculty24");
+  const [form2Faculty24Doc, errorForm2Faculty24Doc] =
+    useField("form2Faculty24Doc");
+  const [form2Faculty25, errorForm2Faculty25] = useField("form2Faculty25");
+  const [form2Faculty26, errorForm2Faculty26] = useField("form2Faculty26");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -154,6 +163,38 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
           "form2Faculty12",
           res?.facultyDevelopmentTrainingDto
             ?.facultySponsoredForTrainingCount || ""
+        );
+        setFieldValue(
+          "form2Faculty23",
+          res?.facultyQualityIndustryExperienceDto
+            ?.totalFacultyTeachingExperienceYears || ""
+        );
+        setFieldValue(
+          "form2Faculty24",
+          res?.facultyQualityMultidisciplinaryDto
+            ?.teachersInMoreThanOneDisciplineCount
+        );
+        setFieldValue(
+          "form2Faculty24Doc",
+          res?.facultyQualityMultidisciplinaryDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
+          ]
+        );
+        setFieldValue(
+          "form2Faculty25",
+          res?.facultyDevelopmentResearchFocusDto
+            ?.teachersInResearchDevelopmentProgramsCount || ""
+        );
+        setFieldValue(
+          "form2Faculty26",
+          res?.facultyDevelopmentMultidisciplinaryDto
+            ?.facultyAttendedMultiDisciplineAreaCount
+        );
+        setFieldValue(
+          "form2Faculty26Doc",
+          res?.facultyDevelopmentMultidisciplinaryDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.3.3.1", previewUrl: "" },
+          ]
         );
         setFieldValue(
           "form2Faculty13Doc",
@@ -303,13 +344,17 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty4Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty4Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty4Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty4Doc: updated })
+                        );
                       }}
                     />
 
@@ -410,13 +455,17 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                         const updated = form2Faculty7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty7Doc: updated })
+                        );
                       }}
                     />
 
@@ -447,6 +496,228 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+            </Grid>
+            <Grid container direction="column" spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3 Percentage of teachers involved in teaching more than one discipline"
+                  )}
+                </Typography>
+
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty23.name}
+                    value={form2Faculty23.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.3.1 Number of teachers involved in teaching more than one discipline"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty24.name}
+                    value={form2Faculty24.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form2Faculty24Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form2Faculty24Doc[${idx}].fileId`}
+                      namepreviewUrl={`form2Faculty24Doc[${idx}].previewUrl`}
+                      namePurpose={`form2Faculty24Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={2}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form2Faculty24Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty24Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form2Faculty24Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty24Doc: updated })
+                        );
+                      }}
+                    />
+
+                    {form2Faculty24Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form2Faculty24Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form2Faculty24Doc.value.length - 1 &&
+                      form2Faculty24Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form2Faculty24Doc", "2.2.3.1")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+              {/* <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t("2.2.2 Average Experience")}
+                </Typography>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty5.name}
+                    value={form2Faculty5.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty6.name}
+                    value={form2Faculty6.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form2Faculty7Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form2Faculty7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
+                      namePurpose={`form2Faculty7Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form2Faculty7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty7Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form2Faculty7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty7Doc: updated })
+                        );
+                      }}
+                    />
+
+                    {form2Faculty7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form2Faculty7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form2Faculty7Doc.value.length - 1 &&
+                      form2Faculty7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form2Faculty7Doc", "2.2.2.1")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -554,13 +825,17 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                         const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty10Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty10Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty10Doc: updated })
+                        );
                       }}
                     />
 
@@ -661,13 +936,17 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty13Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty13Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form2Faculty13Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty13Doc: updated })
+                        );
                       }}
                     />
 
@@ -688,6 +967,117 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty13Doc", "2.3.2.1")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
+                  )}
+                </Typography>
+
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2Faculty25.name}
+                    value={form2Faculty25.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.3.1 Number of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty26.name}
+                    value={form2Faculty26.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
+                          "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form2Faculty26Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form2Faculty26Doc[${idx}].fileId`}
+                      namepreviewUrl={`form2Faculty26Doc[${idx}].previewUrl`}
+                      namePurpose={`form2Faculty26Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form2Faculty26Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty26Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form2Faculty26Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({ form2Faculty26Doc: updated })
+                        );
+                      }}
+                    />
+
+                    {form2Faculty26Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form2Faculty26Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form2Faculty26Doc.value.length - 1 &&
+                      form2Faculty26Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form2Faculty26Doc", "2.3.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

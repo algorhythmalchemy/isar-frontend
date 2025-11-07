@@ -46,19 +46,40 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
   const [form4Financial14Doc, errorForm4Financial14Doc] = useField(
     "form4Financial14Doc"
   );
+  const [form4Financial25, errorForm4Financial25] =
+    useField("form4Financial25");
+
+  const [form4Financial25Doc, errorForm4Financial25Doc] = useField(
+    "form4Financial25Doc"
+  );
+  const [form4Financial26Doc, errorForm4Financial26Doc] = useField(
+    "form4Financial26Doc"
+  );
+
+  const [form4Financial23Doc, errorForm4Financial23Doc] = useField(
+    "form4Financial23Doc"
+  );
+
+  const [form4Financial2Doc, errorForm4Financial2Doc] =
+    useField("form4Financial2Doc");
 
   // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
-  // const [form4Financial23, errorForm4Financial23] =
-  //   useField("form4Financial23");
+  const [form4Financial23, errorForm4Financial23] =
+    useField("form4Financial23");
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
+  const [form4Financial42, errorForm4Financial42] =
+    useField("form4Financial42");
   const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
     "form4Financial21Doc"
   );
   const [form4Financial22Doc, errorForm4Financial22Doc] = useField(
     "form4Financial22Doc"
+  );
+  const [form4Financial42Doc, errorForm4Financial42Doc] = useField(
+    "form4Financial42Doc"
   );
 
   const [form4Financial3, errorForm4Financial3] = useField("form4Financial3");
@@ -109,7 +130,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
             {
               purpose: "",
               fileId: "",
-              questionId: "4.1.1",
+              questionId: "4.1.1.1",
               previewUrl: "",
             },
           ]
@@ -118,6 +139,12 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         setFieldValue("form4Financial14", [
           res?.capitalData?.capitalExpenditure?.data,
         ]);
+        setFieldValue("form4Financial23", [
+          res?.capitalData?.capitalExpenditure1?.data,
+        ]);
+        setFieldValue("form4Financial25", [
+          res?.capitalData?.capitalExpenditure2?.data,
+        ]);
 
         setFieldValue(
           "form4Financial14Doc",
@@ -125,7 +152,40 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
             {
               purpose: "",
               fileId: "",
-              questionId: "4.1.2",
+              questionId: "4.1.1.2",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form4Financial23Doc",
+          res?.capitalData?.capitalExpenditure1?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.2.1",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form4Financial25Doc",
+          res?.capitalData?.capitalExpenditure2?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.2.2",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form4Financial2Doc",
+          res?.capitalData?.capitalExpenditure3?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.1",
               previewUrl: "",
             },
           ]
@@ -141,7 +201,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
             {
               purpose: "",
               fileId: "",
-              questionId: "4.2.1",
+              questionId: "4.2.1.1",
               previewUrl: "",
             },
           ]
@@ -150,9 +210,11 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         setFieldValue("form4Financial24", [
           res?.revenueData?.revenueExpenditure?.data,
         ]);
-
+        setFieldValue("form4Financial42", [
+          res?.revenueData?.revenueCommunity?.data,
+        ]);
         setFieldValue(
-          "form4Financial22Doc",
+          "form4Financial24Doc",
           res?.revenueData?.revenueExpenditure?.supportingDocuments || [
             {
               purpose: "",
@@ -162,6 +224,18 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
             },
           ]
         );
+        setFieldValue(
+          "form4Financial42Doc",
+          res?.revenueData?.revenueCommunity?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.3",
+              previewUrl: "",
+            },
+          ]
+        );
+
 
         setFieldValue(
           "form4Financial3",
@@ -189,7 +263,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {t("4.1.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -199,7 +273,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -268,13 +342,21 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial12Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial12Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial12Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial12Doc: updated,
+                          })
+                        );
                       }}
                     />
 
@@ -310,22 +392,9 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
                   )}
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
-                >
-                  <InputTextField
-                    name={form4Financial13.name}
-                    value={form4Financial13.value}
-                    label=""
-                  />
-                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
-                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -379,13 +448,21 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial14Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial14Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial14Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial14Doc: updated,
+                          })
+                        );
                       }}
                     />
 
@@ -416,6 +493,251 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+
+              <CardContent>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">
+                    {t(
+                      "4.1.2 Ratio of Capital/ Plan Income from multi-disciplinary centre Vs Capital/ Plan Expenditure towards multi- disciplinary centre"
+                    )}{" "}
+                  </Typography>
+                  <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+                </Box>
+
+                <Grid container direction="column" spacing={2}>
+                  {/* 4.1.1 Income */}
+                  <Grid size={{ xs: 12 }}>
+                    <Typography variant="body1" gutterBottom>
+                      {t(
+                        "4.1.2.1 Amount received towards capital expenditure of multi- discipline centre during last three years"
+                      )}
+                    </Typography>
+                    {/* <FormControl
+                  component="fieldset"
+                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
+                >
+                  <InputTextField
+                    name={form4Financial1.name}
+                    value={form4Financial1.value}
+                    label=""
+                  />
+                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
+                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
+                  )}
+                </FormControl> */}
+                  </Grid>
+
+                  <Grid size={{ xs: 12 }}>
+                    <FinancialYearField
+                      name={form4Financial23.name}
+                      value={form4Financial23.value}
+                      option={[
+                        "Total Amount received towards capital expenditure of multi- centre",
+                      ]}
+                      label="Financial Year"
+                    />
+                  </Grid>
+
+                  <Grid size={{ xs: 12 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      <HelpTooltip
+                        title={
+                          <ul>
+                            {[
+                              "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                              "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                            ].map((item, index) => (
+                              <li key={index}>{item}</li>
+                            ))}
+                          </ul>
+                        }
+                      />
+                    </Box>
+
+                    {form4Financial23Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          nameFile={`form4Financial23Doc[${idx}].fileId`}
+                          namepreviewUrl={`form4Financial23Doc[${idx}].previewUrl`}
+                          namePurpose={`form4Financial23Doc[${idx}].purpose`}
+                          value={item.fileId}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                          onChange={(file) => {
+                            const updated = form4Financial23Doc.value.map(
+                              (d, i) => (i === idx ? { ...d, fileId: file } : d)
+                            );
+                            dispatch(
+                              saveMLTUniversityStep({
+                                form4Financial23Doc: updated,
+                              })
+                            );
+                          }}
+                          onDescriptionChange={(desc) => {
+                            const updated = form4Financial23Doc.value.map(
+                              (d, i) =>
+                                i === idx ? { ...d, purpose: desc } : d
+                            );
+                            dispatch(
+                              saveMLTUniversityStep({
+                                form4Financial23Doc: updated,
+                              })
+                            );
+                          }}
+                        />
+
+                        {form4Financial23Doc.value.length > 1 && (
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              handleRemove("form4Financial23Doc", idx)
+                            }
+                            sx={{ ml: 1, color: "error.main" }}
+                            aria-label="Remove this document"
+                          >
+                            <DeleteOutlineOutlinedIcon fontSize="small" />
+                          </IconButton>
+                        )}
+
+                        {idx === form4Financial23Doc.value.length - 1 &&
+                          form4Financial23Doc.value.length < 5 && (
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleAdd("form4Financial23Doc", "4.1.1")
+                              }
+                              sx={{ color: "#162F6A", ml: 1 }}
+                              aria-label="Add another document"
+                            >
+                              <AddIcon fontSize="small" />
+                            </IconButton>
+                          )}
+                      </Box>
+                    ))}
+                  </Grid>
+
+                  {/* 4.1.2 Expenditure */}
+                  <Grid size={{ xs: 12 }}>
+                    <Typography variant="body1" gutterBottom>
+                      {t(
+                        "4.1.2.2 Expenditure incurred onwards capital expenditure of multi-discipline centre during last three years"
+                      )}
+                    </Typography>
+                  </Grid>
+
+                  <Grid size={{ xs: 12 }}>
+                    kurukshetra6@yopmail.com
+                    <FinancialYearField
+                      name={form4Financial25.name}
+                      value={form4Financial25.value}
+                      option={[
+                        "Total Expenditure incurred onwards capital expenditure of multi- discipline centre",
+                      ]}
+                      label="Financial Year"
+                    />
+                  </Grid>
+
+                  <Grid size={{ xs: 12 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      <HelpTooltip
+                        title={
+                          <ul>
+                            {[
+                              "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                              "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                            ].map((item, index) => (
+                              <li key={index}>{item}</li>
+                            ))}
+                          </ul>
+                        }
+                      />
+                    </Box>
+
+                    {form4Financial25Doc.value?.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          nameFile={`form4Financial25Doc[${idx}].fileId`}
+                          namepreviewUrl={`form4Financial25Doc[${idx}].previewUrl`}
+                          namePurpose={`form4Financial25Doc[${idx}].purpose`}
+                          value={item.fileId}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                          onChange={(file) => {
+                            const updated = form4Financial25Doc.value.map(
+                              (d, i) => (i === idx ? { ...d, fileId: file } : d)
+                            );
+                            dispatch(
+                              saveMLTUniversityStep({
+                                form4Financial25Doc: updated,
+                              })
+                            );
+                          }}
+                          onDescriptionChange={(desc) => {
+                            const updated = form4Financial25Doc.value.map(
+                              (d, i) =>
+                                i === idx ? { ...d, purpose: desc } : d
+                            );
+                            dispatch(
+                              saveMLTUniversityStep({
+                                form4Financial25Doc: updated,
+                              })
+                            );
+                          }}
+                        />
+
+                        {form4Financial25Doc.value.length > 1 && (
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              handleRemove("form4Financial25Doc", idx)
+                            }
+                            sx={{ ml: 1, color: "error.main" }}
+                            aria-label="Remove this document"
+                          >
+                            <DeleteOutlineOutlinedIcon fontSize="small" />
+                          </IconButton>
+                        )}
+
+                        {idx === form4Financial25Doc.value.length - 1 &&
+                          form4Financial25Doc.value.length < 5 && (
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleAdd("form4Financial25Doc", "4.1.2")
+                              }
+                              sx={{ color: "#162F6A", ml: 1 }}
+                              aria-label="Add another document"
+                            >
+                              <AddIcon fontSize="small" />
+                            </IconButton>
+                          )}
+                      </Box>
+                    ))}
+                  </Grid>
+                </Grid>
+              </CardContent>
             </Grid>
           </CardContent>
         </Card>
@@ -496,32 +818,40 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      nameFile={`form4Financial21Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial21Doc[${idx}].purpose`}
+                      nameFile={`form4Financial2Doc[${idx}].fileId`}
+                      namepreviewUrl={`form4Financial2Doc[${idx}].previewUrl`}
+                      namePurpose={`form4Financial2Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
+                        const updated = form4Financial2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial21Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial2Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
+                        const updated = form4Financial2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial21Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial2Doc: updated,
+                          })
+                        );
                       }}
                     />
 
-                    {form4Financial21Doc.value.length > 1 && (
+                    {form4Financial2Doc.value?.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form4Financial21Doc", idx)}
+                        onClick={() => handleRemove("form4Financial2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -529,12 +859,12 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {idx === form4Financial21Doc.value.length - 1 &&
-                      form4Financial21Doc.value.length < 5 && (
+                    {idx === form4Financial2Doc.value?.length - 1 &&
+                      form4Financial2Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial21Doc", "4.2.1")
+                            handleAdd("form4Financial2Doc", "4.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -596,7 +926,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                   />
                 </Box>
 
-                {form4Financial22Doc.value.map((item, idx) => (
+                {form4Financial22Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -619,17 +949,25 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial22Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial22Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form4Financial22Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial22Doc: updated,
+                          })
+                        );
                       }}
                     />
 
-                    {form4Financial22Doc.value.length > 1 && (
+                    {form4Financial22Doc.value?.length > 1 && (
                       <IconButton
                         size="small"
                         onClick={() => handleRemove("form4Financial22Doc", idx)}
@@ -646,6 +984,120 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial22Doc", "4.2.2")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
+              {/* 4.2.3 Revenue Income */}
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex" }}>
+                  <Typography variant="h6">
+                    {t(
+                      "4.2.3 Percentage of revenue income through multi-disciplinary programs and researches"
+                    )}
+                  </Typography>
+                </Box>
+
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "4.2.3.1 Total revenue income through through multi-disciplinary programs and researches"
+                  )}
+                </Typography>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form4Financial42.name}
+                  value={form4Financial42.value}
+                  option={[
+                    "Total revenue income through multi- disciplinary programs and researches",
+                  ]}
+                  label="Financial Year"
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution highlighting the revenue heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form4Financial42Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form4Financial42Doc[${idx}].fileId`}
+                      namepreviewUrl={`form4Financial42Doc[${idx}].previewUrl`}
+                      namePurpose={`form4Financial42Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form4Financial42Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial42Doc: updated,
+                          })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form4Financial42Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form4Financial42Doc: updated,
+                          })
+                        );
+                      }}
+                    />
+
+                    {form4Financial42Doc?.value?.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form4Financial42Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form4Financial42Doc.value?.length - 1 &&
+                      form4Financial42Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form4Financial42Doc", "4.2.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

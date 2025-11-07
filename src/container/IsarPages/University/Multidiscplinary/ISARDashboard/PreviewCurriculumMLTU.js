@@ -287,6 +287,22 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                   </Typography>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {t(
+                      "1.4.2.3. Projects focusing Real life problems/Capstone projects."
+                    )}
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.practicalAndIndustryFocus
+                      ?.communityEngagementProgramsCount || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>

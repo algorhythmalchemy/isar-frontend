@@ -29,61 +29,69 @@ import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import YesNoField from "@/components/InputFields/YesNoField";
+import FormHelperText from "@mui/material/FormHelperText";
 
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
   { id: 2, label: "Research labs" },
-  { id: 3, label: "Smart classrooms" },
-  { id: 4, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
-  { id: 5, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
-  { id: 6, label: "Sports facilities" },
-  { id: 7, label: "Playgrounds" },
-  { id: 8, label: "Separate, clean washrooms for girls & boys" },
-  { id: 9, label: "Potable drinking water facilities", type: "radio" },
-  { id: 10, label: "Ladies Common Room" },
+  {
+    id: 3,
+    label:
+      "Flexible Learning Spaces for multidisciplinary and Interdisciplinary studies and Collaboration Hubs",
+  },
+
+  { id: 4, label: "Smart classrooms" },
+  { id: 5, label: "Hostel", detailsHint: "Capacity: (Number Max. 3 digits)" },
+  { id: 6, label: "Canteen", detailsHint: "Facilities: (Max.250 characters)" },
+  { id: 7, label: "Sports facilities" },
+  { id: 8, label: "Playgrounds" },
+  { id: 9, label: "Separate, clean washrooms for girls & boys" },
+  { id: 10, label: "Potable drinking water facilities", type: "radio" },
+  { id: 11, label: "Ladies Common Room" },
 ];
 
 const table2 = [
-  { id: 11, label: "Language lab", maxDigits: 2 },
+  { id: 12, label: "Language lab", maxDigits: 2 },
   {
-    id: 12,
+    id: 13,
     label: "Auditoriums",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
-  { id: 13, label: "Gymnasium", maxDigits: 1 },
+  { id: 14, label: "Gymnasium", maxDigits: 1 },
   {
-    id: 14,
+    id: 15,
     label: "Seminar halls",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
   {
-    id: 15,
+    id: 16,
     label: "Health and wellness center",
     maxDigits: 1,
     detailsHint: "Facilities: (Max.250 characters)",
   },
   {
-    id: 16,
+    id: 17,
     label: "Guest House",
     maxDigits: 1,
     detailsHint: "Number of rooms:",
   },
   {
-    id: 17,
+    id: 18,
     label: "Transportation facilities",
     maxDigits: 2,
     detailsHint: "Max.250 characters",
   },
   {
-    id: 18,
+    id: 19,
     label: "Museum",
     maxDigits: 1,
     detailsHint: "Total area (in sq. m):",
   },
   {
-    id: 19,
+    id: 20,
     label:
       "Artifacts (classification in terms of academic/non‑curriculum/Area)",
     maxDigits: 1,
@@ -117,6 +125,12 @@ const InfrastructureMLTU = ({ setCountValue }) => {
   );
   const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
     "form3Infrastructure21"
+  );
+  const [form3Infrastructure23, errorForm3Infrastructure23] = useField(
+    "form3Infrastructure23"
+  );
+  const [form3Infrastructure23Doc, errorForm3Infrastructure23Doc] = useField(
+    "form3Infrastructure23Doc"
   );
   const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
     "form3Infrastructure2Doc"
@@ -180,7 +194,10 @@ const InfrastructureMLTU = ({ setCountValue }) => {
 
   const fetchInfrastructure = async () => {
     try {
-      const res = await getInfrastructure(InstId, API_VARIANT_TYPE?.MLT_UNIVERSITY);
+      const res = await getInfrastructure(
+        InstId,
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
+      );
 
       if (res) {
         setCountValue(6);
@@ -195,7 +212,7 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                 details: item.details?.facilitiesDescription,
                 supportingDocuments: item.supportingDocuments[0],
               };
-            } else if (idx == 8) {
+            } else if (idx == 9) {
               return {
                 number: item.booleanValue?.isAvailable.toString(),
                 details: item.booleanValue?.details,
@@ -256,6 +273,27 @@ const InfrastructureMLTU = ({ setCountValue }) => {
             },
           ]
         );
+        setFieldValue(
+          "form3Infrastructure23",
+          res?.learningResources?.upgradedLibraryForMultidisciplinaryLearning.toString()
+        );
+       
+        setFieldValue(
+          "form3Infrastructure23Doc",
+          res?.learningResources?.supportingDocuments[0]
+        );
+        // setFieldValue(
+        //   "form3Infrastructure23Doc",
+        //   res?.learningResources
+        //     ?.upgradedLibraryForMultidisciplinaryLearning || [
+        //     {
+        //       purpose: "",
+        //       fileId: "",
+        //       questionId: "3.2.3",
+        //       previewUrl: "",
+        //     },
+        //   ]
+        // );
         setFieldValue(
           "form3Infrastructure3",
           res?.researchResources?.supportingDocuments.map((item) => ({
@@ -483,7 +521,9 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveMLTUniversityStep({ form3Infrastructure2Doc: updated })
+                          saveMLTUniversityStep({
+                            form3Infrastructure2Doc: updated,
+                          })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -492,7 +532,9 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveMLTUniversityStep({ form3Infrastructure2Doc: updated })
+                          saveMLTUniversityStep({
+                            form3Infrastructure2Doc: updated,
+                          })
                         );
                       }}
                     />
@@ -526,6 +568,116 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+
+              {/* New 3.2.3 Field */}
+
+              <Grid item xs={12}>
+                <Typography sx={{ mt: 2, mb: 1 }}>
+                  {t(
+                    "3.2.3 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning ?"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm3Infrastructure23.touched &&
+                      errorForm3Infrastructure23.error
+                  )}
+                >
+                  <YesNoField
+                    name={form3Infrastructure23.name}
+                    value={form3Infrastructure23.value}
+                  />
+                  {errorForm3Infrastructure23.touched &&
+                    errorForm3Infrastructure23.error && (
+                      <FormHelperText>
+                        {errorForm3Infrastructure23.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
+                {/* {form3Infrastructure23?.value?.toString() === "true" && (
+                  <Box sx={{ mt: 2 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      <HelpTooltip title="Documents supporting upgraded libraries for multidisciplinary learning (e.g., invoices for new resources, committee meeting minutes, photos)" />
+                    </Box>
+
+                    {form3Infrastructure23Doc.value?.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"3.2.3"}
+                          nameFile={`form3Infrastructure23Doc[${idx}].fileId`}
+                          namepreviewUrl={`form3Infrastructure23Doc[${idx}].previewUrl`}
+                          namePurpose={`form3Infrastructure23Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx,.jpg,.jpeg,.png"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Upload documents for 3.2.3"
+                          onChange={(file) => {
+                            const updated = form3Infrastructure23Doc.value.map(
+                              (d, i) =>
+                                i === idx ? { ...d, fileItem: file } : d
+                            );
+                            dispatch(
+                              saveMLTUniversityStep({
+                                form3Infrastructure23Doc: updated,
+                              })
+                            );
+                          }}
+                          onDescriptionChange={(desc) => {
+                            const updated = form3Infrastructure23Doc.value.map(
+                              (d, i) =>
+                                i === idx ? { ...d, discription: desc } : d
+                            );
+                            dispatch(
+                              saveMLTUniversityStep({
+                                form3Infrastructure23Doc: updated,
+                              })
+                            );
+                          }}
+                        />
+
+                        {form3Infrastructure23Doc.value.length > 1 && (
+                          <IconButton
+                            size="small"
+                            onClick={() =>
+                              handleRemove("form3Infrastructure23Doc", idx)
+                            }
+                            sx={{ ml: 1, color: "error.main" }}
+                            aria-label="Remove this document"
+                          >
+                            <DeleteOutlineOutlinedIcon fontSize="small" />
+                          </IconButton>
+                        )}
+
+                        {idx === form3Infrastructure23Doc.value.length - 1 &&
+                          form3Infrastructure23Doc.value.length < 5 && (
+                            <IconButton
+                              size="small"
+                              onClick={() =>
+                                handleAdd("form3Infrastructure23Doc", "3.2.3")
+                              }
+                              sx={{ color: "#162F6A", ml: 1 }}
+                              aria-label="Add another document"
+                            >
+                              <AddIcon fontSize="small" />
+                            </IconButton>
+                          )}
+                      </Box>
+                    ))}
+                  </Box>
+                )} */}
+              </Grid>
+              {/* End of New 3.2.3 Field */}
             </Grid>
           </CardContent>
         </Card>
@@ -557,6 +709,7 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
+                t("Multidisciplinary research centers/facilities"),
                 t("Any other, please specify"),
               ]}
             />
@@ -670,7 +823,9 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveMLTUniversityStep({ form3Infrastructure4Doc: updated })
+                          saveMLTUniversityStep({
+                            form3Infrastructure4Doc: updated,
+                          })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -679,7 +834,9 @@ const InfrastructureMLTU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveMLTUniversityStep({ form3Infrastructure4Doc: updated })
+                          saveMLTUniversityStep({
+                            form3Infrastructure4Doc: updated,
+                          })
                         );
                       }}
                     />
@@ -773,6 +930,7 @@ const InfrastructureMLTU = ({ setCountValue }) => {
               value={form3Infrastructures6.value}
               options={[
                 t("Innovation/tinkering labs"),
+                t("Multidisciplinary innovation centers/incubation center"),
                 t("Any other, please specify"),
               ]}
               otherDetailsName="form3Infrastructures6Other"

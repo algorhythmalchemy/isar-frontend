@@ -12,7 +12,7 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
+import ColloborationFieldTableMLTU from "@/components/InputFields/ColloborationFieldTableMLTU";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
@@ -203,6 +203,9 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     t(
                       "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     ),
+                    t(
+                      "Special focus given in IDP for Multi-disciplinary programs and Research"
+                    ),
                   ]}
                 />
               </Grid>
@@ -248,17 +251,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
 
-      {/* 7.2.2 Percentage of Autonomous colleges */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
@@ -613,7 +606,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationTable name="form7Field11" />
+                <ColloborationFieldTableMLTU name="form7Field11" />
               </Grid>
             </Grid>
           </CardContent>

@@ -39,11 +39,15 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
   const [form9External12, errorForm9External12] = useField("form9External12");
   // const [form9External13, errorForm9External13] = useField("form9External13");
   const [form9External14, errorForm9External14] = useField("form9External14");
+  const [form9External15, errorForm9External15] = useField("form9External15");
+
   const [form9External1Doc, errorForm9External1Doc] =
     useField("form9External1Doc");
 
   const [form9External2, errorForm9External2] = useField("form9External2");
   const [form9External21, errorForm9External21] = useField("form9External21");
+  const [form9External22, errorForm9External22] = useField("form9External22");
+
   const [form9External2Doc, errorForm9External2Doc] =
     useField("form9External2Doc");
 
@@ -51,6 +55,8 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
   const [form9External31, errorForm9External31] = useField("form9External31");
 
   const [form9External4, errorForm9External4] = useField("form9External4");
+  const [form9External42, errorForm9External42] = useField("form9External42");
+
   const [form9External41, errorForm9External41] = useField("form9External41");
   const [form9External4Doc, errorForm9External4Doc] =
     useField("form9External4Doc");
@@ -71,7 +77,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
   const [form9External71, errorForm9External71] = useField("form9External71");
   // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
-  // const [form9External74, errorForm9External74] = useField("form9External74");
+  const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
   // const [form9External76, errorForm9External76] = useField("form9External76");
   const [form9External77, errorForm9External77] = useField("form9External77");
@@ -121,6 +127,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
         setFieldValue("form9External14", [
           res?.externalResearchGrants?.grantsReceived,
         ]);
+        setFieldValue("form9External15", [
+          res?.externalResearchGrants?.multiDisciplinaryResearchProjects,
+        ]);
 
         setFieldValue(
           "form9External1Doc",
@@ -138,6 +147,10 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
           "form9External21",
           res?.researchPublications?.bookAndChapterCount
         );
+        setFieldValue(
+          "form9External22",
+          res?.researchPublications?.publicationsCount
+        );
 
         setFieldValue(
           "form9External2Doc",
@@ -151,6 +164,10 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
         setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
         setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+        setFieldValue(
+          "form9External42",
+          res?.phdsAwarded?.phdsAwardedInMultiDisciplinaryAreaCount
+        );
 
         setFieldValue(
           "form9External41",
@@ -205,6 +222,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
 
         setFieldValue("form9External73", [
           res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+        ]);
+
+        setFieldValue("form9External74", [
+          res?.consultancyAndTraining?.consultancy
+            ?.revenueGeneratedInMultiDisciplinaryArea,
         ]);
 
         setFieldValue("form9External75", [
@@ -266,7 +288,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                    "9.1.1 Number of externally funded research projects (excluding multidisciplinary) through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -289,6 +311,23 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                   name={form9External14.name}
                   value={form9External14.value}
                   option={["Grants (INR in Lakhs)"]}
+                />
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.1.3 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External15.name}
+                  value={form9External15.value}
+                  option={[
+                    "multidisciplinary research projects (INR in Lakhs)",
+                  ]}
                 />
               </Grid>
 
@@ -333,13 +372,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External1Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External1Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External1Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External1Doc: updated })
+                        );
                       }}
                     />
 
@@ -435,6 +478,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
+              {/* 9.2.3 Books and other publications per teacher */}
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in index d conference proceedings (external) In multidisciplinary areas during the last three years."
+                  )}
+                </Typography>
+                <Typography sx={{ mb: 2 }}>
+                  {t(
+                    "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External22.name}
+                    value={form9External22.value}
+                    placeholder="Enter total books/publications"
+                  />
+                </FormControl>
+              </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -478,13 +542,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External2Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External2Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External2Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External2Doc: updated })
+                        );
                       }}
                     />
 
@@ -627,6 +695,21 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
+              <Grid>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.4.3 Number of PhDs awarded by the institution in multidisciplinary area during the last three years"
+                  )}
+                </Typography>
+
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External42.name}
+                    value={form9External42.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -670,13 +753,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                         const updated = form9External4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External4Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External4Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External4Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External4Doc: updated })
+                        );
                       }}
                     />
 
@@ -810,13 +897,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External5Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External5Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External5Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External5Doc: updated })
+                        );
                       }}
                     />
 
@@ -942,13 +1033,21 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveMLTUniversityStep({ form9External6Doc: updated }));
+                          dispatch(
+                            saveMLTUniversityStep({
+                              form9External6Doc: updated,
+                            })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveMLTUniversityStep({ form9External6Doc: updated }));
+                          dispatch(
+                            saveMLTUniversityStep({
+                              form9External6Doc: updated,
+                            })
+                          );
                         }}
                       />
                     </Box>
@@ -1002,7 +1101,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.1 Number of consultancy projects year-wise during the last three years"
+                    "9.7.1.1 Number of consultancy projects excluding in multidisciplinary area year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1018,7 +1117,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.7.1.2 Revenue generated through consultancy projects excluding in multidisciplinary area year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1028,6 +1127,24 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                   value={form9External73.value}
                   option={[
                     "Revenue Generated through consultancy projects (INR in Lakhs)",
+                  ]}
+                />
+              </Grid>
+
+              {/* 9.7.1.3 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.7.1.3 Number of consultancy projects and their revenue in multidisciplinary area during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <FinancialYearField
+                  name={form9External74.name}
+                  value={form9External74.value}
+                  option={[
+                    "Number of consultancy projects in multidisciplinary area",
                   ]}
                 />
               </Grid>
@@ -1115,13 +1232,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form9External7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form9External7Doc: updated })
+                        );
                       }}
                     />
 

@@ -44,6 +44,9 @@ const CurriculumMLTU = ({ setCountValue }) => {
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
   );
+  const [form1Curriculum112, errorForm1Curriculum112] =
+    useField("form1Curriculum112");
+
   const [form1Curriculum2, errorForm1Curriculum2] =
     useField("form1Curriculum2");
   const [form1Curriculum3, errorForm1Curriculum3] =
@@ -60,8 +63,14 @@ const CurriculumMLTU = ({ setCountValue }) => {
   const [form1Curriculum45, errorForm1Curriculum45] =
     useField("form1Curriculum45");
 
+  const [form1Curriculum46, errorForm1Curriculum46] =
+    useField("form1Curriculum46");
+
   const [form1Curriculum4Doc, errorForm1Curriculum4Doc] = useField(
     "form1Curriculum4Doc"
+  );
+  const [form1Curriculum46Doc, errorForm1Curriculum46Doc] = useField(
+    "form1Curriculum46Doc"
   );
 
   const [form1Curriculum5, errorForm1Curriculum5] =
@@ -83,6 +92,12 @@ const CurriculumMLTU = ({ setCountValue }) => {
     useField("form1Curriculum81");
   const [form1Curriculum84, errorForm1Curriculum84] =
     useField("form1Curriculum84");
+
+  const [form1Curriculum182, errorForm1Curriculum182] =
+    useField("form1Curriculum182");
+  const [form1Curriculum182Doc, errorForm1Curriculum182Doc] = useField(
+    "form1Curriculum182Doc"
+  );
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -169,10 +184,21 @@ const CurriculumMLTU = ({ setCountValue }) => {
           "form1Curriculum45",
           res.practicalAndIndustryFocus?.totalProgramsCount
         );
+
+        setFieldValue(
+          "form1Curriculum46",
+          res.practicalAndIndustryFocus?.communityEngagementProgramsCount
+        );
         setFieldValue(
           "form1Curriculum4Doc",
           res.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+          ]
+        );
+        setFieldValue(
+          "form1Curriculum46Doc",
+          res.practicalAndIndustryFocus?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "1.4.3", previewUrl: "" },
           ]
         );
 
@@ -271,44 +297,64 @@ const CurriculumMLTU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
             </Box>
-            <Typography sx={{ mb: 1 }}>
-              {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              )}
-            </Typography>
-            <FormControl
-              component="fieldset"
-              error={Boolean(
-                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
-              )}
-            >
-              <YesNoField
-                name={form1Curriculum1.name}
-                value={form1Curriculum1.value}
-              />
-              {errorForm1Curriculum1.touched && errorForm1Curriculum1.error && (
-                <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
-              )}
-            </FormControl>
-            {form1Curriculum1?.value?.toString() == "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
-                </Box>
-                <SupportingDocument
-                  QuestionId={"1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                />
-              </Box>
-            )}
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+                  )}
+                >
+                  <YesNoField
+                    name={form1Curriculum1.name}
+                    value={form1Curriculum1.value}
+                  />
+                  {errorForm1Curriculum1.touched &&
+                    errorForm1Curriculum1.error && (
+                      <FormHelperText>
+                        {errorForm1Curriculum1.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
+                {form1Curriculum1?.value?.toString() == "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"1.1"}
+                      namePurpose={`${form1Curriculum1Doc.name}.purpose`}
+                      nameFile={`${form1Curriculum1Doc.name}.fileId`}
+                      namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    />
+                  </Box>
+                )}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.1.2 Percentage of programs with Multidisciplinary focus"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form1Curriculum112.name}
+                    value={form1Curriculum112.value}
+                  />
+                </FormControl>
+              </Grid>
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -392,6 +438,9 @@ const CurriculumMLTU = ({ setCountValue }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t(
+                    "Enabling multi-disciplinarity by providingrange of electives"
+                  ),
                 ]}
               />
             </FormControl>
@@ -540,13 +589,21 @@ const CurriculumMLTU = ({ setCountValue }) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form1Curriculum4Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form1Curriculum4Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form1Curriculum4Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form1Curriculum4Doc: updated,
+                          })
+                        );
                       }}
                     />
 
@@ -567,6 +624,111 @@ const CurriculumMLTU = ({ setCountValue }) => {
                           size="small"
                           onClick={() =>
                             handleAdd("form1Curriculum4Doc", "1.4")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "1.4.3 Projects focusing Real life problems/Capstone projects."
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form1Curriculum46.name}
+                    value={form1Curriculum46.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of courses with a focus on practical, industry, skillbased training, and/or field work certified by the competent authority",
+                          "List of programmes with focus on projects/internship, certified by the competent authority",
+                          "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
+                          "Copies of correspondence/MoUs may be sought during verification",
+                        ]?.map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form1Curriculum46Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      QuestionId={"1.4"}
+                      nameFile={`form1Curriculum46Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum46Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum46Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form1Curriculum46Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form1Curriculum46Doc: updated,
+                          })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form1Curriculum46Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form1Curriculum46Doc: updated,
+                          })
+                        );
+                      }}
+                    />
+
+                    {form1Curriculum46Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() =>
+                          handleRemove("form1Curriculum46Doc", idx)
+                        }
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form1Curriculum46Doc.value.length - 1 &&
+                      form1Curriculum46Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form1Curriculum46Doc", "1.4")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -756,13 +918,21 @@ const CurriculumMLTU = ({ setCountValue }) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form1Curriculum7Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({
+                            form1Curriculum7Doc: updated,
+                          })
+                        );
                       }}
                     />
 
@@ -900,13 +1070,17 @@ const CurriculumMLTU = ({ setCountValue }) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form1Curriculum84: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form1Curriculum84: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form1Curriculum84: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form1Curriculum84: updated })
+                        );
                       }}
                     />
 
@@ -935,6 +1109,49 @@ const CurriculumMLTU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+
+              <Typography sx={{ mb: 1 }}>
+                {t(
+                  "1.8.2 While reviewing the Curriculum whether the institution is focusing on multi-disciplinary learning?"
+                )}
+              </Typography>
+              <FormControl
+                component="fieldset"
+                error={Boolean(
+                  errorForm1Curriculum182.touched &&
+                    errorForm1Curriculum182.error
+                )}
+              >
+                <YesNoField
+                  name={form1Curriculum182.name}
+                  value={form1Curriculum182.value}
+                />
+                {errorForm1Curriculum182.touched &&
+                  errorForm1Curriculum182.error && (
+                    <FormHelperText>
+                      {errorForm1Curriculum182.error}
+                    </FormHelperText>
+                  )}
+              </FormControl>
+              {form1Curriculum182?.value?.toString() == "true" && (
+                <Box>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{t("Supporting Document")}</Typography>
+                    <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
+                  </Box>
+                  <SupportingDocument
+                    QuestionId={"1.8.2"}
+                    namePurpose={`${form1Curriculum182Doc.name}.purpose`}
+                    nameFile={`${form1Curriculum182Doc.name}.fileId`}
+                    namepreviewUrl={`${form1Curriculum182Doc.name}.previewUrl`}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    fullWidth
+                    title="Choose a file"
+                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  />
+                </Box>
+              )}
             </Grid>
           </CardContent>
         </Card>
