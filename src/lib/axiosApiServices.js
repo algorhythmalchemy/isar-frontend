@@ -1634,3 +1634,52 @@ export const getListOfAllExtensions = async (
   const res = await axiosInstance(BASE_URL_FEATURES, token).get(path);
   return res && res.data ? res.data : null;
 };
+
+//Fetch Files for the admin 
+export const getFilesViewDashaboard = async (page ,pageSize) => {
+  const token = getAuthToken();
+  const path = `api/media/admin/allfiles?pageNumber=${page}&pageSize=${pageSize}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getFilesByuserIDDashaboard = async (userId ,page,pageSize) => {
+  const token = getAuthToken();
+  const path = `api/media/admin/user/${userId}?pageNumber=${page}&pageSize=${pageSize}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getFilesByuserIdAndSize = async (userId) => {
+  const token = getAuthToken();
+  const path = `api/media/admin/user/${userId}`;
+  const res = await axiosInstance(BASE_URL, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const previewFileById = async (mediaId) => {
+  const token = getAuthToken();
+  const path = `/api/media/preview-file/${mediaId}`;
+  const res = await axiosInstance(
+    BASE_URL,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).get(path, {
+    responseType: "blob",
+  });
+  return res?.data ?? null;
+};
+
+// Download Media
+export const downloadPreviewFileById = async (mediaId) => {
+  const token = getAuthToken();
+  const path = `/api/media/download/${mediaId}`;
+  const res = await axiosInstance(
+    BASE_URL,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).get(path, {
+    responseType: "blob",
+  });
+  return res?.data ?? null;
+};

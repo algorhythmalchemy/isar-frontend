@@ -268,6 +268,12 @@ export const sidebarItems = [
     roles: [ROLES?.PROCESSOWNER],
     path: routes?.MANAGE_MEETINGS_PO,
   },
+  {
+    text: "Media Management",
+    type: "text",
+    roles: [ROLES?.ADMIN],
+    path: routes?.FILE_LISTING,
+  },
 ];
 
 export const registrationSteps = [

@@ -1060,6 +1060,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.PROCESSOWNER],
   },
+  [routes?.FILE_LISTING]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
 };
 
 export default routesConfig;
