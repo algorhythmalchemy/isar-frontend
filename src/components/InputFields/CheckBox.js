@@ -327,11 +327,10 @@ function MultiSelectCheckboxField({
                     onChange={() => handleToggle(purpose, idx)}
                     disabled={
                       disabled ||
-                      ([...options]?.length - 1 !== idx &&
-                        getIn(values, name)?.some(
-                          (item) =>
-                            item.documents?.purpose === "None of the above"
-                        ))
+                      getIn(values, name)?.some(
+                        (item) =>
+                          item.documents?.purpose === "None of the above"
+                      )
                         ? true
                         : false
                     }
