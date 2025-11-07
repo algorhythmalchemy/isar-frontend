@@ -61,30 +61,51 @@ function MultiSelectCheckboxField({
   const [disabledUpload, setDisabledUpload] = useState({});
 
   const handleToggle = (purpose, idx) => {
-    setMessages((m) => ({
-      ...m,
-      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
-    }));
-    const exists = selected.some((item) => item.optionId == idx);
     let updated;
-    if (exists) {
-      updated = selected.filter((item) => item.optionId != idx);
-    } else {
-      updated = [
-        ...selected,
-        {
-          optionId: idx,
-          documents: {
-            purpose,
-            fileId: null,
-            previewUrl: "",
-            uploaded: false,
-            questionId: QuestionId,
+    const exists = selected?.some((item) => item.optionId == idx);
+    if (purpose === "None of the above") {
+      if (exists) {
+        updated = selected?.filter((item) => item.optionId != idx);
+      } else {
+        updated = [
+          {
             optionId: idx,
+            documents: {
+              purpose,
+              fileId: "",
+              previewUrl: "",
+              questionId: QuestionId,
+              optionId: idx,
+            },
           },
-        },
-      ];
+        ];
+      }
+    } else {
+      setMessages((m) => ({
+        ...m,
+        [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
+      }));
+
+      if (exists) {
+        updated = selected?.filter((item) => item.optionId != idx);
+      } else {
+        updated = [
+          ...selected,
+          {
+            optionId: idx,
+            documents: {
+              purpose,
+              fileId: null,
+              previewUrl: "",
+              uploaded: false,
+              questionId: QuestionId,
+              optionId: idx,
+            },
+          },
+        ];
+      }
     }
+    console.log(updated);
     setFieldValue(name, updated);
   };
 
@@ -249,7 +270,7 @@ function MultiSelectCheckboxField({
         <FormHelperText sx={{ mb: 1 }}>{arrayErrors}</FormHelperText>
       )}
 
-      {options.map((purpose, idx) => {
+      {[...options].map((purpose, idx) => {
         const entry = selected.find((item) => item.optionId == idx);
         const isSelected = Boolean(entry);
         const file = fileObjs[idx];
@@ -264,18 +285,69 @@ function MultiSelectCheckboxField({
 
         return (
           <Box key={idx} sx={{ mb: 2 }}>
-            <FormControlLabel
+            {/* <FormControlLabel
               control={
                 <Checkbox
                   checked={isSelected}
                   onChange={() => handleToggle(purpose, idx)}
-                  disabled={disabled}
+                  disabled={
+                    disabled ||
+                    ([...options, "None of the above"].length - 1 !== idx &&
+                      getIn(values, name)?.some(
+                        (item) =>
+                          item.documents?.purpose === "None of the above"
+                      ))
+                      ? true
+                      : false
+                  }
                 />
               }
               label={purpose}
+            /> */}
+
+            <FormControlLabel
+              labelPlacement="end"
+              control={
+                <Box
+                  sx={{
+                    marginLeft: 5,
+                  }}
+                >
+                  <span
+                    style={{
+                      marginRight: 8,
+                      fontWeight: "900px",
+                      color: "#000",
+                    }}
+                  >
+                    {String.fromCharCode(97 + idx)}.
+                  </span>
+                  <Checkbox
+                    checked={isSelected}
+                    onChange={() => handleToggle(purpose, idx)}
+                    disabled={
+                      disabled ||
+                      ([...options]?.length - 1 !== idx &&
+                        getIn(values, name)?.some(
+                          (item) =>
+                            item.documents?.purpose === "None of the above"
+                        ))
+                        ? true
+                        : false
+                    }
+                  />
+                </Box>
+              }
+              label={purpose}
             />
-            {isSelected && (
-              <Box width="100%">
+
+            {isSelected && purpose !== "None of the above" && (
+              <Box
+                width="100%"
+                sx={{
+                  marginLeft: 5,
+                }}
+              >
                 {previewUrl ? (
                   <Box display="flex" gap={2}>
                     <Button
