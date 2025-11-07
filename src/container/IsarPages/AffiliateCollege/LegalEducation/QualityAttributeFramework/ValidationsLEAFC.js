@@ -20,8 +20,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -31,8 +44,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -139,8 +165,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -216,8 +255,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -227,8 +279,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -238,8 +303,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -275,8 +353,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -286,8 +377,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -297,8 +401,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -308,8 +425,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -319,8 +449,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -330,8 +473,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -385,8 +541,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -396,8 +565,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -407,8 +589,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -418,8 +613,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -429,8 +637,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -440,8 +661,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -451,8 +685,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -696,8 +943,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -707,8 +967,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),
@@ -718,8 +991,21 @@ export const stepSchemas = [
         Yup.object().shape({
           optionId: Yup.number().required(),
           documents: Yup.object().shape({
-            fileId: Yup.string().nullable().required("please Upload Document"),
-            previewUrl: Yup.string().nullable(),
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) => purpose !== "None of the above",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
           }),
         })
       ),

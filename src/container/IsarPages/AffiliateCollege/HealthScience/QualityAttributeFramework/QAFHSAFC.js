@@ -238,9 +238,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -270,9 +270,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -302,9 +302,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -334,9 +334,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -366,9 +366,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -398,9 +398,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -430,9 +430,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -462,9 +462,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -494,9 +494,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -526,9 +526,9 @@ const QAFHSAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -559,9 +559,9 @@ const QAFHSAFC = () => {
         router.push(routes?.ISAR_HS_COLLEGE_STUDENT_DETAILS);
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -573,6 +573,10 @@ const QAFHSAFC = () => {
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
+      console.log(stepValues?.form1CurriculumIndian)
+
+    
+      
       // Curriculum Form
       const form1PayLoad = {
         academicEnrichment: {
