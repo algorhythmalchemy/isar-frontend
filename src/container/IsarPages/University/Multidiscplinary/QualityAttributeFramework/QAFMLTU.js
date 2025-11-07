@@ -639,6 +639,7 @@ const QAFMLTU = () => {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
+          communityEngagementProgramsCount: stepValues?.form1Curriculum46, // doubt
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -672,8 +673,19 @@ const QAFMLTU = () => {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
+          newKey: {
+            // doubt
+            id: "1.8.2",
+            supportingDocuments:
+              stepValues?.form1Curriculum182 === "true"
+                ? [stepValues?.form1Curriculum182Doc]
+                : null,
+            isFocusingOnMultiDisciplinaryLearning:
+              stepValues?.form1Curriculum182,
+          },
         },
       };
+      // console.log("Form 1 ---> ", form1PayLoad);
       submitCurriculumForm1(form1PayLoad);
     } else if (MLTUniversitycurrentStep == 1) {
       // Faculty Resources Form
@@ -692,6 +704,13 @@ const QAFMLTU = () => {
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityMultidisciplinaryDto: {
+          id: "2.2.3.1",
+          teachersInMoreThanOneDisciplineCount: Number(
+            stepValues?.form2Faculty24
+          ),
+          supportingDocuments: stepValues?.form2Faculty24Doc,
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -702,7 +721,34 @@ const QAFMLTU = () => {
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
         },
+        // facultyDevelopmentTrainingDto: {
+        //   id: "2.3.3.1",
+        //   facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty26),
+        //   supportingDocuments: stepValues?.form2Faculty26Doc,
+        // },
+        // facultyQualityIndustryExperienceDto: {
+        //   id: "2.2.3",
+        //   totalFacultyTeachingExperienceYears: Number(
+        //     stepValues?.form2Faculty23
+        //   ),
+        //   supportingDocuments: stepValues?.form2Faculty7Doc,
+        // },
+        // facultyDevelopmentResearchFocusDto: {
+        //   id: "2.2.3",
+        //   teachersInResearchDevelopmentProgramsCount: Number(
+        //     stepValues?.form2Faculty25
+        //   ),
+        //   supportingDocuments: stepValues?.form2Faculty7Doc,
+        // },
+        facultyDevelopmentMultidisciplinaryDto: {
+          id: "2.3.3.1",
+          facultyAttendedMultiDisciplineAreaCount: Number(
+            stepValues?.form2Faculty26
+          ),
+          supportingDocuments: stepValues?.form2Faculty26Doc,
+        },
       };
+      console.log("Form 2 ---> ", form2PayLoad);
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (MLTUniversitycurrentStep == 2) {
       // Infrastructure Form
@@ -726,7 +772,7 @@ const QAFMLTU = () => {
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 8) {
+              } else if (index === 9) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -800,6 +846,8 @@ const QAFMLTU = () => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          upgradedLibraryForMultidisciplinaryLearning:
+            stepValues?.form3Infrastructure23 === "true", 
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
@@ -838,32 +886,49 @@ const QAFMLTU = () => {
           ),
         },
       };
+      console.log("forrrrrm 3", form3PayLoad);
+
       submitInfrastructureForm3(form3PayLoad);
     } else if (MLTUniversitycurrentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         capitalData: {
           capitalIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial12[0],
             supportingDocuments: stepValues?.form4Financial12Doc,
           },
           capitalExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
+          },
+          capitalExpenditure1: {
+            id: "4.1.2.1",
+            data: stepValues?.form4Financial23[0],
+            supportingDocuments: stepValues?.form4Financial23Doc,
+          },
+          capitalExpenditure2: {
+            id: "4.1.2.2",
+            data: stepValues?.form4Financial25[0],
+            supportingDocuments: stepValues?.form4Financial25Doc,
           },
         },
         revenueData: {
           revenueIncome: {
-            id: "4.2.1",
+            id: "4.2.1.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.2.2",
+            id: "4.2.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          revenueCommunity: {
+            id: "4.2.3",
+            data: stepValues?.form4Financial42[0],
+            supportingDocuments: stepValues?.form4Financial42Doc,
           },
         },
         financialSustainabilityControls: {
@@ -876,6 +941,7 @@ const QAFMLTU = () => {
           ),
         },
       };
+      console.log("Form 4 ---> ", form4PayLoad);
       submitFinancialResourcesForm4(form4PayLoad);
     } else if (MLTUniversitycurrentStep == 4) {
       // Learning & Teaching Form
@@ -1131,6 +1197,10 @@ const QAFMLTU = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          studentsAdmittedInMultidisciplinaryPrograms:
+            stepValues?.form8Student8121[0],
+          sanctionedSeatsInMultidisciplinaryPrograms:
+            stepValues?.form8Student8122,
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -1162,12 +1232,15 @@ const QAFMLTU = () => {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          multiDisciplinaryResearchProjects: stepValues?.form9External15[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
+          publicationsCount: stepValues?.form9External22,
+
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -1179,6 +1252,7 @@ const QAFMLTU = () => {
           id: "9.4",
           phdsAwardedCount: stepValues?.form9External4,
           recognizedGuidesCount: stepValues?.form9External41,
+          phdsAwardedInMultiDisciplinaryAreaCount: stepValues?.form9External42,
           supportingDocuments: stepValues?.form9External4Doc,
         },
         researchFellowships: {
@@ -1199,6 +1273,8 @@ const QAFMLTU = () => {
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],
+            revenueGeneratedInMultiDisciplinaryArea:
+              stepValues?.form9External74[0],
           },
           training: {
             programsCount: stepValues?.form9External75[0],
@@ -1304,7 +1380,7 @@ const QAFMLTU = () => {
         initialValues={{
           ...valuesA,
         }}
-        validationSchema={stepSchemas[MLTUniversitycurrentStep]}
+        // validationSchema={stepSchemas[MLTUniversitycurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

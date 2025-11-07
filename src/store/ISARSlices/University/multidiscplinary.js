@@ -12,6 +12,7 @@ const initialState = {
       questionId: "1.1",
       previewUrl: "",
     },
+    form1Curriculum112: "", // Auto calc
     form1Curriculum2: [],
     form1Curriculum3: [],
     form1Curriculum41: "", // Auto calc
@@ -19,12 +20,22 @@ const initialState = {
     form1Curriculum43: "", // Auto calc
     form1Curriculum44: "",
     form1Curriculum45: "",
+    form1Curriculum46: "",
     form1Curriculum4Doc: [
       {
         purpose: "",
         fileId: "",
         optionId: "",
         questionId: "1.4",
+        previewUrl: "",
+      },
+    ],
+    form1Curriculum46Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.4.3",
         previewUrl: "",
       },
     ],
@@ -63,10 +74,31 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form1Curriculum182: "",
+    form1Curriculum182Doc: {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.8.2",
+      previewUrl: "",
+    },
 
     // Form 2 - Faculty Resources
     form2Faculty1: "", // Auto calc
     form2Faculty2: "", // Auto calc
+    form2Faculty23: "",
+    form2Faculty24: "",
+    form2Faculty24Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.2.3.1",
+        previewUrl: "",
+      },
+    ],
+    form2Faculty25: "",
+    form2Faculty26: "",
     form2Faculty3: "",
     form2Faculty4Doc: [
       {
@@ -74,6 +106,15 @@ const initialState = {
         fileId: "",
         optionId: "",
         questionId: "2.2.1.1",
+        previewUrl: "",
+      },
+    ],
+    form4Financial2Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.4.1",
         previewUrl: "",
       },
     ],
@@ -110,6 +151,15 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form2Faculty26Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "2.3.3.1",
+        previewUrl: "",
+      },
+    ],
 
     // Form 3 - Infrastructure
     // form3InfrastructureType: "Essential",
@@ -130,6 +180,16 @@ const initialState = {
     // form3Infrastructure2Year3: "",
     form3Infrastructure21: [{ year1: "", year2: "", year3: "" }],
     form3Infrastructure22: [{ year1: "", year2: "", year3: "" }],
+    form3Infrastructure23: "",
+    form3Infrastructure23Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "3.2.3",
+        previewUrl: "",
+      },
+    ],
     form3Infrastructure2Doc: [
       {
         purpose: "",
@@ -165,18 +225,38 @@ const initialState = {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "4.1.1",
+        questionId: "4.1.1.1",
         previewUrl: "",
       },
     ],
     // form4Financial13: "",
     form4Financial14: [{ year1: "", year2: "", year3: "" }],
+    form4Financial23: [{ year1: "", year2: "", year3: "" }],
+    form4Financial25: [{ year1: "", year2: "", year3: "" }],
     form4Financial14Doc: [
       {
         purpose: "",
         fileId: "",
         optionId: "",
-        questionId: "4.1.2",
+        questionId: "4.1.1.2",
+        previewUrl: "",
+      },
+    ],
+    form4Financial23Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "4.1.2.1",
+        previewUrl: "",
+      },
+    ],
+    form4Financial25Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "4.1.2.2",
         previewUrl: "",
       },
     ],
@@ -191,14 +271,24 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    // form4Financial23: "",
     form4Financial24: [{ year1: "", year2: "", year3: "" }],
+    form4Financial42: [{ year1: "", year2: "", year3: "" }],
+
     form4Financial22Doc: [
       {
         purpose: "",
         fileId: "",
         optionId: "",
         questionId: "4.2.2",
+        previewUrl: "",
+      },
+    ],
+    form4Financial42Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "4.2.3",
         previewUrl: "",
       },
     ],
@@ -303,6 +393,8 @@ const initialState = {
     form8Student1: "", // Auto calc
     form8Student12: [{ year1: "", year2: "", year3: "" }],
     form8Student13: [{ year1: "", year2: "", year3: "" }],
+    form8Student8122: [{ year1: "", year2: "", year3: "" }],
+
     form8Student1Doc: [
       {
         purpose: "",
@@ -329,6 +421,9 @@ const initialState = {
       },
     ],
     form8Student3: "",
+    form8Student18: "",
+    form8Student38: "",
+    form8Student8121: "",
     form8Student31: "",
     form8Student3Doc: [
       {
@@ -359,6 +454,8 @@ const initialState = {
     form9External12: [{ year1: "", year2: "", year3: "" }],
     // form9External13: "",
     form9External14: [{ year1: "", year2: "", year3: "" }],
+    form9External15: [{ year1: "", year2: "", year3: "" }],
+
     form9External1Doc: [
       {
         purpose: "",
@@ -370,6 +467,7 @@ const initialState = {
     ],
     form9External2: "",
     form9External21: "",
+    form9External22: "",
     form9External2Doc: [
       {
         purpose: "",
@@ -382,7 +480,9 @@ const initialState = {
     form9External3: "",
     form9External31: "",
     form9External4: "",
+    form9External42: "",
     form9External41: "",
+    form8Student18: "",
     form9External4Doc: [
       {
         purpose: "",
@@ -423,7 +523,8 @@ const initialState = {
     form9External71: [{ year1: "", year2: "", year3: "" }],
     // form9External72: "",
     form9External73: [{ year1: "", year2: "", year3: "" }],
-    // form9External74: "",
+    form9External74: [{ year1: "", year2: "", year3: "" }],
+
     form9External75: [{ year1: "", year2: "", year3: "" }],
     // form9External76: "",
     form9External77: [{ year1: "", year2: "", year3: "" }],

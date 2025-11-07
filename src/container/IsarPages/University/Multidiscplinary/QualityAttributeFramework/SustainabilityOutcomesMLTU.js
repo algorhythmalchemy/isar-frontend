@@ -154,7 +154,7 @@ const SustainabilityOutcomesMLTU = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {t("10.1 Community Activities/Promotion of SDGs")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -321,13 +321,17 @@ const SustainabilityOutcomesMLTU = ({ setCountValue }) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                     />
 
@@ -440,7 +444,7 @@ const SustainabilityOutcomesMLTU = ({ setCountValue }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
+                    t("Solar energy/Wind Energy"),
                     t("Biogas plant"),
                     t("Wheeling to the Grid"),
                     t("Sensor-based energy conservation"),

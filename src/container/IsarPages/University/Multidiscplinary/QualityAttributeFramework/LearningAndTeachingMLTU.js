@@ -244,11 +244,13 @@ const LearningAndTeachingMLTU = ({ setCountValue }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
+                    t("Case-Based and Scenario-Based Learning"),
+                    t("Flipped Classroom with multidisciplinary Content"),
+                    t("Problem-based Learning"),
                     t("Collaborative and Cooperative Learning"),
                     t("Individual learning/self-study"),
                     t("Technology-based learning"),
                     t("Peer teaching"),
-                    t("Problem-based Learning"),
                     t("Any other, please specify"),
                   ]}
                 />
@@ -332,10 +334,13 @@ const LearningAndTeachingMLTU = ({ setCountValue }) => {
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry experts"),
                     t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
+                      "Collaborative workshops/ seminars/conferences/hackathons/Webinars with industry and other stakeholders"
                     ),
+                    t(
+                      "Collaborations and activities with multi- disciplinary focus"
+                    ),
+                    t("Lectures from Industry experts"),
                     t("Field/Industry visit"),
                   ]}
                 />
@@ -611,13 +616,17 @@ const LearningAndTeachingMLTU = ({ setCountValue }) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form5Learning7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form5Learning7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form5Learning7Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form5Learning7Doc: updated })
+                        );
                       }}
                     />
 

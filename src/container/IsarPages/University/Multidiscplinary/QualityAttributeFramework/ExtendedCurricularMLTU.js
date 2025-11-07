@@ -231,6 +231,7 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
                   value={form6Field1.value}
                   options={[
                     t("Domain Clubs"),
+                    t("Multi–disciplinary Clubs"),
                     t(
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
@@ -346,7 +347,7 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -414,13 +415,17 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form6Field6Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form6Field6Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form6Field6Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form6Field6Doc: updated })
+                        );
                       }}
                     />
 
@@ -538,13 +543,17 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form6Field9Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form6Field9Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveMLTUniversityStep({ form6Field9Doc: updated }));
+                        dispatch(
+                          saveMLTUniversityStep({ form6Field9Doc: updated })
+                        );
                       }}
                     />
 
@@ -616,6 +625,9 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
+                    t(
+                      "Multidisciplinary focused environmental Sustainability Projects"
+                    ),
                     t("Improved gender ratio"),
                     t("Improved GER"),
                     t("Clean Village"),

@@ -264,6 +264,12 @@ const ClarificationTableHei = () => {
             rows={4}
             value={extensionMessage}
             onChange={(e) => setExtensionMessage(e.target.value)}
+            error={!extensionMessage.trim()}
+            helperText={
+              !extensionMessage.trim()
+                ? t("Extension message is required.")
+                : " "
+            }
           />
         </DialogContent>
         <DialogActions>
@@ -272,6 +278,7 @@ const ClarificationTableHei = () => {
           </Button>
           <Button
             variant="contained"
+            disabled={!extensionMessage.trim()}
             onClick={async () => {
               try {
                 if (!extensionMessage.trim()) {
