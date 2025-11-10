@@ -45,20 +45,18 @@ const UserFilesDialog = ({ open, onClose, userId }) => {
   }, [open,page]);
 
   const handleView = (fileId) => {
-     const url = previewFileById(fileId);
-    window.open(url ,"_blank");
+    const url = previewFileById(fileId);
+    window.open(url, "_blank");
   };
 
   const handleDownload = (fileId) => {
-    const url = downloadPreviewFileById(fileId)
-    window.open(url ,"_blank");
+    const url = downloadPreviewFileById(fileId);
+    window.open(url, "_blank");
   };
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
-      <DialogTitle fontWeight={600}>
-        Files Uploaded by {userId}
-      </DialogTitle>
+      <DialogTitle fontWeight={600}>Files Uploaded by {userId}</DialogTitle>
       <DialogContent dividers>
         {loading ? (
           <Box display="flex" justifyContent="center" py={4}>
@@ -84,18 +82,26 @@ const UserFilesDialog = ({ open, onClose, userId }) => {
                     <TableCell>{file.fileType}</TableCell>
                     <TableCell>{file.mediaPurpose}</TableCell>
                     <TableCell>{file.fileSize}</TableCell>
-                    <TableCell>{new Date(file.createdAt).toLocaleString()}</TableCell>
+                    <TableCell>
+                      {new Date(file.createdAt).toLocaleString()}
+                    </TableCell>
                     <TableCell align="center">
                       <Tooltip title="View PDF">
-                        <IconButton size="small" onClick={() => handleView(file.mediaId)}>
+                        <IconButton
+                          size="small"
+                          onClick={() => handleView(file.mediaVersionId)}
+                        >
                           <VisibilityIcon color="primary" fontSize="small" />
                         </IconButton>
                       </Tooltip>
-                      <Tooltip title="Download">
-                        <IconButton size="small" onClick={() => handleDownload(file.mediaId)}>
+                      {/* <Tooltip title="Download">
+                        <IconButton
+                          size="small"
+                          onClick={() => handleDownload(file.mediaId)}
+                        >
                           <DownloadIcon color="action" fontSize="small" />
                         </IconButton>
-                      </Tooltip>
+                      </Tooltip> */}
                     </TableCell>
                   </TableRow>
                 ))}
