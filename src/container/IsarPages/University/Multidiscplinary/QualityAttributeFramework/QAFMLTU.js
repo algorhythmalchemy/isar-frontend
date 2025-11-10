@@ -747,7 +747,6 @@ const QAFMLTU = () => {
           supportingDocuments: stepValues?.form2Faculty26Doc,
         },
       };
-      console.log("Form 2 ---> ", form2PayLoad);
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (MLTUniversitycurrentStep == 2) {
       // Infrastructure Form
@@ -885,8 +884,6 @@ const QAFMLTU = () => {
           ),
         },
       };
-      console.log("forrrrrm 3", form3PayLoad);
-
       submitInfrastructureForm3(form3PayLoad);
     } else if (MLTUniversitycurrentStep == 3) {
       // Financial Resource & Management Form
@@ -902,12 +899,12 @@ const QAFMLTU = () => {
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
           },
-          capitalIncomeCommunity: {
+          capitalIncomemultiDisciplinary: {
             id: "4.1.2.1",
             data: stepValues?.form4Financial23[0],
             supportingDocuments: stepValues?.form4Financial23Doc,
           },
-          capitalExpenditureCommunity: {
+          capitalExpenditureMultiDisciplinary: {
             id: "4.1.2.2",
             data: stepValues?.form4Financial25[0],
             supportingDocuments: stepValues?.form4Financial25Doc,
@@ -924,7 +921,7 @@ const QAFMLTU = () => {
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
-          revenueCommunity: {
+          revenueIncomeMultiDisciplinary: {
             id: "4.2.2.1",
             data: stepValues?.form4Financial42[0],
             supportingDocuments: stepValues?.form4Financial42Doc,
@@ -940,7 +937,6 @@ const QAFMLTU = () => {
           ),
         },
       };
-      console.log("Form 4 ---> ", form4PayLoad);
       submitFinancialResourcesForm4(form4PayLoad);
     } else if (MLTUniversitycurrentStep == 4) {
       // Learning & Teaching Form

@@ -140,10 +140,10 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
           res?.capitalData?.capitalExpenditure?.data,
         ]);
         setFieldValue("form4Financial23", [
-          res?.capitalData?.capitalExpenditure1?.data,
+          res?.capitalData?.capitalIncomemultiDisciplinary?.data,
         ]);
         setFieldValue("form4Financial25", [
-          res?.capitalData?.capitalExpenditure2?.data,
+          res?.capitalData?.capitalExpenditureMultiDisciplinary?.data,
         ]);
 
         setFieldValue(
@@ -159,7 +159,8 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form4Financial23Doc",
-          res?.capitalData?.capitalIncomeCommunity?.supportingDocuments || [
+          res?.capitalData?.capitalIncomemultiDisciplinary
+            ?.supportingDocuments || [
             {
               purpose: "",
               fileId: "",
@@ -170,7 +171,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form4Financial25Doc",
-          res?.capitalData?.capitalExpenditureCommunity
+          res?.capitalData?.capitalExpenditureMultiDisciplinary
             ?.supportingDocuments || [
             {
               purpose: "",
@@ -201,7 +202,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
           res?.revenueData?.revenueExpenditure?.data,
         ]);
         setFieldValue("form4Financial42", [
-          res?.revenueData?.revenueCommunity?.data,
+          res?.revenueData?.revenueIncomeMultiDisciplinary?.data,
         ]);
         setFieldValue(
           "form4Financial22Doc",
@@ -216,7 +217,8 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form4Financial42Doc",
-          res?.revenueData?.revenueCommunity?.supportingDocuments || [
+          res?.revenueData?.revenueIncomeMultiDisciplinary
+            ?.supportingDocuments || [
             {
               purpose: "",
               fileId: "",
@@ -319,6 +321,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.1.1.1"}
                       nameFile={`form4Financial12Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial12Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial12Doc[${idx}].purpose`}
@@ -326,7 +329,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -425,6 +428,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.1.1.2"}
                       nameFile={`form4Financial14Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial14Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial14Doc[${idx}].purpose`}
@@ -432,7 +436,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -555,6 +559,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         }}
                       >
                         <SupportingDocument
+                          QuestionId={"4.1.2.1"}
                           nameFile={`form4Financial23Doc[${idx}].fileId`}
                           namepreviewUrl={`form4Financial23Doc[${idx}].previewUrl`}
                           namePurpose={`form4Financial23Doc[${idx}].purpose`}
@@ -562,7 +567,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                           acceptedFileTypes=".pdf,.xls,.xlsx"
                           maxFileSizeMB={10}
                           title="Choose a file"
-                          placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                          placeholder="upload supporting document"
                           onChange={(file) => {
                             const updated = form4Financial23Doc.value.map(
                               (d, i) => (i === idx ? { ...d, fileId: file } : d)
@@ -665,6 +670,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         }}
                       >
                         <SupportingDocument
+                          QuestionId={"4.1.2.2"}
                           nameFile={`form4Financial25Doc[${idx}].fileId`}
                           namepreviewUrl={`form4Financial25Doc[${idx}].previewUrl`}
                           namePurpose={`form4Financial25Doc[${idx}].purpose`}
@@ -672,7 +678,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                           acceptedFileTypes=".pdf,.xls,.xlsx"
                           maxFileSizeMB={10}
                           title="Choose a file"
-                          placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                          placeholder="upload supporting document"
                           onChange={(file) => {
                             const updated = form4Financial25Doc.value.map(
                               (d, i) => (i === idx ? { ...d, fileId: file } : d)
@@ -807,6 +813,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.1.1"}
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial21Doc[${idx}].purpose`}
@@ -814,7 +821,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -926,6 +933,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.1.2"}
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial22Doc[${idx}].purpose`}
@@ -933,7 +941,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -1040,6 +1048,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.2.1"}
                       nameFile={`form4Financial42Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial42Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial42Doc[${idx}].purpose`}
@@ -1047,7 +1056,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial42Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
