@@ -214,43 +214,19 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
                     purpose: "",
                     fileId: "",
                     optionId: "",
-                    questionId: "2.2.2.1",
+                    questionId: "2.3.2.1",
                     previewUrl: "",
                   },
                 ]
           );
 
           setFieldValue(
-            "form2FacultyResearchExperience",
-            res?.facultyQualityIndustryExperienceDto
-              ?.totalFacultyIndustryExperience || 0
-          );
-          setFieldValue(
-            "form2FacultyQualityExperienceDoc2",
-
-            res?.facultyQualityIndustryExperienceDto?.supportingDocuments
-              ?.length > 0 &&
-              res?.facultyQualityIndustryExperienceDto?.supportingDocuments !=
-                null
-              ? res?.facultyQualityIndustryExperienceDto?.supportingDocuments
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    optionId: "",
-                    questionId: "2.2.3",
-                    previewUrl: "",
-                  },
-                ]
-          );
-
-          setFieldValue(
-            "form2FacultyResearchExperience",
+            "form2FacultyResearchFocus",
             res?.facultyDevelopmentResearchFocusDto
               ?.teachersInResearchDevelopmentProgramsCount || 0
           );
           setFieldValue(
-            "form2FacultyQualityExperienceDoc2",
+            "form2FacultyResearchFocusDoc",
 
             res?.facultyDevelopmentResearchFocusDto?.supportingDocuments
               ?.length > 0 &&
@@ -262,7 +238,31 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
                     purpose: "",
                     fileId: "",
                     optionId: "",
-                    questionId: "2.3.3",
+                    questionId: "2.3.3.1",
+                    previewUrl: "",
+                  },
+                ]
+          );
+
+          setFieldValue(
+            "form2FacultyResearchExperience",
+            res?.facultyQualityIndustryExperienceDto
+              ?.totalFacultyIndustryExperience || 0
+          );
+
+          setFieldValue(
+            "form2FacultyResearchExperienceDoc",
+            res?.facultyQualityIndustryExperienceDto?.supportingDocuments
+              ?.length > 0 &&
+              res?.facultyQualityIndustryExperienceDto?.supportingDocuments !==
+                null
+              ? res?.facultyQualityIndustryExperienceDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.3.1 ",
                     previewUrl: "",
                   },
                 ]
