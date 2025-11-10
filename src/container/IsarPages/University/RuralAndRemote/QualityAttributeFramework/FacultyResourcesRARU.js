@@ -291,14 +291,15 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.1.1"}
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -402,6 +403,7 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.2.1"}
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty7Doc[${idx}].purpose`}
@@ -409,7 +411,7 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -550,6 +552,7 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.3.1.1"}
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty10Doc[${idx}].purpose`}
@@ -557,7 +560,7 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -661,6 +664,7 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.3.2.1"}
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty13Doc[${idx}].purpose`}
@@ -668,7 +672,7 @@ const FacultyResourcesRARU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d

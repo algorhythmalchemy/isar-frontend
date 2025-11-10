@@ -303,12 +303,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.1.1"}
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
@@ -414,6 +415,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.2.1"}
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty7Doc[${idx}].purpose`}
@@ -514,6 +516,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.3.1"}
                       nameFile={`form2Faculty8Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty8Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty8Doc[${idx}].purpose`}
@@ -662,6 +665,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.3.1"}
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty10Doc[${idx}].purpose`}
@@ -759,6 +763,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.3.2"}
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty13Doc[${idx}].purpose`}

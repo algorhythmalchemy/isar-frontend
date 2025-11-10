@@ -313,9 +313,9 @@ const SustainabilityOutcomesLEU = ({ setCountValue }) => {
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d

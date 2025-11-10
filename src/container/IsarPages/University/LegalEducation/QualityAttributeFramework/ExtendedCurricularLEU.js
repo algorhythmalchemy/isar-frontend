@@ -408,6 +408,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"6.4"}
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field6Doc[${idx}].purpose`}
@@ -546,7 +547,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
@@ -580,7 +581,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                       form6Field9Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form6Field9Doc")}
+                          onClick={() => handleAdd("form6Field9Doc", "6.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -697,7 +698,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       fullWidth
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
                   </Box>
                 )}

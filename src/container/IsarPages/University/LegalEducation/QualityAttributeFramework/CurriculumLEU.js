@@ -304,7 +304,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                   maxFileSizeMB={10}
                   fullWidth
                   title="Choose a file"
-                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  placeholder="upload supporting document"
                 />
               </Box>
             )}
@@ -538,7 +538,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -724,7 +724,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
@@ -872,7 +872,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d

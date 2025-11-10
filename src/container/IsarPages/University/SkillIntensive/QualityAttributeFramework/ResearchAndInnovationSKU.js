@@ -316,9 +316,9 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -465,9 +465,9 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -670,9 +670,9 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namePurpose={`form9External4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -816,9 +816,9 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namePurpose={`form9External5Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -961,9 +961,9 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                         namePurpose={`form9External6Doc[${idx}].purpose`}
                         value={item.fileId}
                         acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={2}
+                        maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
@@ -1153,9 +1153,9 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                       namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d

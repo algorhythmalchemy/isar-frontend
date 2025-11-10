@@ -390,9 +390,9 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -526,7 +526,7 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       fullWidth
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
                   </Box>
                 )}
@@ -705,6 +705,7 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"10.4.2"}
                       nameFile={`form10Field18Doc[${idx}].fileId`}
                       namepreviewUrl={`form10Field18Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field18Doc[${idx}].purpose`}
@@ -712,7 +713,7 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form10Field18Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d

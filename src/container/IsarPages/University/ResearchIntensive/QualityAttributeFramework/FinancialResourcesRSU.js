@@ -305,6 +305,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.1.1"}
                       nameFile={`form4Financial12Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial12Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial12Doc[${idx}].purpose`}
@@ -312,7 +313,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -420,6 +421,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.1.2"}
                       nameFile={`form4Financial14Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial14Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial14Doc[${idx}].purpose`}
@@ -427,7 +429,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -551,6 +553,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.1.1"}
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial21Doc[${idx}].purpose`}
@@ -558,7 +561,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -663,6 +666,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.1.2"}
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial22Doc[${idx}].purpose`}
@@ -670,7 +674,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -775,6 +779,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.2.1"}
                       nameFile={`form4Financial422Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial422Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial422Doc[${idx}].purpose`}
@@ -782,7 +787,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial422Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -823,7 +828,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial422Doc", "4.2.1.2")
+                            handleAdd("form4Financial422Doc", "4.2.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -894,6 +899,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.3.1"}
                       nameFile={`form4Financial423Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial423Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial423Doc[${idx}].purpose`}
@@ -901,7 +907,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial423Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -942,7 +948,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial423Doc", "4.2.1.2")
+                            handleAdd("form4Financial423Doc", "4.2.3.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

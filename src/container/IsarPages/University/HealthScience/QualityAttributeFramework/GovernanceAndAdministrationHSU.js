@@ -55,6 +55,25 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
   // const [form7Field11Doc, errorForm7Field11Doc] = useField("form7Field11Doc");
   const [form7Field12, errorForm7Field12] = useField("form7Field12");
 
+  const handleAdd = (fieldName, Id) => {
+    const currentData = values[fieldName] || [];
+    const updatedData = [
+      ...currentData,
+      { purpose: "", fileId: "", questionId: Id },
+    ];
+    setFieldValue(fieldName, updatedData);
+  };
+
+  const handleRemove = (fieldName, idx) => {
+    const currentData = values[fieldName] || [];
+
+    if (Array.isArray(currentData) && idx >= 0 && idx < currentData.length) {
+      const updated = [...currentData];
+      updated.splice(idx, 1); // remove item at index
+      setFieldValue(fieldName, updated);
+    }
+  };
+
   useEffect(() => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
@@ -397,6 +416,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId="7.4.1"
                       nameFile={`form7Field41Doc[${idx}].fileId`}
                       namepreviewUrl={`form7Field41Doc[${idx}].previewUrl`}
                       namePurpose={`form7Field41Doc[${idx}].purpose`}
