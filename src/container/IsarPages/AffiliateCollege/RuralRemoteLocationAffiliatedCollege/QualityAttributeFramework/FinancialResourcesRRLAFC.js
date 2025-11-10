@@ -88,9 +88,10 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial32Doc",
-            res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
-              res?.revenueData?.revenueIncome?.supportingDocuments == null
-              ? [
+            res?.revenueData?.revenueIncome?.supportingDocuments.length > 0 &&
+              res?.revenueData?.revenueIncome?.supportingDocuments !== null
+              ? res?.revenueData?.revenueIncome?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
@@ -98,7 +99,6 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
           setFieldValue("form4Financial5", [
@@ -111,10 +111,11 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial6Doc",
-            res?.revenueData?.revenueExpenditure?.supportingDocuments.length ==
-              0 ||
-              res?.revenueData?.revenueExpenditure?.supportingDocuments == null
-              ? [
+            res?.revenueData?.revenueExpenditure?.supportingDocuments?.length >
+              0 &&
+              res?.revenueData?.revenueExpenditure?.supportingDocuments !== null
+              ? res?.revenueData?.revenueExpenditure?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
@@ -122,7 +123,6 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
 
           setFieldValue("form4Financial7", [
@@ -135,17 +135,17 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial7Doc",
-            res?.revenueData?.fundGeneration?.supportingDocuments.length == 0 ||
-              res?.revenueData?.fundGeneration?.supportingDocuments == null
-              ? [
+            res?.revenueData?.fundGeneration?.supportingDocuments.length > 0 &&
+              res?.revenueData?.fundGeneration?.supportingDocuments !== null
+              ? res?.revenueData?.fundGeneration?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
-                    questionId: "4.1.2",
+                    questionId: "4.1.2.1",
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
         } else {
           console.error("No data found");
@@ -351,6 +351,7 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId="4.1.2.1"
                       nameFile={`form4Financial6Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial6Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial6Doc[${idx}].purpose`}
@@ -389,7 +390,7 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial6Doc", "4.1.2")
+                            handleAdd("form4Financial6Doc", "4.1.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -508,7 +509,7 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial7Doc", "4.1.2")
+                            handleAdd("form4Financial7Doc", "4.1.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
