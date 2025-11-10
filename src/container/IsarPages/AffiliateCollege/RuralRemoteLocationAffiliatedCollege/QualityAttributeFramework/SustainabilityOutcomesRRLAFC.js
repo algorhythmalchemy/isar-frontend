@@ -21,7 +21,6 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -29,6 +28,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import YesNoField from "@/components/InputFields/YesNoField";
+import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 function SustainabilityOutcomesRRLAFC({ setCountValue }) {
   const { t } = useTranslation();
@@ -175,9 +175,24 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
               : ""
           );
           setFieldValue(
-            "form10Field17",
+            "form10Field17Doc",
             res?.greenAudits?.newsletterPublication?.supportingDocuments
+              .length > 0 &&
+              res?.greenAudits?.newsletterPublication?.supportingDocuments !==
+                null
+              ? res?.greenAudits?.newsletterPublication?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "10.4.2",
+                    previewUrl: "",
+                  },
+                ]
           );
+
+          newsletterPublication;
         } else {
           console.error("No data found");
         }
@@ -650,17 +665,42 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
                   </Box>
-                  <SupportingDocument
-                    QuestionId={"10.4.2"}
-                    namePurpose={`${form10Field17Doc.name}.purpose`}
-                    nameFile={`${form10Field17Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field17Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                  />
+
+                  {form10Field17Doc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        QuestionId="10.1.2.2"
+                        nameFile={`form10Field17Doc[${idx}].fileId`}
+                        namepreviewUrl={`form10Field17Doc[${idx}].previewUrl`}
+                        namePurpose={`form10Field17Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".xlsx,.xls"
+                        maxFileSizeMB={2}
+                        title="Choose a file"
+                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        onChange={(file) => {
+                          const updated = form10Field17Doc.value.map((d, i) =>
+                            i === idx ? { ...d, fileId: file } : d
+                          );
+                          dispatch(saveStep({ form10Field17Doc: updated }));
+                        }}
+                        onDescriptionChange={(desc) => {
+                          const updated = form10Field17Doc.value.map((d, i) =>
+                            i === idx ? { ...d, purpose: desc } : d
+                          );
+                          dispatch(saveStep({ form10Field17Doc: updated }));
+                        }}
+                      />
+                    </Box>
+                  ))}
                 </Box>
               )}
             </Grid>

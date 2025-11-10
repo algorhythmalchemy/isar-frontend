@@ -140,7 +140,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
               ?.numberOfStudents,
           ]);
           setFieldValue(
-            "form5AdvancedStrategiesDoc",
+            "form5InternshipSupportingDocument",
             res?.holisticAndExperientialLearning?.internshipData
               ?.supportingDocuments !== null &&
               res?.holisticAndExperientialLearning?.internshipData

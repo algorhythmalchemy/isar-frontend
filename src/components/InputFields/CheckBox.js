@@ -22,16 +22,6 @@ import {
 } from "@/container/IsarPages/ISARAPIServices";
 import { useTranslation } from "react-i18next";
 
-/**
- * Stores values[name] as an array of objects:
- *   { optionId: number, documents: { purpose: string, fileId: string | null, previewUrl?: string, uploaded: boolean, questionId: number, optionId: number } }
- *
- * Props:
- * - QuestionId: number
- * - name: string (path to array in Formik values)
- * - options: string[]
- * - otherDetailsName: string  // Formik field to store "Other" text
- */
 function MultiSelectCheckboxField({
   QuestionId,
   name,
@@ -42,7 +32,7 @@ function MultiSelectCheckboxField({
 }) {
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
-  // const raw = getIn(values, name) || [];
+
   const raw = Array.isArray(getIn(values, name)) ? getIn(values, name) : [];
   const selected = raw
     .filter((item) => item != null && item.optionId != null)
@@ -105,7 +95,6 @@ function MultiSelectCheckboxField({
         ];
       }
     }
-    console.log(updated);
     setFieldValue(name, updated);
   };
 
@@ -113,14 +102,12 @@ function MultiSelectCheckboxField({
     const file = e.target.files?.[0] || null;
     if (!file) return;
 
-    // Validate size
     const MAX_SIZE = 5 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
-      setMessages((m) => ({ ...m, [idx]: "Please upload a file below 5 MB." }));
+      setMessages((m) => ({ ...m, [idx]: "Please upload a file below 5 MB." }));
       return;
     }
 
-    // Determine type
     const type =
       file.type === "application/pdf"
         ? "pdf"
@@ -144,7 +131,7 @@ function MultiSelectCheckboxField({
       ...m,
       [idx]: "Click upload icon to finalize upload.",
     }));
-    // Update Formik entry temporarily
+
     setFieldValue(
       name,
       selected.map((item) =>
@@ -177,7 +164,6 @@ function MultiSelectCheckboxField({
       const { mediaId, previewUrl } = res.data;
       setMessages((m) => ({ ...m, [idx]: "File uploaded successfully." }));
       setDisabledUpload((d) => ({ ...d, [idx]: true }));
-      // Update Formik with returned IDs
       setFieldValue(
         name,
         selected.map((item) =>
@@ -239,7 +225,7 @@ function MultiSelectCheckboxField({
       ...m,
       [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
     }));
-    // Clear in Formik
+
     setFieldValue(
       name,
       selected.map((item) =>
@@ -285,38 +271,15 @@ function MultiSelectCheckboxField({
 
         return (
           <Box key={idx} sx={{ mb: 2 }}>
-            {/* <FormControlLabel
-              control={
-                <Checkbox
-                  checked={isSelected}
-                  onChange={() => handleToggle(purpose, idx)}
-                  disabled={
-                    disabled ||
-                    ([...options, "None of the above"].length - 1 !== idx &&
-                      getIn(values, name)?.some(
-                        (item) =>
-                          item.documents?.purpose === "None of the above"
-                      ))
-                      ? true
-                      : false
-                  }
-                />
-              }
-              label={purpose}
-            /> */}
-
+            {/* ✅ Improved responsive checkbox logic */}
             <FormControlLabel
               labelPlacement="end"
               control={
-                <Box
-                  sx={{
-                    marginLeft: 5,
-                  }}
-                >
+                <Box display="flex" alignItems="center">
                   <span
                     style={{
                       marginRight: 8,
-                      fontWeight: "900px",
+                      fontWeight: 600,
                       color: "#000",
                     }}
                   >
@@ -324,8 +287,27 @@ function MultiSelectCheckboxField({
                   </span>
                   <Checkbox
                     checked={isSelected}
-                    onChange={() => handleToggle(purpose, idx)}
-                    disabled={disabled}
+                    onChange={() => {
+                      if (purpose === "None of the above") {
+                        handleToggle(purpose, idx);
+                      } else {
+                        // Remove "None of the above" if selected
+                        const withoutNone = selected.filter(
+                          (item) =>
+                            item.documents?.purpose !== "None of the above"
+                        );
+                        setFieldValue(name, withoutNone);
+                        handleToggle(purpose, idx);
+                      }
+                    }}
+                    disabled={
+                      disabled ||
+                      (purpose !== "None of the above" &&
+                        selected.some(
+                          (item) =>
+                            item.documents?.purpose === "None of the above"
+                        ))
+                    }
                   />
                 </Box>
               }
@@ -333,12 +315,7 @@ function MultiSelectCheckboxField({
             />
 
             {isSelected && purpose !== "None of the above" && (
-              <Box
-                width="100%"
-                sx={{
-                  marginLeft: 5,
-                }}
-              >
+              <Box width="100%">
                 {previewUrl ? (
                   <Box display="flex" gap={2}>
                     <Button
