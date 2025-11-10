@@ -33,6 +33,10 @@ function MultiSelectCheckboxField({
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
 
+  // Treat both "None of the above" and "No LMS Facility" as exclusive options
+  const isExclusiveOption = (p) =>
+    p === "None of the above" || p === "No LMS Facility";
+
   const raw = Array.isArray(getIn(values, name)) ? getIn(values, name) : [];
   const selected = raw
     .filter((item) => item != null && item.optionId != null)
@@ -53,7 +57,8 @@ function MultiSelectCheckboxField({
   const handleToggle = (purpose, idx) => {
     let updated;
     const exists = selected?.some((item) => item.optionId == idx);
-    if (purpose === "None of the above") {
+
+    if (isExclusiveOption(purpose)) {
       if (exists) {
         updated = selected?.filter((item) => item.optionId != idx);
       } else {
@@ -288,24 +293,22 @@ function MultiSelectCheckboxField({
                   <Checkbox
                     checked={isSelected}
                     onChange={() => {
-                      if (purpose === "None of the above") {
+                      if (isExclusiveOption(purpose)) {
                         handleToggle(purpose, idx);
                       } else {
-                        // Remove "None of the above" if selected
-                        const withoutNone = selected.filter(
-                          (item) =>
-                            item.documents?.purpose !== "None of the above"
+                        // Remove exclusive options if selected
+                        const withoutExclusive = selected.filter(
+                          (item) => !isExclusiveOption(item.documents?.purpose)
                         );
-                        setFieldValue(name, withoutNone);
+                        setFieldValue(name, withoutExclusive);
                         handleToggle(purpose, idx);
                       }
                     }}
                     disabled={
                       disabled ||
-                      (purpose !== "None of the above" &&
-                        selected.some(
-                          (item) =>
-                            item.documents?.purpose === "None of the above"
+                      (!isExclusiveOption(purpose) &&
+                        selected.some((item) =>
+                          isExclusiveOption(item.documents?.purpose)
                         ))
                     }
                   />
@@ -314,7 +317,7 @@ function MultiSelectCheckboxField({
               label={purpose}
             />
 
-            {isSelected && purpose !== "None of the above" && (
+            {isSelected && !isExclusiveOption(purpose) && (
               <Box width="100%">
                 {previewUrl ? (
                   <Box display="flex" gap={2}>

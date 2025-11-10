@@ -25,14 +25,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -50,14 +54,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -171,14 +179,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -332,14 +344,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -356,14 +372,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -380,14 +400,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -430,14 +454,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -454,14 +482,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -478,14 +510,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -502,14 +538,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -526,14 +566,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -578,14 +622,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -602,14 +650,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -626,14 +678,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -650,14 +706,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -674,14 +734,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -698,14 +762,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -722,14 +790,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -980,14 +1052,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -1004,14 +1080,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
@@ -1028,14 +1108,18 @@ export const stepSchemas = [
             fileId: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("please Upload Document"),
                 otherwise: (schema) => schema.nullable(),
               }),
             previewUrl: Yup.string()
               .nullable()
               .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
                 then: (schema) => schema.required("Preview URL is required"),
                 otherwise: (schema) => schema.nullable(),
               }),
