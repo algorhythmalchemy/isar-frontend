@@ -353,7 +353,15 @@ export const intialValuesRRL = {
   form10Field16: "",
 
   form10Field17: "",
-  form10Field17Doc: [],
+  form10Field17Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "10.4.2",
+      previewUrl: "",
+    },
+  ],
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",
