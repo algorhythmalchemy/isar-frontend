@@ -170,7 +170,7 @@ const LearningAndTeachingTEIU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form5GrievanceRedressalOtherDetails",
-          res?.academicGrievanceRedressal?.otherComponentDetails
+          res?.academicGrievanceRedressal?.grievanceOtherComponentDetails
         );
         setFieldValue(
           "form5AcademicGrievanceRedressal",

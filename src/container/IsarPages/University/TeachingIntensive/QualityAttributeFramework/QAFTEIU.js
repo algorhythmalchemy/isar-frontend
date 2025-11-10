@@ -948,7 +948,7 @@ const QAFTEIU = () => {
             stepValues?.form5AcademicGrievanceRedressal?.map(
               (item) => item?.optionId
             ),
-          otherComponentDetails:
+          grievanceOtherComponentDetails:
             stepValues?.form5GrievanceRedressalOtherDetails,
           supportingDocuments: stepValues?.form5AcademicGrievanceRedressal?.map(
             (item) => item?.documents
