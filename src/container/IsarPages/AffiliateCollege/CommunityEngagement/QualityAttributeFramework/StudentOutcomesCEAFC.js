@@ -446,7 +446,7 @@ function StudentOutcomesCEAFC({ setCountValue }) {
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of final year students who passed the university examination ",
+                  "8.2.1.1 Number of students admitted in the first year of various programmes",
                 ]}
               />
             </Box>
@@ -454,14 +454,14 @@ function StudentOutcomesCEAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of final year students who appeared for the university examination year-wise during the last three years"
+                  "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
                 )}
               </Typography>
               <FinancialYearField
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of final year students who appeared for the university examination ",
+                  "Number of sanctioned seats in the first year of various programmes",
                 ]}
               />
             </Box>

@@ -56,6 +56,8 @@ const RadioWithSupportDoc = ({
     ]);
   };
 
+  const showSupportingDoc =
+    selected && labels[Number(selected)] !== "None of the above";
   return (
     <>
       <FormControl component="fieldset">
@@ -71,7 +73,7 @@ const RadioWithSupportDoc = ({
         </RadioGroup>
       </FormControl>
 
-      {selected && (
+      {showSupportingDoc && (
         <Box sx={{ mt: 2 }}>
           <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
             <Typography variant="body2">{t("Supporting Document")}</Typography>

@@ -36,7 +36,8 @@ const ITEMS = [
   { id: "e", label: "Research Collaboration" },
   { id: "f", label: "Industry/Community collaboration" },
   { id: "i", label: "Community & Services collaboration programs with NGO " },
-  { id: "j", label: "Collaborative programs for community service " },
+  { id: "j", label: "Collaborative programs for community service" },
+  { id: "k", label: "None of the above" },
 ];
 
 export default function CollaborationFieldTableV2({

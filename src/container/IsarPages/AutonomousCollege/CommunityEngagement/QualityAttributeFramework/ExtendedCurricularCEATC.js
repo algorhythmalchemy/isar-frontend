@@ -256,7 +256,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field1"
@@ -275,6 +275,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
                     t(
                       "Activities conducted by the clubs Interfacing with agencies such as Gramodyog Vikas Yojana  (KVIC), The Central Cottage Industries Corporation Limited etc."
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -299,7 +300,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field2"
@@ -315,6 +316,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -344,7 +346,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -356,6 +358,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -691,6 +694,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
                     t("Cultural and Linguistic Documentation"),
                     t("Research-backed recommendations for local authorities "),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -708,6 +712,7 @@ const ExtendedCurricularCEATC = ({ setCountValue }) => {
                     t("Promoting village sports"),
                     t("Educating rural students"),
                     t("Mental health surveys"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.2"
                 />

@@ -237,7 +237,7 @@ const StudentOutcomesCEATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>

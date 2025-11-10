@@ -493,7 +493,7 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is through"
+                    "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
                   )}
                 </Typography>
                 <FormControl
@@ -514,6 +514,7 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                       t(
                         "Certificate courses related to preserving local knowledge/skills"
                       ),
+                      t("None of the above"),
                     ]}
                   />
                   {errorForm1CurriculumIndian.touched &&
@@ -568,6 +569,7 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                   t("Teachers"),
                   t("Employers / Industry"),
                   t("Alumni"),
+                  t("None of the above"),
                 ]}
               />
               {errorForm1CurriculumFeedback.touched &&

@@ -265,7 +265,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                    "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
                   )}
                 </Typography>
                 <FormControl
@@ -288,7 +288,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                    "10.1.1.1 Number of Students who participated in activities conducted by NSS/NCC and/or others for community engagement year wise during last three years"
                   )}
                 </Typography>
               </Grid>
@@ -330,12 +330,12 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
+                    "10.1.2 Percentage of community activities conducted by NSS/NCC and /or other in collaboration with industry/NGOs/ professional bodies during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                    "10.1.2.1 Total number of community engagement activities conducted by NSS/NCC and /or other year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -357,7 +357,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
+                    "10.1.2.2 Number of activities conducted by NSS/NCC and /or other in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -387,6 +387,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     t("increased green cover"),
                     t("improved waste management"),
                     t("reduction in carbon footprint/energy usage"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -406,7 +407,8 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     t("organic farming"),
                     t("solar technician roles"),
                     t("agriculture entrepreneur"),
-                    t("Any other specify"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -424,7 +426,8 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   options={[
                     t("reduced energy bills"),
                     t("increased income from eco-friendly enterprises"),
-                    t("Any other specify"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -537,7 +540,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution effectively implements measures to conserve resources and manage waste through"
+                    "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -554,6 +557,8 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     t("e-Waste Management"),
                     // t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -596,7 +601,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -611,6 +616,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -647,6 +653,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     // t("Green Audit"),
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
+                    t("None of the above"),
                     // t("Use of electric vehicles"),
                   ]}
                 />

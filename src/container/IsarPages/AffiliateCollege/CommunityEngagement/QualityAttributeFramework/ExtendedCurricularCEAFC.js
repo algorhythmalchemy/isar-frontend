@@ -242,7 +242,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -262,6 +262,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
                     t(
                       " Activities conducted by the clubs Interfacing Gramodyog Vikas Yojana  (KVIC) and Interfacing The Central Cottage Industries Corporation Limited "
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -285,7 +286,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -302,6 +303,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -330,7 +332,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well- being for students/faculty/staff"
+                    "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
                   )}
                 </Typography>
 
@@ -343,6 +345,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -522,7 +525,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
                   )}
                 </Typography>
 
@@ -546,7 +549,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.2 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableFieldAffiliated
@@ -666,7 +669,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.6.1 Community focused  social awareness activities conducted by the institution on communities can be illustrated through   "
+                    "6.6.1 Community focused  social awareness activities conducted by the institution on communities can be illustrated through"
                   )}
                 </Typography>
 
@@ -693,6 +696,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
                     t("Cultural and Linguistic Documentation"),
                     t(" Research-backed recommendations for local authorities"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -710,6 +714,7 @@ const ExtendedCurricularCEAFC = ({ setCountValue }) => {
                     t("Promoting village sports"),
                     t("Educating rural students"),
                     t("Mental health surveys"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

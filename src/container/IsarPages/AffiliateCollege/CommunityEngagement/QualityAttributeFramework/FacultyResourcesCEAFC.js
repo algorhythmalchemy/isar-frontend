@@ -233,9 +233,12 @@ const FacultyResourcesCEAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
+            <Typography variant="h6" gutterBottom>
+              Catering to Student Diversity{" "}
+            </Typography>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {t("2.1 Faculty-Student Ratio (Auto Calculated)")}
               </Typography>
             </Box>
 
