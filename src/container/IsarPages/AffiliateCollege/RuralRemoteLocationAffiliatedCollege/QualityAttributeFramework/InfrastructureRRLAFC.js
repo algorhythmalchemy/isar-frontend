@@ -346,7 +346,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, ebooks and digital resources/offline digital books during last three years (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, ebooks and digital resources/offline digital books during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -355,7 +355,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
             />
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1{" "}
+              3.2.1.1{" "}
               {t(
                 "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books year-wise during last three years (INR in Lakhs)"
               )}
@@ -371,7 +371,7 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
 
             <Typography>
               {t(
-                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -512,6 +512,8 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),
+
+                t("None of the above"),
               ]}
             />
           </CardContent>

@@ -259,6 +259,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -299,6 +300,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of local Cultural/Professional organisations in such activities of the clubs "
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -340,6 +342,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -515,7 +518,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
                   )}
                 </Typography>
 
@@ -539,7 +542,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableFieldAffiliated
@@ -678,6 +681,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                     t("Electoral literacy"),
                     t("Vocational training"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -694,6 +698,7 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

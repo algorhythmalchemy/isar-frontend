@@ -326,7 +326,7 @@ const ExtendedProfileRRLAFC = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "2. Number of full-time teachers on rolls year-wise during the last three years"
+                "2. Number of full-time teachers on roll year-wise during the last three years"
               )}
               <HelpTooltip
                 title={
@@ -393,7 +393,7 @@ const ExtendedProfileRRLAFC = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {t(
-                "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
+                "3. Number of full-time teachers on roll (without repeat count) during the last three years"
               )}
               <HelpTooltip
                 title={

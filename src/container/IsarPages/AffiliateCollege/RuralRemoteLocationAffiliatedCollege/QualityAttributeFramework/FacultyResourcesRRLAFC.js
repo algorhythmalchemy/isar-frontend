@@ -304,12 +304,7 @@ const FacultyResourcesRRLAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities "
-                  )}
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
 

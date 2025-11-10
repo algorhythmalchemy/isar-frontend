@@ -472,6 +472,7 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                       t("solar technician roles"),
                       t("agriculture entrepreneur"),
                       t("Any other specify"),
+                      t("None of the above"),
                     ]}
                   />
                 </Grid>
@@ -539,6 +540,7 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                     t("e-Waste Management"),
                     // t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -596,6 +598,7 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

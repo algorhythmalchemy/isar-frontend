@@ -174,6 +174,7 @@ function GovernanceAndAdministrationRRLAFC({ setCountValue }) {
                     // t(
                     //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     // ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -214,6 +215,7 @@ function GovernanceAndAdministrationRRLAFC({ setCountValue }) {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -261,6 +263,7 @@ function GovernanceAndAdministrationRRLAFC({ setCountValue }) {
                     //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     // ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -317,6 +320,7 @@ function GovernanceAndAdministrationRRLAFC({ setCountValue }) {
                     // ),
 
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -376,6 +380,7 @@ function GovernanceAndAdministrationRRLAFC({ setCountValue }) {
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

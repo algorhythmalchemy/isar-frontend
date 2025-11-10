@@ -222,6 +222,7 @@ const LearningAndTeachingRRLAFC = ({ setCountValue }) => {
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
                     // t("Blended learning support"),
+                    t("No LMS Facility"),
                   ]}
                 />
               </Grid>

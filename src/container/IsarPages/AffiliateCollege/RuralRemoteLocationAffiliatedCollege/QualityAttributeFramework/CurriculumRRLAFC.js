@@ -317,6 +317,7 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                     options={[
                       t("Guest lectures on IKS"),
                       t("Seminars/ Workshops on IKS"),
+                      t("None of the above"),
                     ]}
                   />
                   {errorForm1CurriculumIndian.touched &&
@@ -371,6 +372,7 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                   t("Teachers"),
                   t("Employers / Local Industry"),
                   t("Alumni"),
+                  t("None of the above"),
                 ]}
               />
               {errorForm1CurriculumFeedback.touched &&
