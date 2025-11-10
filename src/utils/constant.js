@@ -66,3 +66,5 @@ export const API_VARIANT_TYPE = {
   MLT_AUTO_COLLEGE: "multidisciplinary-education-autonomouscollege",
   RS_AUTO_COLLEGE: "research-intensive-autonomouscollege",
 };
+
+export const LOCAL_YEAR_DATA = ["Year-1", "Year-2", "Year-3"];

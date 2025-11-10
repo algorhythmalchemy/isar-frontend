@@ -38,15 +38,18 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 
-import { API_VARIANT_TYPE } from "@/utils/constant";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const ExtendedProfileTEIU = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
 
   const formik = useFormik({
     initialValues: initalValuesEPTEIU,
@@ -295,7 +298,7 @@ const ExtendedProfileTEIU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {yearsData?.map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
@@ -367,7 +370,7 @@ const ExtendedProfileTEIU = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
-              {["Year-1", "Year-2", "Year-3"].map((label) => (
+              {yearsData?.map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
                   <Typography variant="subtitle2">{t(label)}</Typography>
                 </Grid>
