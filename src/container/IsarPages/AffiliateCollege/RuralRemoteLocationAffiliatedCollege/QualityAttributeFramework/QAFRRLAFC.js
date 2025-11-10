@@ -1026,7 +1026,7 @@ const QAFRRLAFC = () => {
           ),
 
           newsletterPublication: {
-            id: "string",
+            id: "10.4.2",
             isPublished: Boolean(stepValues?.form10Field17),
             supportingDocuments: stepValues?.form10Field17Doc,
           },
