@@ -1077,7 +1077,7 @@ const FacultyResourcesMLTU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form2Faculty26Doc", "2.3.2.1")
+                            handleAdd("form2Faculty26Doc", "2.3.3.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

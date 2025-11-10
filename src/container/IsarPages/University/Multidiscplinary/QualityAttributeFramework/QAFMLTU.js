@@ -639,7 +639,7 @@ const QAFMLTU = () => {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
-          communityEngagementProgramsCount: stepValues?.form1Curriculum46, // doubt
+          hasCapstoneProjects: stepValues?.form1Curriculum46, // doubt
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -685,7 +685,6 @@ const QAFMLTU = () => {
           },
         },
       };
-      // console.log("Form 1 ---> ", form1PayLoad);
       submitCurriculumForm1(form1PayLoad);
     } else if (MLTUniversitycurrentStep == 1) {
       // Faculty Resources Form
@@ -847,7 +846,7 @@ const QAFMLTU = () => {
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           upgradedLibraryForMultidisciplinaryLearning:
-            stepValues?.form3Infrastructure23 === "true", 
+            stepValues?.form3Infrastructure23 === "true",
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
@@ -903,12 +902,12 @@ const QAFMLTU = () => {
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
           },
-          capitalExpenditure1: {
+          capitalIncomeCommunity: {
             id: "4.1.2.1",
             data: stepValues?.form4Financial23[0],
             supportingDocuments: stepValues?.form4Financial23Doc,
           },
-          capitalExpenditure2: {
+          capitalExpenditureCommunity: {
             id: "4.1.2.2",
             data: stepValues?.form4Financial25[0],
             supportingDocuments: stepValues?.form4Financial25Doc,
@@ -926,7 +925,7 @@ const QAFMLTU = () => {
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
           revenueCommunity: {
-            id: "4.2.3",
+            id: "4.2.2.1",
             data: stepValues?.form4Financial42[0],
             supportingDocuments: stepValues?.form4Financial42Doc,
           },

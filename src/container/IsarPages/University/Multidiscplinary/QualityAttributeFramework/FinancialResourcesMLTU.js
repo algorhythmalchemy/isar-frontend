@@ -159,7 +159,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form4Financial23Doc",
-          res?.capitalData?.capitalExpenditure1?.supportingDocuments || [
+          res?.capitalData?.capitalIncomeCommunity?.supportingDocuments || [
             {
               purpose: "",
               fileId: "",
@@ -170,22 +170,12 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form4Financial25Doc",
-          res?.capitalData?.capitalExpenditure2?.supportingDocuments || [
+          res?.capitalData?.capitalExpenditureCommunity
+            ?.supportingDocuments || [
             {
               purpose: "",
               fileId: "",
               questionId: "4.1.2.2",
-              previewUrl: "",
-            },
-          ]
-        );
-        setFieldValue(
-          "form4Financial2Doc",
-          res?.capitalData?.capitalExpenditure3?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "4.2.1",
               previewUrl: "",
             },
           ]
@@ -214,12 +204,12 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
           res?.revenueData?.revenueCommunity?.data,
         ]);
         setFieldValue(
-          "form4Financial24Doc",
+          "form4Financial22Doc",
           res?.revenueData?.revenueExpenditure?.supportingDocuments || [
             {
               purpose: "",
               fileId: "",
-              questionId: "4.2.2",
+              questionId: "4.2.1.2",
               previewUrl: "",
             },
           ]
@@ -230,12 +220,11 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
             {
               purpose: "",
               fileId: "",
-              questionId: "4.2.3",
+              questionId: "4.2.2.1",
               previewUrl: "",
             },
           ]
         );
-
 
         setFieldValue(
           "form4Financial3",
@@ -376,7 +365,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial12Doc", "4.1.1")
+                            handleAdd("form4Financial12Doc", "4.1.1.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -482,7 +471,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial14Doc", "4.1.2")
+                            handleAdd("form4Financial14Doc", "4.1.1.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -615,7 +604,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                             <IconButton
                               size="small"
                               onClick={() =>
-                                handleAdd("form4Financial23Doc", "4.1.1")
+                                handleAdd("form4Financial23Doc", "4.1.2.1")
                               }
                               sx={{ color: "#162F6A", ml: 1 }}
                               aria-label="Add another document"
@@ -725,7 +714,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                             <IconButton
                               size="small"
                               onClick={() =>
-                                handleAdd("form4Financial25Doc", "4.1.2")
+                                handleAdd("form4Financial25Doc", "4.1.2.2")
                               }
                               sx={{ color: "#162F6A", ml: 1 }}
                               aria-label="Add another document"
@@ -752,7 +741,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.2.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
             </Box>
 
@@ -761,7 +750,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                    "4.2.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -818,40 +807,40 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      nameFile={`form4Financial2Doc[${idx}].fileId`}
-                      namepreviewUrl={`form4Financial2Doc[${idx}].previewUrl`}
-                      namePurpose={`form4Financial2Doc[${idx}].purpose`}
+                      nameFile={`form4Financial21Doc[${idx}].fileId`}
+                      namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
+                      namePurpose={`form4Financial21Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
                       onChange={(file) => {
-                        const updated = form4Financial2Doc.value.map((d, i) =>
+                        const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
                         dispatch(
                           saveMLTUniversityStep({
-                            form4Financial2Doc: updated,
+                            form4Financial21Doc: updated,
                           })
                         );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form4Financial2Doc.value.map((d, i) =>
+                        const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
                         dispatch(
                           saveMLTUniversityStep({
-                            form4Financial2Doc: updated,
+                            form4Financial21Doc: updated,
                           })
                         );
                       }}
                     />
 
-                    {form4Financial2Doc.value?.length > 1 && (
+                    {form4Financial21Doc.value?.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form4Financial2Doc", idx)}
+                        onClick={() => handleRemove("form4Financial21Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
@@ -859,12 +848,12 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                       </IconButton>
                     )}
 
-                    {idx === form4Financial2Doc.value?.length - 1 &&
-                      form4Financial2Doc.value.length < 5 && (
+                    {idx === form4Financial21Doc.value?.length - 1 &&
+                      form4Financial21Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial2Doc", "4.2.1")
+                            handleAdd("form4Financial21Doc", "4.2.1.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -876,11 +865,11 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                 ))}
               </Grid>
 
-              {/* 4.2.2 Revenue Income */}
+              {/* 4.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                    "4.2.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -983,7 +972,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial22Doc", "4.2.2")
+                            handleAdd("form4Financial22Doc", "4.2.1.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -995,19 +984,19 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                 ))}
               </Grid>
 
-              {/* 4.2.3 Revenue Income */}
+              {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     {t(
-                      "4.2.3 Percentage of revenue income through multi-disciplinary programs and researches"
+                      "4.2.2 Percentage of revenue income through multi-disciplinary programs and researches"
                     )}
                   </Typography>
                 </Box>
 
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.3.1 Total revenue income through through multi-disciplinary programs and researches"
+                    "4.2.2.1 Total revenue income through through multi-disciplinary programs and researches"
                   )}
                 </Typography>
               </Grid>
@@ -1097,7 +1086,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial42Doc", "4.2.2")
+                            handleAdd("form4Financial42Doc", "4.2.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

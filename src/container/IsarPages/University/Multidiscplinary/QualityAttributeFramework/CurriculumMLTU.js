@@ -187,7 +187,7 @@ const CurriculumMLTU = ({ setCountValue }) => {
 
         setFieldValue(
           "form1Curriculum46",
-          res.practicalAndIndustryFocus?.communityEngagementProgramsCount
+          res.practicalAndIndustryFocus?.hasCapstoneProjects
         );
         setFieldValue(
           "form1Curriculum4Doc",
@@ -634,22 +634,33 @@ const CurriculumMLTU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+              <Grid item xs={12}>
+                <Typography sx={{ mt: 2, mb: 1 }}>
                   {t(
                     "1.4.3 Projects focusing Real life problems/Capstone projects."
                   )}
                 </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm1Curriculum46.touched &&
+                      errorForm1Curriculum46.error
+                  )}
+                >
+                  <YesNoField
                     name={form1Curriculum46.name}
                     value={form1Curriculum46.value}
-                    label={"Please Enter Number"}
                   />
+                  {errorForm1Curriculum46.touched &&
+                    errorForm1Curriculum46.error && (
+                      <FormHelperText>
+                        {errorForm1Curriculum46.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
@@ -738,7 +749,7 @@ const CurriculumMLTU = ({ setCountValue }) => {
                       )}
                   </Box>
                 ))}
-              </Grid>
+              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
