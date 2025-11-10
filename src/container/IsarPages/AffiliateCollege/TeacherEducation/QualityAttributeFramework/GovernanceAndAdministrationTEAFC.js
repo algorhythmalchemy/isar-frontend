@@ -33,7 +33,6 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
   const [form7Field4, errorForm7Field4] = useField("form7Field4");
   const [form7Field5, errorForm7Field5] = useField("form7Field5");
   const [form7Field6, errorForm7Field6] = useField("form7Field6");
-  const [form7Field7, errorForm7Field7] = useField("form7Field7");
   const [form7Field8, errorForm7Field8] = useField("form7Field8");
 
   useEffect(() => {
@@ -112,14 +111,6 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
           setFieldValue(
             "form7Field6OtherDetails",
             res?.grievanceHandling?.otherCellDetails
-          );
-
-          setFieldValue(
-            "form7Field7",
-            res?.egovernance?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
           );
 
           setFieldValue(

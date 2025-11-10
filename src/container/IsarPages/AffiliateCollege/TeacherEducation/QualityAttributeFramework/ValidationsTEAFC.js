@@ -804,30 +804,6 @@ export const stepSchemas = [
           }),
         })
       ),
-    form7Field7: Yup.array()
-      .min(1, "Please select at least one option.")
-      .of(
-        Yup.object().shape({
-          optionId: Yup.number().required(),
-          documents: Yup.object().shape({
-            purpose: Yup.string().required(),
-            fileId: Yup.string()
-              .nullable()
-              .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
-                then: (schema) => schema.required("please Upload Document"),
-                otherwise: (schema) => schema.nullable(),
-              }),
-            previewUrl: Yup.string()
-              .nullable()
-              .when("purpose", {
-                is: (purpose) => purpose !== "None of the above",
-                then: (schema) => schema.required("Preview URL is required"),
-                otherwise: (schema) => schema.nullable(),
-              }),
-          }),
-        })
-      ),
   }),
   // Form 8 Validations
   Yup.object().shape({

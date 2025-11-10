@@ -286,13 +286,13 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
               digital resources year-wise during last three years (INR in Lakhs)
             </Typography>
 
-            <FormControl>
+            {/* <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl>
+            </FormControl> */}
 
             <Typography>
               3.2.2 Total expenditure excluding salary year-wise during the last
