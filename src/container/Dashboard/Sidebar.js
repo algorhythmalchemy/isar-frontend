@@ -98,7 +98,9 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
               return true;
             } else if (
               main.text === "ISAR" &&
-              (instituteData?.statusISAR === "hei-clarification-pending" ||
+              (instituteData?.statusISAR === "paid" ||
+                instituteData?.statusISAR === "rejected" ||
+                instituteData?.statusISAR === "hei-clarification-pending" ||
                 instituteData?.statusISAR === "hei-clarification-inprogress" ||
                 instituteData?.statusISAR === "r2-marking-pending" ||
                 instituteData?.statusISAR === "r2-marking-inprogress" ||
