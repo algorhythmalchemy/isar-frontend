@@ -256,7 +256,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field1"
@@ -272,6 +272,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -296,7 +297,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field2"
@@ -312,6 +313,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("none of the above"),
                   ]}
                 />
               </Grid>
@@ -341,7 +343,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -353,6 +355,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -683,6 +686,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -699,6 +703,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.2"
                 />

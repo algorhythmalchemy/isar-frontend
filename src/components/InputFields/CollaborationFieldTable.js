@@ -40,6 +40,7 @@ const ITEMS = [
     label:
       "Special collaborations to overcome disadvantage of Rural and remote location",
   },
+  { id: "i", label: "None of the above" },
 ];
 
 export default function CollaborationTable({

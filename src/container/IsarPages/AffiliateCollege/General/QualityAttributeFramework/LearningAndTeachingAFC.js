@@ -157,7 +157,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Teaching-learning strategies include")}
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
@@ -210,7 +210,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Effective use of the Institution’s LMS is reflected through the following:"
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -221,6 +221,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
+                    t("None of the above"),
                     // t("Blended learning support"),
                   ]}
                 />
@@ -394,7 +395,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Support for Differential Learning includes:")}
+                  {t("5.4.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
@@ -406,6 +407,7 @@ const LearningAndTeachingAFC = ({ setCountValue }) => {
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
