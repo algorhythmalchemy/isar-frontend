@@ -196,7 +196,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.1.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -210,7 +210,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
                   )}
                 </Typography>
                 {/* <FormControl
@@ -551,13 +551,13 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.2. Percentage of Expenditure towards research and seed money out of the total expenditure"
+                    "4.1.3 Percentage of Expenditure towards research and seed money out of the total expenditure"
                   )}
                 </Typography>
 
                 <Typography gutterBottom>
                   {t(
-                    "4.2.2.1: Total Expenditure towards like research funds, seed money, Support for attending research conferences"
+                    "4.1.3.1 Total Expenditure towards like research funds, seed money, Support for attending research conferences"
                   )}
                 </Typography>
 

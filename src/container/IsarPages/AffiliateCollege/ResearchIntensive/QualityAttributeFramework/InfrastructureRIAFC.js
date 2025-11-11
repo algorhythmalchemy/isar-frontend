@@ -515,6 +515,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -551,10 +552,10 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid>
+              <Grid>
                 <Typography sx={{ mt: 2 }}>
                   {t(
-                    "3.4.2.1 Number of desktops/laptops available for student usage"
+                    "3.4.2 Student and computer ratio for the latest completed academic year."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -563,7 +564,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
                     value={form3Infrastructure9Auto.value}
                   />
                 </FormControl>
-              </Grid> */}
+              </Grid>
               <Grid>
                 <Typography>
                   {t(

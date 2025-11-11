@@ -154,7 +154,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -174,6 +174,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     // t(
                     //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     // ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -214,6 +215,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -242,7 +244,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -261,6 +263,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     // ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -287,7 +290,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following "
+                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following "
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -317,6 +320,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     // ),
 
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -374,6 +378,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     t("Job-Ready Courses"),
                     t("Research skill workshops/trainings"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -413,7 +418,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.6.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -428,6 +433,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -453,6 +459,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
+                  7.7.1{" "}
                   {t(
                     "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
                   )}
@@ -477,6 +484,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     ),
                     // t("Secured IT System"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

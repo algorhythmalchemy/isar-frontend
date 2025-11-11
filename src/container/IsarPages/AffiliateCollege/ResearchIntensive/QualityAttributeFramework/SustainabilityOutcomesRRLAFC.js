@@ -414,6 +414,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
+                  10.2.1{" "}
                   {t(
                     "The institution effectively implements measures to conserve resources and manage waste through"
                   )}
@@ -432,6 +433,8 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
                     t("e-Waste Management"),
                     // t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -473,6 +476,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
+                  10.3.1
                   {t(
                     "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   )}
@@ -489,6 +493,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -513,6 +518,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
+                  10.4.1{" "}
                   {t(
                     "Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
@@ -526,6 +532,7 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
                     // t("Use of electric vehicles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

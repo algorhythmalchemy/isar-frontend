@@ -242,7 +242,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -260,6 +260,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -283,7 +284,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -300,6 +301,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -328,7 +330,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well- being for students/faculty/staff"
+                    "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
                   )}
                 </Typography>
 
@@ -341,6 +343,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -370,7 +373,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -516,7 +519,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels during the last three years"
                   )}
                 </Typography>
 
@@ -540,7 +543,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableFieldAffiliated
@@ -678,6 +681,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -694,6 +698,7 @@ const ExtendedCurricularRIAFC = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

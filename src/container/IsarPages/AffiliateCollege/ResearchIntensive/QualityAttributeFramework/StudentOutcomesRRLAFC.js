@@ -262,6 +262,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography>
+                {t(
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student1Auto.name}
                 value={form8Student1Auto.value}
@@ -271,7 +276,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -287,7 +292,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -305,7 +310,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "8.1.4 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
+                    "8.1.2 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
                   )}
                 </Typography>
                 <FormControl
@@ -454,6 +459,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                8.2.1{" "}
+                {t(
+                  "Pass percentage of students during last three years (excluding backlog students) during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student5Auto.name}
                 value={form8Student5Auto.value}
@@ -463,7 +474,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of final year students who passed the university examination year-wise during the last three years"
+                  "8.2.1.1 Number of final year students who passed the university examination year-wise during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -478,7 +489,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of final year students who appeared for the university examination year-wise during the last three years"
+                  "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -600,6 +611,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             </Box>
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                8.3.1{" "}
+                {t(
+                  "Percentage of graduates progressing  to higher education/placement/employment, self employment/entrepreneur /research and social work during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student9Auto.name}
                 value={form8Student9Auto.value}
@@ -609,7 +626,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -627,7 +644,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.2 Number of students graduated year-wise, during the last three years"
+                  "8.3.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
