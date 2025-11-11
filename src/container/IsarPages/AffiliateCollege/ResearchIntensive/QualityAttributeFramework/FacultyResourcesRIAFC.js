@@ -246,17 +246,17 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form2FacultyResearchExperience",
-            res?.facultyQualityIndustryExperienceDto
-              ?.totalFacultyIndustryExperience || 0
+            res?.facultyQualityResearchExperienceDto
+              ?.noOfResearchExperienceTeachers || 0
           );
 
           setFieldValue(
             "form2FacultyResearchExperienceDoc",
-            res?.facultyQualityIndustryExperienceDto?.supportingDocuments
+            res?.facultyQualityResearchExperienceDto?.supportingDocuments
               ?.length > 0 &&
-              res?.facultyQualityIndustryExperienceDto?.supportingDocuments !==
+              res?.facultyQualityResearchExperienceDto?.supportingDocuments !==
                 null
-              ? res?.facultyQualityIndustryExperienceDto?.supportingDocuments
+              ? res?.facultyQualityResearchExperienceDto?.supportingDocuments
               : [
                   {
                     purpose: "",
@@ -729,7 +729,7 @@ const FacultyResourcesRIAFC = ({ setCountValue }) => {
                         onClick={() =>
                           handleAdd(
                             "form2FacultyResearchExperienceDoc",
-                            "2.2.3"
+                            "2.2.3.1"
                           )
                         }
                         sx={{ color: "#162F6A", ml: 1 }}

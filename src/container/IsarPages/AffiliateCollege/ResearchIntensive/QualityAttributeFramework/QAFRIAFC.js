@@ -625,9 +625,9 @@ const QAFRIAFC = () => {
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
-        facultyQualityIndustryExperienceDto: {
-          id: "2.2.3",
-          totalFacultyIndustryExperience:
+        facultyQualityResearchExperienceDto: {
+          id: "2.2.3.1",
+          noOfResearchExperienceTeachers:
             stepValues?.form2FacultyResearchExperience,
           supportingDocuments: stepValues?.form2FacultyResearchExperienceDoc,
         },
@@ -714,12 +714,12 @@ const QAFRIAFC = () => {
             supportingDocuments: stepValues?.form4Financial6Doc,
           },
           fundGeneration: {
-            id: "4.1.2",
+            id: "4.1.2.1",
             data: stepValues?.form4Financial7[0],
             supportingDocuments: stepValues?.form4Financial7Doc,
           },
           researchFundExpenditure: {
-            id: "4.2.2",
+            id: "4.2.2.1",
             data: stepValues?.form4Financial8[0],
             supportingDocuments: stepValues?.form4Financial8Doc,
           },

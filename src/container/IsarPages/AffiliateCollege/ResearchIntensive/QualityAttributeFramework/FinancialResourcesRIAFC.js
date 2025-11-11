@@ -92,9 +92,10 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial32Doc",
-            res?.revenueData?.revenueIncome?.supportingDocuments.length == 0 ||
-              res?.revenueData?.revenueIncome?.supportingDocuments == null
-              ? [
+            res?.revenueData?.revenueIncome?.supportingDocuments.length > 0 &&
+              res?.revenueData?.revenueIncome?.supportingDocuments !== null
+              ? res?.revenueData?.revenueIncome?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
@@ -102,7 +103,6 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueIncome?.supportingDocuments
           );
 
           setFieldValue("form4Financial5", [
@@ -115,10 +115,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial6Doc",
-            res?.revenueData?.revenueExpenditure?.supportingDocuments.length ==
-              0 ||
-              res?.revenueData?.revenueExpenditure?.supportingDocuments == null
-              ? [
+            res?.revenueData?.revenueExpenditure?.supportingDocuments.length >
+              0 &&
+              res?.revenueData?.revenueExpenditure?.supportingDocuments !== null
+              ? res?.revenueData?.revenueExpenditure?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
@@ -126,7 +127,6 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
 
           setFieldValue("form4Financial7", [
@@ -147,33 +147,33 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form4Financial7Doc",
-            res?.revenueData?.fundGeneration?.supportingDocuments.length == 0 ||
-              res?.revenueData?.fundGeneration?.supportingDocuments == null
-              ? [
+            res?.revenueData?.fundGeneration?.supportingDocuments.length > 0 &&
+              res?.revenueData?.fundGeneration?.supportingDocuments !== null
+              ? res?.revenueData?.fundGeneration?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
-                    questionId: "4.1.2",
+                    questionId: "4.1.2.1",
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
           setFieldValue(
             "form4Financial8Doc",
             res?.revenueData?.researchFundExpenditure?.supportingDocuments
-              .length == 0 ||
-              res?.revenueData?.researchFundExpenditure?.supportingDocuments ==
+              .length > 0 &&
+              res?.revenueData?.researchFundExpenditure?.supportingDocuments !==
                 null
-              ? [
+              ? res?.revenueData?.researchFundExpenditure?.supportingDocuments
+              : [
                   {
                     purpose: "",
                     fileId: "",
-                    questionId: "4.2.2",
+                    questionId: "4.2.2.1",
                     previewUrl: "",
                   },
                 ]
-              : res?.revenueData?.revenueExpenditure?.supportingDocuments
           );
         } else {
           console.error("No data found");
@@ -417,7 +417,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial6Doc", "4.1.2")
+                            handleAdd("form4Financial6Doc", "4.1.1.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -535,7 +535,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial7Doc", "4.1.2")
+                            handleAdd("form4Financial7Doc", "4.1.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -551,13 +551,13 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.3 Percentage of Expenditure towards research and seed money out of the total expenditure"
+                    "4.2.2 Percentage of Expenditure towards research and seed money out of the total expenditure"
                   )}
                 </Typography>
 
                 <Typography gutterBottom>
                   {t(
-                    "4.1.3.1 Total Expenditure towards like research funds, seed money, Support for attending research conferences"
+                    "4.2.2.1 Total Expenditure towards like research funds, seed money, Support for attending research conferences"
                   )}
                 </Typography>
 
@@ -654,7 +654,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form4Financial8Doc", "4.1.2")
+                            handleAdd("form4Financial8Doc", "4.2.2.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
