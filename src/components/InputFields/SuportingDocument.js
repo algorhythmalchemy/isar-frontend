@@ -169,10 +169,7 @@ const SupportingDocument = ({
             onChange={handleFileChange}
           />
           <TextField
-            disabled={
-              Boolean(fileObj && !message.startsWith("Click upload")) ||
-              disabled
-            }
+            disabled={disabled}
             name={nameFile}
             label={t("Select File")}
             variant="outlined"
