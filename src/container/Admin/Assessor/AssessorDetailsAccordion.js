@@ -216,10 +216,10 @@ export default function AssessorDetailsAccordion({ uid }) {
                     ?.subSpecializationName
                 }
               </Typography>
-              <Typography>
+              {/* <Typography>
                 Qualification ID:{" "}
                 {userData?.qualificationDetails?.qualificationId}
-              </Typography>
+              </Typography> */}
               <Typography>
                 Last Updated:{" "}
                 {userData?.qualificationDetails?.localDateTime
@@ -265,9 +265,16 @@ export default function AssessorDetailsAccordion({ uid }) {
                 Institution: {userData?.professionalDetails?.institutionName}
               </Typography>
               <Typography>
-                Designation:{" "}
+                Highest Designation:{" "}
                 {
-                  userData?.professionalDetails?.highestDesignationMaster
+                  userData?.professionalDetails?.highestDesignation
+                    ?.highestDesignationName
+                }
+              </Typography>
+              <Typography>
+                Current Designation:{" "}
+                {
+                  userData?.professionalDetails?.currentDesignation
                     ?.highestDesignationName
                 }
               </Typography>

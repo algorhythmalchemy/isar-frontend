@@ -131,7 +131,8 @@ const Assessors = () => {
         .required("Mobile number is required"),
     }),
     onSubmit: async (values, { setSubmitting }) => {
-      const payload = { userId: selecteduser?.userId, ...values };
+      const payload = { userId: selectedUser?.userId, ...values };
+
       try {
         const res = await updateAssessorDetails(payload);
         notify({
@@ -143,10 +144,10 @@ const Assessors = () => {
           },
         });
         handleClose();
-        loadUsers();
+        loadUsers(page, rowsPerPage);
       } catch (err) {
         notify({
-          message: ` ${
+          message: `${
             err?.response?.data?.message ||
             err?.message ||
             "An unexpected server error occurred."
