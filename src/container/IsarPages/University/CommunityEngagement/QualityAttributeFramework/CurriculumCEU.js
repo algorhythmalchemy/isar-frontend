@@ -330,7 +330,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                    "1.1.1 Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs"
                   )}
                 </Typography>
                 <FormControl
@@ -373,7 +373,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.1.2 Does the curriculum framework have courses/components in courses with community focus?"
+                    "1.1.2 The curriculum framework have courses/components in courses with community focus?"
                   )}
                 </Typography>
                 <FormControl
@@ -428,7 +428,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.1.3 Does the curriculum have a provision for Field action projects?"
+                    "1.1.3 The curriculum have a provision for Field action projects?"
                   )}
                 </Typography>
                 <FormControl
@@ -513,7 +513,7 @@ const CurriculumCEU = ({ setCountValue }) => {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -528,6 +528,7 @@ const CurriculumCEU = ({ setCountValue }) => {
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
                       t("Representatives of Society/Community"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -551,7 +552,9 @@ const CurriculumCEU = ({ setCountValue }) => {
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -565,6 +568,7 @@ const CurriculumCEU = ({ setCountValue }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -687,7 +691,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.4.3.1. Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
+                    "1.4.3.1 Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -802,7 +806,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -813,7 +817,9 @@ const CurriculumCEU = ({ setCountValue }) => {
                       t("NSQF only"),
                       t("NHEQF only"),
                       t("NSQF & NHEQF"),
+                      t("None of the above"),
                     ]}
+                    skipDocumentForIndex={[3]}
                   />
                 </FormControl>
               </Grid>
@@ -850,7 +856,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is done through"
+                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -865,6 +871,7 @@ const CurriculumCEU = ({ setCountValue }) => {
                       t(
                         "Certificate courses related to preserving local knowledge/skills"
                       ),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -899,7 +906,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -912,7 +919,7 @@ const CurriculumCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

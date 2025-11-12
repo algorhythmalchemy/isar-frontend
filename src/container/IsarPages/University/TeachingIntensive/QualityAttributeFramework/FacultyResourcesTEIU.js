@@ -231,14 +231,14 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
                   )}
-                </Typography>
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                   )}
                 </Typography>
 
@@ -346,12 +346,12 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
-                </Typography>
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

@@ -162,6 +162,7 @@ const initialState = {
     form3Infrastructure4: "",
     form3Infrastructure41: "", // Auto calc
     form3Infrastructure42: "",
+    form3Infrastructure43: "",
     form3Infrastructure4Doc: [
       {
         purpose: "",

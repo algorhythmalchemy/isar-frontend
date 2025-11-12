@@ -244,7 +244,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -264,6 +264,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     t(
                       "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -288,7 +289,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Effective leadership is reflected in various Institutional practices through"
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -305,6 +306,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -330,7 +332,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -354,6 +356,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     t(
                       "Participates in National and International Accreditations, Rankings and Quality certifications"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -487,6 +490,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     t("Immunization for all care givers and trainees"),
                     t("Documented antimicrobial usage policy"),
                     t("Patient Safety Manuals"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -507,6 +511,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     ),
                     t("Mock Drills"),
                     t("Hospital quality indicators"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -530,7 +535,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
+                    "7.5.1 The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -549,6 +554,8 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     t(
                       "Curriculum, Academic regulation, calendar circulars, etc"
                     ),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -573,7 +580,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "7.6.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -603,6 +610,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                       "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
                     ),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -636,6 +644,11 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     }
                   />
                 </Box>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.7.1 The Institution has taken the following efforts for employability"
+                  )}
+                </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.7"
                   name="form7Field8"
@@ -651,7 +664,8 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    t("Any other employability-related initiatives"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -687,7 +701,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.8.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -702,7 +716,8 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    t("Specify if, there is any other Cell"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -725,7 +740,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its e-governance activities are reflected through:"
+                    "7.9.1 The Institution has implemented the policy on Digital India and its e-governance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -753,6 +768,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                     ),
                     t("Hospital Information Management System (HIMS)"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -776,7 +792,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The University promotes national and/or international Collaborations through"
+                    "7.10.1 The University promotes national and/or international Collaborations through"
                   )}
                 </Typography>
               </Grid>
@@ -811,7 +827,7 @@ const GovernanceAndAdministrationHSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of full-time teachers retained during the last three years"
+                    "7.11.1 Percentage of full-time teachers retained during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

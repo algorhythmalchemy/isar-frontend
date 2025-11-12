@@ -340,7 +340,7 @@ const InfrastructureCEU = ({ setCountValue }) => {
 
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -397,11 +397,11 @@ const InfrastructureCEU = ({ setCountValue }) => {
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
 
-            <Grid container>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
-                    "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                    "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
                 </Typography>
                 <AutoFieldText
@@ -411,9 +411,9 @@ const InfrastructureCEU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2 }}>
+                <Typography gutterBottom>
                   {t(
-                    "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                    "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -427,9 +427,9 @@ const InfrastructureCEU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                <Typography gutterBottom>
                   {t(
-                    "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                    "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -551,7 +551,7 @@ const InfrastructureCEU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -566,7 +566,8 @@ const InfrastructureCEU = ({ setCountValue }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                t("Any other to be specified"),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -742,7 +743,7 @@ const InfrastructureCEU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "The institution has Divyangjan-friendly, barrier-free environment facilities like"
+                "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -763,6 +764,7 @@ const InfrastructureCEU = ({ setCountValue }) => {
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -779,7 +781,7 @@ const InfrastructureCEU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
             <MultiSelectCheckboxField
               QuestionId="3.6"
               name="form3Infrastructures6"
@@ -788,6 +790,7 @@ const InfrastructureCEU = ({ setCountValue }) => {
                 t("Innovation/tinkering labs"),
                 t("Access to the community entrepreneurship facility"),
                 t("Any other, please specify"),
+                t("None of the above"),
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />

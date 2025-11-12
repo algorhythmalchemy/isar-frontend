@@ -229,7 +229,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="6.1"
@@ -244,6 +244,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t("Involvement of Legal Firms/Sr. Councils/Judges"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -267,7 +268,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="6.2"
@@ -284,6 +285,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -313,7 +315,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -326,6 +328,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -492,7 +495,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -505,7 +508,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
@@ -621,6 +624,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                 }
               />
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -628,6 +632,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
                   )}
                 </Typography>
+
                 <MultiSelectCheckboxField
                   QuestionId="6.6.1"
                   name="form6Field10"
@@ -646,7 +651,10 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Any other, please specify"),
+                    t(
+                      "Any other to be specified (Social awareness and impact level to be added)"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -654,6 +662,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                 <Typography variant="body1" gutterBottom>
                   {t("6.6.2 Health and Hygiene-related activities")}
                 </Typography>
+
                 <MultiSelectCheckboxField
                   QuestionId="6.6.2"
                   name="form6Field11"
@@ -663,6 +672,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -712,9 +722,10 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
                   name="form6Field13"
                   value={form6Field13.value}
                   options={[
-                    "Legal Aid Camps conducted by institution",
-                    "Legal Aid Camps participated by students",
-                    "Cases filed through Legal aid camps",
+                    t("Legal Aid Camps conducted by institution"),
+                    t("Legal Aid Camps participated by students"),
+                    t("Cases filed through Legal aid camps"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

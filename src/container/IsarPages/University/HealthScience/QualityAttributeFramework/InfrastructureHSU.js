@@ -451,7 +451,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -768,7 +768,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -783,7 +783,8 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                t("Any other to be specified"),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -801,7 +802,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
             <Typography sx={{ mt: 1 }}>
               {t(
-                "The IT infrastructure facilities available in the institution viz:"
+                "The IT infrastructure facilities available in the institution viz"
               )}
             </Typography>
 
@@ -1006,7 +1007,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "The institution has Divyangjan-friendly, barrier-free environment facilities like"
+                "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -1027,6 +1028,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -1043,7 +1045,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
             <MultiSelectCheckboxField
               QuestionId="3.6"
               name="form3Infrastructures6"
@@ -1051,6 +1053,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
               options={[
                 t("Innovation/tinkering labs"),
                 t("Any other, please specify"),
+                t("None of the above"),
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />

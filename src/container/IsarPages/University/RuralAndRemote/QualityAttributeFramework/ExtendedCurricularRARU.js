@@ -222,9 +222,8 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
-
                 <MultiSelectCheckboxField
                   QuestionId="6.1"
                   name="form6Field1"
@@ -240,6 +239,7 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                     t(
                       "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -258,13 +258,11 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                 {t("6.2 Cultural Clubs, Activities and Festivals")}
               </Typography>
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
-
                 <MultiSelectCheckboxField
                   QuestionId="6.2"
                   name="form6Field2"
@@ -280,6 +278,7 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                     t(
                       "Involvement of local Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -299,15 +298,13 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="Attendance certificates of selected student's and faculty members may be sought during verification" />
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
-
                 <MultiSelectCheckboxField
                   QuestionId="6.3"
                   name="form6Field3"
@@ -318,6 +315,7 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -346,7 +344,7 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -478,15 +476,13 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
-
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
@@ -497,7 +493,7 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
@@ -638,7 +634,10 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
                     t("Vocational training"),
-                    t("Any other, please specify"),
+                    t(
+                      "Any other to be specified (Social awareness and impact level to be added)"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -656,6 +655,7 @@ const ExtendedCurricularRARU = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

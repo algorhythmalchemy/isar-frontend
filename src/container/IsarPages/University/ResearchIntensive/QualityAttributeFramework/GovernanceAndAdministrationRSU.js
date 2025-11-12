@@ -183,7 +183,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -203,6 +203,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     t(
                       "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -244,6 +245,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -269,9 +271,8 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  a.{" "}
                   {t(
-                    "Total number of autonomous colleges affiliated to the University"
+                    "7.2.2.1 Total number of autonomous colleges affiliated to the University"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -284,8 +285,9 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  b.{" "}
-                  {t("Total number of colleges affiliated to the University")}
+                  {t(
+                    "7.2.2.2 Total number of colleges affiliated to the University"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -317,7 +319,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -338,6 +340,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                       "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -362,7 +365,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
+                    "7.4.1 The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -381,6 +384,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     t(
                       "Curriculum, Academic regulation, calendar circulars, etc"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -405,7 +409,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "7.5.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -435,6 +439,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                       "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
                     ),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -468,10 +473,11 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     }
                   />
                 </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.6.1 The Institution has taken the following efforts for employability"
+                  )}
+                </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.6"
                   name="form7Field8"
@@ -488,7 +494,8 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Research skill workshops/trainings"),
-                    t("Any other, please specify"),
+                    t("Any other employability-related initiatives"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -524,7 +531,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.7.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -539,7 +546,8 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    t("Specify if, there is any other Cell"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -562,7 +570,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                    "7.8.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -586,6 +594,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     ),
                     t("Secured IT System"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -609,7 +618,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The University promotes national and/or international Collaborations through"
+                    "7.9.1 The University promotes national and/or international Collaborations through"
                   )}
                 </Typography>
               </Grid>
@@ -656,7 +665,7 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of full-time teachers retained during the last three years"
+                    "7.10.1 Percentage of full-time teachers retained during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

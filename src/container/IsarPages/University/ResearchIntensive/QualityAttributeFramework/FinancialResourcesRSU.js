@@ -981,7 +981,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Strategies for financial sustainability and Controls include:"
+                    "4.3.1 Strategies for financial sustainability and Controls include"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -992,6 +992,7 @@ const FinancialResourcesRSU = ({ setCountValue }) => {
                     t("Funds kept for exigencies"),
                     t("Internal audits"),
                     t("External/statutory audit"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

@@ -244,14 +244,14 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.1 Percentage of teachers with doctoral degrees and similar qualifications"
                   )}
-                </Typography>
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -358,12 +358,12 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
-                </Typography>
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -612,7 +612,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
 
@@ -626,7 +626,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

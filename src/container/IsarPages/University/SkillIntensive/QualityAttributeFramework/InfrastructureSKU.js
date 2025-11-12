@@ -23,6 +23,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
@@ -142,6 +143,9 @@ const InfrastructureSKU = ({ setCountValue }) => {
   );
   const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
     "form3Infrastructure42"
+  );
+  const [form3Infrastructure43, errorForm3Infrastructure43] = useField(
+    "form3Infrastructure43"
   );
   const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
     "form3Infrastructure4Doc"
@@ -291,6 +295,10 @@ const InfrastructureSKU = ({ setCountValue }) => {
           res?.itInfrastructure?.desktopsLaptopsForStudentsCount
         );
         setFieldValue(
+          "form3Infrastructure43",
+          res?.itInfrastructure?.wifiAvailable.toString()
+        );
+        setFieldValue(
           "form3Infrastructure4Doc",
           res?.itInfrastructure?.supportingDocuments || [
             {
@@ -344,7 +352,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
 
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes the following (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes the following (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -401,11 +409,11 @@ const InfrastructureSKU = ({ setCountValue }) => {
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
 
-            <Grid container>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
-                    "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                    "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
                 </Typography>
                 <AutoFieldText
@@ -415,9 +423,9 @@ const InfrastructureSKU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2 }}>
+                <Typography gutterBottom>
                   {t(
-                    "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                    "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -431,9 +439,9 @@ const InfrastructureSKU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                <Typography gutterBottom>
                   {t(
-                    "3.2.2 Total Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                    "3.2.1.2 Total Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -554,7 +562,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -569,7 +577,8 @@ const InfrastructureSKU = ({ setCountValue }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                t("Any other to be specified"),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -587,7 +596,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
 
             <Typography sx={{ mt: 1 }}>
               {t(
-                "The IT infrastructure facilities available in the institution viz:"
+                "The IT infrastructure facilities available in the institution viz"
               )}
             </Typography>
 
@@ -637,6 +646,31 @@ const InfrastructureSKU = ({ setCountValue }) => {
                     value={form3Infrastructure42.value}
                     label={"Please Enter Number"}
                   />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "3.4.3 Availability of Wi-Fi facility in the campus and classrooms"
+                  )}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm3Infrastructure43.touched &&
+                      errorForm3Infrastructure43.error
+                  )}
+                >
+                  <YesNoField
+                    name={form3Infrastructure43.name}
+                    value={form3Infrastructure43.value}
+                  />
+                  {errorForm3Infrastructure43.touched &&
+                    errorForm3Infrastructure43.error && (
+                      <FormHelperText>
+                        {errorForm3Infrastructure43.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
 
@@ -745,7 +779,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "The institution has Divyangjan-friendly, barrier-free environment facilities like"
+                "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -766,6 +800,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -782,7 +817,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title=" AMC in resources claimed, wherever applicable, may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
             <MultiSelectCheckboxField
               QuestionId="3.6"
               name="form3Infrastructures6"
@@ -790,6 +825,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
               options={[
                 t("Innovation/tinkering labs"),
                 t("Any other, please specify"),
+                t("None of the above"),
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />

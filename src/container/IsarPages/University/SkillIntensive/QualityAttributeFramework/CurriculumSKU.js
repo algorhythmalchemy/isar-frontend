@@ -312,7 +312,7 @@ const CurriculumSKU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs and PEOs / PSOs and job roles?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs and PEOs / PSOs and job roles?"
               )}
             </Typography>
             <FormControl
@@ -380,7 +380,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders are analyzed and incorporated into the curriculum in the last three years"
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders are analyzed and incorporated into the curriculum in the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -394,6 +394,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                       t("Employers / Industry"),
                       t("Alumni"),
                       t("Industry Partners "),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -417,7 +418,9 @@ const CurriculumSKU = ({ setCountValue }) => {
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -436,6 +439,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                     "Creditisation of On the Job training/ Industry experience"
                   ),
                   t("Internship and apprenticeship"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -645,7 +649,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -656,7 +660,9 @@ const CurriculumSKU = ({ setCountValue }) => {
                       t("NSQF only"),
                       t("NHEQF only"),
                       t("NSQF & NHEQF"),
+                      t("None of the above"),
                     ]}
+                    skipDocumentForIndex={[3]}
                   />
                 </FormControl>
               </Grid>
@@ -676,7 +682,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "a. Total number of Skill /Vocational programme aligned with NSQF and International Occupation Standards during the last three years."
+                    "1.5.2.1 Total number of Skill /Vocational programme aligned with NSQF and International Occupation Standards during the last three years."
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -690,7 +696,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "b. Total number of programmes during the last three years"
+                    "1.5.2.2 Total number of programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -777,7 +783,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is done through"
+                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -791,6 +797,7 @@ const CurriculumSKU = ({ setCountValue }) => {
                       t("Components of IKS in core curriculum"),
                       t("Heritage or Indian Traditional Certificate courses"),
                       t("Courses on 64 Kalas under IKS"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -825,7 +832,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of online courses offered through SWAYAM/ SWAYAM Plus and other platforms recognized by the University and MOOCs courses developed and implemented for Skill/ Vocational courses aligned with NSQF, which are credited into the curriculum during the last three years"
+                    "1.7.1 Percentage of online courses offered through SWAYAM/ SWAYAM Plus and other platforms recognized by the University and MOOCs courses developed and implemented for Skill/ Vocational courses aligned with NSQF, which are credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -838,7 +845,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -988,7 +995,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of new skill-based/vocational courses(NSQF aligned) in association with industry introduced or revised across all programmes during the last three years"
+                    "1.8.1 Percentage of new skill-based/vocational courses(NSQF aligned) in association with industry introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -1001,7 +1008,7 @@ const CurriculumSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.8.1 Number of new skill-based / vocational courses (NSQF aligned) in association with Industry introduced or revised across all programmes during the last three years"
+                    "1.8.1.1 Number of new skill-based / vocational courses (NSQF aligned) in association with Industry introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

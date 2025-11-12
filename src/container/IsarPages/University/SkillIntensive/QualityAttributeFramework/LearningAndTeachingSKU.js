@@ -240,7 +240,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Teaching-learning strategies include")}
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.1"
@@ -256,7 +256,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                     t("Live Project"),
                     t("On-the-Job Training"),
                     t("Digital Pedagogy"),
-                    t("Any other, please specify"),
+                    t("Any other"),
                   ]}
                 />
               </Grid>
@@ -293,7 +293,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Effective use of the Institution’s LMS is reflected through the following:"
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -306,6 +306,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
                     t("Blended learning support"),
+                    t("No LMS Facility"),
                   ]}
                 />
               </Grid>
@@ -331,7 +332,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Nature of industry-academia collaborations and activities including the following:"
+                    "5.3.1 Nature of industry-academia collaborations and activities including the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -359,6 +360,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                     t(
                       "Industries/ Corporate infrastructure being used for On-the- job training"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -387,7 +389,9 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Continuous Evaluation system involves the following:")}
+                  {t(
+                    "5.4.1 The Continuous Evaluation system involves the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.4"
@@ -400,10 +404,14 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
+                    t("Skill Assessment"),
                     t("Hands-on skills/ Workshop skills"),
                     t("Employability skills Soft skills, and life skills"),
                     t("On Demand Assessment"),
-                    t("Any other, please specify"),
+                    t(
+                      "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -432,7 +440,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Support for Differential Learning includes:")}
+                  {t("5.5.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.5"
@@ -446,6 +454,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Employability skills Soft skills, and life skills"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -471,7 +480,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Academic and skilling-related grievance redressal include:"
+                    "5.6.1 Academic and skilling-related grievance redressal include"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -484,7 +493,8 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
                     t("Re-totaling"),
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
-                    t("Any other, please specify"),
+                    t("Any other innovative method employed"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -503,9 +513,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t(
-                    "5.7 Adherence to Academic calendar including internship, apprenticeship, on-the-job training, project work, training and collaboration with industry, etc."
-                  )}
+                  {t("5.7 Adherence to Academic calendar")}
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
@@ -518,17 +526,17 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 5.7.1 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1">
                   {t(
                     "5.7.1 Whether the number of teaching days are followed as per UGC guidelines"
                   )}
                 </Typography>
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "a. Average number of teaching days during the last three years"
+                    "5.7.1 Average number of teaching (including internship, apprenticeship, on-the-job training, project work, training and collaboration with industry, etc.) followed as per UGC guidelines during the last three years "
                   )}
                 </Typography>
                 <FormControl>
@@ -543,7 +551,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "b. Number of teaching days year-wise during the last three years"
+                    "5.7.1.1Number of teaching days year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -603,7 +611,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
+                    "5.7.3.1 Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField

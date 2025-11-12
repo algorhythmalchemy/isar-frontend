@@ -381,7 +381,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution effectively implements measures to conserve resources and manage waste through"
+                    "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -397,7 +397,8 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
                     t("Bio-Medical Waste management"),
-                    t("Paper waste recycling"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -434,7 +435,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   )}
                   :
                 </Typography>
@@ -450,6 +451,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -474,7 +476,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
+                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -486,6 +488,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
                     t("Use of electric vehicles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

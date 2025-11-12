@@ -534,7 +534,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "1. Number of new qualification acquired during the last three years"
+                    "9.3.1 Number of new qualification acquired during the last three years"
                   )}
                 </Typography>
 
@@ -549,7 +549,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
-                    "2. Number of qualification approved by NCVET during the last three years"
+                    "9.3.2 Number of qualification approved by NCVET during the last three years"
                   )}
                 </Typography>
 
@@ -759,12 +759,12 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "9.5.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.5.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "9.5.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
 
@@ -780,7 +780,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
-                    "9.5.2 Number of PhD Scholars enrolled during the last three years"
+                    "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
                   )}
                 </Typography>
 
@@ -1022,17 +1022,17 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
-            <Typography sx={{ mb: 1 }}>
+            {/* <Typography sx={{ mb: 1 }}>
               {t(
                 "9.7.1 Number of consultancy projects and their revenue during the last three years"
               )}
-            </Typography>
+            </Typography> */}
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.1 Number of consultancy projects year-wise during the last three years"
+                    "9.7.1 Number of consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1048,7 +1048,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.7.2 Revenue generated through consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1064,16 +1064,16 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
 
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6" sx={{ mb: 1 }}>
+                <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.7.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.7.2.1 Number of training programmes year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -1087,7 +1087,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.7.4 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1104,7 +1104,7 @@ const ResearchAndInnovationSKU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
-                    "9.7.3 Number of master trainers and master assessors actually trained for higher education in emerging technology areas / future of work"
+                    "9.7.5 Number of master trainers and master assessors actually trained for higher education in emerging technology areas / future of work"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

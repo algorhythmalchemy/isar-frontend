@@ -230,7 +230,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
               </Typography>
               <AutoFieldText
@@ -241,7 +241,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -256,7 +256,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -351,7 +351,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+                  "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                 )}
               </Typography>
               <AutoFieldText
@@ -362,7 +362,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -380,7 +380,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -468,7 +468,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
                 <FormControl fullWidth sx={{ mb: 3 }}>
                   <Typography variant="body1" gutterBottom>
                     {t(
-                      "Percentage of graduates enrolled with State Bar Council during the last three years"
+                      "8.3.1 Percentage of graduates enrolled with State Bar Council during the last three years"
                     )}
                   </Typography>
                   <AutoFieldText
@@ -480,7 +480,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
               <Grid>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "8.3.1 Total number of graduated students enrolled with State Bar Council during the last three years"
+                    "8.3.1.1 Total number of graduated students enrolled with State Bar Council during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -666,7 +666,7 @@ const StudentOutcomesLEU = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
+                    "8.5.1 Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
                   )}
                 </Typography>
               </Grid>

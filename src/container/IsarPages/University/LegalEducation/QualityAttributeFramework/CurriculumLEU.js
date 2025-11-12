@@ -232,7 +232,7 @@ const CurriculumLEU = ({ setCountValue }) => {
           ]
         );
 
-        // 1.8 Curriculum Revision
+        // 1.7 Curriculum Revision
         // setFieldValue(
         //   "form1Curriculum8",
         //   res?.curriculumRevision?.revisedCoursesPercentage
@@ -272,7 +272,7 @@ const CurriculumLEU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -340,7 +340,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -356,6 +356,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       ),
                       t("Alumni"),
                       t("Feedback from Affiliated Colleges"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -379,7 +380,9 @@ const CurriculumLEU = ({ setCountValue }) => {
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
 
             <FormControl component="fieldset">
@@ -395,6 +398,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                   ),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -617,7 +621,7 @@ const CurriculumLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is done through"
+                    "1.5.1 The promotion of Indian Knowledge System (IKS) is done through"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -629,6 +633,7 @@ const CurriculumLEU = ({ setCountValue }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -663,7 +668,7 @@ const CurriculumLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.6.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -676,7 +681,7 @@ const CurriculumLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.6.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.6.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -811,7 +816,7 @@ const CurriculumLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "1.7.1 Percentage of courses introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -824,7 +829,7 @@ const CurriculumLEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.7.1 Number of courses introduced or revised across all programmes during the last three years"
+                    "1.7.1.1 Number of courses introduced or revised across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

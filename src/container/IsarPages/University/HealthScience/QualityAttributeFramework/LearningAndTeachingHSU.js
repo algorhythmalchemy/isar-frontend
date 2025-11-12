@@ -236,7 +236,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Teaching-learning strategies include")}
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.1"
@@ -257,7 +257,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                       "Evidence-based medicine and practice through appropriate incorporation of e-resources"
                     ),
                     t("Community-based learning"),
-                    t("Any other, please specify"),
+                    t("Any other"),
                   ]}
                 />
               </Grid>
@@ -294,7 +294,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Effective use of the Institution’s LMS is reflected through the following:"
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -307,6 +307,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
                     t("Blended learning support"),
+                    t("No LMS Facility"),
                   ]}
                 />
               </Grid>
@@ -336,7 +337,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Nature of industry-academia collaborations and activities including the following:"
+                    "5.3.1 Nature of industry-academia collaborations and activities including the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -349,6 +350,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                       "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
                     ),
                     t("Field/Industry visit"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -373,7 +375,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Continuous Evaluation system involves the following:"
+                    "5.4.1 The Continuous Evaluation system involves the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -391,7 +393,10 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                     t("Mini CEX "),
                     t("DOPS "),
                     t("Ward Case Presentation/Ward Leave Examination"),
-                    t("Any other, please specify"),
+                    t(
+                      "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -415,7 +420,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Support for Differential Learning includes:")}
+                  {t("5.5.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.5"
@@ -428,6 +433,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -456,7 +462,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Academic-related grievance redressal includes:")}
+                  {t("5.6.1 Academic-related grievance redressal includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.6"
@@ -467,6 +473,7 @@ const LearningAndTeachingHSU = ({ setCountValue }) => {
                     t("Re-totaling"),
                     t("Re-evaluation"),
                     t("Condonation of Shortage of attendance"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

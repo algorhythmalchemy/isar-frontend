@@ -1121,17 +1121,17 @@ const ResearchAndInnovationCEU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
-            <Typography sx={{ mb: 1 }}>
+            {/* <Typography sx={{ mb: 1 }}>
               {t(
                 "9.7.1 Number of community based consultancy projects and their revenue during the last three years"
               )}
-            </Typography>
+            </Typography> */}
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.1 Number of community based consultancy projects year wise during the last three years"
+                    "9.7.1 Number of community based consultancy projects year wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1147,7 +1147,7 @@ const ResearchAndInnovationCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.7.2 Revenue generated through consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1163,16 +1163,16 @@ const ResearchAndInnovationCEU = ({ setCountValue }) => {
 
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6" sx={{ mb: 1 }}>
+                <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.2 Number of training  and social welfare programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.7.3 Number of training  and social welfare programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.7.2.1 Number of training  social welfare programmes year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -1186,7 +1186,7 @@ const ResearchAndInnovationCEU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.7.4 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>

@@ -312,6 +312,7 @@ export const stepSchemas = [
     form3Infrastructure42: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form3Infrastructure43: Yup.string().required("This field is required"),
     form3Infrastructure4Doc: Yup.array()
       .of(
         Yup.object().shape({

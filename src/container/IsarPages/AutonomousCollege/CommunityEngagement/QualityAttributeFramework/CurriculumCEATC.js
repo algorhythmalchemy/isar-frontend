@@ -667,7 +667,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.4.3.1. Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
+                    "1.4.3.1 Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

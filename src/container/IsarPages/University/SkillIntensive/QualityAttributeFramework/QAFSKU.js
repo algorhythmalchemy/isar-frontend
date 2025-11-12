@@ -828,6 +828,7 @@ const QAFSKU = () => {
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
+          wifiAvailable: stepValues?.form3Infrastructure43,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
         divyangjanFriendlyFacilities: {
