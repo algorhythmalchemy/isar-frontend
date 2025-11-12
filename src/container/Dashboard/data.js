@@ -36,20 +36,21 @@ export const sidebarItems = [
     roles: [ROLES?.COORDINATOR],
     children: [{ text: "manage_irba_assigned", path: routes?.IRBATABLE }],
   },
-  {
-    text: "manageisar",
-    type: "accordion",
-    roles: [ROLES?.TEAMLEAD],
-    children: [
-      {
-        text: "manage_isar_assigned_institute",
-        path: routes?.IRBAINSTITUTESASSIGN,
-      },
-    ],
-  },
+  // {
+  //   text: "manageisar",
+  //   type: "accordion",
+  //   roles: [ROLES?.TEAMLEAD],
+  //   children: [
+  //     {
+  //       text: "manage_isar_assigned_institute",
+  //       path: routes?.IRBAINSTITUTESASSIGN,
+  //     },
+  //   ],
+  // },
   {
     text: "settings",
-    roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
+    // roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
+    roles: [ROLES?.ADMIN],
     type: "accordion",
     children: [
       {
@@ -72,16 +73,16 @@ export const sidebarItems = [
         path: routes?.SETTINGQUESTIONS,
         roles: [ROLES?.ADMIN],
       },
-      {
-        text: "settings_manage_users",
-        path: routes?.DEAN_TEAMLEAD,
-        roles: [ROLES?.DEAN],
-      },
-      {
-        text: "settings_manage_users",
-        path: routes?.TL_REVIEWER,
-        roles: [ROLES?.TEAMLEAD],
-      },
+      // {
+      //   text: "settings_manage_users",
+      //   path: routes?.DEAN_TEAMLEAD,
+      //   roles: [ROLES?.DEAN],
+      // },
+      // {
+      //   text: "settings_manage_users",
+      //   path: routes?.TL_REVIEWER,
+      //   roles: [ROLES?.TEAMLEAD],
+      // },
     ],
   },
   {

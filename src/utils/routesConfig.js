@@ -28,7 +28,7 @@ const routesConfig = {
       ROLES?.FINANCE,
       ROLES?.SUPPORT,
       ROLES?.DEAN,
-      ROLES?.TEAMLEAD,
+      // ROLES?.TEAMLEAD,
       ROLES?.PROCESSOWNER,
     ],
   },
@@ -50,8 +50,8 @@ const routesConfig = {
       ROLES?.HEI,
       ROLES?.IRBAADMIN,
       ROLES?.FINANCE,
-      ROLES?.DEAN,
-      ROLES?.TEAMLEAD,
+      // ROLES?.DEAN,
+      // ROLES?.TEAMLEAD,
       ROLES?.PROCESSOWNER,
     ],
   },
@@ -925,16 +925,16 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
-  [routes?.DEAN_TEAMLEAD]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.DEAN],
-  },
-  [routes?.TL_REVIEWER]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.TEAMLEAD],
-  },
+  // [routes?.DEAN_TEAMLEAD]: {
+  //   guestOnly: false,
+  //   protected: true,
+  //   allowedRoles: [ROLES?.DEAN],
+  // },
+  // [routes?.TL_REVIEWER]: {
+  //   guestOnly: false,
+  //   protected: true,
+  //   allowedRoles: [ROLES?.TEAMLEAD],
+  // },
   [routes?.MANAGEORGANIZATION]: {
     guestOnly: false,
     protected: true,
@@ -991,11 +991,11 @@ const routesConfig = {
     allowedRoles: [ROLES?.COORDINATOR],
   },
   // TEAMLEAD : IRBA_INSTITUTES_ASSIGN
-  [routes?.IRBAINSTITUTESASSIGN]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.TEAMLEAD],
-  },
+  // [routes?.IRBAINSTITUTESASSIGN]: {
+  //   guestOnly: false,
+  //   protected: true,
+  //   allowedRoles: [ROLES?.TEAMLEAD],
+  // },
 
   [routes?.TICKET_RAISING]: {
     guestOnly: false,

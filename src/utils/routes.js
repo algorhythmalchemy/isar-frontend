@@ -39,7 +39,7 @@ const routes = {
   CHATBOTANALYTICS: "/chatbot/analytics",
   CHATBOTUSERSDASHBOARD: "/chatbot/adminuserdashboard",
   CHATBOTAGENT: "/chatbot/agent",
-  DEAN_TEAMLEAD: "/settings/dean",
+  // DEAN_TEAMLEAD: "/settings/dean",
   TL_REVIEWER: "/settings/teamlead",
   IRBAINSTITUTESASSIGN: "/isar/isarassignInstitutes",
 
