@@ -200,7 +200,7 @@ function ResearchAndInnovationMDAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.1.3 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies"
+                    "9.1.2 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies"
                   )}
                 </Typography>
               </Grid>

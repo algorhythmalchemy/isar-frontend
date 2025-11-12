@@ -222,9 +222,12 @@ const FacultyResourcesMDAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
+            <Typography variant="h6">
+              {t("2.1 Catering to Student Diversity")}
+            </Typography>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {t("2.1.1 Faculty-Student Ratio (Auto Calculated)")}
               </Typography>
             </Box>
 
@@ -441,12 +444,12 @@ const FacultyResourcesMDAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
-                </Typography>
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

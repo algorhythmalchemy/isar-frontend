@@ -157,7 +157,7 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Teaching-learning strategies include")}
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
@@ -213,7 +213,7 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Effective use of the Institution’s LMS is reflected through the following:"
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following:"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -224,6 +224,8 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
+                    t("None of the above"),
+
                     // t("Blended learning support"),
                   ]}
                 />
@@ -267,14 +269,14 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Typography>
                 {t(
-                  "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+                  "5.3.1 Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
                 )}
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
+                    "5.3.1.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -397,7 +399,7 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Support for Differential Learning includes:")}
+                  {t("5.4.1 Support for Differential Learning includes:")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
@@ -409,6 +411,7 @@ const LearningAndTeachingMDAFC = ({ setCountValue }) => {
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

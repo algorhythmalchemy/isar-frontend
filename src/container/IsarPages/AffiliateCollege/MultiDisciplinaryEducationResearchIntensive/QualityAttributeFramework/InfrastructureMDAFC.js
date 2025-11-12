@@ -177,6 +177,11 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
           setFieldValue("form3InfrastructureAuxilliary2", auxiliaries);
 
           setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
+
+          setFieldValue(
             "form3Infrastructure7",
             res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
               (item) => ({
@@ -266,7 +271,7 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -371,7 +376,7 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, ebooks and digital resources/offline digital books during last three years (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, ebooks and digital resources/offline digital books during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -380,23 +385,23 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
             />
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1{" "}
+              3.2.1.1{" "}
               {t(
                 "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
 
-            {/* <FormControl>
+            <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
               {t(
-                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -560,7 +565,7 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
             </Box>
             <Typography variant="h6">
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "3.3.1The institution has Divyangjan-friendly, barrierfree environment facilities like"
               )}
             </Typography>
 
@@ -635,7 +640,7 @@ const InfrastructureMDAFC = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                    "3.4.2 Number of desktops/laptops available for student’s usage"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

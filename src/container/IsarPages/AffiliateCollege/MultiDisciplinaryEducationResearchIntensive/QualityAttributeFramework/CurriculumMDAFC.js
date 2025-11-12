@@ -161,7 +161,7 @@ const CurriculumMDAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
+                    "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                   )}
                 </Typography>
                 <FormControl
@@ -338,7 +338,7 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is through"
+                    "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
                   )}
                 </Typography>
                 <FormControl
@@ -356,6 +356,7 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                     options={[
                       t("Guest lectures on IKS"),
                       t("Seminars/ Workshops on IKS"),
+                      t("None of the above"),
                     ]}
                   />
                   {errorForm1CurriculumIndian.touched &&
@@ -384,7 +385,7 @@ const CurriculumMDAFC = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip
                 title={t(
-                  "Sample evidence may be sought during verification for the claims made"
+                  "1.3.1 Sample evidence may be sought during verification for the claims made"
                 )}
               />
             </Box>
@@ -410,6 +411,7 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                   t("Teachers"),
                   t("Employers / Local Industry"),
                   t("Alumni"),
+                  t("None of the above"),
                 ]}
               />
               {errorForm1CurriculumFeedback.touched &&
