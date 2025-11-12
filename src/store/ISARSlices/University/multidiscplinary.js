@@ -388,6 +388,7 @@ const initialState = {
     //   { purpose: "", fileId: "", optionId: "", questionId: "", previewUrl: "" },
     // ],
     form7Field12: "", // Auto calc
+    form7Field13: "",
 
     // Form 8 - Student Outcomes
     form8Student1: "", // Auto calc

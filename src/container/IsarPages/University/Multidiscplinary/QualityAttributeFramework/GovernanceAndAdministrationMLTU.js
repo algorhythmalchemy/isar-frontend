@@ -44,6 +44,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
   const [form7Field10, errorForm7Field10] = useField("form7Field10");
   const [form7Field11, errorForm7Field11] = useField("form7Field11");
   const [form7Field12, errorForm7Field12] = useField("form7Field12");
+  const [form7Field13, errorForm7Field13] = useField("form7Field13");
 
   useEffect(() => {
     const isValidInstId =
@@ -158,6 +159,10 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
         setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
 
         // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
+        setFieldValue(
+          "form7Field13",
+          res?.facultyRetention?.teachersWorkedInTheInstitution
+        );
       }
     } catch (err) {
       console.error(err);
@@ -182,7 +187,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -205,6 +210,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     t(
                       "Special focus given in IDP for Multi-disciplinary programs and Research"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -246,6 +252,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -261,9 +268,8 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  a.{" "}
                   {t(
-                    "Total number of autonomous colleges affiliated to the University"
+                    "7.2.2.1 Total number of autonomous colleges affiliated to the University"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -276,8 +282,9 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  b.{" "}
-                  {t("Total number of colleges affiliated to the University")}
+                  {t(
+                    "7.2.2.2 Total number of colleges affiliated to the University"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -309,7 +316,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -330,6 +337,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                       "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -354,7 +362,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
+                    "7.4.1 The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -373,6 +381,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     t(
                       "Curriculum, Academic regulation, calendar circulars, etc"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -397,7 +406,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "7.5.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -427,6 +436,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                       "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
                     ),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -460,6 +470,11 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     }
                   />
                 </Box>
+                <Typography variant="h6">
+                  {t(
+                    "7.6.1 The Institution has taken following efforts for employability"
+                  )}
+                </Typography>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
                   and non-teaching staff which include the following:
@@ -480,6 +495,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -515,7 +531,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.7.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -531,6 +547,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -553,7 +570,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                    "7.8.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -577,6 +594,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                     ),
                     t("Secured IT System"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -600,7 +618,7 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The University promotes national and/or international Collaborations through"
+                    "7.9.1 The University promotes national and/or international Collaborations through"
                   )}
                 </Typography>
               </Grid>
@@ -647,13 +665,27 @@ const GovernanceAndAdministrationMLTU = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of full-time teachers retained during the last three years"
+                    "7.10.1 Percentage of full-time teachers retained during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={form7Field12.name}
                     value={form7Field12.value}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.10.1.1 Number of full time teachers worked in the institution throughout the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form7Field13.name}
+                    value={form7Field13.value}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>

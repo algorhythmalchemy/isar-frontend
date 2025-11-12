@@ -445,7 +445,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years (excluding multidisciplinary)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -466,7 +466,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
                   {t(
-                    "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                    "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years "
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -592,7 +592,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
+              <Typography variant="h6">
+                {t(
+                  "9.3 Research Quality (Data will be fetched from institute)"
+                )}
+              </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
@@ -699,6 +703,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.3 Number of PhDs awarded by the institution in multidisciplinary area during the last three years"
+                  )}
+                </Typography>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.4.3.1 Number of PhDs awarded by the institution in multidisciplinary area during the last three years"
                   )}
                 </Typography>
 
@@ -833,12 +842,12 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "9.5.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.5.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "9.5.1.1  The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
 
@@ -854,7 +863,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
-                    "9.5.2 Number of PhD Scholars enrolled during the last three years"
+                    "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
                   )}
                 </Typography>
 
@@ -1091,17 +1100,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
-            <Typography sx={{ mb: 1 }}>
+            {/* <Typography sx={{ mb: 1 }}>
               {t(
                 "9.7.1 Number of consultancy projects and their revenue during the last three years"
               )}
-            </Typography>
+            </Typography> */}
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.1 Number of consultancy projects excluding in multidisciplinary area year-wise during the last three years"
+                    "9.7.1 Number of consultancy projects excluding in multidisciplinary area year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1117,7 +1126,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.2 Revenue generated through consultancy projects excluding in multidisciplinary area year-wise during the last three years"
+                    "9.7.2 Revenue generated through consultancy projects excluding in multidisciplinary area year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1135,7 +1144,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.1.3 Number of consultancy projects and their revenue in multidisciplinary area during the last three years"
+                    "9.7.3 Number of consultancy projects and their revenue in multidisciplinary area during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -1153,7 +1162,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.7.4 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
@@ -1174,7 +1183,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.7.4.1 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>

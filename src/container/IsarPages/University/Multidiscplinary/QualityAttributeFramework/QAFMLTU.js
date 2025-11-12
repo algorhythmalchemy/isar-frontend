@@ -1183,6 +1183,10 @@ const QAFMLTU = () => {
           id: "7.10",
           retentionPercentage: stepValues?.form7Field12,
         },
+        facultyRetention: {
+          id: "7.10.1.1",
+          teachersWorkedInTheInstitution: stepValues?.form7Field13,
+        },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
     } else if (MLTUniversitycurrentStep == 7) {

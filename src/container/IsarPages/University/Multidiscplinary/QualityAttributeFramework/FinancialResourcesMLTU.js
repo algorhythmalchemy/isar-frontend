@@ -264,7 +264,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -384,7 +384,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
                   )}
                 </Typography>
               </Grid>
@@ -491,7 +491,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     {t(
-                      "4.1.2 Ratio of Capital/ Plan Income from multi-disciplinary centre Vs Capital/ Plan Expenditure towards multi- disciplinary centre"
+                      "4.1.3 Ratio of Capital/ Plan Income from multi-disciplinary centre Vs Capital/ Plan Expenditure towards multi- disciplinary centre"
                     )}{" "}
                   </Typography>
                   <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
@@ -502,7 +502,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                   <Grid size={{ xs: 12 }}>
                     <Typography variant="body1" gutterBottom>
                       {t(
-                        "4.1.2.1 Amount received towards capital expenditure of multi- discipline centre during last three years"
+                        "4.1.3.1 Amount received towards capital expenditure of multi- discipline centre during last three years"
                       )}
                     </Typography>
                     {/* <FormControl
@@ -625,7 +625,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                   <Grid size={{ xs: 12 }}>
                     <Typography variant="body1" gutterBottom>
                       {t(
-                        "4.1.2.2 Expenditure incurred onwards capital expenditure of multi-discipline centre during last three years"
+                        "4.1.3.2 Expenditure incurred onwards capital expenditure of multi-discipline centre during last three years"
                       )}
                     </Typography>
                   </Grid>
@@ -747,7 +747,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.2.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
             </Box>
 
@@ -756,7 +756,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                    "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -876,7 +876,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                    "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                   )}
                 </Typography>
                 {/* <FormControl
@@ -997,14 +997,14 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
                     {t(
-                      "4.2.2 Percentage of revenue income through multi-disciplinary programs and researches"
+                      "4.2.3 Percentage of revenue income through multi-disciplinary programs and researches"
                     )}
                   </Typography>
                 </Box>
 
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.2.2.1 Total revenue income through through multi-disciplinary programs and researches"
+                    "4.2.3.1 Total revenue income through through multi-disciplinary programs and researches"
                   )}
                 </Typography>
               </Grid>
@@ -1128,7 +1128,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Strategies for financial sustainability and Controls include:"
+                    "4.3.1 Strategies for financial sustainability and Controls include"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -1139,6 +1139,7 @@ const FinancialResourcesMLTU = ({ setCountValue }) => {
                     t("Funds kept for exigencies"),
                     t("Internal audits"),
                     t("External/statutory audit"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
