@@ -242,7 +242,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
               )}
             </Typography>
             {/* % admitted */}
@@ -255,7 +255,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.1 Total number students admitted in the first year of
+                8.1.1.1 Total number students admitted in the first year of
                 various programmes year-wise, during the last three years
               </Typography>
               <FinancialYearField
@@ -270,7 +270,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.2 Total number of sanctioned seats in the first year of
+                8.1.1.2 Total number of sanctioned seats in the first year of
                 various programmes year-wise, during the last three years
               </Typography>
               <FinancialYearField
@@ -406,7 +406,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Pass percentage of students during last three years (excluding backlog students) during the last three years."
+                "8.2.1 Pass percentage of students during last three years (excluding backlog students) during the last three years."
               )}
             </Typography>
             {/* % admitted */}
@@ -419,7 +419,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.1 Number of final year students who passed the university
+                8.2.1.1 Number of final year students who passed the university
                 examination year-wise during the last three years
               </Typography>
               <FinancialYearField
@@ -433,7 +433,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.2 Number of final year students who appeared for the
+                8.2.1.2 Number of final year students who appeared for the
                 university examination year-wise during the last three years
               </Typography>
               <FinancialYearField
@@ -560,7 +560,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.1 Number of graduates progressing to higher education/
+                8.3.1.1 Number of graduates progressing to higher education/
                 placement/ employment, self-employment /entrepreneur and
                 research year-wise during the last three years.
               </Typography>
@@ -578,7 +578,7 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.2 Percentage of students qualifying in CTET /TET and RCI
+                8.3.1.2 Percentage of students qualifying in CTET /TET and RCI
                 registration during the last three years
               </Typography>
               {/* <Typography variant="body1" gutterBottom>

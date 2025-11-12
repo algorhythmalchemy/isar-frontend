@@ -207,7 +207,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Student centered Teaching-learning strategies include
+                  5.1.1 Student centered Teaching-learning strategies include
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
@@ -255,8 +255,8 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Effective use of the Institution’s LMS is reflected through
-                  the following:
+                  5.2.1 Effective use of the Institution’s LMS is reflected
+                  through the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5EffectiveUses"
@@ -266,6 +266,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
+                    t("No LMS Facility"),
                   ]}
                 />
               </Grid>
@@ -290,7 +291,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Mechanisms are in place to honour and address student
+                  5.3.1 Mechanisms are in place to honour and address student
                   diversities
                 </Typography>
                 <MultiSelectCheckboxField
@@ -306,6 +307,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Multilingual teaching learning process",
                     "Formal identification of learning needs",
                     "Providing textbooks / reference books in Bhartiya Bhashas",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -328,8 +330,8 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Mechanisms of internal assessment is transparent robust and
-                  time bound; Institution adopts the following in internal
+                  5.4.1 Mechanisms of internal assessment is transparent robust
+                  and time bound; Institution adopts the following in internal
                   evaluation
                 </Typography>
                 <MultiSelectCheckboxField
@@ -341,6 +343,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Provision of improvement opportunities",
                     "Internal assessment Grievance Redressal System",
                     "Assessment aligned with PLOs and CLOs",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -469,6 +472,7 @@ post */}
                     "Regularity, initiative and commitment",
                     "Adaptation to Understanding of school and its resources",
                     "Planning and preparation for teaching",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -502,6 +506,7 @@ post */}
                     "Gender sensitivity in classroom",
                     "Communicating with persons of different disabilities: Braille, Sign language and Speech training",
                     "E-content development",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

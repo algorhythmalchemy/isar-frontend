@@ -21,9 +21,7 @@ import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -60,6 +58,9 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
+  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+    "form3InfrastructureType"
+  );
   const [form3Infrastructure1, errorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
   );
@@ -173,6 +174,11 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
             res?.learningResources?.percentageOfExpenditure
           );
 
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
+
           setFieldValue("form3Infrastructure5", [
             res?.learningResources?.expenditureOnBooks,
             res?.learningResources?.totalExpenditureExcludingSalary,
@@ -234,15 +240,81 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.1 Physical Infrastructure</Typography>
-              <HelpTooltip title="Physical infrastructure facilities" />
+              <Typography variant="h6">
+                {t("3.1 Physical Infrastructure")}
+              </Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              The physical infrastructure facilities available in the
-              institution includes (as per the requirements stipulated by the
-              statutory authorities) Essential and auxiliary
+              {t(
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+              )}
             </Typography>
 
+            {/* <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+                gap: 1, // optional spacing between buttons
+                mt: 2, // optional margin‑top
+              }}
+            >
+              <Box>
+                <Button
+                  variant={
+                    values?.form3InfrastructureType === "Essential"
+                      ? "contained"
+                      : "outlined"
+                  }
+                  onClick={() => {
+                    setFieldValue("form3InfrastructureType", "Essential");
+                  }}
+                >
+                  {t("Essential")}
+                </Button>
+                {getIn(touched, "form3Infrastructure1") &&
+                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                      {getIn(errors, "form3Infrastructure1")}
+                    </Typography>
+                  )}
+              </Box>
+
+              <Box>
+                <Button
+                  variant={
+                    values?.form3InfrastructureType === "Auxilliary"
+                      ? "contained"
+                      : "outlined"
+                  }
+                  onClick={() => {
+                    setFieldValue("form3InfrastructureType", "Auxilliary");
+                  }}
+                >
+                  {t("Auxilliary")}
+                </Button>
+                {getIn(touched, "form3InfrastructureAuxilliary2") &&
+                  typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
+                    "string" && (
+                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                      {getIn(errors, "form3InfrastructureAuxilliary2")}
+                    </Typography>
+                  )}
+              </Box>
+            </Box> */}
+
+            {/* {values?.form3InfrastructureType === "Essential" ? (
+              <FacilitiesTable
+                name={form3Infrastructure1.name}
+                value={form3Infrastructure1.value}
+                FACILITIES={table1}
+              />
+            ) : (
+              <FacilitiesTable2
+                name={form3InfrastructureAuxilliary2.name}
+                value={form3InfrastructureAuxilliary2.value}
+                FACILITIES={table2}
+              />
+            )} */}
             <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
               {t("Essential Facilities")}
             </Typography>
@@ -272,9 +344,9 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
               <HelpTooltip title="Resources expenditure" />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              Percentage of expenditure on purchase/subscription  Audited
-              income of books, e-books and digital resources during last and
-              expenditure three years
+              {t(
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+              )}
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -282,21 +354,23 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
             />
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1 Expenditure on purchase/subscription of books, e-books and
-              digital resources year-wise during last three years (INR in Lakhs)
+              {t(
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              )}
             </Typography>
 
-            {/* <FormControl>
+            <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
-              3.2.2 Total expenditure excluding salary year-wise during the last
-              three years (INR in Lakhs)
+              {t(
+                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              )}
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
@@ -305,13 +379,29 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
                 "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
                 "Total expenditure excluding salary (INR in Lakhs)",
               ]}
+              label={t("Financial Year")}
+              InputMode="decimal"
+              Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Audited income and expenditure statement of the institution to be signed by CA/ competent authority highlighting relevant expenditure claimed for purchase of books e-books /subscription and digital resources",
+                          "Invoices of the purchases/subscriptions",
+                          "Duly certified extract of expenditure in the prescribed format (Refer Annexure III)",
+                          "Library advisory committee report for assessment period",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure6Doc.value.map((item, idx) => (
@@ -393,24 +483,36 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                3.3 Divyangjan-friendly Facilities
+                {t("3.3 Divyangjan-friendly Facilities")}
               </Typography>
-              <HelpTooltip title="Accessibility facilities" />
             </Box>
             <Typography variant="h6">
-              The institution has Divyangjan-friendly, barrierfree environment
-              facilities like:
+              {t(
+                "3.3.1 The institution has Divyangjan-friendly, barrierfree environment facilities like"
+              )}
             </Typography>
 
             <MultiSelectCheckboxField
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                "Built environment with ramps/lifts, appropriate signage / CCTV / wheel chair friendly corridors / Public address system / well-lit classrooms / noise free fans / priority seating / multimodal learning opportunities and other facilities for easy access to Learning.",
-                "Diversity and disability committee as per UGC norms",
-                "Compilation of relevant documents related to applicable exemptions / concessions / reservations for learning and examinations",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment, magnifying reading set, braille book, information on Indian Sign Language",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                t(
+                  "Built environment with ramps/lifts, appropriate signage / CCTV / wheel chair friendly corridors / Public address system / well-lit classrooms / noise free fans / priority seating / multimodal learning opportunities and other facilities for easy access to Learning."
+                ),
+                t("Diversity and disability committee as per UGC norms"),
+                t(
+                  "Compilation of relevant documents related to applicable exemptions / concessions / reservations for learning and examinations"
+                ),
+                t(
+                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment, magnifying reading set, braille book, information on Indian Sign Language"
+                ),
+                t(
+                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                ),
+                t("None of the above"),
+                // t(
+                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                // ),
               ]}
             />
           </CardContent>
@@ -422,19 +524,22 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.4 IT Infrastructure</Typography>
+              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
               <HelpTooltip title="IT infrastructure facilities" />
             </Box>
 
-            <Typography variant="h6">
-              The IT infrastructure facilities available in the institution viz:
+            <Typography gutterBottom sx={{ mt: 1 }}>
+              {t(
+                "The IT infrastructure facilities available in the institution viz:"
+              )}
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  3.4.1 Total available bandwidth of internet connection in the
-                  Institution (in MBPS)
+                  {t(
+                    "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -458,22 +563,34 @@ const InfrastructureTEAFC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography>
-                  3.4.2.1 Number of desktops/laptops available for student’s
-                  usage
+                  {t(
+                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
-                  <HelpTooltip title="Upload your curriculum‐6 supporting docs here" />
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Bills with GST numbers of the latest completed academic year highlighting internet connection plan, speed and bandwidth",
+                          "Purchase bills with GST numbers of the purchases/Stock registers accounting for the number of computers claimed",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                 </Box>
 
                 {form3Infrastructure11Doc.value.map((item, idx) => (

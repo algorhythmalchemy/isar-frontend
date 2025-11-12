@@ -216,7 +216,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Institution has established domain-related clubs
+                  6.1.1 Institution has established domain-related clubs
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -226,6 +226,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Domain Clubs",
                     "Workshops, Seminars, any other activities conducted by the clubs",
                     "Participation of other institutions in such activities conducted by the clubs",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -258,6 +259,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
                     "Participation of other institutions in the activities of the clubs",
                     "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -374,8 +376,8 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Activities or clubs involved in promoting mental well-being of
-                  students/faculty/staff
+                  6.3.1 Activities or clubs involved in promoting mental
+                  well-being of students/faculty/staff
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -387,6 +389,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Meditation",
                     "Mentoring",
                     "Availability of trained counsellors",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -408,8 +411,8 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="h6">
-                  Activities which focus on inculcating values, ethics, morals,
-                  etc., during the last three years.
+                  6.4.1 Activities which focus on inculcating values, ethics,
+                  morals, etc., during the last three years.
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form6Field4Mulity"
@@ -418,6 +421,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Courses on Value Education (credit)",
                     "Lectures/seminars on Value Education",
                     "MeditatBrainstorming and other regular practices related to lecture/seminars Value Educationion",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -475,6 +479,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Energy literacy awareness",
                     "Electoral literacy",
                     "Any other to be specified",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -494,6 +499,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Awareness camps for disease / disorder",
                     "Sex education camp",
                     "Vaccination awareness",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

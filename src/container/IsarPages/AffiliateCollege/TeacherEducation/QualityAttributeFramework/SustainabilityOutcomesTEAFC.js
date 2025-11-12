@@ -400,8 +400,8 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The institution effectively implements measures to conserve
-                  resources and manage waste through:
+                  10.2.1 The institution effectively implements measures to
+                  conserve resources and manage waste through:
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
@@ -414,6 +414,8 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                     "Bio-Waste Management",
                     "e-Waste Management",
                     "Paper waste recycling",
+                    "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -451,8 +453,8 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The facilities for alternate sources of energy and energy
-                  conservation measures in the institution includes:
+                  10.3.1 The facilities for alternate sources of energy and
+                  energy conservation measures in the institution includes:
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"
@@ -466,6 +468,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                     "Sensor-based energy conservation",
                     "Use of LED bulbs/ power efficient equipment",
                     "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -490,8 +493,8 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Environmental Quality of the institution and its surrounding
-                  is regularly monitored by:
+                  10.4.1 Environmental Quality of the institution and its
+                  surrounding is regularly monitored by:
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.4"
@@ -500,6 +503,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   options={[
                     "Energy Audit",
                     "Maintaining Clean and Green Campus",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

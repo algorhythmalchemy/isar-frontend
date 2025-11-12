@@ -144,9 +144,9 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.1 The Institution has clearly stated its vision and mission
-                  which are aligned with the Institutional Development Plan
-                  (IDP) / strategic plan through:
+                  7.1.1 The Institution has clearly stated its vision and
+                  mission which are aligned with the Institutional Development
+                  Plan (IDP) / strategic plan through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field1"
@@ -154,6 +154,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   options={[
                     "The IDP/ strategic plan along with long term goals, Operational Goals, clearly defined milestones are widely published and hosted on institutional website",
                     "Displaying vision and mission, values and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -187,6 +188,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Delegation of academic powers",
                     "Adaptive/ distributed Leadership",
                     "Effective feedback system Inclusion and diversity in leadership (e.g.gender/cadre)",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -210,8 +212,8 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The institution has a dynamic Internal Quality Assurance Cell
-                  /System and its facets are:
+                  7.3.1 The institution has a dynamic Internal Quality Assurance
+                  Cell /System and its facets are:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field3"
@@ -221,6 +223,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "IQAC/IQAS intertwines its activities through various committees of the institution",
                     "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
                     "Practice of Quality Circles",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -246,9 +249,9 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff and other beneficiaries which include
-                  the following:
+                  7.4.1 The Institution has effective welfare measures for
+                  teaching and non-teaching staff and other beneficiaries which
+                  include the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field4"
@@ -261,6 +264,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Scholarships for needy students, free ships/ fee waivers",
                     "CAS and other promotion avenues for faculty and staff",
                     "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -293,8 +297,8 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has the following redressal cells to resolve
-                  grievances
+                  7.5.1 The Institution has the following redressal cells to
+                  resolve grievances
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field5"
@@ -307,6 +311,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
                     "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -339,8 +344,8 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has implemented policy on Digital India and
-                  its e-governance activities are reflected through:
+                  7.6.1 The Institution has implemented policy on Digital India
+                  and its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field6"
@@ -353,6 +358,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Finance and Accounts through digital systems",
                     "Use of e-governance/ institutional MIS/ERP or similar platform",
                     "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
