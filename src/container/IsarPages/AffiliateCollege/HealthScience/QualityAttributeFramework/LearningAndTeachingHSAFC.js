@@ -205,7 +205,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Teaching-learning strategies include
+                  5.1.1 Teaching-learning strategies include
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
@@ -276,6 +276,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Interdisciplinary and trans-disciplinary knowledge and skills",
                     "Clinical clerkship (learner doctor method of clinical training) to expose every learner to all aspects of clinical car ",
                     "Knowledge and complementary role of Indian System of Medicine in healthcare",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -311,8 +312,8 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Effective use of the Institution’s LMS is reflected through
-                  the following:
+                  5.2.1 Effective use of the Institution’s LMS is reflected
+                  through the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5EffectiveUses"
@@ -322,6 +323,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -372,6 +374,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Early Clinical Exposure in hospital and community settings",
                     "Elective courses in Intra-disciplinary, Inter- disciplinary and trans-disciplinary domains (AI, ML, IOT, 3D Printing, Computational Biology, Robotics etc.)",
                     "Opportunities for community-based learning (eg. FAP, DRP)",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -531,7 +534,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Support for Differential Learning includes:
+                  5.4.1 Support for Differential Learning includes:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
@@ -542,6 +545,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

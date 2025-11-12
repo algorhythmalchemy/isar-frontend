@@ -242,7 +242,7 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -257,8 +257,9 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
                       "Participation of other institutions in such activities conducted by the clubs "
                     ),
                     t(
-                      "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
+                      "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -282,7 +283,7 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -297,8 +298,9 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
                       "Participation of other institutions in the activities of the clubs"
                     ),
                     t(
-                      "Involvement of local Cultural/Professional organisations in such activities of the clubs "
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -327,7 +329,7 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well- being for students/faculty/staff"
+                    "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
                   )}
                 </Typography>
 
@@ -340,6 +342,7 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -676,8 +679,8 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
                     t("School reach-out programmes"),
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
-                    t("Vocational training"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -694,6 +697,7 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

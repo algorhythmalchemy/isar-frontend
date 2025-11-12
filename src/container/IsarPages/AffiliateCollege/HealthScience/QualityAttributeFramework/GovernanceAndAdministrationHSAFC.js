@@ -205,9 +205,9 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.1 The Institution has clearly stated its vision and mission
-                  which are aligned with the Institutional Development Plan
-                  (IDP) / strategic plan through:
+                  7.1.1 The Institution has clearly stated its vision and
+                  mission which are aligned with the Institutional Development
+                  Plan (IDP) / strategic plan through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field1"
@@ -215,6 +215,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   options={[
                     "The IDP/strategic plan along with long-term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional websit ",
                     "Displaying vision and mission and quality policy in various strategic locations, on th  website, brochures, and advertisements",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -248,6 +249,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Delegation of financial powers",
                     "Effective feedback system",
                     "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -271,8 +273,8 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The institution has a dynamic Internal Quality Assurance Cell
-                  /System and its facets are:
+                  7.3.1 The institution has a dynamic Internal Quality Assurance
+                  Cell /System and its facets are:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field3"
@@ -282,6 +284,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "IQAS/IQAC involves all relevant stakeholders",
                     "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
                     "Practice of Quality Circles",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -310,7 +313,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
               <Grid container direction="column" spacing={2}>
                 <Grid size={{ xs: 12 }}>
                   <Typography sx={{ mb: 1 }}>
-                    Number of non-credit (Value-added courses outside the
+                    7.4.1 Number of non-credit (Value-added courses outside the
                     curriculum) courses offered during the last three years.
                   </Typography>
                   <FormControl
@@ -424,6 +427,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Immunization for all care givers and trainees",
                     "Documented antimicrobial usage policy",
                     "Patient Safety Manuals",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -441,6 +445,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "PTraining and awareness in Hospital infection control, Patient safety etc",
                     "Mock Drills",
                     "Hospital quality indicators",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -461,25 +466,26 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   <Typography variant="h6">
                     7.5 Student and Employee Welfare
                   </Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
+                          "Avoid programmes conducted as part of the curriculum",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
+
                 <Typography variant="body1" gutterBottom>
                   7.5.1 The Institution has effective welfare measures for
                   teaching and non-teaching staff and other beneficiaries which
                   include the following:
                 </Typography>
-                <HelpTooltip
-                  title={
-                    <ul>
-                      {[
-                        "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
-                        "Avoid programmes conducted as part of the curriculum",
-                      ].map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  }
-                />
 
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
@@ -496,6 +502,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Scholarships for needy students, free ships/ fee waivers",
                     "CAS and other promotion avenues for faculty and staff",
                     "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -542,6 +549,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Mentoring/Career counselling for Employability",
                     "Job-ready courses",
                     "Any other employability-related initiatives",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -563,8 +571,8 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has the following redressal cells to resolve
-                  grievances:
+                  7.7.1 The Institution has the following redressal cells to
+                  resolve grievances:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field7"
@@ -576,7 +584,8 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Grievance redressal Cell",
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
-                    "Specify if, there is any other Cell",
+                    "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -597,8 +606,8 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  The Institution has implemented policy on Digital India and
-                  its e-governance activities are reflected through:
+                  7.8.1 The Institution has implemented policy on Digital India
+                  and its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field8"
@@ -611,6 +620,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Finance and Accounts through digital systems",
                     "Use of e-governance/ institutional MIS/ERP or similar platform",
                     "Any other, please specify",
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

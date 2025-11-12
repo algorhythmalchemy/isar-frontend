@@ -194,6 +194,11 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
           setFieldValue("form3InfrastructureAuxilliary2", auxiliaries);
 
           setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
+
+          setFieldValue(
             "form3Infrastructure7",
             res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
               (item) => ({
@@ -201,11 +206,6 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                 documents: item,
               })
             )
-          );
-
-          setFieldValue(
-            "form3Infrastructure3Auto",
-            res?.learningResources?.percentageOfExpenditure
           );
 
           setFieldValue("form3Infrastructure5", [
@@ -345,7 +345,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -465,13 +465,13 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
               )}
             </Typography>
 
-            {/* <FormControl>
+            <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
               3.2.1.2
@@ -693,7 +693,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
             </Box>
             <Typography variant="h6">
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "3.3.1 The institution has Divyangjan-friendly, barrierfree environment facilities like"
               )}
             </Typography>
 
@@ -712,6 +712,8 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
                   "Assistive technology and facilities for Divyangjan- accessible "
                 ),
                 t(" website, screen-reading software, mechanized equipment"),
+                t("None of the above"),
+
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),
