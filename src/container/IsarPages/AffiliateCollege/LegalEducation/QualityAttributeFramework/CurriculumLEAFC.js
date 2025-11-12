@@ -128,13 +128,17 @@ const CurriculumLEAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.1 Academic Enrichment</Typography>
+              <Typography variant="h6">
+                {t("1.1 Academic Enrichment")}
+              </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      "Random 5% sample (system generated) will be asked",
-                      "Renaming/minor changes in the course content not to be claimed",
+                      t("Random 5% sample (system generated) will be asked"),
+                      t(
+                        "Renaming/minor changes in the course content not to be claimed"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -145,8 +149,9 @@ const CurriculumLEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Number of non-credit (Value-added courses outside the
-                  curriculum) courses offered during the last three years.
+                  {t(
+                    "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
+                  )}
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -170,13 +175,17 @@ const CurriculumLEAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
-                          "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
+                          t(
+                            "List of newly introduced or revised courses (without repeat count) certified by the competent authority"
+                          ),
+                          t(
+                            "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -269,14 +278,18 @@ const CurriculumLEAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    1.2 Indian Knowledge System
+                    {t("1.2 Indian Knowledge System")}
                   </Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Only feedback concerned with curriculum design will be considered",
-                          "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities",
+                          t(
+                            "Only feedback concerned with curriculum design will be considered"
+                          ),
+                          t(
+                            "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -285,7 +298,9 @@ const CurriculumLEAFC = ({ setCountValue }) => {
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  The promotion of Indian Knowledge System (IKS) is through
+                  {t(
+                    "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
+                  )}
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -300,8 +315,9 @@ const CurriculumLEAFC = ({ setCountValue }) => {
                     name={form1CurriculumIndian.name}
                     value={form1CurriculumIndian.value}
                     options={[
-                      "Guest lectures on IKS",
-                      "Seminars/ Workshops on IKS",
+                      t("Guest lectures on IKS"),
+                      t("Seminars/ Workshops on IKS"),
+                      t("None of the above"),
                     ]}
                   />
                   {errorForm1CurriculumIndian.touched &&
@@ -326,14 +342,18 @@ const CurriculumLEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                1.3 Feedback to the affiliating University
+                {t("1.3 Feedback to the affiliating University")}
               </Typography>
-              <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
+              <HelpTooltip
+                title={t(
+                  "Sample evidence may be sought during verification for the claims made"
+                )}
+              />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              Institution obtains feedback on the curriculum from the following
-              stakeholders, and comprehensive feedback is submitted to the
-              University
+              {t(
+                "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
+              )}
             </Typography>
 
             <FormControl
@@ -348,10 +368,13 @@ const CurriculumLEAFC = ({ setCountValue }) => {
                 name={form1CurriculumFeedback.name}
                 value={form1CurriculumFeedback.value}
                 options={[
-                  "Students",
-                  "Teachers",
-                  "Law firms, Judges/ Sr. Counsels/ Employers/ Civil Societies",
-                  "Alumni",
+                  t("Students"),
+                  t("Teachers"),
+                  t(
+                    "Law firms, Judges/ Sr. Counsels/ Employers/ Civil Societies"
+                  ),
+                  t("Alumni"),
+                  t("None of the above"),
                 ]}
               />
               {errorForm1CurriculumFeedback.touched &&

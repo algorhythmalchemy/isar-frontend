@@ -92,11 +92,11 @@ const QAFLEAFC = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: "A. Input Attribute",
+      header: t("A. Input Attribute"),
       sections: [
         {
           key: "curriculum",
-          title: "1. Curriculum",
+          title: t("1. Curriculum"),
           questions: 3,
           form: CurriculumLEAFC,
           total: curriculumFormCount,
@@ -104,7 +104,7 @@ const QAFLEAFC = () => {
         },
         {
           key: "faculty",
-          title: "2. Faculty Resources",
+          title: t("2. Faculty Resources"),
           questions: 3,
           form: FacultyResourcesLEAFC,
           total: facultyFormCount,
@@ -112,7 +112,7 @@ const QAFLEAFC = () => {
         },
         {
           key: "infrastructure",
-          title: "3. Infrastructure",
+          title: t("3. Infrastructure"),
           questions: 4,
           form: InfrastructureLEAFC,
           total: infrastructureFormCount,
@@ -120,7 +120,7 @@ const QAFLEAFC = () => {
         },
         {
           key: "financial",
-          title: "4. Financial Resources & Management",
+          title: t("4. Financial Resources & Management"),
           questions: 1,
           form: FinancialResourcesLEAFC,
           total: financialFormCount,
@@ -129,27 +129,27 @@ const QAFLEAFC = () => {
       ],
     },
     {
-      header: "B. Process Attribute",
+      header: t("B. Process Attribute"),
       sections: [
         {
           key: "learningTeaching",
-          title: "5. Learning & Teaching",
+          title: t("5. Learning & Teaching"),
           questions: 4,
           form: LearningAndTeachingLEAFC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
         },
         {
-          key: "Extended",
-          title: "6. Extended Curricular Engagements",
+          key: "extended",
+          title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularLEAFC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
         },
         {
-          key: "Governance",
-          title: "7. Governance & Administration",
+          key: "governance",
+          title: t("7. Governance & Administration"),
           questions: 7,
           form: GovernanceAndAdministrationLEAFC,
           total: governanceFormCount,
@@ -158,11 +158,11 @@ const QAFLEAFC = () => {
       ],
     },
     {
-      header: "C. Outcome Attribute",
+      header: t("C. Outcome Attribute"),
       sections: [
         {
           key: "studentOutcomes",
-          title: "8. Student Outcomes",
+          title: t("8. Student Outcomes"),
           questions: 5,
           form: StudentOutcomesLEAFC,
           total: studentOutcomesFormCount,
@@ -170,15 +170,15 @@ const QAFLEAFC = () => {
         },
         {
           key: "researchInnovation",
-          title: "9. Research & Innovation Outcomes",
+          title: t("9. Research & Innovation Outcomes"),
           questions: 2,
           form: ResearchAndInnovationLEAFC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
         },
         {
-          key: "Sustainability",
-          title: "10. Sustainability Outcomes including Green Initiatives",
+          key: "sustainability",
+          title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesLEAFC,
           total: sustainabilityFormCount,
@@ -187,11 +187,11 @@ const QAFLEAFC = () => {
       ],
     },
     {
-      header: "D. Extended Attribute",
+      header: t("D. Extended Attribute"),
       sections: [
         {
           key: "uniqueness",
-          title: "11. Uniqueness-Impact/Situatedness",
+          title: t("11. Uniqueness‑Impact/Situatedness"),
           questions: 1,
           form: UniquenessImpactLEAFC,
           total: uniquenessFormCount,
@@ -398,9 +398,9 @@ const QAFLEAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -462,9 +462,9 @@ const QAFLEAFC = () => {
         });
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -621,12 +621,6 @@ const QAFLEAFC = () => {
             stepValues?.form2FacultyTeachersInDevelopmentProgramsCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentDoc,
         },
-        facultyDevelopmentTrainingDto: {
-          id: "2.3.2.1",
-          facultySponsoredForTrainingCount:
-            stepValues?.form2FacultySponsoredForTrainingCount,
-          supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
-        },
       };
       submitFacultyResourcesForm2(form2PayLoad);
     } else if (collegeAFCCurrentStep == 2) {
@@ -669,6 +663,7 @@ const QAFLEAFC = () => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
+          expenditureYearWise: stepValues?.form3Infrastructure4,
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -790,9 +785,10 @@ const QAFLEAFC = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            interCollegiate: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -816,12 +812,11 @@ const QAFLEAFC = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };
@@ -980,7 +975,7 @@ const QAFLEAFC = () => {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
@@ -1149,7 +1144,8 @@ const QAFLEAFC = () => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                Answered: {item?.total} / {item.questions}
+                                {t("Answered")}: {item?.total} /{" "}
+                                {item.questions}
                               </Typography>
                             )}
                           </Box>

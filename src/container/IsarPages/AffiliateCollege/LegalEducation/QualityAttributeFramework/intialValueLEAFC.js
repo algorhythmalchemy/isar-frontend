@@ -170,6 +170,7 @@ const intialValueLEAFC = {
   form6Field3: [],
   form6Field4: "",
   form6Field5: "",
+  form6Field4Mulity: [],
   form6Field6Doc: [
     {
       purpose: "",
@@ -181,6 +182,7 @@ const intialValueLEAFC = {
   ],
   form6Field7: "",
   form6Field8: [
+    { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
     { year1: "", year2: "", year3: "" },
@@ -200,6 +202,13 @@ const intialValueLEAFC = {
   // form6OtherCommunityFile: [],
   form6Field11: [],
   form6Field12: [],
+  form6Field12Doc: {
+    purpose: "",
+    fileId: "",
+    optionId: "",
+    questionId: "6.6.3",
+    previewUrl: "",
+  },
 
   // Form 7 - Governance & Administration
   form7Field1: [],
