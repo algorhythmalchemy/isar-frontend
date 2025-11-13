@@ -477,6 +477,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   t("solar techician roles"),
                   t("agriculture entrepreneur"),
                   t("Any other, please specify"),
+                  t("None of the above"),
                 ]}
               />
 
@@ -500,6 +501,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   t(" Cost Savings for Households"),
                   t(" Funding and Market Linkages"),
                   t(" Entrepreneurship Development"),
+                  t("None of the above"),
                 ]}
               />
 
@@ -602,6 +604,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
                     t("Paper waste recycling"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -652,6 +655,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -689,6 +693,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
                     t("Use of electric vehicles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

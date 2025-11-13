@@ -263,6 +263,7 @@ const LearningAndTeachingRARATC = ({ setCountValue }) => {
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
                     t("Blended learning support"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -292,7 +293,7 @@ const LearningAndTeachingRARATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Nature of industry-academia collaborations and activities including the following:"
+                    "Nature of industry-academia collaborations and activities including the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -304,6 +305,7 @@ const LearningAndTeachingRARATC = ({ setCountValue }) => {
                       "Collaborative workshops/ seminars/conferences/Webinars with local industry and other stakeholders"
                     ),
                     t("Educational tour/Field/Industry visit"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -367,7 +369,7 @@ const LearningAndTeachingRARATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Support for Differential Learning includes:")}
+                  {t("Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
@@ -379,6 +381,7 @@ const LearningAndTeachingRARATC = ({ setCountValue }) => {
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

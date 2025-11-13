@@ -248,6 +248,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
                     t(
                       "Involvement of local Industry/Professional/local bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -288,6 +289,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
                     t(
                       "Involvement of local  Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -329,6 +331,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -504,7 +507,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -517,7 +520,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
@@ -655,6 +658,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
                     t("Electoral literacy"),
                     t("Vocational training"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -671,6 +675,7 @@ const ExtendedCurricularRARATC = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.2"
                 />
