@@ -1199,7 +1199,7 @@ const QAFMLTU = () => {
           studentsAdmittedInMultidisciplinaryPrograms:
             stepValues?.form8Student8121[0],
           sanctionedSeatsInMultidisciplinaryPrograms:
-            stepValues?.form8Student8122,
+            stepValues?.form8Student8122[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -1218,10 +1218,10 @@ const QAFMLTU = () => {
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (MLTUniversitycurrentStep == 8) {

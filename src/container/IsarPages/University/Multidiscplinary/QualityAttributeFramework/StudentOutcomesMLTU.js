@@ -57,8 +57,8 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
     useField("form8Student3Doc");
 
   // Final database section
-  const [form8Student4Doc, errorForm8Student4Doc] =
-    useField("form8Student4Doc");
+  // const [form8Student4Doc, errorForm8Student4Doc] =
+  //   useField("form8Student4Doc");
 
   useEffect(() => {
     const isValidInstId =
@@ -152,11 +152,24 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form8Student8121",
-          res?.studentEnrollment?.studentsAdmittedInMultidisciplinaryPrograms
+          res?.studentEnrollment?.studentsAdmittedInMultidisciplinaryPrograms !=
+            null
+            ? [
+                res?.studentEnrollment
+                  ?.studentsAdmittedInMultidisciplinaryPrograms,
+              ]
+            : [{ year1: "", year2: "", year3: "" }]
         );
+
         setFieldValue(
           "form8Student8122",
-          res?.studentEnrollment?.sanctionedSeatsInMultidisciplinaryPrograms
+          res?.studentEnrollment?.sanctionedSeatsInMultidisciplinaryPrograms !=
+            null
+            ? [
+                res?.studentEnrollment
+                  ?.sanctionedSeatsInMultidisciplinaryPrograms,
+              ]
+            : [{ year1: "", year2: "", year3: "" }]
         );
 
         setFieldValue(
@@ -176,23 +189,23 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
           ]
         );
 
-        setFieldValue(
-          "form8Student4Doc",
-          res?.learningExperienceSurvey?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "8.4",
-              previewUrl: "",
-            },
-            // {
-            //   purpose: "",
-            //   fileId: "",
-            //   questionId: "8.5",
-            //   previewUrl: "",
-            // },
-          ]
-        );
+        // setFieldValue(
+        //   "form8Student4Doc",
+        //   res?.learningExperienceSurvey?.supportingDocuments || [
+        //     {
+        //       purpose: "",
+        //       fileId: "",
+        //       questionId: "8.4",
+        //       previewUrl: "",
+        //     },
+        //     // {
+        //     //   purpose: "",
+        //     //   fileId: "",
+        //     //   questionId: "8.5",
+        //     //   previewUrl: "",
+        //     // },
+        //   ]
+        // );
       }
     } catch (err) {
       console.error(err);
@@ -283,10 +296,13 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
                 )}
               </Typography>
               <FormControl sx={{ mb: 3 }}>
-                <InputTextField
+                <FinancialYearField
                   name={form8Student8121.name}
                   value={form8Student8121.value}
-                  label={t("Please Enter Number")}
+                  option={[
+                    "Number of students admitted in the first year of various multidisciplinary programmes",
+                  ]}
+                  label="Academic Year"
                 />
               </FormControl>
             </Box>
@@ -587,7 +603,7 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
         </Card>
       </Grid>
 
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -663,7 +679,7 @@ const StudentOutcomesMLTU = ({ setCountValue }) => {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };
