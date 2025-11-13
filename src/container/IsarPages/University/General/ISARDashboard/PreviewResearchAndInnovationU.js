@@ -20,10 +20,19 @@ import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewResearchAndInnovationU = ({ formData }) => {
   const { t } = useTranslation();
+  const { instituteData } = useAuth();
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -109,9 +118,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -157,9 +169,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -462,16 +477,19 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {t(
-                              "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration"
+                              "No. of IPRs granted patent, copyright, trademark, Geographical Indication (GI), Design Registration"
                             )}
                           </TableCell>
                           <TableCell align="right">
@@ -530,9 +548,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -611,7 +632,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
+                                {/* <TableCell align="right">
                                   {t("Year-1")}
                                 </TableCell>
                                 <TableCell align="right">
@@ -619,7 +640,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                                 </TableCell>
                                 <TableCell align="right">
                                   {t("Year-3")}
-                                </TableCell>
+                                </TableCell> */}
+                                {yearsData?.map((label) => (
+                                  <TableCell align="right">
+                                    {t(label)}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -671,7 +697,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
+                                {/* <TableCell align="right">
                                   {t("Year-1")}
                                 </TableCell>
                                 <TableCell align="right">
@@ -679,7 +705,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                                 </TableCell>
                                 <TableCell align="right">
                                   {t("Year-3")}
-                                </TableCell>
+                                </TableCell> */}
+                                {yearsData?.map((label) => (
+                                  <TableCell align="right">
+                                    {t(label)}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -744,7 +775,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
+                                {/* <TableCell align="right">
                                   {t("Year-1")}
                                 </TableCell>
                                 <TableCell align="right">
@@ -752,7 +783,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                                 </TableCell>
                                 <TableCell align="right">
                                   {t("Year-3")}
-                                </TableCell>
+                                </TableCell> */}
+                                {yearsData?.map((label) => (
+                                  <TableCell align="right">
+                                    {t(label)}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -804,7 +840,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
+                                {/* <TableCell align="right">
                                   {t("Year-1")}
                                 </TableCell>
                                 <TableCell align="right">
@@ -812,7 +848,12 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                                 </TableCell>
                                 <TableCell align="right">
                                   {t("Year-3")}
-                                </TableCell>
+                                </TableCell> */}
+                                {yearsData?.map((label) => (
+                                  <TableCell align="right">
+                                    {t(label)}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>

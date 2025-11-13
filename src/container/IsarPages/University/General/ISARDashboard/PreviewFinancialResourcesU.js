@@ -21,10 +21,19 @@ import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewFinancialResourcesU = ({ formData }) => {
   const { t } = useTranslation();
+  const { instituteData } = useAuth();
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -128,16 +137,19 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {t(
-                              "Total amount received towards Capital - Government grants, management contributions, loans, endowments, etc."
+                              "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc."
                             )}
                           </TableCell>
                           <TableCell align="right">
@@ -180,9 +192,12 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -254,9 +269,12 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -306,9 +324,12 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>

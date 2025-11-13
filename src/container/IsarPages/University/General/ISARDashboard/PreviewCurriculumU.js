@@ -92,7 +92,7 @@ const PreviewCurriculumU = ({ formData }) => {
     return documents.map((doc, index) => (
       <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
         {showPurpose && (
-          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ fontWeight: 500 }} gutterBottom>
             {doc.purpose}:
           </Typography>
         )}
@@ -169,7 +169,7 @@ const PreviewCurriculumU = ({ formData }) => {
               {t("1.3 Curriculum Flexibility")}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t("Curriculum flexibility is reflected through the following")}
             </Typography>
             {renderSelectedOptions(
               formData?.curriculumFlexibility?.flexibilityOptions?.[0]
@@ -370,7 +370,7 @@ const PreviewCurriculumU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                      "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -391,7 +391,7 @@ const PreviewCurriculumU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                      "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     )}
                   </Typography>
                   <Typography
@@ -428,7 +428,7 @@ const PreviewCurriculumU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of courses introduced or revised across all programmes during the last three years"
+                      "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -449,7 +449,7 @@ const PreviewCurriculumU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "1.8.1 Number of courses introduced or revised across all programmes during the last three years"
+                      "1.8.1.1 Number of courses introduced or revised across all programmes during the last three years"
                     )}
                   </Typography>
                   <Typography

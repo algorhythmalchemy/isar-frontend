@@ -28,13 +28,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-import { API_VARIANT_TYPE } from "@/utils/constant";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewExtendedProfileU = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
 
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -166,9 +169,12 @@ const PreviewExtendedProfileU = () => {
                   <TableHead>
                     <TableRow>
                       <TableCell>{t("Academic Years")}</TableCell>
-                      <TableCell align="right">{t("Year-1")}</TableCell>
+                      {/* <TableCell align="right">{t("Year-1")}</TableCell>
                       <TableCell align="right">{t("Year-2")}</TableCell>
-                      <TableCell align="right">{t("Year-3")}</TableCell>
+                      <TableCell align="right">{t("Year-3")}</TableCell> */}
+                      {yearsData?.map((label) => (
+                        <TableCell align="right">{t(label)}</TableCell>
+                      ))}
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -233,9 +239,12 @@ const PreviewExtendedProfileU = () => {
                   <TableHead>
                     <TableRow>
                       <TableCell>{t("Academic Years")}</TableCell>
-                      <TableCell align="right">{t("Year-1")}</TableCell>
+                      {/* <TableCell align="right">{t("Year-1")}</TableCell>
                       <TableCell align="right">{t("Year-2")}</TableCell>
-                      <TableCell align="right">{t("Year-3")}</TableCell>
+                      <TableCell align="right">{t("Year-3")}</TableCell> */}
+                      {yearsData?.map((label) => (
+                        <TableCell align="right">{t(label)}</TableCell>
+                      ))}
                     </TableRow>
                   </TableHead>
                   <TableBody>

@@ -20,10 +20,18 @@ import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewStudentOutcomesU = ({ formData }) => {
   const { t } = useTranslation();
+  const { instituteData } = useAuth();
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -97,7 +105,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -118,7 +126,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -130,9 +138,12 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -170,7 +181,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -182,9 +193,12 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -243,7 +257,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -264,7 +278,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
-                      "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -276,9 +290,12 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -362,7 +379,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
-                      "8.2.2 Number of students graduated year-wise, during the last three years"
+                      "8.2.1.2 Number of students graduated year-wise, during the last three years"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -374,9 +391,12 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -477,7 +497,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
       </Grid>
 
       {/* 8.4 Learning Experience (Student and Alumni Feedback survey) */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
@@ -500,7 +520,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
             </Box>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };
