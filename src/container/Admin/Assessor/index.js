@@ -179,9 +179,9 @@ const Assessors = () => {
     setLoading(true);
     deleteAssessorById(user?.userId)
       .then((res) => {
-        loadUsers();
+        loadUsers(page, rowsPerPage);
         notify({
-          message: res?.message || `${selectedUser?.name} Deleted`,
+          message: res?.message || `${user?.name} Deleted`,
           variant: "warning",
           anchorOrigin: {
             vertical: "top",
