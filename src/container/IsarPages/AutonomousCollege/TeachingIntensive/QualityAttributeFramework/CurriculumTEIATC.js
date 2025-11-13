@@ -41,7 +41,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
 
   const [form1Curriculum1, errorForm1Curriculum1] =
     useField("form1Curriculum1");
-     const [form1Curriculum12, errorForm1Curriculum12] =
+  const [form1Curriculum12, errorForm1Curriculum12] =
     useField("form1Curriculum12");
   const [form1Curriculum1Doc, errorForm1Curriculum1Doc] = useField(
     "form1Curriculum1Doc"
@@ -307,50 +307,53 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               </Box>
             )}
 
-           <Box mt={2}>
+            <Box mt={2}>
               <Typography gutterBottom>
-              {t(
-                "1.1.2  Does the Curriculum framework have provision for Assessment mapping with learning outcomes? "
-              )}
-            </Typography>
-            <FormControl
-              component="fieldset"
-              error={Boolean(
-                errorForm1Curriculum1.touched && errorForm1Curriculum1.error
-              )}
-            >
-              <YesNoField
-                name={form1Curriculum12.name}
-                value={form1Curriculum12.value}
-              />
-              {errorForm1Curriculum12.touched && errorForm1Curriculum12.error && (
-                <FormHelperText>{errorForm1Curriculum12.error}</FormHelperText>
-              )}
-            </FormControl>
-            {form1Curriculum12?.value?.toString() == "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Relevant pages of the curriculum/evaluation manual highlighting the provisions of mapping with learning outcomes"
-                    )}
+                {t(
+                  "1.1.2 Does the Curriculum framework have provision for Assessment mapping with learning outcomes? "
+                )}
+              </Typography>
+              <FormControl
+                component="fieldset"
+                error={Boolean(
+                  errorForm1Curriculum1.touched && errorForm1Curriculum1.error
+                )}
+              >
+                <YesNoField
+                  name={form1Curriculum12.name}
+                  value={form1Curriculum12.value}
+                />
+                {errorForm1Curriculum12.touched &&
+                  errorForm1Curriculum12.error && (
+                    <FormHelperText>
+                      {errorForm1Curriculum12.error}
+                    </FormHelperText>
+                  )}
+              </FormControl>
+              {form1Curriculum12?.value?.toString() == "true" && (
+                <Box>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{t("Supporting Document")}</Typography>
+                    <HelpTooltip
+                      title={t(
+                        "Relevant pages of the curriculum/evaluation manual highlighting the provisions of mapping with learning outcomes"
+                      )}
+                    />
+                  </Box>
+                  <SupportingDocument
+                    QuestionId={"1.1.2"}
+                    namePurpose={`${form1Curriculum12Doc.name}.purpose`}
+                    nameFile={`${form1Curriculum12Doc.name}.fileId`}
+                    namepreviewUrl={`${form1Curriculum12Doc.name}.previewUrl`}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    fullWidth
+                    title="Choose a file"
+                    placeholder="Choose a file"
                   />
                 </Box>
-                <SupportingDocument
-                  QuestionId={"1.1.2"}
-                  namePurpose={`${form1Curriculum12Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum12Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum12Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
-           </Box>
+              )}
+            </Box>
           </CardContent>
         </Card>
       </Grid>
@@ -376,7 +379,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                 </Box>
                 <Typography gutterBottom>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "1.1.2 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -390,6 +393,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                       t("Teachers"),
                       t("Employers / Industry"),
                       t("Alumni"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -417,7 +421,9 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               />
             </Box>
             <Typography gutterBottom>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -431,6 +437,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -587,13 +594,21 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form1Curriculum4Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form1Curriculum4Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form1Curriculum4Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form1Curriculum4Doc: updated,
+                          })
+                        );
                       }}
                     />
                     {form1Curriculum4Doc.value.length > 1 && (
@@ -674,13 +689,18 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               <Grid item xs={12}>
                 <Typography gutterBottom>
                   {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   )}
                 </Typography>
                 <RadioWithSupportDoc
                   name="form1Curriculum5"
                   questionId="1.5"
-                  labels={[t("NSQF only"), t("NHEQF only"), t("NSQF & NHEQF")]}
+                  labels={[
+                    t("NSQF only"),
+                    t("NHEQF only"),
+                    t("NSQF & NHEQF"),
+                    t("None of the above"),
+                  ]}
                   helpText={t(
                     "Provide relevant documents for the selected option."
                   )}
@@ -745,7 +765,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is done through"
+                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -757,6 +777,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -805,7 +826,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -818,7 +839,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -869,13 +890,21 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form1Curriculum7Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form1Curriculum7Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form1Curriculum7Doc: updated,
+                          })
+                        );
                       }}
                     />
                     {form1Curriculum7Doc.value.length > 1 && (
@@ -961,9 +990,9 @@ const CurriculumTEIATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {
-                    "Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years "
-                  }
+                  {t(
+                    "1.8.1 Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -975,7 +1004,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                    "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -1026,13 +1055,17 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form1Curriculum84: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form1Curriculum84: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, discription: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form1Curriculum84: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form1Curriculum84: updated })
+                        );
                       }}
                     />
                     {form1Curriculum84.value.length > 1 && (

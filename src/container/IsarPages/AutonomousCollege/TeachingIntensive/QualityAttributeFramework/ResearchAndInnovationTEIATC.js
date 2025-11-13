@@ -223,7 +223,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project  during the last three years"
+                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project  during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -237,7 +237,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
+                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -288,13 +288,17 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form9External1Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form9External1Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form9External1Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form9External1Doc: updated })
+                        );
                       }}
                     />
                     {form9External1Doc.value.length > 1 && (
@@ -443,13 +447,17 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form9External2Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form9External2Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form9External2Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form9External2Doc: updated })
+                        );
                       }}
                     />
                     {form9External2Doc.value.length > 1 && (
@@ -579,18 +587,18 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               {/* 9.4.1 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
                     "9.4.1 Number of consultancy projects and their revenue during the last three years"
                   )}
                 </Typography>
-              </Grid>
+              </Grid> */}
               {/* 9.4.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1.1 Number of consultancy projects year-wise during the last three years"
+                    "9.4.1 Number of consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -605,7 +613,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.4.2 Revenue generated through consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -622,14 +630,14 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.4.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.2.1 Number of training programmes year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -642,7 +650,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.4.4 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -698,13 +706,17 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form9External7Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form9External7Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form9External7Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form9External7Doc: updated })
+                        );
                       }}
                     />
                     {form9External7Doc.value.length > 1 && (
