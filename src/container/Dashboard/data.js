@@ -24,7 +24,7 @@ export const sidebarItems = [
     type: "accordion",
     roles: [ROLES?.HEI],
     children: [
-      { text: "ISAR preview", path: routes?.MAINCONTENT },
+      // { text: "ISAR preview", path: routes?.MAINCONTENT },
       { text: "View Clarifications", path: routes?.ISAR_SUMMARY },
       { text: "ISAR report", path: routes?.ISARREPORT },
       { text: "Manage Meeting", path: routes?.MANAGE_MEETINGS },

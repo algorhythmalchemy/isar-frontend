@@ -1375,22 +1375,25 @@ const AutonomousGeneralClarification = ({
           </Form>
         )}
       </Formik>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Button
-          variant="contained"
-          onClick={() => {
-            FinalDataHeiUpdate();
+
+      {disabled && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          Submit To Coordinator
-        </Button>
-      </Box>
+          <Button
+            variant="contained"
+            onClick={() => {
+              FinalDataHeiUpdate();
+            }}
+          >
+            Submit To Coordinator
+          </Button>
+        </Box>
+      )}
     </Box>
   );
 };
