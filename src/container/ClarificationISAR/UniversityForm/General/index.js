@@ -2766,6 +2766,25 @@ export default function UniversityForm({
           </Form>
         )}
       </Formik>
+
+      {disabled && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Button
+            variant="contained"
+            onClick={() => {
+              FinalDataHeiUpdate();
+            }}
+          >
+            Submit To Coordinator
+          </Button>
+        </Box>
+      )}
       <Box
         sx={{
           display: "flex",

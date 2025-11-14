@@ -424,7 +424,7 @@ const initialState = {
     form8Student3: "",
     form8Student18: "",
     form8Student38: "",
-    form8Student8121: "",
+    form8Student8121: [{ year1: "", year2: "", year3: "" }],
     form8Student31: "",
     form8Student3Doc: [
       {
@@ -435,20 +435,20 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form8Student4Doc: [
-      {
-        purpose: "",
-        fileId: "",
-        questionId: "8.4",
-        previewUrl: "",
-      },
-      // {
-      //   purpose: "",
-      //   fileId: "",
-      //   questionId: "8.5",
-      //   previewUrl: "",
-      // },
-    ],
+    // form8Student4Doc: [
+    //   {
+    //     purpose: "",
+    //     fileId: "",
+    //     questionId: "8.4",
+    //     previewUrl: "",
+    //   },
+    //   // {
+    //   //   purpose: "",
+    //   //   fileId: "",
+    //   //   questionId: "8.5",
+    //   //   previewUrl: "",
+    //   // },
+    // ],
 
     // Form 9 - Research & Innovation Outcomes
     // form9External1: "",

@@ -102,6 +102,12 @@ const PreviewExtendedCurricularU = ({ formData }) => {
     ));
   };
 
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
+  };
+
   return (
     <Grid container direction="column" spacing={2}>
       {/* 6.1 Domain-related Clubs and Activities */}
@@ -250,7 +256,7 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                      "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -271,7 +277,7 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
-                      "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                      "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -283,15 +289,9 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Level")}</TableCell>
-                          <TableCell align="right">
-                            {t("State W1 (0.4)")}
-                          </TableCell>
-                          <TableCell align="right">
-                            {t("Regional W2 (0.3)")}
-                          </TableCell>
-                          <TableCell align="right">
-                            {t("National W3 (0.3)")}
-                          </TableCell>
+                          <TableCell align="right">{t("State")}</TableCell>
+                          <TableCell align="right">{t("Regional")}</TableCell>
+                          <TableCell align="right">{t("National")}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -433,22 +433,25 @@ const PreviewExtendedCurricularU = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("6.6.3")}
+                    {t("6.6.3 Adoption of villages (such as UBA)")}
                   </Typography>
-                  {renderSelectedOptions(
-                    formData?.communityAndHealth?.villageAdopted
-                      ?.supportingDocuments
-                  )}
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.communityAndHealth?.villageAdopted
-                        ?.supportingDocuments,
-                      true
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {t("Answer")}:{" "}
+                    {renderYesNo(
+                      formData?.communityAndHealth?.villageAdopted?.isAdopted
                     )}
-                  </Box>
+                  </Typography>
+                  {formData?.communityAndHealth?.villageAdopted?.isAdopted && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {t("Supporting Documents")}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.communityAndHealth?.villageAdopted
+                          ?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
                 </Box>
               </Grid>
             </Grid>

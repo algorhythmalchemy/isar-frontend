@@ -4,6 +4,10 @@ export const STATUS_CLARIFICATIONS = {
   SUBMITTED: "clarification_submitted",
   REVIEW: "clarification_under_review",
   CLOSED: "clarification_closed",
+  SAVE: "save",
+  NEW: "new",
+  PAID: "paid",
+  COMPLETED: "completed",
 };
 
 export const STATUS_INSTITUTE = {

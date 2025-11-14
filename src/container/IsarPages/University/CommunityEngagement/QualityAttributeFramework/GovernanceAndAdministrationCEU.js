@@ -658,12 +658,12 @@ const GovernanceAndAdministrationCEU = ({ setCountValue }) => {
                       }
                     /> */}
                   </Box>
-                  <Box mb={2}>
+                  {/* <Box mb={2}>
                     <GlobalTemplateDownload
                       questionId={"7.10"}
                       attributeType={"university"}
                     />
-                  </Box>
+                  </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(

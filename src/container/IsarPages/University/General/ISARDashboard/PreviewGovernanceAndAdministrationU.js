@@ -417,6 +417,7 @@ const PreviewGovernanceAndAdministrationU = ({ formData }) => {
                         "Mentorship programmes",
                         "Research Collaboration",
                         "Industry/Community collaboration",
+                        "Special collaborations to overcome disadvantage of Rural and remote location",
                       ];
 
                       return (

@@ -261,7 +261,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "Curriculum framework is in the alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -340,7 +340,8 @@ const CurriculumRARATC = ({ setCountValue }) => {
                       t("Teachers"),
                       t("Employers / Local Industry"),
                       t("Alumni"),
-                      t("Representatives from Local bodies "),
+                      t("Representatives from Local bodies"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -382,6 +383,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -635,7 +637,12 @@ const CurriculumRARATC = ({ setCountValue }) => {
                 <RadioWithSupportDoc
                   name="form1Curriculum5"
                   questionId="1.5"
-                  labels={[t("NSQF only"), t("NHEQF only"), t("NSQF & NHEQF")]}
+                  labels={[
+                    t("NSQF only"),
+                    t("NHEQF only"),
+                    t("NSQF & NHEQF"),
+                    t("None of the above"),
+                  ]}
                   helpText={t(
                     "Provide relevant documents for the selected option."
                   )}
@@ -712,6 +719,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -760,7 +768,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -773,7 +781,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.2 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

@@ -169,7 +169,7 @@ const CurriculumHSU = ({ setCountValue }) => {
         // 1.7 Inclusion of Cross-Cutting issues
         setFieldValue(
           "form1Curriculum17",
-          res.inclusionofCrossCuttingIssues?.supportingDocuments[0]?.documents.map(
+          res.inclusionofCrossCuttingIssues?.supportingDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -180,7 +180,7 @@ const CurriculumHSU = ({ setCountValue }) => {
         // 1.8 Curriculum Revision
         setFieldValue(
           "form1Curriculum8",
-          res.curricularEnrichment?.supportingDocuments[0]?.documents.map(
+          res.curricularEnrichment?.supportingDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,

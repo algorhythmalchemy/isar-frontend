@@ -139,7 +139,22 @@ const DashboardView = () => {
           ? "InProgress"
           : t(`${getClarificationStatusLabel(instituteData?.status)}`),
     },
-    { title: t("ISAR"), status: instituteData?.statusISAR },
+    {
+      title: t("ISAR"),
+      status:
+        instituteData?.statusISAR?.toLowerCase() == STATUS_CLARIFICATIONS?.NEW
+          ? "New"
+          : instituteData?.statusISAR?.toLowerCase() ==
+            STATUS_CLARIFICATIONS?.SAVE
+          ? "Save"
+          : instituteData?.statusISAR?.toLowerCase() ==
+            STATUS_CLARIFICATIONS?.PAID
+          ? "Paid"
+          : instituteData?.statusISAR?.toLowerCase() ==
+            STATUS_CLARIFICATIONS?.COMPLETED
+          ? "completed"
+          : "In Progress",
+    },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
     // { title: "Manage Assessment", status: "Pending", progress: 40 },
     // { title: "Manage Appeal", status: "Submitted", date: "09 June 2025" },

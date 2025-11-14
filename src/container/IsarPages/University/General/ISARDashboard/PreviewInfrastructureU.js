@@ -21,10 +21,19 @@ import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewInfrastructureU = ({ formData }) => {
   const { t } = useTranslation();
+  const { instituteData } = useAuth();
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -221,7 +230,7 @@ const PreviewInfrastructureU = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
@@ -248,7 +257,7 @@ const PreviewInfrastructureU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                      "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -269,7 +278,7 @@ const PreviewInfrastructureU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                      "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -281,16 +290,19 @@ const PreviewInfrastructureU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {t(
-                              "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
+                              "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)"
                             )}
                           </TableCell>
                           <TableCell align="right">
@@ -321,7 +333,7 @@ const PreviewInfrastructureU = ({ formData }) => {
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                      "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                     )}
                   </Typography>
                   <TableContainer component={Paper}>
@@ -333,16 +345,19 @@ const PreviewInfrastructureU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {t(
-                              "Total Revenue expenditure excluding salary (INR in Lakhs)"
+                              "Total revenue expenditure excluding salary (INR in Lakhs)"
                             )}
                           </TableCell>
                           <TableCell align="right">

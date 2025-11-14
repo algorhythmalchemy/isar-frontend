@@ -193,6 +193,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                     t(
                       "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -234,6 +235,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -280,6 +282,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                       "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -334,6 +337,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                       "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
                     ),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -390,6 +394,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -440,6 +445,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -467,7 +473,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -490,6 +496,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                     ),
                     t("Secured IT System"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

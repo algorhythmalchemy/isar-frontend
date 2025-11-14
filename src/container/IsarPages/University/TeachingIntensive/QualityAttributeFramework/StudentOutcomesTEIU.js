@@ -52,8 +52,8 @@ const StudentOutcomesTEIU = ({ setCountValue }) => {
     useField("form8Student3Doc");
 
   // Final database section
-  const [form8Student4Doc, errorForm8Student4Doc] =
-    useField("form8Student4Doc");
+  // const [form8Student4Doc, errorForm8Student4Doc] =
+  //   useField("form8Student4Doc");
 
   useEffect(() => {
     const isValidInstId =
@@ -158,23 +158,23 @@ const StudentOutcomesTEIU = ({ setCountValue }) => {
           ]
         );
 
-        setFieldValue(
-          "form8Student4Doc",
-          res?.learningExperienceSurvey?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "8.4",
-              previewUrl: "",
-            },
-            // {
-            //   purpose: "",
-            //   fileId: "",
-            //   questionId: "8.5",
-            //   previewUrl: "",
-            // },
-          ]
-        );
+        // setFieldValue(
+        //   "form8Student4Doc",
+        //   res?.learningExperienceSurvey?.supportingDocuments || [
+        //     {
+        //       purpose: "",
+        //       fileId: "",
+        //       questionId: "8.4",
+        //       previewUrl: "",
+        //     },
+        //     // {
+        //     //   purpose: "",
+        //     //   fileId: "",
+        //     //   questionId: "8.5",
+        //     //   previewUrl: "",
+        //     // },
+        //   ]
+        // );
       }
     } catch (err) {
       console.error(err);
@@ -528,7 +528,7 @@ const StudentOutcomesTEIU = ({ setCountValue }) => {
         </Card>
       </Grid>
 
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -604,7 +604,7 @@ const StudentOutcomesTEIU = ({ setCountValue }) => {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

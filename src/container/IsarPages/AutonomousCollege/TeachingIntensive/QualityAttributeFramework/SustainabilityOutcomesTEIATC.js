@@ -82,7 +82,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
           setCountValue(4);
 
           // setFieldValue("form10Field1",res?.)
-           console.log("res",res)
+          console.log("res", res);
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,
           ]);
@@ -330,13 +330,17 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form10Field10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({ form10Field10Doc: updated })
+                        );
                       }}
                     />
                     {form10Field10Doc.value.length > 1 && (
@@ -385,7 +389,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution effectively implements measures to conserve resources and manage waste through"
+                    "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -401,6 +405,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
                     t("Paper waste recycling"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -437,7 +442,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -451,6 +456,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -476,7 +482,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
+                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -488,6 +494,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
                     t("Use of electric vehicles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

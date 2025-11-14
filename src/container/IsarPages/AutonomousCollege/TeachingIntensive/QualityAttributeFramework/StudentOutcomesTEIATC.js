@@ -204,7 +204,7 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -216,7 +216,7 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -232,7 +232,7 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -284,13 +284,17 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveCollegeTEIATCStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveCollegeTEIATCStep({ form8Student1Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveCollegeTEIATCStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveCollegeTEIATCStep({ form8Student1Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -334,7 +338,7 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
+                "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -346,7 +350,7 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -362,7 +366,7 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -412,13 +416,17 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveCollegeTEIATCStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveCollegeTEIATCStep({ form8Student2Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveCollegeTEIATCStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveCollegeTEIATCStep({ form8Student2Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -509,13 +517,17 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveCollegeTEIATCStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveCollegeTEIATCStep({ form8Student3Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveCollegeTEIATCStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveCollegeTEIATCStep({ form8Student3Doc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -593,13 +605,17 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveCollegeTEIATCStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveCollegeTEIATCStep({ form8Student4Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveCollegeTEIATCStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveCollegeTEIATCStep({ form8Student4Doc: updated })
+                          );
                         }}
                       />
                     </Box>

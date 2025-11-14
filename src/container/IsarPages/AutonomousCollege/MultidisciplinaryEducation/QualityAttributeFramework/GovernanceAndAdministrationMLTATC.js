@@ -163,7 +163,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -185,6 +185,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                     t(
                       " Special focus given in IDP for Multi-disciplinary programs and Research "
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -210,7 +211,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.2 Effective leadership is reflected in various Institutional practices through"
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -226,6 +227,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -254,7 +256,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -272,6 +274,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                       "Conducts Academic and Administrative Audits by external experts to assess the performance and provide feedback to the system"
                     ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -297,7 +300,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -326,6 +329,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                       "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
                     ),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -360,6 +364,11 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                     }
                   />
                 </Box>
+                <Typography variant="h6">
+                  {t(
+                    "7.5.1 The institution has takes the following efforts for employability"
+                  )}
+                </Typography>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
                   and non-teaching staff which include the following:
@@ -379,6 +388,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -415,7 +425,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.6.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -429,6 +439,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -456,7 +467,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                    "7.7.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -479,6 +490,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                     ),
                     t("Secured IT System"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -504,7 +516,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The University promotes national and/or international Collaborations through"
+                    "7.8.1 The University promotes national and/or international Collaborations through"
                   )}
                 </Typography>
               </Grid>

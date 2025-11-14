@@ -242,7 +242,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.6.1 Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -259,6 +259,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -282,7 +283,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -299,6 +300,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -327,7 +329,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well- being for students/faculty/staff"
+                    "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
                   )}
                 </Typography>
 
@@ -340,6 +342,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -677,6 +680,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -693,6 +697,7 @@ const ExtendedCurricularTEIAFC = ({ setCountValue }) => {
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

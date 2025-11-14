@@ -108,14 +108,14 @@ const PreviewFacultyResourcesU = ({ formData }) => {
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
                     )}
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                      "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -158,12 +158,12 @@ const PreviewFacultyResourcesU = ({ formData }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {t("2.2.2 Average Experience")}
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
-                      "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                      "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     )}
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>

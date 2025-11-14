@@ -21,10 +21,19 @@ import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewLearningAndTeachingU = ({ formData }) => {
   const { t } = useTranslation();
+  const { instituteData } = useAuth();
+  const yearsData = instituteData?.eligibleAcademicYears
+    ? instituteData?.eligibleAcademicYears
+    : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -309,9 +318,12 @@ const PreviewLearningAndTeachingU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -380,9 +392,12 @@ const PreviewLearningAndTeachingU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -449,9 +464,12 @@ const PreviewLearningAndTeachingU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
+                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          {yearsData?.map((label) => (
+                            <TableCell align="right">{t(label)}</TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
