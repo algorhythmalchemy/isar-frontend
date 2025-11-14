@@ -227,7 +227,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -239,7 +239,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -264,7 +264,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -390,7 +390,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
+                "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -402,7 +402,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -418,7 +418,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField

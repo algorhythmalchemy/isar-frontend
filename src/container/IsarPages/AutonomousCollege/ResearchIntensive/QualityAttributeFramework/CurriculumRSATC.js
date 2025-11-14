@@ -389,7 +389,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
                 </Box>
                 <Typography gutterBottom>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -404,6 +404,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
                       t("Employers / Local Industry"),
                       t("Alumni"),
                       t("Representatives from Local bodies "),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -431,7 +432,9 @@ const CurriculumRSATC = ({ setCountValue }) => {
               />
             </Box>
             <Typography gutterBottom>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -445,6 +448,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -692,13 +696,18 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid item xs={12}>
                 <Typography gutterBottom>
                   {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   )}
                 </Typography>
                 <RadioWithSupportDoc
                   name="form1Curriculum5"
                   questionId="1.5"
-                  labels={[t("NSQF only"), t("NHEQF only"), t("NSQF & NHEQF")]}
+                  labels={[
+                    t("NSQF only"),
+                    t("NHEQF only"),
+                    t("NSQF & NHEQF"),
+                    t("None of the above"),
+                  ]}
                   helpText={t(
                     "Provide relevant documents for the selected option."
                   )}
@@ -763,7 +772,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is done through"
+                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -775,6 +784,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -823,7 +833,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -836,7 +846,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -984,7 +994,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -997,7 +1007,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                    "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

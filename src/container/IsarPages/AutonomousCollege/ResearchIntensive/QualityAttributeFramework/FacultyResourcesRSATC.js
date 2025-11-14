@@ -312,14 +312,14 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography gutterBottom>
                   {t(
                     "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
                   )}
-                </Typography>
+                </Typography> */}
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
+                    "2.2.1 Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -420,12 +420,12 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography gutterBottom>
                   {t("2.2.2 Average Experience")}
-                </Typography>
+                </Typography> */}
                 <Typography gutterBottom>
                   {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -681,7 +681,7 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -694,7 +694,7 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

@@ -660,7 +660,11 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
+              <Typography variant="h6">
+                {t(
+                  "9.3 Research Quality (Data will be fetched from Inflibnet)"
+                )}
+              </Typography>
               <HelpTooltip title={t("INFLIBNET will be verifying the data")} />
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -759,11 +763,11 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
               </Grid>
               {/* 9.4.1.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.1.1 Number of consultancy projects year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -776,7 +780,7 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.4.2 Revenue generated through consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -793,14 +797,14 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.4.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.2.1 Number of training programmes year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -813,7 +817,7 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.4.4 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
