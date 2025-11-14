@@ -100,8 +100,8 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
             } else if (
               main.text === "ISAR" &&
               instituteData?.statusISAR !== "-" &&
-              (instituteData?.statusISAR !== "new" ||
-                instituteData?.statusISAR !== "saved")
+              instituteData?.statusISAR !== "new" &&
+              instituteData?.statusISAR !== "saved"
             ) {
               return true;
             } else if (main.text === "manage_isar" || main.text === "ISAR") {
