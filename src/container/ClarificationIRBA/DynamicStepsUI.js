@@ -32,7 +32,7 @@ const DataRow = ({ label, value }) => (
         {label}:
       </Typography>
     </Grid>
-    <Grid item xs>
+    <Grid size={{ xs: 12 }}>
       <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
         {value}
       </Typography>

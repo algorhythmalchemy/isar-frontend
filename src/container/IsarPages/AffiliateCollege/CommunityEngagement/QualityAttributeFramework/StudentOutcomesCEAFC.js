@@ -778,7 +778,7 @@ function StudentOutcomesCEAFC({ setCountValue }) {
                   />
                 </FormControl>
               </Grid>
-              <Grid item>
+              <Grid size={{ xs: 12 }}>
                 <Typography>
                   {t(
                     "8.4.3 Number of external Awards and Recognitions for, community and services areas (eg Communal harmony, litigation free community, crime free etc.,) received by the students during the last three years."

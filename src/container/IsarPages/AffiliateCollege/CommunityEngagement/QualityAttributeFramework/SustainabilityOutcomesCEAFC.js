@@ -658,7 +658,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   ]}
                 />
               </Grid>
-              <Grid item xs={12} mt={2}>
+              <Grid size={{ xs: 12 }} mt={2}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.4.2 Number of local schools, local firm, or households replicated any green models demonstrated by the HEI?"
