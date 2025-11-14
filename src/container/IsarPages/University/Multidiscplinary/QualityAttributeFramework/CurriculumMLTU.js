@@ -638,7 +638,7 @@ const CurriculumMLTU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 2, mb: 1 }}>
                   {t(
                     "1.4.3 Projects focusing Real life problems/Capstone projects."

@@ -372,7 +372,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   ]}
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.3 Initiatives taken by the HEI to improve community environmental quality"
@@ -392,7 +392,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                 />
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.4 HEI’s intervention led to green livelihood opportunities in the community"
@@ -412,7 +412,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   ]}
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.5 Economic benefits to community members as a result of sustainability programs"
@@ -681,7 +681,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                 </FormControl>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip

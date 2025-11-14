@@ -618,7 +618,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid> */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -628,7 +628,7 @@ const CurriculumRARATC = ({ setCountValue }) => {
               <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"

@@ -794,7 +794,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid> */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -804,7 +804,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
               <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
@@ -1128,7 +1128,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "1.8.2 Percentage of courses introduced or revised with community focus across all programmes during the last three years"
@@ -1141,7 +1141,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "1.8.2.1 Number of courses introduced or revised with community focus across all programmes during the last three years"

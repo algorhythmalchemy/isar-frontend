@@ -571,7 +571,7 @@ const InfrastructureMLTU = ({ setCountValue }) => {
 
               {/* New 3.2.3 Field */}
 
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 2, mb: 1 }}>
                   {t(
                     "3.2.2 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning ?"

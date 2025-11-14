@@ -440,7 +440,7 @@ const FacultyResourcesCEATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "2.2.3 Percentage of teachers having Experience in community engagement"
@@ -453,7 +453,7 @@ const FacultyResourcesCEATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "2.2.3.1 Number of full-time teachers having Experience in community engagement"
@@ -731,7 +731,7 @@ const FacultyResourcesCEATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "2.3.3 Percentage of faculty who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE)"
@@ -744,7 +744,7 @@ const FacultyResourcesCEATC = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "2.3.3.1 Number of faculty members who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE)"

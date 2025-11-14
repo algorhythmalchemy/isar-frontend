@@ -413,7 +413,7 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                     </Box>
                   ))}
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "1.1.3 Does the institution encourage non credited projects on community issues?"

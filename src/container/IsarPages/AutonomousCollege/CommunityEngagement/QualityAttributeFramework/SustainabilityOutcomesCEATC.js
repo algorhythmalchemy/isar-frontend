@@ -465,7 +465,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-              <Grid item xs={12} sx={{ mt: 2 }}>
+              <Grid size={{ xs: 12 }} sx={{ mt: 2 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.3 Initiatives taken by the HEI to improve community environmental quality"
@@ -485,7 +485,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
               </Grid>
 
               {/* 10.1.4 */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.4 HEI’s intervention led to green livelihood opportunities in the community"
@@ -506,7 +506,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
               </Grid>
 
               {/* 10.1.5 */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.5 Economic benefits to community members as a result of sustainability programs"
@@ -526,7 +526,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
               </Grid>
 
               {/* 10.1.6 */}
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.6 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning?"
@@ -700,7 +700,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
                     "10.4.2 Number of local schools, local firm, or households replicated any green models demonstrated by the HEI?"
