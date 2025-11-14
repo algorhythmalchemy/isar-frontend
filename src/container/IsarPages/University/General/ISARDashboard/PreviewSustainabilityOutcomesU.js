@@ -158,8 +158,8 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                                 <TableCell align="right">
                                   {t("Year-3")}
                                 </TableCell> */}
-                                {yearsData?.map((label) => (
-                                  <TableCell align="right">
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
                                     {t(label)}
                                   </TableCell>
                                 ))}
@@ -228,8 +228,8 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                                 <TableCell align="right">
                                   {t("Year-3")}
                                 </TableCell> */}
-                                {yearsData?.map((label) => (
-                                  <TableCell align="right">
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
                                     {t(label)}
                                   </TableCell>
                                 ))}
@@ -310,8 +310,8 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                                 <TableCell align="right">
                                   {t("Year-3")}
                                 </TableCell> */}
-                                {yearsData?.map((label) => (
-                                  <TableCell align="right">
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
                                     {t(label)}
                                   </TableCell>
                                 ))}
@@ -380,8 +380,8 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                                 <TableCell align="right">
                                   {t("Year-3")}
                                 </TableCell> */}
-                                {yearsData?.map((label) => (
-                                  <TableCell align="right">
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
                                     {t(label)}
                                   </TableCell>
                                 ))}

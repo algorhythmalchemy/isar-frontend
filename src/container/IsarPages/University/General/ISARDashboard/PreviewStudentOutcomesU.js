@@ -141,8 +141,10 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                           {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
                           <TableCell align="right">{t("Year-3")}</TableCell> */}
-                          {yearsData?.map((label) => (
-                            <TableCell align="right">{t(label)}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {t(label)}
+                            </TableCell>
                           ))}
                         </TableRow>
                       </TableHead>
@@ -196,8 +198,10 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                           {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
                           <TableCell align="right">{t("Year-3")}</TableCell> */}
-                          {yearsData?.map((label) => (
-                            <TableCell align="right">{t(label)}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {t(label)}
+                            </TableCell>
                           ))}
                         </TableRow>
                       </TableHead>
@@ -293,8 +297,10 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                           {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
                           <TableCell align="right">{t("Year-3")}</TableCell> */}
-                          {yearsData?.map((label) => (
-                            <TableCell align="right">{t(label)}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {t(label)}
+                            </TableCell>
                           ))}
                         </TableRow>
                       </TableHead>
@@ -394,8 +400,10 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                           {/* <TableCell align="right">{t("Year-1")}</TableCell>
                           <TableCell align="right">{t("Year-2")}</TableCell>
                           <TableCell align="right">{t("Year-3")}</TableCell> */}
-                          {yearsData?.map((label) => (
-                            <TableCell align="right">{t(label)}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {t(label)}
+                            </TableCell>
                           ))}
                         </TableRow>
                       </TableHead>
