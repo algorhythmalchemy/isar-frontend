@@ -24,9 +24,9 @@ import {
   Save as SaveIcon,
 } from "@mui/icons-material";
 import {
-  getInstituteIRBAReport,
   PreviewFilePdf,
-  getPaymentDetailsMediaId,
+  getIsarReportsById,
+  getPaymentDetailsMediaIdIsar,
 } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import { styled } from "@mui/material/styles";
@@ -174,8 +174,9 @@ const ISARHEIReport = () => {
   const { t } = useTranslation();
   const [error, setError] = useState(null);
   const [reportLoading, setReportLoading] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [paymentReportLoading, setPaymentReportLoading] = useState(false);
 
+  const [hovered, setHovered] = useState(false);
   const { userInfo, instituteData, loading } = useAuth();
   const instituteId = userInfo?.instituteId;
 
@@ -184,7 +185,7 @@ const ISARHEIReport = () => {
 
     try {
       setReportLoading(true);
-      const reportData = await getInstituteIRBAReport(instituteId);
+      const reportData = await getIsarReportsById(instituteId);
 
       try {
         const result = await PreviewFilePdf(reportData.data);
@@ -208,8 +209,8 @@ const ISARHEIReport = () => {
     if (!instituteId) return;
 
     try {
-      setReportLoading(true);
-      const reportData = await getPaymentDetailsMediaId(instituteId);
+      setPaymentReportLoading(true);
+      const reportData = await getPaymentDetailsMediaIdIsar(instituteId);
 
       try {
         const result = await PreviewFilePdf(reportData);
@@ -225,38 +226,58 @@ const ISARHEIReport = () => {
     } catch (err) {
       console.error("Error fetching payment details:", err);
     } finally {
-      setReportLoading(false);
+      setPaymentReportLoading(false);
     }
   };
 
   const renderActionButtons = () => {
-    const status = instituteData?.status?.toLowerCase();
+    const status = instituteData?.statusISAR?.toLowerCase();
 
     // Statuses that should only show icon (no buttons)
-    const iconOnlyStatuses = ["new", "saved", "rejected"];
+    const iconOnlyStatuses = ["new", "saved", "rejected", "_"];
     if (iconOnlyStatuses.includes(status)) {
-      return null;
-    }
-
-    // Status that shows both buttons
-    if (status === "accepted") {
+      return (
+        <Tooltip title="View payment receipt">
+          <Button
+            variant="outlined"
+            startIcon={
+              paymentReportLoading ? (
+                <CircularProgress size={20} />
+              ) : (
+                <ReceiptIcon />
+              )
+            }
+            onClick={handleViewReceipt}
+            disabled={paymentReportLoading}
+            size="small"
+            sx={{ minWidth: 180 }}
+          >
+            {t("Payment Receipt")}
+          </Button>
+        </Tooltip>
+      );
+    } else {
       return (
         <>
           <Tooltip title="View payment receipt">
             <Button
               variant="outlined"
               startIcon={
-                reportLoading ? <CircularProgress size={20} /> : <ReceiptIcon />
+                paymentReportLoading ? (
+                  <CircularProgress size={20} />
+                ) : (
+                  <ReceiptIcon />
+                )
               }
               onClick={handleViewReceipt}
-              disabled={reportLoading}
+              disabled={paymentReportLoading}
               size="small"
               sx={{ minWidth: 180, mr: 1 }}
             >
               {t("Payment Receipt")}
             </Button>
           </Tooltip>
-          <Tooltip title="View IRBA report">
+          <Tooltip title="View ISAR Report">
             <Button
               variant="contained"
               startIcon={
@@ -277,24 +298,6 @@ const ISARHEIReport = () => {
         </>
       );
     }
-
-    // All other statuses show only payment receipt button
-    return (
-      <Tooltip title="View payment receipt">
-        <Button
-          variant="outlined"
-          startIcon={
-            reportLoading ? <CircularProgress size={20} /> : <ReceiptIcon />
-          }
-          onClick={handleViewReceipt}
-          disabled={reportLoading}
-          size="small"
-          sx={{ minWidth: 180 }}
-        >
-          {t("Payment Receipt")}
-        </Button>
-      </Tooltip>
-    );
   };
 
   if (loading) {
@@ -418,10 +421,6 @@ const ISARHEIReport = () => {
               <Typography variant="h5" fontWeight="bold" sx={{ mb: 0.5 }}>
                 {instituteData?.nameOfInstitute || "Not provided"}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {t("TRACKING_ID")}:{" "}
-                {instituteData?.instituteTrackingId || "N/A"}
-              </Typography>
             </Box>
 
             <Box
@@ -482,7 +481,7 @@ const ISARHEIReport = () => {
               {t("Application Status")}
             </Typography>
             <Box sx={{ display: "flex", alignItems: "center" }}>
-              <StatusIndicator status={instituteData?.status} />
+              <StatusIndicator status={instituteData?.statusISAR} />
             </Box>
           </Box>
         </CardContent>

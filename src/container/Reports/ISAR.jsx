@@ -44,16 +44,20 @@ import {
 } from "@mui/icons-material";
 import {
   getInstituteStatusList,
-  getInstituteIRBAReport,
   PreviewFilePdf,
   getPaymentDetailsMediaId,
+  getIsarReportsById,
+  getPaymentDetailsMediaIdIsar,
 } from "@/lib/axiosApiServices";
 import { visuallyHidden } from "@mui/utils";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "@/context/AuthContext";
 
 const ISARReport = () => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const { userInfo } = useAuth();
+  const InstId = userInfo?.instituteId;
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const [institutes, setInstitutes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -138,7 +142,7 @@ const ISARReport = () => {
       }));
       setErrorStates((prev) => ({ ...prev, [instituteId]: { report: null } }));
 
-      const reportData = await getInstituteIRBAReport(instituteId);
+      const reportData = await getIsarReportsById(instituteId);
 
       try {
         const result = await PreviewFilePdf(reportData.data);
@@ -174,7 +178,7 @@ const ISARReport = () => {
       }));
       setErrorStates((prev) => ({ ...prev, [instituteId]: { receipt: null } }));
 
-      const reportData = await getPaymentDetailsMediaId(instituteId);
+      const reportData = await getPaymentDetailsMediaIdIsar(instituteId);
 
       try {
         const result = await PreviewFilePdf(reportData);
@@ -847,7 +851,9 @@ const ISARReport = () => {
                     <TableCell>
                       <Box sx={{ display: "flex", gap: 1 }}>
                         {/* For accepted status - show both receipt and report icons */}
-                        {institute.status === "accepted" && (
+                        {!["new", "saved", "rejected", "_"].includes(
+                          institute.statusISAR
+                        ) && (
                           <>
                             <Tooltip title={t("View Payment Receipt")}>
                               <IconButton
@@ -872,7 +878,7 @@ const ISARReport = () => {
                               </IconButton>
                             </Tooltip>
 
-                            <Tooltip title="View IRBA Report">
+                            <Tooltip title="View ISAR Report">
                               <IconButton
                                 size="small"
                                 onClick={() =>
@@ -895,7 +901,7 @@ const ISARReport = () => {
                         )}
 
                         {/* For payment-related statuses - show only receipt icon */}
-                        {[
+                        {/* {[
                           "paid",
                           "assigned",
                           "under_review",
@@ -923,7 +929,7 @@ const ISARReport = () => {
                               )}
                             </IconButton>
                           </Tooltip>
-                        )}
+                        )} */}
 
                         {/* For new, saved, rejected - show only status icon */}
                         {["new", "saved", "rejected"].includes(

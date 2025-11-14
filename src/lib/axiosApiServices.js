@@ -1635,15 +1635,15 @@ export const getListOfAllExtensions = async (
   return res && res.data ? res.data : null;
 };
 
-//Fetch Files for the admin 
-export const getFilesViewDashaboard = async (page ,pageSize) => {
+//Fetch Files for the admin
+export const getFilesViewDashaboard = async (page, pageSize) => {
   const token = getAuthToken();
   const path = `api/media/admin/allfiles?pageNumber=${page}&pageSize=${pageSize}`;
   const res = await axiosInstance(BASE_URL, token).get(path);
   return res && res.data ? res.data : null;
 };
 
-export const getFilesByuserIDDashaboard = async (userId ,page,pageSize) => {
+export const getFilesByuserIDDashaboard = async (userId, page, pageSize) => {
   const token = getAuthToken();
   const path = `api/media/admin/user/${userId}?pageNumber=${page}&pageSize=${pageSize}`;
   const res = await axiosInstance(BASE_URL, token).get(path);
@@ -1681,5 +1681,22 @@ export const downloadPreviewFileById = async (mediaId) => {
   ).get(path, {
     responseType: "blob",
   });
+  return res?.data ?? null;
+};
+
+//get Isar Reports
+
+export const getIsarReportsById = async (instituteId) => {
+  const token = getAuthToken();
+  const path = `/getInstituteISARReport/${instituteId}`;
+  const res = await axiosInstance(REPORT_URL, token).get(path);
+  return res?.data ?? null;
+};
+
+// PaymentDetailsMediaId;
+export const getPaymentDetailsMediaIdIsar = async (InstituteId) => {
+  const token = getAuthToken();
+  const path = `payment/getPaymentDetailsMediaId/${InstituteId}/ISAR001`;
+  const res = await axiosInstance(REPORT_URL, token).get(path);
   return res?.data ?? null;
 };
