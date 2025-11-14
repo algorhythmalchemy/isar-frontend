@@ -92,21 +92,16 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
           ?.filter((main) => {
             if (
               main.text === "manage_isar" &&
+              instituteData?.statusISAR !== "-" &&
               (instituteData?.statusISAR === "new" ||
                 instituteData?.statusISAR === "saved")
             ) {
               return true;
             } else if (
               main.text === "ISAR" &&
-              (instituteData?.statusISAR === "paid" ||
-                instituteData?.statusISAR === "rejected" ||
-                instituteData?.statusISAR === "hei-clarification-pending" ||
-                instituteData?.statusISAR === "hei-clarification-inprogress" ||
-                instituteData?.statusISAR === "r2-marking-pending" ||
-                instituteData?.statusISAR === "r2-marking-inprogress" ||
-                instituteData?.statusISAR === "r3-marking-pending" ||
-                instituteData?.statusISAR === "r3-marking-inprogress" ||
-                instituteData?.statusISAR === "completed")
+              instituteData?.statusISAR !== "-" &&
+              (instituteData?.statusISAR !== "new" ||
+                instituteData?.statusISAR !== "saved")
             ) {
               return true;
             } else if (main.text === "manage_isar" || main.text === "ISAR") {
