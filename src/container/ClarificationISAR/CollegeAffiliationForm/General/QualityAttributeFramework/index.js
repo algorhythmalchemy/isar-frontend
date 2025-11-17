@@ -1216,7 +1216,7 @@ const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
         )}
       </Formik>
 
-      {disabled && (
+      {!disabled && (
         <Box
           sx={{
             display: "flex",

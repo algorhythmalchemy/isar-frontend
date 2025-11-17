@@ -11,6 +11,7 @@ import {
   IconButton,
   Typography,
   Button,
+  CircularProgress,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
@@ -33,7 +34,6 @@ function MultiSelectCheckboxField({
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
 
-  // Treat both "None of the above" and "No LMS Facility" as exclusive options
   const isExclusiveOption = (p) =>
     p === "None of the above" || p === "No LMS Facility";
 
@@ -53,6 +53,45 @@ function MultiSelectCheckboxField({
   const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
   const [disabledUpload, setDisabledUpload] = useState({});
+  const [uploading, setUploading] = useState({}); // <-- per-index loader
+
+  // helper: clear a single index state
+  const clearIndexState = (idx) => {
+    setFileObjs((f) => {
+      const c = { ...f };
+      delete c[idx];
+      return c;
+    });
+    setFileTypes((f) => {
+      const c = { ...f };
+      delete c[idx];
+      return c;
+    });
+    setDisabledUpload((d) => {
+      const c = { ...d };
+      delete c[idx];
+      return c;
+    });
+    setMessages((m) => {
+      const c = { ...m };
+      delete c[idx];
+      return c;
+    });
+    setUploading((u) => {
+      const c = { ...u };
+      delete c[idx];
+      return c;
+    });
+  };
+
+  // helper: clear all file-related state (used when selecting exclusive option)
+  const clearAllFileStates = () => {
+    setFileObjs({});
+    setFileTypes({});
+    setDisabledUpload({});
+    setMessages({});
+    setUploading({});
+  };
 
   const handleToggle = (purpose, idx) => {
     let updated;
@@ -61,7 +100,10 @@ function MultiSelectCheckboxField({
     if (isExclusiveOption(purpose)) {
       if (exists) {
         updated = selected?.filter((item) => item.optionId != idx);
+        // clear that exclusive index state too
+        clearIndexState(idx);
       } else {
+        // selecting an exclusive option: clear everything else
         updated = [
           {
             optionId: idx,
@@ -74,32 +116,43 @@ function MultiSelectCheckboxField({
             },
           },
         ];
+        // clear any leftover file state from other selections
+        clearAllFileStates();
       }
-    } else {
+      setFieldValue(name, updated);
+      return;
+    }
+
+    // non-exclusive option path
+    // pre-populate message when selecting a file-able option
+    if (!exists) {
       setMessages((m) => ({
         ...m,
         [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
       }));
-
-      if (exists) {
-        updated = selected?.filter((item) => item.optionId != idx);
-      } else {
-        updated = [
-          ...selected,
-          {
-            optionId: idx,
-            documents: {
-              purpose,
-              fileId: null,
-              previewUrl: "",
-              uploaded: false,
-              questionId: QuestionId,
-              optionId: idx,
-            },
-          },
-        ];
-      }
     }
+
+    if (exists) {
+      updated = selected?.filter((item) => item.optionId != idx);
+      // clear the index file state as it's now unselected
+      clearIndexState(idx);
+    } else {
+      updated = [
+        ...selected,
+        {
+          optionId: idx,
+          documents: {
+            purpose,
+            fileId: null,
+            previewUrl: "",
+            uploaded: false,
+            questionId: QuestionId,
+            optionId: idx,
+          },
+        },
+      ];
+    }
+
     setFieldValue(name, updated);
   };
 
@@ -137,6 +190,7 @@ function MultiSelectCheckboxField({
       [idx]: "Click upload icon to finalize upload.",
     }));
 
+    // update the formik entry's documents.fileId with the file reference (temporary)
     setFieldValue(
       name,
       selected.map((item) =>
@@ -160,6 +214,7 @@ function MultiSelectCheckboxField({
     formData.append("mediaPurpose", `supporting document ${QuestionId}-${idx}`);
 
     try {
+      setUploading((u) => ({ ...u, [idx]: true })); // show loader
       let res;
       if (fileTypes[idx] === "excel") {
         res = await uploadExcelFile(formData);
@@ -169,6 +224,7 @@ function MultiSelectCheckboxField({
       const { mediaId, previewUrl } = res.data;
       setMessages((m) => ({ ...m, [idx]: "File uploaded successfully." }));
       setDisabledUpload((d) => ({ ...d, [idx]: true }));
+      // update formik with final mediaId and previewUrl
       setFieldValue(
         name,
         selected.map((item) =>
@@ -188,6 +244,8 @@ function MultiSelectCheckboxField({
     } catch (err) {
       console.error(err);
       setMessages((m) => ({ ...m, [idx]: "Upload failed. Please try again." }));
+    } finally {
+      setUploading((u) => ({ ...u, [idx]: false }));
     }
   };
 
@@ -215,17 +273,9 @@ function MultiSelectCheckboxField({
   };
 
   const handleClear = (idx) => {
-    setFileObjs((f) => {
-      const c = { ...f };
-      delete c[idx];
-      return c;
-    });
-    setFileTypes((f) => {
-      const c = { ...f };
-      delete c[idx];
-      return c;
-    });
-    setDisabledUpload((d) => ({ ...d, [idx]: false }));
+    // clear UI + upload flags
+    clearIndexState(idx);
+
     setMessages((m) => ({
       ...m,
       [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
@@ -276,7 +326,6 @@ function MultiSelectCheckboxField({
 
         return (
           <Box key={idx} sx={{ mb: 2 }}>
-            {/* ✅ Improved responsive checkbox logic */}
             <FormControlLabel
               labelPlacement="end"
               control={
@@ -300,6 +349,8 @@ function MultiSelectCheckboxField({
                         const withoutExclusive = selected.filter(
                           (item) => !isExclusiveOption(item.documents?.purpose)
                         );
+                        // ensure exclusive file-state is cleared as well
+                        clearAllFileStates();
                         setFieldValue(name, withoutExclusive);
                         handleToggle(purpose, idx);
                       }
@@ -364,10 +415,18 @@ function MultiSelectCheckboxField({
                           <InputAdornment position="end">
                             <IconButton
                               onClick={(e) => handleUploadClick(e, idx)}
-                              disabled={disabledUpload[idx]}
+                              disabled={
+                                disabledUpload[idx] ||
+                                disabled ||
+                                Boolean(uploading[idx])
+                              }
                               sx={{ color: "#162F6A" }}
                             >
-                              <CloudUploadIcon />
+                              {uploading[idx] ? (
+                                <CircularProgress size={20} />
+                              ) : (
+                                <CloudUploadIcon />
+                              )}
                             </IconButton>
                           </InputAdornment>
                         ),

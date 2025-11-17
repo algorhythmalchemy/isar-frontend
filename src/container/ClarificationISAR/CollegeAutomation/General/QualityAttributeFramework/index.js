@@ -1376,7 +1376,7 @@ const AutonomousGeneralClarification = ({
         )}
       </Formik>
 
-      {disabled && (
+      {!disabled && (
         <Box
           sx={{
             display: "flex",
