@@ -124,7 +124,7 @@ const CurriculumU = ({ setCountValue }) => {
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments?.[0]
         );
 
         // 1.2 Stakeholder Participation
