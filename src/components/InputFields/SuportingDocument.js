@@ -6,6 +6,8 @@ import {
   InputAdornment,
   Typography,
   Button,
+  LinearProgress,
+  CircularProgress,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
@@ -41,15 +43,20 @@ const SupportingDocument = ({
   const [message, setMessage] = useState(
     `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`
   );
+  // messageType: "info" | "success" | "error"
+  const [messageType, setMessageType] = useState("info");
+  const [isUploading, setIsUploading] = useState(false);
+
   const { setFieldValue, values, errors, touched } = useFormikContext();
 
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const MAX_SIZE = 5 * 1024 * 1024; // 2 MB
+    const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
     if (file.size > MAX_SIZE) {
       setMessage(t("Please upload a file below 5 MB."));
+      setMessageType("error");
       clearSelection();
       return;
     }
@@ -58,6 +65,7 @@ const SupportingDocument = ({
       setMessage(
         t(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`)
       );
+      setMessageType("error");
       return;
     }
 
@@ -65,6 +73,7 @@ const SupportingDocument = ({
     setFileName(file.name);
     setFileType(file.type === PDF_MIME ? "pdf" : "excel");
     setMessage(t("Click upload icon to finalize upload."));
+    setMessageType("info");
     // Clear previous values
     setFieldValue(nameFile, "");
     setFieldValue(namepreviewUrl, "");
@@ -75,12 +84,17 @@ const SupportingDocument = ({
     e.stopPropagation();
     if (!fileObj) {
       setMessage(t("Please select a file first."));
+      setMessageType("error");
       return;
     }
 
     const formData = new FormData();
     formData.append("file", fileObj);
     formData.append("mediaPurpose", `supporting document ${QuestionId}`);
+
+    setIsUploading(true);
+    setMessage(t("Uploading..."));
+    setMessageType("info");
 
     try {
       let res;
@@ -90,12 +104,20 @@ const SupportingDocument = ({
         res = await uploadExcelFile(formData);
       }
       setMessage(t("File uploaded successfully."));
+      setMessageType("success");
       setFieldValue(nameFile, res.data.mediaId);
       setFieldValue(namepreviewUrl, res.data.previewUrl);
       setFieldValue(namePurpose, fileObj.name);
+      // keep fileName if you want, or clear fileObj to reset selection
+      setFileObj(null);
+      // optionally keep fileName or clear it:
+      // setFileName("");
     } catch (error) {
       console.error(error);
       setMessage(t("Upload failed. Please try again."));
+      setMessageType("error");
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -124,34 +146,38 @@ const SupportingDocument = ({
     setFileObj(null);
     setFileName("");
     setFileType("");
-    setMessage("");
-    setFieldValue(nameFile, "");
-    setFieldValue(namepreviewUrl, "");
-    setFieldValue(namePurpose, "");
     setMessage(
       t(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`)
     );
+    setMessageType("info");
+    setFieldValue(nameFile, "");
+    setFieldValue(namepreviewUrl, "");
+    setFieldValue(namePurpose, "");
   };
 
   const openFileDialog = () => {
-    fileInputRef.current?.click();
+    if (!isUploading) fileInputRef.current?.click();
   };
 
   const hasPreview = Boolean(getIn(values, namepreviewUrl));
 
   return (
     <Box display="flex" flexDirection="column" gap={1}>
+      {/* show a thin progress bar on top when uploading */}
+      {isUploading && <LinearProgress />}
+
       {hasPreview ? (
         <Box display="flex" gap={2}>
           <Button
             variant="outlined"
             startIcon={<VisibilityIcon />}
             onClick={handleViewFile}
+            disabled={isUploading}
           >
             {t("View_File")}
           </Button>
           <Button
-            disabled={disabled}
+            disabled={disabled || isUploading}
             variant="text"
             startIcon={<ClearIcon />}
             onClick={clearSelection}
@@ -169,7 +195,7 @@ const SupportingDocument = ({
             onChange={handleFileChange}
           />
           <TextField
-            disabled={disabled}
+            disabled={disabled || isUploading}
             name={nameFile}
             label={t("Select File")}
             variant="outlined"
@@ -182,25 +208,33 @@ const SupportingDocument = ({
               readOnly: true,
               endAdornment: (
                 <InputAdornment position="end">
-                  <IconButton onClick={handleUploadClick} color="primary">
-                    <CloudUploadIcon />
+                  <IconButton
+                    onClick={handleUploadClick}
+                    color="primary"
+                    disabled={isUploading || disabled || !fileObj}
+                    aria-label="upload-file"
+                  >
+                    {isUploading ? (
+                      <CircularProgress size={20} />
+                    ) : (
+                      <CloudUploadIcon />
+                    )}
                   </IconButton>
                 </InputAdornment>
               ),
             }}
             sx={{
-              cursor: "pointer",
+              cursor: isUploading ? "default" : "pointer",
               "& .MuiOutlinedInput-root": { borderRadius: 2 },
             }}
           />
           {message && (
             <Typography
               variant="body2"
-              color={
-                message.includes("upload") || message.includes("failed")
-                  ? "error"
-                  : "error"
-              }
+              sx={{
+                // map messageType to color
+                color: messageType === "error" ? "error" : "#162F6A",
+              }}
             >
               {message}
             </Typography>
