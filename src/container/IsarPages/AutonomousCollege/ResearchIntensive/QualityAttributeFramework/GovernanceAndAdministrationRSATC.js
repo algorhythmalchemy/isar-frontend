@@ -209,7 +209,7 @@ const GovernanceAndAdministrationRSATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.2 Effective leadership is reflected in various Institutional practices through"
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField

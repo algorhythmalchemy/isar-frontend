@@ -277,7 +277,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Curriculum framework is in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -318,11 +318,13 @@ const CurriculumRSATC = ({ setCountValue }) => {
                 />
               </Box>
             )}
-
-            <Typography gutterBottom mt={2}>
-              {t(
-                "1.1.2 Does the institution offer research-focused UG/PG programs "
-              )}
+            <Box sx={{ display: "flex" }} mt={2}>
+              <Typography variant="h6">
+                {t("1.1.2 Research-focused programs")}
+              </Typography>
+            </Box>
+            <Typography gutterBottom>
+              {t("The institution offers research-focused UG/PG programs ")}
             </Typography>
             <FormControl
               component="fieldset"
@@ -401,9 +403,9 @@ const CurriculumRSATC = ({ setCountValue }) => {
                     options={[
                       t("Students"),
                       t("Teachers"),
-                      t("Employers / Local Industry"),
+                      t("Employers / Industry"),
                       t("Alumni"),
-                      t("Representatives from Local bodies "),
+                      // t("Representatives from Local bodies "),
                       t("None of the above"),
                     ]}
                   />
@@ -994,7 +996,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
+                    "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years, vis-a-vis university prescribed curriculum."
                   }
                 </Typography>
                 <FormControl component="fieldset">
