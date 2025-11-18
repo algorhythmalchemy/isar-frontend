@@ -142,7 +142,7 @@ export default function MeetingDates() {
             backgroundColor: "background.default",
           }}
         >
-          {checkStatus !== "HEISELECTED" && (
+          {!finalMeetingDateSelected && (
             <>
               {/* Header */}
               <Box sx={{ textAlign: "center", mb: { xs: 4, md: 6 } }}>
@@ -300,7 +300,7 @@ export default function MeetingDates() {
           </Dialog>
 
           {/* After Confirm */}
-          {checkStatus === "HEISELECTED" && (
+          {finalMeetingDateSelected && (
             <>
               <Typography variant="h5" fontWeight={600} mt={4} mb={2}>
                 Scheduled Meeting Details
