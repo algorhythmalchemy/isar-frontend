@@ -68,12 +68,15 @@ export default function AcademicInformation({
 
   const clarificationFieldPathMap = {
     // 3.1 SRA Compliance
+    isOffersRecognizedPrograms: "sraCompliance.isOffersRecognizedPrograms",
     "sraRecognitions[${index}].sraRecognition":
       "sraCompliance.recognizedPrograms[${index}].selectedSra",
     "sraRecognitions[${index}].isSRAFile":
       "sraCompliance.recognizedPrograms[${index}].recognitionDocument",
 
     // 3.2 Regional Centres / Campuses
+    isRecognized: "recognizedRegionalUnits.isRecognized",
+
     "campuses[${index}].nameofcampus":
       "recognizedRegionalUnits.recognizedRegionalUnitsList[${index}].campusName",
     "campuses[${index}].uploadUGC":
@@ -99,6 +102,7 @@ export default function AcademicInformation({
     section3Date: "ugcRecognitionDetails.section3.dateOfRecognition",
 
     // 3.4 Parent Ministry Jurisdiction
+    isUnderJurisdiction: "parentMinistryJurisdiction.isUnderJurisdiction",
     isUniversitystatecentral: "parentMinistryJurisdiction.jurisdictionType",
     nameofministry: "parentMinistryJurisdiction.nameOfTheMinistry",
     isministryFile: "parentMinistryJurisdiction.jurisdictionDocument",
@@ -230,8 +234,10 @@ export default function AcademicInformation({
       isSRAFileSize: 2,
       isSRAFileType: ".pdf",
 
-      hasRegionalCentre: "",
+      // ✅ New field added here
+      isRecognized: "",
 
+      hasRegionalCentre: "",
       campuses: [
         {
           nameofcampus: "",
@@ -244,7 +250,6 @@ export default function AcademicInformation({
           isUploadPending: false,
         },
       ],
-
       uploadUGCFileSize: 2,
 
       section2f: "",
@@ -432,15 +437,6 @@ export default function AcademicInformation({
 
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["selectedSra"] = el)}>
-              {/* <ClarifiableField
-fieldId={`academicInformation.`}
-               
-                fieldName="isSRA"
-                fieldLabel="Does the university offer any programmes recognized by any
-                  other Statutory Regulatory Authority (SRA)"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              > */}
               <FormControl required>
                 <Typography variant="h6">
                   3.1{" "}
@@ -449,27 +445,35 @@ fieldId={`academicInformation.`}
                   )}{" "}
                   ({t("SRA")}){requireSpan()}
                 </Typography>
-                <RadioGroup
-                  sx={{ mt: 1, color: "grey" }}
-                  row
-                  name="isSRA"
-                  value={values.isSRA}
+                <ClarifiableField
+                  dataQuery="academicInformation.sraCompliance.isOffersRecognizedPrograms"
+                  clarificationQuery="academicInformation.sraCompliance"
+                  fieldName="isOffersRecognizedPrograms"
+                  fieldLabel="Does the university offer any programmes recognized by any other Statutory Regulatory Authority (SRA)?"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
                 >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("Yes")}
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("No")}
-                  />
-                </RadioGroup>
+                  <RadioGroup
+                    sx={{ mt: 1, color: "grey" }}
+                    row
+                    name="isSRA"
+                    value={values.isSRA}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </ClarifiableField>
               </FormControl>
-              {/* </ClarifiableField> */}
             </Box>
           </Grid>
           <Grid size={12}>
@@ -583,16 +587,7 @@ fieldId={`academicInformation.`}
           {/* 3.2 Does the university have a duly recognized */}
 
           <Grid size={12}>
-            <Box ref={(el) => (fieldRefs.current["hasRegionalCentre"] = el)}>
-              {/* <ClarifiableField
-fieldId={`academicInformation.`}
-               
-                fieldName="hasRegionalCentre"
-                fieldLabel="Does the university have a duly recognized Regional
-                Centre/Offshore/off campus/multiple campus/PG Center"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              > */}
+            <Box ref={(el) => (fieldRefs.current["isRecognized"] = el)}>
               <FormControl required>
                 <Typography variant="h6">
                   3.2{" "}
@@ -601,28 +596,35 @@ fieldId={`academicInformation.`}
                   )}
                   {requireSpan()}
                 </Typography>
-
-                <RadioGroup
-                  row
-                  name="hasRegionalCentre"
-                  value={values.hasRegionalCentre}
-                  sx={{ mt: 2, color: "grey" }}
+                <ClarifiableField
+                  dataQuery="academicInformation.recognizedRegionalUnits.isRecognized"
+                  clarificationQuery="academicInformation.recognizedRegionalUnits"
+                  fieldName="isRecognized"
+                  fieldLabel="Is the university recognized by the relevant authorities?"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
                 >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("Yes")}
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("No")}
-                  />
-                </RadioGroup>
-              </FormControl>{" "}
-              {/* </ClarifiableField> */}
+                  <RadioGroup
+                    row
+                    name="hasRegionalCentre"
+                    value={values.hasRegionalCentre}
+                    sx={{ mt: 2, color: "grey" }}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </ClarifiableField>
+              </FormControl>
             </Box>
           </Grid>
 
@@ -855,41 +857,42 @@ fieldId={`academicInformation.`}
                 <Box
                   ref={(el) => (fieldRefs.current[section.statusFieldId] = el)}
                 >
-                  {/* <ClarifiableField
-fieldId={`academicInformation.`}
-                   
+                  <ClarifiableField
+                    dataQuery={`academicInformation.ugcRecognitionDetails.${section.name.toLowerCase()}.recognitionDocument`}
+                    clarificationQuery={`academicInformation.ugcRecognitionDetails.${section.name.toLowerCase()}.recognitionDocument`}
                     fieldName={section.name}
                     fieldLabel={section.label}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
-                  > */}
-                  <FormControl component="fieldset">
-                    <Typography variant="h6" mb={1}>
-                      {t(section.label)}
-                    </Typography>
+                  >
+                    <FormControl component="fieldset">
+                      <Typography variant="h6" mb={1}>
+                        {t(section.label)}
+                      </Typography>
 
-                    <RadioGroup
-                      row
-                      name={section.name}
-                      value={values[section.name]}
-                      sx={{ color: "grey" }}
-                    >
-                      {["Yes", "No", "Not Applicable"].map((option) => (
-                        <FormControlLabel
-                          disabled={clarificationId}
-                          key={option}
-                          value={option}
-                          control={<Radio sx={{ color: "grey" }} />}
-                          label={t(
-                            option === "notapplicable"
-                              ? "Not applicable"
-                              : option.charAt(0).toUpperCase() + option.slice(1)
-                          )}
-                        />
-                      ))}
-                    </RadioGroup>
-                  </FormControl>
-                  {/* </ClarifiableField> */}
+                      <RadioGroup
+                        row
+                        name={section.name}
+                        value={values[section.name]}
+                        sx={{ color: "grey" }}
+                      >
+                        {["Yes", "No", "Not Applicable"].map((option) => (
+                          <FormControlLabel
+                            disabled={clarificationId}
+                            key={option}
+                            value={option}
+                            control={<Radio sx={{ color: "grey" }} />}
+                            label={t(
+                              option === "notapplicable"
+                                ? "Not applicable"
+                                : option.charAt(0).toUpperCase() +
+                                    option.slice(1)
+                            )}
+                          />
+                        ))}
+                      </RadioGroup>
+                    </FormControl>
+                  </ClarifiableField>
                 </Box>
 
                 {section.showFileAndDate && values[section.name] === "Yes" && (
@@ -974,37 +977,37 @@ fieldId={`academicInformation.`}
               {requireSpan()}
             </Typography>
             <Box ref={(el) => (fieldRefs.current["isUniversityministry"] = el)}>
-              {/* <ClarifiableField
-fieldId={`academicInformation.`}
-               
-                fieldName="isUniversityministry"
+              <ClarifiableField
+                dataQuery={`academicInformation.parentMinistryJurisdiction.isUnderJurisdiction`}
+                clarificationQuery={`academicInformation.parentMinistryJurisdiction.isUnderJurisdiction`}
+                fieldName="isUnderJurisdiction"
                 fieldLabel="Is the university direct under the purview of the parent
               Ministry/Authority?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-              > */}
-              <FormControl component="fieldset">
-                <RadioGroup
-                  sx={{ color: "grey" }}
-                  row
-                  name="isUniversityministry"
-                  value={values.isUniversityministry}
-                >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("Yes")}
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("No")}
-                  />
-                </RadioGroup>
-              </FormControl>
-              {/* </ClarifiableField> */}
+              >
+                <FormControl component="fieldset">
+                  <RadioGroup
+                    sx={{ color: "grey" }}
+                    row
+                    name="isUniversityministry"
+                    value={values.isUniversityministry}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </ClarifiableField>
             </Box>
           </Grid>
 
