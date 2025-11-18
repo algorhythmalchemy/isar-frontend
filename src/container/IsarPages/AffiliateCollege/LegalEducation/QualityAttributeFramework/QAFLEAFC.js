@@ -927,10 +927,6 @@ const QAFLEAFC = () => {
           curricularAndSportsAwardsCount: stepValues?.form8Student14,
           supportingDocuments: stepValues?.form8Student15Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.5",
-          supportingDocuments: stepValues?.form8Student16Doc,
-        },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegeAFCCurrentStep == 8) {
