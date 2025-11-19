@@ -18,7 +18,6 @@ export const sidebarItems = [
       { text: "irba_report", path: routes?.IRBAREPORT },
     ],
   },
-
   {
     text: "ISAR",
     type: "accordion",
@@ -29,6 +28,12 @@ export const sidebarItems = [
       { text: "ISAR report", path: routes?.ISARREPORT },
       { text: "Manage Meeting", path: routes?.MANAGE_MEETINGS },
     ],
+  },
+  {
+    text: "Certificate",
+    type: "text",
+    path: routes?.ISAR_CERTIFICATE,
+    roles: [ROLES?.HEI],
   },
   {
     text: "manage_irba",
@@ -85,6 +90,7 @@ export const sidebarItems = [
       // },
     ],
   },
+
   {
     text: "Manage Assessor",
     type: "accordion",
@@ -148,6 +154,18 @@ export const sidebarItems = [
       {
         text: "reports_view_coordinator",
         path: routes?.VIEWCOORDINATOR,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
+  },
+  {
+    text: "Survey",
+    type: "accordion",
+    roles: [ROLES?.ADMIN],
+    children: [
+      {
+        text: "Survey Summary",
+        path: routes?.SURVEY,
         roles: [ROLES?.ADMIN],
       },
     ],

@@ -242,9 +242,12 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            <Box>
+              <Typography variant="h6" gutterBottom>
+                {t("2.1 Faculty Strength")}
+              </Typography>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {t("2.1.1 Faculty-Student Ratio")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>

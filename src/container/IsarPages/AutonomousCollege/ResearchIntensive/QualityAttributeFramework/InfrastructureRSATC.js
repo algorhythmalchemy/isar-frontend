@@ -460,7 +460,7 @@ const InfrastructureRSATC = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources/offline digital books during last three years (INR in lakhs)"
+                "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources/offline digital books during last three years"
               )}
             </Typography>
             <AutoFieldText
@@ -675,7 +675,7 @@ const InfrastructureRSATC = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "3.4.3 Number of desktops/laptops available for student’s usage"
+                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
                   )}
                 </Typography>
                 <FormControl

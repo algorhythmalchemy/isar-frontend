@@ -151,6 +151,9 @@ export default function AuthGuard({ children }) {
         const isSummary =
           path === "/isar/summary" || path.startsWith("/isar/summary/");
 
+        const isCertificate =
+          path === "/isar/certificate" || path.startsWith("/isar/certificate/");
+
         const isStudentDetails =
           path === "/isar/studentdetails" ||
           path.startsWith("/isar/studentdetails/");
@@ -162,7 +165,8 @@ export default function AuthGuard({ children }) {
             isProfileDetails ||
             isStudentDetails ||
             isClarification ||
-            isSummary
+            isSummary ||
+            isCertificate
           )
         ) {
           const norm = (s = "") =>

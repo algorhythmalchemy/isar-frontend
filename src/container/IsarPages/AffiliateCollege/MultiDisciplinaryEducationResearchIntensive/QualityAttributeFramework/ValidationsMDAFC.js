@@ -931,22 +931,12 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    form8Student15Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
-    form8Student16Doc: Yup.array()
-      .of(
-        Yup.object().shape({
-          fileId: Yup.string().required("Please upload a file"),
-          previewUrl: Yup.string().required(),
-        })
-      )
-      .min(1, "At least one supporting document is required"),
+    form8Student15Doc: Yup.array().of(
+      Yup.object().shape({
+        fileId: Yup.string().required("Please upload a file"),
+        previewUrl: Yup.string().required(),
+      })
+    ),
   }),
   // Form 9 Validations
   Yup.object().shape({

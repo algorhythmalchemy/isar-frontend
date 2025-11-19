@@ -204,7 +204,7 @@ export default function Questions() {
   }, [formik.values.variant, formik.values.section]);
 
   return (
-    <Container maxWidth="lg" sx={{ py: 3 }}>
+    <Container maxWidth="xl" sx={{ py: 1 }}>
       <Card sx={{ p: 3, borderRadius: 2, boxShadow: 3 }}>
         {/* Header */}
         <Box display="flex" alignItems="center" mb={3}>
