@@ -27,6 +27,7 @@ const routes = {
   ASSESSORLIST: "/assessor/assessorsdetails",
   MANAGEROLE: "/admin/managerole",
   MANAGEUSER: "/admin/manageuser",
+  SURVEY: "/admin/surveydashboard",
   SETTINGQUESTIONS: "/admin/questions",
   MANAGEORGANIZATION: "/admin/manageorganization",
   ALLINSTITUTES: "/admin/allinstitutes",
@@ -40,7 +41,7 @@ const routes = {
   CHATBOTUSERSDASHBOARD: "/chatbot/adminuserdashboard",
   CHATBOTAGENT: "/chatbot/agent",
   // DEAN_TEAMLEAD: "/settings/dean",
-  TL_REVIEWER: "/settings/teamlead",
+  // TL_REVIEWER: "/settings/teamlead",
   IRBAINSTITUTESASSIGN: "/isar/isarassignInstitutes",
 
   // ISAR - University - General

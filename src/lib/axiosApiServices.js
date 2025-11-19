@@ -18,6 +18,7 @@ import {
   BASE_URL_STG,
   BASE_URL_ASSESSOR,
   FILTER_URL,
+  BASE_URL_FEEDBACK,
 } from "./apiConstant";
 
 import { getAuthToken } from "@/utils/authTokenManager";
@@ -877,6 +878,61 @@ export const getAllInstitutes = async () => {
 };
 
 // ***************** END ADMIN DASHBOARD ***************** //
+
+// ***************** SURVEY FEEBBACK START *********************** //
+// getSurveySummary
+export const getSurveySummary = async (instituteId) => {
+  try {
+    const token = getAuthToken();
+    const path = `forms/survey-status/${instituteId}`;
+    const res = await axiosInstance(BASE_URL_FEEDBACK, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching Survey Summary", error);
+    throw error;
+  }
+};
+
+// getFormByUserType
+export const getFormByUserType = async (userType) => {
+  try {
+    const token = getAuthToken();
+    const path = `forms/fetch-by-user-type?userType=${userType}`;
+    const res = await axiosInstance(BASE_URL_FEEDBACK, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching Form By User Type", error);
+    throw error;
+  }
+};
+
+// getFormSummary
+export const getFormSummary = async (data) => {
+  try {
+    const token = getAuthToken();
+    const path = `/forms/form-summary?instituteId=${data.instituteId}&formId=${data.formId}&userType=${data.userType}`;
+    const res = await axiosInstance(BASE_URL_FEEDBACK, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching Form Summary", error);
+    throw error;
+  }
+};
+
+// getTextResponses
+export const getTextResponses = async (endpoint) => {
+  try {
+    const token = getAuthToken();
+    const path = `..${endpoint}`;
+    const res = await axiosInstance(BASE_URL_FEEDBACK, token).get(path);
+    return res?.data ?? null;
+  } catch (error) {
+    console.error("Error fetching Text Responses", error);
+    throw error;
+  }
+};
+
+// ***************** FEEBBACK END *********************** //
 
 // ***************** REPORTS START *********************** //
 

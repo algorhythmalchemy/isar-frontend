@@ -30,6 +30,7 @@ export const BASE_URL_MEDIA = BASE_URL + "/api/";
 export const BASE_URL_PAYMENT_ISAR = BASE_URL + "/api/payment";
 export const BASE_URL_STG = BASE_URL + "/api/";
 export const BASE_URL_UM = BASE_URL + "/api/um/";
+export const BASE_URL_FEEDBACK = BASE_URL + "/api/feedback/";
 export const CONTENT_TYPE_MULTIPART_FORM_DATA = "multipart/form-data";
 export const DASHBOARD_BASE_URL = BASE_URL + "/api/dashboard/";
 export const CHATBOT_BASE_URL = BASE_URL + "/api/chatbotadmin/";
