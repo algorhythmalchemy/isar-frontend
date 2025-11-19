@@ -272,7 +272,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                    "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -286,7 +286,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                    "10.1.1.1 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -302,11 +302,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               </Grid>
               {/* 10.1.1.2 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -322,12 +322,12 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
+                    "10.1.2 Percentage of community activities conducted by NCC/NSS and others in collaboration with industry/NGOs/ professional bodies during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                    "10.1.2.1 Number of activities conducted by NSS/NCC and/or others in collaboration with industry/NGOs/professional bodies for community engagement yearwise during last 3 years"
                   )}
                 </Typography>
               </Grid>
@@ -345,7 +345,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
+                    "10.1.2.2 Total number of community engagement activities conducted by NSS/NCC and/or others year wise during last 3 years"
                   )}
                 </Typography>
               </Grid>
@@ -354,7 +354,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                   name={form10Field9.name}
                   value={form10Field9.value}
                   option={[
-                    "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
+                    " number of activities conducted by NSS/NCC and/or other for community engagement year wise during last 3 years",
                   ]}
                   label={t("Academic Year")}
                 />

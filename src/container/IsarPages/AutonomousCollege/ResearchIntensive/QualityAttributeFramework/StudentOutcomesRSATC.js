@@ -239,7 +239,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted(including Ph.D and 4 year degree programmes) in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField

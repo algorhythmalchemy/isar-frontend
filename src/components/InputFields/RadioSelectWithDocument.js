@@ -51,35 +51,41 @@ const RadioSelectWithDocument = ({
   );
   const [disabledUpload, setDisabledUpload] = useState(false);
 
+  // ---------- UPDATED handleRadioChange ----------
   const handleRadioChange = (purpose, idx) => {
     setMessage(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`);
     setFileObj(null);
     setFileType(null);
     setDisabledUpload(false);
 
-    // Skip document setup if this index is in the skip list
+    // Build default documents object (common shape)
+    const defaultDocuments = {
+      purpose,
+      fileId: "", // empty string instead of null
+      previewUrl: "",
+      uploaded: false,
+      questionId: QuestionId,
+      optionId: idx,
+      documentType: "", // new field to indicate type (pdf/excel/etc)
+    };
+
+    // If this option is in skip list, still set the documents object (not null)
     if (skipDocumentForIndex.includes(idx)) {
       setFieldValue(name, {
         optionId: idx,
-        documents: null,
+        documents: defaultDocuments,
       });
       return;
     }
 
-    // Otherwise normal document setup
+    // Otherwise normal document setup (same default until file is attached)
     setFieldValue(name, {
       optionId: idx,
-      documents: {
-        purpose,
-        fileId: null,
-        previewUrl: "",
-        uploaded: false,
-        questionId: QuestionId,
-        optionId: idx,
-      },
+      documents: defaultDocuments,
     });
   };
 
+  // ---------- UPDATED handleFileChange (defensive) ----------
   const handleFileChange = (e) => {
     const file = e.target.files?.[0] || null;
     if (!file) return;
@@ -110,12 +116,16 @@ const RadioSelectWithDocument = ({
     setFileType(type);
     setMessage("Click upload icon to finalize upload.");
 
-    // Update Formik entry temporarily
+    // Defensive: if selectedData is null, create a default structure
+    const base = selectedData || { optionId: null, documents: {} };
+
     setFieldValue(name, {
-      ...selectedData,
+      ...base,
       documents: {
-        ...selectedData.documents,
-        fileId: file,
+        ...base.documents,
+        fileId: file, // temporary local file reference; final will be mediaId
+        documentType: type,
+        uploaded: false,
       },
     });
   };
@@ -129,9 +139,11 @@ const RadioSelectWithDocument = ({
 
     const formData = new FormData();
     formData.append("file", fileObj);
+    // use the optionId present in the Formik state (fallback to selectedOptionId)
+    const currentOption = getIn(values, name)?.optionId ?? selectedOptionId;
     formData.append(
       "mediaPurpose",
-      `supporting document ${QuestionId}-${selectedOptionId}`
+      `supporting document ${QuestionId}-${currentOption}`
     );
 
     try {
@@ -145,14 +157,19 @@ const RadioSelectWithDocument = ({
       setMessage("File uploaded successfully.");
       setDisabledUpload(true);
 
-      // Update Formik with returned IDs
+      // Update Formik with returned IDs (preserve other doc fields)
+      const base = getIn(values, name) || {
+        optionId: currentOption,
+        documents: {},
+      };
       setFieldValue(name, {
-        ...selectedData,
+        ...base,
         documents: {
-          ...selectedData.documents,
+          ...base.documents,
           fileId: mediaId,
           previewUrl,
           uploaded: true,
+          documentType: fileType,
         },
       });
     } catch (err) {
@@ -163,7 +180,7 @@ const RadioSelectWithDocument = ({
 
   const handleViewFile = async (e) => {
     e.preventDefault();
-    const mediaId = selectedData?.documents?.fileId;
+    const mediaId = getIn(values, `${name}.documents.fileId`);
     if (!mediaId) {
       alert("Invalid file reference.");
       return;
@@ -182,20 +199,26 @@ const RadioSelectWithDocument = ({
     }
   };
 
+  // ---------- UPDATED handleClear ----------
   const handleClear = () => {
     setFileObj(null);
     setFileType(null);
     setDisabledUpload(false);
     setMessage(`Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`);
 
-    // Clear file in Formik but keep the option selected
+    // Clear file in Formik but keep the option selected and keep document shape
+    const base = getIn(values, name) || {
+      optionId: selectedOptionId,
+      documents: {},
+    };
     setFieldValue(name, {
-      ...selectedData,
+      ...base,
       documents: {
-        ...selectedData.documents,
-        fileId: null,
+        ...base.documents,
+        fileId: "",
         previewUrl: "",
         uploaded: false,
+        documentType: "",
       },
     });
   };
@@ -203,7 +226,7 @@ const RadioSelectWithDocument = ({
   const openFileDialog = () => inputRef.current?.click();
 
   const displayName = fileObj?.name || "";
-  const previewUrl = selectedData?.documents?.previewUrl;
+  const previewUrl = getIn(values, `${name}.documents.previewUrl`);
   const docFieldName = `${name}.documents.fileId`;
   const touchedField = getIn(touched, docFieldName);
   const errorField = getIn(errors, docFieldName);
@@ -228,7 +251,8 @@ const RadioSelectWithDocument = ({
         }}
       >
         {options.map((purpose, idx) => {
-          const isSelected = selectedOptionId === idx;
+          const isSelected =
+            (getIn(values, `${name}.optionId`) ?? selectedOptionId) === idx;
 
           return (
             <Box key={idx} sx={{ mb: 2 }}>
