@@ -636,6 +636,7 @@ const GovernanceAndAdministrationSKU = ({ setCountValue }) => {
                     { id: "d", label: "Mentorship programmes" },
                     { id: "e", label: "Research Collaboration" },
                     { id: "f", label: "Industry/Community collaboration" },
+                    { id: "g", label: "None of the above" },
                   ]}
                 />
               </Grid>

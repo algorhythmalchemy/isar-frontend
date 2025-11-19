@@ -636,7 +636,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
                       label:
                         "Special collaborations to overcome disadvantage of Rural and remote location",
                     },
-                    { id: "i", label: "None of the above" },
+                    { id: "h", label: "None of the above" },
                   ]}
                 />
               </Grid>

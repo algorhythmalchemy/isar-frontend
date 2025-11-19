@@ -634,6 +634,12 @@ const GovernanceAndAdministrationRSU = ({ setCountValue }) => {
                     { id: "d", label: "Mentorship programmes" },
                     { id: "e", label: "Research Collaboration" },
                     { id: "f", label: "Industry/Community collaboration" },
+                    {
+                      id: "g",
+                      label:
+                        "Special collaborations to overcome disadvantage of Rural and remote location",
+                    },
+                    { id: "h", label: "None of the above" },
                   ]}
                 />
               </Grid>
