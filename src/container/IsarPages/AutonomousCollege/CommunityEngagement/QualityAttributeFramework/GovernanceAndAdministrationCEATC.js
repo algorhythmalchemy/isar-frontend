@@ -10,7 +10,7 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import CollaborationFieldTableV2 from "@/components/InputFields/CollaborationFieldTableV2";
+import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
@@ -539,9 +539,27 @@ const GovernanceAndAdministrationCEATC = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationFieldTableV2
+                <CollaborationTable
                   name="form7Field11"
                   options={collaborationOptions}
+                  ITEMS={[
+                    { id: "a", label: "Student exchange" },
+                    { id: "b", label: "Faculty exchange" },
+                    { id: "c", label: "Networking and sharing of Resources" },
+                    { id: "d", label: "Mentorship programmes" },
+                    { id: "e", label: "Research Collaboration" },
+                    { id: "f", label: "Industry/Community collaboration" },
+                    {
+                      id: "i",
+                      label:
+                        "Community & Services collaboration programs with NGO ",
+                    },
+                    {
+                      id: "j",
+                      label: "Collaborative programs for community service",
+                    },
+                    { id: "k", label: "None of the above" },
+                  ]}
                 />
               </Grid>
             </Grid>

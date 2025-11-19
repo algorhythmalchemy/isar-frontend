@@ -1788,3 +1788,9 @@ export const getPaymentDetailsMediaIdIsar = async (InstituteId) => {
   const res = await axiosInstance(REPORT_URL, token).get(path);
   return res?.data ?? null;
 };
+export const getCertificateMediaId = async (InstituteId) => {
+  const token = getAuthToken();
+  const path = `certificate/gencert/${InstituteId}/accreditation`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res?.data ?? null;
+};

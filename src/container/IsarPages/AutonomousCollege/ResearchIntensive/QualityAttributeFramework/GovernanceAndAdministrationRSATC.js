@@ -19,7 +19,6 @@ import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServic
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import CollaborationTableRSATC from "@/components/InputFields/CollaborationTableRSATC";
 
 const GovernanceAndAdministrationRSATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -523,7 +522,18 @@ const GovernanceAndAdministrationRSATC = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationTableRSATC name="form7Field11" />
+                <CollaborationTable
+                  name="form7Field11"
+                  ITEMS={[
+                    { id: "a", label: "Student exchange" },
+                    { id: "b", label: "Faculty exchange" },
+                    { id: "c", label: "Networking and sharing of Resources" },
+                    { id: "d", label: "Mentorship programmes" },
+                    { id: "e", label: "Research Collaboration" },
+                    { id: "f", label: "Industry/Community collaboration" },
+                    { id: "g", label: "None of the above" },
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>

@@ -14,9 +14,9 @@ import {
   IconButton,
   Box,
   FormControl,
-  FormHelperText,
-  Button,
   Typography,
+  Button,
+  CircularProgress,
 } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
@@ -28,91 +28,151 @@ import {
 } from "@/container/IsarPages/ISARAPIServices";
 import { useTranslation } from "react-i18next";
 
-const ITEMS = [
-  { id: "a", label: "Student exchange" },
-  { id: "b", label: "Faculty exchange" },
-  { id: "c", label: "Networking and sharing of Resources" },
-  { id: "d", label: "Mentorship programmes" },
-  { id: "e", label: "Research Collaboration" },
-  { id: "f", label: "Industry/Community collaboration" },
-  {
-    id: "g",
-    label:
-      "Special collaborations to overcome disadvantage of Rural and remote location",
-  },
-  { id: "i", label: "None of the above" },
-];
-
 export default function CollaborationTable({
+  ITEMS,
   name,
   QuestionId,
   disabled = false,
   acceptedFileTypes = ".pdf,.xls,.xlsx",
 }) {
   const { t } = useTranslation();
-
   const { values, errors, touched, setFieldValue } = useFormikContext();
+
+  // refs & local state
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
   const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
+  const [uploadLoading, setUploadLoading] = useState({});
+
+  // determine "None of the above" id more robustly (by label if present)
+  const NONE_ID =
+    ITEMS.find((it) => /none of the above/i.test(it.label))?.id || "h";
 
   const existing = Array.isArray(values[name]) ? values[name] : [];
+
   const rows = ITEMS.map((item, idx) => {
     const entry = existing[idx] || {};
     const docs = entry.supportingDocuments || [];
     return {
       collaborationId: item.id,
-      national: entry.national || false,
-      international: entry.international || false,
+      label: item.label,
+      national: Boolean(entry.national),
+      international: Boolean(entry.international),
       supportingDocuments: docs,
       fileName: docs[0]?.fileName || "",
       previewUrl: docs[0]?.previewUrl || "",
     };
   });
 
+  const noneRowIndex = rows.findIndex((r) => r.collaborationId === NONE_ID);
+  const noneSelected =
+    noneRowIndex !== -1 &&
+    (rows[noneRowIndex].national || rows[noneRowIndex].international);
+  const anyOtherSelected = rows.some(
+    (r) => r.collaborationId !== NONE_ID && (r.national || r.international)
+  );
+
   const writeBack = (rowsState) => {
     const payload = rowsState.map((r) => ({
+      label: r.label,
       collaborationId: r.collaborationId,
       national: r.national,
       international: r.international,
-      supportingDocuments: r.supportingDocuments,
+      supportingDocuments: r.supportingDocuments || [],
     }));
     setFieldValue(name, payload, true);
   };
 
   const handleToggle = (idx, field) => (e) => {
-    setMessages((m) => ({
-      ...m,
-      [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
-    }));
-    const next = [...rows];
-    next[idx][field] = e.target.checked;
+    const checked = e.target.checked;
+    const next = rows.map((r) => ({ ...r }));
+    const isNoneRow = next[idx].collaborationId === NONE_ID;
+
+    // If selecting "None of the above" -> clear others and disable file uploads for them
+    if (isNoneRow && checked) {
+      next.forEach((r, i) => {
+        if (i !== idx) {
+          r.national = false;
+          r.international = false;
+          r.supportingDocuments = [];
+          r.fileName = "";
+          r.previewUrl = "";
+        }
+      });
+      next[idx][field] = true;
+      next[idx].supportingDocuments = [];
+      setMessages((m) => ({
+        ...m,
+        [idx]: `Selected "${next[idx].label}". Upload disabled for other options.`,
+      }));
+      writeBack(next);
+      return;
+    }
+
+    // If selecting any other option -> clear "None of the above"
+    if (!isNoneRow && checked) {
+      next[idx][field] = true;
+      if (noneRowIndex !== -1) {
+        next[noneRowIndex].national = false;
+        next[noneRowIndex].international = false;
+        next[noneRowIndex].supportingDocuments = [];
+        next[noneRowIndex].fileName = "";
+        next[noneRowIndex].previewUrl = "";
+      }
+      setMessages((m) => ({
+        ...m,
+        [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
+      }));
+      writeBack(next);
+      return;
+    }
+
+    // toggling off (uncheck)
+    next[idx][field] = checked;
+
+    // if both unchecked — clear files for that row
     if (!next[idx].national && !next[idx].international) {
       next[idx].supportingDocuments = [];
       next[idx].fileName = "";
       next[idx].previewUrl = "";
     }
+
+    if (isNoneRow && !checked) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: `Deselected "${next[idx].label}".`,
+      }));
+    }
+
     writeBack(next);
   };
 
   const handleFileChange = (idx) => (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    if (noneSelected) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Upload disabled when 'None of the above' is selected.",
+      }));
+      return;
+    }
+
     if (file.size > 5 * 1024 * 1024) {
       setMessages((m) => ({
         ...m,
         [idx]: "File too large: must be under 5 MB.",
       }));
-      // clear docs
-      const next = [...rows];
+      const next = rows.map((r) => ({ ...r }));
       next[idx].supportingDocuments = [];
       next[idx].fileName = "";
       next[idx].previewUrl = "";
       writeBack(next);
       return;
     }
-    // determine type
+
     const type =
       file.type === "application/pdf"
         ? "pdf"
@@ -122,6 +182,7 @@ export default function CollaborationTable({
           ].includes(file.type)
         ? "excel"
         : null;
+
     if (!type) {
       setMessages((m) => ({
         ...m,
@@ -129,28 +190,40 @@ export default function CollaborationTable({
       }));
       return;
     }
+
     setFileObjs((f) => ({ ...f, [idx]: file }));
     setFileTypes((f) => ({ ...f, [idx]: type }));
     setMessages((m) => ({
       ...m,
       [idx]: "Click upload icon to finish upload.",
     }));
-    const next = [...rows];
+    const next = rows.map((r) => ({ ...r }));
     next[idx].supportingDocuments = [{ fileName: file.name }];
     next[idx].fileName = file.name;
     writeBack(next);
   };
 
   const handleUploadClick = (idx) => async (e) => {
-    e.stopPropagation();
+    e?.stopPropagation?.();
     const file = fileObjs[idx];
     if (!file) {
       setMessages((m) => ({ ...m, [idx]: "Select a file first." }));
       return;
     }
+
+    // Guard: do not upload if "None of the above" is selected
+    if (noneSelected) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Upload disabled when 'None of the above' is selected.",
+      }));
+      return;
+    }
+
     const formData = new FormData();
     formData.append("mediaPurpose", `supporting document ${QuestionId}-${idx}`);
     formData.append("file", file);
+
     try {
       let res;
       if (fileTypes[idx] === "excel") {
@@ -158,9 +231,11 @@ export default function CollaborationTable({
       } else {
         res = await uploadFile(formData);
       }
+
       const { mediaId, previewUrl } = res.data;
+
       setMessages((m) => ({ ...m, [idx]: "Uploaded successfully." }));
-      const next = [...rows];
+      const next = rows.map((r) => ({ ...r }));
       next[idx].supportingDocuments = [
         {
           purpose: `supporting document ${QuestionId}-${idx}`,
@@ -171,6 +246,7 @@ export default function CollaborationTable({
         },
       ];
       next[idx].previewUrl = previewUrl;
+      next[idx].fileName = file.name;
       writeBack(next);
     } catch {
       setMessages((m) => ({ ...m, [idx]: "Upload failed. Try again." }));
@@ -193,10 +269,21 @@ export default function CollaborationTable({
   };
 
   const handleClear = (idx) => {
-    const next = [...rows];
+    const next = rows.map((r) => ({ ...r }));
     next[idx].supportingDocuments = [];
     next[idx].fileName = "";
     next[idx].previewUrl = "";
+    // also clear any staged file in fileObjs
+    setFileObjs((f) => {
+      const copy = { ...f };
+      delete copy[idx];
+      return copy;
+    });
+    setFileTypes((f) => {
+      const copy = { ...f };
+      delete copy[idx];
+      return copy;
+    });
     setMessages((m) => ({
       ...m,
       [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
@@ -220,30 +307,52 @@ export default function CollaborationTable({
         </TableHead>
         <TableBody>
           {rows.map((row, idx) => {
-            const needsUpload = row.national || row.international;
+            const isNoneRow = row.collaborationId === NONE_ID;
+
+            const needsUpload =
+              !noneSelected &&
+              (row.national || row.international) &&
+              !isNoneRow;
+
             const basePath = `${name}[${idx}]`;
             const docsPath = `${basePath}.supportingDocuments`;
             const docsError = getIn(errors, docsPath);
             const docsTouched = getIn(touched, docsPath);
 
+            const disableThisRowCheckboxes =
+              disabled || (noneSelected && !isNoneRow);
+            const disableNoneRowCheckboxes =
+              disabled || (anyOtherSelected && isNoneRow);
+
             return (
               <TableRow key={row.collaborationId}>
                 <TableCell>{idx + 1}</TableCell>
-                <TableCell>{ITEMS[idx].label}</TableCell>
+                <TableCell>{row.label}</TableCell>
+
                 <TableCell>
                   <Checkbox
-                    disabled={disabled}
+                    disabled={
+                      isNoneRow
+                        ? disableNoneRowCheckboxes
+                        : disableThisRowCheckboxes
+                    }
                     checked={row.national}
                     onChange={handleToggle(idx, "national")}
                   />
                 </TableCell>
+
                 <TableCell>
                   <Checkbox
-                    disabled={disabled}
+                    disabled={
+                      isNoneRow
+                        ? disableNoneRowCheckboxes
+                        : disableThisRowCheckboxes
+                    }
                     checked={row.international}
                     onChange={handleToggle(idx, "international")}
                   />
                 </TableCell>
+
                 <TableCell>
                   {needsUpload && (
                     <FormControl
@@ -257,7 +366,7 @@ export default function CollaborationTable({
                             startIcon={<VisibilityIcon />}
                             onClick={() => handleViewFile(idx)}
                           >
-                            View
+                            {t("View")}
                           </Button>
                           <Button
                             disabled={disabled}
@@ -265,7 +374,7 @@ export default function CollaborationTable({
                             startIcon={<ClearIcon />}
                             onClick={() => handleClear(idx)}
                           >
-                            Remove
+                            {t("Remove")}
                           </Button>
                         </Box>
                       ) : (
@@ -276,13 +385,14 @@ export default function CollaborationTable({
                             style={{ display: "none" }}
                             ref={(el) => (fileInputRefs.current[idx] = el)}
                             onChange={handleFileChange(idx)}
-                            accept=".pdf,.xls,.xlsx"
+                            accept={acceptedFileTypes}
                           />
+
                           <TextField
                             disabled={disabled}
                             size="small"
                             fullWidth
-                            placeholder="Choose a file"
+                            placeholder={t("Choose a file")}
                             value={row.fileName}
                             onClick={() => triggerInput(idx)}
                             InputProps={{
@@ -290,25 +400,49 @@ export default function CollaborationTable({
                               endAdornment: (
                                 <InputAdornment position="end">
                                   <IconButton
-                                    onClick={(e) => handleUploadClick(idx)(e)}
+                                    onClick={async (e) => {
+                                      setUploadLoading((p) => ({
+                                        ...p,
+                                        [idx]: true,
+                                      }));
+                                      await handleUploadClick(idx)(e);
+                                      setUploadLoading((p) => ({
+                                        ...p,
+                                        [idx]: false,
+                                      }));
+                                    }}
                                   >
-                                    <CloudUploadIcon />
+                                    {uploadLoading[idx] ? (
+                                      <CircularProgress size={20} />
+                                    ) : (
+                                      <CloudUploadIcon />
+                                    )}
                                   </IconButton>
                                 </InputAdornment>
                               ),
                             }}
                             error={Boolean(docsError && docsTouched)}
                           />
-                          <Typography color="error">
+
+                          <Typography color="error" variant="caption">
                             {docsTouched && docsError
                               ? Array.isArray(docsError)
                                 ? docsError[0]?.fileId || ""
                                 : docsError
-                              : messages[idx]}
+                              : messages[idx] ||
+                                `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`}
                           </Typography>
                         </>
                       )}
                     </FormControl>
+                  )}
+
+                  {noneSelected && !isNoneRow && (
+                    <Typography variant="body2" color="textSecondary">
+                      {t(
+                        "Upload disabled because 'None of the above' is selected"
+                      )}
+                    </Typography>
                   )}
                 </TableCell>
               </TableRow>

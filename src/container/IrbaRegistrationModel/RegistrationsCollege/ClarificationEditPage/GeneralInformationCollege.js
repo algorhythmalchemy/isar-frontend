@@ -1538,22 +1538,24 @@ export default function GeneralInformationCollege({
                   onBlur={handleBlur}
                   sx={{ mt: 1, color: "grey" }}
                 >
-                  {["Urban", "Semi-Urban", "Rural", "Tribal"].map((loc) => (
-                    <FormControlLabel
-                      key={loc}
-                      value={loc}
-                      control={
-                        <Radio
-                          disabled={
-                            !formik?.values?.institutionDetails?.locationType
-                              ?.isClarificationRequired || status
-                          }
-                          sx={{ color: "grey" }}
-                        />
-                      }
-                      label={t(loc)}
-                    />
-                  ))}
+                  {["Urban", "Semi-Urban", "Rural", "Tribal/Hilly"].map(
+                    (loc) => (
+                      <FormControlLabel
+                        key={loc}
+                        value={loc}
+                        control={
+                          <Radio
+                            disabled={
+                              !formik?.values?.institutionDetails?.locationType
+                                ?.isClarificationRequired || status
+                            }
+                            sx={{ color: "grey" }}
+                          />
+                        }
+                        label={t(loc)}
+                      />
+                    )
+                  )}
                 </RadioGroup>
 
                 {formik?.values?.institutionDetails?.locationType

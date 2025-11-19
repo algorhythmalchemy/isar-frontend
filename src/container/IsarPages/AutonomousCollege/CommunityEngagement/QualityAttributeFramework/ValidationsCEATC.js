@@ -1018,48 +1018,48 @@ export const stepSchemas = [
           }),
         })
       ),
-    form7Field11: Yup.array()
-      .length(8, "You must provide exactly 8 collaboration entries")
-      .of(
-        Yup.object()
-          .shape({
-            collaborationId: Yup.string().required(
-              "Collaboration ID is required"
-            ),
-            national: Yup.boolean().required("Please specify if national"),
-            international: Yup.boolean().required(
-              "Please specify if international"
-            ),
-            supportingDocuments: Yup.array()
-              // conditionally require whenever a checkbox is true
-              .when(["national", "international"], {
-                is: (national, international) => national || international,
-                then: (schema) =>
-                  schema
-                    .min(1, "At least one supporting document is required")
-                    .of(
-                      Yup.object().shape({
-                        fileId: Yup.string().required("File ID is required"),
-                      })
-                    ),
-                otherwise: (schema) =>
-                  schema
-                    // you can still enforce the shape if desired,
-                    // but allow an empty array when neither is checked
-                    .of(
-                      Yup.object().shape({
-                        fileId: Yup.string().required("File ID is required"),
-                      })
-                    ),
-              }),
-          })
-          // optional: still ensure at least one of the two boxes is checked
-          .test(
-            "at-least-one-checkbox",
-            "Please select either national or international",
-            (value) => value?.national || value?.international
-          )
-      ),
+    // form7Field11: Yup.array()
+    //   .length(8, "You must provide exactly 8 collaboration entries")
+    //   .of(
+    //     Yup.object()
+    //       .shape({
+    //         collaborationId: Yup.string().required(
+    //           "Collaboration ID is required"
+    //         ),
+    //         national: Yup.boolean().required("Please specify if national"),
+    //         international: Yup.boolean().required(
+    //           "Please specify if international"
+    //         ),
+    //         supportingDocuments: Yup.array()
+    //           // conditionally require whenever a checkbox is true
+    //           .when(["national", "international"], {
+    //             is: (national, international) => national || international,
+    //             then: (schema) =>
+    //               schema
+    //                 .min(1, "At least one supporting document is required")
+    //                 .of(
+    //                   Yup.object().shape({
+    //                     fileId: Yup.string().required("File ID is required"),
+    //                   })
+    //                 ),
+    //             otherwise: (schema) =>
+    //               schema
+    //                 // you can still enforce the shape if desired,
+    //                 // but allow an empty array when neither is checked
+    //                 .of(
+    //                   Yup.object().shape({
+    //                     fileId: Yup.string().required("File ID is required"),
+    //                   })
+    //                 ),
+    //           }),
+    //       })
+    //       // optional: still ensure at least one of the two boxes is checked
+    //       .test(
+    //         "at-least-one-checkbox",
+    //         "Please select either national or international",
+    //         (value) => value?.national || value?.international
+    //       )
+    //   ),
   }),
   // Form 8 Validations
   Yup.object().shape({

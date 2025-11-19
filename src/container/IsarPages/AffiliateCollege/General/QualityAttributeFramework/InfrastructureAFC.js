@@ -174,6 +174,10 @@ const InfrastructureAFC = ({ setCountValue }) => {
             "form3Infrastructure3Auto",
             res?.learningResources?.percentageOfExpenditure
           );
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise
+          );
 
           setFieldValue("form3Infrastructure5", [
             res?.learningResources?.expenditureOnBooks,
