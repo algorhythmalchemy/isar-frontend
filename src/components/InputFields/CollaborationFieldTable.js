@@ -38,11 +38,16 @@ export default function CollaborationTable({
   const { t } = useTranslation();
   const { values, errors, touched, setFieldValue } = useFormikContext();
 
+  // refs & local state
   const fileInputRefs = useRef({});
   const [fileObjs, setFileObjs] = useState({});
   const [fileTypes, setFileTypes] = useState({});
   const [messages, setMessages] = useState({});
-  const [uploadLoading, setUploadLoading] = useState({}); // ✅ Loader state added
+  const [uploadLoading, setUploadLoading] = useState({});
+
+  // determine "None of the above" id more robustly (by label if present)
+  const NONE_ID =
+    ITEMS.find((it) => /none of the above/i.test(it.label))?.id || "h";
 
   const existing = Array.isArray(values[name]) ? values[name] : [];
 
@@ -52,20 +57,20 @@ export default function CollaborationTable({
     return {
       collaborationId: item.id,
       label: item.label,
-      national: entry.national || false,
-      international: entry.international || false,
+      national: Boolean(entry.national),
+      international: Boolean(entry.international),
       supportingDocuments: docs,
       fileName: docs[0]?.fileName || "",
       previewUrl: docs[0]?.previewUrl || "",
     };
   });
 
-  const noneRowIndex = rows.findIndex((r) => r.collaborationId === "i");
+  const noneRowIndex = rows.findIndex((r) => r.collaborationId === NONE_ID);
   const noneSelected =
     noneRowIndex !== -1 &&
     (rows[noneRowIndex].national || rows[noneRowIndex].international);
   const anyOtherSelected = rows.some(
-    (r) => r.collaborationId !== "i" && (r.national || r.international)
+    (r) => r.collaborationId !== NONE_ID && (r.national || r.international)
   );
 
   const writeBack = (rowsState) => {
@@ -82,8 +87,9 @@ export default function CollaborationTable({
   const handleToggle = (idx, field) => (e) => {
     const checked = e.target.checked;
     const next = rows.map((r) => ({ ...r }));
-    const isNoneRow = next[idx].collaborationId === "i";
+    const isNoneRow = next[idx].collaborationId === NONE_ID;
 
+    // If selecting "None of the above" -> clear others and disable file uploads for them
     if (isNoneRow && checked) {
       next.forEach((r, i) => {
         if (i !== idx) {
@@ -104,6 +110,7 @@ export default function CollaborationTable({
       return;
     }
 
+    // If selecting any other option -> clear "None of the above"
     if (!isNoneRow && checked) {
       next[idx][field] = true;
       if (noneRowIndex !== -1) {
@@ -121,8 +128,10 @@ export default function CollaborationTable({
       return;
     }
 
+    // toggling off (uncheck)
     next[idx][field] = checked;
 
+    // if both unchecked — clear files for that row
     if (!next[idx].national && !next[idx].international) {
       next[idx].supportingDocuments = [];
       next[idx].fileName = "";
@@ -195,10 +204,19 @@ export default function CollaborationTable({
   };
 
   const handleUploadClick = (idx) => async (e) => {
-    e.stopPropagation();
+    e?.stopPropagation?.();
     const file = fileObjs[idx];
     if (!file) {
       setMessages((m) => ({ ...m, [idx]: "Select a file first." }));
+      return;
+    }
+
+    // Guard: do not upload if "None of the above" is selected
+    if (noneSelected) {
+      setMessages((m) => ({
+        ...m,
+        [idx]: "Upload disabled when 'None of the above' is selected.",
+      }));
       return;
     }
 
@@ -255,6 +273,17 @@ export default function CollaborationTable({
     next[idx].supportingDocuments = [];
     next[idx].fileName = "";
     next[idx].previewUrl = "";
+    // also clear any staged file in fileObjs
+    setFileObjs((f) => {
+      const copy = { ...f };
+      delete copy[idx];
+      return copy;
+    });
+    setFileTypes((f) => {
+      const copy = { ...f };
+      delete copy[idx];
+      return copy;
+    });
     setMessages((m) => ({
       ...m,
       [idx]: `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`,
@@ -278,7 +307,7 @@ export default function CollaborationTable({
         </TableHead>
         <TableBody>
           {rows.map((row, idx) => {
-            const isNoneRow = row.collaborationId === "i";
+            const isNoneRow = row.collaborationId === NONE_ID;
 
             const needsUpload =
               !noneSelected &&
