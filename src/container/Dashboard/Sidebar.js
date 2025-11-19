@@ -104,7 +104,17 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
               instituteData?.statusISAR !== "saved"
             ) {
               return true;
-            } else if (main.text === "manage_isar" || main.text === "ISAR") {
+            } else if (
+              main.text === "Certificate" &&
+              instituteData?.statusISAR == "accepted"
+            ) {
+              console.log(main.text);
+              return true;
+            } else if (
+              main.text === "manage_isar" ||
+              main.text === "ISAR" ||
+              main.text === "Certificate"
+            ) {
               return false;
             }
             // show all the other items
