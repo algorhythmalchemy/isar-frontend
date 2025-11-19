@@ -33,6 +33,8 @@ const routes = {
   ALLINSTITUTES: "/admin/allinstitutes",
   TRANSACTIONREPORT: "/reports/transactionreport",
   VIEWCOORDINATOR: "/reports/coordinator",
+  VIEWORT: "/reports/ortperformance",
+  VIEWTEAMLEAD: "/reports/teamleadperformance",
   IRBAREPORT: "/reports/irbareport",
   ISARREPORT: "/reports/isarreport",
   CHATBOTOVERVIEW: "/chatbot/overview",

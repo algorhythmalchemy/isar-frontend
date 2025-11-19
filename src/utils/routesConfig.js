@@ -969,6 +969,16 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
+  [routes?.VIEWORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.VIEWTEAMLEAD]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
   [routes?.CHATBOTOVERVIEW]: {
     guestOnly: false,
     protected: true,

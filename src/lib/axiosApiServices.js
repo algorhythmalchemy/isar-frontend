@@ -832,6 +832,38 @@ export const getPerformanceAllCoordinator = async () => {
   }
 };
 
+// ADMIN : Performance All ORT
+export const getPerformanceAllORT = async () => {
+  try {
+    const token = getAuthToken();
+    const path = `isar/ort/performance/all`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
+};
+
+// ADMIN : Performance All Team Lead
+export const getPerformanceAllTeamLead = async () => {
+  try {
+    const token = getAuthToken();
+    const path = `isar/performance/all`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching users:", error);
+    throw error;
+  }
+};
+
 // Coordinator Dashboard
 export const getReviewerPerformance = async (reviewerId) => {
   try {

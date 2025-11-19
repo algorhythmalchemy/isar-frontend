@@ -150,6 +150,16 @@ export const sidebarItems = [
         path: routes?.VIEWCOORDINATOR,
         roles: [ROLES?.ADMIN],
       },
+      {
+        text: "reports_view_ort",
+        path: routes?.VIEWORT,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "reports_view_teamlead",
+        path: routes?.VIEWTEAMLEAD,
+        roles: [ROLES?.ADMIN],
+      },
     ],
   },
   {
