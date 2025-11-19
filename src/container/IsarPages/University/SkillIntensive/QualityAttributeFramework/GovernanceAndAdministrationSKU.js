@@ -12,7 +12,9 @@ import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import ColloborationFieldTableSKU from "@/components/InputFields/ColloborationFieldTableSKU";
+
+import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
+
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -624,7 +626,18 @@ const GovernanceAndAdministrationSKU = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <ColloborationFieldTableSKU name="form7Field11" />
+                <CollaborationTable
+                  name="form7Field11"
+                  QuestionId="sku"
+                  ITEMS={[
+                    { id: "a", label: "Student exchange" },
+                    { id: "b", label: "Faculty exchange" },
+                    { id: "c", label: "Networking and sharing of Resources" },
+                    { id: "d", label: "Mentorship programmes" },
+                    { id: "e", label: "Research Collaboration" },
+                    { id: "f", label: "Industry/Community collaboration" },
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>

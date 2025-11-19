@@ -736,6 +736,20 @@ const GovernanceAndAdministrationATC = ({
               </Grid>
               <Grid>
                 <CollaborationTable
+                  ITEMS={[
+                    { id: "a", label: "Student exchange" },
+                    { id: "b", label: "Faculty exchange" },
+                    { id: "c", label: "Networking and sharing of Resources" },
+                    { id: "d", label: "Mentorship programmes" },
+                    { id: "e", label: "Research Collaboration" },
+                    { id: "f", label: "Industry/Community collaboration" },
+                    {
+                      id: "g",
+                      label:
+                        "Special collaborations to overcome disadvantage of Rural and remote location",
+                    },
+                    { id: "i", label: "None of the above" },
+                  ]}
                   name="form7Field11"
                   options={collaborationOptions}
                   disabled={

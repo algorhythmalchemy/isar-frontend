@@ -10,9 +10,9 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
-import ColloborationFieldTableMLTATC from "@/components/InputFields/ColloborationFieldTableMLTATC";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
@@ -521,7 +521,23 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
                 </Typography>
               </Grid>
               <Grid>
-                <ColloborationFieldTableMLTATC name="form7Field11" />
+                <CollaborationTable
+                  name="form7Field11"
+                  ITEMS={[
+                    { id: "a", label: "Student exchange" },
+                    { id: "b", label: "Faculty exchange" },
+                    { id: "c", label: "Networking and sharing of Resources" },
+                    { id: "d", label: "Mentorship programmes" },
+                    { id: "e", label: "Research Collaboration" },
+                    { id: "f", label: "Industry/Community collaboration" },
+                    {
+                      id: "g",
+                      label:
+                        "National and international Multidiscipline collaboration  ",
+                    },
+                    { id: "i", label: "None of the above" },
+                  ]}
+                />
               </Grid>
             </Grid>
           </CardContent>
