@@ -70,7 +70,7 @@ const StudentOutcomesSKU = ({ setCountValue }) => {
         API_VARIANT_TYPE?.SK_UNIVERSITY
       );
       if (res) {
-        setCountValue(4);
+        setCountValue(3);
 
         // setFieldValue(
         //   "form8Student1",

@@ -1379,148 +1379,172 @@ const QAFMLTU = () => {
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[MLTUniversitycurrentStep]}
+        validationSchema={stepSchemas[MLTUniversitycurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
-        {({ isSubmitting, submitForm }) => (
-          <Form>
-            {sectionGroups.map((group, gi) => (
-              <Box key={gi} mb={4} mt={2}>
-                {/* Group header */}
-                <Typography
-                  variant="h6"
-                  sx={{
-                    px: 2,
-                    py: 1,
-                    backgroundColor: "#f5f5f5",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {group.header}
-                </Typography>
+        {({ isSubmitting, submitForm }) => {
+          {
+            /* {({ isSubmitting, submitForm, errors, submitCount }) => {
+          useEffect(() => {
+            // `submitCount` is a number that increments each time submission is attempted.
+            // We check `submitCount > 0` to ensure this only runs after the first submit attempt.
+            // We then check if the `errors` object is not empty.
+            if (submitCount > 0 && Object.keys(errors).length > 0) {
+              console.log("--- FORM VALIDATION FAILED ---");
+              console.log("Current Step:", MLTUniversitycurrentStep);
+              console.log("Validation Errors:", errors);
+              notify({
+                message: "Please fill out all required fields correctly.",
+                variant: "error",
+              });
+            }
+          }, [submitCount]); // This effect runs whenever submitCount changes */
+          }
+          return (
+            <Form>
+              {sectionGroups.map((group, gi) => (
+                <Box key={gi} mb={4} mt={2}>
+                  {/* Group header */}
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      px: 2,
+                      py: 1,
+                      backgroundColor: "#f5f5f5",
+                      borderRadius: "8px",
+                    }}
+                  >
+                    {group.header}
+                  </Typography>
 
-                {/* Sections under this group */}
-                {group.sections.map((item, idx) => {
-                  const globalIndex =
-                    sectionGroups
-                      .slice(0, gi)
-                      .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
-                  const FormComponent = item?.form;
-                  return (
-                    <Paper
-                      key={item.key}
-                      elevation={1}
-                      sx={{
-                        borderRadius: "20px",
-                        my: 2,
-                        overflow: "hidden",
-                        width: "95%",
-                        mx: "auto",
-                      }}
-                      ref={(el) => (sectionRefs.current[item.key] = el)}
-                    >
-                      <Accordion
-                        expanded={MLTUniversitycurrentStep === globalIndex}
-                        onChange={() =>
-                          dispatch(
-                            setMLTUniversityStep(
-                              MLTUniversitycurrentStep === globalIndex
-                                ? null
-                                : globalIndex
-                            )
-                          )
-                        }
-                        TransitionProps={{ unmountOnExit: true }}
+                  {/* Sections under this group */}
+                  {group.sections.map((item, idx) => {
+                    const globalIndex =
+                      sectionGroups
+                        .slice(0, gi)
+                        .reduce((sum, grp) => sum + grp.sections.length, 0) +
+                      idx;
+                    const FormComponent = item?.form;
+                    return (
+                      <Paper
+                        key={item.key}
+                        elevation={1}
+                        sx={{
+                          borderRadius: "20px",
+                          my: 2,
+                          overflow: "hidden",
+                          width: "95%",
+                          mx: "auto",
+                        }}
+                        ref={(el) => (sectionRefs.current[item.key] = el)}
                       >
-                        <AccordionSummary
-                          sx={{
-                            backgroundColor: "rgba(22, 47, 106, 0.1)",
-                            color: "#162F6A",
-                          }}
+                        <Accordion
+                          expanded={MLTUniversitycurrentStep === globalIndex}
+                          onChange={() =>
+                            dispatch(
+                              setMLTUniversityStep(
+                                MLTUniversitycurrentStep === globalIndex
+                                  ? null
+                                  : globalIndex
+                              )
+                            )
+                          }
+                          TransitionProps={{ unmountOnExit: true }}
                         >
-                          <Box
+                          <AccordionSummary
                             sx={{
-                              display: "flex",
-                              justifyContent: "space-between",
-                              width: "100%",
+                              backgroundColor: "rgba(22, 47, 106, 0.1)",
+                              color: "#162F6A",
                             }}
                           >
                             <Box
                               sx={{
                                 display: "flex",
+                                justifyContent: "space-between",
+                                width: "100%",
                               }}
                             >
-                              {item.questions == item?.total && (
-                                <Box
-                                  sx={{
-                                    width: 24,
-                                    height: 24,
-                                    bgcolor: "#4caf50", // green[500]
-                                    borderRadius: 1, // small rounded corners
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                  }}
-                                >
-                                  <CheckIcon
-                                    sx={{ fontSize: 16, color: "#fff" }}
-                                  />
-                                </Box>
-                              )}
-                              <Typography
+                              <Box
                                 sx={{
-                                  ml: 2,
+                                  display: "flex",
                                 }}
                               >
-                                {item.title}
-                              </Typography>
+                                {item.questions == item?.total && (
+                                  <Box
+                                    sx={{
+                                      width: 24,
+                                      height: 24,
+                                      bgcolor: "#4caf50", // green[500]
+                                      borderRadius: 1, // small rounded corners
+                                      display: "flex",
+                                      alignItems: "center",
+                                      justifyContent: "center",
+                                    }}
+                                  >
+                                    <CheckIcon
+                                      sx={{ fontSize: 16, color: "#fff" }}
+                                    />
+                                  </Box>
+                                )}
+                                <Typography
+                                  sx={{
+                                    ml: 2,
+                                  }}
+                                >
+                                  {item.title}
+                                </Typography>
+                              </Box>
+                              {item.questions == item?.total && (
+                                <Typography>
+                                  {t("Answered")}: {item?.total} /{" "}
+                                  {item.questions}
+                                </Typography>
+                              )}
                             </Box>
-                            {item.questions == item?.total && (
-                              <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
-                              </Typography>
-                            )}
-                          </Box>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                          <Suspense
-                            fallback={<Typography>Loading form…</Typography>}
-                          >
-                            <FormComponent setCountValue={item?.setCount} />
-                          </Suspense>
-                          <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(
-                                    setMLTUniversityStep(globalIndex - 1)
-                                  )
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={isSubmitting}
-                              onClick={submitForm}
+                          </AccordionSummary>
+                          <AccordionDetails>
+                            <Suspense
+                              fallback={<Typography>Loading form…</Typography>}
                             >
-                              {t("Save & Next")}
-                            </Button>
-                          </Box>
-                        </AccordionDetails>
-                      </Accordion>
-                    </Paper>
-                  );
-                })}
-              </Box>
-            ))}
-          </Form>
-        )}
+                              <FormComponent setCountValue={item?.setCount} />
+                            </Suspense>
+                            <Box
+                              mt={2}
+                              display="flex"
+                              justifyContent="flex-end"
+                            >
+                              {globalIndex > 0 && (
+                                <Button
+                                  variant="outlined"
+                                  onClick={() =>
+                                    dispatch(
+                                      setMLTUniversityStep(globalIndex - 1)
+                                    )
+                                  }
+                                  sx={{ mr: 1 }}
+                                >
+                                  {t("Back")}
+                                </Button>
+                              )}
+                              <Button
+                                variant="contained"
+                                disabled={isSubmitting}
+                                onClick={submitForm}
+                              >
+                                {t("Save & Next")}
+                              </Button>
+                            </Box>
+                          </AccordionDetails>
+                        </Accordion>
+                      </Paper>
+                    );
+                  })}
+                </Box>
+              ))}
+            </Form>
+          );
+        }}
       </Formik>
     </Box>
   );
