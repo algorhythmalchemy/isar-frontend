@@ -30,6 +30,12 @@ export const sidebarItems = [
     ],
   },
   {
+    text: "Certificate",
+    type: "text",
+    path: routes?.ISAR_CERTIFICATE,
+    roles: [ROLES?.HEI],
+  },
+  {
     text: "manage_irba",
     type: "accordion",
     roles: [ROLES?.COORDINATOR],

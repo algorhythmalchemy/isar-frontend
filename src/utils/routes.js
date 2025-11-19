@@ -352,6 +352,9 @@ const routes = {
   //ISAR Summary
   ISAR_SUMMARY: "/isar/summary",
 
+  //ISAR Certificate
+  ISAR_CERTIFICATE: "/isar/certificate",
+
   //tickets Rasing Routes
   TICKET_RAISING: "/ticket/ticketraising",
   TICKET_RESLOVED: "/ticket/ticketresloved",

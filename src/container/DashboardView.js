@@ -152,9 +152,11 @@ const DashboardView = () => {
           ? "Paid"
           : instituteData?.statusISAR?.toLowerCase() ==
             STATUS_CLARIFICATIONS?.COMPLETED
-          ? "completed"
+          ? "Completed"
           : instituteData?.statusISAR == "-"
           ? "-"
+          : instituteData?.statusISAR == "accepted"
+          ? "Accepted"
           : "In Progress",
     },
     // { title: "Manage DVV", status: "Submitted", date: "09 June 2025" },
