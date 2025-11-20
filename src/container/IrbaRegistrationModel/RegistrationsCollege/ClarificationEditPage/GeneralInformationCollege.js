@@ -491,32 +491,32 @@ export default function GeneralInformationCollege({
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
 
-  const getinstitutedData = async () => {
-    try {
-      const response = await getinstitutedetails(userInfo.username);
-      if (response) {
-        dispatch(setInstituteDetails(response));
-        if (response?.completedSteps === 0 || response?.completedSteps < 4) {
-          setActiveStep(response?.completedSteps);
-        }
-        formik.setFieldValue("aisheId", response?.basicDetails?.mhrdAisheId);
-        formik.setFieldValue(
-          "instiRegisteredMobile",
-          response?.basicDetails?.mobileNo
-        );
-        formik.setFieldValue(
-          "instiRegisteredEmail",
-          response?.basicDetails?.institutionEmailId
-        );
-        formik.setFieldValue(
-          "collegeName",
-          response?.basicDetails?.nameOfInstitute
-        );
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  // const getinstitutedData = async () => {
+  //   try {
+  //     const response = await getinstitutedetails(userInfo.username);
+  //     if (response) {
+  //       dispatch(setInstituteDetails(response));
+  //       if (response?.completedSteps === 0 || response?.completedSteps < 4) {
+  //         setActiveStep(response?.completedSteps);
+  //       }
+  //       formik.setFieldValue("aisheId", response?.basicDetails?.mhrdAisheId);
+  //       formik.setFieldValue(
+  //         "instiRegisteredMobile",
+  //         response?.basicDetails?.mobileNo
+  //       );
+  //       formik.setFieldValue(
+  //         "instiRegisteredEmail",
+  //         response?.basicDetails?.institutionEmailId
+  //       );
+  //       formik.setFieldValue(
+  //         "collegeName",
+  //         response?.basicDetails?.nameOfInstitute
+  //       );
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
 
   const getDistrictOptions = (stateId) => {
     fetchDistrictByStateId(stateId)
@@ -559,9 +559,9 @@ export default function GeneralInformationCollege({
   };
 
   useEffect(() => {
-    if (authenticated) {
-      getinstitutedData();
-    }
+    // if (authenticated) {
+    //   getinstitutedData();
+    // }
     getSateOptions();
   }, [authenticated]);
 
