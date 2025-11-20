@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Grid from "@mui/system/Grid";
+import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import Paper from "@mui/material/Paper";
@@ -27,7 +27,16 @@ import * as Yup from "yup";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import { ATTRIBUTE_TYPE, UNIVERSITY_SOB } from "@/utils/constant";
+
+import {
+  getStudentDetails,
+  PreviewFilePdf,
+  submitStudentDetails,
+  uploadSurveyFile,
+} from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -38,23 +47,148 @@ import {
   SAMPLE_SURVEY_FILE_STUDENT_XLSX,
 } from "@/lib/apiConstant";
 
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
-import {
-  getStudentDetails,
-  PreviewFilePdf,
-  submitStudentDetails,
-  uploadSurveyFile,
-} from "../ISARAPIServices";
 
 const StudentDetailsCommon = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [varient, setVarient] = useState("");
+
+  const getInstitutestatusType = () => {
+    if (
+      instituteData?.institutionType?.toLowerCase() ===
+      ATTRIBUTE_TYPE?.UNIVERSITY
+    ) {
+      if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.HEALTH_SCIENCE
+      ) {
+        setVarient(API_VARIANT_TYPE?.HS_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.SKILL_INTENSIVE
+      ) {
+        setVarient(API_VARIANT_TYPE?.SK_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.RESEARCH_INTENSIVE
+      ) {
+        setVarient(API_VARIANT_TYPE?.RS_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE
+      ) {
+        setVarient(API_VARIANT_TYPE?.CE_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.TEACHING_INTENSIVE
+      ) {
+        setVarient(API_VARIANT_TYPE?.TEI_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE
+      ) {
+        setVarient(API_VARIANT_TYPE?.MLT_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.LEGAL_EDUCATION
+      ) {
+        setVarient(API_VARIANT_TYPE?.LE_UNIVERSITY);
+      } else if (
+        instituteData?.instituteDiscipline?.toLowerCase() ===
+        UNIVERSITY_SOB.RURAL_AND_REMOTE_LOCATION
+      ) {
+        setVarient(API_VARIANT_TYPE?.RAR_UNIVERSITY);
+      } else {
+        setVarient(API_VARIANT_TYPE?.UNIVERSITY);
+      }
+    } else if (
+      instituteData?.institutionType?.toLowerCase() === ATTRIBUTE_TYPE?.COLLEGE
+    ) {
+      if (
+        instituteData?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.AFFILIATE
+      ) {
+        if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "legal education"
+        ) {
+          setVarient(API_VARIANT_TYPE?.LE_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() === "general"
+        ) {
+          setVarient(API_VARIANT_TYPE?.AFFILIATE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "teacher education"
+        ) {
+          setVarient(API_VARIANT_TYPE?.TE_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() === "health science"
+        ) {
+          setVarient(API_VARIANT_TYPE?.HS_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "community engagement and service"
+        ) {
+          setVarient(API_VARIANT_TYPE?.CE_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "teaching intensive"
+        ) {
+          setVarient(API_VARIANT_TYPE?.TEI_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "rural and remote location"
+        ) {
+          setVarient(API_VARIANT_TYPE?.RAR_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "research intensive"
+        ) {
+          setVarient(API_VARIANT_TYPE?.RS_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "multi disciplinary education and research intensive"
+        ) {
+          setVarient(API_VARIANT_TYPE?.MLT_COLLEGE);
+        }
+      } else if (
+        instituteData?.subCategory?.toLowerCase() ===
+          ATTRIBUTE_TYPE?.AUTONOMOUS ||
+        instituteData?.subCategory?.toLowerCase() === ATTRIBUTE_TYPE?.STANDALONE
+      ) {
+        if (instituteData?.instituteDiscipline?.toLowerCase() === "general") {
+          setVarient(API_VARIANT_TYPE?.AUTONOMOUS);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "community engagement and service"
+        ) {
+          setVarient(API_VARIANT_TYPE?.CE_AUTO_COLLEGE);
+        } else if (
+          instituteData?.instituteDiscipline?.toLowerCase() ===
+          "teaching intensive"
+        ) {
+          setVarient(API_VARIANT_TYPE?.TEI_AUTO_COLLEGE);
+        }
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (userInfo?.instRole === "hei" && InstId !== undefined) {
+      getInstitutestatusType();
+    }
+  }, [InstId, userInfo?.instRole]);
+
   const { notify } = useNotifier();
 
+  const [loading, setLoading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
+  const [paymentStatus, setPaymentStatus] = useState(false);
 
   const initialValues = {
     uploads: [
@@ -67,7 +201,7 @@ const StudentDetailsCommon = () => {
     uploads: Yup.array().of(
       Yup.object().shape({
         file: Yup.mixed()
-          .required("File is required")
+          .required(t("File is required"))
           .test("fileFormat", "Only .xls or .xlsx allowed", (value) =>
             value ? /\.(xls|xlsx)$/i.test(value.name) : false
           ),
@@ -79,6 +213,22 @@ const StudentDetailsCommon = () => {
     initialValues,
     validationSchema,
     onSubmit: (values) => {
+      // Prevent submit if any upload is missing/failed
+      const hasErrors = values.uploads.some((_, index) => {
+        const status = uploadStatus[index];
+        return !status?.success;
+      });
+
+      if (hasErrors) {
+        notify({
+          message: "Please fix all upload errors before submitting.",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "right" },
+        });
+        return;
+      }
+
+      // Build payload only when all uploads are valid
       const payload = {
         studentData: [],
         alumniData: [],
@@ -86,24 +236,22 @@ const StudentDetailsCommon = () => {
 
       values.uploads.forEach((upload, index) => {
         const status = uploadStatus[index];
-        if (status?.success) {
-          if (upload.purpose === "STUDENT_SURVEY") {
-            payload.studentData.push({
-              purpose: upload.purpose,
-              fileId: status.mediaId,
-              previewUrl: status.previewUrl,
-              optionId: "0",
-              questionId: "0",
-            });
-          } else if (upload.purpose === "ALUMNI_SURVEY") {
-            payload.alumniData.push({
-              purpose: upload.purpose,
-              fileId: status.mediaId,
-              previewUrl: status.previewUrl,
-              optionId: "1",
-              questionId: "1",
-            });
-          }
+        if (upload.purpose === "STUDENT_SURVEY") {
+          payload.studentData.push({
+            purpose: upload.purpose,
+            fileId: status.mediaId,
+            previewUrl: status.previewUrl,
+            optionId: "0",
+            questionId: "0",
+          });
+        } else if (upload.purpose === "ALUMNI_SURVEY") {
+          payload.alumniData.push({
+            purpose: upload.purpose,
+            fileId: status.mediaId,
+            previewUrl: status.previewUrl,
+            optionId: "1",
+            questionId: "1",
+          });
         }
       });
 
@@ -112,7 +260,8 @@ const StudentDetailsCommon = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitStudentDetails(payload, InstId)
+    setLoading(true);
+    submitStudentDetails(payload, InstId, varient)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -123,10 +272,7 @@ const StudentDetailsCommon = () => {
           },
         });
         if (res) {
-          router.push({
-            pathname: routes?.ISAR_PAYMENT,
-            query: { attributeType: "university" },
-          });
+          router.push(routes?.ISAR_PAYMENT);
         }
       })
       .catch((err) => {
@@ -139,7 +285,9 @@ const StudentDetailsCommon = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleDownloadSample = (filePath, fileName) => {
@@ -212,6 +360,7 @@ const StudentDetailsCommon = () => {
     formData.append("file", file);
     formData.append("mediaPurpose", formik.values.uploads[index].purpose);
 
+    setLoading(true);
     try {
       const response = await uploadSurveyFile(formData);
 
@@ -241,6 +390,8 @@ const StudentDetailsCommon = () => {
           errorMessagesRaw: rawErrors, // Needed for table rendering
         },
       }));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -264,17 +415,24 @@ const StudentDetailsCommon = () => {
 
   useEffect(() => {
     const isValidInstId =
-      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+      varient !== undefined && varient !== null && varient !== "";
     if (isValidInstId) {
       fetchStudentDetails();
     }
-  }, [InstId]);
+  }, [varient]);
 
   const fetchStudentDetails = () => {
-    getStudentDetails(InstId)
+    setLoading(true);
+    getStudentDetails(InstId, varient)
       .then((res) => {
         if (res) {
-          const { studentData = [], alumniData = [] } = res;
+          const {
+            studentData = [],
+            alumniData = [],
+            paymentStatus = false,
+          } = res;
+
+          setPaymentStatus(paymentStatus);
 
           // Create uploads array with existing data
           const uploads = [
@@ -353,11 +511,14 @@ const StudentDetailsCommon = () => {
         // Reset to initial values on error
         formik.setValues(initialValues);
         setUploadStatus({});
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_UNIVERSITY_QAF);
+    router.back();
   };
 
   const noteItems = [
@@ -409,8 +570,14 @@ const StudentDetailsCommon = () => {
     onDownloadClick: handleDownloadSample,
   };
 
+  // Disable submit if any file is missing/failed
+  const isSubmitDisabled =
+    formik.isSubmitting ||
+    formik.values.uploads.some((_, index) => !uploadStatus[index]?.success);
+
   return (
     <Box p={2}>
+      {loading && <NaaCLoader />}
       {/* Instructions & Download sample section */}
       <GlobalNotesCard
         noteHeading={t("Student details for satisfaction survey")}
@@ -460,7 +627,7 @@ const StudentDetailsCommon = () => {
                           />
                           <TextField
                             fullWidth
-                            placeholder="Choose a file"
+                            placeholder={t("Choose a file")}
                             name={`uploads.${index}.file`}
                             value={upload.file ? upload.file.name : ""}
                             onClick={() => {
@@ -470,6 +637,7 @@ const StudentDetailsCommon = () => {
                               readOnly: true,
                               endAdornment: (
                                 <InputAdornment position="end">
+                                  {/* Upload button */}
                                   <IconButton
                                     onClick={(e) => {
                                       e.stopPropagation();
@@ -479,8 +647,21 @@ const StudentDetailsCommon = () => {
                                     }}
                                     disabled={!upload.file}
                                   >
-                                    <CloudUploadIcon />
+                                    <CloudUploadIcon titleAccess="Upload File" />
                                   </IconButton>
+
+                                  {/* Clear button */}
+                                  {upload.file && (
+                                    <IconButton
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleRemoveFile(index);
+                                      }}
+                                      color="error"
+                                    >
+                                      <ClearIcon titleAccess="Remove File" />
+                                    </IconButton>
+                                  )}
                                 </InputAdornment>
                               ),
                             }}
@@ -492,7 +673,7 @@ const StudentDetailsCommon = () => {
                               !uploadStatus[index]?.success &&
                               !uploadStatus[index]?.errorMessages?.length &&
                               upload.file
-                                ? "Click the upload icon to upload the file"
+                                ? t("Click the upload icon to upload the file")
                                 : formik.touched.uploads?.[index]?.file &&
                                   formik.errors.uploads?.[index]?.file
                             }
@@ -579,6 +760,7 @@ const StudentDetailsCommon = () => {
                         <Grid size={{ xs: 12 }}>
                           <Box display="flex" gap={2}>
                             <Button
+                              title="View File"
                               size="small"
                               variant="outlined"
                               startIcon={<VisibilityIcon />}
@@ -586,17 +768,18 @@ const StudentDetailsCommon = () => {
                                 handleViewFile(uploadStatus[index]?.mediaId)
                               }
                             >
-                              {t("View_File")}
+                              {t("View File")}
                             </Button>
 
                             <Button
+                              title="Clear File"
                               size="small"
                               variant="text"
                               startIcon={<ClearIcon />}
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {t("Clear")}
+                              {t("clear")}
                             </Button>
                           </Box>
                         </Grid>
@@ -611,13 +794,37 @@ const StudentDetailsCommon = () => {
                 <Button variant="outlined" onClick={handleBack}>
                   {t("Back")}
                 </Button>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  endIcon={<ArrowForwardIcon />}
-                >
-                  {t("Save & Next")}
-                </Button>
+
+                {!paymentStatus && (
+                  <Button
+                    title="Save & Next"
+                    type="submit"
+                    variant="contained"
+                    endIcon={<ArrowForwardIcon />}
+                    disabled={isSubmitDisabled}
+                  >
+                    {t("Save & Next")}
+                  </Button>
+                )}
+
+                {paymentStatus && (
+                  <Button
+                    title="Submit"
+                    variant="contained"
+                    color="success"
+                    onClick={() => {
+                      notify({
+                        message:
+                          "ISAR Submission has been completed successfully",
+                        variant: "success",
+                        anchorOrigin: { vertical: "top", horizontal: "right" },
+                      });
+                      router.push(routes?.HOME);
+                    }}
+                  >
+                    {t("Submit")}
+                  </Button>
+                )}
               </Box>
             </form>
           </FormikProvider>
