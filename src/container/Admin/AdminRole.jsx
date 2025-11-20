@@ -177,7 +177,7 @@ const RoleGroupsTab = () => {
             horizontal: "right",
           },
         });
-        console.error("Error:", err);
+        // console.error("Error:", err);
       }
     } finally {
       setSubmitting(false);
@@ -233,7 +233,7 @@ const RoleGroupsTab = () => {
             horizontal: "right",
           },
         });
-        console.error("Error:", err);
+        // console.error("Error:", err);
       }
     } finally {
       setSubmitting(false);
@@ -272,7 +272,7 @@ const RoleGroupsTab = () => {
         },
       });
 
-      console.error("Error:", err);
+      // console.error("Error:", err);
     } finally {
       setDeleteDialogOpen(false);
       setRoleGroupToDelete(null);
@@ -671,7 +671,7 @@ const RolesTab = () => {
         setRoles([]);
       }
     } catch (err) {
-      console.error("Failed to fetch roles", err);
+      // console.error("Failed to fetch roles", err);
       notify({
         message: err?.message || "Failed to fetch roles",
         variant: "error",

@@ -80,7 +80,7 @@ const AllInstitutes = () => {
         setError("No data received from server");
       }
     } catch (err) {
-      console.error("Fetch error:", err);
+      // console.error("Fetch error:", err);
       setError(
         err.response?.data?.message ||
           err.message ||

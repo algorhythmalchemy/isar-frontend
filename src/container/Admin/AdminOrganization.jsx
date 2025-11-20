@@ -109,7 +109,7 @@ const OrganisationManagement = () => {
         setStates([]);
       }
     } catch (err) {
-      console.error("Failed to fetch states", err);
+      // console.error("Failed to fetch states", err);
       notify({
         message: err?.message || "Failed to fetch states",
         variant: "error",
@@ -134,7 +134,7 @@ const OrganisationManagement = () => {
         setFormData((prev) => ({ ...prev, zoneId: "" }));
       }
     } catch (err) {
-      console.error("Failed to fetch zones", err);
+      // console.error("Failed to fetch zones", err);
       notify({
         message: err?.message || "Failed to fetch zone",
         variant: "error",
@@ -156,7 +156,7 @@ const OrganisationManagement = () => {
         setOrganisations([]);
       }
     } catch (err) {
-      console.error("Failed to fetch organisations", err);
+      // console.error("Failed to fetch organisations", err);
       notify({
         message: err?.message || "Failed to fetch organisations",
         variant: "error",
@@ -368,7 +368,7 @@ const OrganisationManagement = () => {
             horizontal: "right",
           },
         });
-        console.error("Error:", err);
+        // console.error("Error:", err);
       }
     } finally {
       setSubmitting(false);
@@ -418,7 +418,7 @@ const OrganisationManagement = () => {
           horizontal: "right",
         },
       });
-      console.error("Error:", err);
+      // console.error("Error:", err);
     } finally {
       setDeleteDialogOpen(false);
       setOrgToDelete(null);
@@ -462,7 +462,7 @@ const OrganisationManagement = () => {
           horizontal: "right",
         },
       });
-      console.error("Error:", err);
+      // console.error("Error:", err);
     }
   };
 
