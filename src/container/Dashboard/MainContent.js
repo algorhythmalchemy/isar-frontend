@@ -130,7 +130,12 @@ const MainContent = ({ activeView, clarificationData }) => {
   return (
     <Box
       component="main"
-      sx={{ flexGrow: 1, p: 4, bgcolor: "background.default" }}
+      sx={{
+        flexGrow: 1,
+        p: 4,
+        bgcolor: "background.default",
+        borderRadius: "10px",
+      }}
     >
       <Breadcrumbs
         separator={<NavigateNextIcon fontSize="small" />}

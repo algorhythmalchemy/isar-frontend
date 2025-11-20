@@ -85,6 +85,7 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
         minHeight: "100vh",
         bgcolor: "background.paper",
         borderRight: "1px solid #dfe3e8",
+        borderRadius: "10px",
       }}
     >
       <List component="nav" sx={{ pt: 2, px: 2 }}>

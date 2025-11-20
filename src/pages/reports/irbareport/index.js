@@ -2,7 +2,7 @@
 import React from "react";
 
 import IRBAReport from "@/container/Reports/IRBA";
-import IRBAReportHEI from "@/container/Reports/IRBAHEI";
+import IRBAReportHEI from "../../../container/Reports/IRBAHEI";
 import { useAuth } from "@/context/AuthContext";
 
 export default function Reports() {

@@ -323,7 +323,7 @@ const Header = () => {
             }}
           >
             {/* Left Section */}
-            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2, ml: 1 }}>
               <img src={redLogoUrl} alt="Red Logo" style={{ height: "50px" }} />
               {/* <img
                 src={emblemUrl}

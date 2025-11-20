@@ -8,6 +8,7 @@ import {
   LinearProgress,
   Card,
   CardContent,
+  Divider,
 } from "@mui/material";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
 import { useSelector } from "react-redux";
@@ -21,6 +22,22 @@ import { useTranslation } from "react-i18next";
 const StatusCard = ({ title, status, date, progress }) => {
   const isPending = status === "Pending";
   const { t } = useTranslation();
+
+  const getStatusStyles = (status) => {
+    switch (status?.toLowerCase()) {
+      case "new":
+        return { backgroundColor: "#0049FF", color: "#FFFFFF" };
+
+      case "inprogress":
+        return { backgroundColor: "#FFC107", color: "#FFFFFF" };
+
+      case "accepted":
+        return { backgroundColor: "#198754", color: "#FFFFFF" };
+
+      default:
+        return { backgroundColor: "#E6F4EA", color: "#00692B" };
+    }
+  };
 
   const getGradient = () => {
     if (isPending) {
@@ -38,26 +55,29 @@ const StatusCard = ({ title, status, date, progress }) => {
   return (
     <Grid size={{ xs: 12, sm: 6, md: 4 }}>
       <Paper
-        variant="outlined"
+        variant="contained"
         sx={{
-          p: 3,
+          p: 4,
           borderRadius: 3,
           height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          background: getGradient(), // 🌈 Gradient background
+          justifyContent: "center",
+          alignItems: "center",
+          textAlign: "center",
+          // background: getGradient(),
+          background: "#F5F7FA",
           color: "white",
-          boxShadow: "0 6px 20px rgba(0,0,0,0.1)",
-          transition: "transform 0.2s, box-shadow 0.2s",
-          "&:hover": {
-            transform: "translateY(-4px)",
-            boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
-          },
+          // boxShadow: "0 6px 20px rgba(0,0,0,0.1)",
+          // transition: "transform 0.2s, box-shadow 0.2s",
+          // "&:hover": {
+          //   transform: "translateY(-4px)",
+          //   boxShadow: "0 10px 25px rgba(0,0,0,0.15)",
+          // },
         }}
       >
-        <Typography sx={{ color: "#000" }} variant="body1" mb={2}>
+        <Typography sx={{ color: "#162F6A" }} variant="h6" mb={2}>
           <strong>{title}</strong>
         </Typography>
+        <Divider sx={{ mb: 2 }} />
         {isPending ? (
           <Box
             sx={{
@@ -75,12 +95,13 @@ const StatusCard = ({ title, status, date, progress }) => {
           </Box>
         ) : (
           <Box sx={{ color: "#000" }}>
-            {t("Status")}:{" "}
+            {t("Status")} :{" "}
             <Typography
               sx={{
-                backgroundColor: "#E6F4EA",
-                color: "#00692B",
-                fontWeight: "bold",
+                ...getStatusStyles(status),
+                // backgroundColor: "#E6F4EA",
+                // color: "#00692B",
+                // fontWeight: "bold",
                 borderRadius: "20px",
                 px: 2,
                 py: 0.2,
@@ -182,28 +203,30 @@ const DashboardView = () => {
         minHeight: "100vh",
       }}
     >
-      <Typography variant="h4" gutterBottom>
-        <strong> {t("dashboard")}</strong>
+      <Typography sx={{ color: "#8E8E8E" }} variant="h4" gutterBottom>
+        {t("dashboard")}
       </Typography>
 
       <Grid container spacing={3}>
-        <Grid size={{ xs: 12, md: 8 }}>
+        <Grid
+          size={{ xs: 12, md: 8 }}
+          sx={{
+            backgroundColor: "#FFFFFF",
+            border: "2px solid #162F6A",
+            borderRadius: "10px",
+            padding: 2,
+          }}
+        >
           <Box
             display="flex"
             alignItems="center"
-            flexWrap="wrap"
+            justifyContent="center"
             mb={2}
             gap={2}
           >
-            <Typography
-              variant="h6"
-              fontWeight={500}
-              // sx={{ whiteSpace: "nowrap" }}
-            >
-              {t("Accreditation_Status")} :
-            </Typography>
-            <Box sx={{ flexGrow: 1 }} />
-            <Box sx={{ display: "flex" }}>
+            <Typography variant="h5">{t("Accreditation_Status")}</Typography>
+            <Box />
+            {/* <Box sx={{ display: "flex" }}>
               <IconButton
                 size="small"
                 sx={{
@@ -225,11 +248,11 @@ const DashboardView = () => {
               >
                 <ChevronRight />
               </IconButton>
-            </Box>
+            </Box> */}
           </Box>
           {/* END OF CORRECTION */}
 
-          <Grid container spacing={2}>
+          <Grid container spacing={2} justifyContent="center">
             {cardData.map((card, index) => (
               <StatusCard
                 key={index}
@@ -249,39 +272,40 @@ const DashboardView = () => {
             <Card
               variant="outlined"
               sx={{
-                p: 2.5,
-                borderRadius: 3,
-                background:
-                  "linear-gradient(135deg, #e0e8f0ff 0%, #7eb8ffff 100%)", // 🌈 soft blue-gray gradient
-                border: "1px solid #E0E0E0",
-                boxShadow: "0 3px 10px rgba(0,0,0,0.05)",
-                transition: "transform 0.2s, box-shadow 0.2s",
-                "&:hover": {
-                  transform: "translateY(-3px)",
-                  boxShadow: "0 6px 20px rgba(0,0,0,0.1)",
-                },
+                backgroundColor: "#FFFFFF",
+                border: "2px solid #162F6A",
+                borderRadius: "10px",
+                padding: 2,
+
+                // p: 2.5,
+                // borderRadius: 3,
+                // background:
+                //   "linear-gradient(135deg, #e0e8f0ff 0%, #7eb8ffff 100%)", // 🌈 soft blue-gray gradient
+                // border: "1px solid #E0E0E0",
+                // boxShadow: "0 3px 10px rgba(0,0,0,0.05)",
+                // transition: "transform 0.2s, box-shadow 0.2s",
+                // "&:hover": {
+                //   transform: "translateY(-3px)",
+                //   boxShadow: "0 6px 20px rgba(0,0,0,0.1)",
+                // },
               }}
               // sx={{ p: 2.5, borderRadius: 2, borderColor: "#E9ECEF" }}
             >
               <CardContent sx={{ p: 0 }}>
-                <Typography variant="h4" align="center" gutterBottom>
-                  <strong>{t("Institution_Details")}</strong>
+                <Typography variant="h5" align="center" gutterBottom>
+                  {t("Institution_Details")}
                 </Typography>
 
                 <Box
                   sx={{
-                    backgroundColor: "#E9ECEF",
+                    backgroundColor: "#dae0eeff",
                     p: 1.5,
                     borderRadius: 1,
                     textAlign: "center",
                     mb: 2.5,
                   }}
                 >
-                  <Typography
-                    variant="body2"
-                    fontWeight="500"
-                    color="text.secondary"
-                  >
+                  <Typography variant="body2" fontWeight="500" color="#162F6A">
                     <strong>{t("TRACKING_ID")}</strong> :{" "}
                     {instituteData?.instituteTrackingId}
                   </Typography>
@@ -311,10 +335,12 @@ const DashboardView = () => {
                       display="flex"
                       justifyContent="space-between"
                     >
-                      <Typography variant="body2" color="text.secondary">
-                        {item.label}
-                      </Typography>
-                      <Typography variant="body2" fontWeight="bold">
+                      <Typography variant="h6">{item.label}</Typography>
+                      <Typography
+                        variant="h6"
+                        fontWeight="bold"
+                        sx={{ color: "#162F6A" }}
+                      >
                         {item.value}
                       </Typography>
                     </Box>

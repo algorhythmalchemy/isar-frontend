@@ -17,7 +17,7 @@ import NotifierProvider from "../NotifierProvider";
 import GlobalAlert from "../GlobalAlert";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import Sidebar from "@/container/Dashboard/Sidebar";
+import Sidebar from "../../container/Dashboard/Sidebar";
 import { sidebarItems } from "@/container/Dashboard/data";
 import NaaCLoader from "../NaaCLoader";
 import ChatBot from "@/container/Chatbot";
@@ -52,8 +52,9 @@ export default function MainLayout({ children }) {
 
           <Box
             sx={{
-              p: 0,
+              p: 4,
               minHeight: "85vh",
+              backgroundColor: "#F2F5FB",
             }}
           >
             <Grid container spacing={2}>
