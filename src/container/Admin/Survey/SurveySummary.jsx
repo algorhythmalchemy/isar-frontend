@@ -40,6 +40,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import ViewColumnIcon from "@mui/icons-material/ViewColumn";
 import FilterListIcon from "@mui/icons-material/FilterList";
+import { useTranslation } from "react-i18next";
 
 import { getInstituteStatusList } from "@/lib/axiosApiServices";
 
@@ -80,6 +81,7 @@ const useSortableData = (items, sortConfig) => {
 
 const SurveySummary = () => {
   const theme = useTheme();
+  const { t } = useTranslation();
 
   const [institutes, setInstitutes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -94,17 +96,12 @@ const SurveySummary = () => {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [searchTerm, setSearchTerm] = useState("");
-
   const [anchorEl, setAnchorEl] = useState(null);
   const [actionRow, setActionRow] = useState(null);
   const openMenu = Boolean(anchorEl);
-
   const [filterAnchorEl, setFilterAnchorEl] = useState(null);
   const [columnAnchorEl, setColumnAnchorEl] = useState(null);
-
   const [selectedTypes, setSelectedTypes] = useState([]);
-
-  // FIXED: visibleColumns initializes once, correctly
   const [visibleColumns, setVisibleColumns] = useState({});
 
   const [dense, setDense] = useState(false);
@@ -163,10 +160,6 @@ const SurveySummary = () => {
       }));
   }, [institutes]);
 
-  /** --------------------------
-   * FIXED: Proper visible column initializer
-   * Must run AFTER columns is defined
-   --------------------------- */
   useEffect(() => {
     if (columns.length > 0 && Object.keys(visibleColumns).length === 0) {
       const defaultVisible = [
@@ -327,7 +320,7 @@ const SurveySummary = () => {
     return (
       <Box p={5} textAlign="center">
         <CircularProgress size={40} />
-        <Typography mt={2}>Loading data...</Typography>
+        <Typography mt={2}>{t("Loading data...")}</Typography>
       </Box>
     );
 
@@ -349,7 +342,7 @@ const SurveySummary = () => {
   if (columns.length === 0)
     return (
       <Box p={5} textAlign="center">
-        <Typography>No data found.</Typography>
+        <Typography>{t("No data found.")}</Typography>
         <Button
           variant="outlined"
           startIcon={<RefreshIcon />}
@@ -375,7 +368,7 @@ const SurveySummary = () => {
         }}
       >
         <Typography variant="h5" fontWeight="bold">
-          Survey Summary
+          {t("Survey Summary")}
         </Typography>
 
         <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
