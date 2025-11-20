@@ -1144,48 +1144,69 @@ export const stepSchemas = [
           }),
         })
       ),
-    // form7Field11: Yup.array()
-    //   .length(6, "You must provide exactly 6 collaboration entries")
-    //   .of(
-    //     Yup.object()
-    //       .shape({
-    //         collaborationId: Yup.string().required(
-    //           "Collaboration ID is required"
-    //         ),
-    //         national: Yup.boolean().required("Please specify if national"),
-    //         international: Yup.boolean().required(
-    //           "Please specify if international"
-    //         ),
-    //         supportingDocuments: Yup.array()
-    //           // conditionally require whenever a checkbox is true
-    //           .when(["national", "international"], {
-    //             is: (national, international) => national || international,
-    //             then: (schema) =>
-    //               schema
-    //                 .min(1, "At least one supporting document is required")
-    //                 .of(
-    //                   Yup.object().shape({
-    //                     fileId: Yup.string().required("File ID is required"),
-    //                   })
-    //                 ),
-    //             otherwise: (schema) =>
-    //               schema
-    //                 // you can still enforce the shape if desired,
-    //                 // but allow an empty array when neither is checked
-    //                 .of(
-    //                   Yup.object().shape({
-    //                     fileId: Yup.string().required("File ID is required"),
-    //                   })
-    //                 ),
-    //           }),
-    //       })
-    //       // optional: still ensure at least one of the two boxes is checked
-    //       .test(
-    //         "at-least-one-checkbox",
-    //         "Please select either national or international",
-    //         (value) => value?.national || value?.international
-    //       )
-    //   ),
+    form7Field11: Yup.array()
+      .of(
+        Yup.object().shape({
+          collaborationId: Yup.string().required(),
+          national: Yup.boolean().required(),
+          international: Yup.boolean().required(),
+          supportingDocuments: Yup.array(),
+        })
+      )
+      .test(
+        "check-supporting-docs-based-on-none",
+        "Supporting documents required",
+        function (arr) {
+          if (!arr) return true;
+
+          // 1️ Find the "None of the above" object
+          const noneItem = arr.find(
+            (x) => x.label?.toLowerCase() === "none of the above"
+          );
+          // If noneItem doesn't exist → normal validation only
+          if (!noneItem) return true;
+          // 2️ If none national OR international is TRUE → skip all validation
+          if (noneItem.national || noneItem.international) {
+            return true;
+          }
+          // 3️ If none national & international both FALSE → validate others
+          const isNoneUnchecked = !noneItem.national && !noneItem.international;
+          if (isNoneUnchecked) {
+            let errorObj = {};
+
+            for (const item of arr) {
+              if (item.label.toLowerCase() === "none of the above") continue; // skip None of the Above
+
+              if (!item?.national && !item?.international) {
+                errorObj[
+                  item.label
+                ] = `${item.label} Requires a National or International Selection`;
+              } else {
+                if (item?.supportingDocuments?.length === 0) {
+                  errorObj[
+                    item.label
+                  ] = `${item.label} Requires a Supporting Document`;
+                } else {
+                  if (item?.supportingDocuments[0]?.fileId == undefined) {
+                    errorObj[
+                      item.label
+                    ] = `${item.label}, please click the Upload icon`;
+                  }
+                }
+              }
+            }
+            // If errors exist, throw Yup validation error
+            if (Object.keys(errorObj).length > 0) {
+              return this.createError({
+                message: JSON.stringify(errorObj), // <-- VALID
+                params: { errorObj }, // <-- EASY ACCESS IN FORM
+              });
+            }
+          }
+
+          return true;
+        }
+      ),
   }),
   // Form 8 Validations
   Yup.object().shape({
