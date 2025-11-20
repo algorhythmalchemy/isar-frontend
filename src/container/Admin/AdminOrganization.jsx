@@ -180,7 +180,7 @@ const OrganisationManagement = () => {
         setRoleGroups([]);
       }
     } catch (err) {
-      console.error("Failed to fetch role groups", err);
+      // console.error("Failed to fetch role groups", err);
       notify({
         message: err?.message || "Failed to fetch role groups",
         variant: "error",
