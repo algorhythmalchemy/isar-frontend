@@ -157,12 +157,12 @@ export const sidebarItems = [
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "reports_view_ort",
+        text: "View ORT",
         path: routes?.VIEWORT,
         roles: [ROLES?.ADMIN],
       },
       // {
-      //   text: "reports_view_dean",
+      //   text: "View Dean",
       //   path: routes?.VIEWDEAN,
       //   roles: [ROLES?.ADMIN],
       // },
