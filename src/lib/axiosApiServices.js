@@ -827,7 +827,7 @@ export const getPerformanceAllCoordinator = async () => {
     }
     return res.data;
   } catch (error) {
-    console.error("Error fetching users:", error);
+    // console.error("Error fetching Coordinators:", error);
     throw error;
   }
 };
@@ -843,7 +843,7 @@ export const getPerformanceAllORT = async () => {
     }
     return res.data;
   } catch (error) {
-    console.error("Error fetching users:", error);
+    // console.error("Error fetching ORT:", error);
     throw error;
   }
 };
@@ -859,7 +859,7 @@ export const getPerformanceAllTeamLead = async () => {
     }
     return res.data;
   } catch (error) {
-    console.error("Error fetching users:", error);
+    // console.error("Error fetching TeaMlead:", error);
     throw error;
   }
 };

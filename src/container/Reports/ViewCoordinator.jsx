@@ -210,12 +210,12 @@ const ViewCoordinator = () => {
     return new Date(dateString).toLocaleDateString(undefined, options);
   };
 
-  const getCompletionRateColor = (rate) => {
-    if (rate >= 75) return "success";
-    if (rate >= 50) return "info";
-    if (rate >= 25) return "warning";
-    return "error";
-  };
+  // const getCompletionRateColor = (rate) => {
+  //   if (rate >= 75) return "success";
+  //   if (rate >= 50) return "info";
+  //   if (rate >= 25) return "warning";
+  //   return "error";
+  // };
 
   const getLoadColor = (load) => {
     if (load <= 3) return "success";
