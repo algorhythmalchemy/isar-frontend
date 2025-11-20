@@ -645,6 +645,7 @@ const RoleGroupsTab = () => {
 
 const RolesTab = () => {
   const { t } = useTranslation();
+  const { notify } = useNotifier();
   const [roles, setRoles] = useState([]);
   const [roleGroups, setRoleGroups] = useState([]);
   const [loading, setLoading] = useState(false);
