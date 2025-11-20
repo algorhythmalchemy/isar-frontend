@@ -1037,6 +1037,8 @@
   "View ORT": "View ORT",
   "View Dean": "View Dean",
   "chatbot": "Chatbot",
+  "Survey": "Survey",
+  "Survey Summary": "Survey Summary",
   "chatbot_overview": "Overview",
   "chatbot_user_dashboard": "User Dashboard",
   "need_help": "Need Help?",
@@ -1052,6 +1054,7 @@
   "Staff Management": "Staff Management",
   "Ticket Overview": "Ticket Overview",
   "Setting Questions Mapping": "Setting Questions Mapping",
+  "Media Management": "Media Management",
 
   "-------------ISAR Translations---------": "-------------ISAR Translations--------",
   "This section is required": "This section is required",

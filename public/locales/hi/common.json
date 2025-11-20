@@ -1036,6 +1036,8 @@
   "View Dean": "डीन को देखें",
   "chatbot": "चैटबॉट",
   "chatbot_overview": "सारांश",
+  "Survey": "सर्वेक्षण",
+  "Survey Summary": "सर्वेक्षण सारांश",
   "chatbot_user_dashboard": "उपयोगकर्ता डैशबोर्ड",
   "need_help": "मदद चाहिए ?",
   "ims": "आईएमएस",
@@ -1050,6 +1052,7 @@
   "Staff Management": "कर्मचारी प्रबंधन",
   "Ticket Overview": "टिकट का अवलोकन",
   "Setting Questions Mapping": "प्रश्न मानचित्रण निर्धारित किया जा रहा है",
+  "Media Management": "मीडिया प्रबंधन",
 
   "-------------ISAR Translations---------": "-------------ISAR Translations--------",
   "This section is required": "यह अनुभाग आवश्यक है",
