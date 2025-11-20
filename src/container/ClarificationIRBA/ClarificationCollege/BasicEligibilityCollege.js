@@ -5,6 +5,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../HelpToolTip";
 import Container from "@mui/material/Container";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useTheme } from "@mui/material/styles";
 
 import { fallbackSchema, maxDate, minYear } from "../validationSchemas";
@@ -27,7 +28,6 @@ import {
 } from "@/components/Clarification/clarificationMapper";
 import { clarificationStep1 } from "@/lib/axiosApiServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { deepMerge } from "@/components/Clarification/clarificationConstants";
 import NaaCLoader from "@/components/NaaCLoader";
 import { useTranslation } from "react-i18next";
@@ -54,6 +54,15 @@ export default function BasicEligibilityCollege({
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  /** Track which clarification is active */
+  const [activeClarificationField, setActiveClarificationField] =
+    useState(null);
+  const [clarificationLocks, setClarificationLocks] = useState({
+    startYear1: false,
+    startYear2: false,
+    recordsAvailable: false,
+  });
+
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
     fieldName: "",
@@ -62,7 +71,18 @@ export default function BasicEligibilityCollege({
   });
 
   const openClarificationDialog = (fieldName, label) => {
+    setActiveClarificationField(fieldName);
+
+    setClarificationLocks((prev) => {
+      let newState = { ...prev };
+      Object.keys(newState).forEach((key) => {
+        newState[key] = key !== fieldName; // disable ALL except the active one
+      });
+      return newState;
+    });
+
     const existing = formik.values.clarificationData?.[fieldName];
+
     setClarificationDialog({
       open: true,
       fieldName,
@@ -70,80 +90,73 @@ export default function BasicEligibilityCollege({
       message: existing?.clarificationMessage || "",
     });
   };
+  /** Disable logic: when a clarification is active, only that field stays active */
+  const isFieldDisabled = (fieldName) => clarificationLocks[fieldName];
 
+  /** Mapping for payload creation */
   const clarificationFieldPathMap = {
     doeotu: "establishmentInfo.establishmentDocument",
     doeotuDate: "establishmentInfo.establishmentDate",
     startYear1: "graduationRecord.latestGraduationYear",
     startYear2: "graduationRecord.secondLatestGraduationYear",
+    recordsAvailable: "graduationRecord.recordsAvailable",
   };
-
-  const closeClarificationDialog = () =>
+  const closeClarificationDialog = () => {
     setClarificationDialog((prev) => ({ ...prev, open: false }));
+    setActiveClarificationField(null);
+    // Don't reset clarificationLocks — this is the KEY FIX
+  };
 
   const getClarificationPayload = useClarificationMapper(
     clarificationFieldPathMap
   );
 
+  /** Save clarification dialog */
   const saveClarificationMessage = async () => {
-    const field = clarificationDialog.fieldName;
-    const message = clarificationDialog.message;
+    const { fieldName: field, message } = clarificationDialog;
 
-    if (!field || !message?.trim()) {
-      const removedClarificationData = {
-        ...formik.values.clarificationData,
-        [field]: {
-          isClarificationRequired: false,
-          clarificationMessage: "",
-        },
+    if (!field) return;
+
+    let newClarificationData = { ...formik.values.clarificationData };
+
+    if (!message?.trim()) {
+      newClarificationData[field] = {
+        isClarificationRequired: false,
+        clarificationMessage: "",
       };
-
-      // Update formik's state so the UI reflects the change
-      await formik.setFieldValue("clarificationData", removedClarificationData);
-
-      const savePayload = getClarificationPayload(removedClarificationData);
-
-      setPayload(savePayload);
-
-      closeClarificationDialog();
-
-      return;
-    }
-
-    const newClarificationData = {
-      ...formik.values.clarificationData,
-      [field]: {
+    } else {
+      newClarificationData[field] = {
         isClarificationRequired: true,
         clarificationMessage: message,
-      },
-    };
+      };
+    }
 
-    // Update formik's state so the UI reflects the change
     await formik.setFieldValue("clarificationData", newClarificationData);
 
     const savePayload = getClarificationPayload(newClarificationData);
-
     setPayload(savePayload);
 
     closeClarificationDialog();
   };
 
+  /** Formik */
   const formik = useFormik({
     initialValues: {
-      doeotu: null,
+      doeotu: "",
       doeotuFileSize: 2,
       doeotuFileId: null,
       doeotuFileUrl: null,
       doeotuDate: null,
       bostugrad: "",
-      startYear1: null,
-      startYear2: null,
+      startYear1: "",
+      startYear2: "",
+      recordsAvailable: "",
       clarificationData: {},
     },
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: fallbackSchema,
-    onSubmit: (values) => {},
+    onSubmit: () => {},
   });
 
   const { values, touched, errors } = formik;
@@ -151,7 +164,6 @@ export default function BasicEligibilityCollege({
   const requireSpan = () => {
     return <span style={{ color: `${theme.palette.error.main}` }}>*</span>;
   };
-
   const handleSubmit = async () => {
     setLoading(true);
     const merged = deepMerge(clarificationData, payload);
@@ -162,28 +174,21 @@ export default function BasicEligibilityCollege({
         clarificationId,
         institutionData?.instituteId
       );
+
       handlePreClarificationAll(clarificationId);
+
       notify({
         message: `${res?.message || "Success"}`,
         variant: "success",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "center",
-        },
+        anchorOrigin: { vertical: "top", horizontal: "center" },
       });
+
       setPayload(null);
     } catch (err) {
       notify({
-        message: ` ${
-          err?.response?.data?.message ||
-          err?.message ||
-          "An unexpected server error occurred."
-        }`,
+        message: err?.response?.data?.message || err?.message,
         variant: "error",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "center",
-        },
+        anchorOrigin: { vertical: "top", horizontal: "center" },
       });
     } finally {
       setLoading(false);
@@ -197,34 +202,39 @@ export default function BasicEligibilityCollege({
     }
   }, [payload, onUnsavedChanges]);
 
+  /** Load preview data */
   useEffect(() => {
     if (!formik.values.bostugrad) {
       formik.setFieldValue("bostugrad", "yes");
     }
-    if (previewData) {
-      if (previewData?.basicEligibility)
-        setBasicEligibility(formik, previewData.basicEligibility);
+
+    if (previewData?.basicEligibility) {
+      setBasicEligibility(formik, previewData.basicEligibility);
     }
   }, [previewData]);
 
+  /** Load clarification data **/
   useEffect(() => {
     if (clarificationData) {
       const newClarificationData = buildClarificationData(
         clarificationData,
         clarificationFieldPathMap
       );
-      formik.setFieldValue(`clarificationData`, newClarificationData);
+      formik.setFieldValue("clarificationData", newClarificationData);
     }
   }, [clarificationData]);
 
+  /** For scrolling to field */
   const fieldIdToRefKeyMap = {
     establishmentDocument: "doeotu",
     establishmentDate: "doeotuDate",
     latestGraduationYear: "startYear1",
     secondLatestGraduationYear: "startYear2",
+    recordsAvailable: "recordsAvailable",
   };
 
   const fieldRefs = useRef({});
+
   useEffect(() => {
     if (!targetField || !targetField.sectionKey || !targetField.fieldId) {
       return;
@@ -234,22 +244,21 @@ export default function BasicEligibilityCollege({
       const refKey = fieldIdToRefKeyMap[targetField.fieldId];
       if (!refKey) return;
 
-      const isConditionalField = ["startYear1", "startYear2"].includes(refKey);
+      const isConditional = ["startYear1", "startYear2"].includes(refKey);
 
-      if (isConditionalField && formik.values.bostugrad !== "yes") {
+      if (isConditional && formik.values.bostugrad !== "yes") {
         formik.setFieldValue("bostugrad", "yes");
         return;
       }
 
-      const targetElement = fieldRefs.current[refKey];
-
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-        targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4";
+      const el = fieldRefs.current[refKey];
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.style.transition = "background-color 0.5s";
+        el.style.backgroundColor = "#fff9c4";
       }
     }
-  }, [targetField, formik.values.bostugrad]);
+  }, [targetField]);
 
   return (
     <Box>
@@ -330,37 +339,58 @@ export default function BasicEligibilityCollege({
               </ClarifiableField>
             </Box>
           </Grid>
-          <Grid size={{ xs: 12 }}>
-            <Box ref={(el) => (fieldRefs.current["bostugrad"] = el)}>
-              <FormControl>
-                <Typography id="demo-bostugrad" variant="h6">
+
+          {/* 1.3 Two batches */}
+          <Grid size={12}>
+            <Box ref={(el) => (fieldRefs.current["recordsAvailable"] = el)}>
+              <FormControl fullWidth>
+                <Typography variant="h6">
                   1.3{" "}
                   {t(
                     "Whether_the_University_has_record_of_atleast_two_batches_of_students_graduated?"
                   )}
-                  {requireSpan()}
+                  ? {requireSpan()}
                 </Typography>
-                <RadioGroup
-                  row
-                  name="bostugrad"
-                  value={values?.bostugrad}
-                  sx={{ mt: 2, color: "grey" }}
+
+                <ClarifiableField
+                  fieldName="recordsAvailable"
+                  fieldLabel={t("Has two batches of graduates")}
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
+                  dataQuery="basicEligibility.graduationRecord.recordsAvailable"
+                  clarificationQuery="basicEligibility.graduationRecord.recordsAvailable"
+                  disabled={isFieldDisabled("recordsAvailable")}
                 >
-                  <FormControlLabel
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("Yes")}
+                  <RadioGroup
+                    row
+                    name="bostugrad"
+                    value={values.bostugrad || ""}
+                    onChange={(e) => {
+                      formik.setFieldValue("recordsAvailable", e.target.value);
+                      formik.setFieldValue("bostugrad", e.target.value);
+                    }}
+                    sx={{ mt: 2, color: "grey" }}
                     disabled={clarificationId}
-                  />
-                  <FormControlLabel
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("No")}
-                    disabled={clarificationId}
-                  />
-                </RadioGroup>
-                {touched?.bostugrad && errors?.bostugrad && (
-                  <Typography color="error">{errors?.bostugrad}</Typography>
+                  >
+                    <FormControlLabel
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("Yes")}
+                      disabled={clarificationId}
+                    />
+                    <FormControlLabel
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("No")}
+                      disabled={clarificationId}
+                    />
+                  </RadioGroup>
+                </ClarifiableField>
+
+                {touched.recordsAvailable && errors.recordsAvailable && (
+                  <Typography color="error">
+                    {errors.recordsAvailable}
+                  </Typography>
                 )}
               </FormControl>
             </Box>
@@ -385,7 +415,8 @@ export default function BasicEligibilityCollege({
                       label={t("Acadamic_Year_One")}
                       value={values?.startYear1}
                       minYear={Number(dayjs(values.doeotuDate).format("YYYY"))}
-                      maxYear={values?.startYear1}
+                      error={touched.startYear1 && Boolean(errors.startYear1)}
+                      helperText={touched.startYear1 && errors.startYear1}
                       sx={textField}
                       disabled={clarificationId}
                       required

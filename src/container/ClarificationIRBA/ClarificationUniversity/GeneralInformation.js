@@ -61,9 +61,24 @@ export default function GeneralInformation({
   });
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [clarificationLocks, setClarificationLocks] = useState({});
+  const [activeClarificationField, setActiveClarificationField] =
+    useState(null);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
+
+    setActiveClarificationField(fieldName);
+
+    // Lock all other fields except the one being clarified
+    setClarificationLocks((prev) => {
+      const newLocks = { ...prev };
+      Object.keys(clarificationFieldPathMap).forEach((key) => {
+        newLocks[key] = key !== fieldName; // disable everything except current field
+      });
+      return newLocks;
+    });
+
     setClarificationDialog({
       open: true,
       fieldName,
@@ -109,6 +124,7 @@ export default function GeneralInformation({
 
     // 2.12: Minority Status
     minorityStatusYes: "minorityStatus.minorityCertificateDocument",
+    minorityStatus: "minorityStatus.minorityInstitution",
 
     // 2.15: Student Enrollment
     maleStudents: "studentEnrollment.male",
@@ -127,12 +143,53 @@ export default function GeneralInformation({
       "previousAccreditation.accreditationRecords[].declarationDate",
   };
 
-  const closeClarificationDialog = () =>
+  const closeClarificationDialog = () => {
     setClarificationDialog((prev) => ({ ...prev, open: false }));
+    setActiveClarificationField(null);
+  };
 
   const getClarificationPayload = useClarificationMapperForUniGeneralInfo(
     clarificationFieldPathMap
   );
+  // const isFieldDisabled = (fieldName) => {
+  //   return clarificationLocks[fieldName] || !!clarificationId;
+  // };
+  const isFieldDisabled = (fieldName, parentFieldName = null) => {
+    // 1. Disable if server-side clarificationId exists (locks all fields)
+    if (clarificationId) return true;
+
+    // 2. Disable if this field already has a clarification
+    const existing = formik.values.clarificationData?.[fieldName];
+    if (existing?.isClarificationRequired) return true;
+
+    // 3. Handle parent-child dependency
+    if (parentFieldName) {
+      const parentValue = formik.values?.[parentFieldName];
+      const parentClarified =
+        formik.values.clarificationData?.[parentFieldName]
+          ?.isClarificationRequired;
+
+      // Disable child if parent is not selected or parent is already clarified
+      if (!parentValue || parentValue === "" || parentClarified) return true;
+    }
+    // 3B. Special Case: Minority Status mutual lock
+    if (fieldName === "minorityStatusYes") {
+      const parentClarified =
+        formik.values.clarificationData?.minorityStatus
+          ?.isClarificationRequired;
+      if (parentClarified) return true;
+    }
+
+    if (fieldName === "minorityStatus") {
+      const childClarified =
+        formik.values.clarificationData?.minorityStatusYes
+          ?.isClarificationRequired;
+      if (childClarified) return true;
+    }
+
+    // 4. Default: enabled
+    return false;
+  };
 
   const saveClarificationMessage = async () => {
     const field = clarificationDialog.fieldName;
@@ -250,13 +307,12 @@ export default function GeneralInformation({
       specialStatus: "",
       natureByManagement: "",
       genderSpecific: "",
-
+      minorityInstitution: "",
       minorityStatus: "",
       minorityStatusYes: null,
       minorityStatusFileSize: 2,
       minorityStatusYesFileId: null,
       minorityStatusYesFileUrl: null,
-
       typeOfUniversity: "",
       specificType: "",
 
@@ -1288,38 +1344,41 @@ export default function GeneralInformation({
           {/* Minority Status */}
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["minorityStatus"] = el)}>
-              {/* <ClarifiableField
-fieldId={`generalInformation.`}
-               
-                fieldName="minorityStatus"
-                fieldLabel="Minority Status of the University"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              > */}
               <FormControl>
                 <Typography variant="h6">
                   2.12 {t("Minority_Status_of_the_University")} {requireSpan()}
                 </Typography>
-                <RadioGroup
-                  disabled={clarificationId}
-                  row
-                  name="minorityStatus"
-                  value={values?.minorityStatus}
-                  sx={{ mt: 2, color: "grey" }}
+                <ClarifiableField
+                  dataQuery={`generalInformation.minorityStatus.minorityInstitution`}
+                  clarificationQuery={`generalInformation.minorityStatus.minorityInstitution`}
+                  fieldName="minorityStatus" // ← FIXED
+                  fieldLabel=" Minority Status of the University"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
                 >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("Yes")}
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("No")}
-                  />
-                </RadioGroup>
+                  <RadioGroup
+                    // disabled={clarificationId}
+
+                    disabled={isFieldDisabled("minorityStatus")}
+                    row
+                    name="minorityStatus"
+                    value={values?.minorityStatus}
+                    sx={{ mt: 2, color: "grey" }}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </ClarifiableField>
               </FormControl>
               {/* </ClarifiableField> */}
             </Box>
@@ -1351,7 +1410,10 @@ fieldId={`generalInformation.`}
                     placeholder="Upload file"
                     mediaId={values.minorityStatusYesFileId || ""}
                     formik={formik}
-                    disabled={clarificationId}
+                    disabled={isFieldDisabled(
+                      "minorityStatusYes",
+                      "minorityStatus"
+                    )}
                   />
                 </ClarifiableField>
               </Box>
@@ -1506,14 +1568,6 @@ fieldId={`generalInformation.`}
           {/* Previously Accredited */}
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["previouslyAccredited"] = el)}>
-              {/* <ClarifiableField
-fieldId={`generalInformation.`}
-               
-                fieldName="previouslyAccredited"
-                fieldLabel="Are you previously accredited or not"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              > */}
               <FormControl>
                 <Typography variant="h6">
                   2.16 {t("Are_you_previously_accredited_or_not")} &nbsp;

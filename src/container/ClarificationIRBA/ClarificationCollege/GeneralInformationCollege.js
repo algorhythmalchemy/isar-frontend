@@ -107,7 +107,7 @@ export default function GeneralInformationCollege({
     natureOfFunding: "classification.natureByManagement.privateCategory",
     genderSpecific: "classification.genderClassification",
 
-    minorityStatus: "minorityStatus.minorityCertificateDocument",
+    minorityStatus: "minorityStatus.minorityInstitution",
     minorityStatusYes: "minorityStatus.minorityCertificateDocument",
     minorityStatusFileSize: "graduationRecord.latestGraduationYear", //nf
     minorityStatusFileId: "graduationRecord.secondLatestGraduationYear", //nf
@@ -246,6 +246,7 @@ export default function GeneralInformationCollege({
       natureByManagement: "",
       genderSpecific: "",
       natureOfFunding: "",
+      minorityInstitution: "",
       minorityStatus: "",
       minorityStatusYes: null,
       minorityStatusFileSize: 2,
@@ -1152,26 +1153,34 @@ fieldId="dataVerClasr"
                 <Typography variant="h6">
                   2.8 {t("Minority_Status_of_the_College")} {requireSpan()}
                 </Typography>
-
-                <RadioGroup
-                  row
-                  name="minorityStatus"
-                  value={values?.minorityStatus}
-                  sx={{ mt: 2, color: "grey" }}
+                <ClarifiableField
+                  dataQuery={`generalInformation.minorityStatus.minorityInstitution`}
+                  clarificationQuery={`generalInformation.minorityStatus.minorityInstitution`}
+                  fieldName="minorityStatus" // ← FIXED
+                  fieldLabel=" Minority Status of the collage"
+                  values={values}
+                  openClarificationDialog={openClarificationDialog}
                 >
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="yes"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("Yes")}
-                  />
-                  <FormControlLabel
-                    disabled={clarificationId}
-                    value="no"
-                    control={<Radio sx={{ color: "grey" }} />}
-                    label={t("No")}
-                  />
-                </RadioGroup>
+                  <RadioGroup
+                    row
+                    name="minorityStatus"
+                    value={values?.minorityStatus}
+                    sx={{ mt: 2, color: "grey" }}
+                  >
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="yes"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("Yes")}
+                    />
+                    <FormControlLabel
+                      disabled={clarificationId}
+                      value="no"
+                      control={<Radio sx={{ color: "grey" }} />}
+                      label={t("No")}
+                    />
+                  </RadioGroup>
+                </ClarifiableField>
               </FormControl>
               {/* </ClarifiableField> */}
             </Box>
@@ -1411,14 +1420,6 @@ fieldId="dataVerClasr"
           {/* Previously Accredited */}
           <Grid size={12}>
             <Box ref={(el) => (fieldRefs.current["previouslyAccredited"] = el)}>
-              {/*  <ClarifiableField
-fieldId="dataVerClasr"
-               
-                fieldName="previouslyAccredited"
-                fieldLabel="Are you previously accredited?"
-                values={values}
-                openClarificationDialog={openClarificationDialog}
-              > */}
               <FormControl>
                 <Typography variant="h6">
                   2.12 {t("Are_you_previously_accredited")} {requireSpan()}
