@@ -684,6 +684,70 @@ export const stepSchemas = [
           }),
         })
       ),
+
+    form7Field11: Yup.array()
+      .of(
+        Yup.object().shape({
+          collaborationId: Yup.string().required(),
+          national: Yup.boolean().required(),
+          international: Yup.boolean().required(),
+          supportingDocuments: Yup.array(),
+        })
+      )
+      .test(
+        "check-supporting-docs-based-on-none",
+        "Supporting documents required",
+        function (arr) {
+          if (!arr) return true;
+
+          // 1️ Find the "None of the above" object
+          const noneItem = arr.find(
+            (x) => x.label?.toLowerCase() === "none of the above"
+          );
+          // If noneItem doesn't exist → normal validation only
+          if (!noneItem) return true;
+          // 2️ If none national OR international is TRUE → skip all validation
+          if (noneItem.national || noneItem.international) {
+            return true;
+          }
+          // 3️ If none national & international both FALSE → validate others
+          const isNoneUnchecked = !noneItem.national && !noneItem.international;
+          if (isNoneUnchecked) {
+            let errorObj = {};
+
+            for (const item of arr) {
+              if (item.label.toLowerCase() === "none of the above") continue; // skip None of the Above
+
+              if (!item?.national && !item?.international) {
+                errorObj[
+                  item.label
+                ] = `${item.label} Requires a National or International Selection`;
+              } else {
+                if (item?.supportingDocuments?.length === 0) {
+                  errorObj[
+                    item.label
+                  ] = `${item.label} Requires a Supporting Document`;
+                } else {
+                  if (item?.supportingDocuments[0]?.fileId == undefined) {
+                    errorObj[
+                      item.label
+                    ] = `${item.label}, please click the Upload icon`;
+                  }
+                }
+              }
+            }
+            // If errors exist, throw Yup validation error
+            if (Object.keys(errorObj).length > 0) {
+              return this.createError({
+                message: JSON.stringify(errorObj), // <-- VALID
+                params: { errorObj }, // <-- EASY ACCESS IN FORM
+              });
+            }
+          }
+
+          return true;
+        }
+      ),
   }),
   // Form 8 Validations
   Yup.object().shape({
