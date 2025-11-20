@@ -27,6 +27,7 @@ import * as Yup from "yup";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -48,13 +49,14 @@ import {
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
-const StudentDetailsAFC = () => {
+const StudentDetailsRSAFC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
 
+  const [loading, setLoading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
   const [paymentStatus, setPaymentStatus] = useState(false);
@@ -129,7 +131,8 @@ const StudentDetailsAFC = () => {
   });
 
   const handleSubmit = (payload) => {
-    submitStudentDetails(payload, InstId, API_VARIANT_TYPE?.AFFILIATE)
+    setLoading(true);
+    submitStudentDetails(payload, InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         notify({
           message: res?.message || "Submitted Successfully",
@@ -153,7 +156,9 @@ const StudentDetailsAFC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleDownloadSample = (filePath, fileName) => {
@@ -226,6 +231,7 @@ const StudentDetailsAFC = () => {
     formData.append("file", file);
     formData.append("mediaPurpose", formik.values.uploads[index].purpose);
 
+    setLoading(true);
     try {
       const response = await uploadSurveyFile(formData);
 
@@ -255,6 +261,8 @@ const StudentDetailsAFC = () => {
           errorMessagesRaw: rawErrors, // Needed for table rendering
         },
       }));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -285,7 +293,8 @@ const StudentDetailsAFC = () => {
   }, [InstId]);
 
   const fetchStudentDetails = () => {
-    getStudentDetails(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    setLoading(true);
+    getStudentDetails(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           const {
@@ -373,11 +382,14 @@ const StudentDetailsAFC = () => {
         // Reset to initial values on error
         formik.setValues(initialValues);
         setUploadStatus({});
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_COLLEGE_QAF);
+    router.push(routes?.ISAR_RS_COLLEGE_QAF);
   };
 
   const noteItems = [
@@ -436,6 +448,7 @@ const StudentDetailsAFC = () => {
 
   return (
     <Box p={2}>
+      {loading && <NaaCLoader />}
       {/* Instructions & Download sample section */}
       <GlobalNotesCard
         noteHeading={t("Student details for satisfaction survey")}
@@ -505,7 +518,7 @@ const StudentDetailsAFC = () => {
                                     }}
                                     disabled={!upload.file}
                                   >
-                                    <CloudUploadIcon />
+                                    <CloudUploadIcon titleAccess="Upload File" />
                                   </IconButton>
 
                                   {/* Clear button */}
@@ -517,7 +530,7 @@ const StudentDetailsAFC = () => {
                                       }}
                                       color="error"
                                     >
-                                      <ClearIcon />
+                                      <ClearIcon titleAccess="Remove File" />
                                     </IconButton>
                                   )}
                                 </InputAdornment>
@@ -618,6 +631,7 @@ const StudentDetailsAFC = () => {
                         <Grid size={{ xs: 12 }}>
                           <Box display="flex" gap={2}>
                             <Button
+                              title="View File"
                               size="small"
                               variant="outlined"
                               startIcon={<VisibilityIcon />}
@@ -629,6 +643,7 @@ const StudentDetailsAFC = () => {
                             </Button>
 
                             <Button
+                              title="Clear File"
                               size="small"
                               variant="text"
                               startIcon={<ClearIcon />}
@@ -653,6 +668,7 @@ const StudentDetailsAFC = () => {
 
                 {!paymentStatus && (
                   <Button
+                    title="Save & Next"
                     type="submit"
                     variant="contained"
                     endIcon={<ArrowForwardIcon />}
@@ -664,6 +680,7 @@ const StudentDetailsAFC = () => {
 
                 {paymentStatus && (
                   <Button
+                    title="Submit"
                     variant="contained"
                     color="success"
                     onClick={() => {
@@ -688,4 +705,4 @@ const StudentDetailsAFC = () => {
   );
 };
 
-export default StudentDetailsAFC;
+export default StudentDetailsRSAFC;

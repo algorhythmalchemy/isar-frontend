@@ -27,6 +27,7 @@ import * as Yup from "yup";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -55,6 +56,7 @@ const StudentDetailsTEIATC = () => {
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
 
+  const [loading, setLoading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
   const [paymentStatus, setPaymentStatus] = useState(false);
@@ -129,6 +131,7 @@ const StudentDetailsTEIATC = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitStudentDetails(payload, InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         notify({
@@ -153,7 +156,9 @@ const StudentDetailsTEIATC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleDownloadSample = (filePath, fileName) => {
@@ -226,6 +231,7 @@ const StudentDetailsTEIATC = () => {
     formData.append("file", file);
     formData.append("mediaPurpose", formik.values.uploads[index].purpose);
 
+    setLoading(true);
     try {
       const response = await uploadSurveyFile(formData);
 
@@ -255,6 +261,8 @@ const StudentDetailsTEIATC = () => {
           errorMessagesRaw: rawErrors, // Needed for table rendering
         },
       }));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -285,6 +293,7 @@ const StudentDetailsTEIATC = () => {
   }, [InstId]);
 
   const fetchStudentDetails = () => {
+    setLoading(true);
     getStudentDetails(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -373,6 +382,9 @@ const StudentDetailsTEIATC = () => {
         // Reset to initial values on error
         formik.setValues(initialValues);
         setUploadStatus({});
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -436,6 +448,7 @@ const StudentDetailsTEIATC = () => {
 
   return (
     <Box p={2}>
+      {loading && <NaaCLoader />}
       {/* Instructions & Download sample section */}
       <GlobalNotesCard
         noteHeading={t("Student details for satisfaction survey")}
@@ -505,7 +518,7 @@ const StudentDetailsTEIATC = () => {
                                     }}
                                     disabled={!upload.file}
                                   >
-                                    <CloudUploadIcon />
+                                    <CloudUploadIcon titleAccess="Upload File" />
                                   </IconButton>
 
                                   {/* Clear button */}
@@ -517,7 +530,7 @@ const StudentDetailsTEIATC = () => {
                                       }}
                                       color="error"
                                     >
-                                      <ClearIcon />
+                                      <ClearIcon titleAccess="Remove File" />
                                     </IconButton>
                                   )}
                                 </InputAdornment>
@@ -618,6 +631,7 @@ const StudentDetailsTEIATC = () => {
                         <Grid size={{ xs: 12 }}>
                           <Box display="flex" gap={2}>
                             <Button
+                              title="View File"
                               size="small"
                               variant="outlined"
                               startIcon={<VisibilityIcon />}
@@ -629,6 +643,7 @@ const StudentDetailsTEIATC = () => {
                             </Button>
 
                             <Button
+                              title="Clear File"
                               size="small"
                               variant="text"
                               startIcon={<ClearIcon />}
@@ -653,6 +668,7 @@ const StudentDetailsTEIATC = () => {
 
                 {!paymentStatus && (
                   <Button
+                    title="Save & Next"
                     type="submit"
                     variant="contained"
                     endIcon={<ArrowForwardIcon />}
@@ -664,6 +680,7 @@ const StudentDetailsTEIATC = () => {
 
                 {paymentStatus && (
                   <Button
+                    title="Submit"
                     variant="contained"
                     color="success"
                     onClick={() => {

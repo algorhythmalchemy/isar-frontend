@@ -78,6 +78,11 @@ const GlobalNotesCard = ({
                   >
                     {data.files.map((file, index) => (
                       <Button
+                        title={
+                          file?.label
+                            ? `Download ${file?.label}`
+                            : "Download File"
+                        }
                         key={`${data.label}-${index}`}
                         startIcon={<DownloadIcon />}
                         onClick={() => onDownloadClick(file.path, file.name)}
