@@ -19,6 +19,7 @@ const ClarifiableField = ({
   openClarificationDialog,
   dataQuery,
   clarificationQuery,
+  disabled,
 }) => {
   const clarification = values?.clarificationData?.[fieldName];
 
@@ -41,7 +42,9 @@ const ClarifiableField = ({
 
           <Tooltip
             title={
-              hasClarification
+              disabled
+                ? "Clarification currently not editable"
+                : hasClarification
                 ? `Clarification: ${clarification.clarificationMessage}`
                 : "Add clarification"
             }
@@ -58,6 +61,7 @@ const ClarifiableField = ({
                 size="medium"
                 onClick={() => openClarificationDialog(fieldName, fieldLabel)}
                 sx={{ p: 0.5 }}
+                disabled={disabled}
               >
                 <AddCommentIcon fontSize="medium" />
               </IconButton>
@@ -97,6 +101,7 @@ const ClarifiableField = ({
               size="medium"
               onClick={() => openClarificationDialog(fieldName, fieldLabel)}
               sx={{ p: 0.5 }}
+              disabled={disabled}
             >
               <EditNoteIcon fontSize="inherit" />
             </IconButton>
@@ -134,6 +139,7 @@ const ClarifiableField = ({
             size="medium"
             onClick={() => setVersionDialogOpen(true)}
             sx={{ p: 0.5 }}
+            disabled={disabled && !hasClarification}
           >
             <Tooltip title="View Version History" arrow>
               <HistoryIcon fontSize="medium" />
