@@ -51,6 +51,12 @@ export default function CollaborationTable({
 
   const existing = Array.isArray(values[name]) ? values[name] : [];
 
+  // your form-level error stored as JSON string for this field (as in your original code)
+  const errorObj =
+    typeof errors?.[name] === "string" && errors[name]
+      ? JSON.parse(errors[name])
+      : {};
+
   const rows = ITEMS.map((item, idx) => {
     const entry = existing[idx] || {};
     const docs = entry.supportingDocuments || [];
@@ -316,136 +322,170 @@ export default function CollaborationTable({
 
             const basePath = `${name}[${idx}]`;
             const docsPath = `${basePath}.supportingDocuments`;
-            const docsError = getIn(errors, docsPath);
-            const docsTouched = getIn(touched, docsPath);
+            const docsError = getIn(errors ?? {}, docsPath);
+            const docsTouched = getIn(touched ?? {}, docsPath);
 
             const disableThisRowCheckboxes =
               disabled || (noneSelected && !isNoneRow);
             const disableNoneRowCheckboxes =
               disabled || (anyOtherSelected && isNoneRow);
 
+            // determine if row-level error (from your JSON errorObj) exists
+            const rowLevelError = errorObj?.[row.label];
+
+            // determine if docs error should be shown
+            const showDocsError = Boolean(docsError && docsTouched);
+
             return (
-              <TableRow key={row.collaborationId}>
-                <TableCell>{idx + 1}</TableCell>
-                <TableCell>{row.label}</TableCell>
+              <React.Fragment key={row.collaborationId}>
+                <TableRow>
+                  <TableCell>{idx + 1}</TableCell>
+                  <TableCell>{row.label}</TableCell>
 
-                <TableCell>
-                  <Checkbox
-                    disabled={
-                      isNoneRow
-                        ? disableNoneRowCheckboxes
-                        : disableThisRowCheckboxes
-                    }
-                    checked={row.national}
-                    onChange={handleToggle(idx, "national")}
-                  />
-                </TableCell>
+                  <TableCell>
+                    <Checkbox
+                      disabled={
+                        isNoneRow
+                          ? disableNoneRowCheckboxes
+                          : disableThisRowCheckboxes
+                      }
+                      checked={row.national}
+                      onChange={handleToggle(idx, "national")}
+                    />
+                  </TableCell>
 
-                <TableCell>
-                  <Checkbox
-                    disabled={
-                      isNoneRow
-                        ? disableNoneRowCheckboxes
-                        : disableThisRowCheckboxes
-                    }
-                    checked={row.international}
-                    onChange={handleToggle(idx, "international")}
-                  />
-                </TableCell>
+                  <TableCell>
+                    <Checkbox
+                      disabled={
+                        isNoneRow
+                          ? disableNoneRowCheckboxes
+                          : disableThisRowCheckboxes
+                      }
+                      checked={row.international}
+                      onChange={handleToggle(idx, "international")}
+                    />
+                  </TableCell>
 
-                <TableCell>
-                  {needsUpload && (
-                    <FormControl
-                      fullWidth
-                      error={Boolean(docsError && docsTouched)}
+                  <TableCell>
+                    {needsUpload && (
+                      <FormControl fullWidth error={Boolean(showDocsError)}>
+                        {row.previewUrl ? (
+                          <Box display="flex" gap={1} alignItems="center">
+                            <Button
+                              variant="outlined"
+                              startIcon={<VisibilityIcon />}
+                              onClick={() => handleViewFile(idx)}
+                            >
+                              {t("View")}
+                            </Button>
+                            <Button
+                              disabled={disabled}
+                              variant="text"
+                              startIcon={<ClearIcon />}
+                              onClick={() => handleClear(idx)}
+                            >
+                              {t("Remove")}
+                            </Button>
+                          </Box>
+                        ) : (
+                          <>
+                            <input
+                              disabled={disabled}
+                              type="file"
+                              style={{ display: "none" }}
+                              ref={(el) => (fileInputRefs.current[idx] = el)}
+                              onChange={handleFileChange(idx)}
+                              accept={acceptedFileTypes}
+                            />
+
+                            <TextField
+                              disabled={disabled}
+                              size="small"
+                              fullWidth
+                              placeholder={t("Choose a file")}
+                              value={row.fileName}
+                              onClick={() => triggerInput(idx)}
+                              InputProps={{
+                                readOnly: true,
+                                endAdornment: (
+                                  <InputAdornment position="end">
+                                    <IconButton
+                                      onClick={async (e) => {
+                                        setUploadLoading((p) => ({
+                                          ...p,
+                                          [idx]: true,
+                                        }));
+                                        await handleUploadClick(idx)(e);
+                                        setUploadLoading((p) => ({
+                                          ...p,
+                                          [idx]: false,
+                                        }));
+                                      }}
+                                    >
+                                      {uploadLoading[idx] ? (
+                                        <CircularProgress
+                                          size={20}
+                                          sx={{
+                                            color: "#162F6A",
+                                          }}
+                                        />
+                                      ) : (
+                                        <CloudUploadIcon
+                                          sx={{
+                                            color: "#162F6A",
+                                          }}
+                                        />
+                                      )}
+                                    </IconButton>
+                                  </InputAdornment>
+                                ),
+                              }}
+                              error={Boolean(showDocsError)}
+                            />
+
+                            <Typography color="error" variant="caption">
+                              {showDocsError
+                                ? Array.isArray(docsError)
+                                  ? docsError[0]?.fileId || String(docsError[0])
+                                  : String(docsError)
+                                : messages[idx] ||
+                                  `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`}
+                            </Typography>
+                          </>
+                        )}
+                      </FormControl>
+                    )}
+
+                    {noneSelected && !isNoneRow && (
+                      <Typography variant="body2" color="textSecondary">
+                        {t(
+                          "Upload disabled because 'None of the above' is selected"
+                        )}
+                      </Typography>
+                    )}
+                  </TableCell>
+                </TableRow>
+
+                {/* ONLY render this error row if there is an actual error for this label or docs error */}
+                {(rowLevelError || showDocsError) && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      sx={{
+                        color: "red",
+                        textAlign: "center",
+                      }}
                     >
-                      {row.previewUrl ? (
-                        <Box display="flex" gap={1} alignItems="center">
-                          <Button
-                            variant="outlined"
-                            startIcon={<VisibilityIcon />}
-                            onClick={() => handleViewFile(idx)}
-                          >
-                            {t("View")}
-                          </Button>
-                          <Button
-                            disabled={disabled}
-                            variant="text"
-                            startIcon={<ClearIcon />}
-                            onClick={() => handleClear(idx)}
-                          >
-                            {t("Remove")}
-                          </Button>
-                        </Box>
-                      ) : (
-                        <>
-                          <input
-                            disabled={disabled}
-                            type="file"
-                            style={{ display: "none" }}
-                            ref={(el) => (fileInputRefs.current[idx] = el)}
-                            onChange={handleFileChange(idx)}
-                            accept={acceptedFileTypes}
-                          />
-
-                          <TextField
-                            disabled={disabled}
-                            size="small"
-                            fullWidth
-                            placeholder={t("Choose a file")}
-                            value={row.fileName}
-                            onClick={() => triggerInput(idx)}
-                            InputProps={{
-                              readOnly: true,
-                              endAdornment: (
-                                <InputAdornment position="end">
-                                  <IconButton
-                                    onClick={async (e) => {
-                                      setUploadLoading((p) => ({
-                                        ...p,
-                                        [idx]: true,
-                                      }));
-                                      await handleUploadClick(idx)(e);
-                                      setUploadLoading((p) => ({
-                                        ...p,
-                                        [idx]: false,
-                                      }));
-                                    }}
-                                  >
-                                    {uploadLoading[idx] ? (
-                                      <CircularProgress size={20} />
-                                    ) : (
-                                      <CloudUploadIcon />
-                                    )}
-                                  </IconButton>
-                                </InputAdornment>
-                              ),
-                            }}
-                            error={Boolean(docsError && docsTouched)}
-                          />
-
-                          <Typography color="error" variant="caption">
-                            {docsTouched && docsError
-                              ? Array.isArray(docsError)
-                                ? docsError[0]?.fileId || ""
-                                : docsError
-                              : messages[idx] ||
-                                `Upload your file (${acceptedFileTypes}) — maximum size 5 MB.`}
-                          </Typography>
-                        </>
-                      )}
-                    </FormControl>
-                  )}
-
-                  {noneSelected && !isNoneRow && (
-                    <Typography variant="body2" color="textSecondary">
-                      {t(
-                        "Upload disabled because 'None of the above' is selected"
-                      )}
-                    </Typography>
-                  )}
-                </TableCell>
-              </TableRow>
+                      {/* prefer docsError (Formik field error) when present, otherwise show row-level error */}
+                      {showDocsError
+                        ? Array.isArray(docsError)
+                          ? docsError[0]?.fileId || String(docsError[0])
+                          : String(docsError)
+                        : rowLevelError}
+                    </TableCell>
+                  </TableRow>
+                )}
+              </React.Fragment>
             );
           })}
         </TableBody>
