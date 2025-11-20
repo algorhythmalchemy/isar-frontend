@@ -583,7 +583,7 @@ export const createOrganisation = async (orgData) => {
     const res = await axiosInstance(BASE_URL_UM, token).post(path, orgData);
     return res?.data ?? null;
   } catch (error) {
-    console.error("Error creating organisation:", error);
+    // console.error("Error creating organisation:", error);
     throw error;
   }
 };
@@ -596,7 +596,7 @@ export const getAllOrganisations = async () => {
     const res = await axiosInstance(BASE_URL_UM, token).get(path);
     return res?.data ?? [];
   } catch (error) {
-    console.error("Error fetching organisations:", error);
+    // console.error("Error fetching organisations:", error);
     throw error;
   }
 };
@@ -611,7 +611,7 @@ export const getOrganisationById = async (orgId) => {
     const res = await axiosInstance(BASE_URL_UM, token).get(path);
     return res?.data ?? null;
   } catch (error) {
-    console.error(`Error fetching organisation ${orgId}:`, error);
+    // console.error(`Error fetching organisation ${orgId}:`, error);
     throw error;
   }
 };
@@ -849,7 +849,7 @@ export const getPerformanceAllORT = async () => {
 };
 
 // ADMIN : Performance All Team Lead
-export const getPerformanceAllTeamLead = async () => {
+export const getPerformanceAllDean = async () => {
   try {
     const token = getAuthToken();
     const path = `isar/performance/all`;

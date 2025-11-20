@@ -41,7 +41,7 @@ import {
   Done as DoneIcon,
 } from "@mui/icons-material";
 
-import { getPerformanceAllTeamLead } from "@/lib/axiosApiServices";
+import { getPerformanceAllDean } from "@/lib/axiosApiServices";
 import { useTranslation } from "react-i18next";
 
 const StyledCard = styled(Card)(({ theme }) => ({
@@ -78,12 +78,12 @@ const AssignmentCount = ({ count, type }) => {
   );
 };
 
-const ViewTeamLeadPerformance = () => {
+const ViewDeanPerformance = () => {
   const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // RENAMED: coordinators -> teamLeads
+  // teamLeads ->
   const [teamLeads, setTeamLeads] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -98,9 +98,9 @@ const ViewTeamLeadPerformance = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const data = await getPerformanceAllTeamLead();
+        const data = await getPerformanceAllDean();
         if (data) {
-          setTeamLeads(data); // renamed
+          setTeamLeads(data);
         } else {
           setError("No data received");
         }
@@ -156,7 +156,7 @@ const ViewTeamLeadPerformance = () => {
   const handleRefresh = async () => {
     try {
       setLoading(true);
-      const data = await getPerformanceAllTeamLead();
+      const data = await getPerformanceAllDean();
       if (data) {
         setTeamLeads(data);
         setError(null);
@@ -575,4 +575,4 @@ const ViewTeamLeadPerformance = () => {
   );
 };
 
-export default ViewTeamLeadPerformance;
+export default ViewDeanPerformance;

@@ -974,7 +974,7 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
   },
-  [routes?.VIEWTEAMLEAD]: {
+  [routes?.VIEWDEAN]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],

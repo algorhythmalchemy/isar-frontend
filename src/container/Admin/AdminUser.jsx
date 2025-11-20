@@ -216,7 +216,7 @@ const ManageUser = () => {
         });
       } else {
         const emailExists = users.some(
-          (user) => user.email.toLowerCase() === values.email.toLowerCase()
+          (user) => user.email === values.email.toLowerCase()
         );
         if (emailExists) {
           formik.setFieldError("email", "This email is already registered");
@@ -249,6 +249,7 @@ const ManageUser = () => {
           horizontal: "right",
         },
       });
+      // throw error;
     }
   }
 
@@ -409,6 +410,7 @@ const ManageUser = () => {
     }
     setDialogOpen(true);
   }
+
   function handleDialogClose() {
     setDialogOpen(false);
     setEditMode(false);
