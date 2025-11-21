@@ -214,6 +214,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               <Typography variant="h6">
                 {t("8.1 Student Enrollment")}
               </Typography>
+
               <HelpTooltip
                 title={
                   <ul>
@@ -232,6 +233,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               />
             </Box>
             {/* % admitted */}
+            <Typography variant="body1" gutterBottom>
+              {t(
+                "8.1.1 Percentage students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student1Auto.name}
@@ -242,7 +248,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -398,6 +404,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               </Box>
             </Box>
             {/* % admitted */}
+            <Typography variant="body1" gutterBottom>
+              {t(
+                "8.2.1 Pass percentage of students during last three years(excluding backlog students) during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student5Auto.name}
@@ -408,7 +419,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of final year students who passed the university examination year-wise during the last three years"
+                  "8.2.1.1 Number of final year students who passed the university examination year-wise during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -423,7 +434,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of final year students who appeared for the university examination year-wise during the last three years"
+                  "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -544,6 +555,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               </Box>
             </Box>
             {/* % progressing */}
+            <Typography variant="body1" gutterBottom>
+              {t(
+                "8.3.1 Percentage of Graduates Progressing to higher education/placement/employment,self-employment/entreprenuer/research and social work during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
                 name={form8Student9Auto.name}
@@ -554,7 +570,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -572,7 +588,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.3.2 Number of students graduated year-wise, during the last three years"
+                  "8.3.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -792,6 +808,20 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 </Box>
               </Grid>
             </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+          <CardContent>
+            <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+              <Typography variant="h6">
+                {t(
+                  "8.5 Learning experience [student and alumini feedback same]"
+                )}
+              </Typography>
+            </Box>
           </CardContent>
         </Card>
       </Grid>

@@ -432,6 +432,7 @@ function SustainabilityOutcomesTEIAFC({ setCountValue }) {
                     t("e-Waste Management"),
                     // t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
+                    t("Any other ,please specify"),
                     t("None of the above"),
                   ]}
                 />
@@ -524,8 +525,8 @@ function SustainabilityOutcomesTEIAFC({ setCountValue }) {
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    // t("Green Audit"),
                     t("Energy Audit"),
+                    t("Green Audit"),
                     t("Maintaining Clean and Green Campus"),
                     // t("Use of electric vehicles"),
                     t("None of the above"),
