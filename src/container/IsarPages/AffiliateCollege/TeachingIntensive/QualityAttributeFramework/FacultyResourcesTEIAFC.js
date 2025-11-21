@@ -198,8 +198,11 @@ const FacultyResourcesTEIAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">{t("2.1. Faculty Strength")}</Typography>
+            </Box>
+            <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {t("2.1.1 Faculty-Student Ratio")}
               </Typography>
             </Box>
 

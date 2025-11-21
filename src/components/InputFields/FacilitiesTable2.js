@@ -224,7 +224,7 @@ export default function FacilitiesTable2({
 
             return (
               <TableRow key={fac.id}>
-                <TableCell>{idx + 1}</TableCell>
+                <TableCell>{String.fromCharCode(106 + idx)}</TableCell>
                 <TableCell>{fac.label}</TableCell>
                 <TableCell>
                   <TextField

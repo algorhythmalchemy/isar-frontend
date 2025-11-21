@@ -240,7 +240,7 @@ export default function FacilitiesTable({
 
             return (
               <TableRow key={fac.id}>
-                <TableCell>{idx + 1}</TableCell>
+                <TableCell>{String.fromCharCode(97 + idx)}</TableCell>
                 <TableCell>{fac.label}</TableCell>
                 <TableCell>
                   {fac.type === "radio" ? (

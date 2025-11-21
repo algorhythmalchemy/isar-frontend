@@ -172,7 +172,7 @@ const LearningAndTeachingTEIAFC = ({ setCountValue }) => {
                     t("Role Play"),
                     t("Simulation"),
                     t("Group Discussion"),
-                    t("Any other, please specify"),
+                    t("Any other"),
                   ]}
                 />
               </Grid>
@@ -226,7 +226,7 @@ const LearningAndTeachingTEIAFC = ({ setCountValue }) => {
                     t("Assessment of outcomes"),
                     t("Online Demonstration"),
                     // t("Blended learning support"),
-                    t("None of the above"),
+                    t("No. LMS facility "),
                   ]}
                 />
               </Grid>
@@ -269,7 +269,7 @@ const LearningAndTeachingTEIAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Typography>
                 {t(
-                  "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+                  "5.3 Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
                 )}
               </Typography>
               {/* 5.7.3.1 */}

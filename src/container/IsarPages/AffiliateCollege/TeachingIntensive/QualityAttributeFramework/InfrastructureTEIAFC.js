@@ -371,7 +371,7 @@ const InfrastructureTEIAFC = ({ setCountValue }) => {
 
             <Typography>
               {t(
-                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total revenue expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField

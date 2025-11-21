@@ -339,7 +339,7 @@ function GovernanceAndAdministrationTEIAFC({ setCountValue }) {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.5 Efforts for Employability")}
+                    {t("7.5.1 Efforts for Employability")}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -482,6 +482,7 @@ function GovernanceAndAdministrationTEIAFC({ setCountValue }) {
                     ),
                     // t("Secured IT System"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
