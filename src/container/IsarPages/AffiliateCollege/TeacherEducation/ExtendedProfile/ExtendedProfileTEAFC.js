@@ -120,7 +120,7 @@ const ExtendedProfileTEAFC = () => {
         sd_studentsGraduated: [
           {
             purpose: values?.graduatedFileDesc,
-            fileId: values?.teacherMediaId,
+            fileId: values?.graduatedMediaId,
             optionId: `opt-${values?.graduatedMediaId}`,
             questionId: `opt-${values?.graduatedMediaId}`,
             previewUrl: values?.graduatedPreviewUrl,
@@ -174,6 +174,7 @@ const ExtendedProfileTEAFC = () => {
     setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
+        console.log(res);
         if (res) {
           formik.setValues({
             lastThreeYearStudentsCountYear1:
@@ -223,13 +224,21 @@ const ExtendedProfileTEAFC = () => {
                 ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
                 ?.previewUrl ?? "",
 
-            lastThreeYearGraduatedCountYear1: res?.studentsGraduatedYear1,
-            lastThreeYearGraduatedCountYear2: res?.studentsGraduatedYear2,
-            lastThreeYearGraduatedCountYear3: res?.studentsGraduatedYear3,
-            graduatedFileDesc: res?.sd_studentsGraduated?.[0]?.purpose || "",
-            graduatedMediaId: res?.sd_studentsGraduated?.[0]?.fileId || "",
+            lastThreeYearGraduatedCountYear1:
+              res?.lastThreeYearStudentsGraduatedYear1,
+            lastThreeYearGraduatedCountYear2:
+              res?.lastThreeYearStudentsGraduatedYear2,
+            lastThreeYearGraduatedCountYear3:
+              res?.lastThreeYearStudentsGraduatedYear3,
+            graduatedFileDesc:
+              res?.lastThreeYearStudentsGraduatedYearSupportingDocuments?.[0]
+                ?.purpose || "",
+            graduatedMediaId:
+              res?.lastThreeYearStudentsGraduatedYearSupportingDocuments?.[0]
+                ?.fileId || "",
             graduatedPreviewUrl:
-              res?.sd_studentsGraduated?.[0]?.previewUrl ?? "",
+              res?.lastThreeYearStudentsGraduatedYearSupportingDocuments?.[0]
+                ?.previewUrl ?? "",
           });
         } else {
           formik.setValues(initalValuesEPTEAFC);
