@@ -288,7 +288,7 @@ const OrganisationManagement = () => {
       .string()
       .required("Please select a role group for the organisation"),
     stateId: yup.string().required("Please select a state"),
-    zoneId: yup.string().required("Please select a zone"),
+    // zoneId: yup.string().required("Please select a zone"),
   });
 
   const handleInputChange = (field, value) => {
