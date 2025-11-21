@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useFormikContext } from "formik";
 import {
   Table,
@@ -11,6 +11,7 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
+import { useAuth } from "@/context/AuthContext";
 
 /**
  * Extended LevelTableField component for form 6.5 with 4 levels and 3 years each
@@ -23,15 +24,26 @@ export default function LevelTableFieldAffiliated({
 }) {
   const { setFieldValue, errors, touched } = useFormikContext();
 
+  const { instituteData } = useAuth();
+
+  const [yearLabels, setYearLabels] = useState(["Year-1", "Year-2", "Year-3"]);
+
+  useEffect(() => {
+    if (
+      instituteData?.instituteId !== undefined ||
+      instituteData?.instituteId !== ""
+    ) {
+      setYearLabels(instituteData?.eligibleAcademicYears);
+    }
+  }, [instituteData]);
+
   const levels = [
     { label: "Inter-Collegiate (University)/ District (0.5)", index: 0 },
     { label: "State (0.3)", index: 1 },
     { label: "Regional (0.1)", index: 2 },
     { label: "National (0.1)", index: 3 },
   ];
-
   const years = ["year1", "year2", "year3"];
-  const yearLabels = ["Year-1", "Year-2", "Year-3"];
 
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
