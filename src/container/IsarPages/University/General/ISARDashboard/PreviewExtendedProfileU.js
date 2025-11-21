@@ -35,9 +35,10 @@ const PreviewExtendedProfileU = () => {
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
-  const yearsData = instituteData?.eligibleAcademicYears
-    ? instituteData?.eligibleAcademicYears
-    : LOCAL_YEAR_DATA;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);

@@ -23,14 +23,16 @@ import NaaCLoader from "@/components/NaaCLoader";
 import { useAuth } from "@/context/AuthContext";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
+
 import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewStudentOutcomesU = ({ formData }) => {
   const { t } = useTranslation();
   const { instituteData } = useAuth();
-  const yearsData = instituteData?.eligibleAcademicYears
-    ? instituteData?.eligibleAcademicYears
-    : LOCAL_YEAR_DATA;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const [isPreviewing, setIsPreviewing] = useState(false);
 

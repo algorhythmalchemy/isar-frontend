@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -47,9 +48,12 @@ const ExtendedProfileCEU = () => {
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
-  const yearsData = instituteData?.eligibleAcademicYears
-    ? instituteData?.eligibleAcademicYears
-    : LOCAL_YEAR_DATA;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: initalValuesEPCEU,
@@ -122,6 +126,7 @@ const ExtendedProfileCEU = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.CE_UNIVERSITY)
       .then((res) => {
         notify({
@@ -146,7 +151,9 @@ const ExtendedProfileCEU = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
@@ -158,6 +165,7 @@ const ExtendedProfileCEU = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.CE_UNIVERSITY)
       .then((res) => {
         if (res) {
@@ -237,7 +245,9 @@ const ExtendedProfileCEU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleBack = () => {
@@ -272,8 +282,9 @@ const ExtendedProfileCEU = () => {
   ];
 
   return (
-    <FormikProvider value={formik}>
-      <Box p={2}>
+    <Box p={2}>
+      {loading && <NaaCLoader />}
+      <FormikProvider value={formik}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
           noteTitle={t("Essential Note")}
@@ -597,8 +608,8 @@ const ExtendedProfileCEU = () => {
             </Button>
           </Box>
         </form>
-      </Box>
-    </FormikProvider>
+      </FormikProvider>
+    </Box>
   );
 };
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -38,7 +39,7 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 
-import { API_VARIANT_TYPE } from "@/utils/constant";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const ExtendedProfileCEATC = () => {
@@ -47,9 +48,12 @@ const ExtendedProfileCEATC = () => {
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
-  const yearsData = instituteData?.eligibleAcademicYears
-    ? instituteData?.eligibleAcademicYears
-    : LOCAL_YEAR_DATA;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: initalValuesEPATC,
@@ -122,10 +126,11 @@ const ExtendedProfileCEATC = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         notify({
-          message: res?.message || "Submitted Successfully",
+          message: res?.message || `${t("Submitted Successfully")}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -133,12 +138,12 @@ const ExtendedProfileCEATC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_AUTO_COLLEGE_QAF);
+          router.push(routes?.ISAR_CE_AUTO_COLLEGE_QAF);
         }
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: err?.message || `${t("Something went wrong")}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -146,7 +151,9 @@ const ExtendedProfileCEATC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
@@ -158,6 +165,7 @@ const ExtendedProfileCEATC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -237,7 +245,9 @@ const ExtendedProfileCEATC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleBack = () => {
@@ -257,19 +267,27 @@ const ExtendedProfileCEATC = () => {
       )}{" "}
       <Typography component="span" fontStyle="italic" display="inline">
         {t(
-          "The actual online format seeks only data in specified manner which will be processed digitally."
+          "The actual online format seeks only data in a specified manner which will be processed digitally."
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
-    <FormikProvider value={formik}>
-      <Box p={2}>
+    <Box p={2}>
+      {loading && <NaaCLoader />}
+      <FormikProvider value={formik}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
-          noteTitle={t("Important Notes")}
+          noteTitle={t("Essential Note")}
           noteItems={noteItems}
         />
         <form onSubmit={formik.handleSubmit}>
@@ -317,12 +335,12 @@ const ExtendedProfileCEATC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
+                    // helperText={formik.touched[field] && formik.errors[field]}
                     helperText={
                       formik.touched[field] && formik.errors[field]
                         ? t(formik.errors[field])
                         : ""
                     }
-                    // helperText={formik.touched[field] && formik.errors[field]}
                   />
                 </Grid>
               ))}
@@ -405,14 +423,14 @@ const ExtendedProfileCEATC = () => {
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="teacher"
-                    namePurpose="teacherFileDesc"
-                    namepreviewUrl="teacherPreviewUrl"
-                    nameFile="teacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="teacher"
+                  namePurpose="teacherFileDesc"
+                  namepreviewUrl="teacherPreviewUrl"
+                  nameFile="teacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -438,7 +456,7 @@ const ExtendedProfileCEATC = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Number of full-time teachers"
+                  placeholder={t("Number of full-time teachers")}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -468,14 +486,14 @@ const ExtendedProfileCEATC = () => {
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="noRepeatTeacher"
-                    namePurpose="noRepeatTeacherFileDesc"
-                    namepreviewUrl="noRepeatTeacherPreviewUrl"
-                    nameFile="noRepeatTeacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="noRepeatTeacher"
+                  namePurpose="noRepeatTeacherFileDesc"
+                  namepreviewUrl="noRepeatTeacherPreviewUrl"
+                  nameFile="noRepeatTeacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -557,7 +575,9 @@ const ExtendedProfileCEATC = () => {
                         ]);
                       } else {
                         notify({
-                          message: "You can upload a maximum of 5 files.",
+                          message: `${t(
+                            "You can upload a maximum of 5 files."
+                          )}`,
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",
@@ -588,8 +608,8 @@ const ExtendedProfileCEATC = () => {
             </Button>
           </Box>
         </form>
-      </Box>
-    </FormikProvider>
+      </FormikProvider>
+    </Box>
   );
 };
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -35,7 +36,7 @@ import {
 
 import { useAuth } from "@/context/AuthContext";
 
-import { API_VARIANT_TYPE } from "@/utils/constant";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const ExtendedProfileTEIAFC = () => {
@@ -44,9 +45,12 @@ const ExtendedProfileTEIAFC = () => {
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
-  const yearsData = instituteData?.eligibleAcademicYears
-    ? instituteData?.eligibleAcademicYears
-    : LOCAL_YEAR_DATA;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: initalValuesEPTEIAFC,
@@ -107,10 +111,11 @@ const ExtendedProfileTEIAFC = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.TEI_COLLEGE)
       .then((res) => {
         notify({
-          message: res?.message || "Submitted Successfully",
+          message: res?.message || `${t("Submitted Successfully")}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -123,7 +128,7 @@ const ExtendedProfileTEIAFC = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: err?.message || `${t("Something went wrong")}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -131,7 +136,9 @@ const ExtendedProfileTEIAFC = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
@@ -143,6 +150,7 @@ const ExtendedProfileTEIAFC = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.TEI_COLLEGE)
       .then((res) => {
         if (res) {
@@ -193,27 +201,6 @@ const ExtendedProfileTEIAFC = () => {
               res
                 ?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments?.[0]
                 ?.previewUrl ?? "",
-
-            numberOfCoursesWithoutRepeatCount:
-              res?.numberOfCoursesWithoutRepeatCount,
-            noRepeatCourseFiles:
-              res?.numberOfCoursesWithoutRepeatCountSupportingDocuments?.map(
-                (file) => ({
-                  description: file?.purpose || "",
-                  mediaId: file?.fileId || "",
-                  previewUrl: file?.previewUrl ?? "",
-                  file: null,
-                  fileName: file?.fileName || "",
-                })
-              ) || [
-                {
-                  description: "",
-                  mediaId: "",
-                  file: null,
-                  fileName: "",
-                  previewUrl: "",
-                },
-              ],
           });
         } else {
           formik.setValues(initalValuesEPTEIAFC);
@@ -222,7 +209,9 @@ const ExtendedProfileTEIAFC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleBack = () => {
@@ -246,12 +235,20 @@ const ExtendedProfileTEIAFC = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
-    <FormikProvider value={formik}>
-      <Box p={2}>
+    <Box p={2}>
+      {loading && <NaaCLoader />}
+      <FormikProvider value={formik}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
           noteTitle={t("Essential Note")}
@@ -302,7 +299,12 @@ const ExtendedProfileTEIAFC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
@@ -369,25 +371,30 @@ const ExtendedProfileTEIAFC = () => {
                     error={
                       formik.touched[field] && Boolean(formik.errors[field])
                     }
-                    helperText={formik.touched[field] && formik.errors[field]}
+                    // helperText={formik.touched[field] && formik.errors[field]}
+                    helperText={
+                      formik.touched[field] && formik.errors[field]
+                        ? t(formik.errors[field])
+                        : ""
+                    }
                   />
                 </Grid>
               ))}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <Typography variant="body1">
+                  <Typography variant="body1" gutterBottom>
                     {t("Supporting Document")}
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="teacher"
-                    namePurpose="teacherFileDesc"
-                    namepreviewUrl="teacherPreviewUrl"
-                    nameFile="teacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="teacher"
+                  namePurpose="teacherFileDesc"
+                  namepreviewUrl="teacherPreviewUrl"
+                  nameFile="teacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -413,7 +420,7 @@ const ExtendedProfileTEIAFC = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Number of full-time teachers"
+                  placeholder={t("Number of full-time teachers")}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -424,9 +431,15 @@ const ExtendedProfileTEIAFC = () => {
                       formik.errors.lastThreeYearTeachersWithoutRepeatCount
                     )
                   }
+                  // helperText={
+                  //   formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
+                  //   formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                  // }
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
+                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      : ""
                   }
                 />
               </Grid>
@@ -437,14 +450,14 @@ const ExtendedProfileTEIAFC = () => {
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="noRepeatTeacher"
-                    namePurpose="noRepeatTeacherFileDesc"
-                    namepreviewUrl="noRepeatTeacherPreviewUrl"
-                    nameFile="noRepeatTeacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="noRepeatTeacher"
+                  namePurpose="noRepeatTeacherFileDesc"
+                  namepreviewUrl="noRepeatTeacherPreviewUrl"
+                  nameFile="noRepeatTeacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -463,8 +476,8 @@ const ExtendedProfileTEIAFC = () => {
             </Button>
           </Box>
         </form>
-      </Box>
-    </FormikProvider>
+      </FormikProvider>
+    </Box>
   );
 };
 

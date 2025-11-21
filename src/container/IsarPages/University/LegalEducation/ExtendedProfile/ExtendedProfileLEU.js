@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -47,9 +48,12 @@ const ExtendedProfileLEU = () => {
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
-  const yearsData = instituteData?.eligibleAcademicYears
-    ? instituteData?.eligibleAcademicYears
-    : LOCAL_YEAR_DATA;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: initalValuesEPLEU,
@@ -122,6 +126,7 @@ const ExtendedProfileLEU = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
       .then((res) => {
         notify({
@@ -146,7 +151,9 @@ const ExtendedProfileLEU = () => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   useEffect(() => {
@@ -158,6 +165,7 @@ const ExtendedProfileLEU = () => {
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
       .then((res) => {
         if (res) {
@@ -237,7 +245,9 @@ const ExtendedProfileLEU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleBack = () => {
@@ -272,8 +282,9 @@ const ExtendedProfileLEU = () => {
   ];
 
   return (
-    <FormikProvider value={formik}>
-      <Box p={2}>
+    <Box p={2}>
+      {loading && <NaaCLoader />}
+      <FormikProvider value={formik}>
         <GlobalNotesCard
           noteHeading={t("Extended Profile")}
           noteTitle={t("Essential Note")}
@@ -412,14 +423,14 @@ const ExtendedProfileLEU = () => {
                   </Typography>
                   <HelpTooltip title={t(section2SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="teacher"
-                    namePurpose="teacherFileDesc"
-                    namepreviewUrl="teacherPreviewUrl"
-                    nameFile="teacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="teacher"
+                  namePurpose="teacherFileDesc"
+                  namepreviewUrl="teacherPreviewUrl"
+                  nameFile="teacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -445,7 +456,7 @@ const ExtendedProfileLEU = () => {
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Number of full-time teachers"
+                  placeholder={t("Number of full-time teachers")}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -475,14 +486,14 @@ const ExtendedProfileLEU = () => {
                   </Typography>
                   <HelpTooltip title={t(section3SD)} />
                 </Box>
-                <Grid size={{ xs: 12, md: 4 }}>
-                  <SupportingDocument
-                    QuestionId="noRepeatTeacher"
-                    namePurpose="noRepeatTeacherFileDesc"
-                    namepreviewUrl="noRepeatTeacherPreviewUrl"
-                    nameFile="noRepeatTeacherMediaId"
-                  />
-                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <SupportingDocument
+                  QuestionId="noRepeatTeacher"
+                  namePurpose="noRepeatTeacherFileDesc"
+                  namepreviewUrl="noRepeatTeacherPreviewUrl"
+                  nameFile="noRepeatTeacherMediaId"
+                />
               </Grid>
             </Grid>
           </Paper>
@@ -597,8 +608,8 @@ const ExtendedProfileLEU = () => {
             </Button>
           </Box>
         </form>
-      </Box>
-    </FormikProvider>
+      </FormikProvider>
+    </Box>
   );
 };
 
