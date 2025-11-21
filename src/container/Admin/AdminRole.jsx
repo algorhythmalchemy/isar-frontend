@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Box,
   TextField,
@@ -12,7 +12,6 @@ import {
   TableHead,
   TableRow,
   Paper,
-  IconButton,
   Dialog,
   DialogActions,
   DialogContent,
@@ -82,6 +81,9 @@ const RoleGroupsTab = () => {
   const { userInfo } = useAuth();
   const username = userInfo?.userId?.toLowerCase();
 
+  // Avoid double API call in React Strict Mode
+  const fetchOnceRef = useRef(false);
+
   // Table state
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("roleGroupName");
@@ -90,6 +92,8 @@ const RoleGroupsTab = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
+    if (fetchOnceRef.current) return;
+    fetchOnceRef.current = true;
     fetchRoleGroups();
   }, []);
 
@@ -103,7 +107,6 @@ const RoleGroupsTab = () => {
         setRoleGroups([]);
       }
     } catch (err) {
-      // console.error("Failed to fetch role groups", err);
       notify({
         message: err?.message || "Failed to fetch role groups",
         variant: "error",
@@ -177,7 +180,6 @@ const RoleGroupsTab = () => {
             horizontal: "right",
           },
         });
-        // console.error("Error:", err);
       }
     } finally {
       setSubmitting(false);
@@ -233,7 +235,6 @@ const RoleGroupsTab = () => {
             horizontal: "right",
           },
         });
-        // console.error("Error:", err);
       }
     } finally {
       setSubmitting(false);
@@ -271,8 +272,6 @@ const RoleGroupsTab = () => {
           horizontal: "right",
         },
       });
-
-      // console.error("Error:", err);
     } finally {
       setDeleteDialogOpen(false);
       setRoleGroupToDelete(null);
@@ -327,7 +326,6 @@ const RoleGroupsTab = () => {
     group.roleGroupName.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Apply sorting and pagination to filtered data
   const sortedGroups = stableSort(
     filteredGroups,
     getComparator(order, orderBy)
@@ -350,7 +348,6 @@ const RoleGroupsTab = () => {
 
   return (
     <>
-      {/* Action Bar with Search and Add Button */}
       <Box
         sx={{
           display: "flex",
@@ -387,22 +384,8 @@ const RoleGroupsTab = () => {
             {filteredGroups.length === 1 ? t("Total group") : t("Total groups")}
           </Typography>
         </Box>
-        {/* <Button
-          variant="contained"
-          color="primary"
-          startIcon={<AddIcon />}
-          onClick={() => {
-            setRoleGroupName("");
-            setError("");
-            setAddDialogOpen(true);
-          }}
-          sx={{ minWidth: 150 }}
-        >
-          {t("Add Role Group")}
-        </Button> */}
       </Box>
 
-      {/* Role Groups List */}
       <Paper elevation={2} sx={{ borderRadius: 2, overflow: "hidden" }}>
         <TableContainer>
           <Table>
@@ -419,11 +402,6 @@ const RoleGroupsTab = () => {
                     </Typography>
                   </TableSortLabel>
                 </TableCell>
-                {/* <TableCell align="center">
-                  <Typography variant="subtitle2" fontWeight="bold">
-                    {t("Actions")}
-                  </Typography>
-                </TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -432,9 +410,6 @@ const RoleGroupsTab = () => {
                   <TableRow key={index}>
                     <TableCell>
                       <Skeleton variant="text" width={60} />
-                    </TableCell>
-                    <TableCell align="center">
-                      <Skeleton variant="circular" width={40} height={40} />
                     </TableCell>
                   </TableRow>
                 ))
@@ -450,16 +425,6 @@ const RoleGroupsTab = () => {
                         {group.roleGroupName}
                       </Typography>
                     </TableCell>
-                    {/* <TableCell align="center">
-                      <IconButton
-                        color="primary"
-                        onClick={() => handleEditClick(group)}
-                        size="small"
-                        sx={{ mr: 1 }}
-                      >
-                        <EditIcon />
-                      </IconButton>
-                    </TableCell> */}
                   </TableRow>
                 ))
               ) : (
@@ -468,11 +433,12 @@ const RoleGroupsTab = () => {
                     <Alert severity="info" sx={{ display: "inline-flex" }}>
                       {searchTerm
                         ? "No role groups match your search criteria"
-                        : "No role groups found. Create your first role group using the button above."}
+                        : "No role groups found."}
                     </Alert>
                   </TableCell>
                 </TableRow>
               )}
+
               {!loading && emptyRows > 0 && (
                 <TableRow style={{ height: 53 * emptyRows }}>
                   <TableCell colSpan={2} />
@@ -482,7 +448,6 @@ const RoleGroupsTab = () => {
           </Table>
         </TableContainer>
 
-        {/* Pagination */}
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
@@ -498,15 +463,14 @@ const RoleGroupsTab = () => {
         />
       </Paper>
 
-      {/* Add Role Group Dialog */}
+      {/* Add Group Dialog */}
       <Dialog
         open={addDialogOpen}
         onClose={() => setAddDialogOpen(false)}
-        aria-labelledby="add-group-dialog-title"
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle id="add-group-dialog-title">
+        <DialogTitle>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <AddIcon color="primary" />
             <Typography variant="h6">{t("Add New Role Group")}</Typography>
@@ -554,15 +518,14 @@ const RoleGroupsTab = () => {
         </DialogActions>
       </Dialog>
 
-      {/* Edit Role Group Dialog */}
+      {/* Edit Dialog */}
       <Dialog
         open={editDialogOpen}
         onClose={() => setEditDialogOpen(false)}
-        aria-labelledby="edit-group-dialog-title"
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle id="edit-group-dialog-title">
+        <DialogTitle>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <EditIcon color="primary" />
             <Typography variant="h6">{t("Edit Role Group")}</Typography>
@@ -609,18 +572,14 @@ const RoleGroupsTab = () => {
         </DialogActions>
       </Dialog>
 
-      {/* Delete Confirmation Dialog */}
+      {/* Delete Dialog */}
       <Dialog
         open={deleteDialogOpen}
         onClose={() => setDeleteDialogOpen(false)}
-        aria-labelledby="delete-dialog-title"
-        aria-describedby="delete-dialog-description"
       >
-        <DialogTitle id="delete-dialog-title">
-          Confirm Role Group Deletion
-        </DialogTitle>
+        <DialogTitle>Confirm Role Group Deletion</DialogTitle>
         <DialogContent>
-          <DialogContentText id="delete-dialog-description">
+          <DialogContentText>
             Are you sure you want to delete the role group "
             {roleGroupToDelete?.roleGroupName}"? This action cannot be undone.
           </DialogContentText>
@@ -651,6 +610,9 @@ const RolesTab = () => {
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
+  // Prevent double API calls
+  const fetchOnceRef = useRef(false);
+
   // Table state
   const [order, setOrder] = useState("asc");
   const [orderBy, setOrderBy] = useState("roleName");
@@ -658,6 +620,9 @@ const RolesTab = () => {
   const [rowsPerPage, setRowsPerPage] = useState(5);
 
   useEffect(() => {
+    if (fetchOnceRef.current) return;
+    fetchOnceRef.current = true;
+
     fetchRoles();
     fetchRoleGroups();
   }, []);
@@ -672,7 +637,6 @@ const RolesTab = () => {
         setRoles([]);
       }
     } catch (err) {
-      // console.error("Failed to fetch roles", err);
       notify({
         message: err?.message || "Failed to fetch roles",
         variant: "error",
@@ -695,7 +659,6 @@ const RolesTab = () => {
         setRoleGroups([]);
       }
     } catch (err) {
-      // console.error("Failed to fetch role groups", err);
       notify({
         message: err?.message || "Failed to fetch role groups",
         variant: "error",
@@ -707,7 +670,6 @@ const RolesTab = () => {
     }
   };
 
-  // Sorting functions
   const handleRequestSort = (property) => {
     const isAsc = orderBy === property && order === "asc";
     setOrder(isAsc ? "desc" : "asc");
@@ -715,51 +677,42 @@ const RolesTab = () => {
   };
 
   const descendingComparator = (a, b, orderBy) => {
-    if (b[orderBy] < a[orderBy]) {
-      return -1;
-    }
-    if (b[orderBy] > a[orderBy]) {
-      return 1;
-    }
+    if (b[orderBy] < a[orderBy]) return -1;
+    if (b[orderBy] > a[orderBy]) return 1;
     return 0;
   };
 
-  const getComparator = (order, orderBy) => {
-    return order === "desc"
+  const getComparator = (order, orderBy) =>
+    order === "desc"
       ? (a, b) => descendingComparator(a, b, orderBy)
       : (a, b) => -descendingComparator(a, b, orderBy);
-  };
 
   const stableSort = (array, comparator) => {
-    const stabilizedThis = array.map((el, index) => [el, index]);
-    stabilizedThis.sort((a, b) => {
-      const order = comparator(a[0], b[0]);
-      if (order !== 0) return order;
+    const stabilized = array.map((el, index) => [el, index]);
+    stabilized.sort((a, b) => {
+      const sortOrder = comparator(a[0], b[0]);
+      if (sortOrder !== 0) return sortOrder;
       return a[1] - b[1];
     });
-    return stabilizedThis.map((el) => el[0]);
+    return stabilized.map((el) => el[0]);
   };
 
-  // Pagination functions
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
+  const handleChangePage = (event, newPage) => setPage(newPage);
 
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
 
-  // Search function
   const filteredRoles = roles.filter(
-    (role) =>
-      role.roleName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (role.roleGroupName &&
-        role.roleGroupName.toLowerCase().includes(searchTerm.toLowerCase()))
+    (r) =>
+      r.roleName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (r.roleGroupName &&
+        r.roleGroupName.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
-  // Apply sorting and pagination to filtered data
   const sortedRoles = stableSort(filteredRoles, getComparator(order, orderBy));
+
   const paginatedRoles = sortedRoles.slice(
     page * rowsPerPage,
     page * rowsPerPage + rowsPerPage
@@ -775,7 +728,6 @@ const RolesTab = () => {
 
   return (
     <>
-      {/* Action Bar with Search */}
       <Box
         sx={{
           display: "flex",
@@ -814,7 +766,6 @@ const RolesTab = () => {
         </Box>
       </Box>
 
-      {/* Roles List */}
       <Paper elevation={2} sx={{ borderRadius: 2, overflow: "hidden" }}>
         <TableContainer>
           <Table>
@@ -831,6 +782,7 @@ const RolesTab = () => {
                     </Typography>
                   </TableSortLabel>
                 </TableCell>
+
                 <TableCell>
                   <TableSortLabel
                     active={orderBy === "roleGroupName"}
@@ -844,6 +796,7 @@ const RolesTab = () => {
                 </TableCell>
               </TableRow>
             </TableHead>
+
             <TableBody>
               {loading ? (
                 Array.from({ length: rowsPerPage }).map((_, index) => (
@@ -887,6 +840,7 @@ const RolesTab = () => {
                   </TableCell>
                 </TableRow>
               )}
+
               {!loading && emptyRows > 0 && (
                 <TableRow style={{ height: 53 * emptyRows }}>
                   <TableCell colSpan={2} />
@@ -896,7 +850,6 @@ const RolesTab = () => {
           </Table>
         </TableContainer>
 
-        {/* Pagination */}
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
