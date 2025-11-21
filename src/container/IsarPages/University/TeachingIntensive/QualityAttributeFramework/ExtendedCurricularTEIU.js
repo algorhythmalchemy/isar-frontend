@@ -277,6 +277,7 @@ const ExtendedCurricularTEIU = ({ setCountValue }) => {
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

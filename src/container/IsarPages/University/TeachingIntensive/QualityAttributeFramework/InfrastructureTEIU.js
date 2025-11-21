@@ -549,7 +549,7 @@ const InfrastructureTEIU = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "3.3.1Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               )}
             </Typography>
             <MultiSelectCheckboxField
