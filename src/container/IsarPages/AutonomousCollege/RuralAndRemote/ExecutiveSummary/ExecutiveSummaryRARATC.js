@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -9,12 +9,13 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
 
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -32,9 +33,11 @@ const ExecutiveSummaryRARATC = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
-  const maxWords = 250;
+  const maxWords = 600;
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -98,6 +101,7 @@ const ExecutiveSummaryRARATC = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         notify({
@@ -121,6 +125,8 @@ const ExecutiveSummaryRARATC = () => {
             vertical: "top",
             horizontal: "right",
           },
+        }).finally(() => {
+          setLoading(false);
         });
       })
       .finally(() => {});
@@ -135,6 +141,7 @@ const ExecutiveSummaryRARATC = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
+    setLoading(true);
     getExecutiveSummary(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -157,7 +164,9 @@ const ExecutiveSummaryRARATC = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleBack = () => {
@@ -181,11 +190,19 @@ const ExecutiveSummaryRARATC = () => {
         )}
       </Typography>
     </>,
-    t("Metric wise score is also given."),
+    <>
+      {t("Metric wise score is also given.")}{" "}
+      <Typography component="div">
+        {t(
+          "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
+        )}
+      </Typography>
+    </>,
   ];
 
   return (
     <Box p={2}>
+      {loading && <NaaCLoader />}
       <GlobalNotesCard
         noteHeading={t("Executive Summary")}
         noteTitle={t("Essential Note")}

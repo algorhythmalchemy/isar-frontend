@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -9,12 +9,13 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
+import { useRouter } from "next/router";
 
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -35,6 +36,8 @@ const ExecutiveSummaryLEU = () => {
   const maxWords = 600;
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -98,6 +101,7 @@ const ExecutiveSummaryLEU = () => {
   });
 
   const handleSubmit = (payload) => {
+    setLoading(true);
     submitExecutiveSummary(payload, InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
       .then((res) => {
         notify({
@@ -121,6 +125,8 @@ const ExecutiveSummaryLEU = () => {
             vertical: "top",
             horizontal: "right",
           },
+        }).finally(() => {
+          setLoading(false);
         });
       })
       .finally(() => {});
@@ -135,6 +141,7 @@ const ExecutiveSummaryLEU = () => {
   }, [InstId]);
 
   const fetchExecutiveSummary = () => {
+    setLoading(true);
     getExecutiveSummary(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
       .then((res) => {
         if (res) {
@@ -157,7 +164,9 @@ const ExecutiveSummaryLEU = () => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   const handleBack = () => {
@@ -193,6 +202,7 @@ const ExecutiveSummaryLEU = () => {
 
   return (
     <Box p={2}>
+      {loading && <NaaCLoader />}
       <GlobalNotesCard
         noteHeading={t("Executive Summary")}
         noteTitle={t("Essential Note")}
