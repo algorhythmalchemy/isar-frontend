@@ -961,7 +961,7 @@ const QAFHSAFC = () => {
             (item) => item?.optionId
           ),
           otherEmployabilityDetails: stepValues?.form7Field6OtherDetails,
-          supportingDocuments: stepValues?.form7Field5.map(
+          supportingDocuments: stepValues?.form7Field6.map(
             (item) => item?.documents
           ),
         },

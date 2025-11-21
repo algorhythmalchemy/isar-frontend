@@ -326,9 +326,6 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                       name={form7Field41.name}
                       value={form7Field41.value}
                     />
-                    {errorForm7Field41.touched && errorForm7Field41.error && (
-                      <FormHelperText>{errorForm7Field41.error}</FormHelperText>
-                    )}
                   </FormControl>
                 </Grid>
 
