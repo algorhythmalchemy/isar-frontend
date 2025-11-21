@@ -154,7 +154,7 @@ const SustainabilityOutcomesTEIU = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities / Promotion of SDGs ")}
+                  {t("10.1 Community Sustainability ")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -183,7 +183,7 @@ const SustainabilityOutcomesTEIU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                    "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

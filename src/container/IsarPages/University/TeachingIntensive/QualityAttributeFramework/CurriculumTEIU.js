@@ -305,7 +305,7 @@ const CurriculumTEIU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                    "1.1.1 Curriculum framework is in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
                   )}
                 </Typography>
                 <FormControl
@@ -359,7 +359,7 @@ const CurriculumTEIU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "1.1.2 Does the Curriculum framework have provision for Assessment mapping with learning outcomes?"
+                    "1.1.2 The Curriculum framework have provision for Assessment mapping with learning outcomes?"
                   )}
                 </Typography>
                 <FormControl
@@ -773,6 +773,7 @@ const CurriculumTEIU = ({ setCountValue }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("Any other, please specify"),
                       t("None of the above"),
                     ]}
                   />
