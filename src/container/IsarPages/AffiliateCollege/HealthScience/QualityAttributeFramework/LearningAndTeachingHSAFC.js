@@ -250,12 +250,6 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     name={form5AdvancedStrategiesCount.name}
                     value={form5AdvancedStrategiesCount.value}
                   />
-                  {errorForm5AdvancedStrategiesCount.touched &&
-                    errorForm5AdvancedStrategiesCount.error && (
-                      <FormHelperText>
-                        {errorForm5AdvancedStrategiesCount.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
             </Grid>
