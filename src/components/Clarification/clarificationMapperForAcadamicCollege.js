@@ -127,18 +127,26 @@ export const buildClarificationData = (apiData, formProgrammes = []) => {
     );
   }
 
-  // 3.2 SRA Compliance (Array)
-  if (apiData.sraCompliance?.recognizedPrograms) {
-    apiData.sraCompliance.recognizedPrograms.forEach((program, index) => {
-      addClarification(
-        program.selectedSra,
-        `sraRecognitions[${index}].sraRecognition`
-      );
-      addClarification(
-        program.recognitionDocument,
-        `sraRecognitions[${index}].isSRAFile`
-      );
-    });
+  // 3.2 SRA Compliance
+  if (apiData.sraCompliance) {
+    // --- Add isOffersRecognizedPrograms clarification ---
+    addClarification(
+      apiData.sraCompliance.isOffersRecognizedPrograms,
+      "isOffersRecognizedPrograms"
+    );
+
+    if (apiData.sraCompliance.recognizedPrograms) {
+      apiData.sraCompliance.recognizedPrograms.forEach((program, index) => {
+        addClarification(
+          program.selectedSra,
+          `sraRecognitions[${index}].sraRecognition`
+        );
+        addClarification(
+          program.recognitionDocument,
+          `sraRecognitions[${index}].isSRAFile`
+        );
+      });
+    }
   }
 
   // 3.3 Affiliating Universities (Array)
@@ -158,6 +166,10 @@ export const buildClarificationData = (apiData, formProgrammes = []) => {
     // Section 2f
     if (apiData.ugcRecognitionDetails.section2f) {
       addClarification(
+        apiData.ugcRecognitionDetails.section2f.recognitionStatus,
+        "section2f"
+      );
+      addClarification(
         apiData.ugcRecognitionDetails.section2f.recognitionDocument,
         "section2fFile"
       );
@@ -166,8 +178,13 @@ export const buildClarificationData = (apiData, formProgrammes = []) => {
         "section2fDate"
       );
     }
+
     // Section 12B
     if (apiData.ugcRecognitionDetails.section12b) {
+      addClarification(
+        apiData.ugcRecognitionDetails.section12b.recognitionStatus,
+        "section12B" 
+      );
       addClarification(
         apiData.ugcRecognitionDetails.section12b.recognitionDocument,
         "section12BFile"

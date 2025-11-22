@@ -98,18 +98,12 @@ export default function AcademicInformationCollege({
     specTypeOfCollege: "collegeAffiliationDetails.collegeDiscipline",
 
     // 3.5 UGC Recognition
-    section2f:
-      "academicInformation.ugcRecognitionDetails.section2f.recognitionStatus",
-    section2fFile:
-      "academicInformation.ugcRecognitionDetails.section2f.recognitionDocument",
-    section2fDate:
-      "academicInformation.ugcRecognitionDetails.section2f.dateOfRecognition",
-    section12B:
-      "academicInformation.ugcRecognitionDetails.section12b.recognitionStatus",
-    section12BFile:
-      "academicInformation.ugcRecognitionDetails.section12b.recognitionDocument",
-    section12BDate:
-      "academicInformation.ugcRecognitionDetails.section12b.dateOfRecognition",
+    section2f: "ugcRecognitionDetails.section2f.recognitionStatus",
+    section2fFile: "ugcRecognitionDetails.section2f.recognitionDocument",
+    section2fDate: "ugcRecognitionDetails.section2f.dateOfRecognition",
+    section12B: "ugcRecognitionDetails.section12b.recognitionStatus",
+    section12BFile: "ugcRecognitionDetails.section12b.recognitionDocument",
+    section12BDate: "ugcRecognitionDetails.section12b.dateOfRecognition",
 
     // --- PROGRAMME DETAILS ---
 
@@ -503,7 +497,7 @@ clarificationQuery={`academicInformation.`}
               <FormControl component="fieldset">
                 <ClarifiableField
                   dataQuery="academicInformation.sraCompliance.isOffersRecognizedPrograms"
-                  clarificationQuery="academicInformation.sraCompliance"
+                  clarificationQuery="academicInformation.sraCompliance.isOffersRecognizedPrograms"
                   fieldName="isOffersRecognizedPrograms"
                   fieldLabel="Does the university offer any programmes recognized by any other Statutory Regulatory Authority (SRA)?"
                   values={values}
