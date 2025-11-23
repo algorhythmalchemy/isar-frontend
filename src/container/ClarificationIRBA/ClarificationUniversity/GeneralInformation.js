@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
@@ -61,23 +61,9 @@ export default function GeneralInformation({
   });
   const [payload, setPayload] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [clarificationLocks, setClarificationLocks] = useState({});
-  const [activeClarificationField, setActiveClarificationField] =
-    useState(null);
 
   const openClarificationDialog = (fieldName, label) => {
     const existing = formik.values.clarificationData?.[fieldName];
-
-    setActiveClarificationField(fieldName);
-
-    // Lock all other fields except the one being clarified
-    setClarificationLocks((prev) => {
-      const newLocks = { ...prev };
-      Object.keys(clarificationFieldPathMap).forEach((key) => {
-        newLocks[key] = key !== fieldName; // disable everything except current field
-      });
-      return newLocks;
-    });
 
     setClarificationDialog({
       open: true,
@@ -145,51 +131,11 @@ export default function GeneralInformation({
 
   const closeClarificationDialog = () => {
     setClarificationDialog((prev) => ({ ...prev, open: false }));
-    setActiveClarificationField(null);
   };
 
   const getClarificationPayload = useClarificationMapperForUniGeneralInfo(
     clarificationFieldPathMap
   );
-  // const isFieldDisabled = (fieldName) => {
-  //   return clarificationLocks[fieldName] || !!clarificationId;
-  // };
-  const isFieldDisabled = (fieldName, parentFieldName = null) => {
-    // 1. Disable if server-side clarificationId exists (locks all fields)
-    if (clarificationId) return true;
-
-    // 2. Disable if this field already has a clarification
-    const existing = formik.values.clarificationData?.[fieldName];
-    if (existing?.isClarificationRequired) return true;
-
-    // 3. Handle parent-child dependency
-    if (parentFieldName) {
-      const parentValue = formik.values?.[parentFieldName];
-      const parentClarified =
-        formik.values.clarificationData?.[parentFieldName]
-          ?.isClarificationRequired;
-
-      // Disable child if parent is not selected or parent is already clarified
-      if (!parentValue || parentValue === "" || parentClarified) return true;
-    }
-    // 3B. Special Case: Minority Status mutual lock
-    if (fieldName === "minorityStatusYes") {
-      const parentClarified =
-        formik.values.clarificationData?.minorityStatus
-          ?.isClarificationRequired;
-      if (parentClarified) return true;
-    }
-
-    if (fieldName === "minorityStatus") {
-      const childClarified =
-        formik.values.clarificationData?.minorityStatusYes
-          ?.isClarificationRequired;
-      if (childClarified) return true;
-    }
-
-    // 4. Default: enabled
-    return false;
-  };
 
   const saveClarificationMessage = async () => {
     const field = clarificationDialog.fieldName;
@@ -382,6 +328,29 @@ export default function GeneralInformation({
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);
+
+  // =============== START CLARIFICATION LOCK LOGIC ===============
+  const clarificationLocks = useMemo(() => {
+    const cData = formik.values.clarificationData || {};
+
+    // Helper to check if clarification is active
+    const isLocked = (key) => cData[key]?.isClarificationRequired === true;
+
+    // --- 2.12 Minority Status Logic ---
+    // Parent: minorityStatus (Radio: Yes/No)
+    // Child: minorityStatusYes (File Upload)
+
+    const isMinorityParentActive = isLocked("minorityStatus");
+    const isMinorityChildActive = isLocked("minorityStatusYes");
+
+    return {
+      minorityStatus: {
+        lockParent: isMinorityChildActive, // Disable Parent button if Child has clarification
+        lockChild: isMinorityParentActive, // Disable Child button if Parent has clarification
+      },
+    };
+  }, [formik.values.clarificationData]);
+  // =============== END CLARIFICATION LOCK LOGIC ===============
 
   const fieldRefs = useRef({});
 
@@ -1351,15 +1320,18 @@ export default function GeneralInformation({
                 <ClarifiableField
                   dataQuery={`generalInformation.minorityStatus.minorityInstitution`}
                   clarificationQuery={`generalInformation.minorityStatus.minorityInstitution`}
-                  fieldName="minorityStatus" // ← FIXED
+                  fieldName="minorityStatus"
                   fieldLabel=" Minority Status of the University"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if Child (file) has clarification
+                  isClarificationDisabled={
+                    clarificationLocks.minorityStatus.lockParent
+                  }
                 >
                   <RadioGroup
-                    // disabled={clarificationId}
-
-                    disabled={isFieldDisabled("minorityStatus")}
+                    //  disabled={isFieldDisabled("minorityStatus")}
+                    disabled={clarificationId}
                     row
                     name="minorityStatus"
                     value={values?.minorityStatus}
@@ -1397,6 +1369,10 @@ export default function GeneralInformation({
                   fieldLabel="Upload file"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if Parent (Radio) has clarification
+                  isClarificationDisabled={
+                    clarificationLocks.minorityStatus.lockChild
+                  }
                 >
                   <MuiFileUploadComponent
                     name={"minorityStatusYes"}
@@ -1410,10 +1386,7 @@ export default function GeneralInformation({
                     placeholder="Upload file"
                     mediaId={values.minorityStatusYesFileId || ""}
                     formik={formik}
-                    disabled={isFieldDisabled(
-                      "minorityStatusYes",
-                      "minorityStatus"
-                    )}
+                    disabled={clarificationId}
                   />
                 </ClarifiableField>
               </Box>

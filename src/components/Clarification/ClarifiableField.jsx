@@ -20,6 +20,8 @@ const ClarifiableField = ({
   dataQuery,
   clarificationQuery,
   disabled,
+  // New prop to handle the lock logic passed from the parent component
+  isClarificationDisabled = false,
 }) => {
   const clarification = values?.clarificationData?.[fieldName];
 
@@ -34,37 +36,47 @@ const ClarifiableField = ({
     number: clarificationVersion,
   } = useSelector((state) => state.irbaClarification.clarificationData);
 
+  // Combine standard disabled state with the specific lock
+  const isActionDisabled = disabled || isClarificationDisabled;
+
+  // Determine Tooltip text
+  const getTooltipTitle = () => {
+    if (isClarificationDisabled) {
+      return "Clarification disabled: Clarification already exists at the related Parent/Child level.";
+    }
+    if (disabled) {
+      return "Clarification currently not editable";
+    }
+    if (hasClarification) {
+      return `Clarification: ${clarification.clarificationMessage}`;
+    }
+    return "Add clarification";
+  };
+
   return (
     <Box>
       {viewOnly === false ? (
         <Box display="flex" alignItems="center" gap={1}>
           {children}
 
-          <Tooltip
-            title={
-              disabled
-                ? "Clarification currently not editable"
-                : hasClarification
-                ? `Clarification: ${clarification.clarificationMessage}`
-                : "Add clarification"
-            }
-            arrow
-            placement="top"
-          >
+          <Tooltip title={getTooltipTitle()} arrow placement="top">
             {hasClarification ? (
               <Box display="flex" alignItems="center">
                 <CheckCircleIcon color="success" fontSize="medium" />
               </Box>
             ) : (
-              <IconButton
-                color="primary"
-                size="medium"
-                onClick={() => openClarificationDialog(fieldName, fieldLabel)}
-                sx={{ p: 0.5 }}
-                disabled={disabled}
-              >
-                <AddCommentIcon fontSize="medium" />
-              </IconButton>
+              <Box>
+                {/* Box wrapper needed for Tooltip to work on disabled buttons */}
+                <IconButton
+                  color="primary"
+                  size="medium"
+                  onClick={() => openClarificationDialog(fieldName, fieldLabel)}
+                  sx={{ p: 0.5 }}
+                  disabled={isActionDisabled}
+                >
+                  <AddCommentIcon fontSize="medium" />
+                </IconButton>
+              </Box>
             )}
           </Tooltip>
         </Box>
@@ -101,7 +113,7 @@ const ClarifiableField = ({
               size="medium"
               onClick={() => openClarificationDialog(fieldName, fieldLabel)}
               sx={{ p: 0.5 }}
-              disabled={disabled}
+              disabled={isActionDisabled}
             >
               <EditNoteIcon fontSize="inherit" />
             </IconButton>

@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import HelpTooltip from "../HelpToolTip";
@@ -56,11 +56,6 @@ export default function BasicEligibility({
   /** Track which clarification is active */
   const [activeClarificationField, setActiveClarificationField] =
     useState(null);
-  const [clarificationLocks, setClarificationLocks] = useState({
-    startYear1: false,
-    startYear2: false,
-    recordsAvailable: false,
-  });
 
   const [clarificationDialog, setClarificationDialog] = useState({
     open: false,
@@ -72,14 +67,6 @@ export default function BasicEligibility({
   const openClarificationDialog = (fieldName, label) => {
     setActiveClarificationField(fieldName);
 
-    setClarificationLocks((prev) => {
-      let newState = { ...prev };
-      Object.keys(newState).forEach((key) => {
-        newState[key] = key !== fieldName; // disable ALL except the active one
-      });
-      return newState;
-    });
-
     const existing = formik.values.clarificationData?.[fieldName];
 
     setClarificationDialog({
@@ -89,8 +76,6 @@ export default function BasicEligibility({
       message: existing?.clarificationMessage || "",
     });
   };
-  /** Disable logic: when a clarification is active, only that field stays active */
-  const isFieldDisabled = (fieldName) => clarificationLocks[fieldName];
 
   /** Mapping for payload creation */
   const clarificationFieldPathMap = {
@@ -100,10 +85,10 @@ export default function BasicEligibility({
     startYear2: "graduationRecord.secondLatestGraduationYear",
     recordsAvailable: "graduationRecord.recordsAvailable",
   };
+
   const closeClarificationDialog = () => {
     setClarificationDialog((prev) => ({ ...prev, open: false }));
     setActiveClarificationField(null);
-    // Don't reset clarificationLocks — this is the KEY FIX
   };
 
   const getClarificationPayload = useClarificationMapper(
@@ -225,6 +210,29 @@ export default function BasicEligibility({
     }
   }, [clarificationData]);
 
+  // =============== START CLARIFICATION LOCK LOGIC ===============
+  const clarificationLocks = useMemo(() => {
+    const cData = formik.values.clarificationData || {};
+
+    // Helper to check if clarification is active
+    const isLocked = (key) => cData[key]?.isClarificationRequired === true;
+
+    // --- 1.3 Logic ---
+    // Parent: recordsAvailable (Radio)
+    // Children: startYear1, startYear2 (Dropdowns)
+
+    const is13ParentActive = isLocked("recordsAvailable");
+    const is13ChildActive = isLocked("startYear1") || isLocked("startYear2");
+
+    return {
+      section1_3: {
+        lockParent: is13ChildActive, // Lock Radio if any year has clarification
+        lockChild: is13ParentActive, // Lock Years if Radio has clarification
+      },
+    };
+  }, [formik.values.clarificationData]);
+  // =============== END CLARIFICATION LOCK LOGIC ===============
+
   /** For scrolling to field */
   const fieldIdToRefKeyMap = {
     establishmentDocument: "doeotu",
@@ -285,7 +293,6 @@ export default function BasicEligibility({
                 openClarificationDialog={openClarificationDialog}
                 dataQuery="basicEligibility.establishmentInfo.establishmentDate"
                 clarificationQuery="basicEligibility.establishmentInfo.establishmentDate"
-                // disabled={isFieldDisabled("doeotuDate")}
               >
                 <DatePicker
                   views={["year", "month"]}
@@ -295,7 +302,6 @@ export default function BasicEligibility({
                   minDate={dayjs(minYear)}
                   maxDate={dayjs(maxDate)}
                   slotProps={{ textField: { required: true, size: "small" } }}
-                  // disabled={isFieldDisabled("doeotuDate")}
                   disabled={clarificationId}
                 />
               </ClarifiableField>
@@ -351,7 +357,10 @@ export default function BasicEligibility({
                   openClarificationDialog={openClarificationDialog}
                   dataQuery="basicEligibility.graduationRecord.recordsAvailable"
                   clarificationQuery="basicEligibility.graduationRecord.recordsAvailable"
-                  disabled={isFieldDisabled("recordsAvailable")}
+                  // ADDED LOCK: Disable if children have clarification
+                  isClarificationDisabled={
+                    clarificationLocks.section1_3.lockParent
+                  }
                 >
                   <RadioGroup
                     row
@@ -405,7 +414,10 @@ export default function BasicEligibility({
                     openClarificationDialog={openClarificationDialog}
                     dataQuery="basicEligibility.graduationRecord.latestGraduationYear"
                     clarificationQuery="basicEligibility.graduationRecord.latestGraduationYear"
-                    disabled={isFieldDisabled("startYear1")}
+                    // ADDED LOCK: Disable if parent has clarification
+                    isClarificationDisabled={
+                      clarificationLocks.section1_3.lockChild
+                    }
                   >
                     <YearDropdown
                       name="startYear1"
@@ -436,7 +448,10 @@ export default function BasicEligibility({
                     openClarificationDialog={openClarificationDialog}
                     dataQuery="basicEligibility.graduationRecord.secondLatestGraduationYear"
                     clarificationQuery="basicEligibility.graduationRecord.secondLatestGraduationYear"
-                    disabled={isFieldDisabled("startYear2")}
+                    // ADDED LOCK: Disable if parent has clarification
+                    isClarificationDisabled={
+                      clarificationLocks.section1_3.lockChild
+                    }
                   >
                     <YearDropdown
                       name="startYear2"

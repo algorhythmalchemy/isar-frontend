@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react";
 import Box from "@mui/material/Box";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
@@ -362,6 +362,79 @@ export default function AcademicInformation({
     }
   }, [clarificationData, formik.values.programmes]);
 
+  // =============== START CLARIFICATION LOCK LOGIC ===============
+  const clarificationLocks = useMemo(() => {
+    const cData = formik.values.clarificationData || {};
+
+    // Helper to check if clarification is active
+    const isLocked = (key) => cData[key]?.isClarificationRequired === true;
+
+    // --- 3.1 Logic ---
+    // Parent: isOffersRecognizedPrograms
+    // Children: sraRecognitions[...]
+    const is31ParentActive = isLocked("isOffersRecognizedPrograms");
+    const is31ChildActive = values.sraRecognitions?.some(
+      (item, idx) =>
+        isLocked(`sraRecognitions[${idx}].sraRecognition`) ||
+        isLocked(`sraRecognitions[${idx}].isSRAFile`)
+    );
+
+    // --- 3.2 Logic ---
+    // Parent: isRecognized
+    // Children: campuses[...]
+    const is32ParentActive = isLocked("isRecognized");
+    const is32ChildActive = values.campuses?.some(
+      (item, idx) =>
+        isLocked(`campuses[${idx}].nameofcampus`) ||
+        isLocked(`campuses[${idx}].uploadUGC`) ||
+        isLocked(`campuses[${idx}].country`) ||
+        isLocked(`campuses[${idx}].state`) ||
+        isLocked(`campuses[${idx}].address`)
+    );
+
+    // --- 3.3 Logic (UGC Sections) ---
+    // Per section: Parent (Status) vs Children (File, Date)
+    const getUgcLocks = (sectionName) => {
+      const parentActive = isLocked(sectionName);
+      const childActive =
+        isLocked(`${sectionName}File`) || isLocked(`${sectionName}Date`);
+      return {
+        parentLocked: childActive,
+        childLocked: parentActive,
+      };
+    };
+
+    // --- 3.4 Logic ---
+    // Parent: isUnderJurisdiction
+    // Children: isUniversitystatecentral, nameofministry, isministryFile
+    const is34ParentActive = isLocked("isUnderJurisdiction");
+    const is34ChildActive =
+      isLocked("isUniversitystatecentral") ||
+      isLocked("nameofministry") ||
+      isLocked("isministryFile");
+
+    return {
+      section3_1: {
+        lockParent: is31ChildActive,
+        lockChild: is31ParentActive,
+      },
+      section3_2: {
+        lockParent: is32ChildActive,
+        lockChild: is32ParentActive,
+      },
+      section3_3: {
+        section2f: getUgcLocks("section2f"),
+        section12B: getUgcLocks("section12B"),
+        section3: getUgcLocks("section3"),
+      },
+      section3_4: {
+        lockParent: is34ChildActive,
+        lockChild: is34ParentActive,
+      },
+    };
+  }, [formik.values.clarificationData, values]);
+  // =============== END CLARIFICATION LOCK LOGIC ===============
+
   const fieldRefs = useRef({});
   // +++ THIS IS THE NEW, CORRECTED CODE +++
   useEffect(() => {
@@ -452,6 +525,10 @@ export default function AcademicInformation({
                   fieldLabel="Does the university offer any programmes recognized by any other Statutory Regulatory Authority (SRA)?"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if children have clarification
+                  isClarificationDisabled={
+                    clarificationLocks.section3_1.lockParent
+                  }
                 >
                   <RadioGroup
                     sx={{ mt: 1, color: "grey" }}
@@ -500,6 +577,10 @@ export default function AcademicInformation({
                               fieldLabel="Select"
                               values={values}
                               openClarificationDialog={openClarificationDialog}
+                              // ADDED LOCK: Disable if parent has clarification
+                              isClarificationDisabled={
+                                clarificationLocks.section3_1.lockChild
+                              }
                             >
                               <SelectDropdown
                                 disabled={clarificationId}
@@ -556,6 +637,10 @@ export default function AcademicInformation({
                                 openClarificationDialog={
                                   openClarificationDialog
                                 }
+                                // ADDED LOCK: Disable if parent has clarification
+                                isClarificationDisabled={
+                                  clarificationLocks.section3_1.lockChild
+                                }
                               >
                                 <MuiFileUploadComponent
                                   disabled={clarificationId}
@@ -603,6 +688,10 @@ export default function AcademicInformation({
                   fieldLabel="Is the university recognized by the relevant authorities?"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if children have clarification
+                  isClarificationDisabled={
+                    clarificationLocks.section3_2.lockParent
+                  }
                 >
                   <RadioGroup
                     row
@@ -649,6 +738,10 @@ export default function AcademicInformation({
                           fieldLabel="Name of the University"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
+                          // ADDED LOCK: Disable if parent has clarification
+                          isClarificationDisabled={
+                            clarificationLocks.section3_2.lockChild
+                          }
                         >
                           <TextField
                             disabled={clarificationId}
@@ -690,6 +783,10 @@ export default function AcademicInformation({
                         university act"
                             values={values}
                             openClarificationDialog={openClarificationDialog}
+                            // ADDED LOCK: Disable if parent has clarification
+                            isClarificationDisabled={
+                              clarificationLocks.section3_2.lockChild
+                            }
                           >
                             <MuiFileUploadComponent
                               disabled={clarificationId}
@@ -726,6 +823,10 @@ export default function AcademicInformation({
                           fieldLabel="country"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
+                          // ADDED LOCK: Disable if parent has clarification
+                          isClarificationDisabled={
+                            clarificationLocks.section3_2.lockChild
+                          }
                         >
                           <FormControl component="fieldset">
                             <RadioGroup
@@ -769,6 +870,10 @@ export default function AcademicInformation({
                           fieldLabel="Select"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
+                          // ADDED LOCK: Disable if parent has clarification
+                          isClarificationDisabled={
+                            clarificationLocks.section3_2.lockChild
+                          }
                         >
                           {campus.country === "yes" ? (
                             <SelectDropdown
@@ -824,6 +929,10 @@ export default function AcademicInformation({
                           fieldLabel="Address"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
+                          // ADDED LOCK: Disable if parent has clarification
+                          isClarificationDisabled={
+                            clarificationLocks.section3_2.lockChild
+                          }
                         >
                           <TextField
                             disabled={clarificationId}
@@ -852,6 +961,10 @@ export default function AcademicInformation({
           </Grid>
           {ugcSections.map((section) => {
             const dateKey = `${section.name}Date`;
+            // Get locks for this specific section (2f, 12b, 3)
+            const sectionLocks =
+              clarificationLocks.section3_3[section.name] || {};
+
             return (
               <Grid size={{ xs: 12, md: 4 }} key={section.name}>
                 <Box
@@ -864,6 +977,8 @@ export default function AcademicInformation({
                     fieldLabel={section.label}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
+                    // ADDED LOCK: Disable if child (file/date) has clarification
+                    isClarificationDisabled={sectionLocks.parentLocked}
                   >
                     <FormControl component="fieldset">
                       <Typography variant="h6" mb={1}>
@@ -910,6 +1025,8 @@ export default function AcademicInformation({
                         fieldLabel={section.label}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
+                        // ADDED LOCK: Disable if parent (status) has clarification
+                        isClarificationDisabled={sectionLocks.childLocked}
                       >
                         <MuiFileUploadComponent
                           disabled={clarificationId}
@@ -941,6 +1058,8 @@ export default function AcademicInformation({
                         fieldLabel={`Select date for ${section.label}`}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
+                        // ADDED LOCK: Disable if parent (status) has clarification
+                        isClarificationDisabled={sectionLocks.childLocked}
                       >
                         <DatePicker
                           disabled={clarificationId}
@@ -985,6 +1104,10 @@ export default function AcademicInformation({
               Ministry/Authority?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
+                // ADDED LOCK: Disable if children have clarification
+                isClarificationDisabled={
+                  clarificationLocks.section3_4.lockParent
+                }
               >
                 <FormControl component="fieldset">
                   <RadioGroup
@@ -1021,6 +1144,10 @@ export default function AcademicInformation({
                   fieldLabel="is university state central"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if parent has clarification
+                  isClarificationDisabled={
+                    clarificationLocks.section3_4.lockChild
+                  }
                 >
                   <FormControl component="fieldset">
                     <RadioGroup
@@ -1061,6 +1188,10 @@ export default function AcademicInformation({
                     fieldLabel="Select"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
+                    // ADDED LOCK: Disable if parent has clarification
+                    isClarificationDisabled={
+                      clarificationLocks.section3_4.lockChild
+                    }
                   >
                     <SelectDropdown
                       disabled={clarificationId}
@@ -1114,6 +1245,10 @@ export default function AcademicInformation({
                       fieldLabel="Upload proof of establishment"
                       values={values}
                       openClarificationDialog={openClarificationDialog}
+                      // ADDED LOCK: Disable if parent has clarification
+                      isClarificationDisabled={
+                        clarificationLocks.section3_4.lockChild
+                      }
                     >
                       <MuiFileUploadComponent
                         disabled={clarificationId}

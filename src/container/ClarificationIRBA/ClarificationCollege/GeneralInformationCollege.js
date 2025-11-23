@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -325,6 +325,29 @@ export default function GeneralInformationCollege({
       formik.setFieldValue(`clarificationData`, newClarificationData);
     }
   }, [clarificationData]);
+
+  // =============== START CLARIFICATION LOCK LOGIC ===============
+  const clarificationLocks = useMemo(() => {
+    const cData = formik.values.clarificationData || {};
+
+    // Helper to check if clarification is active
+    const isLocked = (key) => cData[key]?.isClarificationRequired === true;
+
+    // --- 2.8 Minority Status Logic ---
+    // Parent: minorityStatus (Radio: Yes/No)
+    // Child: minorityStatusYes (File Upload)
+
+    const isMinorityParentActive = isLocked("minorityStatus");
+    const isMinorityChildActive = isLocked("minorityStatusYes");
+
+    return {
+      minorityStatus: {
+        lockParent: isMinorityChildActive, // Disable Parent button if Child has clarification
+        lockChild: isMinorityParentActive, // Disable Child button if Parent has clarification
+      },
+    };
+  }, [formik.values.clarificationData]);
+  // =============== END CLARIFICATION LOCK LOGIC ===============
 
   const fieldRefs = useRef({});
 
@@ -1160,6 +1183,10 @@ fieldId="dataVerClasr"
                   fieldLabel=" Minority Status of the collage"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if child (file) has clarification
+                  isClarificationDisabled={
+                    clarificationLocks.minorityStatus.lockParent
+                  }
                 >
                   <RadioGroup
                     row
@@ -1200,6 +1227,10 @@ fieldId="dataVerClasr"
                         fieldLabel="Minority status"
                         values={values}
                         openClarificationDialog={openClarificationDialog}
+                        // ADDED LOCK: Disable if parent (radio) has clarification
+                        isClarificationDisabled={
+                          clarificationLocks.minorityStatus.lockChild
+                        }
                       >
                         <MuiFileUploadComponent
                           disabled={clarificationId}

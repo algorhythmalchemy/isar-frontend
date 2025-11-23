@@ -1,6 +1,6 @@
 import { useTheme } from "@emotion/react";
 import Box from "@mui/material/Box";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
@@ -342,6 +342,47 @@ export default function AcademicInformationCollege({
     }
   }, [clarificationData, formik.values.programmes]);
 
+  // =============== START CLARIFICATION LOCK LOGIC ===============
+  const clarificationLocks = useMemo(() => {
+    const cData = formik.values.clarificationData || {};
+
+    // Helper to check if clarification is active
+    const isLocked = (key) => cData[key]?.isClarificationRequired === true;
+
+    // --- 3.2 SRA Compliance ---
+    // Parent: isOffersRecognizedPrograms (Radio)
+    // Children: sraRecognitions (Array of objects)
+    const is32ParentActive = isLocked("isOffersRecognizedPrograms");
+    const is32ChildActive = values.sraRecognitions?.some(
+      (item, idx) =>
+        isLocked(`sraRecognitions[${idx}].sraRecognition`) ||
+        isLocked(`sraRecognitions[${idx}].isSRAFile`)
+    );
+
+    // --- 3.5 UGC Recognition Details ---
+    const getUgcLocks = (sectionName) => {
+      const parentActive = isLocked(sectionName);
+      const childActive =
+        isLocked(`${sectionName}File`) || isLocked(`${sectionName}Date`);
+      return {
+        lockParent: childActive,
+        lockChild: parentActive,
+      };
+    };
+
+    return {
+      section3_2: {
+        lockParent: is32ChildActive,
+        lockChild: is32ParentActive,
+      },
+      section3_5: {
+        section2f: getUgcLocks("section2f"),
+        section12B: getUgcLocks("section12B"),
+      },
+    };
+  }, [formik.values.clarificationData, values]);
+  // =============== END CLARIFICATION LOCK LOGIC ===============
+
   const fieldRefs = useRef({});
   useEffect(() => {
     if (
@@ -502,6 +543,10 @@ clarificationQuery={`academicInformation.`}
                   fieldLabel="Does the university offer any programmes recognized by any other Statutory Regulatory Authority (SRA)?"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // ADDED LOCK: Disable if children have clarification
+                  isClarificationDisabled={
+                    clarificationLocks.section3_2.lockParent
+                  }
                 >
                   <RadioGroup
                     sx={{ mt: 1, color: "grey" }}
@@ -550,6 +595,10 @@ clarificationQuery={`academicInformation.`}
                               fieldLabel=" SRA Recognition"
                               values={values}
                               openClarificationDialog={openClarificationDialog}
+                              // ADDED LOCK: Disable if parent has clarification
+                              isClarificationDisabled={
+                                clarificationLocks.section3_2.lockChild
+                              }
                             >
                               <SelectDropdown
                                 disabled={clarificationId}
@@ -598,6 +647,10 @@ clarificationQuery={`academicInformation.`}
                               fieldLabel="SRA Recognition Document"
                               values={values}
                               openClarificationDialog={openClarificationDialog}
+                              // ADDED LOCK: Disable if parent has clarification
+                              isClarificationDisabled={
+                                clarificationLocks.section3_2.lockChild
+                              }
                             >
                               <Box
                                 display={"flex"}
@@ -825,6 +878,10 @@ clarificationQuery={`academicInformation.`}
           </Grid>
           {ugcSections.map((section) => {
             const dateKey = `${section.name}Date`;
+            // Get locks for this specific section (2f, 12b)
+            const sectionLocks =
+              clarificationLocks.section3_5[section.name] || {};
+
             return (
               <Grid size={{ xs: 12, sm: 6 }} key={section.name}>
                 <Typography variant="h6" mb={1}>
@@ -839,6 +896,8 @@ clarificationQuery={`academicInformation.`}
                       fieldLabel={section.label}
                       values={values}
                       openClarificationDialog={openClarificationDialog}
+                      // ADDED LOCK: Disable if children have clarification
+                      isClarificationDisabled={sectionLocks.lockParent}
                     >
                       <RadioGroup
                         row
@@ -880,6 +939,8 @@ clarificationQuery={`academicInformation.`}
                         fieldLabel={section.name}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
+                        // ADDED LOCK: Disable if parent has clarification
+                        isClarificationDisabled={sectionLocks.lockChild}
                       >
                         <MuiFileUploadComponent
                           disabled={clarificationId}
@@ -910,6 +971,8 @@ clarificationQuery={`academicInformation.`}
                         fieldLabel="Select date (DD-MM-YYYY)"
                         values={values}
                         openClarificationDialog={openClarificationDialog}
+                        // ADDED LOCK: Disable if parent has clarification
+                        isClarificationDisabled={sectionLocks.lockChild}
                       >
                         <DatePicker
                           disabled={clarificationId}
