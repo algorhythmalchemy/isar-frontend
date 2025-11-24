@@ -175,7 +175,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities / Promotion of SDGs ")}
+                  {t("10.1 Community Sustainability Activities")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -405,6 +405,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
                     t("Paper waste recycling"),
+                    t("Any other , please specify"),
                     t("None of the above"),
                   ]}
                 />

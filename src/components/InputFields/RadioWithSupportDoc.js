@@ -61,14 +61,32 @@ const RadioWithSupportDoc = ({
   return (
     <>
       <FormControl component="fieldset">
-        <RadioGroup value={selected} onChange={handleChange}>
+        {/* <RadioGroup value={selected} onChange={handleChange}>
           {labels.map((label, idx) => (
             <FormControlLabel
               key={idx}
               value={String(idx)}
               control={<Radio />}
-              label={label}
+              label={`${String.fromCharCode(65 + idx)}. ${label}`}
             />
+          ))}
+        </RadioGroup> */}
+        <RadioGroup value={selected} onChange={handleChange}>
+          {labels.map((label, idx) => (
+            <Box
+              key={idx}
+              sx={{ display: "flex", alignItems: "center", mb: 1 }}
+            >
+              <Typography sx={{ width: "30px", fontWeight: "510" }}>
+                {String.fromCharCode(97 + idx)}.
+              </Typography>
+              <Radio
+                value={String(idx)}
+                checked={selected === String(idx)}
+                onChange={handleChange}
+              />
+              <Typography>{label}</Typography>
+            </Box>
           ))}
         </RadioGroup>
       </FormControl>

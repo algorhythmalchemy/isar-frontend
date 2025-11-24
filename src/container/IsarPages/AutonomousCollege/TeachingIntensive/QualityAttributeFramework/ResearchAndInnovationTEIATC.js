@@ -26,6 +26,7 @@ import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServ
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import AutoFieldText from "@/components/InputFields/AutoFieldText";
 
 const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -60,6 +61,10 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
+  const [form9External1Auto, errorform9External1Auto] =
+    useField("form9External1Auto");
+  const [form9External2Auto, errorform9External2Auto] =
+    useField("form9External2Auto");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -372,6 +377,13 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
                   )}
                 </Typography>
+
+                <FormControl fullWidth sx={{ mb: 3 }}>
+                  <AutoFieldText
+                    name={form9External1Auto.name}
+                    value={form9External1Auto.value}
+                  />
+                </FormControl>
                 <Typography sx={{ mb: 2 }}>
                   {t(
                     "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
@@ -392,6 +404,12 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
                   )}
                 </Typography>
+                <FormControl fullWidth sx={{ mb: 3 }}>
+                  <AutoFieldText
+                    name={form9External2Auto.name}
+                    value={form9External2Auto.value}
+                  />
+                </FormControl>
                 <Typography sx={{ mb: 2 }}>
                   {t(
                     "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
@@ -507,6 +525,12 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                     "9.3.1 Institutional h-indices from Scopus and Web of Science"
                   )}
                 </Typography>
+                <FormControl fullWidth sx={{ mb: 3 }}>
+                  <AutoFieldText
+                    name={form9External3.name}
+                    value={form9External3.value}
+                  />
+                </FormControl>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External3.name}
@@ -521,6 +545,12 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                     "9.3.2 Institutional citation indices from Scopus and Web of Science"
                   )}
                 </Typography>
+                <FormControl fullWidth sx={{ mb: 3 }}>
+                  <AutoFieldText
+                    name={form9External31.name}
+                    value={form9External31.value}
+                  />
+                </FormControl>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External31.name}

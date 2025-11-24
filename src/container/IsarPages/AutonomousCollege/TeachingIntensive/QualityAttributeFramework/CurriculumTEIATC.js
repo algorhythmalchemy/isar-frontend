@@ -266,7 +266,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
             </Box>
             <Typography gutterBottom>
               {t(
-                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -310,7 +310,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
             <Box mt={2}>
               <Typography gutterBottom>
                 {t(
-                  "1.1.2 Does the Curriculum framework have provision for Assessment mapping with learning outcomes? "
+                  "1.1.2 The Curriculum framework have provision for Assessment mapping with learning outcomes? "
                 )}
               </Typography>
               <FormControl
@@ -379,7 +379,7 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                 </Box>
                 <Typography gutterBottom>
                   {t(
-                    "1.1.2 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
