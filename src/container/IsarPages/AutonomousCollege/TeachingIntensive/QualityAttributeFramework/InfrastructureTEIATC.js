@@ -672,7 +672,7 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "3.4.3 Number of desktops/laptops available for student’s usage"
+                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
                   )}
                 </Typography>
                 <FormControl

@@ -535,7 +535,7 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -548,7 +548,7 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
 

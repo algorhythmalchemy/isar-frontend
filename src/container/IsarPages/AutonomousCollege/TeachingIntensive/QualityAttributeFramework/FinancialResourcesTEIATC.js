@@ -131,7 +131,7 @@ const FinancialResourcesTEIATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {t("4.1.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
               <HelpTooltip
                 title={t(
@@ -145,7 +145,7 @@ const FinancialResourcesTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                    "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                   )}
                 </Typography>
               </Grid>
@@ -201,13 +201,21 @@ const FinancialResourcesTEIATC = ({ setCountValue }) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form4Financial21Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form4Financial21Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form4Financial21Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form4Financial21Doc: updated,
+                          })
+                        );
                       }}
                     />
                     {form4Financial21Doc.value.length > 1 && (
@@ -241,7 +249,7 @@ const FinancialResourcesTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                    "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                   )}
                 </Typography>
               </Grid>
@@ -298,13 +306,21 @@ const FinancialResourcesTEIATC = ({ setCountValue }) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form4Financial22Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form4Financial22Doc: updated,
+                          })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveCollegeTEIATCStep({ form4Financial22Doc: updated }));
+                        dispatch(
+                          saveCollegeTEIATCStep({
+                            form4Financial22Doc: updated,
+                          })
+                        );
                       }}
                     />
                     {form4Financial22Doc.value.length > 1 && (

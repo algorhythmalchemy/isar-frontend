@@ -50,6 +50,7 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
     useField("form2Faculty10Doc");
   // const [form2Faculty11, errorForm2Faculty11] = useField("form2Faculty11");
   const [form2Faculty12, errorForm2Faculty12] = useField("form2Faculty12");
+  const [form2Faculty12a, errorForm2Faculty12a] = useField("form2Faculty12a");
   const [form2Faculty13Doc, errorForm2Faculty13Doc] =
     useField("form2Faculty13Doc");
 
@@ -176,6 +177,11 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
               ?.facultySponsoredForTrainingCount || ""
           );
           setFieldValue(
+            "form2Faculty12a",
+            res?.facultyDevelopmentTrainingDto
+              ?.facultySponsoredForTrainingCount || ""
+          );
+          setFieldValue(
             "form2Faculty13Doc",
             res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length > 0
               ? res.facultyDevelopmentTrainingDto.supportingDocuments
@@ -208,8 +214,12 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">{t("2.1 Faculty-Strength")}</Typography>
+              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+            </Box>
+            <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {t("2.1.1  Faculty-Student Ratio")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -679,7 +689,22 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                    "2.3.2 Percentage of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                  )}
+                </Typography>
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2Faculty12a.name}
+                    value={form2Faculty12a.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
+                  {t(
+                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

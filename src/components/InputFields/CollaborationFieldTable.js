@@ -339,7 +339,7 @@ export default function CollaborationTable({
             return (
               <React.Fragment key={row.collaborationId}>
                 <TableRow>
-                  <TableCell>{idx + 1}</TableCell>
+                  <TableCell>{String.fromCharCode(97 + idx)}</TableCell>
                   <TableCell>{row.label}</TableCell>
 
                   <TableCell>
