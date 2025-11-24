@@ -272,7 +272,7 @@ const CurriculumATC = ({
             </Box>
             <Typography gutterBottom>
               {t(
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               )}
             </Typography>
             <FormControl
@@ -296,7 +296,7 @@ const CurriculumATC = ({
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -376,7 +376,7 @@ const CurriculumATC = ({
                 </Box>
                 <Typography gutterBottom>
                   {t(
-                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -397,6 +397,7 @@ const CurriculumATC = ({
                       t("Teachers"),
                       t("Employers / Industry"),
                       t("Alumni"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -448,7 +449,9 @@ const CurriculumATC = ({
               />
             </Box>
             <Typography gutterBottom>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -469,6 +472,7 @@ const CurriculumATC = ({
                   t("Major / Minor Options"),
                   t("Use of Bharatiya Bhashas in Learning and Teaching"),
                   t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -787,7 +791,7 @@ const CurriculumATC = ({
           </CardContent>
         </Card>
       </Grid> */}
-      <Grid item xs={12}>
+      <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
@@ -800,10 +804,10 @@ const CurriculumATC = ({
               <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   )}
                 </Typography>
                 <RadioWithSupportDoc
@@ -816,7 +820,12 @@ const CurriculumATC = ({
                   }
                   name="form1Curriculum5"
                   questionId="1.5"
-                  labels={[t("NSQF only"), t("NHEQF only"), t("NSQF & NHEQF")]}
+                  labels={[
+                    t("NSQF only"),
+                    t("NHEQF only"),
+                    t("NSQF & NHEQF"),
+                    t("None of the above"),
+                  ]}
                   helpText={t(
                     "Provide relevant documents for the selected option."
                   )}
@@ -905,7 +914,7 @@ const CurriculumATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is done through"
+                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -924,6 +933,7 @@ const CurriculumATC = ({
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -995,7 +1005,7 @@ const CurriculumATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -1008,7 +1018,7 @@ const CurriculumATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -1204,7 +1214,7 @@ const CurriculumATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "Percentage of courses introduced or revised across all programmes during the last three years"
+                    "1.8.1 Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years "
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -1217,7 +1227,7 @@ const CurriculumATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                    "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

@@ -32,6 +32,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
 const ExtendedCurricularATC = ({
   setCountValue,
@@ -149,10 +150,33 @@ const ExtendedCurricularATC = ({
             ]
           );
 
+          // setFieldValue("form6Field8", [
+          //   res?.sportsParticipation?.participationData?.state,
+          //   res?.sportsParticipation?.participationData?.regional,
+          //   res?.sportsParticipation?.participationData?.national,
+          // ]);
+
           setFieldValue("form6Field8", [
-            res?.sportsParticipation?.participationData?.state,
-            res?.sportsParticipation?.participationData?.regional,
-            res?.sportsParticipation?.participationData?.national,
+            res?.sportsParticipation?.participationData?.interCollegiate || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.state || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.regional || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.national || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
           ]);
 
           setFieldValue(
@@ -243,7 +267,7 @@ const ExtendedCurricularATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -259,11 +283,12 @@ const ExtendedCurricularATC = ({
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs"
                     ),
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -311,7 +336,7 @@ const ExtendedCurricularATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -332,6 +357,7 @@ const ExtendedCurricularATC = ({
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("none of the above"),
                   ]}
                 />
               </Grid>
@@ -385,7 +411,7 @@ const ExtendedCurricularATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -402,6 +428,7 @@ const ExtendedCurricularATC = ({
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -666,12 +693,17 @@ const ExtendedCurricularATC = ({
                     "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+
+                <LevelTableFieldAffiliated
                   disabled={
                     disabled ||
                     QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
                       "rejected"
                   }
+                  name="form6Field8"
+                  value={values.form6Field8}
+                />
+                {/* <LevelTableField
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -682,7 +714,7 @@ const ExtendedCurricularATC = ({
                     t("National W3 (0.3)"),
                   ]}
                   rowHeader={t("Number of students who participated")}
-                />
+                /> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -849,6 +881,7 @@ const ExtendedCurricularATC = ({
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.1"
                 />
@@ -870,6 +903,7 @@ const ExtendedCurricularATC = ({
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                   QuestionId="6.6.2"
                 />

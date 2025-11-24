@@ -111,14 +111,16 @@ const FacultyResourcesATC = ({
           );
           setFieldValue(
             "form2Faculty4Doc",
-            res?.facultyQualityDoctoralDto?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "2.2.1.1",
-                previewUrl: "",
-              },
-            ]
+            res?.facultyQualityDoctoralDto?.supportingDocuments?.length > 0
+              ? res.facultyQualityDoctoralDto.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "2.2.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 2.2.2 Average Experience
@@ -133,14 +135,16 @@ const FacultyResourcesATC = ({
           );
           setFieldValue(
             "form2Faculty7Doc",
-            res?.facultyQualityExperienceDto?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "2.2.2.1",
-                previewUrl: "",
-              },
-            ]
+            res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0
+              ? res.facultyQualityExperienceDto.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 2.3 Faculty Development
@@ -156,14 +160,16 @@ const FacultyResourcesATC = ({
           );
           setFieldValue(
             "form2Faculty10Doc",
-            res?.facultyDevelopmentDto?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "2.3.1.1",
-                previewUrl: "",
-              },
-            ]
+            res?.facultyDevelopmentDto?.supportingDocuments?.length > 0
+              ? res.facultyDevelopmentDto.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "2.3.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 2.3.2 Faculty Sponsored for Training
@@ -179,14 +185,16 @@ const FacultyResourcesATC = ({
           );
           setFieldValue(
             "form2Faculty13Doc",
-            res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "2.3.2.1",
-                previewUrl: "",
-              },
-            ]
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length > 0
+              ? res.facultyDevelopmentTrainingDto.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "2.3.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -283,14 +291,14 @@ const FacultyResourcesATC = ({
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography gutterBottom>
                   {t(
                     "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
                   )}
-                </Typography>
+                </Typography> */}
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
+                    "2.2.1 Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -411,12 +419,12 @@ const FacultyResourcesATC = ({
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography gutterBottom>
                   {t("2.2.2 Average Experience")}
-                </Typography>
+                </Typography> */}
                 <Typography gutterBottom>
                   {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -619,7 +627,7 @@ const FacultyResourcesATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -632,7 +640,7 @@ const FacultyResourcesATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">

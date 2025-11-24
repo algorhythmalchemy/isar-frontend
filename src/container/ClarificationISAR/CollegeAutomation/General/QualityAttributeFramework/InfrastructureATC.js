@@ -405,7 +405,7 @@ const InfrastructureATC = ({
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -499,7 +499,7 @@ const InfrastructureATC = ({
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -509,7 +509,7 @@ const InfrastructureATC = ({
 
             <Typography sx={{ mt: 2 }}>
               {t(
-                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -529,7 +529,7 @@ const InfrastructureATC = ({
 
             <Typography>
               {t(
-                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -690,7 +690,7 @@ const InfrastructureATC = ({
             </Box>
             <Typography gutterBottom>
               {t(
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -710,9 +710,9 @@ const InfrastructureATC = ({
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
                 t("Any other, please specify"),
+                t("None of the above"),
               ]}
             />
-
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
@@ -961,7 +961,7 @@ const InfrastructureATC = ({
             </Box>
             <Typography gutterBottom>
               {t(
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like"
+                "3.5.1 The institution has Divyangjan-friendly, barrier- free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -980,12 +980,13 @@ const InfrastructureATC = ({
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                  "Assistive technology and facilities for Divyangjan- accessible"
                 ),
                 t("website, screen-reading software, mechanized equipment"),
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
+                t("None of the above"),
               ]}
             />
             {QuestionData?.["3.5"]?.review2?.reviewer2Decision == "rejected" &&

@@ -234,7 +234,7 @@ const ResearchAndInnovationATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) during the last three years"
+                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project  during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -253,7 +253,7 @@ const ResearchAndInnovationATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
+                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -598,7 +598,11 @@ const ResearchAndInnovationATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
+              <Typography variant="h6">
+                {t(
+                  "9.3 Research Quality (Data will be fetched from Inflibnet)"
+                )}
+              </Typography>
               <HelpTooltip title={t("INFLIBNET will be verifying the data")} />
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -724,19 +728,22 @@ const ResearchAndInnovationATC = ({
               {/* 9.4.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
+                  {/* {t(
                     "9.4.1 Number of consultancy projects and their revenue during the last three years"
+                  )} */}
+                  {t(
+                    "9.4.1 Training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
               </Grid>
               {/* 9.4.1.1 */}
-              <Grid size={{ xs: 12 }}>
+              {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.1.1 Number of consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
-              </Grid>
+              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   disabled={
@@ -753,7 +760,7 @@ const ResearchAndInnovationATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                    "9.4.2 Revenue generated through consultancy projects year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
@@ -775,14 +782,14 @@ const ResearchAndInnovationATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
                   {t(
-                    "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    "9.4.3 Training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.2.1 Number of training programmes year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -800,7 +807,7 @@ const ResearchAndInnovationATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
+                    "9.4.4 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>
