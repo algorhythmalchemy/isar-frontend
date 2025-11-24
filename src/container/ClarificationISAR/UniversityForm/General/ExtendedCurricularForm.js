@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
@@ -21,22 +22,21 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
+
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import FormHelperText from "@mui/material/FormHelperText";
-import YesNoField from "@/components/InputFields/YesNoField";
-
-function ExtendedCurricularForm({
+const ExtendedCurricularForm = ({
   setCountValue,
   disabled,
   QuestionData,
   SubmitForm,
   Ref,
-}) {
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -224,18 +224,16 @@ function ExtendedCurricularForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.1 Domain-related Clubs and Activities
+                {t("6.1 Domain-related Clubs and Activities")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Institution has established domain-related clubs
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
-
                 <MultiSelectCheckboxField
+                  QuestionId="6.1"
                   disabled={
                     disabled ||
                     QuestionData?.["6.1"]?.review2?.reviewer2Decision !=
@@ -244,10 +242,17 @@ function ExtendedCurricularForm({
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    "Domain Clubs",
-                    "Hackathons, Workshops, Seminars, any other activities conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    t("Domain Clubs"),
+                    t(
+                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -286,17 +291,14 @@ function ExtendedCurricularForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.2 Cultural Clubs, Activities and Festivals
+                {t("6.2 Cultural Clubs, Activities and Festivals")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Institution has established cultural clubs,
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
-
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
@@ -305,11 +307,19 @@ function ExtendedCurricularForm({
                   }
                   name="form6Field2"
                   value={form6Field2.value}
+                  QuestionId="6.2"
                   options={[
-                    "Cultural Clubs",
-                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    t("Cultural Clubs"),
+                    t(
+                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -349,32 +359,33 @@ function ExtendedCurricularForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.3 Mental Well-being Clubs and Activities
+                {t("6.3 Mental Well-being Clubs and Activities")}
               </Typography>
               <HelpTooltip title="Attendance certificates of selected student's and faculty members may be sought during verification" />
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Activities or clubs involved in promoting mental well-being of
-                  students/faculty/staff
+                  {t(
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                  )}
                 </Typography>
-
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
                     QuestionData?.["6.3"]?.review2?.reviewer2Decision !=
                       "rejected"
                   }
+                  QuestionId="6.3"
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    "Yoga",
-                    "Counselling",
-                    "Meditation",
-                    "Mentoring",
-                    "Availability of trained counsellors",
+                    t("Yoga"),
+                    t("Counselling"),
+                    t("Meditation"),
+                    t("Mentoring"),
+                    t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -413,21 +424,22 @@ function ExtendedCurricularForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">6.4 Value Education </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+              <Typography variant="h6">{t("6.4 Value Education")} </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="h6">
-                  Activities which focus on inculcating values, ethics, morals,
-                  etc., during the last three years.
+                  {t(
+                    "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.4.1Number of courses on Value Education (credit/non-credit)
-                  during the last three years
+                  {t(
+                    "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -445,8 +457,9 @@ function ExtendedCurricularForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.4.2 Number of lectures/seminars on Value Education during
-                  the last three years
+                  {t(
+                    "6.4.2 Number of lectures/seminars on Value Education during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -464,7 +477,7 @@ function ExtendedCurricularForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -496,6 +509,7 @@ function ExtendedCurricularForm({
                         QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
                           "rejected"
                       }
+                      QuestionId={"6.4"}
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field6Doc[${idx}].purpose`}
@@ -503,7 +517,7 @@ function ExtendedCurricularForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -587,16 +601,10 @@ function ExtendedCurricularForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                6.5 Sports Clubs/Teams and Activities
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  6.5 Sports Clubs/Teams and Activities
+                  {t("6.5 Sports Clubs/Teams and Activities")}
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
               </Box>
@@ -607,15 +615,13 @@ function ExtendedCurricularForm({
                 />
               </Box>
             </Box>
-
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Percentage of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels during the last three years
+                  {t(
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                  )}
                 </Typography>
-
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
@@ -625,9 +631,9 @@ function ExtendedCurricularForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.5.1 Number of students who participated in sports events
-                  organized by other institutions at the State, Regional and
-                  National levels year-wise during the last three years
+                  {t(
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                  )}
                 </Typography>
                 <LevelTableField
                   disabled={
@@ -639,17 +645,17 @@ function ExtendedCurricularForm({
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
-                    "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
+                    t("Level"),
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
-                  rowHeader="Number of students who participated"
+                  rowHeader={t("Number of students who participated")}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
                 </Box>
 
@@ -674,10 +680,10 @@ function ExtendedCurricularForm({
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -717,7 +723,7 @@ function ExtendedCurricularForm({
                               "rejected"
                           }
                           size="small"
-                          onClick={() => handleAdd("form6Field9Doc")}
+                          onClick={() => handleAdd("form6Field9Doc", "6.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -763,7 +769,7 @@ function ExtendedCurricularForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.6 Community Focused Activities
+                {t("6.6 Community Focused Activities")}
               </Typography>
               <HelpTooltip
                 title={
@@ -783,8 +789,9 @@ function ExtendedCurricularForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.1 Community focused social awareness activities conducted
-                  by the institution can be illustrated through
+                  {t(
+                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                  )}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -793,30 +800,33 @@ function ExtendedCurricularForm({
                     QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
                       "rejected"
                   }
+                  QuestionId="6.6.1"
                   name="form6Field10"
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    "Improved gender ratio",
-                    "Improved GER",
-                    "Clean Village",
-                    "Disease-free village",
-                    "Awareness on finiteness of resources",
-                    "Constitutional awareness",
-                    "Eco-friendly communities/villages",
-                    "Improved literacy levels",
-                    "Empowered women communities",
-                    "School reach-out programmes",
-                    "Energy literacy awareness",
-                    "Electoral literacy",
-                    "Any other, please specify",
+                    t("Improved gender ratio"),
+                    t("Improved GER"),
+                    t("Clean Village"),
+                    t("Disease-free village"),
+                    t("Awareness on finiteness of resources"),
+                    t("Constitutional awareness"),
+                    t("Eco-friendly communities/villages"),
+                    t("Improved literacy levels"),
+                    t("Empowered women communities"),
+                    t("School reach-out programmes"),
+                    t("Energy literacy awareness"),
+                    t("Electoral literacy"),
+                    t(
+                      "Any other to be specified (Social awareness and impact level to be added)"
+                    ),
+                    t("None of the above"),
                   ]}
-                  QuestionId="6.6.1"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.2 Health and Hygiene-related activities
+                  {t("6.6.2 Health and Hygiene-related activities")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -825,15 +835,16 @@ function ExtendedCurricularForm({
                     QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
                       "rejected"
                   }
+                  QuestionId="6.6.2"
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    "Medical camps",
-                    "Blood donation camps",
-                    "Promoting village sports",
-                    "Educating rural students",
+                    t("Medical camps"),
+                    t("Blood donation camps"),
+                    t("Promoting village sports"),
+                    t("Educating rural students"),
+                    t("None of the above"),
                   ]}
-                  QuestionId="6.6.2"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -878,7 +889,7 @@ function ExtendedCurricularForm({
                       maxFileSizeMB={10}
                       fullWidth
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
                   </Box>
                 )}
@@ -910,6 +921,6 @@ function ExtendedCurricularForm({
       </Grid>
     </Grid>
   );
-}
+};
 
 export default ExtendedCurricularForm;

@@ -19,20 +19,17 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-export default function FacultyForm({
-  setCountValue,
-  disabled,
-  QuestionData,
-  SubmitForm,
-  Ref,
-}) {
+const FacultyResourcesU = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -87,81 +84,82 @@ export default function FacultyForm({
 
   const fetchFacultyResources = async () => {
     try {
-      const data = await getFacultyResources(
+      const res = await getFacultyResources(
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
-      setCountValue(3);
-      if (data) {
+      if (res) {
+        setCountValue(3);
+
         // Faculty-Student Ratio
-        setFieldValue("form2Faculty1", data?.facultyStudentRatio || "");
+        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
 
         // 2.2.1 Percentage of teachers with doctoral degrees
-        setFieldValue(
-          "form2Faculty2",
-          data?.facultyQualityDoctoralDto
-            ?.teachersWithDoctoralOrEquivalentPercentage || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty2",
+        //   res?.facultyQualityDoctoralDto
+        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
+        // );
         setFieldValue(
           "form2Faculty3",
-          data?.facultyQualityDoctoralDto
+          res?.facultyQualityDoctoralDto
             ?.teachersWithDoctoralOrEquivalentCount || ""
         );
         setFieldValue(
           "form2Faculty4Doc",
-          data?.facultyQualityDoctoralDto?.supportingDocuments || [
+          res?.facultyQualityDoctoralDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
           ]
         );
 
         // 2.2.2 Average Experience
-        setFieldValue(
-          "form2Faculty5",
-          data?.facultyQualityExperienceDto?.averageExperienceYears || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty5",
+        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
+        // );
         setFieldValue(
           "form2Faculty6",
-          data?.facultyQualityExperienceDto
+          res?.facultyQualityExperienceDto
             ?.totalFacultyTeachingExperienceYears || ""
         );
         setFieldValue(
           "form2Faculty7Doc",
-          data?.facultyQualityExperienceDto?.supportingDocuments || [
+          res?.facultyQualityExperienceDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
           ]
         );
 
         // 2.3.1 Teachers in development programs
-        setFieldValue(
-          "form2Faculty8",
-          data?.facultyDevelopmentDto
-            ?.teachersInDevelopmentProgramsPercentage || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty8",
+        //   res?.facultyDevelopmentDto
+        //     ?.teachersInDevelopmentProgramsPercentage || ""
+        // );
         setFieldValue(
           "form2Faculty9",
-          data?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+          res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
         );
         setFieldValue(
           "form2Faculty10Doc",
-          data?.facultyDevelopmentDto?.supportingDocuments || [
+          res?.facultyDevelopmentDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.3.1.1", previewUrl: "" },
           ]
         );
 
         // 2.3.2 Faculty Sponsored for Training
-        setFieldValue(
-          "form2Faculty11",
-          data?.facultyDevelopmentTrainingDto
-            ?.facultySponsoredForTrainingPercentage || ""
-        );
+        // setFieldValue(
+        //   "form2Faculty11",
+        //   res?.facultyDevelopmentTrainingDto
+        //     ?.facultySponsoredForTrainingPercentage || ""
+        // );
         setFieldValue(
           "form2Faculty12",
-          data?.facultyDevelopmentTrainingDto
+          res?.facultyDevelopmentTrainingDto
             ?.facultySponsoredForTrainingCount || ""
         );
         setFieldValue(
           "form2Faculty13Doc",
-          data?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+          res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "2.3.2.1", previewUrl: "" },
           ]
         );
@@ -180,14 +178,12 @@ export default function FacultyForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="2.1"
-          key={"2.1"}
-          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">2.1 Faculty-Student Ratio</Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+              <Typography variant="h6">
+                {t("2.1 Faculty-Student Ratio")}
+              </Typography>
             </Box>
 
             <FormControl component="fieldset">
@@ -206,32 +202,11 @@ export default function FacultyForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="2.2"
-          key={"2.2"}
-          ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">2.2 Faculty Quality</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
-                      "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included/considered",
-                      "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
-                      "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">2.2 Faculty Quality</Typography>
+                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -258,14 +233,15 @@ export default function FacultyForm({
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
+                {/* <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                  )}
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1 Percentage of teachers with doctoral degree and similar
-                  qualifications
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B
-                  Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last
-                  three years
+                  {t(
+                    "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -277,26 +253,21 @@ export default function FacultyForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1.1 Number of full-time teachers with
-                  Ph.D./D.M/M.Ch./D.N.B Superspeciality
-                  /LL.D/D.Sc./D.Litt./NET/SET during the last three years
+                  {t(
+                    "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -322,19 +293,15 @@ export default function FacultyForm({
                     }}
                   >
                     <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
+                      QuestionId={"2.2.1.1"}
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -349,14 +316,8 @@ export default function FacultyForm({
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -366,15 +327,9 @@ export default function FacultyForm({
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
-                          disabled={
-                            disabled ||
-                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                              "rejected"
-                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty4Doc", "2.2.1.1")
@@ -389,11 +344,13 @@ export default function FacultyForm({
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>2.2.2 Average Experience</Typography>
+                {/* <Typography sx={{ mb: 1 }}>
+                  {t("2.2.2 Average Experience")}
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  Average teaching experience of all the full-time teachers
-                  including their previous experience (Data to be provided only
-                  for the latest completed academic year, in number of years)
+                  {t(
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -404,17 +361,12 @@ export default function FacultyForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.2.1 Total teaching experience of all the full-time
-                  teachers including their previous experience for the latest
-                  completed academic year
+                  {t(
+                    "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
                     label={"Please Enter Number"}
@@ -423,7 +375,7 @@ export default function FacultyForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -449,11 +401,7 @@ export default function FacultyForm({
                     }}
                   >
                     <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
+                      QuestionId={"2.2.2.1"}
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty7Doc[${idx}].purpose`}
@@ -461,7 +409,7 @@ export default function FacultyForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -476,14 +424,8 @@ export default function FacultyForm({
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -493,15 +435,9 @@ export default function FacultyForm({
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
-                          disabled={
-                            disabled ||
-                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
-                              "rejected"
-                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty7Doc", "2.2.2.1")
@@ -516,27 +452,6 @@ export default function FacultyForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`2.questions[2.2]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["2.2"]?.review2?.reviewer2Message
-                  }
-                  groupId="a"
-                  sectionId="2"
-                  questionId="2.2"
-                />
-              )}
-
-            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>
@@ -546,29 +461,13 @@ export default function FacultyForm({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="2.3"
-          key={"2.3"}
-          ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">2.3 Faculty Development</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
-                      "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">2.3 Faculty Development</Typography>
+                <Typography variant="h6">
+                  {t("2.3 Faculty Development")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -593,11 +492,9 @@ export default function FacultyForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.1 Percentage of faculty who attended orientation
-                  programme/ faculty development programmes and/or refresher
-                  courses (Govt. of India programmes organized by MMTTC, AICTE,
-                  UGC, ARPIT and similar organisations), during the last three
-                  years
+                  {t(
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -609,19 +506,12 @@ export default function FacultyForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.1.1 Number of full-time teachers who attended orientation
-                  programme/ faculty development programmes and/or refresher
-                  courses (Govt. of India programmes organized by MMTTC, AICTE,
-                  UGC, ARPIT and similar organisations), during the last three
-                  years
+                  {t(
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
                     label={"Please Enter Number"}
@@ -630,7 +520,7 @@ export default function FacultyForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -656,11 +546,7 @@ export default function FacultyForm({
                     }}
                   >
                     <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
+                      QuestionId={"2.3.1.1"}
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty10Doc[${idx}].purpose`}
@@ -668,7 +554,7 @@ export default function FacultyForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -683,14 +569,8 @@ export default function FacultyForm({
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -700,15 +580,9 @@ export default function FacultyForm({
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
-                          disabled={
-                            disabled ||
-                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                              "rejected"
-                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty10Doc", "2.3.1.1")
@@ -725,9 +599,9 @@ export default function FacultyForm({
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.2 Percentage of faculty sponsored for industrial training,
-                  social sector projects, fellowships, etc. during the last
-                  three years)
+                  {t(
+                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -739,17 +613,12 @@ export default function FacultyForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.2.1 Number of faculty members sponsored for industrial
-                  training, social sector projects,fellowship, etc. during the
-                  last three years
+                  {t(
+                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
                     label={"Please Enter Number"}
@@ -759,7 +628,7 @@ export default function FacultyForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -785,11 +654,7 @@ export default function FacultyForm({
                     }}
                   >
                     <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
+                      QuestionId={"2.3.2.1"}
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty13Doc[${idx}].purpose`}
@@ -797,7 +662,7 @@ export default function FacultyForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -812,14 +677,8 @@ export default function FacultyForm({
                       }}
                     />
 
-                    {/* 2. Always show a remove button for every item */}
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty13Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -829,15 +688,9 @@ export default function FacultyForm({
                       </IconButton>
                     )}
 
-                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton
-                          disabled={
-                            disabled ||
-                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
-                              "rejected"
-                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty13Doc", "2.3.2.1")
@@ -852,30 +705,11 @@ export default function FacultyForm({
                 ))}
               </Grid>
             </Grid>
-            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`2.questions[2.3]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["2.3"]?.review2?.reviewer2Message
-                  }
-                  groupId="a"
-                  sectionId="2"
-                  questionId="2.3"
-                />
-              )}
-
-            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>
     </Grid>
   );
-}
+};
+
+export default FacultyResourcesU;

@@ -8,11 +8,14 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
@@ -20,12 +23,13 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import YearField from "@/components/InputFields/YearField";
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const table1 = [
@@ -43,7 +47,12 @@ const table1 = [
 
 const table2 = [
   { id: 11, label: "Language lab", maxDigits: 2 },
-  { id: 12, label: "Auditoriums", maxDigits: 1 },
+  {
+    id: 12,
+    label: "Auditoriums",
+    maxDigits: 1,
+    detailsHint: "Total area (in sq. m):",
+  },
   { id: 13, label: "Gymnasium", maxDigits: 1 },
   {
     id: 14,
@@ -82,16 +91,15 @@ const table2 = [
     maxDigits: 1,
     detailsHint: "Max.250 characters",
   },
-  { id: 20, label: "Ladies Common Room", maxDigits: 1 },
 ];
 
-export default function InfrastructureForm({
+const InfrastructureForm = ({
   setCountValue,
   disabled,
   QuestionData,
   SubmitForm,
   Ref,
-}) {
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -99,12 +107,9 @@ export default function InfrastructureForm({
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-    "form3InfrastructureType"
-  );
-  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
-    "form3Infrastructure22"
-  );
+  // const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+  //   "form3InfrastructureType"
+  // );
 
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
@@ -115,14 +120,8 @@ export default function InfrastructureForm({
   const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
     "form3Infrastructure2"
   );
-  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
-    "form3Infrastructure2Year1"
-  );
-  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
-    "form3Infrastructure2Year2"
-  );
-  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
-    "form3Infrastructure2Year3"
+  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
+    "form3Infrastructure22"
   );
   const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
     "form3Infrastructure21"
@@ -191,128 +190,137 @@ export default function InfrastructureForm({
     try {
       const res = await getInfrastructure(InstId, API_VARIANT_TYPE?.UNIVERSITY);
 
-      const essentials = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "ESSENTIAL")
-        .map((item, idx) => {
-          // now `idx` is the index *within* the filtered list
-          if (idx == 3 || idx == 4) {
+      if (res) {
+        setCountValue(6);
+
+        const essentials = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "ESSENTIAL")
+          .map((item, idx) => {
+            // now `idx` is the index *within* the filtered list
+            if (idx == 3 || idx == 4) {
+              return {
+                number: item.details?.capacity,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else if (idx == 8) {
+              return {
+                number: item.booleanValue?.isAvailable.toString(),
+                details: item.booleanValue?.details,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else {
+              return {
+                number: item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            }
+          });
+
+        const auxiliaries = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "AUXILIARY")
+          .map((item, idx) => {
+            // you can consolidate the multiple `index === ...` checks here too
+            const useCapacity = idx >= 3 && idx <= 8;
             return {
-              number: item.details?.capacity,
+              number: useCapacity ? item.details?.capacity : item.details?.text,
               details: item.details?.facilitiesDescription,
               supportingDocuments: item.supportingDocuments[0],
             };
-          } else if (idx == 8) {
-            return {
-              number: item.booleanValue?.isAvailable.toString(),
-              details: item.booleanValue?.details,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          } else {
-            return {
-              number: item.details?.text,
-              details: item.details?.facilitiesDescription,
-              supportingDocuments: item.supportingDocuments[0],
-            };
-          }
-        });
+          });
 
-      const auxiliaries = res?.physicalInfrastructure?.facilities
-        .filter((item) => item.facilityType === "AUXILIARY")
-        .map((item, idx) => {
-          // you can consolidate the multiple `index === ...` checks here too
-          const useCapacity = idx >= 3 && idx <= 8;
-          return {
-            number: useCapacity ? item.details?.capacity : item.details?.text,
-            details: item.details?.facilitiesDescription,
-            supportingDocuments: item.supportingDocuments[0],
-          };
-        });
+        setFieldValue("form3Infrastructure1", essentials);
+        setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-      setFieldValue("form3Infrastructure1", essentials);
-      setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
-
-      setFieldValue(
-        "form3Infrastructure2",
-        res?.learningResources?.percentageOfExpenditure
-      );
-
-      setFieldValue("form3Infrastructure22", [
-        res?.learningResources?.expenditureOnBooks ?? {
-          year1: "",
-          year2: "",
-          year3: "",
-        },
-      ]);
-
-      setFieldValue("form3Infrastructure21", [
-        res?.learningResources?.totalExpenditureExcludingSalary,
-      ]);
-      setFieldValue(
-        "form3Infrastructure2Doc",
-        res?.learningResources?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.2",
-            previewUrl: "",
+        setFieldValue("form3Infrastructure22", [
+          res?.learningResources?.expenditureOnBooks ?? {
+            year1: "",
+            year2: "",
+            year3: "",
           },
-        ]
-      );
-      setFieldValue(
-        "form3Infrastructure3",
-        res?.researchResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructure3Other",
-        res?.researchResources?.otherResourceDetails
-      );
-
-      setFieldValue(
-        "form3Infrastructure41",
-        res?.itInfrastructure?.studentComputerRatio
-      );
-
-      setFieldValue(
-        "form3Infrastructure4",
-        res?.itInfrastructure?.totalBandwidthMbps
-      );
-      setFieldValue(
-        "form3Infrastructure42",
-        res?.itInfrastructure?.desktopsLaptopsForStudentsCount
-      );
-      setFieldValue(
-        "form3Infrastructure4Doc",
-        res?.itInfrastructure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "3.4",
-            previewUrl: "",
+        ]);
+        setFieldValue("form3Infrastructure21", [
+          res?.learningResources?.totalExpenditureExcludingSalary ?? {
+            year1: "",
+            year2: "",
+            year3: "",
           },
-        ]
-      );
-      setFieldValue(
-        "form3Infrastructure5",
-        res?.divyangjanFriendlyFacilities?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructures6",
-        res?.innovationResources?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form3Infrastructures6Other",
-        res?.innovationResources?.otherResourcesdetails
-      );
-      setCountValue(6);
+        ]);
+
+        // setFieldValue(
+        //   "form3Infrastructure2",
+        //   res?.learningResources?.percentageOfExpenditure
+        // );
+
+        setFieldValue(
+          "form3Infrastructure2Doc",
+          res?.learningResources?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.2",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form3Infrastructure3",
+          res?.researchResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructure3Other",
+          res?.researchResources?.otherResourceDetails
+        );
+
+        // setFieldValue(
+        //   "form3Infrastructure41",
+        //   res?.itInfrastructure?.studentComputerRatio
+        // );
+
+        setFieldValue(
+          "form3Infrastructure4",
+          res?.itInfrastructure?.totalBandwidthMbps
+        );
+        setFieldValue(
+          "form3Infrastructure42",
+          res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+        );
+        setFieldValue(
+          "form3Infrastructure4Doc",
+          res?.itInfrastructure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.4",
+              previewUrl: "",
+            },
+          ]
+        );
+        setFieldValue(
+          "form3Infrastructure5",
+          res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form3Infrastructures6",
+          res?.innovationResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructures6Other",
+          res?.innovationResources?.otherResourcesdetails
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -338,7 +346,7 @@ export default function InfrastructureForm({
 
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -429,11 +437,11 @@ export default function InfrastructureForm({
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
 
-            <Grid container>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
-                    "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                    "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
                 </Typography>
                 <AutoFieldText
@@ -443,9 +451,9 @@ export default function InfrastructureForm({
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2 }}>
+                <Typography gutterBottom>
                   {t(
-                    "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                    "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -464,9 +472,9 @@ export default function InfrastructureForm({
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                <Typography gutterBottom>
                   {t(
-                    "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                    "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                   )}
                 </Typography>
                 <FinancialYearField
@@ -529,7 +537,7 @@ export default function InfrastructureForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form3Infrastructure2Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
@@ -625,9 +633,15 @@ export default function InfrastructureForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.3 Research Resources</Typography>
+              <Typography variant="h6">
+                {t("3.3 Research Resources")}
+              </Typography>
             </Box>
-
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "3.3.1 Research resources available at the institution during the last three years"
+              )}
+            </Typography>
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
@@ -638,16 +652,16 @@ export default function InfrastructureForm({
               value={form3Infrastructure3.value}
               otherDetailsName="form3Infrastructure3Other"
               options={[
-                "e – journals / consortia membership/subscription",
-                "Membership/subscription of e – Shodh Sindhu",
-                "Discipline-specific Databases",
-                "Plagiarism Check software",
-                "Licensed statistical software",
-                "Discipline-specific simulation software",
-                "Any other, please specify",
+                t("e – journals / consortia membership/subscription"),
+                t("Membership/subscription of e – Shodh Sindhu"),
+                t("Discipline-specific Databases"),
+                t("Plagiarism Check software"),
+                t("Licensed statistical software"),
+                t("Discipline-specific simulation software"),
+                t("Any other to be specified"),
+                t("None of the above"),
               ]}
             />
-
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
                 <CommonClarificationField
@@ -684,25 +698,28 @@ export default function InfrastructureForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.4 IT Infrastructure</Typography>
+              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              The IT infrastructure facilities available in the institution viz:
+              {t(
+                "The IT infrastructure facilities available in the institution viz"
+              )}
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  3.4.1 Total available bandwidth of internet connection in the
-                  Institution (in MBPS) for the latest completed academic year
+                  {t(
+                    "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure4.name}
                     value={form3Infrastructure4.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                     disabled={
                       disabled ||
                       QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
@@ -713,7 +730,9 @@ export default function InfrastructureForm({
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  3.4.2.1 Number of desktops/laptops available for student usage
+                  {t(
+                    "3.4.2 Student-Computer ratio for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -724,8 +743,9 @@ export default function InfrastructureForm({
               </Grid>
               <Grid>
                 <Typography>
-                  3.4.2.1 Number of desktops/laptops available for student’s
-                  usage
+                  {t(
+                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
+                  )}
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -749,7 +769,7 @@ export default function InfrastructureForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -788,7 +808,7 @@ export default function InfrastructureForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form3Infrastructure4Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
@@ -885,12 +905,12 @@ export default function InfrastructureForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                3.5 Divyangjan-friendly Facilities
+                {t("3.5 Divyangjan-friendly Facilities")}
               </Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "The institution has Divyangjan-friendly, barrier-free environment facilities like"
+                "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -902,11 +922,20 @@ export default function InfrastructureForm({
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
-                "Divyangjan-friendly washrooms",
-                "Signage including tactile path, lights, display boards and sign posts",
-                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                t(
+                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
+                ),
+                t("Divyangjan-friendly washrooms"),
+                t(
+                  "Signage including tactile path, lights, display boards and sign posts"
+                ),
+                t(
+                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                ),
+                t(
+                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
+                ),
+                t("None of the above"),
               ]}
             />
             {QuestionData?.["3.5"]?.review2?.reviewer2Decision == "rejected" &&
@@ -944,11 +973,14 @@ export default function InfrastructureForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.6 Innovation Resources</Typography>
+              <Typography variant="h6">
+                {t("3.6 Innovation Resources")}
+              </Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
             <MultiSelectCheckboxField
+              QuestionId="3.6"
               disabled={
                 disabled ||
                 QuestionData?.["3.6"]?.review2?.reviewer2Decision != "rejected"
@@ -956,8 +988,9 @@ export default function InfrastructureForm({
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
               options={[
-                "Innovation/tinkering labs",
-                "Any other, please specify",
+                t("Innovation/tinkering labs"),
+                t("Any other, please specify"),
+                t("None of the above"),
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />
@@ -988,4 +1021,6 @@ export default function InfrastructureForm({
       </Grid>
     </Grid>
   );
-}
+};
+
+export default InfrastructureForm;

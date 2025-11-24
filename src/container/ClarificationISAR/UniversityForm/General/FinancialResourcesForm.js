@@ -6,28 +6,35 @@ import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
+
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
-import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
-import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-export default function FinancialResourcesForm({
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+const FinancialResourcesForm = ({
   setCountValue,
   disabled,
   QuestionData,
   SubmitForm,
   Ref,
-}) {
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -35,11 +42,11 @@ export default function FinancialResourcesForm({
 
   const { values, setFieldValue } = useFormikContext();
 
-  const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
+  // const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
-  const [form4Financial13, errorForm4Financial13] =
-    useField("form4Financial13");
+  // const [form4Financial13, errorForm4Financial13] =
+  //   useField("form4Financial13");
   const [form4Financial14, errorForm4Financial14] =
     useField("form4Financial14");
   const [form4Financial12Doc, errorForm4Financial12Doc] = useField(
@@ -49,7 +56,7 @@ export default function FinancialResourcesForm({
     "form4Financial14Doc"
   );
 
-  const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
+  // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
   // const [form4Financial23, errorForm4Financial23] =
@@ -98,80 +105,83 @@ export default function FinancialResourcesForm({
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
-      setFieldValue("form4Financial12", [
-        res?.capitalData?.capitalIncome?.data,
-      ]);
+      if (res) {
+        setCountValue(3);
 
-      setFieldValue(
-        "form4Financial12Doc",
-        res?.capitalData?.capitalIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.1",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial12", [
+          res?.capitalData?.capitalIncome?.data,
+        ]);
 
-      setFieldValue("form4Financial14", [
-        res?.capitalData?.capitalExpenditure?.data,
-      ]);
+        setFieldValue(
+          "form4Financial12Doc",
+          res?.capitalData?.capitalIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial14Doc",
-        res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.1.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial14", [
+          res?.capitalData?.capitalExpenditure?.data,
+        ]);
 
-      setFieldValue("form4Financial22", [
-        res?.revenueData?.revenueIncome?.data,
-      ]);
+        setFieldValue(
+          "form4Financial14Doc",
+          res?.capitalData?.capitalExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.1.2",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial21Doc",
-        res?.revenueData?.revenueIncome?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.2.1",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial22", [
+          res?.revenueData?.revenueIncome?.data,
+        ]);
 
-      setFieldValue("form4Financial24", [
-        res?.revenueData?.revenueExpenditure?.data,
-      ]);
+        setFieldValue(
+          "form4Financial21Doc",
+          res?.revenueData?.revenueIncome?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.1",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue(
-        "form4Financial22Doc",
-        res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "4.2.2",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form4Financial24", [
+          res?.revenueData?.revenueExpenditure?.data,
+        ]);
 
-      setFieldValue(
-        "form4Financial3",
-        res?.financialSustainabilityControls?.supportingDocuments.map(
-          (item) => ({
-            optionId: item?.optionId,
-            documents: item,
-          })
-        ) || []
-      );
-      setCountValue(3);
+        setFieldValue(
+          "form4Financial22Doc",
+          res?.revenueData?.revenueExpenditure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "4.2.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form4Financial3",
+          res?.financialSustainabilityControls?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          ) || []
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -191,7 +201,7 @@ export default function FinancialResourcesForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.1 Ratio of Capital Income Vs Capital Expenditure
+                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -200,9 +210,9 @@ export default function FinancialResourcesForm({
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.1 The amount received towards Capital- Government grants,
-                  management contributions, loans, endowments, etc. (INR in
-                  lakhs)
+                  {t(
+                    "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -237,7 +247,7 @@ export default function FinancialResourcesForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -263,6 +273,7 @@ export default function FinancialResourcesForm({
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.1.1"}
                       disabled={
                         disabled ||
                         QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
@@ -275,7 +286,7 @@ export default function FinancialResourcesForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -331,9 +342,9 @@ export default function FinancialResourcesForm({
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.2 The expenditure on various infrastructure like academic
-                  infrastructure, library, hostels, laboratory, equipments,
-                  residence, amenities, payment of rentals (INR in lakhs)
+                  {t(
+                    "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -368,7 +379,7 @@ export default function FinancialResourcesForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -394,6 +405,7 @@ export default function FinancialResourcesForm({
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.1.2"}
                       disabled={
                         disabled ||
                         QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
@@ -406,7 +418,7 @@ export default function FinancialResourcesForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -496,18 +508,17 @@ export default function FinancialResourcesForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.2 Ratio of Revenue Income Vs Revenue Expenditure
+                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               {/* 4.2.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.2.1 The revenue income from multiple sources like fees, R&D
-                  grants, salary grants, alumni contribution, consultancy,
-                  endowments, donations, scholarships, etc., (INR in lakhs)
+                  {t(
+                    "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -542,7 +553,7 @@ export default function FinancialResourcesForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -568,6 +579,7 @@ export default function FinancialResourcesForm({
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.1"}
                       disabled={
                         disabled ||
                         QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
@@ -580,7 +592,7 @@ export default function FinancialResourcesForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -636,11 +648,9 @@ export default function FinancialResourcesForm({
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.2.2 The revenue expenditure on various heads like salaries,
-                  maintenance, administration, scholarships and assistance,
-                  electricity, transport, career guidance and skilling, employee
-                  benefits, extracurricular and cocurricular activities, etc.,
-                  (INR in lakhs)
+                  {t(
+                    "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -675,7 +685,7 @@ export default function FinancialResourcesForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -701,6 +711,7 @@ export default function FinancialResourcesForm({
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"4.2.2"}
                       disabled={
                         disabled ||
                         QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
@@ -713,7 +724,7 @@ export default function FinancialResourcesForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -803,17 +814,19 @@ export default function FinancialResourcesForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.3 Financial Sustainability and Controls
+                {t("4.3 Financial Sustainability and Controls")}
               </Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Strategies for financial sustainability and Controls include:
+                  {t(
+                    "4.3.1 Strategies for financial sustainability and Controls include"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="4.3"
                   disabled={
                     disabled ||
                     QuestionData?.["4.3"]?.review2?.reviewer2Decision !=
@@ -822,13 +835,13 @@ export default function FinancialResourcesForm({
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
-                    "Funds kept for exigencies",
-                    "Internal audits",
-                    "External/statutory audit",
+                    t("Funds kept for exigencies"),
+                    t("Internal audits"),
+                    t("External/statutory audit"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
-              {/* you can reuse the supporting‐doc block if 4.3 needs docs, mapping form4Financial3Doc */}
             </Grid>
 
             {QuestionData?.["4.3"]?.review2?.reviewer2Decision == "rejected" &&
@@ -857,4 +870,6 @@ export default function FinancialResourcesForm({
       </Grid>
     </Grid>
   );
-}
+};
+
+export default FinancialResourcesForm;

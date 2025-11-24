@@ -7,29 +7,33 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
+
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 
-function ResearchInnovationOutcomesForm({
+const ResearchInnovationOutcomesForm = ({
   SubmitForm,
   setCountValue,
   disabled,
   QuestionData,
   Ref,
-}) {
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -113,111 +117,117 @@ function ResearchInnovationOutcomesForm({
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
-      setFieldValue("form9External12", [
-        res?.externalResearchGrants?.projectsCount,
-      ]);
+      if (res) {
+        setCountValue(7);
 
-      setFieldValue("form9External14", [
-        res?.externalResearchGrants?.grantsReceived,
-      ]);
+        setFieldValue("form9External12", [
+          res?.externalResearchGrants?.projectsCount,
+        ]);
 
-      setFieldValue(
-        "form9External1Doc",
-        res?.externalResearchGrants?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
-        ]
-      );
+        setFieldValue("form9External14", [
+          res?.externalResearchGrants?.grantsReceived,
+        ]);
 
-      setFieldValue(
-        "form9External2",
-        res?.researchPublications?.journalAndProceedingsCount
-      );
+        setFieldValue(
+          "form9External1Doc",
+          res?.externalResearchGrants?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.1", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue(
-        "form9External21",
-        res?.researchPublications?.bookAndChapterCount
-      );
+        setFieldValue(
+          "form9External2",
+          res?.researchPublications?.journalAndProceedingsCount
+        );
 
-      setFieldValue(
-        "form9External2Doc",
-        res?.researchPublications?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form9External21",
+          res?.researchPublications?.bookAndChapterCount
+        );
 
-      setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
+        setFieldValue(
+          "form9External2Doc",
+          res?.researchPublications?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.2", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue("form9External31", res?.researchQuality?.citationIndex);
+        setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
 
-      setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
+        setFieldValue("form9External31", res?.researchQuality?.citationIndex);
 
-      setFieldValue("form9External41", res?.phdsAwarded?.recognizedGuidesCount);
+        setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
 
-      setFieldValue(
-        "form9External4Doc",
-        res?.phdsAwarded?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form9External41",
+          res?.phdsAwarded?.recognizedGuidesCount
+        );
 
-      setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
+        setFieldValue(
+          "form9External4Doc",
+          res?.phdsAwarded?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue(
-        "form9External51",
-        res?.researchFellowships?.phdScholarsCount
-      );
+        setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
 
-      setFieldValue(
-        "form9External5Doc",
-        res?.researchFellowships?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
-        ]
-      );
+        setFieldValue(
+          "form9External51",
+          res?.researchFellowships?.phdScholarsCount
+        );
 
-      setFieldValue("form9External61", [
-        res?.intellectualProperty?.iprGranted,
-        res?.intellectualProperty?.iprPublished,
-      ]);
+        setFieldValue(
+          "form9External5Doc",
+          res?.researchFellowships?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.5", previewUrl: "" },
+          ]
+        );
 
-      setFieldValue("form9External64", [
-        res?.intellectualProperty?.oerContributed,
-      ]);
+        setFieldValue("form9External61", [
+          res?.intellectualProperty?.iprGranted,
+          res?.intellectualProperty?.iprPublished,
+        ]);
 
-      setFieldValue(
-        "form9External6Doc",
-        res?.researchFellowships?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "9.6",
-            previewUrl: "",
-          },
-        ]
-      );
+        setFieldValue("form9External64", [
+          res?.intellectualProperty?.oerContributed,
+        ]);
 
-      setFieldValue("form9External71", [
-        res?.consultancyAndTraining?.consultancy?.projectsCount,
-      ]);
+        setFieldValue(
+          "form9External6Doc",
+          res?.intellectualProperty?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "9.6",
+              previewUrl: "",
+            },
+          ]
+        );
 
-      setFieldValue("form9External73", [
-        res?.consultancyAndTraining?.consultancy?.revenueGenerated,
-      ]);
+        setFieldValue("form9External71", [
+          res?.consultancyAndTraining?.consultancy?.projectsCount,
+        ]);
 
-      setFieldValue("form9External75", [
-        res?.consultancyAndTraining?.training?.programsCount,
-      ]);
+        setFieldValue("form9External73", [
+          res?.consultancyAndTraining?.consultancy?.revenueGenerated,
+        ]);
 
-      setFieldValue("form9External77", [
-        res?.consultancyAndTraining?.training?.revenueGenerated,
-      ]);
+        setFieldValue("form9External75", [
+          res?.consultancyAndTraining?.training?.programsCount,
+        ]);
 
-      setFieldValue(
-        "form9External7Doc",
-        res?.consultancyAndTraining?.supportingDocuments || [
-          { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
-        ]
-      );
-      setCountValue(7);
+        setFieldValue("form9External77", [
+          res?.consultancyAndTraining?.training?.revenueGenerated,
+        ]);
+
+        setFieldValue(
+          "form9External7Doc",
+          res?.consultancyAndTraining?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "9.7", previewUrl: "" },
+          ]
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -234,26 +244,10 @@ function ResearchInnovationOutcomesForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.1 External Research Grants</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants other than research projects not to be considered",
-                      "Sponsorship to conferences / seminars, etc. to be avoided",
-                      "The duration of the grant period should fall within the assessment period",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  9.1 External Research Grants
+                  {t("9.1 External Research Grants")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -280,10 +274,9 @@ function ResearchInnovationOutcomesForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.1 Number of externally funded research projects through
-                  Government and Non-Government sources such as industry,
-                  corporate houses, international bodies (for non-govt. grants
-                  not less than Rs. 1 lakh each) during the last three years
+                  {t(
+                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -300,10 +293,9 @@ function ResearchInnovationOutcomesForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.1.2 Total grants received from government/non-government
-                  sources such as industry, corporate houses, national and
-                  international bodies (for non-govt. grants not less than Rs. 1
-                  lakh each) for research project during the last three years
+                  {t(
+                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -321,7 +313,7 @@ function ResearchInnovationOutcomesForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -357,10 +349,10 @@ function ResearchInnovationOutcomesForm({
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External1Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -444,13 +436,11 @@ function ResearchInnovationOutcomesForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.2 Research Publications</Typography>
-              <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.2 Research Publications</Typography>
+                <Typography variant="h6">
+                  {t("9.2 Research Publications")}
+                </Typography>
                 <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
               </Box>
               <Box mb={2}>
@@ -464,16 +454,14 @@ function ResearchInnovationOutcomesForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1 Publications per teacher in peer-reviewed journals
-                  listed in Scopus/WoS, journals identified by the university as
-                  per UGC guidelines and in indexed conference proceedings
-                  (external) during the last three years.
+                  {t(
+                    "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.1.1 Total number of publications in peer-reviewed journals
-                  listed in Scopus/WoS, journals identified by the university as
-                  per UGC guidelines and in indexed conference proceedings
-                  (external) during the last three years
+                  {t(
+                    "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -492,16 +480,14 @@ function ResearchInnovationOutcomesForm({
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2 Number of books published per teacher including Op-Ed
-                  articles, Research Reports/ Policy documents /book chapters
-                  and/or translated in Bhartiya Bhashas during the last three
-                  years
+                  {t(
+                    "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  9.2.2.1 Total Number of books published per teacher including
-                  Op-Ed articles, Research Reports/ Policy documents /book
-                  chapters and/or translated in Bhartiya Bhashas during the last
-                  three years
+                  {t(
+                    "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -519,7 +505,7 @@ function ResearchInnovationOutcomesForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -557,10 +543,10 @@ function ResearchInnovationOutcomesForm({
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External2Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -645,14 +631,15 @@ function ResearchInnovationOutcomesForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.3 Research Quality</Typography>
-              {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
+              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.3.1 Institutional h-indices from Scopus and Web of Science
+                  {t(
+                    "9.3.1 Institutional h-indices from Scopus and Web of Science"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -664,14 +651,15 @@ function ResearchInnovationOutcomesForm({
                     }
                     name={form9External3.name}
                     value={form9External3.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  9.3.2 Institutional citation indices from Scopus and Web of
-                  Science
+                  {t(
+                    "9.3.2 Institutional citation indices from Scopus and Web of Science"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -683,7 +671,7 @@ function ResearchInnovationOutcomesForm({
                     }
                     name={form9External31.name}
                     value={form9External31.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -721,12 +709,9 @@ function ResearchInnovationOutcomesForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.4 PhDs Awarded</Typography>
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.4 PhDs Awarded</Typography>
+                <Typography variant="h6">{t("9.4 PhDs Awarded")}</Typography>
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -739,11 +724,14 @@ function ResearchInnovationOutcomesForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  PhDs awarded per recognized guide during the last three years
+                  {t(
+                    "PhDs awarded per recognized guide during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  9.4.1 Number of PhDs awarded by the institution during the
-                  last three years
+                  {t(
+                    "9.4.1 Number of PhDs awarded by the institution during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -755,19 +743,18 @@ function ResearchInnovationOutcomesForm({
                     }
                     name={form9External4.name}
                     value={form9External4.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                {/* <Typography>
-                  9.4.2 Number of full-time teachers recognized as guides
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
-                      9.4.2 Number of full-time teachers recognized as guides
+                      {t(
+                        "9.4.2 Number of full-time teachers recognized as guides"
+                      )}
                     </Typography>
                   </Box>
                   <Box mb={2}>
@@ -787,14 +774,14 @@ function ResearchInnovationOutcomesForm({
                     }
                     name={form9External41.name}
                     value={form9External41.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -831,10 +818,10 @@ function ResearchInnovationOutcomesForm({
                       namepreviewUrl={`form9External4Doc[${idx}].previewUrl`}
                       namePurpose={`form9External4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -919,24 +906,11 @@ function ResearchInnovationOutcomesForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.5 Research Fellowships</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) of e-copies of fellowship award letters may be sought during verification",
-                      "Research fellowships provided by the institution equivalent to UGC norms will be considered",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.5 Research Fellowships</Typography>
+                <Typography variant="h6">
+                  {t("9.5 Research Fellowships")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -961,12 +935,14 @@ function ResearchInnovationOutcomesForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Percentage of JRFs and SRFs among the enrolled PhD scholars in
-                  the institution during the last three years
+                  {t(
+                    "9.5.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  9.5.1 The number of JRFs and SRFs among the enrolled PhD
-                  scholars in the institution during the last three years
+                  {t(
+                    "9.5.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -978,15 +954,16 @@ function ResearchInnovationOutcomesForm({
                     }
                     name={form9External5.name}
                     value={form9External5.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  9.5.2 Number of PhD Scholars enrolled during the last three
-                  years
+                  {t(
+                    "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -998,14 +975,14 @@ function ResearchInnovationOutcomesForm({
                     }
                     name={form9External51.name}
                     value={form9External51.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
                 </Box>
 
@@ -1030,10 +1007,10 @@ function ResearchInnovationOutcomesForm({
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
                       namePurpose={`form9External5Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External5Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -1118,13 +1095,11 @@ function ResearchInnovationOutcomesForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.6 Intellectual Property</Typography>
-              <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">9.6 Intellectual Property</Typography>
+                <Typography variant="h6">
+                  {t("9.6 Intellectual Property")}
+                </Typography>
                 <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
               </Box>
               <Box mb={2}>
@@ -1138,9 +1113,9 @@ function ResearchInnovationOutcomesForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.6.1 Total number of IPR including published/granted patents,
-                  copyrights, trademarks, Geographical Indication (GI) and
-                  Design Registrations during the last three years
+                  {t(
+                    "9.6.1 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
+                  )}
                 </Typography>
               </Grid>
 
@@ -1154,15 +1129,20 @@ function ResearchInnovationOutcomesForm({
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
+                    `No. of IPRs granted: ${t(
+                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
+                    )}`,
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
                   ]}
+                  label="Academic Year"
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.6.2 Total number of OER contributed in the last three years
+                  {t(
+                    "9.6.2 Total number of OER contributed in the last three years"
+                  )}
                 </Typography>
               </Grid>
 
@@ -1176,13 +1156,14 @@ function ResearchInnovationOutcomesForm({
                   name={form9External64.name}
                   value={form9External64.value}
                   option={["No. od OER"]}
+                  label="Academic Year"
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
+                    <Typography>{t("Supporting Document")}</Typography>
                     <HelpTooltip title="e-copies of certificate of registration of patents, copyright, trademark, Geographical Indication (GI) and Design Registration" />
                   </Box>
 
@@ -1207,10 +1188,10 @@ function ResearchInnovationOutcomesForm({
                         namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
                         namePurpose={`form9External6Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".xlsx,.xls"
-                        maxFileSizeMB={2}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form9External6Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
@@ -1263,26 +1244,10 @@ function ResearchInnovationOutcomesForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">9.7 Consultancy and Training</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants received for research projects are not to be included.",
-                      "Consultancy fee from any sister institution / same Trust will not be considered.",
-                      "Corporate training is inclusive of all monetized training",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  9.7 Consultancy and Training
+                  {t("9.7 Consultancy and Training")}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1305,12 +1270,18 @@ function ResearchInnovationOutcomesForm({
                 />
               </Box>
             </Box>
+            {/* <Typography sx={{ mb: 1 }}>
+              {t(
+                "9.7.1 Number of consultancy projects and their revenue during the last three years"
+              )}
+            </Typography> */}
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.7.1.1 Number of consultancy projects year-wise during the
-                  last three years
+                  {t(
+                    "9.7.1 Number of consultancy projects year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1329,8 +1300,9 @@ function ResearchInnovationOutcomesForm({
               {/* 9.7.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.7.1.2 Revenue generated through consultancy projects
-                  year-wise during the last three years
+                  {t(
+                    "9.7.2 Revenue generated through consultancy projects year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1350,15 +1322,16 @@ function ResearchInnovationOutcomesForm({
 
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6" sx={{ mb: 1 }}>
-                  9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.)
-                  in respective disciplines conducted and revenue generated
-                  during the last three years
-                </Typography>
                 <Typography variant="body1" gutterBottom>
-                  9.7.2.1 Number of training programmes year-wise during the
-                  last three years
+                  {t(
+                    "9.7.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                  )}
                 </Typography>
+                {/* <Typography variant="body1" gutterBottom>
+                  {t(
+                    "9.7.2.1 Number of training programmes year-wise during the last three years"
+                  )}
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -1376,8 +1349,9 @@ function ResearchInnovationOutcomesForm({
               {/* 9.7.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  9.7.2.2 Revenue generated through training programmes
-                  year-wise during the last three years
+                  {t(
+                    "9.7.4 Revenue generated through training programmes year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1398,7 +1372,7 @@ function ResearchInnovationOutcomesForm({
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1436,10 +1410,10 @@ function ResearchInnovationOutcomesForm({
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form9External7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -1516,6 +1490,6 @@ function ResearchInnovationOutcomesForm({
       </Grid>
     </Grid>
   );
-}
+};
 
 export default ResearchInnovationOutcomesForm;

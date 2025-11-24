@@ -7,6 +7,7 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
+
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
@@ -19,21 +20,22 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
-import { useAuth } from "@/context/AuthContext";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-export default function LearningSectionForm({
+const LearningSectionForm = ({
   setCountValue,
   disabled,
   QuestionData,
   SubmitForm,
   Ref,
-}) {
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -42,8 +44,8 @@ export default function LearningSectionForm({
   const { values, setFieldValue } = useFormikContext();
 
   const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
-  const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
-    "OtherStrategyDetails"
+  const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
+    "form5OtherStrategyDetails"
   );
   // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
   //   "OtherStrategyDetails"
@@ -123,100 +125,102 @@ export default function LearningSectionForm({
         InstId,
         API_VARIANT_TYPE?.UNIVERSITY
       );
+      if (res) {
+        setCountValue(7);
 
-      setFieldValue(
-        "form5OtherStrategyDetails",
-        res?.pedagogicalApproaches?.otherStrategyDetails
-      );
-      setFieldValue(
-        "form5Strategy",
-        res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5EffectiveUses",
-        res?.learningManagementSystem?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5IndustryAcademiaLinkage",
-        res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AssessmentComponents",
-        res?.assessmentComponents?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AssessmentOtherDetails",
-        res?.assessmentComponents?.otherComponentDetails
-      );
-      setFieldValue(
-        "form5LearningDiversitySupport",
-        res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue(
-        "form5AcademicGrievanceRedressal",
-        res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
-          optionId: item?.optionId,
-          documents: item,
-        }))
-      );
-      setFieldValue("form5TeachingDays", [
-        res?.academicCalendarAdherence?.teachingDays != null
-          ? res.academicCalendarAdherence.teachingDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue(
+          "form5OtherStrategyDetails",
+          res?.pedagogicalApproaches?.otherStrategyDetails
+        );
+        setFieldValue(
+          "form5Strategy",
+          res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5EffectiveUses",
+          res?.learningManagementSystem?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5IndustryAcademiaLinkage",
+          res?.industryAcademiaLinkage?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentComponents",
+          res?.assessmentComponents?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AssessmentOtherDetails",
+          res?.assessmentComponents?.otherComponentDetails
+        );
+        setFieldValue(
+          "form5LearningDiversitySupport",
+          res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form5AcademicGrievanceRedressal",
+          res?.academicGrievanceRedressal?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue("form5TeachingDays", [
+          res?.academicCalendarAdherence?.teachingDays != null
+            ? res.academicCalendarAdherence.teachingDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue("form5ExamToResultDays", [
-        res?.academicCalendarAdherence?.examToResultDays != null
-          ? res.academicCalendarAdherence.examToResultDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue("form5ExamToResultDays", [
+          res?.academicCalendarAdherence?.examToResultDays != null
+            ? res.academicCalendarAdherence.examToResultDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue("form5ResultToDegreeDays", [
-        res?.academicCalendarAdherence?.resultToDegreeDays != null
-          ? res.academicCalendarAdherence.resultToDegreeDays
-          : { year1: "", year2: "", year3: "" },
-      ]);
+        setFieldValue("form5ResultToDegreeDays", [
+          res?.academicCalendarAdherence?.resultToDegreeDays != null
+            ? res.academicCalendarAdherence.resultToDegreeDays
+            : { year1: "", year2: "", year3: "" },
+        ]);
 
-      setFieldValue(
-        "form5Learning7",
-        res?.academicCalendarAdherence?.averageTeachingDays
-      );
-      setFieldValue(
-        "form5Learning72",
-        res?.academicCalendarAdherence?.examToResultAvg
-      );
-      setFieldValue(
-        "form5Learning74",
-        res?.academicCalendarAdherence?.resultToDegreeAvg
-      );
+        // setFieldValue(
+        //   "form5Learning7",
+        //   res?.academicCalendarAdherence?.averageTeachingDays
+        // );
+        // setFieldValue(
+        //   "form5Learning72",
+        //   res?.academicCalendarAdherence?.examToResultAvg
+        // );
+        // setFieldValue(
+        //   "form5Learning74",
+        //   res?.academicCalendarAdherence?.resultToDegreeAvg
+        // );
 
-      setFieldValue(
-        "form5Learning7Doc",
-        res?.academicCalendarAdherence?.supportingDocuments || [
-          {
-            purpose: "",
-            fileId: "",
-            questionId: "5.7",
-            previewUrl: "",
-          },
-        ]
-      );
-      setCountValue(7);
+        setFieldValue(
+          "form5Learning7Doc",
+          res?.academicCalendarAdherence?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "5.7",
+              previewUrl: "",
+            },
+          ]
+        );
+      }
     } catch (err) {
       console.error(err);
     }
@@ -235,15 +239,17 @@ export default function LearningSectionForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
-              {/* <HelpTooltip title="Select all that apply" /> */}
+              <Typography variant="h6">
+                {t("5.1 Pedagogical Approaches")}
+              </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Teaching-learning strategies include
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.1"
                   disabled={
                     disabled ||
                     QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
@@ -253,12 +259,12 @@ export default function LearningSectionForm({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    "Collaborative and Cooperative Learning",
-                    "Individual learning/self-study",
-                    "Technology-based learning",
-                    "Peer teaching",
-                    "Problem-based Learning",
-                    "Any other, please specify",
+                    t("Collaborative and Cooperative Learning"),
+                    t("Individual learning/self-study"),
+                    t("Technology-based learning"),
+                    t("Peer teaching"),
+                    t("Problem-based Learning"),
+                    t("Any other"),
                   ]}
                 />
               </Grid>
@@ -300,7 +306,7 @@ export default function LearningSectionForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.2 Learning Management System
+                {t("5.2 Learning Management System")}
               </Typography>
               <HelpTooltip
                 title={
@@ -318,10 +324,12 @@ export default function LearningSectionForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Effective use of the Institution’s LMS is reflected through
-                  the following:
+                  {t(
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.2"
                   disabled={
                     disabled ||
                     QuestionData?.["5.2"]?.review2?.reviewer2Decision !=
@@ -330,11 +338,12 @@ export default function LearningSectionForm({
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    "Sharing teaching materials",
-                    "Discussion forum and chat rooms",
-                    "Submission of Assignments",
-                    "Assessment of outcomes",
-                    "Blended learning support",
+                    t("Sharing teaching materials"),
+                    t("Discussion forum and chat rooms"),
+                    t("Submission of Assignments"),
+                    t("Assessment of outcomes"),
+                    t("Blended learning support"),
+                    t("No LMS Facility"),
                   ]}
                 />
               </Grid>
@@ -376,17 +385,19 @@ export default function LearningSectionForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.3 Industry -Academia Linkage
+                {t("5.3 Industry -Academia Linkage")}
               </Typography>
               <HelpTooltip title="Sample evaluative report submitted by the students upon completion of field/industry visits may be" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Nature of industry-academia collaborations and activities
-                  including the following:
+                  {t(
+                    "5.3.1 Nature of industry-academia collaborations and activities including the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.3"
                   disabled={
                     disabled ||
                     QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
@@ -395,9 +406,12 @@ export default function LearningSectionForm({
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    "Lectures from Industry experts",
-                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
-                    "Field/Industry visit",
+                    t("Lectures from Industry experts"),
+                    t(
+                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
+                    ),
+                    t("Field/Industry visit"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -438,15 +452,19 @@ export default function LearningSectionForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.4 Assessment Components</Typography>
-              {/* <HelpTooltip title="Select all that apply" /> */}
+              <Typography variant="h6">
+                {t("5.4 Assessment Components")}
+              </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The Continuous Evaluation system involves the following:
+                  {t(
+                    "5.4.1 The Continuous Evaluation system involves the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.4"
                   disabled={
                     disabled ||
                     QuestionData?.["5.4"]?.review2?.reviewer2Decision !=
@@ -456,12 +474,15 @@ export default function LearningSectionForm({
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    "Quiz with MCQ",
-                    "Case Study",
-                    "Projects",
-                    "Assignments",
-                    "Seminar Presentations",
-                    "Any other, please specify",
+                    t("Quiz with MCQ"),
+                    t("Case Study"),
+                    t("Projects"),
+                    t("Assignments"),
+                    t("Seminar Presentations"),
+                    t(
+                      "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -503,16 +524,16 @@ export default function LearningSectionForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.5 Catering to Learning Diversity
+                {t("5.5 Catering to Learning Diversity")}
               </Typography>
-              {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Support for Differential Learning includes:
+                  {t("5.5.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.5"
                   disabled={
                     disabled ||
                     QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
@@ -521,12 +542,13 @@ export default function LearningSectionForm({
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    "Remedial Teaching",
-                    "Bridge Courses",
-                    "Advanced Courses",
-                    "Language Proficiency Courses",
-                    "Teaching and writing examinations in Bharatiya Bhashas",
-                    "Providing textbooks in Bharatiya Bhashas",
+                    t("Remedial Teaching"),
+                    t("Bridge Courses"),
+                    t("Advanced Courses"),
+                    t("Language Proficiency Courses"),
+                    t("Teaching and writing examinations in Bharatiya Bhashas"),
+                    t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -568,16 +590,17 @@ export default function LearningSectionForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.6 Academic Grievances Redressal
+                {t("5.6 Academic Grievances Redressal")}
               </Typography>
               <HelpTooltip title="Sample documents for each option may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Academic-related grievance redressal includes:
+                  {t("5.6.1 Academic-related grievance redressal includes")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="5.6"
                   disabled={
                     disabled ||
                     QuestionData?.["5.6"]?.review2?.reviewer2Decision !=
@@ -586,10 +609,11 @@ export default function LearningSectionForm({
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
-                    "Sharing copies of answer-scripts",
-                    "Re-totaling",
-                    "Re-evaluation",
-                    "Condonation of Shortage of attendance",
+                    t("Sharing copies of answer-scripts"),
+                    t("Re-totaling"),
+                    t("Re-evaluation"),
+                    t("Condonation of Shortage of attendance"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -629,16 +653,10 @@ export default function LearningSectionForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                5.7 Adherence to Academic Calendar
-              </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  5.7 Adherence to Academic Calendar
+                  {t("5.7 Adherence to Academic Calendar")}
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
@@ -653,8 +671,9 @@ export default function LearningSectionForm({
               {/* 5.7.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.1 Average number of teaching days during the last three
-                  years
+                  {t(
+                    "5.7.1 Average number of teaching days during the last three years"
+                  )}
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -667,8 +686,9 @@ export default function LearningSectionForm({
               {/* 5.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.1.1 Number of teaching days year-wise during the last
-                  three years
+                  {t(
+                    "5.7.1.1 Number of teaching days year-wise during the last three years"
+                  )}
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -686,9 +706,9 @@ export default function LearningSectionForm({
               {/* 5.7.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.2 Average number of days from the date of last
-                  semester-end/ year-end examination till the last date of
-                  declaration of results during the last three years
+                  {t(
+                    "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
+                  )}
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -701,9 +721,9 @@ export default function LearningSectionForm({
               {/* 5.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.2.1 Number of days from the date of last semester-end/
-                  year-end examination till the last date declaration of results
-                  year-wise during the last three years
+                  {t(
+                    "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
+                  )}
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -721,9 +741,9 @@ export default function LearningSectionForm({
               {/* 5.7.3 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.7.3 Average number of days taken from declaration of results
-                  to handing over the degree certificate to the student during
-                  the last three years
+                  {t(
+                    "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
+                  )}
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -736,9 +756,9 @@ export default function LearningSectionForm({
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {`5.7.3.1 . Number of days taken from declaration of results to
-                  handing over the degree certificate to the student's year-wise
-                  during the last three years`}
+                  {t(
+                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
+                  )}
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -755,7 +775,7 @@ export default function LearningSectionForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -794,10 +814,10 @@ export default function LearningSectionForm({
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}
                       nameFile={`form5Learning7Doc[${idx}].fileId`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form5Learning7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -874,4 +894,6 @@ export default function LearningSectionForm({
       </Grid>
     </Grid>
   );
-}
+};
+
+export default LearningSectionForm;

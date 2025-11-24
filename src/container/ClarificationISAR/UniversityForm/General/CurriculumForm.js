@@ -21,22 +21,22 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-import YesNoField from "@/components/InputFields/YesNoField";
-import { useAuth } from "@/context/AuthContext";
+import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
+import { useAuth } from "@/context/AuthContext";
+import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
-import { API_VARIANT_TYPE } from "@/utils/constant";
-import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
 
-export default function CurriculumForm({
+const CurriculumForm = ({
   SubmitForm,
   setCountValue,
   disabled,
   QuestionData,
   Ref,
-}) {
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -129,7 +129,7 @@ export default function CurriculumForm({
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments?.[0]
         );
 
         // 1.2 Stakeholder Participation
@@ -274,12 +274,15 @@ export default function CurriculumForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.1 Outcome-based curriculum</Typography>
+              <Typography variant="h6">
+                {t("1.1 Outcome-based curriculum")}
+              </Typography>
               <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              Is the Curriculum framework in alignment with Outcome Based
-              Education (OBE) by defining POs, COs & PEOs / PSOs?
+              {t(
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+              )}
             </Typography>
             <FormControl
               component="fieldset"
@@ -302,10 +305,10 @@ export default function CurriculumForm({
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value.toString() == "true" && (
+            {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                 </Box>
                 <SupportingDocument
@@ -324,7 +327,7 @@ export default function CurriculumForm({
                   maxFileSizeMB={10}
                   fullWidth
                   title="Choose a file"
-                  placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                  placeholder="upload supporting document"
                 />
               </Box>
             )}
@@ -368,7 +371,7 @@ export default function CurriculumForm({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    1.2 Stakeholder Participation
+                    {t("1.2 Stakeholder Participation")}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -384,12 +387,11 @@ export default function CurriculumForm({
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  Inputs on curriculum design received from the following
-                  stakeholders were analyzed and incorporated into the
-                  curriculum during the last three years
+                  {t(
+                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
-                  {/* Pass only the string name (not value) */}
                   <MultiSelectCheckboxField
                     disabled={
                       disabled ||
@@ -402,11 +404,12 @@ export default function CurriculumForm({
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      "Students",
-                      "Teachers",
-                      "Employers / Industry",
-                      "Alumni",
-                      "Feedback from Affiliated Colleges",
+                      t("Students"),
+                      t("Teachers"),
+                      t("Employers / Industry"),
+                      t("Alumni"),
+                      t("Feedback from Affiliated Colleges"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -448,13 +451,16 @@ export default function CurriculumForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.3 Curriculum Flexibility</Typography>
+              <Typography variant="h6">
+                {t("1.3 Curriculum Flexibility")}
+              </Typography>
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              Curriculum flexibility is reflected through the following:
+              {t(
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              )}
             </Typography>
-
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
                 disabled={
@@ -468,12 +474,13 @@ export default function CurriculumForm({
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  "Choice Based Credit System (CBCS)",
-                  "Multiple Entry and Multiple Exit (MEME)",
-                  "Academic Bank of Credits",
-                  "Major / Minor Options",
-                  "Use of Bharatiya Bhashas in Learning and Teaching",
-                  "Open Electives",
+                  t("Choice Based Credit System (CBCS)"),
+                  t("Multiple Entry and Multiple Exit (MEME)"),
+                  t("Academic Bank of Credits"),
+                  t("Major / Minor Options"),
+                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
+                  t("Open Electives"),
+                  t("None of the above"),
                 ]}
               />
             </FormControl>
@@ -515,14 +522,15 @@ export default function CurriculumForm({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                1.4 Practical and Industry Focus
+                {t("1.4 Practical and Industry Focus")}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  1.4.1 Percentage of courses with emphasis on skill-based
-                  training, and/or field work during the last three years
+                  {t(
+                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -532,14 +540,11 @@ export default function CurriculumForm({
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  1.4.1.1 Number of courses with emphasis on skill-based
-                  training, and/or field work during the last three years
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    1.4.1.1 Number of courses with emphasis on skill-based
-                    training, and/or field work during the last three years
+                    {t(
+                      "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
+                    )}
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -564,16 +569,11 @@ export default function CurriculumForm({
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography sx={{ mb: 1 }}>
-                  1.4.2 Percentage of programmes with projects / internships,
-                  (semester-long, summer, winter, etc.) credited into the
-                  curriculum during the latest completed academic year
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    1.4.2 Percentage of programmes with projects / internships,
-                    (semester-long, summer, winter, etc.) credited into the
-                    curriculum during the latest completed academic year
+                    {t(
+                      "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
+                    )}
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -591,9 +591,9 @@ export default function CurriculumForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  1.4.2.1 Number of programmes with projects / internships,
-                  (semester-long, summer, winter, etc.) credited into the
-                  curriculum during the latest completed academic year.
+                  {t(
+                    "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -612,8 +612,9 @@ export default function CurriculumForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  1.4.2.2 Total number of programmes during the latest completed
-                  academic year.
+                  {t(
+                    "1.4.2.2 Total number of programmes during the latest completed academic year."
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -633,7 +634,7 @@ export default function CurriculumForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -673,10 +674,10 @@ export default function CurriculumForm({
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form1Curriculum4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -775,7 +776,7 @@ export default function CurriculumForm({
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -793,7 +794,9 @@ export default function CurriculumForm({
                       t("NSQF only"),
                       t("NHEQF only"),
                       t("NSQF & NHEQF"),
+                      t("None of the above"),
                     ]}
+                    skipDocumentForIndex={[3]}
                   />
                 </FormControl>
               </Grid>
@@ -834,7 +837,9 @@ export default function CurriculumForm({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.6 Indian Knowledge System</Typography>
+              <Typography variant="h6">
+                {t("1.6 Indian Knowledge System")}
+              </Typography>
               <HelpTooltip
                 title={
                   <ul>
@@ -851,7 +856,9 @@ export default function CurriculumForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  The promotion of Indian Knowledge System (IKS) is done through
+                  {t(
+                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -866,9 +873,10 @@ export default function CurriculumForm({
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      "Guest lectures on IKS",
-                      "Workshops/seminars on IKS",
-                      "Components of IKS in core curriculum",
+                      t("Guest lectures on IKS"),
+                      t("Workshops/seminars on IKS"),
+                      t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>
@@ -908,16 +916,10 @@ export default function CurriculumForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                1.7 Online and Blended Learning
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  1.7 Online and Blended Learning
+                  {t("1.7 Online and Blended Learning")}
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
               </Box>
@@ -931,9 +933,9 @@ export default function CurriculumForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Percentage of online courses offered through SWAYAM / SWAYAM
-                  Plus and other platforms recognized by the University, and
-                  credited into the curriculum during the last three years
+                  {t(
+                    "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -944,9 +946,9 @@ export default function CurriculumForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  1.7.1 Number of online courses offered through SWAYAM / SWAYAM
-                  Plus and other platforms recognized by the University,
-                  credited into the curriculum during the last three years
+                  {t(
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -959,14 +961,14 @@ export default function CurriculumForm({
                     }
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1007,7 +1009,7 @@ export default function CurriculumForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form1Curriculum7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
@@ -1099,24 +1101,11 @@ export default function CurriculumForm({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">1.8 Curriculum Revision</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) will be asked",
-                      "Renaming/minor changes in the course content not to be claimed",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">1.8 Curriculum Revision</Typography>
+                <Typography variant="h6">
+                  {t("1.8 Curriculum Revision")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -1140,8 +1129,9 @@ export default function CurriculumForm({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  Percentage of courses introduced or revised across all
-                  programmes during the last three years
+                  {t(
+                    "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1152,8 +1142,9 @@ export default function CurriculumForm({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  1.8.1 Number of courses introduced or revised across all
-                  programmes during the last three years
+                  {t(
+                    "1.8.1.1 Number of courses introduced or revised across all programmes during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1173,7 +1164,7 @@ export default function CurriculumForm({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1214,7 +1205,7 @@ export default function CurriculumForm({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form1Curriculum84.value.map((d, i) =>
                           i === idx ? { ...d, fileItem: file } : d
@@ -1295,4 +1286,6 @@ export default function CurriculumForm({
       </Grid>
     </Grid>
   );
-}
+};
+
+export default CurriculumForm;
