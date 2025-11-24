@@ -54,6 +54,13 @@ function ExtendedProfileHSU({
   const [form0Field3Doc, errorForm0Field3Doc] = useField("form0Field3Doc");
   const [form0Field4, errorForm0Field4] = useField("form0Field4");
   const [form0Field4Doc, errorForm0Field4Doc] = useField("form0Field4Doc");
+  useEffect(() => {
+    const isValidInstId =
+      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
+    if (isValidInstId) {
+      fetchExtendedProfile();
+    }
+  }, [InstId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)

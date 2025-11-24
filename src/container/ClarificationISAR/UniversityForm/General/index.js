@@ -1344,14 +1344,6 @@ export default function UniversityForm({
     setSubmitting(false);
   };
 
-  // Helper to count answered fields in each section
-  const getAnsweredCount = (sectionKey) => {
-    const sectionData = valuesA[sectionKey] || {};
-    // If it's an object, count non-empty values
-    return Object.values(sectionData).filter((v) => v !== "" && v != null)
-      .length;
-  };
-
   return (
     <>
       <Formik
@@ -1391,7 +1383,6 @@ export default function UniversityForm({
                       .slice(0, gi)
                       .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
 
-                  const answered = getAnsweredCount(item.key);
                   const FormComponent = item?.form;
                   return (
                     <Paper

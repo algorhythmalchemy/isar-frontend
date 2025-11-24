@@ -759,7 +759,7 @@ const ResearchInnovationOutcomesForm = ({
                   </Box>
                   <Box mb={2}>
                     <GlobalTemplateDownload
-                      questionId={"9.4b"}
+                      questionId={"9.4"}
                       attributeType={"university"}
                     />
                   </Box>

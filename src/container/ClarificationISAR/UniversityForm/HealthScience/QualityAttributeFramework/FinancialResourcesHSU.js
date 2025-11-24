@@ -25,7 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const FinancialResourcesHSU = ({ setCountValue }) => {
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+const FinancialResourcesHSU = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -183,6 +192,9 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
       {/* 4.1 Capital Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
+          id="4.1"
+          key={"4.1"}
+          ref={Ref}
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
@@ -206,6 +218,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial12.name}
                   value={form4Financial12.value}
                   option={[
@@ -243,6 +260,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.1.1"}
                       nameFile={`form4Financial12Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial12Doc[${idx}].previewUrl`}
@@ -272,6 +294,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
                     {form4Financial12Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial12Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -284,6 +311,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     {idx === form4Financial12Doc.value.length - 1 &&
                       form4Financial12Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial12Doc", "4.1.1")
@@ -309,6 +341,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial14.name}
                   value={form4Financial14.value}
                   option={[
@@ -346,6 +383,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.1.2"}
                       nameFile={`form4Financial14Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial14Doc[${idx}].previewUrl`}
@@ -375,6 +417,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
                     {form4Financial14Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial14Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -387,6 +434,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     {idx === form4Financial14Doc.value.length - 1 &&
                       form4Financial14Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial14Doc", "4.1.2")
@@ -401,6 +453,27 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.1"
+                />
+              )}
+
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -410,6 +483,9 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.2"
+          key={"4.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -430,6 +506,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial22.name}
                   value={form4Financial22.value}
                   option={[
@@ -467,6 +548,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.2.1"}
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
@@ -496,6 +582,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
                     {form4Financial21Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial21Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -508,6 +599,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     {idx === form4Financial21Doc.value.length - 1 &&
                       form4Financial21Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial21Doc", "4.2.1")
@@ -533,6 +629,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial24.name}
                   value={form4Financial24.value}
                   option={[
@@ -570,6 +671,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.2.2"}
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
@@ -599,6 +705,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
 
                     {form4Financial22Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial22Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -611,6 +722,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                     {idx === form4Financial22Doc.value.length - 1 &&
                       form4Financial22Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial22Doc", "4.2.2")
@@ -625,6 +741,27 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.2"
+                />
+              )}
+
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -650,6 +787,11 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="4.3"
                   name="form4Financial3"
                   value={form4Financial3.value}
@@ -662,6 +804,27 @@ const FinancialResourcesHSU = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.3"
+                />
+              )}
+
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

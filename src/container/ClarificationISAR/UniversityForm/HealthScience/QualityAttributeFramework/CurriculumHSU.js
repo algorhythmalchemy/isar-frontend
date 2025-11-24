@@ -23,14 +23,19 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
-
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const CurriculumHSU = ({ setCountValue }) => {
+const CurriculumHSU = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -202,6 +207,9 @@ const CurriculumHSU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.1"
+          key={"1.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -226,6 +234,13 @@ const CurriculumHSU = ({ setCountValue }) => {
               )}
             >
               <YesNoField
+                disabled={
+                  disabled ||
+                  QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                    undefined ||
+                  QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                    "rejected"
+                }
                 name={form1Curriculum1.name}
                 value={form1Curriculum1.value}
               />
@@ -244,6 +259,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                   />
                 </Box>
                 <SupportingDocument
+                  disabled={
+                    disabled ||
+                    QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                      undefined ||
+                    QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                      "rejected"
+                  }
                   QuestionId={"1.1"}
                   namePurpose={`${form1Curriculum1Doc.name}.purpose`}
                   nameFile={`${form1Curriculum1Doc.name}.fileId`}
@@ -256,6 +278,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 />
               </Box>
             )}
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.1"
+                />
+              )}
+
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -265,6 +308,9 @@ const CurriculumHSU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.2"
+          key={"1.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -293,6 +339,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
                     QuestionId={"1.2"}
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
@@ -308,6 +361,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.2"
+                />
+              )}
+
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -317,6 +391,9 @@ const CurriculumHSU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.3"
+          key={"1.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -336,6 +413,13 @@ const CurriculumHSU = ({ setCountValue }) => {
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
+                disabled={
+                  disabled ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision ===
+                    undefined ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision !==
+                    "rejected"
+                }
                 QuestionId={"1.3"}
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
@@ -350,6 +434,28 @@ const CurriculumHSU = ({ setCountValue }) => {
                 ]}
               />
             </FormControl>
+
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.3"
+                />
+              )}
+
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -359,6 +465,9 @@ const CurriculumHSU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.4"
+          key={"1.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -375,6 +484,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"1.4"}
                     name="form1Curriculum4"
                     value={form1Curriculum4.value}
@@ -388,6 +504,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.4"
+                />
+              )}
+
+            {QuestionData?.["1.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -425,6 +562,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.5"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.5"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"1.5"}
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
@@ -438,6 +582,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.5"
+                />
+              )}
+
+            {QuestionData?.["1.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -489,6 +654,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.6"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.6"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
                     label={t("Please Enter Number")}
@@ -524,6 +696,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["1.6"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.6"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"1.6"}
                       nameFile={`form1Curriculum7Doc[${idx}].fileId`}
                       namepreviewUrl={`form1Curriculum7Doc[${idx}].previewUrl`}
@@ -553,6 +732,13 @@ const CurriculumHSU = ({ setCountValue }) => {
 
                     {form1Curriculum7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["1.6"]?.review2?.reviewer2Decision ===
+                            undefined ||
+                          QuestionData?.["1.6"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form1Curriculum7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -565,6 +751,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                     {idx === form1Curriculum7Doc.value.length - 1 &&
                       form1Curriculum7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["1.6"]?.review2
+                              ?.reviewer2Decision === undefined ||
+                            QuestionData?.["1.6"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form1Curriculum7Doc", "1.6")
@@ -579,6 +772,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["1.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.6"
+                />
+              )}
+
+            {QuestionData?.["1.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -604,6 +818,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.7"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"1.7"}
                     name="form1Curriculum17"
                     value={form1Curriculum17.value}
@@ -627,6 +848,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.7"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.7]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.7"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.7"
+                />
+              )}
+
+            {QuestionData?.["1.7"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.7"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -652,6 +894,13 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.8"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.8"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"1.8"}
                     name="form1Curriculum8"
                     value={form1Curriculum8.value}
@@ -670,6 +919,27 @@ const CurriculumHSU = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.8"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.8]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.8"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.8"
+                />
+              )}
+
+            {QuestionData?.["1.8"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.8"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.8"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
