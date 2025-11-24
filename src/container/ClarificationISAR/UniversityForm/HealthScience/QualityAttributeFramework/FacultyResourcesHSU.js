@@ -43,12 +43,15 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
   const [form2Faculty5, errorForm2Faculty5] = useField("form2Faculty5");
   const [form2Faculty6, errorForm2Faculty6] = useField("form2Faculty6");
   const [form2Faculty7, errorForm2Faculty7] = useField("form2Faculty7");
+  const [form2Faculty7Doc, errorForm2Faculty7Doc] =
+    useField("form2Faculty7Doc");
+  const [form2Faculty8, errorForm2Faculty8] = useField("form2Faculty8");
   const [form2Faculty8Doc, errorForm2Faculty8Doc] =
     useField("form2Faculty8Doc");
   const [form2Faculty9, errorForm2Faculty9] = useField("form2Faculty9");
-  const [form2Faculty10, errorForm2Faculty10] = useField("form2Faculty10");
-  const [form2Faculty11Doc, errorForm2Faculty11Doc] =
-    useField("form2Faculty11Doc");
+  const [form2Faculty10Doc, errorForm2Faculty10Doc] =
+    useField("form2Faculty10Doc");
+  // const [form2Faculty11, errorForm2Faculty11] = useField("form2Faculty11");
   const [form2Faculty12, errorForm2Faculty12] = useField("form2Faculty12");
   const [form2Faculty13Doc, errorForm2Faculty13Doc] =
     useField("form2Faculty13Doc");
@@ -80,110 +83,105 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchFacultyResources = () => {
-    getFacultyResources(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(3);
-          // // 2.1 Faculty-Student Ratio
-          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-          // // 2.2 Faculty Quality
-          // // 2.2.1 Percentage of teachers with doctoral degrees
-          // setFieldValue(
-          //   "form2Faculty2",
-          //   res?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty3",
-          //   res?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty4Doc",
-          //   res?.facultyQualityDoctoralDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.2.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // // 2.2.2 Average Experience
-          // setFieldValue(
-          //   "form2Faculty5",
-          //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty6",
-          //   res?.facultyQualityExperienceDto
-          //     ?.totalFacultyTeachingExperienceYears || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty7Doc",
-          //   res?.facultyQualityExperienceDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.2.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // // 2.3 Faculty Development
-          // // 2.3.1 Teachers in development programs
-          // setFieldValue(
-          //   "form2Faculty8",
-          //   res?.facultyDevelopmentDto
-          //     ?.teachersInDevelopmentProgramsPercentage || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty9",
-          //   res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty11Doc ",
-          //   res?.facultyDevelopmentDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.3.1.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // // 2.3.2 Faculty Sponsored for Training
-          // // setFieldValue(
-          // //   "form2Faculty11",
-          // //   res?.facultyDevelopmentTrainingDto
-          // //     ?.facultySponsoredForTrainingPercentage || ""
-          // // );
-          // setFieldValue(
-          //   "form2Faculty12",
-          //   res?.facultyDevelopmentTrainingDto
-          //     ?.facultySponsoredForTrainingCount || ""
-          // );
-          // setFieldValue(
-          //   "form2Faculty13Doc",
-          //   res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "2.3.2.1",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchFacultyResources = async () => {
+    try {
+      const res = await getFacultyResources(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(3);
+
+        // Faculty-Student Ratio
+        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
+
+        // 2.2.1 Percentage of teachers with doctoral degrees
+        // setFieldValue(
+        //   "form2Faculty2",
+        //   res?.facultyQualityDoctoralDto
+        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
+        // );
+        setFieldValue(
+          "form2Faculty3",
+          res?.facultyQualityDoctoralDto
+            ?.teachersWithDoctoralOrEquivalentCount || ""
+        );
+        setFieldValue(
+          "form2Faculty4Doc",
+          res?.facultyQualityDoctoralDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.2.1.1", previewUrl: "" },
+          ]
+        );
+
+        // 2.2.2 Average Experience
+        // setFieldValue(
+        //   "form2Faculty5",
+        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
+        // );
+        setFieldValue(
+          "form2Faculty6",
+          res?.facultyQualityExperienceDto
+            ?.totalFacultyTeachingExperienceYears || ""
+        );
+        setFieldValue(
+          "form2Faculty7Doc",
+          res?.facultyQualityExperienceDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.2.2.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form2Faculty7",
+          res?.facultyQualityIndustryExperienceDto
+            ?.totalFacultyIndustryExperience || ""
+        );
+        setFieldValue(
+          "form2Faculty8Doc",
+          res?.facultyQualityIndustryExperienceDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.2.3.1", previewUrl: "" },
+          ]
+        );
+
+        // 2.3.1 Teachers in development programs
+        // setFieldValue(
+        //   "form2Faculty8",
+        //   res?.facultyDevelopmentDto
+        //     ?.teachersInDevelopmentProgramsPercentage || ""
+        // );
+        setFieldValue(
+          "form2Faculty9",
+          res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
+        );
+        setFieldValue(
+          "form2Faculty10Doc",
+          res?.facultyDevelopmentDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.3.1", previewUrl: "" },
+          ]
+        );
+
+        // 2.3.2 Faculty Sponsored for Training
+        // setFieldValue(
+        //   "form2Faculty11",
+        //   res?.facultyDevelopmentTrainingDto
+        //     ?.facultySponsoredForTrainingPercentage || ""
+        // );
+        setFieldValue(
+          "form2Faculty12",
+          res?.facultyDevelopmentTrainingDto
+            ?.facultySponsoredForTrainingCount || ""
+        );
+        setFieldValue(
+          "form2Faculty13Doc",
+          res?.facultyDevelopmentTrainingDto?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "2.3.2", previewUrl: "" },
+          ]
+        );
+      } else {
+        console.error("No data found");
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -243,17 +241,17 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
+
             <Grid container direction="column" spacing={2}>
-              {/* 2.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.1 Percentage of teachers with doctoral degrees and similar qualifications"
                   )}
-                </Typography>
-                <Typography gutterBottom>
+                </Typography> */}
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
+                    "2.2.1 Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -263,9 +261,8 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.1.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.1.1 Number of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                   )}
@@ -278,7 +275,6 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.1 Doc */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -295,6 +291,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }
                   />
                 </Box>
+
                 {form2Faculty4Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
@@ -306,27 +303,33 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.1.1"}
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty4Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty4Doc: updated })
+                        );
                       }}
                     />
+
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -337,6 +340,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
+
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
@@ -353,14 +357,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-              {/* 2.2.2 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                {/* <Typography sx={{ mb: 1 }}>
                   {t("2.2.2 Average Experience")}
-                </Typography>
-                <Typography gutterBottom>
+                </Typography> */}
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    "2.2.2 Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -370,9 +373,8 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
                     "2.2.2.1 Total teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                   )}
@@ -385,7 +387,89 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.3.1 */}
+
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{t(item)}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+                {form2Faculty7Doc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      QuestionId={"2.2.2.1"}
+                      nameFile={`form2Faculty7Doc[${idx}].fileId`}
+                      namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
+                      namePurpose={`form2Faculty7Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                      onChange={(file) => {
+                        const updated = form2Faculty7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileId: file } : d
+                        );
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty7Doc: updated })
+                        );
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form2Faculty7Doc.value.map((d, i) =>
+                          i === idx ? { ...d, purpose: desc } : d
+                        );
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty7Doc: updated })
+                        );
+                      }}
+                    />
+
+                    {form2Faculty7Doc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() => handleRemove("form2Faculty7Doc", idx)}
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {idx === form2Faculty7Doc.value.length - 1 &&
+                      form2Faculty7Doc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd("form2Faculty7Doc", "2.2.2.1")
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
@@ -405,7 +489,6 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.2.3 Doc */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -433,6 +516,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.2.3.1"}
                       nameFile={`form2Faculty8Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty8Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty8Doc[${idx}].purpose`}
@@ -445,15 +529,20 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         const updated = form2Faculty8Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty8Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty8Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty8Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty8Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty8Doc: updated })
+                        );
                       }}
                     />
+
                     {form2Faculty8Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -464,12 +553,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
+
                     {idx === form2Faculty8Doc.value.length - 1 &&
                       form2Faculty8Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form2Faculty8Doc", "2.2.2.1")
+                            handleAdd("form2Faculty8Doc", "2.2.3.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -512,43 +602,41 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
-                  questionId={"2.3"}
+                  questionId={"2.2"}
                   attributeType={"university"}
                 />
               </Box>
             </Box>
 
             <Grid container direction="column" spacing={2}>
-              {/* 2.3 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
+
                 <FormControl component="fieldset">
                   <AutoFieldText
-                    name={form2Faculty9.name}
-                    value={form2Faculty9.value}
+                    name={form2Faculty8.name}
+                    value={form2Faculty8.value}
                   />
                 </FormControl>
               </Grid>
-              {/* 2.3.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
-                    name={form2Faculty10.name}
-                    value={form2Faculty10.value}
-                    label={t("Please Enter Number")}
+                    name={form2Faculty9.name}
+                    value={form2Faculty9.value}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
-              {/* 2.3.1 Doc */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -565,7 +653,8 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }
                   />
                 </Box>
-                {form2Faculty11Doc.value?.map((item, idx) => (
+
+                {form2Faculty10Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -576,43 +665,50 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      nameFile={`form2Faculty11Doc [${idx}].fileId`}
-                      namepreviewUrl={`form2Faculty11Doc [${idx}].previewUrl`}
-                      namePurpose={`form2Faculty11Doc [${idx}].purpose`}
+                      QuestionId={"2.3.1"}
+                      nameFile={`form2Faculty10Doc[${idx}].fileId`}
+                      namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
+                      namePurpose={`form2Faculty10Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
-                        const updated = form2Faculty11Doc.value.map((d, i) =>
+                        const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty11Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
-                        const updated = form2Faculty11Doc.value.map((d, i) =>
+                        const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty11Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty10Doc: updated })
+                        );
                       }}
                     />
-                    {form2Faculty11Doc.value.length > 1 && (
+
+                    {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
                         size="small"
-                        onClick={() => handleRemove("form2Faculty11Doc ", idx)}
+                        onClick={() => handleRemove("form2Faculty10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
                         aria-label="Remove this document"
                       >
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
-                    {idx === form2Faculty11Doc.value.length - 1 &&
-                      form2Faculty11Doc.value.length < 5 && (
+
+                    {idx === form2Faculty10Doc.value.length - 1 &&
+                      form2Faculty10Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form2Faculty11Doc ", "2.3.1.1")
+                            handleAdd("form2Faculty10Doc", "2.3.1")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
@@ -623,11 +719,11 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-              {/* 2.3.2 */}
+
               <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
+                <Typography sx={{ mb: 1 }}>
                   {t(
-                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects fellowships, etc. during the last three years"
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -638,7 +734,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                   />
                 </FormControl>
               </Grid>
-              {/* 2.3.2. Doc */}
+
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -655,6 +751,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }
                   />
                 </Box>
+
                 {form2Faculty13Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
@@ -666,6 +763,7 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"2.3.2"}
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty13Doc[${idx}].purpose`}
@@ -678,15 +776,20 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty13Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form2Faculty13Doc: updated })
+                        );
                       }}
                     />
+
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
                         size="small"
@@ -697,12 +800,13 @@ const FacultyResourcesHSU = ({ setCountValue }) => {
                         <DeleteOutlineOutlinedIcon fontSize="small" />
                       </IconButton>
                     )}
+
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton
                           size="small"
                           onClick={() =>
-                            handleAdd("form2Faculty13Doc", "2.3.2.1")
+                            handleAdd("form2Faculty13Doc", "2.3.2")
                           }
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"

@@ -7,19 +7,18 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-
 import CheckIcon from "@mui/icons-material/Check";
 
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-
-import useNotifier from "@/components/NotifierProvider/useNotifier";
+import * as Yup from "yup";
 
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
+  submitExtendedProfile,
   submitFacultyResources,
   submitFinancialResourcesManagement,
   submitGovernanceAdministration,
@@ -30,14 +29,15 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationHSU";
-
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
-
-import { setHSUniversityStep } from "@/store/ISARSlices/University/healthScience";
-
-import { API_VARIANT_TYPE } from "@/utils/constant";
+import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
+import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+import { API_VARIANT_TYPE } from "@/utils/constant";
+import { stepSchemas } from "./Validation";
+
+const ExtendedProfileHSU = lazy(() => import("./ExtendedProfileHSU"));
 
 // Section A Forms
 const CurriculumHSU = lazy(() => import("./CurriculumHSU"));
@@ -45,7 +45,7 @@ const FacultyResourcesHSU = lazy(() => import("./FacultyResourcesHSU"));
 const InfrastructureHSU = lazy(() => import("./InfrastructureHSU"));
 const FinancialResourcesHSU = lazy(() => import("./FinancialResourcesHSU"));
 // Section B Forms
-const LearningTeachingHSU = lazy(() => import("./LearningAndTeachingHSU"));
+const LearningAndTeachingHSU = lazy(() => import("./LearningAndTeachingHSU"));
 const ExtendedCurricularHSU = lazy(() => import("./ExtendedCurricularHSU"));
 const GovernanceAndAdministrationHSU = lazy(() =>
   import("./GovernanceAndAdministrationHSU")
@@ -58,21 +58,44 @@ const ResearchAndInnovationHSU = lazy(() =>
 const SustainabilityOutcomesHSU = lazy(() =>
   import("./SustainabilityOutcomesHSU")
 );
-// Section D Form
-const UniquenessImpactHSU = lazy(() => import("./UniquenessImpactHSU"));
 
-const QAFHSU = () => {
+const questionShape = Yup.object().shape({
+  clarification: Yup.object().shape({
+    heiResponse: Yup.string().when(
+      "review2.reviewer2Decision",
+      (depValue, schema) => {
+        if (depValue === false) {
+          return schema
+            .required(
+              "Clarification is required when reviewer2Decision is false"
+            )
+            .min(5, "Minimum 5 characters")
+            .max(500, "Maximum 500 characters");
+        }
+        return schema.nullable();
+      }
+    ),
+  }),
+});
+
+export default function HealthScienceU({
+  disabled,
+  status,
+  data,
+  SectinKey,
+  FieldId,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
-
-  const { HSUniversityCurrentStep, valuesA } = useSelector(
-    (s) => s.isarhsuform
+  const { currentStep, valuesA, valuesB } = useSelector(
+    (s) => s.isarqualityform
   );
 
+  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -86,136 +109,202 @@ const QAFHSU = () => {
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
-  const sectionRefs = useRef({});
+  const FinalDataHeiUpdate = async () => {
+    const payload = {
+      status: "r2-marking-pending",
+    };
+    try {
+      const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
+      notify({
+        message: res?.message || "Submitted Successfully",
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (error) {
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
 
+  const sectionRefs = useRef({});
   // Group sections under headings
   const sectionGroups = [
     {
-      header: t("A. Input Attribute"),
+      header: "Extended Profile",
       sections: [
         {
+          id: 0,
+          key: "Extended Profile",
+          title: "0. Extended Profile",
+          questions: 3,
+          form: ExtendedProfileHSU,
+          total: extendProfileFormCount,
+          setCount: setExtendProfileFormCount,
+          questionData: data?.["extendedProfile"]?.["0"]?.questions,
+        },
+      ],
+    },
+    {
+      header: "A. Input Attribute",
+      sections: [
+        {
+          id: 1,
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
-          form: CurriculumHSU,
           total: curriculumFormCount,
+          form: CurriculumHSU,
           setCount: setCurriculumFormCount,
+          questionData: data?.["a"]?.["1"]?.questions,
         },
         {
+          id: 2,
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
-          form: FacultyResourcesHSU,
           total: facultyFormCount,
+          form: FacultyResourcesHSU,
           setCount: setFacultyFormCount,
+          questionData: data?.["a"]?.["2"]?.questions,
         },
         {
+          id: 3,
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 6,
-          form: InfrastructureHSU,
           total: infrastructureFormCount,
+          form: InfrastructureHSU,
           setCount: setInfrastructureFormCount,
+          questionData: data?.["a"]?.["3"]?.questions,
         },
         {
+          id: 4,
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 3,
-          form: FinancialResourcesHSU,
           total: financialFormCount,
+          form: FinancialResourcesHSU,
           setCount: setFinancialFormCount,
+          questionData: data?.["a"]?.["4"]?.questions,
         },
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
+          id: 5,
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
-          form: LearningTeachingHSU,
           total: learningTeachingFormCount,
+          form: LearningAndTeachingHSU,
           setCount: setLearningTeachingFormCount,
+          questionData: data?.["b"]?.["5"]?.questions,
         },
         {
-          key: "extendedCurricular",
-          title: t("6. Extended Curricular Engagements"),
-          questions: 6,
-          form: ExtendedCurricularHSU,
+          id: 6,
+          key: "Extended",
+          title: "6. Extended Curricular Engagements",
+          questions: 7,
           total: extendedFormCount,
+          form: ExtendedCurricularHSU,
           setCount: setExtendedFormCount,
+          questionData: data?.["b"]?.["6"]?.questions,
         },
         {
+          id: 7,
           key: "Governance",
-          title: t("7. Governance & Administration"),
-          questions: 11,
-          form: GovernanceAndAdministrationHSU,
+          title: "7. Governance & Administration",
+          questions: 7,
           total: governanceFormCount,
+          form: GovernanceAndAdministrationHSU,
           setCount: setGovernanceFormCount,
+          questionData: data?.["b"]?.["7"]?.questions,
         },
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
+          id: 8,
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
-          questions: 4,
-          form: StudentOutcomesHSU,
+          title: "8. Student Outcomes",
+          questions: 10,
           total: studentOutcomesFormCount,
+          form: StudentOutcomesHSU,
           setCount: setStudentOutcomesFormCount,
+          questionData: data?.["c"]?.["8"]?.questions,
         },
         {
-          key: "researchInnovationOutcomes",
-          title: t("9. Research & Innovation Outcomes"),
-          questions: 6,
-          form: ResearchAndInnovationHSU,
+          id: 9,
+          key: "researchInnovation",
+          title: "9. Research & Innovation Outcomes",
+          questions: 7,
           total: researchInnovationFormCount,
+          form: ResearchAndInnovationHSU,
           setCount: setResearchInnovationFormCount,
+          questionData: data?.["c"]?.["9"]?.questions,
         },
         {
-          key: "sustainabilityOutcomes",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
-          questions: 4,
-          form: SustainabilityOutcomesHSU,
+          id: 10,
+          key: "Sustainability",
+          title: "10. Sustainability Outcomes including Green Initiatives",
+          questions: 7,
           total: sustainabilityFormCount,
+          form: SustainabilityOutcomesHSU,
           setCount: setSustainabilityFormCount,
-        },
-      ],
-    },
-    {
-      header: t("D. Extended Attribute"),
-      sections: [
-        {
-          key: "uniquenessImpact",
-          title: t("11. Uniqueness‑Impact/Situatedness"),
-          questions: 1,
-          form: UniquenessImpactHSU,
-          total: uniquenessFormCount,
-          setCount: setUniquenessFormCount,
+          questionData: data?.["c"]?.["10"]?.questions,
         },
       ],
     },
   ];
 
   useEffect(() => {
-    // Find which sectionKey corresponds to HSUniversityCurrentStep
-    let count = 0;
-    outer: for (const group of sectionGroups) {
-      for (const section of group.sections) {
-        if (count === HSUniversityCurrentStep) {
-          const node = sectionRefs.current[section.key];
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          break outer;
-        }
-        count++;
-      }
+    if (FieldId && sectionRefs.current[FieldId]) {
+      sectionRefs.current[FieldId].scrollIntoView({
+        behavior: "smooth",
+        block: "start", // or "center", "nearest"
+      });
     }
-  }, [HSUniversityCurrentStep]);
+  }, [FieldId]);
+  const submitCurriculumForm0 = async (payload) => {
+    try {
+      const res = await submitExtendedProfile(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCurriculumFormCount(3);
+        // dispatch(setCollegeAFCStep(null));
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -226,24 +315,19 @@ const QAFHSU = () => {
       );
       if (res) {
         setCurriculumFormCount(8);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setStep(null))
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -258,24 +342,19 @@ const QAFHSU = () => {
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -289,31 +368,26 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setInfrastructureFormCount(5);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setInfrastructureFormCount(6);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
   };
 
-  const submitFinancialResourcesForm4 = async (payload) => {
+  const submitFinancialResourcesManagementForm4 = async (payload) => {
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -321,31 +395,25 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setFinancialFormCount(1);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setFinancialFormCount(3);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
   };
-
-  const submitLearningTeachingForm5 = async (payload) => {
+  const submitSubmitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -354,30 +422,25 @@ const QAFHSU = () => {
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
   };
 
-  const submitExtendedCurricularForm6 = async (payload) => {
+  const submitExtendedCurricularEngagementsForm6 = async (payload) => {
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -385,31 +448,26 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(6);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setExtendedFormCount(7);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
   };
 
-  const submitGovernanceAndAdministrationForm7 = async (payload) => {
+  const submitGovernanceAdministrationForm7 = async (payload) => {
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -417,25 +475,20 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(8);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setGovernanceFormCount(7);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -449,25 +502,20 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setStudentOutcomesFormCount(10);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -481,25 +529,20 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setResearchInnovationFormCount(4);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setResearchInnovationFormCount(7);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -513,25 +556,20 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(4);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        setSustainabilityFormCount(7);
+        // dispatch(setStep(null));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
@@ -545,39 +583,63 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setUniquenessFormCount(1);
-        dispatch(setHSUniversityStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        router.push(routes?.ISAR_HS_UNIVERSITY_STUDENT_DETAILS);
+        setUniquenessFormCount(4);
+        // dispatch(setStep(null));
+
+        router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     }
   };
 
   const handleNext = (stepValues, { setSubmitting }) => {
-    if (HSUniversityCurrentStep == 0) {
+    if (currentStep == 0) {
+      const payload = {
+        lastThreeYearStudentsCountYear1: Number(
+          stepValues?.form0Field1[0]?.year1
+        ),
+        lastThreeYearStudentsCountYear2: Number(
+          stepValues?.form0Field1[0]?.year2
+        ),
+        lastThreeYearStudentsCountYear3: Number(
+          stepValues?.form0Field1[0]?.year3
+        ),
+        sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
+        lastThreeYearTeachersCountYear1: Number(
+          stepValues?.form0Field2[0]?.year1
+        ),
+        lastThreeYearTeachersCountYear2: Number(
+          stepValues?.form0Field2[0]?.year2
+        ),
+        lastThreeYearTeachersCountYear3: Number(
+          stepValues?.form0Field2[0]?.year3
+        ),
+        sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
+        lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
+        sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
+      };
+      submitCurriculumForm0(payload);
+    } else if (currentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          obeAligned: stepValues?.form1Curriculum1,
+          supportingDocuments:
+            stepValues?.form1Curriculum1 === "true"
+              ? [stepValues?.form1Curriculum1Doc]
+              : null,
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -610,12 +672,8 @@ const QAFHSU = () => {
           id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum5?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum5?.map(
-                (item) => item?.documents
-              ),
+              optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+              documents: [stepValues?.form1Curriculum5?.documents],
             },
           ],
         },
@@ -643,8 +701,9 @@ const QAFHSU = () => {
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
+
       submitCurriculumForm1(form1PayLoad);
-    } else if (HSUniversityCurrentStep == 1) {
+    } else if (currentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -673,7 +732,7 @@ const QAFHSU = () => {
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (HSUniversityCurrentStep == 2) {
+    } else if (currentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -767,11 +826,7 @@ const QAFHSU = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: {
-            year1: stepValues?.form3Infrastructure2Year1,
-            year2: stepValues?.form3Infrastructure2Year2,
-            year3: stepValues?.form3Infrastructure2Year3,
-          },
+          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
@@ -812,7 +867,7 @@ const QAFHSU = () => {
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (HSUniversityCurrentStep == 3) {
+    } else if (currentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         capitalData: {
@@ -849,8 +904,8 @@ const QAFHSU = () => {
           ),
         },
       };
-      submitFinancialResourcesForm4(form4PayLoad);
-    } else if (HSUniversityCurrentStep == 4) {
+      submitFinancialResourcesManagementForm4(form4PayLoad);
+    } else if (currentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -928,8 +983,8 @@ const QAFHSU = () => {
           resultToDegreeAvg: 0,
         },
       };
-      submitLearningTeachingForm5(form5PayLoad);
-    } else if (HSUniversityCurrentStep == 5) {
+      submitSubmitLearningTeachingForm5(form5PayLoad);
+    } else if (currentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -995,17 +1050,16 @@ const QAFHSU = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };
-      submitExtendedCurricularForm6(form6PayLoad);
-    } else if (HSUniversityCurrentStep == 6) {
+      submitExtendedCurricularEngagementsForm6(form6PayLoad);
+    } else if (currentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -1100,8 +1154,8 @@ const QAFHSU = () => {
           ),
         },
       };
-      submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (HSUniversityCurrentStep == 7) {
+      submitGovernanceAdministrationForm7(form7Payload);
+    } else if (currentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -1132,7 +1186,7 @@ const QAFHSU = () => {
         },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (HSUniversityCurrentStep == 8) {
+    } else if (currentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -1185,7 +1239,7 @@ const QAFHSU = () => {
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (HSUniversityCurrentStep == 9) {
+    } else if (currentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1230,7 +1284,7 @@ const QAFHSU = () => {
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (HSUniversityCurrentStep == 10) {
+    } else if (currentStep == 11) {
       // Uniqueness & Impact Form
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
@@ -1272,16 +1326,26 @@ const QAFHSU = () => {
     setSubmitting(false);
   };
 
+  // Helper to count answered fields in each section
+  const getAnsweredCount = (sectionKey) => {
+    const sectionData = valuesA[sectionKey] || {};
+    // If it's an object, count non-empty values
+    return Object.values(sectionData).filter((v) => v !== "" && v != null)
+      .length;
+  };
+
   return (
-    <Box>
-      <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
-      </Typography>
+    <>
       <Formik
         initialValues={{
           ...valuesA,
+          ...valuesB,
+          ...data["extendedProfile"],
+          ...data["a"],
+          ...data["b"],
+          ...data["c"],
         }}
-        validationSchema={stepSchemas[HSUniversityCurrentStep]}
+        validationSchema={stepSchemas[currentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1308,6 +1372,8 @@ const QAFHSU = () => {
                     sectionGroups
                       .slice(0, gi)
                       .reduce((sum, grp) => sum + grp.sections.length, 0) + idx;
+
+                  const answered = getAnsweredCount(item.key);
                   const FormComponent = item?.form;
                   return (
                     <Paper
@@ -1320,16 +1386,13 @@ const QAFHSU = () => {
                         width: "95%",
                         mx: "auto",
                       }}
-                      ref={(el) => (sectionRefs.current[item.key] = el)}
                     >
                       <Accordion
-                        expanded={HSUniversityCurrentStep === globalIndex}
+                        expanded={currentStep == globalIndex}
                         onChange={() =>
                           dispatch(
-                            setHSUniversityStep(
-                              HSUniversityCurrentStep === globalIndex
-                                ? null
-                                : globalIndex
+                            setStep(
+                              currentStep == globalIndex ? null : globalIndex
                             )
                           )
                         }
@@ -1389,14 +1452,20 @@ const QAFHSU = () => {
                           <Suspense
                             fallback={<Typography>Loading form…</Typography>}
                           >
-                            <FormComponent setCountValue={item?.setCount} />
+                            <FormComponent
+                              setCountValue={item?.setCount}
+                              QuestionData={item?.questionData}
+                              disabled={disabled}
+                              SubmitForm={submitForm}
+                              Ref={(el) => (sectionRefs.current[FieldId] = el)}
+                            />
                           </Suspense>
-                          <Box mt={2} display="flex" justifyContent="flex-end">
+                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
                             {globalIndex > 0 && (
                               <Button
                                 variant="outlined"
                                 onClick={() =>
-                                  dispatch(setHSUniversityStep(globalIndex - 1))
+                                  dispatch(setStep(globalIndex - 1))
                                 }
                                 sx={{ mr: 1 }}
                               >
@@ -1405,12 +1474,17 @@ const QAFHSU = () => {
                             )}
                             <Button
                               variant="contained"
-                              disabled={isSubmitting}
+                              disabled={
+                                isSubmitting ||
+                                disabled ||
+                                !item?.questionData ||
+                                Object.keys(item?.questionData).length === 0
+                              }
                               onClick={submitForm}
                             >
-                              {t("Save & Next")}
+                              {t("Save")}
                             </Button>
-                          </Box>
+                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
@@ -1421,8 +1495,24 @@ const QAFHSU = () => {
           </Form>
         )}
       </Formik>
-    </Box>
+      {!disabled && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Button
+            variant="contained"
+            onClick={() => {
+              FinalDataHeiUpdate();
+            }}
+          >
+            Submit To Coordinator
+          </Button>
+        </Box>
+      )}
+    </>
   );
-};
-
-export default QAFHSU;
+}

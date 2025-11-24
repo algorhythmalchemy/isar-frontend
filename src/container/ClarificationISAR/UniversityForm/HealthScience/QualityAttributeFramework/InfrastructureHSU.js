@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
@@ -22,10 +21,9 @@ import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import HospitalDataTable from "@/components/InputFields/HospitalDataTable";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LaboratoryInvestigationsTable from "@/components/InputFields/LaboratoryInvestigationsTable";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import OpdLpdTable from "@/components/InputFields/OpdLpdTable";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -41,7 +39,10 @@ const table1 = [
     label:
       "Teaching Laboratories / Clinical skill Laboratories/ Teaching Hospital/Diagnostic Laboratory",
   },
-  { id: 2, label: "Simulation Centre" },
+  {
+    id: 2,
+    label: "Simulation Centre",
+  },
   {
     id: 3,
     label:
@@ -61,7 +62,7 @@ const table1 = [
 const table2 = [
   { id: 13, label: "Language lab", maxDigits: 2 },
   { id: 14, label: "Herbal Garden", maxDigits: 2 },
-  { id: 15, label: "Animal House / Holdingfacility", maxDigits: 2 },
+  { id: 15, label: "Animal House / Holding facility", maxDigits: 2 },
   {
     id: 16,
     label: "Auditoriums",
@@ -121,9 +122,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-    "form3InfrastructureType"
-  );
+  // const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
+  //   "form3InfrastructureType"
+  // );
 
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
@@ -134,20 +135,11 @@ const InfrastructureHSU = ({ setCountValue }) => {
   const [form3Infrastructure2, errorForm3Infrastructure2] = useField(
     "form3Infrastructure2"
   );
-  const [form3Infrastructure2Year1, errorForm3Infrastructure2Year1] = useField(
-    "form3Infrastructure2Year1"
-  );
-  const [form3Infrastructure2Year2, errorForm3Infrastructure2Year2] = useField(
-    "form3Infrastructure2Year2"
-  );
-  const [form3Infrastructure2Year3, errorForm3Infrastructure2Year3] = useField(
-    "form3Infrastructure2Year3"
+  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
+    "form3Infrastructure22"
   );
   const [form3Infrastructure21, errorForm3Infrastructure21] = useField(
     "form3Infrastructure21"
-  );
-  const [form3Infrastructure22, errorForm3Infrastructure22] = useField(
-    "form3Infrastructure22"
   );
   const [form3Infrastructure2Doc, errorForm3Infrastructure2Doc] = useField(
     "form3Infrastructure2Doc"
@@ -168,11 +160,15 @@ const InfrastructureHSU = ({ setCountValue }) => {
   const [form3Infrastructure42, errorForm3Infrastructure42] = useField(
     "form3Infrastructure42"
   );
+  const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
+    "form3Infrastructure4Doc"
+  );
+
   const [form3Infrastructure43, errorForm3Infrastructure43] = useField(
     "form3Infrastructure43"
   );
-  const [form3Infrastructure4Doc, errorForm3Infrastructure4Doc] = useField(
-    "form3Infrastructure4Doc"
+  const [form3Infrastructure43Doc, errorForm3Infrastructure43Doc] = useField(
+    "form3Infrastructure43Doc"
   );
 
   const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
@@ -196,6 +192,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
   );
   const [form3InfrastructuresCM4, errorForm3InfrastructuresCM4] = useField(
     "form3InfrastructuresCM4"
+  );
+  const [form3InfrastructuresCM5, errorForm3InfrastructuresCM5] = useField(
+    "form3InfrastructuresCM5"
   );
 
   const handleAdd = (fieldName, Id) => {
@@ -225,149 +224,214 @@ const InfrastructureHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchInfrastructure = () => {
-    getInfrastructure(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // // setCountValue(6);
-          // const essentials = res?.physicalInfrastructure?.facilities
-          //   .filter((item) => item.facilityType === "ESSENTIAL")
-          //   .map((item, idx) => {
-          //     // now `idx` is the index *within* the filtered list
-          //     if (idx == 3 || idx == 4) {
-          //       return {
-          //         number: item.details?.capacity,
-          //         details: item.details?.facilitiesDescription,
-          //         supportingDocuments: item.supportingDocuments[0],
-          //       };
-          //     } else if (idx == 8) {
-          //       return {
-          //         number: item.booleanValue?.isAvailable.toString(),
-          //         details: item.booleanValue?.details,
-          //         supportingDocuments: item.supportingDocuments[0],
-          //       };
-          //     } else {
-          //       return {
-          //         number: item.details?.text,
-          //         details: item.details?.facilitiesDescription,
-          //         supportingDocuments: item.supportingDocuments[0],
-          //       };
-          //     }
-          //   });
+  const fetchInfrastructure = async () => {
+    try {
+      const res = await getInfrastructure(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
 
-          // const auxiliaries = res?.physicalInfrastructure?.facilities
-          //   .filter((item) => item.facilityType === "AUXILIARY")
-          //   .map((item, idx) => {
-          //     // you can consolidate the multiple `index === ...` checks here too
-          //     const useCapacity = idx >= 3 && idx <= 8;
-          //     return {
-          //       number: useCapacity
-          //         ? item.details?.capacity
-          //         : item.details?.text,
-          //       details: item.details?.facilitiesDescription,
-          //       supportingDocuments: item.supportingDocuments[0],
-          //     };
-          //   });
+      if (res) {
+        setCountValue(6);
 
-          // setFieldValue("form3Infrastructure1", essentials);
-          // setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
+        const essentials = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "ESSENTIAL")
+          .map((item, idx) => {
+            // now `idx` is the index *within* the filtered list
+            if (idx == 3 || idx == 4) {
+              return {
+                number: item.details?.capacity,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else if (idx == 10) {
+              return {
+                number: item.booleanValue?.isAvailable.toString(),
+                details: item.booleanValue?.details,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            } else {
+              return {
+                number: item.details?.text,
+                details: item.details?.facilitiesDescription,
+                supportingDocuments: item.supportingDocuments[0],
+              };
+            }
+          });
 
-          // setFieldValue(
-          //   "form3Infrastructure2",
-          //   res?.learningResources?.percentageOfExpenditure
-          // );
+        const auxiliaries = res?.physicalInfrastructure?.facilities
+          .filter((item) => item.facilityType === "AUXILIARY")
+          .map((item, idx) => {
+            // you can consolidate the multiple `index === ...` checks here too
+            const useCapacity = idx >= 3 && idx <= 8;
+            return {
+              number: useCapacity ? item.details?.capacity : item.details?.text,
+              details: item.details?.facilitiesDescription,
+              supportingDocuments: item.supportingDocuments[0],
+            };
+          });
 
-          // setFieldValue(
-          //   "form3Infrastructure2Year1",
-          //   res?.learningResources?.expenditureOnBooks?.year1
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure2Year2",
-          //   res?.learningResources?.expenditureOnBooks?.year2
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure2Year3",
-          //   res?.learningResources?.expenditureOnBooks?.year3
-          // );
-          // setFieldValue("form3Infrastructure21", [
-          //   res?.learningResources?.totalExpenditureExcludingSalary,
-          // ]);
-          // setFieldValue(
-          //   "form3Infrastructure2Doc",
-          //   res?.learningResources?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "3.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure3",
-          //   res?.researchResources?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure3Other",
-          //   res?.researchResources?.otherResourceDetails
-          // );
+        setFieldValue("form3Infrastructure1", essentials);
+        setFieldValue("form3InfrastructureAuxilliary", auxiliaries);
 
-          // setFieldValue(
-          //   "form3Infrastructure41",
-          //   res?.itInfrastructure?.studentComputerRatio
-          // );
+        setFieldValue("form3Infrastructure22", [
+          res?.learningResources?.expenditureOnBooks ?? {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
+        ]);
+        setFieldValue("form3Infrastructure21", [
+          res?.learningResources?.totalExpenditureExcludingSalary ?? {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
+        ]);
 
-          // setFieldValue(
-          //   "form3Infrastructure4",
-          //   res?.itInfrastructure?.totalBandwidthMbps
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure42",
-          //   res?.itInfrastructure?.desktopsLaptopsForStudentsCount
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure4Doc",
-          //   res?.itInfrastructure?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "3.4",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form3Infrastructure5",
-          //   res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
-          //     (item) => ({
-          //       optionId: item?.optionId,
-          //       documents: item,
-          //     })
-          //   )
-          // );
-          // setFieldValue(
-          //   "form3Infrastructures6",
-          //   res?.innovationResources?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form3Infrastructures6Other",
-          //   res?.innovationResources?.otherResourcesdetails
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+        // setFieldValue(
+        //   "form3Infrastructure2",
+        //   res?.learningResources?.percentageOfExpenditure
+        // );
+
+        setFieldValue(
+          "form3Infrastructure2Doc",
+          res?.learningResources?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form3InfrastructuresCM2",
+          res?.learningResources?.clinicalMaterials?.outpatients || ""
+        );
+
+        setFieldValue("form3InfrastructuresCM3", [
+          res?.learningResources?.clinicalMaterials?.opdAttendance,
+          res?.learningResources?.clinicalMaterials?.casualtyAttendance,
+          res?.learningResources?.clinicalMaterials?.admissions,
+          res?.learningResources?.clinicalMaterials?.discharges,
+          res?.learningResources?.clinicalMaterials?.bedOccupancy,
+          res?.learningResources?.clinicalMaterials?.medicoLegalCases,
+          res?.learningResources?.clinicalMaterials?.births,
+          res?.learningResources?.clinicalMaterials?.deaths,
+          res?.learningResources?.clinicalMaterials?.majorSurgicalOperations,
+          res?.learningResources?.clinicalMaterials?.minorSurgicalOperations,
+          res?.learningResources?.clinicalMaterials?.normalDeliveries,
+          res?.learningResources?.clinicalMaterials?.caesarianSections,
+        ]);
+
+        setFieldValue("form3InfrastructuresCM4", [
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.xray,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.ultrasonography,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.contrastXrays,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.ctScans,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.mri,
+          res?.learningResources?.clinicalMaterials?.radiologicalInvestigations
+            ?.angiography,
+        ]);
+
+        setFieldValue("form3InfrastructuresCM5", [
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.biochemistry,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.microbiology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.serology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.virology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.hematology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.clinicalPathology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.histopathology,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.immunohistoChemistry,
+          res?.learningResources?.clinicalMaterials?.laboratoryInvestigations
+            ?.cytopathology,
+        ]);
+
+        setFieldValue(
+          "form3Infrastructure3",
+          res?.researchResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructure3Other",
+          res?.researchResources?.otherResourceDetails
+        );
+
+        // setFieldValue(
+        //   "form3Infrastructure41",
+        //   res?.itInfrastructure?.studentComputerRatio
+        // );
+
+        setFieldValue(
+          "form3Infrastructure4",
+          res?.itInfrastructure?.totalBandwidthMbps
+        );
+        setFieldValue(
+          "form3Infrastructure42",
+          res?.itInfrastructure?.desktopsLaptopsForStudentsCount
+        );
+        setFieldValue(
+          "form3Infrastructure4Doc",
+          res?.itInfrastructure?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "3.4",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form3Infrastructure43",
+          res?.itInfrastructure?.hasTelemedicineFacility.toString()
+        );
+        // setFieldValue(
+        //   "form3Infrastructure43Doc",
+        //   res?.itInfrastructure?.telemedicineFacility?.supportingDocuments[0]
+        // );
+
+        setFieldValue(
+          "form3Infrastructure5",
+          res?.divyangjanFriendlyFacilities?.supportingDocuments.map(
+            (item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            })
+          )
+        );
+        setFieldValue(
+          "form3Infrastructures6",
+          res?.innovationResources?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+        setFieldValue(
+          "form3Infrastructures6Other",
+          res?.innovationResources?.otherResourcesdetails
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -379,82 +443,56 @@ const InfrastructureHSU = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            <Box sx={{ display: "flex" }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
                 {t("3.1 Physical Infrastructure")}
               </Typography>
             </Box>
+
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
+            {/* Essential Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
+              {t("Essential Facilities")}
+            </Typography>
+            <FacilitiesTable
+              name={form3Infrastructure1.name}
+              value={form3Infrastructure1.value}
+              FACILITIES={table1}
+            />
+            {getIn(touched, "form3Infrastructure1") &&
+              typeof getIn(errors, "form3Infrastructure1") === "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3Infrastructure1")}
+                </Typography>
+              )}
 
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
+            {/* Auxiliary Facilities Table */}
+            <Typography
+              variant="subtitle1"
+              sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
+            >
+              {t("Auxiliary Facilities")}
+            </Typography>
+            <FacilitiesTable2
+              name={form3InfrastructureAuxilliary.name}
+              value={form3InfrastructureAuxilliary.value}
+              FACILITIES={table2}
+            />
+            {getIn(touched, "form3InfrastructureAuxilliary") &&
+              typeof getIn(errors, "form3InfrastructureAuxilliary") ===
+                "string" && (
+                <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+                  {getIn(errors, "form3InfrastructureAuxilliary")}
+                </Typography>
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -474,9 +512,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
               />
             </Box>
 
-            <Grid container>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
@@ -488,7 +526,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                   )}
@@ -501,27 +539,10 @@ const InfrastructureHSU = ({ setCountValue }) => {
                   ]}
                   label={t("Financial Year")}
                 />
-                {/* <Box sx={{ display: "flex", gap: 2, mt: 2, mb: 2 }}>
-              <YearField
-                name={form3Infrastructure2Year1.name}
-                value={form3Infrastructure2Year1.value}
-                label={t("Year 1")}
-              />
-              <YearField
-                name={form3Infrastructure2Year2.name}
-                value={form3Infrastructure2Year2.value}
-                label={t("Year 2")}
-              />
-              <YearField
-                name={form3Infrastructure2Year3.name}
-                value={form3Infrastructure2Year3.value}
-                label={t("Year 3")}
-              />
-            </Box> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                   )}
@@ -533,6 +554,8 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     "Total revenue expenditure excluding salary (INR in Lakhs)",
                   ]}
                   label={t("Financial Year")}
+                  InputMode="decimal"
+                  Pattern="[0-9]*[.,]?[0-9]*"
                 />
               </Grid>
 
@@ -574,13 +597,15 @@ const InfrastructureHSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form3Infrastructure2Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
+                          saveHSUniversityStep({
+                            form3Infrastructure2Doc: updated,
+                          })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -589,7 +614,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
+                          saveHSUniversityStep({
+                            form3Infrastructure2Doc: updated,
+                          })
                         );
                       }}
                     />
@@ -626,9 +653,12 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
-                  Clinical Materials
+                  {t("Clinical Materials")}
                 </Typography>
-                <Typography sx={{ mt: 1 }}>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
                   )}
@@ -642,28 +672,61 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
                   )}
                 </Typography>
-                {/* <FormControl component="fieldset">
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form3InfrastructuresCM2.name}
                     value={form3InfrastructuresCM2.value}
                     label={t("Please Enter Number")}
                   />
-                </FormControl> */}
+                </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2.2 Number of patients treated as inpatients in the teaching hospital year-wise during the last three years"
                   )}
                 </Typography>
-                {/* use this variable name 'form3InfrastructuresCM3' for HospitalDataTable */}
-                <HospitalDataTable />
+                <FinancialYearField
+                  name={form3InfrastructuresCM3.name}
+                  value={form3InfrastructuresCM3.value}
+                  option={[
+                    "O.P.D. attendance",
+                    "Casualty attendance",
+                    "No. of admissions",
+                    "No. of discharges",
+                    "Bed occupancy% ",
+                    "No. of Medico-legal cases",
+                    "No. of Births",
+                    "No. of Deaths",
+                    "Operative Work",
+                    "No. of major surgical operations",
+                    "No. of minor/day-care surgical procedures",
+                    "No. of normal deliveries",
+                    "No. of caesarian sections",
+                  ]}
+                  label={t("Item")}
+                  InputMode="decimal"
+                  Pattern="[0-9]*[.,]?[0-9]*"
+                />
+                <OpdLpdTable
+                  label="Radiological Investigations (No. of cases)"
+                  option={[
+                    "X-ray ",
+                    "Ultrasonography",
+                    "Contrast X-rays",
+                    "C.T. Scans",
+                    "MRI",
+                    "Angiography",
+                  ]}
+                  name={form3InfrastructuresCM4.name}
+                  value={form3InfrastructuresCM4.value}
+                />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -672,8 +735,22 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     "3.2.3 Average number of investigations in the teaching hospital for the last three years"
                   )}
                 </Typography>
-                {/* use this variable name 'form3InfrastructuresCM4' for LaboratoryInvestigationsTable */}
-                <LaboratoryInvestigationsTable />
+                <OpdLpdTable
+                  label="Laboratory Investigations  (No. of cases)"
+                  option={[
+                    "Biochemistry",
+                    "Microbiology",
+                    "Serology",
+                    "Virology",
+                    "Hematology",
+                    "Clinical pathology / Lab medicine",
+                    "Histopathology",
+                    "Immunohisto chemistry",
+                    "Cytopathology",
+                  ]}
+                  name={form3InfrastructuresCM5.name}
+                  value={form3InfrastructuresCM5.value}
+                />
               </Grid>
             </Grid>
           </CardContent>
@@ -689,9 +766,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 {t("3.3 Research Resources")}
               </Typography>
             </Box>
-            <Typography sx={{ mt: 1 }}>
+            <Typography sx={{ mb: 1 }}>
               {t(
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -706,7 +783,8 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 t("Plagiarism Check software"),
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
+                t("Any other to be specified"),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -724,7 +802,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
 
             <Typography sx={{ mt: 1 }}>
               {t(
-                "The IT infrastructure facilities available in the institution viz:"
+                "The IT infrastructure facilities available in the institution viz"
               )}
             </Typography>
 
@@ -745,9 +823,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 2 }}>
-                  {
+                  {t(
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
-                  }
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -774,30 +852,6 @@ const InfrastructureHSU = ({ setCountValue }) => {
                     value={form3Infrastructure42.value}
                     label={"Please Enter Number"}
                   />
-                </FormControl>
-              </Grid>
-
-              <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t("3.4.3 Institution has the telemedicine facility")}
-                </Typography>
-                <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm3Infrastructure43.touched &&
-                      errorForm3Infrastructure43.error
-                  )}
-                >
-                  <YesNoField
-                    name={form3Infrastructure43.name}
-                    value={form3Infrastructure43.value}
-                  />
-                  {errorForm3Infrastructure43.touched &&
-                    errorForm3Infrastructure43.error && (
-                      <FormHelperText>
-                        {errorForm3Infrastructure43.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
@@ -837,13 +891,15 @@ const InfrastructureHSU = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form3Infrastructure4Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
+                          saveHSUniversityStep({
+                            form3Infrastructure4Doc: updated,
+                          })
                         );
                       }}
                       onDescriptionChange={(desc) => {
@@ -852,7 +908,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
                             i === idx ? { ...d, discription: desc } : d
                         );
                         dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
+                          saveHSUniversityStep({
+                            form3Infrastructure4Doc: updated,
+                          })
                         );
                       }}
                     />
@@ -886,6 +944,53 @@ const InfrastructureHSU = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t("3.4.3 Institution has the telemedicine facility")}
+                </Typography>
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm3Infrastructure43.touched &&
+                      errorForm3Infrastructure43.error
+                  )}
+                >
+                  <YesNoField
+                    name={form3Infrastructure43.name}
+                    value={form3Infrastructure43.value}
+                  />
+                  {errorForm3Infrastructure43.touched &&
+                    errorForm3Infrastructure43.error && (
+                      <FormHelperText>
+                        {errorForm3Infrastructure43.error}
+                      </FormHelperText>
+                    )}
+                </FormControl>
+                {/* {form3Infrastructure43?.value?.toString() == "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                      <HelpTooltip
+                        title={t(
+                          "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs"
+                        )}
+                      />
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"3.4.3"}
+                      namePurpose={`${form3Infrastructure43Doc.name}.purpose`}
+                      nameFile={`${form3Infrastructure43Doc.name}.fileId`}
+                      namepreviewUrl={`${form3Infrastructure43Doc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                    />
+                  </Box>
+                )} */}
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -900,9 +1005,9 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 {t("3.5 Divyangjan-friendly Facilities")}
               </Typography>
             </Box>
-            <Typography sx={{ mt: 1 }}>
+            <Typography sx={{ mb: 1 }}>
               {t(
-                "The institution has Divyangjan-friendly, barrier-free environment facilities like:"
+                "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
               )}
             </Typography>
             <MultiSelectCheckboxField
@@ -923,6 +1028,7 @@ const InfrastructureHSU = ({ setCountValue }) => {
                 t(
                   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 ),
+                t("None of the above"),
               ]}
             />
           </CardContent>
@@ -939,13 +1045,15 @@ const InfrastructureHSU = ({ setCountValue }) => {
               </Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mt: 1 }}>{t("Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
             <MultiSelectCheckboxField
+              QuestionId="3.6"
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
               options={[
                 t("Innovation/tinkering labs"),
                 t("Any other, please specify"),
+                t("None of the above"),
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />

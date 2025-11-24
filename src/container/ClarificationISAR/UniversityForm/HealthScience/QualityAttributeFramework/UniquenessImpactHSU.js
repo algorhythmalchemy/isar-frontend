@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
@@ -18,8 +20,8 @@ import { getUniquenessImpact } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
-import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
 const UniquenessImpactHSU = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -79,27 +81,6 @@ const UniquenessImpactHSU = ({ setCountValue }) => {
   const [form11SPartC5, errorForm11SPartC5] = useField("form11SPartC5");
   const [form11SPartCSD, errorForm11SPartCSD] = useField("form11SPartCSD");
 
-  const [currentPageInstitutional, setCurrentPageInstitutional] = useState(1); // 1 = A, 2 = B, 3 = C
-  const [currentPageSituatedness, setCurrentPageSituatedness] = useState(1); // 1 = A, 2 = B, 3 = C
-
-  const handleNextInstitutional = () => {
-    if (currentPageInstitutional < 3)
-      setCurrentPageInstitutional(currentPageInstitutional + 1);
-  };
-  const handlePrevInstitutional = () => {
-    if (currentPageInstitutional > 1)
-      setCurrentPageInstitutional(currentPageInstitutional - 1);
-  };
-
-  const handleNextSituatedness = () => {
-    if (currentPageSituatedness < 3)
-      setCurrentPageSituatedness(currentPageSituatedness + 1);
-  };
-  const handlePrevSituatedness = () => {
-    if (currentPageSituatedness > 1)
-      setCurrentPageSituatedness(currentPageSituatedness - 1);
-  };
-
   const handleTextFieldChange = (e, formName) => {
     setFieldValue(formName?.name, e.target.value);
   };
@@ -116,79 +97,79 @@ const UniquenessImpactHSU = ({ setCountValue }) => {
     getUniquenessImpact(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
       .then((res) => {
         if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(1);
-          // setFieldValue("form11AttributeType", res?.reportAttributeType);
-          // if (res?.reportAttributeType === "institutional") {
-          //   const A = res.entryA || {};
-          //   const B = res.entryB || {};
-          //   const C = res.entryC || {};
-          //   // Part A
-          //   setFieldValue("form11IUPartA1", A?.title || "");
-          //   setFieldValue("form11IUPartA2", A?.briefNote || "");
-          //   setFieldValue("form11IUPartA3", A?.contextOrLimitations || "");
-          //   setFieldValue("form11IUPartA4", A?.conceptualization || "");
-          //   setFieldValue("form11IUPartA5", A?.implementationPeriodFrom || "");
-          //   setFieldValue("form11IUPartA6", A?.implementationPeriodTo || "");
-          //   setFieldValue("form11IUPartASD", A?.supportingDocuments || []);
-          //   // Part B
-          //   setFieldValue("form11IUPartB1", B?.stakeholderOrSituatedness || "");
-          //   setFieldValue(
-          //     "form11IUPartB2",
-          //     B?.areasToImproveOrStakeholders || ""
-          //   );
-          //   setFieldValue("form11IUPartB3", B?.stepsTaken || "");
-          //   setFieldValue("form11IUPartB4", B?.resources || "");
-          //   setFieldValue("form11IUPartB5", B?.communication || "");
-          //   setFieldValue("form11IUPartB6", B?.collaboration || "");
-          //   setFieldValue("form11IUPartB7", B?.challenges || "");
-          //   setFieldValue("form11IUPartBSD", B?.supportingDocuments || []);
-          //   // Part C
-          //   setFieldValue(
-          //     "form11IUPartC1",
-          //     C?.successStoriesOrImprovements || ""
-          //   );
-          //   setFieldValue("form11IUPartC2", C?.plan || "");
-          //   setFieldValue("form11IUPartC3", C?.impactOrInterventions || "");
-          //   setFieldValue("form11IUPartC4", C?.commentOrConcerns || "");
-          //   setFieldValue("form11IUPartC5", C?.details || "");
-          //   setFieldValue("form11IUPartCSD", C?.supportingDocuments || []);
-          //   setCurrentPageInstitutional(1);
-          // }
-          // if (res?.reportAttributeType === "situatedness") {
-          //   const A = res.entryA || {};
-          //   const B = res.entryB || {};
-          //   const C = res.entryC || {};
-          //   // Part A
-          //   setFieldValue("form11SPartA1", A?.title || "");
-          //   setFieldValue("form11SPartA2", A?.briefNote || "");
-          //   setFieldValue("form11SPartA3", A?.contextOrLimitations || "");
-          //   setFieldValue("form11SPartA4", A?.conceptualization || "");
-          //   setFieldValue("form11SPartA5", A?.implementationPeriod || "");
-          //   setFieldValue("form11SPartASD", A?.supportingDocuments || []);
-          //   // Part B
-          //   setFieldValue(
-          //     "form11SPartB1",
-          //     B?.areasToImproveOrStakeholders || ""
-          //   );
-          //   setFieldValue("form11SPartB2", B?.stakeholderOrSituatedness || "");
-          //   setFieldValue("form11SPartB3", B?.stepsTaken || "");
-          //   setFieldValue("form11SPartB4", B?.collaboration || "");
-          //   setFieldValue("form11SPartB5", B?.resources || "");
-          //   setFieldValue("form11SPartB6", B?.communication || "");
-          //   setFieldValue("form11SPartBSD", B?.supportingDocuments || []);
-          //   // Part C
-          //   setFieldValue(
-          //     "form11SPartC1",
-          //     C?.successStoriesOrImprovements || ""
-          //   );
-          //   setFieldValue("form11SPartC2", C?.plan || "");
-          //   setFieldValue("form11SPartC3", C?.impactOrInterventions || "");
-          //   setFieldValue("form11SPartC4", C?.commentOrConcerns || "");
-          //   setFieldValue("form11SPartC5", C?.details || "");
-          //   setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
-          //   setCurrentPageSituatedness(1);
-          // }
+          setCountValue(1);
+
+          setFieldValue("form11AttributeType", res?.reportAttributeType);
+
+          if (res?.reportAttributeType === "institutional") {
+            const A = res.entryA || {};
+            const B = res.entryB || {};
+            const C = res.entryC || {};
+            // Part A
+            setFieldValue("form11IUPartA1", A?.title || "");
+            setFieldValue("form11IUPartA2", A?.briefNote || "");
+            setFieldValue("form11IUPartA3", A?.contextOrLimitations || "");
+            setFieldValue("form11IUPartA4", A?.conceptualization || "");
+            setFieldValue("form11IUPartA5", A?.implementationPeriodFrom || "");
+            setFieldValue("form11IUPartA6", A?.implementationPeriodTo || "");
+            setFieldValue("form11IUPartASD", A?.supportingDocuments || []);
+            // Part B
+            setFieldValue("form11IUPartB1", B?.stakeholderOrSituatedness || "");
+            setFieldValue(
+              "form11IUPartB2",
+              B?.areasToImproveOrStakeholders || ""
+            );
+            setFieldValue("form11IUPartB3", B?.stepsTaken || "");
+            setFieldValue("form11IUPartB4", B?.resources || "");
+            setFieldValue("form11IUPartB5", B?.communication || "");
+            setFieldValue("form11IUPartB6", B?.collaboration || "");
+            setFieldValue("form11IUPartB7", B?.challenges || "");
+            setFieldValue("form11IUPartBSD", B?.supportingDocuments || []);
+            // Part C
+            setFieldValue(
+              "form11IUPartC1",
+              C?.successStoriesOrImprovements || ""
+            );
+            setFieldValue("form11IUPartC2", C?.plan || "");
+            setFieldValue("form11IUPartC3", C?.impactOrInterventions || "");
+            setFieldValue("form11IUPartC4", C?.commentOrConcerns || "");
+            setFieldValue("form11IUPartC5", C?.details || "");
+            setFieldValue("form11IUPartCSD", C?.supportingDocuments || []);
+          }
+
+          if (res?.reportAttributeType === "situatedness") {
+            const A = res.entryA || {};
+            const B = res.entryB || {};
+            const C = res.entryC || {};
+            // Part A
+            setFieldValue("form11SPartA1", A?.title || "");
+            setFieldValue("form11SPartA2", A?.briefNote || "");
+            setFieldValue("form11SPartA3", A?.contextOrLimitations || "");
+            setFieldValue("form11SPartA4", A?.conceptualization || "");
+            setFieldValue("form11SPartA5", A?.implementationPeriod || "");
+            setFieldValue("form11SPartASD", A?.supportingDocuments || []);
+            // Part B
+            setFieldValue(
+              "form11SPartB1",
+              B?.areasToImproveOrStakeholders || ""
+            );
+            setFieldValue("form11SPartB2", B?.stakeholderOrSituatedness || "");
+            setFieldValue("form11SPartB3", B?.stepsTaken || "");
+            setFieldValue("form11SPartB4", B?.collaboration || "");
+            setFieldValue("form11SPartB5", B?.resources || "");
+            setFieldValue("form11SPartB6", B?.communication || "");
+            setFieldValue("form11SPartBSD", B?.supportingDocuments || []);
+            // Part C
+            setFieldValue(
+              "form11SPartC1",
+              C?.successStoriesOrImprovements || ""
+            );
+            setFieldValue("form11SPartC2", C?.plan || "");
+            setFieldValue("form11SPartC3", C?.impactOrInterventions || "");
+            setFieldValue("form11SPartC4", C?.commentOrConcerns || "");
+            setFieldValue("form11SPartC5", C?.details || "");
+            setFieldValue("form11SPartCSD", C?.supportingDocuments || []);
+          }
         } else {
           console.error("Error fetching uniqueness impact");
         }
@@ -1054,7 +1035,6 @@ const UniquenessImpactHSU = ({ setCountValue }) => {
           }
           onClick={() => {
             setFieldValue("form11AttributeType", "institutional");
-            setCurrentPageSituatedness(1);
           }}
           sx={{
             borderRadius: "12px 0 0 12px",
@@ -1082,7 +1062,6 @@ const UniquenessImpactHSU = ({ setCountValue }) => {
           }
           onClick={() => {
             setFieldValue("form11AttributeType", "situatedness");
-            setCurrentPageInstitutional(1);
           }}
           sx={{
             borderRadius: "0 12px 12px 0",
@@ -1103,58 +1082,62 @@ const UniquenessImpactHSU = ({ setCountValue }) => {
 
       {/* Form Pages - institutional */}
       {form11AttributeType?.value === "institutional" && (
-        <Box>
-          {currentPageInstitutional === 1 && renderInstitutionalPartA()}
-          {currentPageInstitutional === 2 && renderInstitutionalPartB()}
-          {currentPageInstitutional === 3 && renderInstitutionalPartC()}
-          <Box display="flex" justifyContent="space-between" mt={3}>
-            <Button
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12 }}>
+            <Card
               variant="outlined"
-              disabled={currentPageInstitutional === 1}
-              onClick={handlePrevInstitutional}
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Previous")}
-            </Button>
-            <Typography fontWeight="bold">
-              {t("Page")} {currentPageInstitutional} {t("of")} 3
-            </Typography>
-            <Button
-              variant="contained"
-              onClick={handleNextInstitutional}
-              disabled={currentPageInstitutional === 3}
+              <CardContent>{renderInstitutionalPartA()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Next")}
-            </Button>
-          </Box>
-        </Box>
+              <CardContent>{renderInstitutionalPartB()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+            >
+              <CardContent>{renderInstitutionalPartC()}</CardContent>
+            </Card>
+          </Grid>
+        </Grid>
       )}
 
       {/* Form Pages - situatedness */}
       {form11AttributeType?.value === "situatedness" && (
-        <Box>
-          {currentPageSituatedness === 1 && renderSituatednessPartA()}
-          {currentPageSituatedness === 2 && renderSituatednessPartB()}
-          {currentPageSituatedness === 3 && renderSituatednessPartC()}
-          <Box display="flex" justifyContent="space-between" mt={3}>
-            <Button
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12 }}>
+            <Card
               variant="outlined"
-              disabled={currentPageSituatedness === 1}
-              onClick={handlePrevSituatedness}
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Previous")}
-            </Button>
-            <Typography fontWeight="bold">
-              {t("Page")} {currentPageSituatedness} {t("of")} 3
-            </Typography>
-            <Button
-              variant="contained"
-              onClick={handleNextSituatedness}
-              disabled={currentPageSituatedness === 3}
+              <CardContent>{renderSituatednessPartA()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
             >
-              {t("Next")}
-            </Button>
-          </Box>
-        </Box>
+              <CardContent>{renderSituatednessPartB()}</CardContent>
+            </Card>
+          </Grid>
+          <Grid size={{ xs: 12 }}>
+            <Card
+              variant="outlined"
+              sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+            >
+              <CardContent>{renderSituatednessPartC()}</CardContent>
+            </Card>
+          </Grid>
+        </Grid>
       )}
     </Box>
   );

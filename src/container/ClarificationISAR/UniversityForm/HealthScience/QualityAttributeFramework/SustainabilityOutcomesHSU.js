@@ -75,66 +75,72 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchSustainabilityOutcomes = () => {
-    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(4);
-          // // setFieldValue("form10Field1",res?.)
-          // setFieldValue("form10Field3", [
-          //   res?.communityActivities?.nssNccActivities?.activitiesConducted,
-          // ]);
-          // setFieldValue("form10Field5", [
-          //   res?.communityActivities?.nssNccActivities?.studentsParticipated,
-          // ]);
-          // setFieldValue("form10Field7", [
-          //   res?.communityActivities?.collaborationActivities
-          //     ?.totalCommunityActivities,
-          // ]);
-          // setFieldValue("form10Field9", [
-          //   res?.communityActivities?.collaborationActivities
-          //     ?.collaborationActivitiesConducted,
-          // ]);
-          // setFieldValue(
-          //   "form10Field10Doc",
-          //   res?.communityActivities?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form10Field11",
-          //   res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form10Field12",
-          //   res?.netZeroProgression?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-          // setFieldValue(
-          //   "form10OtherMeasureDetails",
-          //   res?.netZeroProgression?.otherMeasureDetails
-          // );
-          // setFieldValue(
-          //   "form10Field13",
-          //   res?.greenAudits?.supportingDocuments.map((item) => ({
-          //     optionId: item?.optionId,
-          //     documents: item,
-          //   }))
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchSustainabilityOutcomes = async () => {
+    try {
+      const res = await getSustainabilityOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(4);
+
+        // setFieldValue("form10Field1",res?.)
+
+        setFieldValue("form10Field3", [
+          res?.communityActivities?.nssNccActivities?.activitiesConducted,
+        ]);
+        setFieldValue("form10Field5", [
+          res?.communityActivities?.nssNccActivities?.studentsParticipated,
+        ]);
+
+        setFieldValue("form10Field7", [
+          res?.communityActivities?.collaborationActivities
+            ?.totalCommunityActivities,
+        ]);
+        setFieldValue("form10Field9", [
+          res?.communityActivities?.collaborationActivities
+            ?.collaborationActivitiesConducted,
+        ]);
+
+        setFieldValue(
+          "form10Field10Doc",
+          res?.communityActivities?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form10Field11",
+          res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form10Field12",
+          res?.netZeroProgression?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+
+        setFieldValue(
+          "form10OtherMeasureDetails",
+          res?.netZeroProgression?.otherMeasureDetails
+        );
+
+        setFieldValue(
+          "form10Field13",
+          res?.greenAudits?.supportingDocuments.map((item) => ({
+            optionId: item?.optionId,
+            documents: item,
+          }))
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -273,6 +279,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                 />
               </Grid>
 
+              {/* Supporting Docs */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -306,21 +313,25 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form10Field10Doc: updated })
+                        );
                       }}
                     />
 
@@ -370,7 +381,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution effectively implements measures to conserve resources and manage waste through"
+                    "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -386,7 +397,8 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                     t("Bio-Waste Management"),
                     t("e-Waste Management"),
                     t("Bio-Medical Waste management"),
-                    t("Paper waste recycling"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -423,7 +435,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   )}
                   :
                 </Typography>
@@ -439,6 +451,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                     t("Sensor-based energy conservation"),
                     t("Use of LED bulbs/ power efficient equipment"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -463,7 +476,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
+                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -475,6 +488,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue }) => {
                     t("Energy Audit"),
                     t("Maintaining Clean and Green Campus"),
                     t("Use of electric vehicles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

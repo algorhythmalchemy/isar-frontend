@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
+import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
@@ -22,6 +23,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 
@@ -43,16 +45,21 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
   const [form6Field4, errorForm6Field4] = useField("form6Field4");
   const [form6Field5, errorForm6Field5] = useField("form6Field5");
 
+  // Document arrays
   const [form6Field6Doc, errorForm6Field6Doc] = useField("form6Field6Doc");
 
+  // Nested object arrays
   const [form6Field7, errorForm6Field7] = useField("form6Field7");
   const [form6Field8, errorForm6Field8] = useField("form6Field8");
 
+  // Another document array
   const [form6Field9Doc, errorForm6Field9Doc] = useField("form6Field9Doc");
 
+  // More arrays
   const [form6Field10, errorForm6Field10] = useField("form6Field10");
   const [form6Field11, errorForm6Field11] = useField("form6Field11");
   const [form6Field12, errorForm6Field12] = useField("form6Field12");
+  const [form6Field12Doc, errorForm6Field12Doc] = useField("form6Field12Doc");
   const [form6Field13, errorForm6Field13] = useField("form6Field13");
 
   const handleAdd = (fieldName, Id) => {
@@ -82,120 +89,137 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchExtendedCurricular = () => {
-    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(6);
-          // setFieldValue(
-          //   "form6Field7",
-          //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
-          // setFieldValue(
-          //   "form6Field1",
-          //   res?.domainRelatedEngagements?.supportingDocuments === null
-          //     ? []
-          //     : res?.domainRelatedEngagements?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-          // setFieldValue(
-          //   "form6Field2",
-          //   res?.culturalEngagements?.supportingDocuments === null
-          //     ? []
-          //     : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
-          //         optionId: item?.optionId,
-          //         documents: item,
-          //       }))
-          // );
-          // setFieldValue(
-          //   "form6Field3",
-          //   res?.mentalWellbeing?.supportingDocuments === null
-          //     ? []
-          //     : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
-          //         optionId: item?.optionId,
-          //         documents: item,
-          //       }))
-          // );
-          // setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
-          // setFieldValue(
-          //   "form6Field5",
-          //   res?.valueEducation?.lecturesSeminarsCount
-          // );
-          // // if you still want the raw docs array
-          // setFieldValue(
-          //   "form6Field6Doc",
-          //   res?.valueEducation?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue("form6Field8", [
-          //   res?.sportsParticipation?.participationData?.state,
-          //   res?.sportsParticipation?.participationData?.regional,
-          //   res?.sportsParticipation?.participationData?.national,
-          // ]);
-          // setFieldValue(
-          //   "form6Field9Doc",
-          //   res?.sportsParticipation?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form6Field10",
-          //   res?.communityAndHealth?.supportingDocuments === null
-          //     ? []
-          //     : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-          // // other‑details field
-          // setFieldValue(
-          //   "form6OtherCommunityDetails",
-          //   res?.communityAndHealth?.communityFocus?.otherCommunityDetails
-          // );
-          // setFieldValue(
-          //   "form6Field11",
-          //   res?.communityAndHealth?.supportingDocuments === null
-          //     ? []
-          //     : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-          // setFieldValue(
-          //   "form6Field12",
-          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-          //     null
-          //     ? []
-          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchExtendedCurricular = async () => {
+    try {
+      const res = await getExtendedCurricularEngagements(
+        InstId,
+        API_VARIANT_TYPE?.UNIVERSITY
+      );
+      if (res) {
+        setCountValue(6);
+
+        // setFieldValue(
+        //   "form6Field7",
+        //   res?.sportsParticipation?.percentageOfStudentParticipated
+        // );
+
+        setFieldValue(
+          "form6Field1",
+          res?.domainRelatedEngagements?.supportingDocuments === null
+            ? []
+            : res?.domainRelatedEngagements?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        setFieldValue(
+          "form6Field2",
+          res?.culturalEngagements?.supportingDocuments === null
+            ? []
+            : res?.culturalEngagements?.supportingDocuments?.map((item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              }))
+        );
+
+        setFieldValue(
+          "form6Field3",
+          res?.mentalWellbeing?.supportingDocuments === null
+            ? []
+            : res?.mentalWellbeing?.supportingDocuments?.map((item) => ({
+                optionId: item?.optionId,
+                documents: item,
+              }))
+        );
+
+        setFieldValue("form6Field4", res?.valueEducation?.coursesCount);
+        setFieldValue(
+          "form6Field5",
+          res?.valueEducation?.lecturesSeminarsCount
+        );
+
+        // if you still want the raw docs array
+        setFieldValue(
+          "form6Field6Doc",
+          res?.valueEducation?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue("form6Field8", [
+          res?.sportsParticipation?.participationData?.state,
+          res?.sportsParticipation?.participationData?.regional,
+          res?.sportsParticipation?.participationData?.national,
+        ]);
+
+        setFieldValue(
+          "form6Field9Doc",
+          res?.sportsParticipation?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "6.5", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form6Field10",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.communityFocus?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        // other‑details field
+        setFieldValue(
+          "form6OtherCommunityDetails",
+          res?.communityAndHealth?.communityFocus?.otherCommunityDetails
+        );
+
+        setFieldValue(
+          "form6Field11",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.healthRelated?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+
+        setFieldValue(
+          "form6Field12",
+          res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
+        );
+        setFieldValue(
+          "form6Field12Doc",
+          res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+        );
+
+        setFieldValue(
+          "form6Field13",
+          res?.communityAndHealth?.supportingDocuments === null
+            ? []
+            : res?.communityAndHealth?.legalAidCamps?.supportingDocuments?.map(
+                (item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                })
+              )
+        );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* Domain-related Clubs and Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -210,16 +234,24 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="6.1"
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    "Domain Clubs",
-                    "Hackathons, Workshops, Seminars, any other activities conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    t("Domain Clubs"),
+                    t(
+                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Industry/Professional bodies in the activities of the clubs"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -227,8 +259,6 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* Cultural Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -243,16 +273,24 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs,")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="6.2"
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    "Cultural Clubs",
-                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    t("Cultural Clubs"),
+                    t(
+                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -260,8 +298,6 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* Mental Well-being Clubs and Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -282,18 +318,20 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                    "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="6.3"
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    "Yoga",
-                    "Counselling",
-                    "Meditation",
-                    "Mentoring",
-                    "Availability of trained counsellors",
+                    t("Yoga"),
+                    t("Counselling"),
+                    t("Meditation"),
+                    t("Mentoring"),
+                    t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -301,8 +339,6 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* Value Education */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -317,9 +353,10 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                 )}
               />
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid>
-                <Typography variant="body1" gutterBottom>
+                <Typography variant="h6">
                   {t(
                     "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
                   )}
@@ -380,6 +417,7 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      QuestionId={"6.4"}
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field6Doc[${idx}].purpose`}
@@ -392,13 +430,17 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form6Field6Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form6Field6Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form6Field6Doc: updated })
+                        );
                       }}
                     />
                     {form6Field6Doc.value.length > 1 && (
@@ -429,8 +471,6 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* Sports Clubs/Teams and Activities*/}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -459,7 +499,7 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
@@ -472,7 +512,7 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
                 <LevelTableField
@@ -480,10 +520,10 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
                   colLabels={[
-                    "Level",
-                    "State W1 (0.4)",
-                    "Regional W2 (0.3)",
-                    "National W3 (0.3)",
+                    t("Level"),
+                    t("State"),
+                    t("Regional"),
+                    t("National"),
                   ]}
                   rowHeader={t("Number of students who participated")}
                 />
@@ -513,21 +553,25 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form6Field9Doc: updated })
+                        );
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form6Field9Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
+                        dispatch(
+                          saveHSUniversityStep({ form6Field9Doc: updated })
+                        );
                       }}
                     />
                     {form6Field9Doc.value.length > 1 && (
@@ -544,7 +588,7 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                       form6Field9Doc.value.length < 5 && (
                         <IconButton
                           size="small"
-                          onClick={() => handleAdd("form6Field9Doc")}
+                          onClick={() => handleAdd("form6Field9Doc", "6.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -558,8 +602,6 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* Community Focused Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -584,6 +626,7 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                 }
               />
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -591,54 +634,86 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                     "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
                   )}
                 </Typography>
+
                 <MultiSelectCheckboxField
+                  QuestionId="6.6.1"
                   name="form6Field10"
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    "Improved gender ratio",
-                    "Improved GER",
-                    "Clean Village",
-                    "Disease-free village",
-                    "Awareness on finiteness of resources",
-                    "Constitutional awareness",
-                    "Eco-friendly communities/villages",
-                    "Improved literacy levels",
-                    "Empowered women communities",
-                    "School reach-out programmes",
-                    "Energy literacy awareness",
-                    "Electoral literacy",
-                    "Any other, please specify",
+                    t("Improved gender ratio"),
+                    t("Improved GER"),
+                    t("Clean Village"),
+                    t("Disease-free village"),
+                    t("Awareness on finiteness of resources"),
+                    t("Constitutional awareness"),
+                    t("Eco-friendly communities/villages"),
+                    t("Improved literacy levels"),
+                    t("Empowered women communities"),
+                    t("School reach-out programmes"),
+                    t("Energy literacy awareness"),
+                    t("Electoral literacy"),
+                    t(
+                      "Any other to be specified (Social awareness and impact level to be added)"
+                    ),
+                    t("None of the above"),
                   ]}
-                  QuestionId="6.6.1"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t("6.6.2 Health and Hygiene-related activities")}
                 </Typography>
+
                 <MultiSelectCheckboxField
+                  QuestionId="6.6.2"
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    "Medical camps",
-                    "Blood donation camps",
-                    "Promoting village sports",
-                    "Educating rural students",
+                    t("Medical camps"),
+                    t("Blood donation camps"),
+                    t("Promoting village sports"),
+                    t("Educating rural students"),
+                    t("None of the above"),
                   ]}
-                  QuestionId="6.6.2"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.6.3
+                  {t("6.6.3 Adoption of villages (such as UBA)")}
                 </Typography>
-                <MultiSelectCheckboxField
-                  name="form6Field12"
-                  value={form6Field12.value}
-                  options={["Adoption of villages (such as UBA)"]}
-                  QuestionId="6.6.3"
-                />
+                <FormControl
+                  component="fieldset"
+                  error={Boolean(
+                    errorForm6Field5.touched && errorForm6Field5.error
+                  )}
+                >
+                  <YesNoField
+                    name={form6Field12.name}
+                    value={form6Field12.value}
+                  />
+                  {errorForm6Field5.touched && errorForm6Field5.error && (
+                    <FormHelperText>{errorForm6Field5.error}</FormHelperText>
+                  )}
+                </FormControl>
+                {form6Field12?.value?.toString() == "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{t("Supporting Document")}</Typography>
+                    </Box>
+                    <SupportingDocument
+                      QuestionId={"6.6.3"}
+                      namePurpose={`${form6Field12Doc.name}.purpose`}
+                      nameFile={`${form6Field12Doc.name}.fileId`}
+                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      fullWidth
+                      title="Choose a file"
+                      placeholder="upload supporting document"
+                    />
+                  </Box>
+                )}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
@@ -647,18 +722,19 @@ const ExtendedCurricularHSU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  QuestionId="6.6.4"
                   name="form6Field13"
                   value={form6Field13.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    "Nutrition and Dietary counselling",
-                    "Geriatric counselling",
-                    "Counseling of caregivers",
-                    "De-addiction",
-                    "Organ/Body donation",
-                    "Grief and Loss Counselling",
+                    t("Nutrition and Dietary counselling"),
+                    t("Geriatric counselling"),
+                    t("Counseling of caregivers"),
+                    t("De-addiction"),
+                    t("Organ/Body donation"),
+                    t("Grief and Loss Counselling"),
+                    t("None of the above"),
                   ]}
-                  QuestionId="6.6.4"
                 />
               </Grid>
             </Grid>

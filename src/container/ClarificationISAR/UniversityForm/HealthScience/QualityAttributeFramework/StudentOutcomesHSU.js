@@ -41,7 +41,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
   // Section 8.2
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
   const [form8Student21, errorForm8Student21] = useField("form8Student21");
-  const [yearsGradSeats, errorForm8Student23] = useField("form8Student23");
+  const [form8Student23, errorForm8Student23] = useField("form8Student23");
   const [form8Student2Doc, errorForm8Student2Doc] =
     useField("form8Student2Doc");
 
@@ -52,8 +52,8 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
     useField("form8Student3Doc");
 
   // Final database section
-  const [form8Student4Doc, errorForm8Student4Doc] =
-    useField("form8Student4Doc");
+  // const [form8Student4Doc, errorForm8Student4Doc] =
+  //   useField("form8Student4Doc");
 
   useEffect(() => {
     const isValidInstId =
@@ -63,113 +63,122 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
     }
   }, [InstId]);
 
-  const fetchStudentOutcomes = () => {
-    getStudentOutcomes(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
-      .then((res) => {
-        if (res) {
-          console.log("res iss--> ", res);
-          // setCountValue(4);
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student12",
-          //   res?.studentEnrollment?.studentsAdmitted != null
-          //     ? [res?.studentEnrollment?.studentsAdmitted]
-          //     : [{ year1: "", year2: "", year3: "" }]
-          // );
-          // setFieldValue(
-          //   "form8Student13",
-          //   res?.studentEnrollment?.sanctionedSeats != null
-          //     ? [res?.studentEnrollment?.sanctionedSeats]
-          //     : [{ year1: "", year2: "", year3: "" }]
-          // );
-          // setFieldValue(
-          //   "form8Student1Doc",
-          //   res?.studentEnrollment?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form8Student21",
-          //   res?.graduateProgression?.progressionData != null
-          //     ? [
-          //         res?.graduateProgression?.progressionData?.year1,
-          //         res?.graduateProgression?.progressionData?.year2,
-          //         res?.graduateProgression?.progressionData?.year3,
-          //       ]
-          //     : [
-          //         { higherEducation: "", placed: "", entrepreneur: "" },
-          //         { higherEducation: "", placed: "", entrepreneur: "" },
-          //         { higherEducation: "", placed: "", entrepreneur: "" },
-          //       ]
-          // );
-          // setFieldValue(
-          //   "form8Student23",
-          //   res?.graduateProgression?.studentsGraduated != null
-          //     ? [res?.graduateProgression?.studentsGraduated]
-          //     : [{ year1: "", year2: "", year3: "" }]
-          // );
-          // setFieldValue(
-          //   "form8Student2Doc",
-          //   res?.graduateProgression?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "8.2",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form8Student3",
-          //   ...res?.awardsAndRecognitions?.academicAwardsCount
-          // );
-          // setFieldValue(
-          //   "form8Student31",
-          //   ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
-          // );
-          // setFieldValue(
-          //   "form8Student3Doc",
-          //   res?.awardsAndRecognitions?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "8.3",
-          //       previewUrl: "",
-          //     },
-          //   ]
-          // );
-          // setFieldValue(
-          //   "form8Student4Doc",
-          //   res?.learningExperienceSurvey?.supportingDocuments || [
-          //     {
-          //       purpose: "",
-          //       fileId: "",
-          //       questionId: "8.4",
-          //       previewUrl: "",
-          //     },
-          //     // {
-          //     //   purpose: "",
-          //     //   fileId: "",
-          //     //   questionId: "8.5",
-          //     //   previewUrl: "",
-          //     // },
-          //   ]
-          // );
-        } else {
-          console.error("No data found");
-        }
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+  const fetchStudentOutcomes = async () => {
+    try {
+      const res = await getStudentOutcomes(
+        InstId,
+        API_VARIANT_TYPE?.HS_UNIVERSITY
+      );
+      if (res) {
+        setCountValue(4);
+
+        // setFieldValue(
+        //   "form8Student1",
+        //   res?.studentEnrollment?.studentsEnrollmentPercentage
+        // );
+        // setFieldValue(
+        //   "form8Student2",
+        //   res?.graduateProgression?.graduateProgressionPercentage
+        // );
+
+        setFieldValue(
+          "form8Student12",
+          res?.studentEnrollment?.studentsAdmitted != null
+            ? [res?.studentEnrollment?.studentsAdmitted]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student13",
+          res?.studentEnrollment?.sanctionedSeats != null
+            ? [res?.studentEnrollment?.sanctionedSeats]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student1Doc",
+          res?.studentEnrollment?.supportingDocuments || [
+            { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
+          ]
+        );
+
+        setFieldValue(
+          "form8Student21",
+          res?.graduateProgression?.progressionData != null
+            ? [
+                res?.graduateProgression?.progressionData?.year1,
+                res?.graduateProgression?.progressionData?.year2,
+                res?.graduateProgression?.progressionData?.year3,
+              ]
+            : [
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+                { higherEducation: "", placed: "", entrepreneur: "" },
+              ]
+        );
+
+        setFieldValue(
+          "form8Student23",
+          res?.graduateProgression?.studentsGraduated != null
+            ? [res?.graduateProgression?.studentsGraduated]
+            : [{ year1: "", year2: "", year3: "" }]
+        );
+
+        setFieldValue(
+          "form8Student2Doc",
+          res?.graduateProgression?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.2",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        setFieldValue(
+          "form8Student3",
+          res?.awardsAndRecognitions?.academicAwardsCount
+        );
+
+        setFieldValue(
+          "form8Student31",
+          res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+        );
+
+        setFieldValue(
+          "form8Student3Doc",
+          res?.awardsAndRecognitions?.supportingDocuments || [
+            {
+              purpose: "",
+              fileId: "",
+              questionId: "8.3",
+              previewUrl: "",
+            },
+          ]
+        );
+
+        // setFieldValue(
+        //   "form8Student4Doc",
+        //   res?.learningExperienceSurvey?.supportingDocuments || [
+        //     {
+        //       purpose: "",
+        //       fileId: "",
+        //       questionId: "8.4",
+        //       previewUrl: "",
+        //     },
+        //     // {
+        //     //   purpose: "",
+        //     //   fileId: "",
+        //     //   questionId: "8.5",
+        //     //   previewUrl: "",
+        //     // },
+        //   ]
+        // );
+      }
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
@@ -195,12 +204,12 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                 }
               />
             </Box>
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
-              <Typography variant="body1" gutterBottom>
-                {t(
-                  "Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
-                )}
-              </Typography>
               <AutoFieldText
                 name={form8Student1.name}
                 value={form8Student1.value}
@@ -209,7 +218,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -224,7 +233,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
@@ -273,12 +282,14 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
+                      dispatch(
+                        saveHSUniversityStep({ form8Student1Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student1Doc.value.map((d, i) =>
@@ -312,12 +323,12 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                 />
               </Box>
             </Box>
+            <Typography sx={{ mb: 1 }}>
+              {t(
+                "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+              )}
+            </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
-              <Typography variant="body1" gutterBottom>
-                {t(
-                  "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
-                )}
-              </Typography>
               <AutoFieldText
                 name={form8Student2.name}
                 value={form8Student2.value}
@@ -326,7 +337,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -344,12 +355,12 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField
-                name={yearsGradSeats.name}
-                value={yearsGradSeats.value}
+                name={form8Student23.name}
+                value={form8Student23.value}
                 option={["Number of students who graduated"]}
                 label={t("Academic Year")}
               />
@@ -392,18 +403,22 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
                       );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveHSUniversityStep({ form8Student2Doc: updated })
+                      );
                     }}
                     onDescriptionChange={(desc) => {
                       const updated = form8Student2Doc.value.map((d, i) =>
                         i === idx ? { ...d, discription: desc } : d
                       );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
+                      dispatch(
+                        saveHSUniversityStep({ form8Student2Doc: updated })
+                      );
                     }}
                   />
                 </Box>
@@ -484,18 +499,22 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                         acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveHSUniversityStep({ form8Student3Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student3Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
+                          dispatch(
+                            saveHSUniversityStep({ form8Student3Doc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -507,8 +526,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
         </Card>
       </Grid>
 
-      {/* 8.4 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -530,7 +548,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
+                    "8.4.1 Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
                   )}
                 </Typography>
               </Grid>
@@ -559,18 +577,22 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
                         acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
                           );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveHSUniversityStep({ form8Student4Doc: updated })
+                          );
                         }}
                         onDescriptionChange={(desc) => {
                           const updated = form8Student4Doc.value.map((d, i) =>
                             i === idx ? { ...d, discription: desc } : d
                           );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
+                          dispatch(
+                            saveHSUniversityStep({ form8Student4Doc: updated })
+                          );
                         }}
                       />
                     </Box>
@@ -580,7 +602,7 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };
