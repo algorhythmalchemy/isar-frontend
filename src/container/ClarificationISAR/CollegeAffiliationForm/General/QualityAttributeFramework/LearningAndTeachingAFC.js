@@ -24,6 +24,7 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import { useDispatch } from "react-redux";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
@@ -36,6 +37,7 @@ const LearningAndTeachingAFC = ({
 }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
+  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
@@ -124,14 +126,16 @@ const LearningAndTeachingAFC = ({
 
           setFieldValue(
             "form5Learning7Doc",
-            res?.ojtAndInternships?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "5.3",
-                previewUrl: "",
-              },
-            ]
+            res?.ojtAndInternships?.supportingDocuments?.length > 0
+              ? res.ojtAndInternships.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "5.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -164,7 +168,7 @@ const LearningAndTeachingAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Teaching-learning strategies include")}
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -246,7 +250,7 @@ const LearningAndTeachingAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Effective use of the Institution’s LMS is reflected through the following:"
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -262,6 +266,7 @@ const LearningAndTeachingAFC = ({
                     t("Discussion forum and chat rooms"),
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
+                    t("None of the above"),
                     // t("Blended learning support"),
                   ]}
                 />
@@ -503,7 +508,7 @@ const LearningAndTeachingAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Support for Differential Learning includes:")}
+                  {t("5.4.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -520,6 +525,7 @@ const LearningAndTeachingAFC = ({
                     t("Language Proficiency Courses"),
                     t("Teaching and writing examinations in Bharatiya Bhashas"),
                     t("Providing textbooks in Bharatiya Bhashas"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

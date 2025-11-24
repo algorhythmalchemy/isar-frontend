@@ -30,6 +30,7 @@ import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIS
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
@@ -154,9 +155,26 @@ const ExtendedCurricularAFC = ({
           );
 
           setFieldValue("form6Field8", [
-            res?.sportsParticipation?.participationData?.state,
-            res?.sportsParticipation?.participationData?.regional,
-            res?.sportsParticipation?.participationData?.national,
+            res?.sportsParticipation?.participationData?.interCollegiate || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.state || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.regional || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.sportsParticipation?.participationData?.national || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
           ]);
 
           setFieldValue(
@@ -235,7 +253,7 @@ const ExtendedCurricularAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established domain-related clubs")}
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -252,11 +270,12 @@ const ExtendedCurricularAFC = ({
                       "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
                     ),
                     t(
-                      "Participation of other institutions in the activities of the clubs"
+                      "Participation of other institutions in such activities conducted by the clubs "
                     ),
                     t(
                       "Involvement of Industry/Professional bodies in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -303,7 +322,7 @@ const ExtendedCurricularAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("Institution has established cultural clubs")}
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -325,6 +344,7 @@ const ExtendedCurricularAFC = ({
                     t(
                       "Involvement of Cultural/Professional organizations in the activities of the clubs"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -377,7 +397,7 @@ const ExtendedCurricularAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "Activities or clubs involved in promoting mental well- being for students/faculty/staff"
+                    "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
                   )}
                 </Typography>
 
@@ -395,6 +415,7 @@ const ExtendedCurricularAFC = ({
                     t("Meditation"),
                     t("Mentoring"),
                     t("Availability of trained counsellors"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -448,7 +469,7 @@ const ExtendedCurricularAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.4.1Number of courses on Value Education (credit/non-credit) during the last three years"
+                    "6.4.1Number of courses on Value Education (non-credit) during the last three years"
                   )}
                 </Typography>
 
@@ -668,10 +689,10 @@ const ExtendedCurricularAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.5.1 Number of students who  participated in sports events organized by other institutions at the   Inter Collegiate (University) , District,  State, Regional and National  levels year-wise during the last three years "
+                    "6.5.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
                   )}
                 </Typography>
-                <LevelTableField
+                <LevelTableFieldAffiliated
                   disabled={
                     disabled ||
                     QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
@@ -679,14 +700,6 @@ const ExtendedCurricularAFC = ({
                   }
                   name="form6Field8"
                   value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
-                  ]}
-                  rowHeader="Number of students who participated"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -836,7 +849,7 @@ const ExtendedCurricularAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                    "6.6.1 Community focused  social awareness activities conducted by the institution on communities can be illustrated through   "
                   )}
                 </Typography>
 
@@ -863,6 +876,7 @@ const ExtendedCurricularAFC = ({
                     t("Energy literacy awareness"),
                     t("Electoral literacy"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -884,6 +898,7 @@ const ExtendedCurricularAFC = ({
                     t("Blood donation camps"),
                     t("Promoting village sports"),
                     t("Educating rural students"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>

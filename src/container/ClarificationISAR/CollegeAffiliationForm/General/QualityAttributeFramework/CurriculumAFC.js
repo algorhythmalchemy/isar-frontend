@@ -161,7 +161,7 @@ const CurriculumAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
+                    "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                   )}
                 </Typography>
                 <FormControl
@@ -348,7 +348,7 @@ const CurriculumAFC = ({
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is through"
+                    "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
                   )}
                 </Typography>
                 <FormControl
@@ -373,6 +373,7 @@ const CurriculumAFC = ({
                     options={[
                       t("Guest lectures on IKS"),
                       t("Seminars/ Workshops on IKS"),
+                      t("None of the above"),
                     ]}
                   />
                   {errorForm1CurriculumIndian.touched &&
@@ -431,7 +432,7 @@ const CurriculumAFC = ({
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
+                "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
               )}
             </Typography>
 
@@ -458,6 +459,7 @@ const CurriculumAFC = ({
                   t("Teachers"),
                   t("Employers / Industry"),
                   t("Alumni"),
+                  t("None of the above"),
                 ]}
               />
               {errorForm1CurriculumFeedback.touched &&

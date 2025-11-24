@@ -182,6 +182,10 @@ const InfrastructureAFC = ({
             "form3Infrastructure3Auto",
             res?.learningResources?.percentageOfExpenditure
           );
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise
+          );
 
           setFieldValue("form3Infrastructure5", [
             res?.learningResources?.expenditureOnBooks,
@@ -253,7 +257,7 @@ const InfrastructureAFC = ({
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               )}
             </Typography>
 
@@ -392,7 +396,7 @@ const InfrastructureAFC = ({
             </Box>
             <Typography sx={{ mt: 1 }}>
               {t(
-                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               )}
             </Typography>
             <AutoFieldText
@@ -401,9 +405,8 @@ const InfrastructureAFC = ({
             />
 
             <Typography sx={{ mt: 2 }}>
-              3.2.1{" "}
               {t(
-                "Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               )}
             </Typography>
 
@@ -422,7 +425,7 @@ const InfrastructureAFC = ({
 
             <Typography>
               {t(
-                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               )}
             </Typography>
             <FinancialYearField
@@ -587,7 +590,7 @@ const InfrastructureAFC = ({
             </Box>
             <Typography variant="h6">
               {t(
-                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "3.3.1 The institution has Divyangjan-friendly, barrierfree environment facilities like"
               )}
             </Typography>
 
@@ -607,8 +610,10 @@ const InfrastructureAFC = ({
                   "Signage including tactile path, lights, display boards and sign posts"
                 ),
                 t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
+                  "Assistive technology and facilities for Divyangjan- accessible "
                 ),
+                t("website, screen-reading software, mechanized equipment"),
+                t("None of the above"),
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),
@@ -654,7 +659,7 @@ const InfrastructureAFC = ({
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
-            <Typography sx={{ mt: 1 }}>
+            <Typography gutterBottom sx={{ mt: 1 }}>
               {t(
                 "The IT infrastructure facilities available in the institution viz:"
               )}

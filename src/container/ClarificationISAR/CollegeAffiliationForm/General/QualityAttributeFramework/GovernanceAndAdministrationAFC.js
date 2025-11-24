@@ -165,7 +165,7 @@ function GovernanceAndAdministrationAFC({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -187,6 +187,7 @@ function GovernanceAndAdministrationAFC({
                     t(
                       "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
                     ),
+                    t("None of the above"),
                     // t(
                     //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
                     // ),
@@ -259,6 +260,7 @@ function GovernanceAndAdministrationAFC({
                     t(
                       "Inclusion and diversity in leadership (e.g. gender/cadre)"
                     ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -311,7 +313,7 @@ function GovernanceAndAdministrationAFC({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -335,6 +337,7 @@ function GovernanceAndAdministrationAFC({
                     //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
                     // ),
                     t("Practice of Quality Circles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -365,6 +368,7 @@ function GovernanceAndAdministrationAFC({
       </Grid>
 
       {/* 7.4 Field7 */}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -384,7 +388,7 @@ function GovernanceAndAdministrationAFC({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following "
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -419,6 +423,7 @@ function GovernanceAndAdministrationAFC({
                     // ),
 
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -504,6 +509,7 @@ function GovernanceAndAdministrationAFC({
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -567,7 +573,7 @@ function GovernanceAndAdministrationAFC({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.6.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -587,6 +593,7 @@ function GovernanceAndAdministrationAFC({
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
                     t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -637,7 +644,7 @@ function GovernanceAndAdministrationAFC({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                    "7.7.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
@@ -661,7 +668,7 @@ function GovernanceAndAdministrationAFC({
                     // ),
                     // t("Digital services in augmenting examination section"),
                     t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
+                      "Use of e-governance/Institutional MIS/ERP or similar platform"
                     ),
                     // t("Secured IT System"),
                     t("Any other, please specify"),
