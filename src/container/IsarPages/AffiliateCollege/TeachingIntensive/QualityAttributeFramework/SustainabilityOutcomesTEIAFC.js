@@ -170,7 +170,7 @@ function SustainabilityOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities / Promotion of SDGs")}
+                  {t("10.1 Community sustainable Activities")}
                 </Typography>
                 <HelpTooltip
                   title={
