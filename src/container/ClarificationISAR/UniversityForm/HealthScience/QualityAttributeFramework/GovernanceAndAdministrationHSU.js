@@ -1077,6 +1077,9 @@ const GovernanceAndAdministrationHSU = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.10"
+          key={"7.10"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>

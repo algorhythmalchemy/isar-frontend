@@ -534,6 +534,9 @@ const CurriculumHSU = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.5"
+          key={"1.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -612,6 +615,9 @@ const CurriculumHSU = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.6"
+          key={"1.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -802,6 +808,9 @@ const CurriculumHSU = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.7"
+          key={"1.7"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -878,6 +887,9 @@ const CurriculumHSU = ({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.8"
+          key={"1.8"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
