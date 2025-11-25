@@ -17,6 +17,7 @@ import {
   CHATBOT_BASE_URL_LIVECHAT,
   BASE_URL_STG,
   BASE_URL_ASSESSOR,
+  BASE_URL_COMMITTEE,
   FILTER_URL,
   BASE_URL_FEEDBACK,
 } from "./apiConstant";
@@ -1789,5 +1790,83 @@ export const getCertificateMediaId = async (InstituteId) => {
   const token = getAuthToken();
   const path = `certificate/gencert/${InstituteId}/accreditation`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res?.data ?? null;
+};
+
+/* Manage Committee */
+export const UpdateNewCommitteeDetails = async (payload) => {
+  const token = getAuthToken();
+  const path = `/bulkupload/excel/sc-committee-details`;
+  const res = await axiosInstance(
+    BASE_URL_COMMITTEE,
+    token,
+    CONTENT_TYPE_MULTIPART_FORM_DATA
+  ).post(path, payload);
+  return res && res.data ? res.data : null;
+};
+
+export const updateCommitteeDetails = async (payload) => {
+  const token = getAuthToken();
+  const path = `/user/registered-detail/update`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).post(
+    path,
+    payload
+  );
+  return res?.data ?? null;
+};
+
+export const fetchCommitteeDetails = async (pageNo, size) => {
+  const token = getAuthToken();
+  const path = `/user/get-details/registered?pageNo=${pageNo}&size=${size}`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).get(path);
+  return res?.data ?? null;
+};
+
+export const deleteCommitteeById = async (uid) => {
+  const token = getAuthToken();
+  const path = `/user/delete/${uid}`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).post(path);
+  return res?.data ?? null;
+};
+
+export const getCommitteeDetails = async (pageNo, size) => {
+  const token = getAuthToken();
+  const path = `/user/get-details?pageNo=${pageNo}&size=${size}`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).get(path);
+  return res?.data ?? null;
+};
+
+export const searchCommitteeRegistered = async (query) => {
+  const token = getAuthToken();
+  const path = `/user/search-details/registered?search=${query}`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).get(path);
+  return res?.data ?? null;
+};
+
+export const searchCommitteeDetails = async (query) => {
+  const token = getAuthToken();
+  const path = `/user/search-details?search=${query}`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).get(path);
+  return res?.data ?? null;
+};
+
+export const getCommitteeDetailsById = async (uid) => {
+  const token = getAuthToken();
+  const path = `/user/get-details/${uid}`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).get(path);
+  return res?.data ?? null;
+};
+
+export const acceptCommittee = async (uid) => {
+  const token = getAuthToken();
+  const path = `/user/${uid}/accepted`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).post(path);
+  return res?.data ?? null;
+};
+
+export const rejectedCommittee = async (uid) => {
+  const token = getAuthToken();
+  const path = `/user/${uid}/rejected`;
+  const res = await axiosInstance(BASE_URL_COMMITTEE, token).post(path);
   return res?.data ?? null;
 };
