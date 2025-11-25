@@ -31,7 +31,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const ExtendedCurricularSKU = ({ setCountValue }) => {
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+const ExtendedCurricularSKU = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -211,6 +220,9 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.1"
+          key={"6.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -228,6 +240,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="6.1"
                   name="form6Field1"
                   value={form6Field1.value}
@@ -247,6 +264,26 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.1"
+                />
+              )}
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -254,6 +291,9 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.2"
+          key={"6.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -267,6 +307,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                   {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="6.2"
                   name="form6Field2"
                   value={form6Field2.value}
@@ -286,6 +331,27 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.2"
+                />
+              )}
+
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -293,6 +359,9 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.3"
+          key={"6.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -309,6 +378,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="6.3"
                   name="form6Field3"
                   value={form6Field3.value}
@@ -323,6 +397,27 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.3"
+                />
+              )}
+
+            {QuestionData?.["6.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -330,6 +425,9 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.4"
+          key={"6.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -356,6 +454,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form6Field4.name}
                     value={form6Field4.value}
                     label="Please Enter Number"
@@ -371,6 +474,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form6Field5.name}
                     value={form6Field5.value}
                     label="Please Enter Number"
@@ -406,6 +514,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"6.4"}
                       nameFile={`form6Field6Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field6Doc[${idx}].previewUrl`}
@@ -435,6 +548,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
 
                     {form6Field6Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form6Field6Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -447,6 +565,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                     {idx === form6Field6Doc.value.length - 1 &&
                       form6Field6Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form6Field6Doc", "6.4")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -459,6 +582,27 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision == "rejected" &&
+              disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.4"
+                />
+              )}
+
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -466,6 +610,9 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.5"
+          key={"6.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -503,6 +650,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <LevelTableField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
@@ -532,6 +684,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"6.5"}
                       nameFile={`form6Field9Doc[${idx}].fileId`}
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
@@ -561,6 +718,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
 
                     {form6Field9Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form6Field9Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -573,6 +735,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                     {idx === form6Field9Doc.value.length - 1 &&
                       form6Field9Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form6Field9Doc", "6.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -585,6 +752,27 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.5"
+                />
+              )}
+
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -592,6 +780,9 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.6"
+          key={"6.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -622,6 +813,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 </Typography>
 
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="6.6.1"
                   name="form6Field10"
                   value={form6Field10.value}
@@ -655,6 +851,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 </Typography>
 
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="6.6.2"
                   name="form6Field11"
                   value={form6Field11.value}
@@ -678,6 +879,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                   )}
                 >
                   <YesNoField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form6Field12.name}
                     value={form6Field12.value}
                   />
@@ -691,6 +897,11 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                       <Typography>{t("Supporting Document")}</Typography>
                     </Box>
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"6.6.3"}
                       namePurpose={`${form6Field12Doc.name}.purpose`}
                       nameFile={`${form6Field12Doc.name}.fileId`}
@@ -705,6 +916,27 @@ const ExtendedCurricularSKU = ({ setCountValue }) => {
                 )}
               </Grid>
             </Grid>
+            {QuestionData?.["6.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.6"
+                />
+              )}
+
+            {QuestionData?.["6.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

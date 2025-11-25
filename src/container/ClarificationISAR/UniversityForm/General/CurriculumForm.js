@@ -1150,9 +1150,9 @@ const CurriculumForm = ({
                   <InputTextField
                     disabled={
                       disabled ||
-                      QuestionData?.["1.7"]?.review2?.reviewer2Decision ===
+                      QuestionData?.["1.8"]?.review2?.reviewer2Decision ===
                         undefined ||
-                      QuestionData?.["1.7"]?.review2?.reviewer2Decision !=
+                      QuestionData?.["1.8"]?.review2?.reviewer2Decision !=
                         "rejected"
                     }
                     name={form1Curriculum81.name}
