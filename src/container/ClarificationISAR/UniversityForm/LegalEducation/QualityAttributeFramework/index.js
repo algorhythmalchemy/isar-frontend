@@ -59,24 +59,6 @@ const ResearchAndInnovationLEU = lazy(() =>
 const SustainabilityOutcomesLEU = lazy(() =>
   import("./SustainabilityOutcomesLEU")
 );
-const questionShape = Yup.object().shape({
-  clarification: Yup.object().shape({
-    heiResponse: Yup.string().when(
-      "review2.reviewer2Decision",
-      (depValue, schema) => {
-        if (depValue === false) {
-          return schema
-            .required(
-              "Clarification is required when reviewer2Decision is false"
-            )
-            .min(5, "Minimum 5 characters")
-            .max(500, "Maximum 500 characters");
-        }
-        return schema.nullable();
-      }
-    ),
-  }),
-});
 
 export default function HealthScienceU({
   disabled,
@@ -302,10 +284,10 @@ export default function HealthScienceU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setCurriculumFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
@@ -326,11 +308,10 @@ export default function HealthScienceU({
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(8);
-        // dispatch(setStep(null))
+        setCurriculumFormCount(7);
       }
     } catch (error) {
       notify({
@@ -353,11 +334,10 @@ export default function HealthScienceU({
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -380,11 +360,10 @@ export default function HealthScienceU({
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setInfrastructureFormCount(6);
-        // dispatch(setStep(null));
+        setInfrastructureFormCount(5);
       }
     } catch (error) {
       notify({
@@ -407,11 +386,10 @@ export default function HealthScienceU({
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -428,16 +406,16 @@ export default function HealthScienceU({
       });
     }
   };
+
   const submitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -460,11 +438,10 @@ export default function HealthScienceU({
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(7);
-        // dispatch(setStep(null));
+        setExtendedFormCount(6);
       }
     } catch (error) {
       notify({
@@ -487,11 +464,10 @@ export default function HealthScienceU({
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(7);
-        // dispatch(setStep(null));
+        setGovernanceFormCount(10);
       }
     } catch (error) {
       notify({
@@ -514,11 +490,10 @@ export default function HealthScienceU({
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(10);
-        // dispatch(setStep(null));
+        setStudentOutcomesFormCount(5);
       }
     } catch (error) {
       notify({
@@ -541,11 +516,10 @@ export default function HealthScienceU({
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setResearchInnovationFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -568,11 +542,10 @@ export default function HealthScienceU({
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(7);
-        // dispatch(setStep(null));
+        setSustainabilityFormCount(4);
       }
     } catch (error) {
       notify({

@@ -591,35 +591,6 @@ export default function HealthScienceU({
     }
   };
 
-  const submitUniquenessImpactForm11 = async (payload) => {
-    try {
-      const res = await submitUniquenessImpact(
-        payload,
-        InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
-      );
-      if (res) {
-        setUniquenessFormCount(4);
-        // dispatch(setStep(null));
-
-        router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
-      }
-    } catch (error) {
-      notify({
-        message: `${
-          error?.response?.data?.message ||
-          error?.message ||
-          "An unexpected server error occurred."
-        }`,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
-    }
-  };
-
   const handleNext = (stepValues, { setSubmitting }) => {
     if (currentStep == 0) {
       const payload = {
