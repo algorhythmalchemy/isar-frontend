@@ -27,6 +27,9 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
 const FacultyResourcesCEU = ({ setCountValue }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -209,6 +212,9 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.1"
+          key={"2.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -233,6 +239,9 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.2"
+          key={"2.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -290,6 +299,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
                     label={t("Please Enter Number")}
@@ -324,6 +338,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.2.1.1"}
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
@@ -353,6 +372,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
 
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -365,6 +389,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty4Doc", "2.2.1.1")
@@ -402,6 +431,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
                     label={"Please Enter Number"}
@@ -436,6 +470,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.2.2.1"}
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
@@ -465,6 +504,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
 
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -477,6 +521,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty7Doc", "2.2.2.1")
@@ -512,6 +561,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty15.name}
                     value={form2Faculty15.value}
                     label={"Please Enter Number"}
@@ -547,6 +601,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.2.3.1"}
                       nameFile={`form2Faculty16Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty16Doc[${idx}].previewUrl`}
@@ -576,6 +635,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
 
                     {form2Faculty16Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty16Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -588,6 +652,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     {idx === form2Faculty16Doc.value.length - 1 &&
                       form2Faculty16Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty16Doc", "2.2.3.1")
@@ -602,6 +671,27 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.2"
+                />
+              )}
+
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -611,6 +701,9 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.3"
+          key={"2.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -662,6 +755,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
                     label={"Please Enter Number"}
@@ -696,6 +794,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.3.1.1"}
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
@@ -725,6 +828,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
 
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -737,6 +845,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty10Doc", "2.3.1.1")
@@ -773,6 +886,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
                     label={"Please Enter Number"}
@@ -808,6 +926,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.3.2.1"}
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
@@ -837,6 +960,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
 
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty13Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -849,6 +977,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty13Doc", "2.3.2.1")
@@ -884,6 +1017,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty18.name}
                     value={form2Faculty18.value}
                     label={"Please Enter Number"}
@@ -919,6 +1057,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.3.3.1"}
                       nameFile={`form2Faculty19Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty19Doc[${idx}].previewUrl`}
@@ -948,6 +1091,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
 
                     {form2Faculty19Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty19Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -960,6 +1108,11 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                     {idx === form2Faculty19Doc.value.length - 1 &&
                       form2Faculty19Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty19Doc", "2.3.3.1")
@@ -974,6 +1127,27 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.3"
+                />
+              )}
+
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
