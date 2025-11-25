@@ -178,12 +178,12 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form8Student13",
-            ...res?.awardsAndRecognitions?.academicAwardsCount
+            res?.awardsAndRecognitions?.academicAwardsCount
           );
 
           setFieldValue(
             "form8Student14",
-            ...res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
           );
 
           setFieldValue(
