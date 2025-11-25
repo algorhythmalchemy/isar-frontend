@@ -1,6 +1,5 @@
 import { TextField } from "@mui/material";
 import { getIn, useFormikContext } from "formik";
-import React from "react";
 
 function InputTextField({ name, value, label, disabled = false }) {
   const { setFieldValue, errors, touched } = useFormikContext();
@@ -29,7 +28,11 @@ function InputTextField({ name, value, label, disabled = false }) {
           borderRadius: "10px",
         },
       }}
-      onChange={(e) => setFieldValue(name, e.target.value)}
+      onChange={(e) => {
+        if (e.target.value >= 0) {
+          setFieldValue(name, e.target.value);
+        }
+      }}
     />
   );
 }
