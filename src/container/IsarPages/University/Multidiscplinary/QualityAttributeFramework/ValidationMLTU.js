@@ -217,7 +217,7 @@ export const stepSchemas = [
   // Form 3 Validations
   Yup.object().shape({
     form3Infrastructure1: Yup.array()
-      .length(10, "You must add exactly 11 items Essential form.")
+      .length(11, "You must add exactly 11 items Essential form.")
       .of(
         Yup.object().shape({
           number: Yup.string().required("Required"),

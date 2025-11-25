@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -19,6 +19,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -27,11 +28,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const ResearchAndInnovationMLTU = ({ setCountValue }) => {
+const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -112,6 +115,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchResearchAndInnovation = async () => {
+    setLoading(true);
     try {
       const res = await getResearchInnovationOutcomes(
         InstId,
@@ -119,6 +123,8 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(7);
+
+        onFormLoadComplete();
 
         setFieldValue("form9External12", [
           res?.externalResearchGrants?.projectsCount,
@@ -246,11 +252,14 @@ const ResearchAndInnovationMLTU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

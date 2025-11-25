@@ -75,13 +75,13 @@ const initialState = {
       },
     ],
     form1Curriculum182: "",
-    form1Curriculum182Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "1.8.2",
-      previewUrl: "",
-    },
+    // form1Curriculum182Doc: {
+    //   purpose: "",
+    //   fileId: "",
+    //   optionId: "",
+    //   questionId: "1.8.2",
+    //   previewUrl: "",
+    // },
 
     // Form 2 - Faculty Resources
     form2Faculty1: "", // Auto calc

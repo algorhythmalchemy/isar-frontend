@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -21,6 +21,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
@@ -31,11 +32,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const CurriculumMLTU = ({ setCountValue }) => {
+const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -127,15 +130,18 @@ const CurriculumMLTU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = async () => {
+    setLoading(true);
     try {
       const res = await getCurriculum(InstId, API_VARIANT_TYPE?.MLT_UNIVERSITY);
       if (res) {
         setCountValue(8);
 
+        onFormLoadComplete();
+
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
-          res?.outcomeBasedCurriculum?.isObeAligned.toString()
+          res?.outcomeBasedCurriculum?.isObeAligned?.toString()
         );
         setFieldValue(
           "form1Curriculum1Doc",
@@ -187,7 +193,7 @@ const CurriculumMLTU = ({ setCountValue }) => {
 
         setFieldValue(
           "form1Curriculum46",
-          res.practicalAndIndustryFocus?.hasCapstoneProjects
+          res.practicalAndIndustryFocus?.hasCapstoneProjects?.toString()
         );
         setFieldValue(
           "form1Curriculum4Doc",
@@ -274,16 +280,23 @@ const CurriculumMLTU = ({ setCountValue }) => {
             { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
           ]
         );
+        setFieldValue(
+          "form1Curriculum182",
+          res.curriculumRevision?.isFocusingOnMultiDisciplinaryLearning?.toString()
+        );
       } else {
         console.error("No data found");
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 1.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -1150,7 +1163,7 @@ const CurriculumMLTU = ({ setCountValue }) => {
                     </FormHelperText>
                   )}
               </FormControl>
-              {form1Curriculum182?.value?.toString() == "true" && (
+              {/* {form1Curriculum182?.value?.toString() == "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
@@ -1168,7 +1181,7 @@ const CurriculumMLTU = ({ setCountValue }) => {
                     placeholder="upload supporting document"
                   />
                 </Box>
-              )}
+              )} */}
             </Grid>
           </CardContent>
         </Card>

@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -73,6 +74,8 @@ const QAFMLTU = () => {
     (s) => s.mlt_university
   );
 
+  const [loading, setLoading] = useState(false);
+
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -100,6 +103,7 @@ const QAFMLTU = () => {
           form: CurriculumMLTU,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          statusKey: "curriculum",
         },
         {
           key: "faculty",
@@ -108,6 +112,7 @@ const QAFMLTU = () => {
           form: FacultyResourcesMLTU,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          statusKey: "faculty_resources",
         },
         {
           key: "infrastructure",
@@ -116,6 +121,7 @@ const QAFMLTU = () => {
           form: InfrastructureMLTU,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          statusKey: "infrastructure",
         },
         {
           key: "financial",
@@ -124,6 +130,7 @@ const QAFMLTU = () => {
           form: FinancialResourcesMLTU,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          statusKey: "financial_resources",
         },
       ],
     },
@@ -137,6 +144,7 @@ const QAFMLTU = () => {
           form: LearningAndTeachingMLTU,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          statusKey: "learning_teaching",
         },
         {
           key: "extended",
@@ -145,6 +153,7 @@ const QAFMLTU = () => {
           form: ExtendedCurricularMLTU,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          statusKey: "extended_curricular",
         },
         {
           key: "governance",
@@ -153,6 +162,7 @@ const QAFMLTU = () => {
           form: GovernanceAndAdministrationMLTU,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          statusKey: "governance_administration",
         },
       ],
     },
@@ -162,10 +172,11 @@ const QAFMLTU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesMLTU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          statusKey: "student_outcomes",
         },
         {
           key: "researchInnovation",
@@ -174,6 +185,7 @@ const QAFMLTU = () => {
           form: ResearchAndInnovationMLTU,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          statusKey: "research_innovation",
         },
         {
           key: "sustainability",
@@ -182,6 +194,7 @@ const QAFMLTU = () => {
           form: SustainabilityOutcomesMLTU,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
+          statusKey: "sustainability_outcomes",
         },
       ],
     },
@@ -195,6 +208,7 @@ const QAFMLTU = () => {
           form: UniquenessImpactMLTU,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
+          statusKey: "uniqueness",
         },
       ],
     },
@@ -217,7 +231,26 @@ const QAFMLTU = () => {
     }
   }, [MLTUniversitycurrentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    uniqueness: false,
+  });
+
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
+
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -235,6 +268,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -249,10 +283,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -270,6 +307,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (error) {
       notify({
@@ -284,10 +322,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -305,6 +346,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (error) {
       notify({
@@ -319,10 +361,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -340,6 +385,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (error) {
       notify({
@@ -354,10 +400,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -375,6 +424,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (error) {
       notify({
@@ -389,10 +439,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -410,6 +463,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (error) {
       notify({
@@ -424,10 +478,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -445,6 +502,10 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -459,10 +520,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -470,7 +534,7 @@ const QAFMLTU = () => {
         API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setMLTUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -480,6 +544,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (error) {
       notify({
@@ -494,10 +559,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -515,6 +583,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (error) {
       notify({
@@ -529,10 +598,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -550,6 +622,10 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -564,10 +640,13 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -585,6 +664,7 @@ const QAFMLTU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
         router.push(routes?.ISAR_MLT_UNIVERSITY_STUDENT_DETAILS);
       }
     } catch (error) {
@@ -600,6 +680,8 @@ const QAFMLTU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -639,7 +721,7 @@ const QAFMLTU = () => {
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
-          hasCapstoneProjects: stepValues?.form1Curriculum46, // doubt
+          hasCapstoneProjects: stepValues?.form1Curriculum46,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -673,16 +755,7 @@ const QAFMLTU = () => {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
-          newKey: {
-            // doubt
-            id: "1.8.2",
-            supportingDocuments:
-              stepValues?.form1Curriculum182 === "true"
-                ? [stepValues?.form1Curriculum182Doc]
-                : null,
-            isFocusingOnMultiDisciplinaryLearning:
-              stepValues?.form1Curriculum182,
-          },
+          isFocusingOnMultiDisciplinaryLearning: stepValues?.form1Curriculum182,
         },
       };
       submitCurriculumForm1(form1PayLoad);
@@ -844,9 +917,9 @@ const QAFMLTU = () => {
           id: "3.2",
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
-          upgradedLibraryForMultidisciplinaryLearning:
-            stepValues?.form3Infrastructure23 === "true",
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
+          upgradedLibraryForMultidisciplinaryLearning:
+            stepValues?.form3Infrastructure23,
         },
         researchResources: {
           id: "3.3",
@@ -1182,10 +1255,7 @@ const QAFMLTU = () => {
         facultyRetention: {
           id: "7.10",
           retentionPercentage: stepValues?.form7Field12,
-        },
-        facultyRetention: {
-          id: "7.10.1.1",
-          teachersWorkedInTheInstitution: stepValues?.form7Field13,
+          // teachersWorkedInTheInstitution: stepValues?.form7Field13,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
@@ -1330,6 +1400,30 @@ const QAFMLTU = () => {
       submitSustainabilityOutcomesForm10(form10Payload);
     } else if (MLTUniversitycurrentStep == 10) {
       // Uniqueness & Impact Form
+
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
+
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
       const prefix = isInstitutional ? "form11IU" : "form11S";
@@ -1372,6 +1466,7 @@ const QAFMLTU = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
         {t("Attributes of Quality (AoQ)")}
       </Typography>
@@ -1507,7 +1602,12 @@ const QAFMLTU = () => {
                             <Suspense
                               fallback={<Typography>Loading form…</Typography>}
                             >
-                              <FormComponent setCountValue={item?.setCount} />
+                              <FormComponent
+                                setCountValue={item?.setCount}
+                                onFormLoadComplete={() =>
+                                  handleFormLoadComplete(item.statusKey)
+                                }
+                              />
                             </Suspense>
                             <Box
                               mt={2}

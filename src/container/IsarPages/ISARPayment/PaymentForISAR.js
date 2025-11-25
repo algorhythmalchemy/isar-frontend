@@ -16,6 +16,20 @@ const PaymentForISAR = ({ disabledForThePayment }) => {
   const { notify } = useNotifier();
   const [loader, setLoader] = useState(false);
 
+  const extractErrorMessage = (msg) => {
+    if (!msg) return "Something went wrong";
+    const jsonMatch = msg.match(/\[({.*})\]/);
+    if (jsonMatch && jsonMatch[1]) {
+      try {
+        const parsed = JSON.parse(jsonMatch[1]);
+        return parsed.message || msg;
+      } catch {
+        return msg;
+      }
+    }
+    return msg;
+  };
+
   const paymentForCourse = async () => {
     setLoader(true);
     let data = {
@@ -75,12 +89,13 @@ const PaymentForISAR = ({ disabledForThePayment }) => {
         form.submit();
       }
     } catch (error) {
+      const rawMessage =
+        error?.response?.data?.message ||
+        error?.message ||
+        "An unexpected server error occurred.";
+      const finalMessage = extractErrorMessage(rawMessage);
       notify({
-        message: ` ${
-          error?.response.data?.message ||
-          error?.message ||
-          "An unexpected server error occurred."
-        }`,
+        message: finalMessage,
         variant: "error",
         anchorOrigin: {
           vertical: "top",

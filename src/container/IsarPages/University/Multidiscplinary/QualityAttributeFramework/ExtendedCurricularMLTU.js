@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -23,6 +23,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 import YesNoField from "@/components/InputFields/YesNoField";
 
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
@@ -31,11 +32,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const ExtendedCurricularMLTU = ({ setCountValue }) => {
+const ExtendedCurricularMLTU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -89,6 +92,7 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = async () => {
+    setLoading(true);
     try {
       const res = await getExtendedCurricularEngagements(
         InstId,
@@ -96,6 +100,8 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(6);
+
+        onFormLoadComplete();
 
         // setFieldValue(
         //   "form6Field7",
@@ -202,11 +208,14 @@ const ExtendedCurricularMLTU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
