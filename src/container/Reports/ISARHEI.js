@@ -471,16 +471,24 @@ const ISARHEIReport = () => {
       setReportLoading(true);
       const reportData = await getIsarReportsById(instituteId);
 
-      try {
-        const result = await PreviewFilePdf(reportData.data);
-        if (result instanceof Blob) {
-          const blobUrl = URL.createObjectURL(result);
-          window.open(blobUrl, "_blank", "noopener,noreferrer");
-        } else {
-          alert("File not available for preview.");
+      if (reportData?.data) {
+        try {
+          const result = await PreviewFilePdf(reportData.data);
+          if (result instanceof Blob) {
+            const blobUrl = URL.createObjectURL(result);
+            window.open(blobUrl, "_blank", "noopener,noreferrer");
+          } else {
+            // alert("File not available for preview.");
+          }
+        } catch (err) {
+          console.error("Error previewing file:", err);
         }
-      } catch (err) {
-        console.error("Error previewing file:", err);
+      } else {
+        notify({
+          message: "Report is not found.",
+          variant: "error",
+          anchorOrigin: { vertical: "top", horizontal: "center" },
+        });
       }
     } catch (err) {
       console.error("Error fetching report:", err);
@@ -502,7 +510,7 @@ const ISARHEIReport = () => {
           const blobUrl = URL.createObjectURL(result);
           window.open(blobUrl, "_blank", "noopener,noreferrer");
         } else {
-          alert("File not available for preview.");
+          // alert("File not available for preview.");
         }
       } catch (err) {
         console.error("Error previewing file:", err);
