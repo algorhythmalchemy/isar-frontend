@@ -693,10 +693,9 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FormControl component="fieldset">
-                  <InputTextField
+                  <AutoFieldText
                     name={form2Faculty12a.name}
                     value={form2Faculty12a.value}
-                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
