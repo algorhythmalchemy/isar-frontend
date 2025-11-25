@@ -359,7 +359,7 @@ export default function BasicEligibilityCollege({
                   ? {requireSpan()}
                 </Typography>
 
-                <ClarifiableField
+                {/* <ClarifiableField
                   fieldName="recordsAvailable"
                   fieldLabel={t("Has two batches of graduates")}
                   values={values}
@@ -370,32 +370,32 @@ export default function BasicEligibilityCollege({
                   isClarificationDisabled={
                     clarificationLocks.section1_3.lockParent
                   }
+                > */}
+                <RadioGroup
+                  row
+                  name="bostugrad"
+                  value={values.bostugrad || ""}
+                  onChange={(e) => {
+                    formik.setFieldValue("recordsAvailable", e.target.value);
+                    formik.setFieldValue("bostugrad", e.target.value);
+                  }}
+                  sx={{ mt: 2, color: "grey" }}
+                  disabled={clarificationId}
                 >
-                  <RadioGroup
-                    row
-                    name="bostugrad"
-                    value={values.bostugrad || ""}
-                    onChange={(e) => {
-                      formik.setFieldValue("recordsAvailable", e.target.value);
-                      formik.setFieldValue("bostugrad", e.target.value);
-                    }}
-                    sx={{ mt: 2, color: "grey" }}
+                  <FormControlLabel
+                    value="yes"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label={t("Yes")}
                     disabled={clarificationId}
-                  >
-                    <FormControlLabel
-                      value="yes"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label={t("Yes")}
-                      disabled={clarificationId}
-                    />
-                    <FormControlLabel
-                      value="no"
-                      control={<Radio sx={{ color: "grey" }} />}
-                      label={t("No")}
-                      disabled={clarificationId}
-                    />
-                  </RadioGroup>
-                </ClarifiableField>
+                  />
+                  <FormControlLabel
+                    value="no"
+                    control={<Radio sx={{ color: "grey" }} />}
+                    label={t("No")}
+                    disabled={clarificationId}
+                  />
+                </RadioGroup>
+                {/* </ClarifiableField> */}
 
                 {touched.recordsAvailable && errors.recordsAvailable && (
                   <Typography color="error">

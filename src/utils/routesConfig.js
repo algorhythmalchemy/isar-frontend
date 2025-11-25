@@ -894,6 +894,21 @@ const routesConfig = {
   },
 
   // Admin , Dean , TeamLead
+  [routes?.COMMITTEE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.ADDCOMMITTEE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+  [routes?.COMMITTEELIST]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
   [routes?.ASSESSOR]: {
     guestOnly: false,
     protected: true,
