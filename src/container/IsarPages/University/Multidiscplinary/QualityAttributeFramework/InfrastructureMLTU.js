@@ -439,9 +439,9 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
 
-            <Grid container>
+            <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                   )}
@@ -453,7 +453,7 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                   )}
@@ -469,7 +469,7 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Typography>
+                <Typography gutterBottom>
                   {t(
                     "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                   )}
@@ -578,10 +578,8 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
 
-              {/* New 3.2.3 Field */}
-
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mt: 2, mb: 1 }}>
+                <Typography gutterBottom>
                   {t(
                     "3.2.2 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning ?"
                   )}
@@ -719,7 +717,7 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 t("Licensed statistical software"),
                 t("Discipline-specific simulation software"),
                 t("Multidisciplinary research centers/facilities"),
-                t("Any other, please specify"),
+                t("Any other to be specified"),
                 t("None of the above"),
               ]}
             />

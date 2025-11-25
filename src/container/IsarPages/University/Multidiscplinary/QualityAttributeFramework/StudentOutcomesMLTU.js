@@ -411,7 +411,7 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
+                "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
               )}
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
@@ -423,7 +423,7 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                  "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                 )}
               </Typography>
 
@@ -441,7 +441,7 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {t(
-                  "8.2.2 Number of students graduated year-wise, during the last three years"
+                  "8.2.1.2 Number of students graduated year-wise, during the last three years"
                 )}
               </Typography>
               <FinancialYearField

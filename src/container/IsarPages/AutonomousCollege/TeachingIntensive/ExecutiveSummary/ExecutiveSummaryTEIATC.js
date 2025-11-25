@@ -125,11 +125,11 @@ const ExecutiveSummaryTEIATC = () => {
             vertical: "top",
             horizontal: "right",
           },
-        }).finally(() => {
-          setLoading(false);
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   useEffect(() => {

@@ -848,6 +848,7 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       t("Guest lectures on IKS"),
                       t("Workshops/seminars on IKS"),
                       t("Components of IKS in core curriculum"),
+                      t("None of the above"),
                     ]}
                   />
                 </FormControl>

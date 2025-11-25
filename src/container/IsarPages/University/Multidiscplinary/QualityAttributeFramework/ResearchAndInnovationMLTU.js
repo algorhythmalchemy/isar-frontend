@@ -1169,16 +1169,16 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
-                <Typography variant="h6" sx={{ mb: 1 }}>
+                <Typography variant="body1" gutterBottom>
                   {t(
                     "9.7.4 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   )}
                 </Typography>
-                <Typography variant="body1" gutterBottom>
+                {/* <Typography variant="body1" gutterBottom>
                   {t(
                     "9.7.2.1 Number of training programmes year-wise during the last three years"
                   )}
-                </Typography>
+                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -1192,7 +1192,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.7.4.1 Revenue generated through training programmes year-wise during the last three years"
+                    "9.7.5 Revenue generated through training programmes year-wise during the last three years"
                   )}
                 </Typography>
               </Grid>

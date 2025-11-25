@@ -407,6 +407,7 @@ const SustainabilityOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     t("e-Waste Management"),
                     t("Bio-Medical Waste management"),
                     t("Paper waste recycling"),
+                    t("Any other, please specify"),
                     t("None of the above"),
                   ]}
                 />

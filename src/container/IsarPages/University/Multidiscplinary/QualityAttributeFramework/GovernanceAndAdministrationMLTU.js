@@ -508,7 +508,7 @@ const GovernanceAndAdministrationMLTU = ({
                     ),
                     t("Mentoring/Career counseling for Employability"),
                     t("Job-Ready Courses"),
-                    t("Any other, please specify"),
+                    t("Any other employability-related initiatives"),
                     t("None of the above"),
                   ]}
                 />
@@ -560,7 +560,7 @@ const GovernanceAndAdministrationMLTU = ({
                     t("Ombudsperson"),
                     t("Access to e-Samadhan portal"),
                     t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
+                    t("Specify if, there is any other Cell"),
                     t("None of the above"),
                   ]}
                 />

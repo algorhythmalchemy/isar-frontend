@@ -260,7 +260,7 @@ const LearningAndTeachingMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     t("Individual learning/self-study"),
                     t("Technology-based learning"),
                     t("Peer teaching"),
-                    t("Any other, please specify"),
+                    t("Any other"),
                   ]}
                 />
               </Grid>
@@ -310,7 +310,7 @@ const LearningAndTeachingMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     t("Submission of Assignments"),
                     t("Assessment of outcomes"),
                     t("Blended learning support"),
-                    t("None of the above"),
+                    t("No LMS Facility"),
                   ]}
                 />
               </Grid>
@@ -391,7 +391,10 @@ const LearningAndTeachingMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     t("Projects"),
                     t("Assignments"),
                     t("Seminar Presentations"),
-                    t("Any other, please specify"),
+                    t(
+                      "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)"
+                    ),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
