@@ -1033,7 +1033,7 @@
   "reports": "Reports",
   "reports_irba": "IRBA",
   "reports_isar": "ISAR",
-  "reports_view_coordinator": "View Coordinator",
+  "View Coordinator": "View Coordinator",
   "View ORT": "View ORT",
   "View Dean": "View Dean",
   "chatbot": "Chatbot",
@@ -1054,6 +1054,7 @@
   "Staff Management": "Staff Management",
   "Ticket Overview": "Ticket Overview",
   "Setting Questions Mapping": "Setting Questions Mapping",
+  "Questions Mapping": "Questions Mapping",
   "Media Management": "Media Management",
 
   "-------------ISAR Translations---------": "-------------ISAR Translations--------",

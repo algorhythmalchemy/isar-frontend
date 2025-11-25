@@ -53,49 +53,30 @@ export const sidebarItems = [
   //   ],
   // },
   {
-    text: "settings",
-    // roles: [ROLES?.ADMIN, ROLES?.DEAN, ROLES?.TEAMLEAD],
+    text: "Manage",
     roles: [ROLES?.ADMIN],
     type: "accordion",
     children: [
       {
-        text: "settings_manage_role",
+        text: "Roles",
         path: routes?.MANAGEROLE,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "settings_manage_organization",
+        text: "Organization",
         path: routes?.MANAGEORGANIZATION,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "settings_manage_users",
+        text: "Users",
         path: routes?.MANAGEUSER,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Setting Questions Mapping",
+        text: "Questions Mapping",
         path: routes?.SETTINGQUESTIONS,
         roles: [ROLES?.ADMIN],
       },
-      // {
-      //   text: "settings_manage_users",
-      //   path: routes?.DEAN_TEAMLEAD,
-      //   roles: [ROLES?.DEAN],
-      // },
-      // {
-      //   text: "settings_manage_users",
-      //   path: routes?.TL_REVIEWER,
-      //   roles: [ROLES?.TEAMLEAD],
-      // },
-    ],
-  },
-
-  {
-    text: "Manage Assessor",
-    type: "accordion",
-    roles: [ROLES?.ADMIN],
-    children: [
       {
         text: "Registerd Assessor",
         path: routes?.ASSESSOR,
@@ -111,8 +92,63 @@ export const sidebarItems = [
         path: routes?.ASSESSORLIST,
         roles: [ROLES?.ADMIN],
       },
+
+      // {
+      //   text: "settings_manage_users",
+      //   path: routes?.DEAN_TEAMLEAD,
+      //   roles: [ROLES?.DEAN],
+      // },
+      // {
+      //   text: "settings_manage_users",
+      //   path: routes?.TL_REVIEWER,
+      //   roles: [ROLES?.TEAMLEAD],
+      // },
     ],
   },
+
+  // {
+  //   text: "Manage Assessor",
+  //   type: "accordion",
+  //   roles: [ROLES?.ADMIN],
+  //   children: [
+  //     {
+  //       text: "Registerd Assessor",
+  //       path: routes?.ASSESSOR,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "Add-IN Bulk Assessor",
+  //       path: routes?.ADDASSESSOR,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //     {
+  //       text: "Assessor List",
+  //       path: routes?.ASSESSORLIST,
+  //       roles: [ROLES?.ADMIN],
+  //     },
+  //   ],
+  // },
+
+  {
+    text: "View Coordinator",
+    type: "text",
+    path: routes?.VIEWCOORDINATOR,
+    roles: [ROLES?.ADMIN],
+  },
+  {
+    text: "View ORT",
+    type: "text",
+    path: routes?.VIEWORT,
+    roles: [ROLES?.ADMIN],
+  },
+
+  // {
+  //   text: "View Dean",
+  //   type: "text",
+  //   path: routes?.VIEWDEAN,
+  //   roles: [ROLES?.ADMIN],
+  // },
+
   {
     text: "manage_isar",
     type: "accordion",
@@ -151,21 +187,18 @@ export const sidebarItems = [
         path: routes?.TRANSACTIONREPORT,
         roles: [ROLES?.ADMIN, ROLES?.FINANCE],
       },
-      {
-        text: "reports_view_coordinator",
-        path: routes?.VIEWCOORDINATOR,
-        roles: [ROLES?.ADMIN],
-      },
-      {
-        text: "View ORT",
-        path: routes?.VIEWORT,
-        roles: [ROLES?.ADMIN],
-      },
-      // {
-      //   text: "View Dean",
-      //   path: routes?.VIEWDEAN,
-      //   roles: [ROLES?.ADMIN],
-      // },
+    ],
+  },
+
+  {
+    text: "Ims",
+    type: "accordion",
+    roles: [ROLES?.ADMIN],
+    children: [
+      { text: "Category Management", path: routes?.CATEGORY },
+      { text: "Role Management", path: routes?.ROLES },
+      { text: "Staff Management", path: routes?.STAFF },
+      { text: "Ticket Overview", path: routes?.TICKET_OVERVIEW },
     ],
   },
   {
@@ -178,49 +211,6 @@ export const sidebarItems = [
         path: routes?.SURVEY,
         roles: [ROLES?.ADMIN],
       },
-    ],
-  },
-  {
-    text: "chatbot",
-    roles: [ROLES?.ADMIN],
-    type: "accordion",
-    children: [
-      {
-        text: "chatbot_overview",
-        path: routes?.CHATBOTOVERVIEW,
-        roles: [ROLES?.ADMIN],
-      },
-      // {
-      //   text: "Analytics",
-      //   path: routes?.CHATBOTANALYTICS,
-      //   roles: [ROLES?.ADMIN],
-      // },
-      // {
-      //   text: "Admin Support",
-      //   path: routes?.CHATBOTADMINSUPPORT,
-      //   roles: [ROLES?.ADMIN],
-      // },
-      {
-        text: "chatbot_user_dashboard",
-        path: routes?.CHATBOTUSERSDASHBOARD,
-        roles: [ROLES?.ADMIN],
-      },
-      // {
-      //   text: "Agent",
-      //   path: routes?.CHATBOTAGENT,
-      //   roles: [ROLES?.COORDINATOR],
-      // },
-    ],
-  },
-  {
-    text: "Ims",
-    type: "accordion",
-    roles: [ROLES?.ADMIN],
-    children: [
-      { text: "Category Management", path: routes?.CATEGORY },
-      { text: "Role Management", path: routes?.ROLES },
-      { text: "Staff Management", path: routes?.STAFF },
-      { text: "Ticket Overview", path: routes?.TICKET_OVERVIEW },
     ],
   },
 
@@ -264,13 +254,10 @@ export const sidebarItems = [
     roles: [ROLES?.HEI],
     path: routes?.TICKET_RAISING,
   },
-
-  //admin
   {
     text: "ims",
     type: "accordion",
     roles: [ROLES?.IRBAADMIN],
-
     children: [
       // { text: "Role Management", path: routes?.ROLES },
       // { text: "Category Management", path: routes?.CATEGORY },
@@ -286,7 +273,7 @@ export const sidebarItems = [
   },
 
   {
-    text: "support_24/7",
+    text: "Support_24/7",
     type: "text",
     roles: [ROLES?.SUPPORT],
     path: routes?.ADMIN_24_7,
@@ -302,6 +289,39 @@ export const sidebarItems = [
     type: "text",
     roles: [ROLES?.ADMIN],
     path: routes?.FILE_LISTING,
+  },
+
+  {
+    text: "chatbot",
+    roles: [ROLES?.ADMIN],
+    type: "accordion",
+    children: [
+      {
+        text: "chatbot_overview",
+        path: routes?.CHATBOTOVERVIEW,
+        roles: [ROLES?.ADMIN],
+      },
+      // {
+      //   text: "Analytics",
+      //   path: routes?.CHATBOTANALYTICS,
+      //   roles: [ROLES?.ADMIN],
+      // },
+      // {
+      //   text: "Admin Support",
+      //   path: routes?.CHATBOTADMINSUPPORT,
+      //   roles: [ROLES?.ADMIN],
+      // },
+      {
+        text: "chatbot_user_dashboard",
+        path: routes?.CHATBOTUSERSDASHBOARD,
+        roles: [ROLES?.ADMIN],
+      },
+      // {
+      //   text: "Agent",
+      //   path: routes?.CHATBOTAGENT,
+      //   roles: [ROLES?.COORDINATOR],
+      // },
+    ],
   },
 ];
 

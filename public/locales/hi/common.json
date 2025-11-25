@@ -1031,7 +1031,7 @@
   "reports": "रिपोर्ट्स",
   "reports_irba": "आईआरबीए",
   "reports_isar": "आईएसएआर",
-  "reports_view_coordinator": "समन्वयक को देखें",
+  "View Coordinator": "समन्वयक को देखें",
   "View ORT": "ओ.आर.टी. को देखें",
   "View Dean": "डीन को देखें",
   "chatbot": "चैटबॉट",
@@ -1052,6 +1052,7 @@
   "Staff Management": "कर्मचारी प्रबंधन",
   "Ticket Overview": "टिकट का अवलोकन",
   "Setting Questions Mapping": "प्रश्न मानचित्रण निर्धारित किया जा रहा है",
+  "Questions Mapping": "प्रश्न मानचित्रण",
   "Media Management": "मीडिया प्रबंधन",
 
   "-------------ISAR Translations---------": "-------------ISAR Translations--------",
