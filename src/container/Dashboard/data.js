@@ -78,12 +78,12 @@ export const sidebarItems = [
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Registerd Assessor",
+        text: "Assessor Registered",
         path: routes?.ASSESSOR,
         roles: [ROLES?.ADMIN],
       },
       {
-        text: "Add-IN Bulk Assessor",
+        text: "Assessor Add-IN Bulk",
         path: routes?.ADDASSESSOR,
         roles: [ROLES?.ADMIN],
       },
@@ -112,7 +112,7 @@ export const sidebarItems = [
   //   roles: [ROLES?.ADMIN],
   //   children: [
   //     {
-  //       text: "Registerd Assessor",
+  //       text: "Registered Assessor",
   //       path: routes?.ASSESSOR,
   //       roles: [ROLES?.ADMIN],
   //     },

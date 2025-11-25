@@ -220,7 +220,7 @@ const Assessors = () => {
     <Box>
       <Typography variant="h5" align="center" gutterBottom>
         {" "}
-        Registered assessor list
+        Registered Assessor List
       </Typography>
       <TableContainer component={Paper} elevation={4} sx={{ p: 1 }}>
         <SearchField
