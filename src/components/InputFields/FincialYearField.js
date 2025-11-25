@@ -119,19 +119,24 @@ export default function FinancialYearField({
                         type="text"
                         variant="outlined"
                         value={row?.[fieldKey] ?? ""}
-                        onChange={(e) =>
-                          setFieldValue(fieldName, e.target.value)
-                        }
+                        onChange={(e) => {
+                          if (e.target.value >= 0) {
+                            setFieldValue(fieldName, e.target.value);
+                          }
+                        }}
+                        slotProps={{
+                          input: {
+                            readOnly: false,
+                            inputMode: "numeric",
+                            pattern: "[0-9]*",
+                            maxLength: 5,
+                          },
+                        }}
                         error={Boolean(fieldError)}
                         helperText={customHelperText}
                         fullWidth
                         InputLabelProps={{
                           shrink: true,
-                        }}
-                        inputProps={{
-                          inputMode: InputMode,
-                          pattern: Pattern,
-                          maxLength: 12,
                         }}
                         sx={{
                           "& .MuiOutlinedInput-root": {
