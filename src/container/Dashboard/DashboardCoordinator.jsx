@@ -21,11 +21,15 @@ import {
   TableRow,
   Paper,
   TableSortLabel,
-  TablePagination,
+  Stack,
+  Pagination,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
 } from "@mui/material";
 import {
   Tooltip as RechartsTooltip,
-  Legend,
   ResponsiveContainer,
   PieChart,
   Pie,
@@ -34,10 +38,7 @@ import {
 
 import {
   Warning as PriorityIcon,
-  CheckCircle as CheckCircleIcon,
   Pending as PendingIcon,
-  Assignment as AssignmentIcon,
-  HourglassEmpty as HourglassIcon,
   Refresh as RefreshIcon,
   ArrowDropUp as ArrowDropUpIcon,
   ArrowDropDown as ArrowDropDownIcon,
@@ -45,7 +46,7 @@ import {
 import { getReviewerPerformance } from "@/lib/axiosApiServices";
 import { useAuth } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
-
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 const CoordinatorDashboard = () => {
   const [performanceData, setPerformanceData] = useState(null);
   const { t } = useTranslation();
@@ -115,7 +116,33 @@ const CoordinatorDashboard = () => {
 
   const handlePriorityFilter = (priority) => {
     setActivePriority(priority);
-    setPage(0); // Reset to first page when filter changes
+    setPage(0);
+  };
+
+  const formatStatusText = (status) => {
+    if (!status) return "";
+    return status
+      .toString()
+      .toLowerCase()
+      .split("_")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
+
+  const getStatusColor = (status) => {
+    if (!status) return theme.palette.text.primary;
+    const lowerStatus = status.toString().toLowerCase();
+
+    if (lowerStatus.includes("complete") || lowerStatus.includes("assigned")) {
+      return "#198754";
+    } else if (
+      lowerStatus.includes("progress") ||
+      lowerStatus.includes("process") ||
+      lowerStatus.includes("pending")
+    ) {
+      return "#FFC107";
+    }
+    return theme.palette.text.primary;
   };
 
   const filteredAssignments =
@@ -290,16 +317,40 @@ const CoordinatorDashboard = () => {
     COMPLETE: "Completed",
     PENDING: "Pending",
   };
+
+  const renderRightLabels = (props) => {
+    const { index, name, percent } = props;
+    const baseX = 180;
+    const baseY = 80;
+    const spacing = 24;
+    const y = baseY + index * spacing;
+
+    return (
+      <text
+        x={baseX}
+        y={y}
+        fill="#000"
+        textAnchor="start"
+        dominantBaseline="central"
+        style={{ fontSize: "14px", fontWeight: "bold" }}
+      >
+        {`${name}: ${(percent * 100).toFixed(0)}%`}
+      </text>
+    );
+  };
+  const pageCount = Math.max(
+    1,
+    Math.ceil(filteredAssignments.length / rowsPerPage)
+  );
   return (
     <Box
       sx={{
         p: isSmallScreen ? 2 : isMediumScreen ? 2 : 2.5,
         width: "100%",
-        minHeight: "100vh",
+        minHeight: "auto",
         display: "flex",
         flexDirection: "column",
-        gap: isSmallScreen ? 2 : 3,
-        backgroundColor: theme.palette.background.default,
+        gap: isSmallScreen ? 2 : 1,
       }}
     >
       {/* Header Section */}
@@ -311,7 +362,7 @@ const CoordinatorDashboard = () => {
         }}
       >
         <Box>
-          <Typography variant="subtitle1" color="text.secondary">
+          <Typography variant="h6" color="#8E8E8E">
             {t("Welcome_back")}, <b>{performanceData.name.toUpperCase()} ! </b>
           </Typography>
         </Box>
@@ -325,10 +376,12 @@ const CoordinatorDashboard = () => {
           flexGrow: 1,
           display: "flex",
           flexWrap: "wrap",
+          mb: 2,
         }}
       >
         {/* Total Assigned */}
         <Grid
+          size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}
           container
           spacing={isSmallScreen ? 1 : 2}
           sx={{
@@ -341,7 +394,16 @@ const CoordinatorDashboard = () => {
           <StatCard
             title={t("Total_Assigned")}
             value={performanceData.totalAssigned}
-            icon={<AssignmentIcon />}
+            icon={
+              <img
+                src="/dashboardImages/totalAssign.png"
+                alt="Assigned Icon"
+                style={{
+                  width: 50,
+                  height: 50,
+                }}
+              />
+            }
             color={theme.palette.primary.main}
             description={t("Total_IRBAs_assigned")}
             fixedHeight
@@ -350,6 +412,7 @@ const CoordinatorDashboard = () => {
 
         {/* Completed */}
         <Grid
+          size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}
           container
           spacing={isSmallScreen ? 1 : 2}
           sx={{
@@ -362,7 +425,16 @@ const CoordinatorDashboard = () => {
           <StatCard
             title={t("Completed")}
             value={performanceData.totalCompleted}
-            icon={<CheckCircleIcon />}
+            icon={
+              <img
+                src="/dashboardImages/complete.png"
+                alt="Assigned Icon"
+                style={{
+                  width: 50,
+                  height: 50,
+                }}
+              />
+            }
             color={theme.palette.success.main}
             description={t("Reviewed_IRBAs")}
             fixedHeight
@@ -374,6 +446,7 @@ const CoordinatorDashboard = () => {
 
         {/* Pending */}
         <Grid
+          size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}
           container
           spacing={isSmallScreen ? 1 : 2}
           sx={{
@@ -386,7 +459,16 @@ const CoordinatorDashboard = () => {
           <StatCard
             title={t("Pending")}
             value={performanceData.totalPending}
-            icon={<PendingIcon />}
+            icon={
+              <img
+                src="/dashboardImages/pending.png"
+                alt="Assigned Icon"
+                style={{
+                  width: 50,
+                  height: 50,
+                }}
+              />
+            }
             color={theme.palette.warning.main}
             description={t("Awaiting_review")}
             fixedHeight
@@ -395,20 +477,8 @@ const CoordinatorDashboard = () => {
             }`}
           />
         </Grid>
-      </Grid>
-
-      {/* Second Row - Charts and Assignments */}
-      <Grid
-        container
-        spacing={isSmallScreen ? 1 : 2}
-        sx={{
-          flexGrow: 1,
-          display: "flex",
-          flexWrap: "wrap",
-        }}
-      >
-        {/* Performance Summary */}
         <Grid
+          size={{ xs: 12, sm: 6, md: 6, lg: 12, xl: 3 }}
           container
           spacing={isSmallScreen ? 1 : 2}
           sx={{
@@ -422,25 +492,23 @@ const CoordinatorDashboard = () => {
             sx={{
               borderRadius: 2,
               boxShadow: theme.shadows[1],
-              height: "85%",
+              height: "auto",
               display: "flex",
               flexDirection: "column",
-              background: `linear-gradient(135deg, ${alpha(
-                theme.palette.secondary.main,
-                0.03
-              )} 0%, ${alpha(theme.palette.secondary.main, 0.01)} 100%)`,
-              border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+              backgroundColor: "transparent",
+
+              border: "2px solid #162F6A",
               "&:hover": {
                 boxShadow: theme.shadows[3],
               },
             }}
           >
             <CardContent sx={{ flexGrow: 1 }}>
-              <Typography variant="h6" fontWeight="bold" gutterBottom>
+              <Typography textAlign={"center"} variant="h6" gutterBottom>
                 {t("Completion_Progress")}
               </Typography>
-              <Box sx={{ height: 300 }}>
-                <ResponsiveContainer width="100%" height="100%">
+              <Box sx={{ height: 170 }}>
+                <ResponsiveContainer>
                   <PieChart>
                     <Pie
                       data={[
@@ -456,32 +524,41 @@ const CoordinatorDashboard = () => {
                         },
                       ]}
                       cx="50%"
-                      cy="50%"
-                      outerRadius={80}
-                      innerRadius={60}
+                      cy="55%"
+                      outerRadius={60}
+                      innerRadius={32}
                       paddingAngle={5}
                       dataKey="value"
                       label={({ name, percent }) =>
                         `${name}: ${(percent * 100).toFixed(0)}%`
                       }
                     >
-                      {[
-                        theme.palette.success.main,
-                        theme.palette.warning.main,
-                      ].map((color, index) => (
+                      {["#162F6A", "#5279D7"].map((color, index) => (
                         <Cell key={`cell-${index}`} fill={color} />
                       ))}
                     </Pie>
                     <RechartsTooltip
                       formatter={(value, name) => [value, name]}
                     />
-                    <Legend />
                   </PieChart>
                 </ResponsiveContainer>
               </Box>
             </CardContent>
           </Card>
         </Grid>
+      </Grid>
+
+      {/* Second Row -  Assignments */}
+      <Grid
+        container
+        spacing={isSmallScreen ? 1 : 2}
+        sx={{
+          flexGrow: 1,
+          display: "flex",
+          flexWrap: "wrap",
+        }}
+      >
+        {/* Performance Summary */}
 
         <Grid
           container
@@ -497,12 +574,7 @@ const CoordinatorDashboard = () => {
             component={Paper}
             sx={{
               borderRadius: 2,
-              boxShadow: theme.shadows[1],
-              background: `linear-gradient(135deg, ${alpha(
-                theme.palette.background.paper,
-                0.9
-              )} 0%, ${alpha(theme.palette.background.paper, 0.95)} 100%)`,
-              border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+
               width: "100%",
               minWidth: "100%",
               overflow: "auto",
@@ -514,17 +586,12 @@ const CoordinatorDashboard = () => {
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                p: 2,
+                p: 4,
                 flexDirection: isSmallScreen ? "column" : "row",
                 gap: isSmallScreen ? 2 : 0,
-                borderBottom: `1px solid ${theme.palette.divider}`,
-                background: `linear-gradient(135deg, ${alpha(
-                  theme.palette.primary.main,
-                  0.03
-                )} 0%, ${alpha(theme.palette.primary.main, 0.01)} 100%)`,
               }}
             >
-              <Typography variant="h6" fontWeight="bold">
+              <Typography variant="h6" fontWeight="semibold">
                 {t("Recent_Assignments")}
               </Typography>
 
@@ -536,45 +603,48 @@ const CoordinatorDashboard = () => {
                   flexWrap: "wrap",
                 }}
               >
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: 1,
-                    flexWrap: "wrap",
-                    mr: isSmallScreen ? 0 : 2,
-                  }}
-                >
-                  {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map(
-                    (priority) => (
-                      <Chip
-                        key={t(priority)}
-                        // label={`${priority} (${priorityCounts[priority]})`}
-                        label={`${t(PRIORITY_LABELS[priority])} (${
-                          priorityCounts[priority]
-                        })`}
-                        onClick={() => handlePriorityFilter(priority)}
-                        variant={
-                          activePriority === priority ? "filled" : "outlined"
-                        }
-                        color={
-                          priority === "ASSIGNED"
-                            ? "error"
-                            : priority === "COMPLETE"
-                            ? "success"
-                            : "warning"
-                        }
-                        sx={{
-                          fontWeight:
-                            activePriority === priority ? "bold" : "normal",
-                          cursor: "pointer",
-                          borderRadius: 6,
-                          px: 1,
-                          fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
-                        }}
-                      />
-                    )
-                  )}
-                </Box>
+                <Paper elevation={0}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      gap: 1,
+                      flexWrap: "wrap",
+                      mr: isSmallScreen ? 0 : 2,
+                    }}
+                  >
+                    {["ALL", "ASSIGNED", "COMPLETE", "PENDING"].map(
+                      (priority) => (
+                        <Chip
+                          key={t(priority)}
+                          label={`${t(PRIORITY_LABELS[priority])} (${
+                            priorityCounts[priority]
+                          })`}
+                          onClick={() => handlePriorityFilter(priority)}
+                          variant={
+                            activePriority === priority ? "filled" : "outlined"
+                          }
+                          color={
+                            priority === "ASSIGNED"
+                              ? "success"
+                              : priority === "COMPLETE"
+                              ? "success"
+                              : priority === "PENDING"
+                              ? "warning"
+                              : "info"
+                          }
+                          sx={{
+                            fontWeight:
+                              activePriority === priority ? "bold" : "normal",
+                            cursor: "pointer",
+                            borderRadius: 6,
+                            px: 1,
+                            p: 1,
+                          }}
+                        />
+                      )
+                    )}
+                  </Box>
+                </Paper>
               </Box>
             </Box>
 
@@ -601,21 +671,7 @@ const CoordinatorDashboard = () => {
                       }}
                     >
                       <TableCell
-                        sx={{ fontWeight: "bold" }}
-                        sortDirection={
-                          orderBy === "assignmentId" ? order : false
-                        }
-                      >
-                        <TableSortLabel
-                          active={orderBy === "assignmentId"}
-                          direction={orderBy === "assignmentId" ? order : "asc"}
-                          onClick={() => handleRequestSort("assignmentId")}
-                        >
-                          {t("Id")}
-                        </TableSortLabel>
-                      </TableCell>
-                      <TableCell
-                        sx={{ fontWeight: "bold" }}
+                        sx={{ fontWeight: "semibold", color: "#606060" }}
                         sortDirection={
                           orderBy === "instituteName" ? order : false
                         }
@@ -631,7 +687,7 @@ const CoordinatorDashboard = () => {
                         </TableSortLabel>
                       </TableCell>
                       <TableCell
-                        sx={{ fontWeight: "bold" }}
+                        sx={{ fontWeight: "semibold", color: "#606060" }}
                         sortDirection={orderBy === "status" ? order : false}
                       >
                         <TableSortLabel
@@ -644,7 +700,7 @@ const CoordinatorDashboard = () => {
                       </TableCell>
                       {!isSmallScreen && (
                         <TableCell
-                          sx={{ fontWeight: "bold" }}
+                          sx={{ fontWeight: "semibold", color: "#606060" }}
                           sortDirection={
                             orderBy === "daysPending" ? order : false
                           }
@@ -663,28 +719,26 @@ const CoordinatorDashboard = () => {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {displayedAssignments.map((assignment) => (
+                    {displayedAssignments?.map((assignment, index) => (
                       <TableRow
                         key={assignment.assignmentId}
                         hover
                         sx={{
                           "&:last-child td, &:last-child th": { border: 0 },
+
+                          backgroundColor:
+                            index % 2 === 0 ? "#ffffff" : "#F2F5FB",
                           "&:hover": {
                             background: `linear-gradient(135deg, ${alpha(
                               theme.palette.primary.main,
-                              0.03
+                              0.05
                             )} 0%, ${alpha(
                               theme.palette.primary.main,
-                              0.01
+                              0.02
                             )} 100%)`,
                           },
                         }}
                       >
-                        <TableCell component="th" scope="row">
-                          <Typography variant="body2" fontWeight={500}>
-                            {assignment.assignmentId}
-                          </Typography>
-                        </TableCell>
                         <TableCell>
                           <Tooltip title={assignment.instituteName}>
                             <Typography
@@ -694,7 +748,6 @@ const CoordinatorDashboard = () => {
                                 whiteSpace: "nowrap",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
-                                maxWidth: 150,
                               }}
                             >
                               {assignment.instituteName}
@@ -709,16 +762,14 @@ const CoordinatorDashboard = () => {
                               gap: 1,
                             }}
                           >
-                            {assignment.status === "COMPLETED" ? (
-                              <CheckCircleIcon
-                                color="success"
-                                fontSize="small"
-                              />
-                            ) : (
-                              <PendingIcon color="info" fontSize="small" />
-                            )}
-                            <Typography variant="body2" fontWeight={500}>
-                              {assignment.status}
+                            <Typography
+                              variant="body2"
+                              fontWeight="bold"
+                              sx={{
+                                color: getStatusColor(assignment.status),
+                              }}
+                            >
+                              {formatStatusText(assignment.status)}
                             </Typography>
                           </Box>
                         </TableCell>
@@ -731,11 +782,7 @@ const CoordinatorDashboard = () => {
                                 gap: 1,
                               }}
                             >
-                              <HourglassIcon
-                                fontSize="small"
-                                color="action"
-                                sx={{ opacity: 0.7 }}
-                              />
+                              <AccessTimeIcon fontSize="small" />
                               <Typography variant="body2" fontWeight={500}>
                                 {formatDaysPending(assignment.daysPending)}
                               </Typography>
@@ -746,22 +793,60 @@ const CoordinatorDashboard = () => {
                     ))}
                   </TableBody>
                 </Table>
-                <TablePagination
-                  rowsPerPageOptions={[5, 10, 25]}
-                  component="div"
-                  count={filteredAssignments.length}
-                  rowsPerPage={rowsPerPage}
-                  page={page}
-                  onPageChange={handleChangePage}
-                  onRowsPerPageChange={handleChangeRowsPerPage}
+                <Box
                   sx={{
-                    borderTop: `1px dashed ${theme.palette.divider}`,
-                    background: `linear-gradient(135deg, ${alpha(
-                      theme.palette.action.hover,
-                      0.3
-                    )} 0%, ${alpha(theme.palette.action.hover, 0.2)} 100%)`,
+                    border: "2px solid #EBEAEA",
+                    boxShadow: "0px 2px 8px rgba(0, 0, 0, 0.3)",
+                    borderBottomLeftRadius: 10,
+                    borderBottomRightRadius: 10,
+                    mt: 2,
+                    p: 2,
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    flexDirection: isSmallScreen ? "column" : "row",
+                    gap: 2,
                   }}
-                />
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Typography variant="body2" color="text.secondary">
+                      {`Showing ${Math.min(
+                        filteredAssignments.length,
+                        page * rowsPerPage + 1
+                      )} - ${Math.min(
+                        filteredAssignments.length,
+                        (page + 1) * rowsPerPage
+                      )} of ${filteredAssignments.length}`}
+                    </Typography>
+                  </Box>
+
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Pagination
+                      count={pageCount}
+                      page={page + 1}
+                      onChange={(e, value) => {
+                        setPage(value - 1);
+                      }}
+                      shape="rounded"
+                      variant="outlined"
+                      color="primary"
+                    />
+
+                    <FormControl size="small" sx={{ minWidth: 100 }}>
+                      <InputLabel id="rows-per-page-label">Rows</InputLabel>
+                      <Select
+                        labelId="rows-per-page-label"
+                        value={rowsPerPage}
+                        label="Rows"
+                        onChange={handleChangeRowsPerPage}
+                      >
+                        <MenuItem value={5}>5</MenuItem>
+                        <MenuItem value={10}>10</MenuItem>
+                        <MenuItem value={25}>25</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Stack>
+                </Box>
               </>
             ) : (
               <Box
@@ -802,78 +887,14 @@ const StatCard = ({
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // Define gradient colors based on the card's main color
-  const getGradient = (color) => {
-    switch (color) {
-      case theme.palette.primary.main:
-        return `linear-gradient(135deg, ${alpha(color, 0.2)} 0%, ${alpha(
-          color,
-          0.05
-        )} 100%)`;
-      case theme.palette.success.main:
-        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
-          color,
-          0.03
-        )} 100%)`;
-      case theme.palette.warning.main:
-        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
-          color,
-          0.03
-        )} 100%)`;
-      case theme.palette.error.main:
-        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
-          color,
-          0.03
-        )} 100%)`;
-      case theme.palette.info.main:
-        return `linear-gradient(135deg, ${alpha(color, 0.15)} 0%, ${alpha(
-          color,
-          0.03
-        )} 100%)`;
-      default:
-        return `linear-gradient(135deg, ${alpha(
-          theme.palette.primary.main,
-          0.1
-        )} 0%, ${alpha(theme.palette.primary.main, 0.03)} 100%)`;
-    }
-  };
-
   return (
     <Card
       sx={{
         height: fixedHeight ? (isSmallScreen ? 200 : 250) : "80%",
         borderRadius: 2,
-        boxShadow: theme.shadows[1],
-        transition: "all 0.3s ease",
-        "&:hover": {
-          transform: "translateY(-2px)",
-          boxShadow: theme.shadows[4],
-        },
         position: "relative",
         overflow: "hidden",
-        background: getGradient(color),
-        border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
-        "&:before": {
-          content: '""',
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 4,
-          backgroundColor: color,
-        },
-        "&:after": {
-          content: '""',
-          position: "absolute",
-          top: -50,
-          right: -50,
-          width: 100,
-          height: 100,
-          borderRadius: "50%",
-          background: alpha(color, 0.1),
-          filter: "blur(10px)",
-          zIndex: 0,
-        },
+        border: "2px solid #162F6A",
       }}
     >
       <CardContent
@@ -882,57 +903,54 @@ const StatCard = ({
         <Box
           sx={{
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
+            flexDirection: "column",
+            alignItems: "center",
+            textAlign: "center",
             mb: 1,
+            mt: 4,
           }}
         >
-          <Box>
-            <Typography
-              variant="subtitle2"
-              color="text.secondary"
-              gutterBottom
-              sx={{
-                fontWeight: 600,
-                fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
-              }}
-            >
-              {title}
-            </Typography>
-            <Typography
-              variant="h4"
-              component="div"
-              sx={{
-                fontWeight: 700,
-                fontSize: isSmallScreen ? "1.5rem" : "2rem",
-              }}
-            >
-              {value}
-            </Typography>
-            {secondaryValue && (
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                sx={{ fontSize: isSmallScreen ? "0.65rem" : "0.75rem" }}
-              >
-                {secondaryValue}
-              </Typography>
-            )}
-          </Box>
           <Avatar
             sx={{
-              bgcolor: alpha(color, 0.1),
+              bgcolor: "transparent",
               color: color,
-              width: isSmallScreen ? 40 : 48,
-              height: isSmallScreen ? 40 : 48,
-              backdropFilter: "blur(5px)",
-              border: `1px solid ${alpha(color, 0.2)}`,
+              width: isSmallScreen ? 40 : 50,
+              height: isSmallScreen ? 40 : 50,
+              mb: 2,
             }}
           >
             {React.cloneElement(icon, {
               fontSize: isSmallScreen ? "small" : "medium",
             })}
           </Avatar>
+          <Typography
+            gutterBottom
+            variant={isSmallScreen ? "h6" : "h1"}
+            sx={{
+              fontWeight: 700,
+            }}
+          >
+            {value}
+          </Typography>
+          <Typography
+            variant={isSmallScreen ? "h6" : "h6"}
+            color="text.secondary"
+            gutterBottom
+            sx={{
+              fontWeight: 600,
+            }}
+          >
+            {title}
+          </Typography>
+
+          {secondaryValue && (
+            <Typography
+              variant={isSmallScreen ? "body2" : "h6"}
+              color="#B3B3B3"
+            >
+              {secondaryValue}
+            </Typography>
+          )}
         </Box>
 
         {trend && (
@@ -973,17 +991,6 @@ const StatCard = ({
             </Typography>
           </Box>
         )}
-
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{
-            mt: 1,
-            fontSize: isSmallScreen ? "0.65rem" : "0.75rem",
-          }}
-        >
-          {description}
-        </Typography>
       </CardContent>
     </Card>
   );

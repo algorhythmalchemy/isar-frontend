@@ -19,19 +19,35 @@ const DataRow = ({ label, value }) => (
     spacing={2}
     sx={{
       mb: 1.5,
-      borderBottom: "1px solid #eee",
+      // borderBottom: "1px solid #eee",
+      borderBottom: "1px solid #f0f0f0",
       pb: 1,
+      justifyContent: "space-between",
     }}
   >
-    <Grid item xs={12} md={5}>
-      <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+    <Grid item xs={12} md={6}>
+      <Typography variant="body1" sx={{ color: "#333", fontWeight: 500 }}>
         {label}:
       </Typography>
     </Grid>
-    <Grid item xs={12} md={7}>
-      <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
-        {value}
-      </Typography>
+    <Grid item xs={12} md={6}>
+      <Box
+        sx={{
+          backgroundColor: "#F5F5F5", // The light grey background from image
+          borderRadius: "10px",
+          padding: "8px 24px",
+          minWidth: "100px",
+          textAlign: "center",
+          display: "inline-block",
+        }}
+      >
+        <Typography
+          variant="body1"
+          sx={{ wordBreak: "break-word", color: "#000" }}
+        >
+          {value}
+        </Typography>
+      </Box>
     </Grid>
   </Grid>
 );
@@ -489,10 +505,13 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
       <Box
         sx={{
           mt: 3,
+          mb: 2,
           p: 2,
-          border: "1px solid #ccc",
+          // border: "1px solid #ccc",
+          border: "1px dashed #BDBDBD",
           borderRadius: 2,
-          bgcolor: "#f9f9f9",
+          // bgcolor: "#f9f9f9",
+          backgroundColor: "#F2F5FB",
         }}
       >
         <Typography variant="h6" gutterBottom>
@@ -538,10 +557,12 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
       <Box
         sx={{
           mt: 3,
+          mb: 2,
           p: 2,
-          border: "1px solid #ccc",
+          // border: "1px solid #ccc",
+          border: "1px dashed #BDBDBD",
           borderRadius: 2,
-          bgcolor: "#f9f9f9",
+          bgcolor: "#F2F5FB",
         }}
       >
         <Typography variant="h6" gutterBottom>
@@ -553,11 +574,14 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
             <Box
               key={index}
               sx={{
-                mb: 2,
+                mt: 3,
                 p: 2,
-                border: "1px solid #ddd",
-                borderRadius: 1,
-                backgroundColor: "white",
+                mb: 2,
+                // border: "1px solid #ccc",
+                border: "1px dashed #BDBDBD",
+
+                borderRadius: 2,
+                bgcolor: "#fff",
               }}
             >
               <DataRow
@@ -705,9 +729,11 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
           sx={{
             mt: 3,
             p: 2,
-            border: "1px solid #ccc",
+            // border: "1px solid #ccc",
+            border: "1px dashed #BDBDBD",
             borderRadius: 2,
-            bgcolor: "#f9f9f9",
+            // bgcolor: "#f9f9f9",
+            backgroundColor: "#F2F5FB",
           }}
         >
           <Typography variant="h6" gutterBottom>
@@ -719,9 +745,9 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
               sx={{
                 mb: 2,
                 p: 2,
-                border: "1px solid #ddd",
-                borderRadius: 1,
-                backgroundColor: "white",
+                border: "1px dashed #BDBDBD",
+                borderRadius: 2,
+                backgroundColor: "#fff",
               }}
             >
               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -737,7 +763,7 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
               />
               {disciplines &&
                 disciplines[prog.level.levelId] && ( // <-- FIX: Use levelId for key
-                  <Box sx={{ mt: 2, pl: 2, borderLeft: "3px solid #1976d2" }}>
+                  <Box sx={{ mt: 2, pl: 2 }}>
                     <Typography
                       variant="subtitle1"
                       sx={{ fontWeight: "bold", mb: 1.5 }}
@@ -751,8 +777,9 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
                           sx={{
                             mb: 2,
                             p: 2,
-                            border: "1px solid #e0e0e0",
-                            borderRadius: 1,
+                            // border: "1px solid #e0e0e0",
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 2,
                             backgroundColor: "#fafafa",
                           }}
                         >
@@ -870,7 +897,12 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
 
   return (
     <Box>
-      <Typography variant="h4" gutterBottom component="h1">
+      <Typography
+        sx={{ color: "#8E8E8E" }}
+        variant="h4"
+        gutterBottom
+        component="h1"
+      >
         {t("College Form Preview")}
       </Typography>
 
@@ -884,9 +916,11 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
               setExpandedIndex((prev) => (prev === index ? null : index))
             }
             sx={{
-              borderColor: "warning.main",
               "&:before": { display: "none" },
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
               mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -895,24 +929,40 @@ const CollegePreview = ({ steps, previewData, onEdit }) => {
             >
               <Typography variant="h6">{t(stepName)}</Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              {editIndex === index ? (
-                renderEditComponent(stepName)
-              ) : (
-                <>
-                  {stepRenderers[stepName] ? (
-                    stepRenderers[stepName]()
-                  ) : (
-                    <Typography>
-                      No content configured for this step.
-                    </Typography>
-                  )}
-                  {stepName === "General_Details" &&
-                    renderAccreditationHistory()}
-                  {/* {stepName === "Acadamic_Details" && renderSraRecognitions()} */}
-                  {stepName === "Acadamic_Details" && renderProgrammes()}
-                </>
-              )}
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 6,
+                backgroundColor: "#fff",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                {editIndex === index ? (
+                  renderEditComponent(stepName)
+                ) : (
+                  <>
+                    {stepRenderers[stepName] ? (
+                      stepRenderers[stepName]()
+                    ) : (
+                      <Typography>
+                        No content configured for this step.
+                      </Typography>
+                    )}
+                    {stepName === "General_Details" &&
+                      renderAccreditationHistory()}
+                    {/* {stepName === "Acadamic_Details" && renderSraRecognitions()} */}
+                    {stepName === "Acadamic_Details" && renderProgrammes()}
+                  </>
+                )}
+              </Box>
             </AccordionDetails>
           </Accordion>
         ))}

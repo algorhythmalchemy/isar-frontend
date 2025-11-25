@@ -798,7 +798,7 @@ const IRBAReportHEI = () => {
               <Card variant="contained">
                 <Box
                   sx={{
-                    bgcolor: "#EBEAEA",
+                    bgcolor: "#f3f2f2ff",
                     p: 6,
                     borderRadius: 2,
                     mb: 2,

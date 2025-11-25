@@ -26,16 +26,35 @@ const StatusCard = ({ title, status, date, progress }) => {
   const getStatusStyles = (status) => {
     switch (status?.toLowerCase()) {
       case "new":
-        return { backgroundColor: "#0049FF", color: "#FFFFFF" };
+        return { backgroundColor: "#0D6EFD", color: "#FFFFFF" };
 
-      case "inprogress":
+      case "saved":
         return { backgroundColor: "#FFC107", color: "#FFFFFF" };
 
-      case "accepted":
+      case "paid":
+        return { backgroundColor: "#198754", color: "#FFFFFF" };
+      case "assigned":
         return { backgroundColor: "#198754", color: "#FFFFFF" };
 
+      case "under_review":
+        return { backgroundColor: "#1D0A69", color: "#FFFFFF" };
+      case "accepted":
+        return { backgroundColor: "#000000", color: "#FFFFFF" };
+      case "rejected":
+        return { backgroundColor: "#DC3545", color: "#FFFFFF" };
+      case "clarification_created":
+        return { backgroundColor: "#606060", color: "#FFFFFF" };
+      case "clarification_required":
+        return { backgroundColor: "#162F6A", color: "#FFFFFF" };
+      case "clarification_submitted":
+        return { backgroundColor: "#198754", color: "#FFFFFF" };
+      case "clarification_under_review":
+        return { backgroundColor: "#214AAB", color: "#FFFFFF" };
+      case "clarification_closed":
+        return { backgroundColor: "#5279D7", color: "#FFFFFF" };
+
       default:
-        return { backgroundColor: "#E6F4EA", color: "#00692B" };
+        return { backgroundColor: "#606060", color: "#FFFFFF" };
     }
   };
 
@@ -64,7 +83,7 @@ const StatusCard = ({ title, status, date, progress }) => {
           alignItems: "center",
           textAlign: "center",
           // background: getGradient(),
-          background: "#F5F7FA",
+          background: "#dae0eeff",
           color: "white",
           // boxShadow: "0 6px 20px rgba(0,0,0,0.1)",
           // transition: "transform 0.2s, box-shadow 0.2s",
@@ -77,7 +96,7 @@ const StatusCard = ({ title, status, date, progress }) => {
         <Typography sx={{ color: "#162F6A" }} variant="h6" mb={2}>
           <strong>{title}</strong>
         </Typography>
-        <Divider sx={{ mb: 2 }} />
+        <Divider sx={{ mb: 2, borderColor: "#162F6A" }} />
         {isPending ? (
           <Box
             sx={{

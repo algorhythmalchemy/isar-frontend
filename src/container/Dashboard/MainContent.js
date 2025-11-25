@@ -133,7 +133,7 @@ const MainContent = ({ activeView, clarificationData }) => {
       sx={{
         flexGrow: 1,
         p: 4,
-        bgcolor: "background.default",
+        // bgcolor: "background.default",
         borderRadius: "10px",
       }}
     >
