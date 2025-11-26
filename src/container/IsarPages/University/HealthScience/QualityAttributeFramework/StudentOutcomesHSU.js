@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -16,6 +16,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -24,11 +25,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const StudentOutcomesHSU = ({ setCountValue }) => {
+const StudentOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -64,13 +67,16 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchStudentOutcomes = async () => {
+    setLoading(true);
     try {
       const res = await getStudentOutcomes(
         InstId,
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setCountValue(4);
+        setCountValue(3);
+
+        onFormLoadComplete();
 
         // setFieldValue(
         //   "form8Student1",
@@ -178,11 +184,14 @@ const StudentOutcomesHSU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>

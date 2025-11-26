@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -73,6 +74,8 @@ const QAFHSU = () => {
     (s) => s.hs_university
   );
 
+  const [loading, setLoading] = useState(false);
+
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -100,6 +103,7 @@ const QAFHSU = () => {
           form: CurriculumHSU,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          statusKey: "curriculum",
         },
         {
           key: "faculty",
@@ -108,6 +112,7 @@ const QAFHSU = () => {
           form: FacultyResourcesHSU,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          statusKey: "faculty_resources",
         },
         {
           key: "infrastructure",
@@ -116,6 +121,7 @@ const QAFHSU = () => {
           form: InfrastructureHSU,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          statusKey: "infrastructure",
         },
         {
           key: "financial",
@@ -124,6 +130,7 @@ const QAFHSU = () => {
           form: FinancialResourcesHSU,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          statusKey: "financial_resources",
         },
       ],
     },
@@ -137,22 +144,25 @@ const QAFHSU = () => {
           form: LearningTeachingHSU,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          statusKey: "learning_teaching",
         },
         {
-          key: "extendedCurricular",
+          key: "extended",
           title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularHSU,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          statusKey: "extended_curricular",
         },
         {
-          key: "Governance",
+          key: "governance",
           title: t("7. Governance & Administration"),
           questions: 11,
           form: GovernanceAndAdministrationHSU,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          statusKey: "governance_administration",
         },
       ],
     },
@@ -162,26 +172,29 @@ const QAFHSU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesHSU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          statusKey: "student_outcomes",
         },
         {
-          key: "researchInnovationOutcomes",
+          key: "researchInnovation",
           title: t("9. Research & Innovation Outcomes"),
           questions: 6,
           form: ResearchAndInnovationHSU,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          statusKey: "research_innovation",
         },
         {
-          key: "sustainabilityOutcomes",
+          key: "sustainability",
           title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesHSU,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
+          statusKey: "sustainability_outcomes",
         },
       ],
     },
@@ -189,12 +202,13 @@ const QAFHSU = () => {
       header: t("D. Extended Attribute"),
       sections: [
         {
-          key: "uniquenessImpact",
+          key: "uniqueness",
           title: t("11. Uniqueness‑Impact/Situatedness"),
           questions: 1,
           form: UniquenessImpactHSU,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
+          statusKey: "uniqueness",
         },
       ],
     },
@@ -217,6 +231,26 @@ const QAFHSU = () => {
     }
   }, [HSUniversityCurrentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    uniqueness: false,
+  });
+
+  console.log("checkQAFStatus--> ", checkQAFStatus);
+
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
+
   const submitCurriculumForm1 = async (payload) => {
     try {
       const res = await submitCurriculum(
@@ -235,21 +269,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -267,21 +308,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -299,21 +347,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -331,21 +386,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -363,21 +425,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -395,21 +464,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -427,21 +503,31 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -449,7 +535,7 @@ const QAFHSU = () => {
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setHSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -459,21 +545,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -491,21 +584,28 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -523,21 +623,31 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -555,18 +665,24 @@ const QAFHSU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
         router.push(routes?.ISAR_HS_UNIVERSITY_STUDENT_DETAILS);
       }
-    } catch (err) {
-      console.error("Error submitting form:", err);
+    } catch (error) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -1337,6 +1453,30 @@ const QAFHSU = () => {
       submitSustainabilityOutcomesForm10(form10Payload);
     } else if (HSUniversityCurrentStep == 10) {
       // Uniqueness & Impact Form
+
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
+
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
       const prefix = isInstitutional ? "form11IU" : "form11S";
@@ -1379,6 +1519,7 @@ const QAFHSU = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
         {t("Attributes of Quality (AoQ)")}
       </Typography>
@@ -1514,7 +1655,12 @@ const QAFHSU = () => {
                             <Suspense
                               fallback={<Typography>Loading form…</Typography>}
                             >
-                              <FormComponent setCountValue={item?.setCount} />
+                              <FormComponent
+                                setCountValue={item?.setCount}
+                                onFormLoadComplete={() =>
+                                  handleFormLoadComplete(item.statusKey)
+                                }
+                              />
                             </Suspense>
                             <Box
                               mt={2}

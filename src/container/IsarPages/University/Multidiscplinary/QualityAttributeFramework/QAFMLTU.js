@@ -1413,7 +1413,7 @@ const QAFMLTU = () => {
         // If not all forms are submitted, show a notification and stop.
         notify({
           message:
-            "Please complete and save all previous sections before submitting the final form.",
+            "Please complete and save all previous sections before submitting the form.",
           variant: "warning",
           anchorOrigin: {
             vertical: "top",
