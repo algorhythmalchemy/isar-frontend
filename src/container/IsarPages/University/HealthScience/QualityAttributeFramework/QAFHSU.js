@@ -245,7 +245,7 @@ const QAFHSU = () => {
     uniqueness: false,
   });
 
-  console.log("checkQAFStatus--> ", checkQAFStatus);
+  // console.log("checkQAFStatus--> ", checkQAFStatus);
 
   const handleFormLoadComplete = (statusKey) => {
     setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));

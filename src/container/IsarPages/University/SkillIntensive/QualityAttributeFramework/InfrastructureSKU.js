@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -23,6 +23,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -99,11 +100,13 @@ const table2 = [
   },
 ];
 
-const InfrastructureSKU = ({ setCountValue }) => {
+const InfrastructureSKU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
@@ -190,6 +193,7 @@ const InfrastructureSKU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = async () => {
+    setLoading(true);
     try {
       const res = await getInfrastructure(
         InstId,
@@ -198,6 +202,8 @@ const InfrastructureSKU = ({ setCountValue }) => {
 
       if (res) {
         setCountValue(6);
+
+        onFormLoadComplete();
 
         const essentials = res?.physicalInfrastructure?.facilities
           .filter((item) => item.facilityType === "ESSENTIAL")
@@ -333,11 +339,14 @@ const InfrastructureSKU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card

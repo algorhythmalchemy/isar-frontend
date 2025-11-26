@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -20,6 +20,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
@@ -28,11 +29,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const LearningAndTeachingSKU = ({ setCountValue }) => {
+const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -113,6 +116,7 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = async () => {
+    setLoading(true);
     try {
       const res = await getLearningTeaching(
         InstId,
@@ -120,6 +124,8 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(7);
+
+        onFormLoadComplete();
 
         setFieldValue(
           "form5OtherStrategyDetails",
@@ -220,11 +226,14 @@ const LearningAndTeachingSKU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card
