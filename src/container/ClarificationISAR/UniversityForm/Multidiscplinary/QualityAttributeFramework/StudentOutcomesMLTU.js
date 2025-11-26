@@ -25,7 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+const StudentOutcomesMLTU = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -262,6 +271,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student12.name}
                 value={form8Student12.value}
                 option={[
@@ -277,6 +291,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student13.name}
                 value={form8Student13.value}
                 option={[
@@ -306,6 +325,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Typography>
               <FormControl sx={{ mb: 3 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form8Student8121.name}
                   value={form8Student8121.value}
                   option={[
@@ -322,6 +346,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student8122.name}
                 value={form8Student8122.value}
                 option={[
@@ -358,6 +387,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"8.1"}
                     nameFile={`form8Student1Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student1Doc[${idx}].previewUrl`}
@@ -367,33 +401,44 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(
-                        saveMLTUniversityStep({ form8Student1Doc: updated })
-                      );
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(
-                        saveMLTUniversityStep({ form8Student1Doc: updated })
-                      );
-                    }}
                   />
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.1"
+                />
+              )}
+
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.2 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.2"
+          key={"8.2"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -428,6 +473,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Typography>
 
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student21.name}
                 value={form8Student21.value}
                 option={[
@@ -445,6 +495,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student23.name}
                 value={form8Student23.value}
                 option={["Number of students who graduated"]}
@@ -481,6 +536,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
@@ -490,33 +550,44 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(
-                        saveMLTUniversityStep({ form8Student2Doc: updated })
-                      );
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(
-                        saveMLTUniversityStep({ form8Student2Doc: updated })
-                      );
-                    }}
                   />
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.2"
+                />
+              )}
+
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.3 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.3"
+          key={"8.3"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -537,6 +608,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student3.name}
                     value={form8Student3.value}
                     label={t("Please Enter Number")}
@@ -549,10 +625,13 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
                   )}
                 </Typography>
-
-                {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student31.name}
                     value={form8Student31.value}
                     label={t("Please Enter Number")}
@@ -577,6 +656,11 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       }}
                     >
                       <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         QuestionId={"8.3"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
@@ -586,28 +670,33 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveMLTUniversityStep({ form8Student3Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveMLTUniversityStep({ form8Student3Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.3"
+                />
+              )}
+
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -634,7 +723,7 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid>
                 <Typography>
                   {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
+                    "8.4.1 Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
                   )}
                 </Typography>
               </Grid>
@@ -669,7 +758,7 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                             i === idx ? { ...d, fileItem: file } : d
                           );
                           dispatch(
-                            saveMLTUniversityStep({ form8Student4Doc: updated })
+                            saveCEUniversityStep({ form8Student4Doc: updated })
                           );
                         }}
                         onDescriptionChange={(desc) => {
@@ -677,7 +766,7 @@ const StudentOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                             i === idx ? { ...d, discription: desc } : d
                           );
                           dispatch(
-                            saveMLTUniversityStep({ form8Student4Doc: updated })
+                            saveCEUniversityStep({ form8Student4Doc: updated })
                           );
                         }}
                       />

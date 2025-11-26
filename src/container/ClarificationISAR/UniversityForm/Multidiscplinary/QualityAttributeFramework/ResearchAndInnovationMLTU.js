@@ -27,8 +27,16 @@ import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServ
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
+const ResearchAndInnovationMLTU = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -123,8 +131,6 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
       );
       if (res) {
         setCountValue(7);
-
-        onFormLoadComplete();
 
         setFieldValue("form9External12", [
           res?.externalResearchGrants?.projectsCount,
@@ -303,11 +309,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External12.name}
                   value={form9External12.value}
                   option={["Number of projects"]}
                 />
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -317,6 +329,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External14.name}
                   value={form9External14.value}
                   option={["Grants (INR in Lakhs)"]}
@@ -332,6 +349,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External15.name}
                   value={form9External15.value}
                   option={[
@@ -368,7 +390,12 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
-                      QuestionId="9.1.2"
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
+                      QuestionId="9.1.3"
                       nameFile={`form9External1Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
@@ -377,26 +404,15 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External1Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External1Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External1Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External1Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -409,6 +425,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form9External1Doc.value.length - 1 &&
                       form9External1Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External1Doc", "9.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -421,6 +442,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.1"
+                />
+              )}
+
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -428,6 +470,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.2"
+          key={"9.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -459,9 +504,14 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External2.name}
                     value={form9External2.value}
-                    placeholder="Enter total publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -480,9 +530,14 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -501,9 +556,14 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External22.name}
                     value={form9External22.value}
-                    placeholder="Enter total books/publications"
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -538,6 +598,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.2.2.1"
                       nameFile={`form9External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
@@ -547,26 +612,15 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External2Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External2Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -579,6 +633,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form9External2Doc.value.length - 1 &&
                       form9External2Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External2Doc", "9.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -591,6 +650,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.2"
+                />
+              )}
+
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -598,6 +678,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.3"
+          key={"9.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -618,6 +701,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External3.name}
                     value={form9External3.value}
                     label={t("Please Enter Number")}
@@ -633,6 +721,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External31.name}
                     value={form9External31.value}
                     label={t("Please Enter Number")}
@@ -640,6 +733,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["9.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.3"
+                />
+              )}
+
+            {QuestionData?.["9.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -647,6 +761,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.4"
+          key={"9.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -665,17 +782,22 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "PhDs awarded per recognized guide during the last three years"
+                    "9.4.1 PhDs awarded per recognized guide during the last three years"
                   )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.4.1 Number of PhDs awarded by the institution during the last three years"
+                    "9.4.1.1 Number of PhDs awarded by the institution during the last three years"
                   )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External4.name}
                     value={form9External4.value}
                     label={t("Please Enter Number")}
@@ -688,7 +810,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
                       {t(
-                        "9.4.2 Number of full-time teachers recognized as guides"
+                        "9.4.1.2 Number of full-time teachers recognized as guides"
                       )}
                     </Typography>
                   </Box>
@@ -702,6 +824,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External41.name}
                     value={form9External41.value}
                     label={t("Please Enter Number")}
@@ -714,6 +841,16 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     "9.4.3 Number of PhDs awarded by the institution in multidisciplinary area during the last three years"
                   )}
                 </Typography>
+                {/* <FormControl component="fieldset">
+                  <InputTextField
+                    name={form9External6.name}
+                    value={form9External6.value}
+                    label={t("Please Enter Number")}
+                  />
+                </FormControl> */}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
                     "9.4.3.1 Number of PhDs awarded by the institution in multidisciplinary area during the last three years"
@@ -722,6 +859,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External42.name}
                     value={form9External42.value}
                     label={t("Please Enter Number")}
@@ -758,6 +900,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.4.2"
                       nameFile={`form9External4Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External4Doc[${idx}].previewUrl`}
@@ -767,26 +914,15 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External4Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -799,6 +935,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form9External4Doc.value.length - 1 &&
                       form9External4Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External4Doc", "9.4")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -811,6 +952,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.4"
+                />
+              )}
+
+            {QuestionData?.["9.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -819,6 +981,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.5"
+          key={"9.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -856,12 +1021,17 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "9.5.1.1  The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                    "9.5.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                   )}
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External5.name}
                     value={form9External5.value}
                     label={t("Please Enter Number")}
@@ -875,9 +1045,13 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
                   )}
                 </Typography>
-
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External51.name}
                     value={form9External51.value}
                     label={t("Please Enter Number")}
@@ -902,6 +1076,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.5.2"
                       nameFile={`form9External5Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
@@ -911,26 +1090,15 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External5Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External5Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External5Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External5Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -943,6 +1111,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form9External5Doc.value.length - 1 &&
                       form9External5Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.5"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External5Doc", "9.5")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -955,6 +1128,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.5"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.5"
+                />
+              )}
+
+            {QuestionData?.["9.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -963,6 +1157,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.6"
+          key={"9.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -991,6 +1188,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
@@ -1013,6 +1215,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External64.name}
                   value={form9External64.value}
                   option={["No. od OER"]}
@@ -1038,6 +1245,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       }}
                     >
                       <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.6"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         QuestionId={"9.6"}
                         nameFile={`form9External6Doc[${idx}].fileId`}
                         namepreviewUrl={`form9External6Doc[${idx}].previewUrl`}
@@ -1047,32 +1259,33 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveMLTUniversityStep({
-                              form9External6Doc: updated,
-                            })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveMLTUniversityStep({
-                              form9External6Doc: updated,
-                            })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["9.6"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.6"
+                />
+              )}
+
+            {QuestionData?.["9.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -1081,6 +1294,9 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.7"
+          key={"9.7"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -1111,7 +1327,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
             </Box>
             {/* <Typography sx={{ mb: 1 }}>
               {t(
-                "9.7.1 Number of consultancy projects and their revenue during the last three years"
+                "9.7.1 Number of community based consultancy projects and their revenue during the last three years"
               )}
             </Typography> */}
             <Grid container direction="column" spacing={2}>
@@ -1125,6 +1341,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External71.name}
                   value={form9External71.value}
                   option={["Number of consultancy projects"]}
@@ -1141,6 +1362,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External73.name}
                   value={form9External73.value}
                   option={[
@@ -1182,6 +1408,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External75.name}
                   value={form9External75.value}
                   option={["Number of Training Programmes conducted"]}
@@ -1198,6 +1429,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External77.name}
                   value={form9External77.value}
                   option={[
@@ -1237,6 +1473,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.7.2.2"
                       nameFile={`form9External7Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
@@ -1246,26 +1487,15 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form9External7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -1278,6 +1508,11 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form9External7Doc.value.length - 1 &&
                       form9External7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.7"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External7Doc", "9.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -1290,6 +1525,27 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.7"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.7]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.7"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.7"
+                />
+              )}
+
+            {QuestionData?.["9.7"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.7"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

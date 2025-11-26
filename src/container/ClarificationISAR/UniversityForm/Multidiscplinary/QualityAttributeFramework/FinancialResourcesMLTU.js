@@ -25,8 +25,16 @@ import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPISe
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
+const FinancialResourcesMLTU = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -123,8 +131,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
       );
       if (res) {
         setCountValue(3);
-
-        onFormLoadComplete();
 
         setFieldValue("form4Financial12", [
           res?.capitalData?.capitalIncome?.data,
@@ -259,6 +265,9 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.1"
+          key={"4.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -293,6 +302,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial12.name}
                   value={form4Financial12.value}
                   option={[
@@ -330,6 +344,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.1.1.1"}
                       nameFile={`form4Financial12Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial12Doc[${idx}].previewUrl`}
@@ -339,30 +358,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial12Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial12Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial12Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -375,6 +379,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form4Financial12Doc.value.length - 1 &&
                       form4Financial12Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial12Doc", "4.1.1.1")
@@ -400,6 +409,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial14.name}
                   value={form4Financial14.value}
                   option={[
@@ -437,6 +451,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.1.1.2"}
                       nameFile={`form4Financial14Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial14Doc[${idx}].previewUrl`}
@@ -446,30 +465,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial14Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial14Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial14Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -482,6 +486,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form4Financial14Doc.value.length - 1 &&
                       form4Financial14Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial14Doc", "4.1.1.2")
@@ -531,6 +540,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
                   <Grid size={{ xs: 12 }}>
                     <FinancialYearField
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       name={form4Financial23.name}
                       value={form4Financial23.value}
                       option={[
@@ -568,6 +582,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         }}
                       >
                         <SupportingDocument
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           QuestionId={"4.1.2.1"}
                           nameFile={`form4Financial23Doc[${idx}].fileId`}
                           namepreviewUrl={`form4Financial23Doc[${idx}].previewUrl`}
@@ -577,31 +596,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                           maxFileSizeMB={10}
                           title="Choose a file"
                           placeholder="upload supporting document"
-                          onChange={(file) => {
-                            const updated = form4Financial23Doc.value.map(
-                              (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial23Doc: updated,
-                              })
-                            );
-                          }}
-                          onDescriptionChange={(desc) => {
-                            const updated = form4Financial23Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, purpose: desc } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial23Doc: updated,
-                              })
-                            );
-                          }}
                         />
 
                         {form4Financial23Doc.value.length > 1 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["4.1"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
                               handleRemove("form4Financial23Doc", idx)
@@ -616,6 +619,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         {idx === form4Financial23Doc.value.length - 1 &&
                           form4Financial23Doc.value.length < 5 && (
                             <IconButton
+                              disabled={
+                                disabled ||
+                                QuestionData?.["4.1"]?.review2
+                                  ?.reviewer2Decision != "rejected"
+                              }
                               size="small"
                               onClick={() =>
                                 handleAdd("form4Financial23Doc", "4.1.2.1")
@@ -640,8 +648,12 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                   </Grid>
 
                   <Grid size={{ xs: 12 }}>
-                    kurukshetra6@yopmail.com
                     <FinancialYearField
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       name={form4Financial25.name}
                       value={form4Financial25.value}
                       option={[
@@ -679,6 +691,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         }}
                       >
                         <SupportingDocument
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           QuestionId={"4.1.2.2"}
                           nameFile={`form4Financial25Doc[${idx}].fileId`}
                           namepreviewUrl={`form4Financial25Doc[${idx}].previewUrl`}
@@ -688,31 +705,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                           maxFileSizeMB={10}
                           title="Choose a file"
                           placeholder="upload supporting document"
-                          onChange={(file) => {
-                            const updated = form4Financial25Doc.value.map(
-                              (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial25Doc: updated,
-                              })
-                            );
-                          }}
-                          onDescriptionChange={(desc) => {
-                            const updated = form4Financial25Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, purpose: desc } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial25Doc: updated,
-                              })
-                            );
-                          }}
                         />
 
                         {form4Financial25Doc.value.length > 1 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["4.1"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
                               handleRemove("form4Financial25Doc", idx)
@@ -727,6 +728,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         {idx === form4Financial25Doc.value.length - 1 &&
                           form4Financial25Doc.value.length < 5 && (
                             <IconButton
+                              disabled={
+                                disabled ||
+                                QuestionData?.["4.1"]?.review2
+                                  ?.reviewer2Decision != "rejected"
+                              }
                               size="small"
                               onClick={() =>
                                 handleAdd("form4Financial25Doc", "4.1.2.2")
@@ -741,17 +747,43 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     ))}
                   </Grid>
                 </Grid>
+                {QuestionData?.["4.1"]?.review2?.reviewer2Decision ==
+                  "rejected" &&
+                  !disabled && (
+                    <CommonClarificationField
+                      SubmitForm={SubmitForm}
+                      FormName={`4.questions[4.1]clarification.heiResponse`}
+                      ClarificationMessage={
+                        QuestionData?.["4.1"]?.review2?.reviewer2Message
+                      }
+                      groupId="a"
+                      sectionId="4"
+                      questionId="4.1"
+                    />
+                  )}
+
+                {QuestionData?.["4.1"]?.review2?.reviewer2Decision ===
+                  "rejected" &&
+                  disabled && (
+                    <CommonCalrificationReplay
+                      message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
+                      reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
+                    />
+                  )}
               </CardContent>
             </Grid>
           </CardContent>
         </Card>
       </Grid>
 
-      {/* 4.2 Revenue Income vs Expenditure */}
+      {/* 4.2.1 Revenue Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.2"
+          key={"4.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -785,6 +817,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial22.name}
                   value={form4Financial22.value}
                   option={[
@@ -822,6 +859,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.2.1.1"}
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
@@ -831,30 +873,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial21Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial21Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
-                    {form4Financial21Doc.value?.length > 1 && (
+                    {form4Financial21Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial21Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -864,9 +891,14 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       </IconButton>
                     )}
 
-                    {idx === form4Financial21Doc.value?.length - 1 &&
+                    {idx === form4Financial21Doc.value.length - 1 &&
                       form4Financial21Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial21Doc", "4.2.1.1")
@@ -881,7 +913,7 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
 
-              {/* 4.2 Revenue Income */}
+              {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -905,6 +937,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial24.name}
                   value={form4Financial24.value}
                   option={[
@@ -942,6 +979,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.2.1.2"}
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
@@ -951,30 +993,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial22Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial22Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
-                    {form4Financial22Doc.value?.length > 1 && (
+                    {form4Financial22Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial22Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -987,6 +1014,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form4Financial22Doc.value.length - 1 &&
                       form4Financial22Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial22Doc", "4.2.1.2")
@@ -1020,6 +1052,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial42.name}
                   value={form4Financial42.value}
                   option={[
@@ -1057,6 +1094,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"4.2.2.1"}
                       nameFile={`form4Financial42Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial42Doc[${idx}].previewUrl`}
@@ -1066,30 +1108,15 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial42Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial42Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial42Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial42Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial42Doc?.value?.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial42Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -1102,6 +1129,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     {idx === form4Financial42Doc.value?.length - 1 &&
                       form4Financial42Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial42Doc", "4.2.2.1")
@@ -1116,6 +1148,27 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.2"
+                />
+              )}
+
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -1125,6 +1178,9 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.3"
+          key={"4.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -1141,6 +1197,11 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="4.3"
                   name="form4Financial3"
                   value={form4Financial3.value}
@@ -1153,6 +1214,27 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.3"
+                />
+              )}
+
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
