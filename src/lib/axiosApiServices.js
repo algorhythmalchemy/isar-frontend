@@ -638,7 +638,7 @@ export const deleteOrganisation = async (orgId) => {
     const res = await axiosInstance(BASE_URL_UM, token).post(path);
     return res?.data ?? null;
   } catch (error) {
-    console.log(`Error deleting organisation ${orgId}:`, error);
+    console.error(`Error deleting organisation ${orgId}:`, error);
     // throw error;
   }
 };
@@ -696,7 +696,6 @@ export const updateUser = async (payload) => {
   try {
     const token = getAuthToken();
     const path = "user/update";
-    console.log(payload);
     const res = await axiosInstance(BASE_URL_UM, token).post(path, payload);
     return res?.data ?? null;
   } catch (error) {
@@ -710,7 +709,6 @@ export const updateUser = async (payload) => {
 export const getListOfAllUsers = async (orgId, userId) => {
   const token = getAuthToken();
   const path = "/user/" + orgId + "/list/" + userId;
-  console.log(orgId, userId);
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res?.data ?? null;
 };
@@ -721,7 +719,6 @@ export const getListOfAllUsers = async (orgId, userId) => {
 export const getListOfInstituteToBeReviewed = async (orgId, userId) => {
   const token = getAuthToken();
   const path = "/institute-reviewer/" + orgId + "/get/" + userId;
-  console.log(orgId, userId);
   const res = await axiosInstance(BASE_URL_UM, token).get(path);
   return res?.data ?? null;
 };

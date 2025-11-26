@@ -248,7 +248,6 @@ export default function DeanUsersPage() {
         // Refresh table immediately
         fetchTeamLeads();
       } catch (error) {
-        console.log("Error creating user:", error);
         notify({
           message:
             error?.response?.data?.message ||

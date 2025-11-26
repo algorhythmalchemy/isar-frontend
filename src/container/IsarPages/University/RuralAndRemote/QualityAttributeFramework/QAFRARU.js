@@ -881,7 +881,6 @@ const QAFRARU = () => {
           ),
         },
       };
-      console.log("form 4 payload --> ", form4PayLoad);
       submitFinancialResourcesForm4(form4PayLoad);
     } else if (RARUniversityCurrentStep == 4) {
       // Learning & Teaching Form

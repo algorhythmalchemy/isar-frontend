@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -69,6 +70,8 @@ const QAFU = () => {
     (s) => s.isarqualityform
   );
 
+  const [loading, setLoading] = useState(false);
+
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -96,6 +99,7 @@ const QAFU = () => {
           form: CurriculumU,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          statusKey: "curriculum",
         },
         {
           key: "faculty",
@@ -104,6 +108,7 @@ const QAFU = () => {
           form: FacultyResourcesU,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          statusKey: "faculty_resources",
         },
         {
           key: "infrastructure",
@@ -112,6 +117,7 @@ const QAFU = () => {
           form: InfrastructureU,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          statusKey: "infrastructure",
         },
         {
           key: "financial",
@@ -120,6 +126,7 @@ const QAFU = () => {
           form: FinancialResourcesU,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          statusKey: "financial_resources",
         },
       ],
     },
@@ -133,6 +140,7 @@ const QAFU = () => {
           form: LearningAndTeachingU,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          statusKey: "learning_teaching",
         },
         {
           key: "extended",
@@ -141,6 +149,7 @@ const QAFU = () => {
           form: ExtendedCurricularU,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          statusKey: "extended_curricular",
         },
         {
           key: "governance",
@@ -149,6 +158,7 @@ const QAFU = () => {
           form: GovernanceAndAdministrationU,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          statusKey: "governance_administration",
         },
       ],
     },
@@ -158,10 +168,11 @@ const QAFU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          statusKey: "student_outcomes",
         },
         {
           key: "researchInnovation",
@@ -170,6 +181,7 @@ const QAFU = () => {
           form: ResearchAndInnovationU,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          statusKey: "research_innovation",
         },
         {
           key: "sustainability",
@@ -178,6 +190,7 @@ const QAFU = () => {
           form: SustainabilityOutcomesU,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
+          statusKey: "sustainability_outcomes",
         },
       ],
     },
@@ -191,6 +204,7 @@ const QAFU = () => {
           form: UniquenessImpactU,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
+          statusKey: "uniqueness",
         },
       ],
     },
@@ -213,7 +227,28 @@ const QAFU = () => {
     }
   }, [currentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    uniqueness: false,
+  });
+
+  // console.log("checkQAFStatus--> ", checkQAFStatus);
+
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
+
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -231,6 +266,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -245,10 +281,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -266,6 +305,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (error) {
       notify({
@@ -280,10 +320,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -301,6 +344,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (error) {
       notify({
@@ -315,10 +359,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -336,6 +383,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (error) {
       notify({
@@ -350,10 +398,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -371,6 +422,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (error) {
       notify({
@@ -385,10 +437,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -406,6 +461,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (error) {
       notify({
@@ -420,10 +476,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -441,6 +500,10 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -455,10 +518,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -466,7 +532,7 @@ const QAFU = () => {
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
@@ -476,6 +542,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (error) {
       notify({
@@ -490,10 +557,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -511,6 +581,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (error) {
       notify({
@@ -525,10 +596,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -546,6 +620,10 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -560,10 +638,13 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -581,6 +662,7 @@ const QAFU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
         router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
       }
     } catch (error) {
@@ -596,6 +678,8 @@ const QAFU = () => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -1251,6 +1335,30 @@ const QAFU = () => {
       submitSustainabilityOutcomesForm10(form10Payload);
     } else if (currentStep == 10) {
       // Uniqueness & Impact Form
+
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the final form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
+
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
       const prefix = isInstitutional ? "form11IU" : "form11S";
@@ -1293,6 +1401,7 @@ const QAFU = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
         {t("Attributes of Quality (AoQ)")}
       </Typography>
@@ -1427,7 +1536,12 @@ const QAFU = () => {
                             <Suspense
                               fallback={<Typography>Loading form…</Typography>}
                             >
-                              <FormComponent setCountValue={item?.setCount} />
+                              <FormComponent
+                                setCountValue={item?.setCount}
+                                onFormLoadComplete={() =>
+                                  handleFormLoadComplete(item.statusKey)
+                                }
+                              />
                             </Suspense>
                             <Box
                               mt={2}

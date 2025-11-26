@@ -82,7 +82,6 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
           setCountValue(4);
 
           // setFieldValue("form10Field1",res?.)
-          console.log("res", res);
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,
           ]);

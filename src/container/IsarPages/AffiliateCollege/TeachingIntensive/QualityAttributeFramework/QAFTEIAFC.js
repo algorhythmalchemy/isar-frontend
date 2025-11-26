@@ -607,10 +607,6 @@ const QAFTEIAFC = () => {
       submitCurriculumForm1(form1PayLoad);
     } else if (collegeTEIAFCCurrentStep == 1) {
       // Faculty Resources Form
-      console.log(
-        "form2FacultyQualityDoctoralDoc1",
-        stepValues?.form2FacultyQualityDoctoralDoc1
-      );
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
           id: "2.2.1.1",

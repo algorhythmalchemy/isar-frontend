@@ -247,7 +247,6 @@ export default function TeamLeadUsersPage() {
         // Refresh table immediately
         fetchReviewers();
       } catch (error) {
-        console.log("Error creating user:", error);
         notify({
           message:
             error?.response?.data?.message ||

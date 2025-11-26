@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -8,7 +8,7 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
 import { useDispatch } from "react-redux";
-import { getIn, useField, useFormikContext } from "formik";
+import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -17,6 +17,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
@@ -24,11 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const GovernanceAndAdministrationU = ({ setCountValue }) => {
+const GovernanceAndAdministrationU = ({
+  setCountValue,
+  onFormLoadComplete,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -55,6 +61,7 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = async () => {
+    setLoading(true);
     try {
       const res = await getGovernanceAdministration(
         InstId,
@@ -62,6 +69,8 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(10);
+
+        onFormLoadComplete();
 
         setFieldValue(
           "form7Field1",
@@ -162,11 +171,14 @@ const GovernanceAndAdministrationU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card

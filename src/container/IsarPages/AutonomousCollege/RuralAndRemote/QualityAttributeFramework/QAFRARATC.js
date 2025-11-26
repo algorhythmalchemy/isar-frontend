@@ -1048,7 +1048,6 @@ const QAFRARATC = () => {
           ),
         },
       };
-      // console.log("form 7 paylaod", form7Payload);
       submitGovernanceAndAdministrationForm7(form7Payload);
     } else if (RARATCCurrentStep == 7) {
       // Student Outcomes Form

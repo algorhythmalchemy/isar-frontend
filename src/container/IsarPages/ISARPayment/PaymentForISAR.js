@@ -73,7 +73,7 @@ const PaymentForISAR = ({ disabledForThePayment }) => {
         );
 
         Object.entries(payload).forEach(([key, value]) => {
-          console.log(key, value);
+          // console.log(key, value);
           const input = document.createElement("input");
           input.type = "text";
           input.name = key;
@@ -83,7 +83,7 @@ const PaymentForISAR = ({ disabledForThePayment }) => {
           form.appendChild(input);
         });
 
-        console.log(form.outerHTML);
+        // console.log(form.outerHTML);
 
         document.body.appendChild(form);
         form.submit();

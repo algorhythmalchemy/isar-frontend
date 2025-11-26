@@ -649,7 +649,6 @@ const QAFRSATC = () => {
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
-      // console.log("form 1 ---> ", form1PayLoad);
       submitCurriculumForm1(form1PayLoad);
     } else if (RSATCCurrentStep == 1) {
       // Faculty Resources Form
@@ -1073,7 +1072,6 @@ const QAFRSATC = () => {
           ),
         },
       };
-      // console.log("form 7 paylaod", form7Payload);
       submitGovernanceAndAdministrationForm7(form7Payload);
     } else if (RSATCCurrentStep == 7) {
       // Student Outcomes Form

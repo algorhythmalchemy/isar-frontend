@@ -822,7 +822,6 @@ const QAFCEATC = () => {
           ),
         },
       };
-      console.log("form 3 payload --> ", form3PayLoad);
       submitInfrastructureForm3(form3PayLoad);
     } else if (collegCEATCCurrentStep == 3) {
       // Financial Resource & Management Form
@@ -1234,7 +1233,6 @@ const QAFCEATC = () => {
           },
         },
       };
-      // console.log("pri ---> ", form10Payload);
       submitSustainabilityOutcomesForm10(form10Payload);
     } else if (collegCEATCCurrentStep == 10) {
       // Uniqueness & Impact Form

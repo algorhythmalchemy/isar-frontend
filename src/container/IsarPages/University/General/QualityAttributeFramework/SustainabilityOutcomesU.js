@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -20,6 +20,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -28,11 +29,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const SustainabilityOutcomesU = ({ setCountValue }) => {
+const SustainabilityOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -76,6 +79,7 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = async () => {
+    setLoading(true);
     try {
       const res = await getSustainabilityOutcomes(
         InstId,
@@ -84,6 +88,7 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
       if (res) {
         setCountValue(4);
 
+        onFormLoadComplete();
         // setFieldValue("form10Field1",res?.)
 
         setFieldValue("form10Field3", [
@@ -140,11 +145,14 @@ const SustainabilityOutcomesU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
