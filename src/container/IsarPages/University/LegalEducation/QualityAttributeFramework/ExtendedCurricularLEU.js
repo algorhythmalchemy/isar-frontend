@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -22,6 +22,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -31,11 +32,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const ExtendedCurricularLEU = ({ setCountValue }) => {
+const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -86,6 +89,7 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = async () => {
+    setLoading(true);
     try {
       const res = await getExtendedCurricularEngagements(
         InstId,
@@ -93,6 +97,8 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(6);
+
+        onFormLoadComplete();
 
         // setFieldValue(
         //   "form6Field7",
@@ -209,11 +215,14 @@ const ExtendedCurricularLEU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* Domain-related Clubs and Activities */}
       <Grid size={{ xs: 12 }}>
         <Card

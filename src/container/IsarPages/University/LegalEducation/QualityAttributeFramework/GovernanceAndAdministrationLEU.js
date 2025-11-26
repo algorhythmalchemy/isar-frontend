@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -16,6 +16,7 @@ import CollaborationTable from "@/components/InputFields/CollaborationFieldTable
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
@@ -23,11 +24,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
+const GovernanceAndAdministrationLEU = ({
+  setCountValue,
+  onFormLoadComplete,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -54,6 +60,7 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = async () => {
+    setLoading(true);
     try {
       const res = await getGovernanceAdministration(
         InstId,
@@ -61,6 +68,8 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(10);
+
+        onFormLoadComplete();
 
         setFieldValue(
           "form7Field1",
@@ -152,11 +161,14 @@ const GovernanceAndAdministrationLEU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
