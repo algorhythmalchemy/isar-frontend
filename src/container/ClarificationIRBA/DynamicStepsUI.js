@@ -22,20 +22,35 @@ const DataRow = ({ label, value }) => (
     spacing={2}
     sx={{
       mb: 1.5,
-      borderBottom: "1px solid #eee",
+      // borderBottom: "1px solid #eee",
+      borderBottom: "1px solid #f0f0f0",
       pb: 1,
-      alignItems: "flex-start",
+      justifyContent: "space-between",
     }}
   >
-    <Grid size={"auto"}>
-      <Typography variant="body1" sx={{ fontWeight: "bold" }}>
+    <Grid item xs={12} md={6}>
+      <Typography variant="body1" sx={{ color: "#333", fontWeight: 500 }}>
         {label}:
       </Typography>
     </Grid>
-    <Grid size={{ xs: 12 }}>
-      <Typography variant="body1" sx={{ wordBreak: "break-word" }}>
-        {value}
-      </Typography>
+    <Grid item xs={12} md={6}>
+      <Box
+        sx={{
+          backgroundColor: "#F5F5F5", // The light grey background from image
+          borderRadius: "10px",
+          padding: "8px 24px",
+          minWidth: "100px",
+          textAlign: "center",
+          display: "inline-block",
+        }}
+      >
+        <Typography
+          variant="body1"
+          sx={{ wordBreak: "break-word", color: "#000" }}
+        >
+          {value}
+        </Typography>
+      </Box>
     </Grid>
   </Grid>
 );
@@ -461,32 +476,48 @@ const DynamicStepsUI = ({ previewData, type }) => {
     previewData &&
     previewData?.generalInformation?.previousAccreditation?.accreditationRecords
       ?.length > 0 && (
-      <Box sx={{ mt: 2, p: 2, border: "1px solid #ccc", borderRadius: 1 }}>
+      <Box
+        sx={{
+          mt: 2,
+          p: 2,
+          border: "1px dashed #BDBDBD",
+          borderRadius: 2,
+          backgroundColor: "#F2F5FB",
+        }}
+      >
         <Typography variant="h6" gutterBottom>
           {t("Accreditation History")}
         </Typography>
-        {previewData &&
-          previewData?.generalInformation.previousAccreditation.accreditationRecords?.map(
-            (item, index) => (
-              <Box
-                key={index}
-                sx={{ mb: 2, p: 1, borderBottom: "1px solid #ddd" }}
-              >
-                <DataRow
-                  // label={`Cycle ${item.cycle || index + 1} Grade`}
-                  label={`${t("Cycle")} ${item.cycle || index + 1} ${t(
-                    "Grade"
-                  )}`}
-                  value={item.grade?.gradeName || "N/A"}
-                />
-                <DataRow label={t("CGPA")} value={item.cgpa || "N/A"} />
-                <DataRow
-                  label={t("Date of Declaration")}
-                  value={formatDisplayValue(item.declarationDate, "date")}
-                />
-              </Box>
-            )
-          )}
+        <Box
+          sx={{
+            mt: 2,
+            mb: 2,
+            p: 2,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 2,
+            backgroundColor: "#FFF",
+          }}
+        >
+          {previewData &&
+            previewData?.generalInformation.previousAccreditation.accreditationRecords?.map(
+              (item, index) => (
+                <Box key={index} sx={{ mb: 2, p: 1 }}>
+                  <DataRow
+                    // label={`Cycle ${item.cycle || index + 1} Grade`}
+                    label={`${t("Cycle")} ${item.cycle || index + 1} ${t(
+                      "Grade"
+                    )}`}
+                    value={item.grade?.gradeName || "N/A"}
+                  />
+                  <DataRow label={t("CGPA")} value={item.cgpa || "N/A"} />
+                  <DataRow
+                    label={t("Date of Declaration")}
+                    value={formatDisplayValue(item.declarationDate, "date")}
+                  />
+                </Box>
+              )
+            )}
+        </Box>
       </Box>
     );
 
@@ -528,9 +559,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
                 mt: 2,
                 mb: 2,
                 p: 2,
-                border: "1px solid #ccc",
+                border: "1px dashed #BDBDBD",
                 borderRadius: 2,
-                bgcolor: "#f9f9f9",
+                backgroundColor: "#F2F5FB",
               }}
             >
               <Typography variant="h6" gutterBottom>
@@ -543,10 +574,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
                     sx={{
                       mb: 2,
                       p: 2,
-                      border: "1px solid #ddd",
-                      borderRadius: 1,
-                      backgroundColor: "white",
-                      "&:last-child": { mb: 0 },
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 2,
+                      backgroundColor: "#FFF",
                     }}
                   >
                     <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -579,60 +609,101 @@ const DynamicStepsUI = ({ previewData, type }) => {
           "N/A"
         }
       />
-      <DataRow
-        label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
-        value={
-          (previewData &&
-            previewData?.academicInformation?.ugcRecognitionDetails?.section2f
-              ?.recognitionStatus) ||
-          "N/A"
-        }
-      />
-      <DataRow
-        label={t("Section_2(f)_Document")}
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformation?.ugcRecognitionDetails?.section2f
-              ?.recognitionDocument?.fileId,
-          "file"
-        )}
-      />
-      <DataRow
-        label={t("Date_of_Recognition_under_Section_2(f)")}
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformation?.ugcRecognitionDetails?.section2f
-              ?.dateOfRecognition,
-          "date"
-        )}
-      />
-      <DataRow
-        label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
-        value={
-          (previewData &&
-            previewData?.academicInformation?.ugcRecognitionDetails?.section12b
-              ?.recognitionStatus) ||
-          "N/A"
-        }
-      />
-      <DataRow
-        label={t("Section_12(B)_Document")}
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformation?.ugcRecognitionDetails?.section12b
-              ?.recognitionDocument?.fileId,
-          "file"
-        )}
-      />
-      <DataRow
-        label={t("Date_of_Recognition_under_Section_12(B)")}
-        value={formatDisplayValue(
-          previewData &&
-            previewData?.academicInformation?.ugcRecognitionDetails?.section12b
-              ?.dateOfRecognition,
-          "date"
-        )}
-      />
+      <Box
+        sx={{
+          p: 2,
+          mb: 2,
+          border: "1px dashed #BDBDBD",
+          borderRadius: 2,
+          backgroundColor: "#F2F5FB",
+        }}
+      >
+        <Box
+          sx={{
+            m: 2,
+            p: 2,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 2,
+            backgroundColor: "#fff",
+          }}
+        >
+          <DataRow
+            label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
+            value={
+              (previewData &&
+                previewData?.academicInformation?.ugcRecognitionDetails
+                  ?.section2f?.recognitionStatus) ||
+              "N/A"
+            }
+          />
+          <DataRow
+            label={t("Section_2(f)_Document")}
+            value={formatDisplayValue(
+              previewData &&
+                previewData?.academicInformation?.ugcRecognitionDetails
+                  ?.section2f?.recognitionDocument?.fileId,
+              "file"
+            )}
+          />
+          <DataRow
+            label={t("Date_of_Recognition_under_Section_2(f)")}
+            value={formatDisplayValue(
+              previewData &&
+                previewData?.academicInformation?.ugcRecognitionDetails
+                  ?.section2f?.dateOfRecognition,
+              "date"
+            )}
+          />
+        </Box>
+      </Box>
+
+      <Box
+        sx={{
+          p: 2,
+          mb: 2,
+          border: "1px dashed #BDBDBD",
+          borderRadius: 2,
+          backgroundColor: "#F2F5FB",
+        }}
+      >
+        <Box
+          sx={{
+            m: 2,
+            p: 2,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 2,
+            backgroundColor: "#fff",
+          }}
+        >
+          <DataRow
+            label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
+            value={
+              (previewData &&
+                previewData?.academicInformation?.ugcRecognitionDetails
+                  ?.section12b?.recognitionStatus) ||
+              "N/A"
+            }
+          />
+          <DataRow
+            label={t("Section_12(B)_Document")}
+            value={formatDisplayValue(
+              previewData &&
+                previewData?.academicInformation?.ugcRecognitionDetails
+                  ?.section12b?.recognitionDocument?.fileId,
+              "file"
+            )}
+          />
+          <DataRow
+            label={t("Date_of_Recognition_under_Section_12(B)")}
+            value={formatDisplayValue(
+              previewData &&
+                previewData?.academicInformation?.ugcRecognitionDetails
+                  ?.section12b?.dateOfRecognition,
+              "date"
+            )}
+          />
+        </Box>
+      </Box>
     </>
   );
 
@@ -648,10 +719,11 @@ const DynamicStepsUI = ({ previewData, type }) => {
       <Box
         sx={{
           mt: 3,
+          mb: 2,
           p: 2,
-          border: "1px solid #ccc",
+          border: "1px dashed #BDBDBD",
           borderRadius: 2,
-          bgcolor: "#f9f9f9",
+          backgroundColor: "#F2F5FB",
         }}
       >
         <Typography variant="h6" gutterBottom>
@@ -663,10 +735,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
             sx={{
               mb: 2,
               p: 2,
-              border: "1px solid #ddd",
-              borderRadius: 1,
-              backgroundColor: "white",
-              "&:last-child": { mb: 0 },
+              border: "1px dashed #BDBDBD",
+              borderRadius: 2,
+              backgroundColor: "#fff",
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -708,9 +779,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
           sx={{
             mt: 3,
             p: 2,
-            border: "1px solid #ccc",
+            border: "1px dashed #BDBDBD",
             borderRadius: 2,
-            bgcolor: "#f9f9f9",
+            backgroundColor: "#F2F5FB",
           }}
         >
           <Typography variant="h6" gutterBottom>
@@ -722,9 +793,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
               sx={{
                 mb: 2,
                 p: 2,
-                border: "1px solid #ddd",
-                borderRadius: 1,
-                backgroundColor: "white",
+                border: "1px dashed #BDBDBD",
+                borderRadius: 2,
+                backgroundColor: "#FFF",
               }}
             >
               <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -739,7 +810,7 @@ const DynamicStepsUI = ({ previewData, type }) => {
                 value={prog.numberOfPrograms ?? "N/A"}
               />
               {disciplines && disciplines[prog.level.levelId] && (
-                <Box sx={{ mt: 2, pl: 2, borderLeft: "3px solid #1976d2" }}>
+                <Box sx={{ mt: 2, pl: 2 }}>
                   <Typography
                     variant="subtitle1"
                     sx={{ fontWeight: "bold", mb: 1.5 }}
@@ -753,8 +824,8 @@ const DynamicStepsUI = ({ previewData, type }) => {
                         sx={{
                           mb: 2,
                           p: 2,
-                          border: "1px solid #e0e0e0",
-                          borderRadius: 1,
+                          border: "1px dashed #BDBDBD",
+                          borderRadius: 2,
                           backgroundColor: "#fafafa",
                         }}
                       >
@@ -1019,10 +1090,11 @@ const DynamicStepsUI = ({ previewData, type }) => {
       <Box
         sx={{
           mt: 3,
+          mb: 2,
           p: 2,
-          border: "1px solid #ccc",
+          border: "1px dashed #BDBDBD",
           borderRadius: 2,
-          bgcolor: "#f9f9f9",
+          backgroundColor: "#F2F5FB",
         }}
       >
         <Typography variant="h6" gutterBottom>
@@ -1034,9 +1106,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
             sx={{
               mb: 2,
               p: 2,
-              border: "1px solid #ddd",
-              borderRadius: 1,
-              backgroundColor: "white",
+              border: "1px dashed #BDBDBD",
+              borderRadius: 2,
+              backgroundColor: "#fff",
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -1079,10 +1151,12 @@ const DynamicStepsUI = ({ previewData, type }) => {
       <Box
         sx={{
           mt: 3,
+          mb: 2,
           p: 2,
-          border: "1px solid #ccc",
+          border: "1px dashed #BDBDBD",
           borderRadius: 2,
-          bgcolor: "#f9f9f9",
+          // bgcolor: "#f9f9f9",
+          backgroundColor: "#F2F5FB",
         }}
       >
         <Typography variant="h6" gutterBottom>
@@ -1094,9 +1168,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
             sx={{
               mb: 2,
               p: 2,
-              border: "1px solid #ddd",
-              borderRadius: 1,
-              backgroundColor: "white",
+              border: "1px dashed #BDBDBD",
+              borderRadius: 2,
+              backgroundColor: "#fff",
             }}
           >
             <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -1121,6 +1195,14 @@ const DynamicStepsUI = ({ previewData, type }) => {
 
   const renderAcademicInformation = () => {
     const academicInfo = previewData?.academicInformation;
+
+    const sectionBoxStyle = {
+      p: 2,
+      mb: 2,
+      border: "1px dashed #BDBDBD",
+      borderRadius: 2,
+      backgroundColor: "#F2F5FB",
+    };
     return (
       <>
         <DataRow
@@ -1142,73 +1224,114 @@ const DynamicStepsUI = ({ previewData, type }) => {
         />
 
         {renderCampuses()}
-
-        <DataRow
-          label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section2f?.recognitionStatus,
-            "selectYesNo"
-          )}
-        />
-        <DataRow
-          label={t("Section_2(f)_Document")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section2f?.recognitionDocument
-              ?.fileId,
-            "file"
-          )}
-        />
-        <DataRow
-          label={t("Date_of_Recognition_under_Section_2(f)")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section2f?.dateOfRecognition,
-            "date"
-          )}
-        />
-        <DataRow
-          label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section12b?.recognitionStatus,
-            "selectYesNo"
-          )}
-        />
-        <DataRow
-          label={t("Section_12(B)_Document")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section12b?.recognitionDocument
-              ?.fileId,
-            "file"
-          )}
-        />
-        <DataRow
-          label={t("Date_of_Recognition_under_Section_12(B)")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section12b?.dateOfRecognition,
-            "date"
-          )}
-        />
-        <DataRow
-          label={t("Recognized_under_Section_3_of_UGC_Act")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section3?.recognitionStatus,
-            "selectYesNo"
-          )}
-        />
-        <DataRow
-          label={t("Section_3_Document")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section3?.recognitionDocument
-              ?.fileId,
-            "file"
-          )}
-        />
-        <DataRow
-          label={t("Date_of_Recognition_under_Section_3")}
-          value={formatDisplayValue(
-            academicInfo?.ugcRecognitionDetails?.section3?.dateOfRecognition,
-            "date"
-          )}
-        />
+        <Box sx={sectionBoxStyle}>
+          <Box
+            sx={{
+              m: 2,
+              p: 2,
+              border: "1px dashed #BDBDBD",
+              borderRadius: 2,
+              backgroundColor: "#fff",
+            }}
+          >
+            <DataRow
+              label={t("Recognized_under_Section_2(f)_of_UGC_Act")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section2f
+                  ?.recognitionStatus,
+                "selectYesNo"
+              )}
+            />
+            <DataRow
+              label={t("Section_2(f)_Document")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section2f
+                  ?.recognitionDocument?.fileId,
+                "file"
+              )}
+            />
+            <DataRow
+              label={t("Date_of_Recognition_under_Section_2(f)")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section2f
+                  ?.dateOfRecognition,
+                "date"
+              )}
+            />
+          </Box>
+        </Box>
+        <Box sx={sectionBoxStyle}>
+          <Box
+            sx={{
+              m: 2,
+              p: 2,
+              border: "1px dashed #BDBDBD",
+              borderRadius: 2,
+              backgroundColor: "#fff",
+            }}
+          >
+            <DataRow
+              label={t("Recognized_under_Section_12(B)_of_UGC_Act")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section12b
+                  ?.recognitionStatus,
+                "selectYesNo"
+              )}
+            />
+            <DataRow
+              label={t("Section_12(B)_Document")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section12b
+                  ?.recognitionDocument?.fileId,
+                "file"
+              )}
+            />
+            <DataRow
+              label={t("Date_of_Recognition_under_Section_12(B)")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section12b
+                  ?.dateOfRecognition,
+                "date"
+              )}
+            />
+          </Box>
+        </Box>
+        <Box sx={sectionBoxStyle}>
+          <Box
+            sx={{
+              m: 2,
+              p: 2,
+              border: "1px dashed #BDBDBD",
+              borderRadius: 2,
+              backgroundColor: "#fff",
+            }}
+          >
+            <DataRow
+              label={t("Recognized_under_Section_3_of_UGC_Act")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section3
+                  ?.recognitionStatus,
+                "selectYesNo"
+              )}
+            />
+            <DataRow
+              label={t("Section_3_Document")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section3
+                  ?.recognitionDocument?.fileId,
+                "file"
+              )}
+            />
+            <DataRow
+              label={t("Date_of_Recognition_under_Section_3")}
+              value={formatDisplayValue(
+                academicInfo?.ugcRecognitionDetails?.section3
+                  ?.dateOfRecognition,
+                "date"
+              )}
+            />
+          </Box>
+        </Box>
         <DataRow
           label={t("Under_the_purview_of_a_Central_State_Ministry")}
           value={formatDisplayValue(
@@ -1266,9 +1389,10 @@ const DynamicStepsUI = ({ previewData, type }) => {
         sx={{
           mt: 3,
           p: 2,
-          border: "1px solid #ccc",
+          border: "1px dashed #BDBDBD",
           borderRadius: 2,
-          bgcolor: "#f9f9f9",
+          // bgcolor: "#f9f9f9",
+          backgroundColor: "#F2F5FB",
         }}
       >
         <Typography variant="h6" gutterBottom>
@@ -1286,9 +1410,9 @@ const DynamicStepsUI = ({ previewData, type }) => {
                 sx={{
                   mb: 2,
                   p: 2,
-                  border: "1px solid #ddd",
-                  borderRadius: 1,
-                  backgroundColor: "white",
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: 2,
+                  backgroundColor: "#fff",
                 }}
               >
                 <Typography sx={{ fontWeight: "bold", mb: 1.5 }}>
@@ -1377,40 +1501,63 @@ const DynamicStepsUI = ({ previewData, type }) => {
             onChange={() =>
               setExpandedIndex((prev) => (prev === index ? null : index))
             }
-            sx={{
-              backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-              color: (theme) => ` ${theme.palette.common.black}`,
-              border: 0.2,
+            // sx={{
+            //   backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
+            //   color: (theme) => ` ${theme.palette.common.black}`,
+            //   border: 0.2,
 
+            //   "&:before": { display: "none" },
+            //   borderRadius: "12px",
+            //   my: 1,
+            // }}
+            // elevation={4}
+            sx={{
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
-            elevation={4}
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-              <Box
+              {/* <Box
                 display="flex"
                 alignItems="center"
                 justifyContent="space-between"
                 width="98%"
-              >
-                <Typography variant="h6">{t(stepName)}</Typography>
-              </Box>
+              > */}
+              <Typography variant="h6">{t(stepName)}</Typography>
+              {/* </Box> */}
             </AccordionSummary>
 
-            <AccordionDetails>
-              {stepRenderers[stepName] ? (
-                stepRenderers[stepName]()
-              ) : (
-                <Typography>No content configured for this step.</Typography>
-              )}
-              {stepName === "General_Details" &&
-                type === "College" &&
-                renderAccreditationHistory()}
-              {stepName === "Acadamic_Details" &&
-                type === "College" &&
-                renderProgrammes()}
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 6,
+                backgroundColor: "#fff",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                {stepRenderers[stepName] ? (
+                  stepRenderers[stepName]()
+                ) : (
+                  <Typography>No content configured for this step.</Typography>
+                )}
+                {stepName === "General_Details" &&
+                  type === "College" &&
+                  renderAccreditationHistory()}
+                {stepName === "Acadamic_Details" &&
+                  type === "College" &&
+                  renderProgrammes()}
+              </Box>
             </AccordionDetails>
           </Accordion>
         ))}

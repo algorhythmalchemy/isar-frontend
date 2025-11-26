@@ -796,7 +796,7 @@ const ClarificationCollege = () => {
           <>
             <Grid size={12}>
               <Divider variant="middle">
-                <Typography variant="h6" color="info">
+                <Typography variant="h5" sx={{ color: "#162F6A" }} gutterBottom>
                   {t("IRBA")}{" "}
                   {clarificationId ? t("Submitted_Details") : t("Preview")}
                 </Typography>
