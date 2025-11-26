@@ -25,7 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const FinancialResourcesTEIU = ({ setCountValue }) => {
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+const FinancialResourcesTEIU = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -185,6 +194,9 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.1"
+          key={"4.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -225,6 +237,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                     "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc.",
                   ]}
                   label="Financial Year"
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                 />
               </Grid>
 
@@ -257,6 +274,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                   >
                     <SupportingDocument
                       QuestionId={"4.1.1"}
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial12Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial12Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial12Doc[${idx}].purpose`}
@@ -269,26 +291,23 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial12Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial12Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial12Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial12Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial12Doc: updated }));
                       }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial12Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -301,6 +320,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                     {idx === form4Financial12Doc.value.length - 1 &&
                       form4Financial12Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial12Doc", "4.1.1")
@@ -339,6 +363,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial14.name}
                   value={form4Financial14.value}
                   option={[
@@ -377,6 +406,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                   >
                     <SupportingDocument
                       QuestionId={"4.1.2"}
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial14Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial14Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial14Doc[${idx}].purpose`}
@@ -389,26 +423,23 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial14Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial14Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial14Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial14Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial14Doc: updated }));
                       }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial14Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -421,6 +452,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                     {idx === form4Financial14Doc.value.length - 1 &&
                       form4Financial14Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial14Doc", "4.1.2")
@@ -435,6 +471,27 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.1"
+                />
+              )}
+
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -444,6 +501,9 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.2"
+          key={"4.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -477,6 +537,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial22.name}
                   value={form4Financial22.value}
                   option={[
@@ -515,6 +580,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                   >
                     <SupportingDocument
                       QuestionId={"4.2.1"}
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial21Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial21Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial21Doc[${idx}].purpose`}
@@ -527,26 +597,23 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial21Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial21Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial21Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial21Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial21Doc: updated }));
                       }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial21Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -559,6 +626,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                     {idx === form4Financial21Doc.value.length - 1 &&
                       form4Financial21Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial21Doc", "4.2.1")
@@ -603,6 +675,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                     "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
                   label="Financial Year"
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                 />
               </Grid>
 
@@ -635,6 +712,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                   >
                     <SupportingDocument
                       QuestionId={"4.2.2"}
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial22Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial22Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial22Doc[${idx}].purpose`}
@@ -647,26 +729,23 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial22Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial22Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form4Financial22Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form4Financial22Doc: updated,
-                          })
-                        );
+                        dispatch(saveStep({ form4Financial22Doc: updated }));
                       }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial22Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -679,6 +758,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                     {idx === form4Financial22Doc.value.length - 1 &&
                       form4Financial22Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial22Doc", "4.2.2")
@@ -693,6 +777,27 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.2"
+                />
+              )}
+
+            {QuestionData?.["4.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -702,6 +807,9 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.3"
+          key={"4.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -719,6 +827,11 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="4.3"
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
@@ -730,6 +843,28 @@ const FinancialResourcesTEIU = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.3"
+                />
+              )}
+
+            {QuestionData?.["4.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

@@ -22,12 +22,20 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const FacultyResourcesTEIU = ({ setCountValue }) => {
+const FacultyResourcesTEIU = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -176,6 +184,9 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.1"
+          key={"2.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -200,6 +211,9 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.2"
+          key={"2.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -257,6 +271,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
                     label={t("Please Enter Number")}
@@ -291,6 +310,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.2.1.1"}
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
@@ -304,22 +328,23 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty4Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty4Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty4Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty4Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty4Doc: updated }));
                       }}
                     />
 
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -332,6 +357,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty4Doc", "2.2.1.1")
@@ -369,6 +399,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
                     label={"Please Enter Number"}
@@ -403,6 +438,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.2.2.1"}
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
@@ -416,22 +456,23 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                         const updated = form2Faculty7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty7Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty7Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty7Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty7Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty7Doc: updated }));
                       }}
                     />
 
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -444,6 +485,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty7Doc", "2.2.2.1")
@@ -458,6 +504,27 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.2"
+                />
+              )}
+
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -467,6 +534,9 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.3"
+          key={"2.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -518,6 +588,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
                     label={"Please Enter Number"}
@@ -552,6 +627,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.3.1.1"}
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
@@ -565,22 +645,23 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                         const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty10Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty10Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty10Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty10Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty10Doc: updated }));
                       }}
                     />
 
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -593,6 +674,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty10Doc", "2.3.1.1")
@@ -629,6 +715,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
                     label={"Please Enter Number"}
@@ -664,6 +755,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"2.3.2.1"}
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
@@ -677,22 +773,23 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty13Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty13Doc: updated }));
                       }}
                       onDescriptionChange={(desc) => {
                         const updated = form2Faculty13Doc.value.map((d, i) =>
                           i === idx ? { ...d, purpose: desc } : d
                         );
-                        dispatch(
-                          saveTEIUniversityStep({ form2Faculty13Doc: updated })
-                        );
+                        dispatch(saveStep({ form2Faculty13Doc: updated }));
                       }}
                     />
 
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty13Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -705,6 +802,11 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty13Doc", "2.3.2.1")
@@ -719,6 +821,27 @@ const FacultyResourcesTEIU = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.3"
+                />
+              )}
+
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
