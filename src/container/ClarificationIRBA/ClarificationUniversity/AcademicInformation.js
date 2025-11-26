@@ -336,6 +336,28 @@ export default function AcademicInformation({
 
   const handlePreData = async (data) => {
     await handleAcademicInfoUni(formik, data);
+
+    // 2. FIX: Only extract the STRING name, do not set the whole object
+    if (data?.parentMinistryJurisdiction?.nameOfTheMinistry) {
+      const ministryObj = data.parentMinistryJurisdiction.nameOfTheMinistry;
+
+      // Check if we have a Central Ministry Name and set it
+      if (ministryObj.centralMinistryName) {
+        // CHANGE HERE: Set only the string name
+        await formik.setFieldValue(
+          "nameofministry",
+          ministryObj.centralMinistryName
+        );
+      }
+      // Fallback for State if needed
+      else if (ministryObj.stateMinistryName) {
+        // CHANGE HERE: Set only the string name
+        await formik.setFieldValue(
+          "nameofministry",
+          ministryObj.stateMinistryName
+        );
+      }
+    }
   };
 
   useEffect(() => {
@@ -1182,7 +1204,12 @@ export default function AcademicInformation({
                   ref={(el) => (fieldRefs.current["nameOfTheMinistry"] = el)}
                 >
                   <ClarifiableField
-                    dataQuery={`academicInformation.parentMinistryJurisdiction.nameOfTheMinistry.stateMinistryName`}
+                    // DYNAMIC DATA QUERY: Check if it's Central or State
+                    dataQuery={`academicInformation.parentMinistryJurisdiction.nameOfTheMinistry.${
+                      values.isUniversitystatecentral === "Central"
+                        ? "centralMinistryName"
+                        : "stateMinistryName"
+                    }`}
                     clarificationQuery={`academicInformation.parentMinistryJurisdiction.nameOfTheMinistry`}
                     fieldName="nameofministry"
                     fieldLabel="Select"
@@ -1198,14 +1225,31 @@ export default function AcademicInformation({
                       fullWidth
                       label={t("select")}
                       name="nameofministry"
-                      value={values.nameofministry}
+                      value={
+                        typeof values.nameofministry === "object" &&
+                        values.nameofministry !== null
+                          ? values.nameofministry.centralMinistryName ||
+                            values.nameofministry.stateMinistryName
+                          : values.nameofministry
+                      }
                       sx={styeleTextDropdwon}
-                      options={[
-                        {
-                          label: values.nameofministry,
-                          value: values.nameofministry,
-                        },
-                      ]}
+                      options={
+                        values.nameofministry
+                          ? [
+                              {
+                                // Extract the string for the label
+                                label:
+                                  typeof values.nameofministry === "object" &&
+                                  values.nameofministry !== null
+                                    ? values.nameofministry
+                                        .centralMinistryName ||
+                                      values.nameofministry.stateMinistryName
+                                    : values.nameofministry,
+                                value: values.nameofministry,
+                              },
+                            ]
+                          : []
+                      }
                       MenuProps={{
                         PaperProps: {
                           sx: {

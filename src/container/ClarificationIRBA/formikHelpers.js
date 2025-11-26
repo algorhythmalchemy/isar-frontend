@@ -474,10 +474,15 @@ export const handleAcademicInfoUni = async (formik, data = {}) => {
     "isministryFileId",
     parentMini?.jurisdictionDocument?.fileId
   );
-  formik.setFieldValue(
-    "nameofministry",
-    parentMini?.nameOfTheMinistry?.stateMinistryName
-  );
+  let ministryName = "";
+  if (parentMini?.nameOfTheMinistry) {
+    if (parentMini.jurisdictionType === "Central") {
+      ministryName = parentMini.nameOfTheMinistry.centralMinistryName || "";
+    } else if (parentMini.jurisdictionType === "State") {
+      ministryName = parentMini.nameOfTheMinistry.stateMinistryName || "";
+    }
+  }
+  formik.setFieldValue("nameofministry", ministryName);
 
   formik.setFieldValue(
     "specTypeOfCollege",

@@ -27,6 +27,8 @@ import DialogContentText from "@mui/material/DialogContentText";
 import ClarificationDialog from "@/components/Clarification/ClarificationDialog";
 import NaaCLoader from "@/components/NaaCLoader";
 import { useAuth } from "@/context/AuthContext";
+import { ROLES } from "@/utils/roles";
+
 const timeAgo = (dateString) => {
   const now = new Date();
   const commentDate = new Date(dateString);
@@ -62,8 +64,7 @@ const ViewTicket = () => {
   const [markSolvedText, setMarkSolvedText] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const { userInfo } = useAuth();
-
-  console.log(userInfo, "userInfo");
+  const [roles, setRoles] = useState([]);
 
   useEffect(() => {
     if (!ticketId) return;
@@ -88,17 +89,16 @@ const ViewTicket = () => {
       (async () => {
         try {
           const userResponse = await escalateTicket(ticketId);
-          setSelectedUser(userResponse.data || null);
+          // setSelectedUser(userResponse.data || null);
         } catch (error) {
           console.error("Failed to fetch categories for user:", error);
         }
       })();
     }
-  }, [ticketId]);
-
-  const handleSearchChange = (e) => {
-    setSearchText(e.target.value);
-  };
+  }, [ticketId, dialogOpen]);
+  //  const handleSearchChange = (e) => {
+  //   setSearchText(e.target.value);
+  // };
 
   // Formik setup
   const formik = useFormik({
@@ -129,7 +129,6 @@ const ViewTicket = () => {
     },
   });
 
-  // ✅ Move this inside the component
   const handleAddComment = async () => {
     if (!newComment.trim() && !commentImageId) {
       return;
@@ -213,7 +212,7 @@ const ViewTicket = () => {
     }
 
     try {
-      const result = await PreviewFile(String(replayData.mediaIds[0])); // Assuming mediaIds is an array
+      const result = await PreviewFile(String(replayData.mediaIds[0]));
       if (result instanceof Blob) {
         const blobUrl = URL.createObjectURL(result);
         setSeeImage(blobUrl);
@@ -455,7 +454,6 @@ const ViewTicket = () => {
             open={previewOpen}
             onClose={() => setPreviewOpen(false)}
             fullScreen
-            // maxWidth="xs"
           >
             <DialogTitle>{t("Image Preview")}</DialogTitle>
             <DialogContent>
@@ -471,7 +469,6 @@ const ViewTicket = () => {
               )}
             </DialogContent>
             <DialogActions>
-              {/* <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button> */}
               <Button onClick={() => setPreviewOpen(false)} variant="contained">
                 {t("Close")}
               </Button>
@@ -481,7 +478,7 @@ const ViewTicket = () => {
           <div>
             <button
               onClick={handleAddComment}
-              disabled={replayData.status === "CLOSED"} // Disable button if closed
+              disabled={replayData.status === "CLOSED"}
               style={{
                 marginTop: 10,
                 padding: "8px 16px",
@@ -551,8 +548,10 @@ const ViewTicket = () => {
                 </DialogActions>
               </Dialog>
             </button>
-            {(userInfo?.instRole === "admin" ||
-              userInfo?.instRole === "irbaadmin") && (
+
+            {/* UPDATED ROLE CHECK HERE */}
+            {(userInfo?.instRole === ROLES.ADMIN ||
+              userInfo?.instRole === ROLES.IRBAADMIN) && (
               <button
                 onClick={() => setDialogOpen(true)}
                 disabled={replayData.status === "CLOSED"}
@@ -652,7 +651,6 @@ const ViewTicket = () => {
               <td style={{ fontWeight: "bold", padding: "6px 0" }}>
                 {t("Id")}
               </td>
-              {/* <td>#{replayData.ticketId.slice(0, 6)}</td> */}
               <td>{replayData.ticketId}</td>
             </tr>
             <tr>
@@ -716,7 +714,6 @@ const ViewTicket = () => {
                 )}
               </DialogContent>
               <DialogActions>
-                {/* <Button onClick={handleCancelImage}>{t("Cancel Image")}</Button> */}
                 <Button onClick={() => handleClose(false)} variant="contained">
                   {t("Close")}
                 </Button>

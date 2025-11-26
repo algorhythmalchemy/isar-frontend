@@ -449,6 +449,7 @@ const Staff = () => {
       <TablePagination
         rowsPerPageOptions={[5, 10, 25]}
         component="div"
+        count={filteredRows.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}
