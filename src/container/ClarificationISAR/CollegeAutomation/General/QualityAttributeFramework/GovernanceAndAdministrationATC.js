@@ -749,7 +749,6 @@ const GovernanceAndAdministrationATC = ({
                     },
                     { id: "i", label: "None of the above" },
                   ]}
-                  options={collaborationOptions}
                   disabled={
                     disabled ||
                     QuestionData?.["7.8"]?.review2?.reviewer2Decision !=
