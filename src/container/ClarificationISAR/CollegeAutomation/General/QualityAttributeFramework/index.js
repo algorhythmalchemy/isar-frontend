@@ -93,7 +93,6 @@ const AutonomousGeneralClarification = ({
   const [researchInnovationFormCount, setResearchInnovationFormCount] =
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
-  const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
     const payload = {
@@ -1178,44 +1177,6 @@ const AutonomousGeneralClarification = ({
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (collegATCCurrentStep == 11) {
-      // Uniqueness & Impact Form
-      const isInstitutional =
-        stepValues?.form11AttributeType === "institutional";
-      const prefix = isInstitutional ? "form11IU" : "form11S";
-      const form11Payload = {
-        id: "11.1",
-        reportAttributeType: stepValues?.form11AttributeType || "",
-        entryA: {
-          attributeType: stepValues?.form11AttributeType || "",
-          title: stepValues?.[`${prefix}PartA1`] || "",
-          briefNote: stepValues?.[`${prefix}PartA2`] || "",
-          contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
-          conceptualization: stepValues?.[`${prefix}PartA4`] || "",
-          implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
-          implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
-        },
-        entryB: {
-          stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
-          areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
-          stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
-          resources: stepValues?.[`${prefix}PartB4`] || "",
-          communication: stepValues?.[`${prefix}PartB5`] || "",
-          collaboration: stepValues?.[`${prefix}PartB6`] || "",
-          challenges: stepValues?.[`${prefix}PartB7`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
-        },
-        entryC: {
-          successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
-          plan: stepValues?.[`${prefix}PartC2`] || "",
-          impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
-          commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
-          details: stepValues?.[`${prefix}PartC5`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
-        },
-      };
-      submitUniquenessImpactForm11(form11Payload);
     }
     setSubmitting(false);
   };
