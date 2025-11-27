@@ -589,7 +589,7 @@ const ExtendedCurricularLEU = ({
               </Grid>
             </Grid>
             {QuestionData?.["6.4"]?.review2?.reviewer2Decision == "rejected" &&
-              disabled && (
+              !disabled && (
                 <CommonClarificationField
                   SubmitForm={SubmitForm}
                   FormName={`6.questions[6.4]clarification.heiResponse`}

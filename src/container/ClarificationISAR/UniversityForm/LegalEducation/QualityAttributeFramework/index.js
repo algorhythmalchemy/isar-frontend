@@ -160,7 +160,7 @@ export default function HealthScienceU({
           id: 1,
           key: "curriculum",
           title: "1. Curriculum",
-          questions: 8,
+          questions: 7,
           total: curriculumFormCount,
           form: CurriculumLEU,
           setCount: setCurriculumFormCount,
@@ -180,7 +180,7 @@ export default function HealthScienceU({
           id: 3,
           key: "infrastructure",
           title: "3. Infrastructure",
-          questions: 6,
+          questions: 5,
           total: infrastructureFormCount,
           form: InfrastructureLEU,
           setCount: setInfrastructureFormCount,
@@ -215,7 +215,7 @@ export default function HealthScienceU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularLEU,
           setCount: setExtendedFormCount,
@@ -225,7 +225,7 @@ export default function HealthScienceU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
           form: GovernanceAndAdministrationLEU,
           setCount: setGovernanceFormCount,
@@ -240,7 +240,7 @@ export default function HealthScienceU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 5,
           total: studentOutcomesFormCount,
           form: StudentOutcomesLEU,
           setCount: setStudentOutcomesFormCount,
@@ -260,7 +260,7 @@ export default function HealthScienceU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesLEU,
           setCount: setSustainabilityFormCount,
@@ -1385,31 +1385,6 @@ export default function HealthScienceU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
