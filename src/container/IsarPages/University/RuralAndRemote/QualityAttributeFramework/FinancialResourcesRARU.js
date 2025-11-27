@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
@@ -27,11 +28,13 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormControl from "@mui/material/FormControl";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 
-const FinancialResourcesRARU = ({ setCountValue }) => {
+const FinancialResourcesRARU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -101,6 +104,7 @@ const FinancialResourcesRARU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = async () => {
+    setLoading(true);
     try {
       const res = await getFinancialResourcesManagement(
         InstId,
@@ -108,6 +112,8 @@ const FinancialResourcesRARU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(3);
+
+        onFormLoadComplete();
 
         setFieldValue("form4Financial12", [
           res?.capitalData?.capitalIncome?.data,
@@ -201,11 +207,14 @@ const FinancialResourcesRARU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 4.1 Capital Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card

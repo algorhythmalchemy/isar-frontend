@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -22,6 +22,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -31,11 +32,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const CurriculumRARU = ({ setCountValue }) => {
+const CurriculumRARU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -112,10 +115,13 @@ const CurriculumRARU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = async () => {
+    setLoading(true);
     try {
       const res = await getCurriculum(InstId, API_VARIANT_TYPE?.RAR_UNIVERSITY);
       if (res) {
         setCountValue(8);
+
+        onFormLoadComplete();
 
         // 1.1 Outcome-based curriculum
         setFieldValue(
@@ -253,11 +259,14 @@ const CurriculumRARU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 1.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card

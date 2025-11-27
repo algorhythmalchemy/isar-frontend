@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -16,6 +16,7 @@ import CollaborationTable from "@/components/InputFields/CollaborationFieldTable
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
@@ -24,11 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const GovernanceAndAdministrationRARU = ({ setCountValue }) => {
+const GovernanceAndAdministrationRARU = ({
+  setCountValue,
+  onFormLoadComplete,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -55,6 +61,7 @@ const GovernanceAndAdministrationRARU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = async () => {
+    setLoading(true);
     try {
       const res = await getGovernanceAdministration(
         InstId,
@@ -62,6 +69,8 @@ const GovernanceAndAdministrationRARU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(10);
+
+        onFormLoadComplete();
 
         setFieldValue(
           "form7Field1",
@@ -162,11 +171,14 @@ const GovernanceAndAdministrationRARU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card

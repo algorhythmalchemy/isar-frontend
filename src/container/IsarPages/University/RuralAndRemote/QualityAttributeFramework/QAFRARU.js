@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -73,6 +74,8 @@ const QAFRARU = () => {
     (s) => s.rar_university
   );
 
+  const [loading, setLoading] = useState(false);
+
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -100,6 +103,7 @@ const QAFRARU = () => {
           form: CurriculumRARU,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          statusKey: "curriculum",
         },
         {
           key: "faculty",
@@ -108,6 +112,7 @@ const QAFRARU = () => {
           form: FacultyResourcesRARU,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          statusKey: "faculty_resources",
         },
         {
           key: "infrastructure",
@@ -116,6 +121,7 @@ const QAFRARU = () => {
           form: InfrastructureRARU,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          statusKey: "infrastructure",
         },
         {
           key: "financial",
@@ -124,6 +130,7 @@ const QAFRARU = () => {
           form: FinancialResourcesRARU,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          statusKey: "financial_resources",
         },
       ],
     },
@@ -137,6 +144,7 @@ const QAFRARU = () => {
           form: LearningAndTeachingRARU,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          statusKey: "learning_teaching",
         },
         {
           key: "extended",
@@ -145,6 +153,7 @@ const QAFRARU = () => {
           form: ExtendedCurricularRARU,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          statusKey: "extended_curricular",
         },
         {
           key: "governance",
@@ -153,6 +162,7 @@ const QAFRARU = () => {
           form: GovernanceAndAdministrationRARU,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          statusKey: "governance_administration",
         },
       ],
     },
@@ -166,6 +176,7 @@ const QAFRARU = () => {
           form: StudentOutcomesRARU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          statusKey: "student_outcomes",
         },
         {
           key: "researchInnovation",
@@ -174,6 +185,7 @@ const QAFRARU = () => {
           form: ResearchAndInnovationRARU,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          statusKey: "research_innovation",
         },
         {
           key: "sustainability",
@@ -182,6 +194,7 @@ const QAFRARU = () => {
           form: SustainabilityOutcomesRARU,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
+          statusKey: "sustainability_outcomes",
         },
       ],
     },
@@ -195,6 +208,7 @@ const QAFRARU = () => {
           form: UniquenessImpactRARU,
           total: uniquenessFormCount,
           setCount: setUniquenessFormCount,
+          statusKey: "uniqueness",
         },
       ],
     },
@@ -217,7 +231,28 @@ const QAFRARU = () => {
     }
   }, [RARUniversityCurrentStep]);
 
+  const [checkQAFStatus, setCheckQAFStatus] = useState({
+    curriculum: false,
+    faculty_resources: false,
+    infrastructure: false,
+    financial_resources: false,
+    learning_teaching: false,
+    extended_curricular: false,
+    governance_administration: false,
+    student_outcomes: false,
+    research_innovation: false,
+    sustainability_outcomes: false,
+    uniqueness: false,
+  });
+
+  // console.log("checkQAFStatus--> ", checkQAFStatus);
+
+  const handleFormLoadComplete = (statusKey) => {
+    setCheckQAFStatus((prev) => ({ ...prev, [statusKey]: true }));
+  };
+
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -235,6 +270,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -245,14 +281,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -270,6 +309,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
     } catch (error) {
       notify({
@@ -280,14 +320,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -305,6 +348,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
     } catch (error) {
       notify({
@@ -315,14 +359,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -340,6 +387,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
     } catch (error) {
       notify({
@@ -350,14 +398,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -375,6 +426,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
     } catch (error) {
       notify({
@@ -385,14 +437,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -410,6 +465,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
     } catch (error) {
       notify({
@@ -420,14 +476,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -445,6 +504,10 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          governance_administration: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -455,14 +518,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -480,6 +546,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
     } catch (error) {
       notify({
@@ -490,14 +557,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -515,6 +585,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
     } catch (error) {
       notify({
@@ -525,14 +596,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -550,6 +624,10 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({
+          ...prev,
+          sustainability_outcomes: true,
+        }));
       }
     } catch (error) {
       notify({
@@ -560,14 +638,17 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -585,6 +666,7 @@ const QAFRARU = () => {
             horizontal: "right",
           },
         });
+        setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
         router.push(routes?.ISAR_RAR_UNIVERSITY_STUDENT_DETAILS);
       }
     } catch (error) {
@@ -596,10 +678,12 @@ const QAFRARU = () => {
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -1301,6 +1385,30 @@ const QAFRARU = () => {
       submitSustainabilityOutcomesForm10(form10Payload);
     } else if (RARUniversityCurrentStep == 10) {
       // Uniqueness & Impact Form
+
+      // Get all keys from the status object except the last one ('uniqueness')
+      const keysToCheck = Object.keys(checkQAFStatus).slice(0, -1);
+
+      // Check if all previous forms have been successfully submitted
+      const allPreviousFormsSubmitted = keysToCheck.every(
+        (key) => checkQAFStatus[key] === true
+      );
+
+      if (!allPreviousFormsSubmitted) {
+        // If not all forms are submitted, show a notification and stop.
+        notify({
+          message:
+            "Please complete and save all previous sections before submitting the form.",
+          variant: "warning",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
+        setSubmitting(false); // Stop the form's submitting state
+        return; // Exit the function
+      }
+
       const isInstitutional =
         stepValues?.form11AttributeType === "institutional";
       const prefix = isInstitutional ? "form11IU" : "form11S";
@@ -1343,6 +1451,7 @@ const QAFRARU = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
         {t("Attributes of Quality (AoQ)")}
       </Typography>
@@ -1478,7 +1587,12 @@ const QAFRARU = () => {
                             <Suspense
                               fallback={<Typography>Loading form…</Typography>}
                             >
-                              <FormComponent setCountValue={item?.setCount} />
+                              <FormComponent
+                                setCountValue={item?.setCount}
+                                onFormLoadComplete={() =>
+                                  handleFormLoadComplete(item.statusKey)
+                                }
+                              />
                             </Suspense>
                             <Box
                               mt={2}
