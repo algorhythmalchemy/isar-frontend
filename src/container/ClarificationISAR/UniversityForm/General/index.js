@@ -27,7 +27,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -60,27 +59,6 @@ const ResearchInnovationOutcomesForm = lazy(() =>
 const SustainabilityOutcomesForm = lazy(() =>
   import("./SustainabilityOutcomesForm")
 );
-// Section D Form
-const UniquenessImpactForm = lazy(() => import("./UniquenessImpactForm"));
-
-const questionShape = Yup.object().shape({
-  clarification: Yup.object().shape({
-    heiResponse: Yup.string().when(
-      "review2.reviewer2Decision",
-      (depValue, schema) => {
-        if (depValue === false) {
-          return schema
-            .required(
-              "Clarification is required when reviewer2Decision is false"
-            )
-            .min(5, "Minimum 5 characters")
-            .max(500, "Maximum 500 characters");
-        }
-        return schema.nullable();
-      }
-    ),
-  }),
-});
 
 export default function UniversityForm({
   disabled,
@@ -300,6 +278,7 @@ export default function UniversityForm({
       });
     }
   }, [FieldId]);
+
   const submitCurriculumForm0 = async (payload) => {
     try {
       const res = await submitExtendedProfile(
@@ -333,7 +312,6 @@ export default function UniversityForm({
       );
       if (res) {
         setCurriculumFormCount(8);
-        // dispatch(setStep(null))
       }
     } catch (error) {
       notify({
@@ -344,10 +322,11 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -360,7 +339,6 @@ export default function UniversityForm({
       );
       if (res) {
         setFacultyFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -371,10 +349,11 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -387,7 +366,6 @@ export default function UniversityForm({
       );
       if (res) {
         setInfrastructureFormCount(6);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -398,14 +376,15 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
-  const submitFinancialResourcesManagementForm4 = async (payload) => {
+  const submitFinancialResourcesForm4 = async (payload) => {
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -414,7 +393,6 @@ export default function UniversityForm({
       );
       if (res) {
         setFinancialFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -425,13 +403,15 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
-  const submitSubmitLearningTeachingForm5 = async (payload) => {
+
+  const submitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -440,7 +420,6 @@ export default function UniversityForm({
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -451,14 +430,15 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
-  const submitExtendedCurricularEngagementsForm6 = async (payload) => {
+  const submitExtendedCurricularForm6 = async (payload) => {
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -466,8 +446,7 @@ export default function UniversityForm({
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(7);
-        // dispatch(setStep(null));
+        setExtendedFormCount(6);
       }
     } catch (error) {
       notify({
@@ -478,14 +457,15 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
-  const submitGovernanceAdministrationForm7 = async (payload) => {
+  const submitGovernanceAndAdministrationForm7 = async (payload) => {
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -493,8 +473,7 @@ export default function UniversityForm({
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(7);
-        // dispatch(setStep(null));
+        setGovernanceFormCount(10);
       }
     } catch (error) {
       notify({
@@ -505,10 +484,11 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -520,8 +500,7 @@ export default function UniversityForm({
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(10);
-        // dispatch(setStep(null));
+        setStudentOutcomesFormCount(3);
       }
     } catch (error) {
       notify({
@@ -532,10 +511,11 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -548,7 +528,6 @@ export default function UniversityForm({
       );
       if (res) {
         setResearchInnovationFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -559,10 +538,11 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -574,8 +554,7 @@ export default function UniversityForm({
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(7);
-        // dispatch(setStep(null));
+        setSustainabilityFormCount(4);
       }
     } catch (error) {
       notify({
@@ -586,39 +565,11 @@ export default function UniversityForm({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
-    }
-  };
-
-  const submitUniquenessImpactForm11 = async (payload) => {
-    try {
-      const res = await submitUniquenessImpact(
-        payload,
-        InstId,
-        API_VARIANT_TYPE?.UNIVERSITY
-      );
-      if (res) {
-        setUniquenessFormCount(4);
-        // dispatch(setStep(null));
-
-        router.push(routes?.ISAR_UNIVERSITY_STUDENT_DETAILS);
-      }
-    } catch (error) {
-      notify({
-        message: `${
-          error?.response?.data?.message ||
-          error?.message ||
-          "An unexpected server error occurred."
-        }`,
-        variant: "error",
-        anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
-        },
-      });
+    } finally {
     }
   };
 
@@ -719,7 +670,6 @@ export default function UniversityForm({
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
-
       submitCurriculumForm1(form1PayLoad);
     } else if (currentStep == 2) {
       // Faculty Resources Form
@@ -922,7 +872,7 @@ export default function UniversityForm({
           ),
         },
       };
-      submitFinancialResourcesManagementForm4(form4PayLoad);
+      submitFinancialResourcesForm4(form4PayLoad);
     } else if (currentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
@@ -938,12 +888,12 @@ export default function UniversityForm({
         },
         learningManagementSystem: {
           id: "5.2",
-          effectiveUses: [
-            {
-              optionId: "string",
-              details: "string",
-            },
-          ],
+          // effectiveUses: [
+          //   {
+          //     optionId: "string",
+          //     details: "string",
+          //   },
+          // ],
           supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
@@ -996,12 +946,9 @@ export default function UniversityForm({
           examToResultDays: stepValues?.form5ExamToResultDays[0],
           resultToDegreeDays: stepValues?.form5ResultToDegreeDays[0],
           supportingDocuments: stepValues?.form5Learning7Doc,
-          averageTeachingDays: 0,
-          examToResultAvg: 0,
-          resultToDegreeAvg: 0,
         },
       };
-      submitSubmitLearningTeachingForm5(form5PayLoad);
+      submitLearningTeachingForm5(form5PayLoad);
     } else if (currentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
@@ -1076,7 +1023,7 @@ export default function UniversityForm({
           },
         },
       };
-      submitExtendedCurricularEngagementsForm6(form6PayLoad);
+      submitExtendedCurricularForm6(form6PayLoad);
     } else if (currentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
@@ -1153,14 +1100,6 @@ export default function UniversityForm({
             (item) => item?.documents
           ),
         },
-        collaborations: {
-          id: "7.9",
-          collaborationItems: stepValues?.form7Field11,
-        },
-        facultyRetention: {
-          id: "7.10",
-          retentionPercentage: stepValues?.form7Field12,
-        },
         egovernance: {
           id: "7.8",
           selectedEgovIds: stepValues?.form7Field10.map(
@@ -1171,8 +1110,16 @@ export default function UniversityForm({
             (item) => item?.documents
           ),
         },
+        collaborations: {
+          id: "7.9",
+          collaborationItems: stepValues?.form7Field11,
+        },
+        facultyRetention: {
+          id: "7.10",
+          retentionPercentage: stepValues?.form7Field12,
+        },
       };
-      submitGovernanceAdministrationForm7(form7Payload);
+      submitGovernanceAndAdministrationForm7(form7Payload);
     } else if (currentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
@@ -1198,10 +1145,10 @@ export default function UniversityForm({
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (currentStep == 9) {
@@ -1283,7 +1230,7 @@ export default function UniversityForm({
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
@@ -1302,44 +1249,6 @@ export default function UniversityForm({
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (currentStep == 11) {
-      // Uniqueness & Impact Form
-      const isInstitutional =
-        stepValues?.form11AttributeType === "institutional";
-      const prefix = isInstitutional ? "form11IU" : "form11S";
-      const form11Payload = {
-        id: "11.1",
-        reportAttributeType: stepValues?.form11AttributeType || "",
-        entryA: {
-          attributeType: stepValues?.form11AttributeType || "",
-          title: stepValues?.[`${prefix}PartA1`] || "",
-          briefNote: stepValues?.[`${prefix}PartA2`] || "",
-          contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
-          conceptualization: stepValues?.[`${prefix}PartA4`] || "",
-          implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
-          implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
-        },
-        entryB: {
-          stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
-          areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
-          stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
-          resources: stepValues?.[`${prefix}PartB4`] || "",
-          communication: stepValues?.[`${prefix}PartB5`] || "",
-          collaboration: stepValues?.[`${prefix}PartB6`] || "",
-          challenges: stepValues?.[`${prefix}PartB7`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
-        },
-        entryC: {
-          successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
-          plan: stepValues?.[`${prefix}PartC2`] || "",
-          impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
-          commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
-          details: stepValues?.[`${prefix}PartC5`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
-        },
-      };
-      submitUniquenessImpactForm11(form11Payload);
     }
     setSubmitting(false);
   };
@@ -1469,31 +1378,6 @@ export default function UniversityForm({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
