@@ -27,7 +27,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -59,25 +58,6 @@ const ResearchAndInnovationHSU = lazy(() =>
 const SustainabilityOutcomesHSU = lazy(() =>
   import("./SustainabilityOutcomesHSU")
 );
-
-const questionShape = Yup.object().shape({
-  clarification: Yup.object().shape({
-    heiResponse: Yup.string().when(
-      "review2.reviewer2Decision",
-      (depValue, schema) => {
-        if (depValue === false) {
-          return schema
-            .required(
-              "Clarification is required when reviewer2Decision is false"
-            )
-            .min(5, "Minimum 5 characters")
-            .max(500, "Maximum 500 characters");
-        }
-        return schema.nullable();
-      }
-    ),
-  }),
-});
 
 export default function HealthScienceU({
   disabled,
@@ -165,7 +145,7 @@ export default function HealthScienceU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileHSU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -235,7 +215,7 @@ export default function HealthScienceU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularHSU,
           setCount: setExtendedFormCount,
@@ -245,7 +225,7 @@ export default function HealthScienceU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 11,
           total: governanceFormCount,
           form: GovernanceAndAdministrationHSU,
           setCount: setGovernanceFormCount,
@@ -260,7 +240,7 @@ export default function HealthScienceU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 3,
           total: studentOutcomesFormCount,
           form: StudentOutcomesHSU,
           setCount: setStudentOutcomesFormCount,
@@ -270,7 +250,7 @@ export default function HealthScienceU({
           id: 9,
           key: "researchInnovation",
           title: "9. Research & Innovation Outcomes",
-          questions: 7,
+          questions: 6,
           total: researchInnovationFormCount,
           form: ResearchAndInnovationHSU,
           setCount: setResearchInnovationFormCount,
@@ -280,7 +260,7 @@ export default function HealthScienceU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesHSU,
           setCount: setSustainabilityFormCount,
@@ -298,6 +278,7 @@ export default function HealthScienceU({
       });
     }
   }, [FieldId]);
+
   const submitCurriculumForm0 = async (payload) => {
     try {
       const res = await submitExtendedProfile(
@@ -331,7 +312,6 @@ export default function HealthScienceU({
       );
       if (res) {
         setCurriculumFormCount(8);
-        // dispatch(setStep(null))
       }
     } catch (error) {
       notify({
@@ -342,10 +322,11 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -358,7 +339,6 @@ export default function HealthScienceU({
       );
       if (res) {
         setFacultyFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -369,10 +349,11 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -385,7 +366,6 @@ export default function HealthScienceU({
       );
       if (res) {
         setInfrastructureFormCount(6);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -396,14 +376,15 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
-  const submitFinancialResourcesManagementForm4 = async (payload) => {
+  const submitFinancialResourcesForm4 = async (payload) => {
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -412,7 +393,6 @@ export default function HealthScienceU({
       );
       if (res) {
         setFinancialFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -423,13 +403,15 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
-  const submitSubmitLearningTeachingForm5 = async (payload) => {
+
+  const submitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -438,7 +420,6 @@ export default function HealthScienceU({
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -449,14 +430,15 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
-  const submitExtendedCurricularEngagementsForm6 = async (payload) => {
+  const submitExtendedCurricularForm6 = async (payload) => {
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -464,8 +446,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(7);
-        // dispatch(setStep(null));
+        setExtendedFormCount(6);
       }
     } catch (error) {
       notify({
@@ -476,14 +457,15 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
-  const submitGovernanceAdministrationForm7 = async (payload) => {
+  const submitGovernanceAndAdministrationForm7 = async (payload) => {
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -491,8 +473,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(7);
-        // dispatch(setStep(null));
+        setGovernanceFormCount(11);
       }
     } catch (error) {
       notify({
@@ -503,10 +484,11 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -518,8 +500,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(10);
-        // dispatch(setStep(null));
+        setStudentOutcomesFormCount(3);
       }
     } catch (error) {
       notify({
@@ -530,10 +511,11 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -545,8 +527,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setResearchInnovationFormCount(7);
-        // dispatch(setStep(null));
+        setResearchInnovationFormCount(6);
       }
     } catch (error) {
       notify({
@@ -557,10 +538,11 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -572,8 +554,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(7);
-        // dispatch(setStep(null));
+        setSustainabilityFormCount(4);
       }
     } catch (error) {
       notify({
@@ -584,10 +565,11 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -1388,6 +1370,7 @@ export default function HealthScienceU({
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
+
     setSubmitting(false);
   };
 
@@ -1515,31 +1498,6 @@ export default function HealthScienceU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

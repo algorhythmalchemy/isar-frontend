@@ -26,7 +26,12 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import { section1, section2, section3, section4 } from "./dataHSU";
+import {
+  section1,
+  section2,
+  section3,
+  section4,
+} from "../ExtendedProfile/dataCEU";
 import {
   getExtendedProfile,
   submitExtendedProfile,
