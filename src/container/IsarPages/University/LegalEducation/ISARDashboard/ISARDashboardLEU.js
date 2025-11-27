@@ -26,9 +26,9 @@ const isarSections = [
   "Executive Summary",
   "Extended Profile",
   "Quality Attribute Framework (QAF)",
-  "Payment",
+  // "Payment",
   "Student Details for Survey",
-  "Submit ISAR",
+  // "Submit ISAR",
 ];
 
 const ISARDashboardLEU = () => {
@@ -64,17 +64,17 @@ const ISARDashboardLEU = () => {
     return <PreviewQAFLEU />;
   };
 
-  const renderPaymentLEU = () => {
-    return <p>Payment</p>;
-  };
+  // const renderPaymentLEU = () => {
+  //   return <p>Payment</p>;
+  // };
 
   const renderStudentDetailsLEU = () => {
     return <PreviewStudentDetailsLEU />;
   };
 
-  const renderSubmitISARLEU = () => {
-    return <p>Successfully Submitted</p>;
-  };
+  // const renderSubmitISARLEU = () => {
+  //   return <p>Successfully Submitted</p>;
+  // };
 
   // Function to dynamically render the correct section content
   const renderSectionContent = () => {
@@ -87,12 +87,12 @@ const ISARDashboardLEU = () => {
         return renderExtendedProfileLEU();
       case "Quality Attribute Framework (QAF)":
         return renderQAFLEU();
-      case "Payment":
-        return renderPaymentLEU();
+      // case "Payment":
+      //   return renderPaymentLEU();
       case "Student Details for Survey":
         return renderStudentDetailsLEU();
-      case "Submit ISAR":
-        return renderSubmitISARLEU();
+      // case "Submit ISAR":
+      //   return renderSubmitISARLEU();
       default:
         return <p>Section content not found.</p>;
     }

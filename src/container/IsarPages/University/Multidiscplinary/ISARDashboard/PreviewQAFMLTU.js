@@ -119,7 +119,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -147,7 +147,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -175,7 +175,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -203,7 +203,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -231,7 +231,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -259,7 +259,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -290,7 +290,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -321,7 +321,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -352,7 +352,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -383,7 +383,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -414,7 +414,7 @@ const PreviewQAFMLTU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -614,7 +614,9 @@ const PreviewQAFMLTU = () => {
             <Typography>{t("8. Student Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewStudentOutcomesMLTU formData={previewData?.studentOutcome} />
+            <PreviewStudentOutcomesMLTU
+              formData={previewData?.studentOutcome}
+            />
           </AccordionDetails>
         </Accordion>
 
