@@ -277,7 +277,7 @@ const AutonomousGeneralClarification = ({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.AUTONOMOUS
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -582,6 +582,7 @@ const AutonomousGeneralClarification = ({
           stepValues?.form0Field1[0]?.year3
         ),
         sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
+
         lastThreeYearTeachersCountYear1: Number(
           stepValues?.form0Field2[0]?.year1
         ),
@@ -592,8 +593,12 @@ const AutonomousGeneralClarification = ({
           stepValues?.form0Field2[0]?.year3
         ),
         sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
+
         lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
         sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
+
+        numberOfCoursesWithoutRepeatCount: Number(stepValues?.form0Field4),
+        sd_numberOfCoursesWithoutRepeatCount: stepValues?.form0Field4Doc,
       };
       submitCurriculumForm0(payload);
     } else if (collegATCCurrentStep == 1) {
