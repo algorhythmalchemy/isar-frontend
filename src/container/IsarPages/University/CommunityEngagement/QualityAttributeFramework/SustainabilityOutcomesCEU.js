@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -22,6 +22,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -31,11 +32,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const SustainabilityOutcomesCEU = ({ setCountValue }) => {
+const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -96,6 +99,7 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = async () => {
+    setLoading(true);
     try {
       const res = await getSustainabilityOutcomes(
         InstId,
@@ -103,6 +107,8 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(4);
+
+        onFormLoadComplete();
 
         // setFieldValue("form10Field1",res?.)
 
@@ -220,11 +226,14 @@ const SustainabilityOutcomesCEU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
