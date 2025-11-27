@@ -916,7 +916,6 @@ const GovernanceAndAdministrationTEIU = ({
                     QuestionData?.["7.9"]?.review2?.reviewer2Decision !=
                       "rejected"
                   }
-                  options={collaborationOptions}
                 />
               </Grid>
             </Grid>
