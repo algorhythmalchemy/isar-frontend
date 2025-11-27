@@ -128,7 +128,7 @@ export default function CommunityEngagement({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileCEU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -198,7 +198,7 @@ export default function CommunityEngagement({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularCEU,
           setCount: setExtendedFormCount,
@@ -208,7 +208,7 @@ export default function CommunityEngagement({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
           form: GovernanceAndAdministrationCEU,
           setCount: setGovernanceFormCount,
@@ -223,7 +223,7 @@ export default function CommunityEngagement({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 4,
           total: studentOutcomesFormCount,
           form: StudentOutcomesCEU,
           setCount: setStudentOutcomesFormCount,
@@ -243,7 +243,7 @@ export default function CommunityEngagement({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesCEU,
           setCount: setSustainabilityFormCount,
@@ -1450,31 +1450,6 @@ export default function CommunityEngagement({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
