@@ -59,25 +59,6 @@ const SustainabilityOutcomesRSU = lazy(() =>
   import("./SustainabilityOutcomesRSU")
 );
 
-const questionShape = Yup.object().shape({
-  clarification: Yup.object().shape({
-    heiResponse: Yup.string().when(
-      "review2.reviewer2Decision",
-      (depValue, schema) => {
-        if (depValue === false) {
-          return schema
-            .required(
-              "Clarification is required when reviewer2Decision is false"
-            )
-            .min(5, "Minimum 5 characters")
-            .max(500, "Maximum 500 characters");
-        }
-        return schema.nullable();
-      }
-    ),
-  }),
-});
-
 export default function HealthScienceU({
   disabled,
   status,
@@ -163,7 +144,7 @@ export default function HealthScienceU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileRSU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -233,7 +214,7 @@ export default function HealthScienceU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularRSU,
           setCount: setExtendedFormCount,
@@ -243,7 +224,7 @@ export default function HealthScienceU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
           form: GovernanceAndAdministrationRSU,
           setCount: setGovernanceFormCount,
@@ -258,7 +239,7 @@ export default function HealthScienceU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 4,
           total: studentOutcomesFormCount,
           form: StudentOutcomesRSU,
           setCount: setStudentOutcomesFormCount,
@@ -278,7 +259,7 @@ export default function HealthScienceU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesRSU,
           setCount: setSustainabilityFormCount,
@@ -1451,31 +1432,6 @@ export default function HealthScienceU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

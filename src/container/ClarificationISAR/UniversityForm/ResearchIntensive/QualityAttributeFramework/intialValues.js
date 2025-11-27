@@ -36,7 +36,7 @@ const intialValues = {
       purpose: "",
       fileId: "",
       optionId: "",
-      questionId: "0.3",
+      questionId: "0.4",
       previewUrl: "",
     },
   ],
