@@ -105,6 +105,28 @@ export const sidebarItems = [
       // },
     ],
   },
+  {
+    text: "Manage Committee",
+    type: "accordion",
+    roles: [ROLES?.ADMIN],
+    children: [
+      {
+        text: "Registerd Committee",
+        path: routes?.COMMITTEE,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Add-IN Bulk Committee",
+        path: routes?.ADDCOMMITTEE,
+        roles: [ROLES?.ADMIN],
+      },
+      {
+        text: "Committee List",
+        path: routes?.COMMITTEELIST,
+        roles: [ROLES?.ADMIN],
+      },
+    ],
+  },
 
   // {
   //   text: "Manage Assessor",
