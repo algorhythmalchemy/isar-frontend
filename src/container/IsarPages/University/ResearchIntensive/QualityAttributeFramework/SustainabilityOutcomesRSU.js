@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -20,6 +20,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import RadioSelectWithDocument from "@/components/InputFields/RadioSelectWithDocument";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
@@ -29,11 +30,13 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const SustainabilityOutcomesRSU = ({ setCountValue }) => {
+const SustainabilityOutcomesRSU = ({ setCountValue, onFormLoadComplete }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -80,6 +83,7 @@ const SustainabilityOutcomesRSU = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = async () => {
+    setLoading(true);
     try {
       const res = await getSustainabilityOutcomes(
         InstId,
@@ -87,6 +91,8 @@ const SustainabilityOutcomesRSU = ({ setCountValue }) => {
       );
       if (res) {
         setCountValue(4);
+
+        onFormLoadComplete();
 
         // setFieldValue("form10Field1",res?.)
 
@@ -212,11 +218,14 @@ const SustainabilityOutcomesRSU = ({ setCountValue }) => {
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
