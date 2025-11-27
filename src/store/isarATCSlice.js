@@ -34,6 +34,16 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form0Field4: "",
+    form0Field4Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "0.3",
+        previewUrl: "",
+      },
+    ],
     // Form 1 - Curriculum
     form1Curriculum1: "",
     form1Curriculum1Doc: {

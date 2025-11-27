@@ -19,8 +19,16 @@ import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServic
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
+const GovernanceAndAdministrationRARATC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -162,6 +170,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.1"
+          key={"7.1"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -174,10 +185,15 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
@@ -198,6 +214,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.1"
+                />
+              )}
+
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -207,6 +244,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.2"
+          key={"7.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -219,10 +259,15 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "7.2 Effective leadership is reflected in various Institutional practices through:"
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
@@ -240,6 +285,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.2"
+                />
+              )}
+
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -248,6 +314,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.3"
+          key={"7.3"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -264,10 +333,15 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
@@ -287,6 +361,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.3"
+                />
+              )}
+
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -296,6 +391,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.4"
+          key={"7.4"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -308,10 +406,15 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
@@ -342,6 +445,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.4"
+                />
+              )}
+
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -351,6 +475,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.5"
+          key={"7.5"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -359,6 +486,7 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                   <Typography variant="h6">
                     {t("7.5 Efforts for Employability")}
                   </Typography>
+
                   <HelpTooltip
                     title={
                       <ul>
@@ -372,11 +500,21 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                     }
                   />
                 </Box>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "7.5.1 The Institution has taken the following efforts for the Employability"
+                  )}
+                </Typography>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
                   and non-teaching staff which include the following:
                 </Typography> */}
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field8"
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
@@ -399,6 +537,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.5"
+                />
+              )}
+
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -408,6 +567,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.6"
+          key={"7.6"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -431,10 +593,15 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.6.1 The Institution has the following redressal cells to resolve grievances"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field9"
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
@@ -450,6 +617,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.6"
+                />
+              )}
+
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -459,6 +647,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.7"
+          key={"7.7"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -473,10 +664,15 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
+                    "7.7.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field10"
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
@@ -501,6 +697,27 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.7"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.7]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.7"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.7"
+                />
+              )}
+
+            {QuestionData?.["7.7"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.7"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -510,6 +727,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.8"
+          key={"7.8"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -522,14 +742,43 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "The University promotes national and/or international Collaborations through"
+                    "7.8.1 The University promotes national and/or international Collaborations through"
                   )}
                 </Typography>
               </Grid>
               <Grid>
-                <CollaborationTable name="form7Field11" ITEMS={ITEMS} />
+                <CollaborationTable
+                  name="form7Field11"
+                  ITEMS={ITEMS}
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.8"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
+                />
               </Grid>
             </Grid>
+            {QuestionData?.["7.8"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.8]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.8"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.8"
+                />
+              )}
+
+            {QuestionData?.["7.8"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.8"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.8"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
