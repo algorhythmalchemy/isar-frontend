@@ -27,7 +27,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -285,7 +284,7 @@ export default function MultiDiscplinaryU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -1468,31 +1467,6 @@ export default function MultiDiscplinaryU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
