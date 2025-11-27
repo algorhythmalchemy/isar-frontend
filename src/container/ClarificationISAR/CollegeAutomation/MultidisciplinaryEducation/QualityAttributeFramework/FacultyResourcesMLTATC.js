@@ -26,8 +26,16 @@ import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FacultyResourcesMLTATC = ({ setCountValue }) => {
+const FacultyResourcesMLTATC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -280,6 +288,9 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.1"
+          key={"2.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -307,6 +318,9 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.2"
+          key={"2.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -380,6 +394,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
                     label={t("Please Enter Number")}
@@ -413,6 +432,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2Faculty4Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty4Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty4Doc[${idx}].purpose`}
@@ -421,22 +445,15 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveMLTATCStep({ form2Faculty4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveMLTATCStep({ form2Faculty4Doc: updated }));
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty4Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -449,6 +466,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     {idx === form2Faculty4Doc.value.length - 1 &&
                       form2Faculty4Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty4Doc", "2.2.1.2")
@@ -486,6 +508,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
                     label={t("Please Enter Number")}
@@ -519,6 +546,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2Faculty7Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty7Doc[${idx}].purpose`}
@@ -527,22 +559,15 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveMLTATCStep({ form2Faculty7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveMLTATCStep({ form2Faculty7Doc: updated }));
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -555,6 +580,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     {idx === form2Faculty7Doc.value.length - 1 &&
                       form2Faculty7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty7Doc", "2.2.2.2")
@@ -591,6 +621,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty62.name}
                     value={form2Faculty62.value}
                     label={t("Please Enter Number")}
@@ -625,6 +660,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2Faculty71Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty71Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty71Doc[${idx}].purpose`}
@@ -633,26 +673,15 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty71Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty71Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty71Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty71Doc: updated })
-                        );
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty71Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty71Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -665,6 +694,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     {idx === form2Faculty71Doc.value.length - 1 &&
                       form2Faculty71Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty71Doc", "2.2.3.1")
@@ -679,6 +713,27 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.2"
+                />
+              )}
+
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -688,6 +743,9 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.3"
+          key={"2.3"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -755,6 +813,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
                     label={t("Please Enter Number")}
@@ -788,6 +851,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2Faculty10Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty10Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty10Doc[${idx}].purpose`}
@@ -796,26 +864,15 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -828,6 +885,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     {idx === form2Faculty10Doc.value.length - 1 &&
                       form2Faculty10Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty10Doc", "2.3.1.1")
@@ -859,11 +921,16 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {t(
-                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                    "2.3.1.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                   )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
                     label={t("Please Enter Number")}
@@ -898,6 +965,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2Faculty13Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty13Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty13Doc[${idx}].purpose`}
@@ -906,25 +978,14 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
                     />
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty13Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -936,6 +997,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     {idx === form2Faculty13Doc.value.length - 1 &&
                       form2Faculty13Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty13Doc", "2.3.2.1")
@@ -970,6 +1036,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2Faculty91.name}
                     value={form2Faculty91.value}
                     label={t("Please Enter Number")}
@@ -1003,6 +1074,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2Faculty11Doc[${idx}].fileId`}
                       namepreviewUrl={`form2Faculty11Doc[${idx}].previewUrl`}
                       namePurpose={`form2Faculty11Doc[${idx}].purpose`}
@@ -1011,26 +1087,15 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty11Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty11Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty11Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form2Faculty11Doc: updated })
-                        );
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty11Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form2Faculty11Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -1043,6 +1108,11 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                     {idx === form2Faculty11Doc.value.length - 1 &&
                       form2Faculty11Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2Faculty11Doc", "2.3.3")
@@ -1057,6 +1127,27 @@ const FacultyResourcesMLTATC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.3"
+                />
+              )}
+
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

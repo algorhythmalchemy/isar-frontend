@@ -21,8 +21,16 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const LearningAndTeachingMLTATC = ({ setCountValue }) => {
+const LearningAndTeachingMLTATC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -191,6 +199,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.1"
+          key={"5.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -205,6 +216,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
@@ -221,6 +237,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.1"
+                />
+              )}
+
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -230,6 +267,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.2"
+          key={"5.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -257,6 +297,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
@@ -270,6 +315,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.2"
+                />
+              )}
+
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -279,6 +345,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.3"
+          key={"5.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -299,6 +368,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
@@ -316,6 +390,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.3"
+                />
+              )}
+
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -325,6 +420,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.4"
+          key={"5.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -341,6 +439,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
@@ -356,6 +459,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.4"
+                />
+              )}
+
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -365,6 +489,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.5"
+          key={"5.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -379,6 +506,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   {t("5.5.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
@@ -393,6 +525,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.5"
+                />
+              )}
+
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -402,6 +555,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.6"
+          key={"5.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -420,6 +576,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   {t("5.6.1 Academic-related grievance redressal includes")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
@@ -432,6 +593,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.6"
+                />
+              )}
+
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -441,6 +623,9 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.7"
+          key={"5.7"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -495,6 +680,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form5TeachingDays.name}
                   value={form5TeachingDays.value}
                   option={["Number of teaching days in a academic year"]}
@@ -525,6 +715,11 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form5ExamToResultDays.name}
                   value={form5ExamToResultDays.value}
                   option={["Number of days"]}
@@ -532,6 +727,27 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.7"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.7]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.7"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.7"
+                />
+              )}
+
+            {QuestionData?.["5.7"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.7"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
