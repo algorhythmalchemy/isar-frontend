@@ -26,18 +26,10 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import {
-  section1,
-  section2,
-  section3,
-  section4,
-} from "../ExtendedProfile/dataTEIU";
-import {
-  getExtendedProfile,
-  submitExtendedProfile,
-} from "@/container/IsarPages/ISARAPIServices";
+import { section1, section2, section3, section4 } from "./dataSKU";
+import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileTEIU({
+function ExtendedProfileSKU({
   SubmitForm,
   setCountValue,
   disabled,
@@ -68,7 +60,7 @@ function ExtendedProfileTEIU({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.TEI_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.SK_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
@@ -141,7 +133,7 @@ function ExtendedProfileTEIU({
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t(
-                  "1. Number of students on roll year-wise during the last three years"
+                  "1. Number of students enrolled year-wise during the last three years"
                 )}
               </Typography>
               <HelpTooltip
@@ -260,7 +252,7 @@ function ExtendedProfileTEIU({
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t(
-                  "2. Number of full-time teachers on rolls year-wise during the last three years"
+                  "2. Number of full-time teachers on rolls including Trainers/Instructors year-wise during the last three years"
                 )}
               </Typography>
               <HelpTooltip
@@ -377,7 +369,7 @@ function ExtendedProfileTEIU({
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t(
-                  "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
+                  "3. Number of full-time teachers on rolls including Trainers/Instructors (without repeat count) during the last three years"
                 )}
               </Typography>
               <HelpTooltip
@@ -608,4 +600,4 @@ function ExtendedProfileTEIU({
   );
 }
 
-export default ExtendedProfileTEIU;
+export default ExtendedProfileSKU;

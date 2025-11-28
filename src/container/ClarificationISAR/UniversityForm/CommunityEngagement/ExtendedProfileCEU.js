@@ -26,18 +26,13 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import {
-  section1,
-  section2,
-  section3,
-  section4,
-} from "../ExtendedProfile/dataMLTU";
+import { section1, section2, section3, section4 } from "./dataCEU";
 import {
   getExtendedProfile,
   submitExtendedProfile,
 } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileMLTU({
+function ExtendedProfileCEU({
   SubmitForm,
   setCountValue,
   disabled,
@@ -608,4 +603,4 @@ function ExtendedProfileMLTU({
   );
 }
 
-export default ExtendedProfileMLTU;
+export default ExtendedProfileCEU;

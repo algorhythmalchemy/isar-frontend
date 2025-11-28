@@ -34,32 +34,32 @@ import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { stepSchemas } from "./Validation";
-import intialValues from "./intialValue";
+import intialvalues from "./intialvalues";
+import { stepSchemas } from "./ValidationMLTU";
 
-const ExtendedProfileHSU = lazy(() => import("./ExtendedProfileHSU"));
+const ExtendedProfileMLTU = lazy(() => import("./ExtendedProfileMLTU"));
 
 // Section A Forms
-const CurriculumHSU = lazy(() => import("./CurriculumHSU"));
-const FacultyResourcesHSU = lazy(() => import("./FacultyResourcesHSU"));
-const InfrastructureHSU = lazy(() => import("./InfrastructureHSU"));
-const FinancialResourcesHSU = lazy(() => import("./FinancialResourcesHSU"));
+const CurriculumMLTU = lazy(() => import("./CurriculumMLTU"));
+const FacultyResourcesMLTU = lazy(() => import("./FacultyResourcesMLTU"));
+const InfrastructureMLTU = lazy(() => import("./InfrastructureMLTU"));
+const FinancialResourcesMLTU = lazy(() => import("./FinancialResourcesMLTU"));
 // Section B Forms
-const LearningAndTeachingHSU = lazy(() => import("./LearningAndTeachingHSU"));
-const ExtendedCurricularHSU = lazy(() => import("./ExtendedCurricularHSU"));
-const GovernanceAndAdministrationHSU = lazy(() =>
-  import("./GovernanceAndAdministrationHSU")
+const LearningAndTeachingMLTU = lazy(() => import("./LearningAndTeachingMLTU"));
+const ExtendedCurricularMLTU = lazy(() => import("./ExtendedCurricularMLTU"));
+const GovernanceAndAdministrationMLTU = lazy(() =>
+  import("./GovernanceAndAdministrationMLTU")
 );
 // Section C Forms
-const StudentOutcomesHSU = lazy(() => import("./StudentOutcomesHSU"));
-const ResearchAndInnovationHSU = lazy(() =>
-  import("./ResearchAndInnovationHSU")
+const StudentOutcomesMLTU = lazy(() => import("./StudentOutcomesMLTU"));
+const ResearchAndInnovationMLTU = lazy(() =>
+  import("./ResearchAndInnovationMLTU")
 );
-const SustainabilityOutcomesHSU = lazy(() =>
-  import("./SustainabilityOutcomesHSU")
+const SustainabilityOutcomesMLTU = lazy(() =>
+  import("./SustainabilityOutcomesMLTU")
 );
 
-export default function HealthScienceU({
+export default function MultiDiscplinaryU({
   disabled,
   status,
   data,
@@ -146,7 +146,7 @@ export default function HealthScienceU({
           key: "Extended Profile",
           title: "0. Extended Profile",
           questions: 4,
-          form: ExtendedProfileHSU,
+          form: ExtendedProfileMLTU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
           questionData: data?.["extendedProfile"]?.["0"]?.questions,
@@ -162,7 +162,7 @@ export default function HealthScienceU({
           title: "1. Curriculum",
           questions: 8,
           total: curriculumFormCount,
-          form: CurriculumHSU,
+          form: CurriculumMLTU,
           setCount: setCurriculumFormCount,
           questionData: data?.["a"]?.["1"]?.questions,
         },
@@ -172,7 +172,7 @@ export default function HealthScienceU({
           title: "2. Faculty Resources",
           questions: 3,
           total: facultyFormCount,
-          form: FacultyResourcesHSU,
+          form: FacultyResourcesMLTU,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
         },
@@ -182,7 +182,7 @@ export default function HealthScienceU({
           title: "3. Infrastructure",
           questions: 6,
           total: infrastructureFormCount,
-          form: InfrastructureHSU,
+          form: InfrastructureMLTU,
           setCount: setInfrastructureFormCount,
           questionData: data?.["a"]?.["3"]?.questions,
         },
@@ -192,7 +192,7 @@ export default function HealthScienceU({
           title: "4. Financial Resources & Management",
           questions: 3,
           total: financialFormCount,
-          form: FinancialResourcesHSU,
+          form: FinancialResourcesMLTU,
           setCount: setFinancialFormCount,
           questionData: data?.["a"]?.["4"]?.questions,
         },
@@ -207,7 +207,7 @@ export default function HealthScienceU({
           title: "5. Learning & Teaching",
           questions: 7,
           total: learningTeachingFormCount,
-          form: LearningAndTeachingHSU,
+          form: LearningAndTeachingMLTU,
           setCount: setLearningTeachingFormCount,
           questionData: data?.["b"]?.["5"]?.questions,
         },
@@ -215,9 +215,9 @@ export default function HealthScienceU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 6,
+          questions: 7,
           total: extendedFormCount,
-          form: ExtendedCurricularHSU,
+          form: ExtendedCurricularMLTU,
           setCount: setExtendedFormCount,
           questionData: data?.["b"]?.["6"]?.questions,
         },
@@ -225,9 +225,9 @@ export default function HealthScienceU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 11,
+          questions: 7,
           total: governanceFormCount,
-          form: GovernanceAndAdministrationHSU,
+          form: GovernanceAndAdministrationMLTU,
           setCount: setGovernanceFormCount,
           questionData: data?.["b"]?.["7"]?.questions,
         },
@@ -240,9 +240,9 @@ export default function HealthScienceU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 3,
+          questions: 10,
           total: studentOutcomesFormCount,
-          form: StudentOutcomesHSU,
+          form: StudentOutcomesMLTU,
           setCount: setStudentOutcomesFormCount,
           questionData: data?.["c"]?.["8"]?.questions,
         },
@@ -250,9 +250,9 @@ export default function HealthScienceU({
           id: 9,
           key: "researchInnovation",
           title: "9. Research & Innovation Outcomes",
-          questions: 6,
+          questions: 7,
           total: researchInnovationFormCount,
-          form: ResearchAndInnovationHSU,
+          form: ResearchAndInnovationMLTU,
           setCount: setResearchInnovationFormCount,
           questionData: data?.["c"]?.["9"]?.questions,
         },
@@ -260,9 +260,9 @@ export default function HealthScienceU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 4,
+          questions: 7,
           total: sustainabilityFormCount,
-          form: SustainabilityOutcomesHSU,
+          form: SustainabilityOutcomesMLTU,
           setCount: setSustainabilityFormCount,
           questionData: data?.["c"]?.["10"]?.questions,
         },
@@ -284,7 +284,7 @@ export default function HealthScienceU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -304,14 +304,17 @@ export default function HealthScienceU({
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(8);
+
+        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -322,20 +325,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
@@ -349,20 +354,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setInfrastructureFormCount(6);
@@ -376,20 +383,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
@@ -403,20 +412,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
@@ -430,20 +441,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setExtendedFormCount(6);
@@ -457,23 +470,25 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(11);
+        setGovernanceFormCount(10);
       }
     } catch (error) {
       notify({
@@ -484,20 +499,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setStudentOutcomesFormCount(3);
@@ -511,23 +528,25 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
-        setResearchInnovationFormCount(6);
+        setResearchInnovationFormCount(7);
       }
     } catch (error) {
       notify({
@@ -538,20 +557,22 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
         setSustainabilityFormCount(4);
@@ -565,11 +586,12 @@ export default function HealthScienceU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
+          vertical: "bottom",
+          horizontal: "center",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
@@ -635,34 +657,25 @@ export default function HealthScienceU({
             },
           ],
         },
-        skillOrientedPracticalAndIndustryFocus: {
+        practicalAndIndustryFocus: {
           id: "1.4",
-          // skillBasedCoursesCount: stepValues?.form1Curriculum42,
-          // programsWithProjectsCount: stepValues?.form1Curriculum44,
-          // totalProgramsCount: stepValues?.form1Curriculum45,
-          // supportingDocuments: stepValues?.form1Curriculum4Doc,
+          skillBasedCoursesCount: stepValues?.form1Curriculum42,
+          programsWithProjectsCount: stepValues?.form1Curriculum44,
+          totalProgramsCount: stepValues?.form1Curriculum45,
+          hasCapstoneProjects: stepValues?.form1Curriculum46,
+          supportingDocuments: stepValues?.form1Curriculum4Doc,
+        },
+        skillOrientation: {
+          id: "1.5",
           frameworkDocuments: [
             {
-              optionId: stepValues?.form1Curriculum4?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum4?.map(
-                (item) => item?.documents
-              ),
+              optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+              documents: [stepValues?.form1Curriculum5?.documents],
             },
           ],
         },
-        // skillOrientation: {
-        //   id: "1.5",
-        //   frameworkDocuments: [
-        //     {
-        //       optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
-        //       documents: [stepValues?.form1Curriculum5?.documents],
-        //     },
-        //   ],
-        // },
         indianKnowledgeSystem: {
-          id: "1.5",
+          id: "1.6",
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -675,37 +688,15 @@ export default function HealthScienceU({
           ],
         },
         onlineAndBlendedLearning: {
-          id: "1.6",
+          id: "1.7",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
         },
-        inclusionofCrossCuttingIssues: {
-          id: "1.7",
-          supportingDocuments: [
-            {
-              optionId: stepValues?.form1Curriculum17?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum17?.map(
-                (item) => item?.documents
-              ),
-            },
-          ],
-        },
-        curricularEnrichment: {
+        curriculumRevision: {
           id: "1.8",
-          // revisedCoursesCount: stepValues?.form1Curriculum81,
-          // supportingDocuments: stepValues?.form1Curriculum84,
-          supportingDocuments: [
-            {
-              optionId: stepValues?.form1Curriculum8?.map((item) =>
-                item?.optionId.toString()
-              ),
-              documents: stepValues?.form1Curriculum8?.map(
-                (item) => item?.documents
-              ),
-            },
-          ],
+          revisedCoursesCount: stepValues?.form1Curriculum81,
+          supportingDocuments: stepValues?.form1Curriculum84,
+          isFocusingOnMultiDisciplinaryLearning: stepValues?.form1Curriculum182,
         },
       };
       submitCurriculumForm1(form1PayLoad);
@@ -726,20 +717,48 @@ export default function HealthScienceU({
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
-        facultyQualityIndustryExperienceDto: {
+        facultyQualityMultidisciplinaryDto: {
           id: "2.2.3.1",
-          totalFacultyIndustryExperience: Number(stepValues?.form2Faculty7),
-          supportingDocuments: stepValues?.form2Faculty8Doc,
+          teachersInMoreThanOneDisciplineCount: Number(
+            stepValues?.form2Faculty24
+          ),
+          supportingDocuments: stepValues?.form2Faculty24Doc,
         },
         facultyDevelopmentDto: {
-          id: "2.3.1",
+          id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
           supportingDocuments: stepValues?.form2Faculty10Doc,
         },
         facultyDevelopmentTrainingDto: {
-          id: "2.3.2",
+          id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
+        },
+        // facultyDevelopmentTrainingDto: {
+        //   id: "2.3.3.1",
+        //   facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty26),
+        //   supportingDocuments: stepValues?.form2Faculty26Doc,
+        // },
+        // facultyQualityIndustryExperienceDto: {
+        //   id: "2.2.3",
+        //   totalFacultyTeachingExperienceYears: Number(
+        //     stepValues?.form2Faculty23
+        //   ),
+        //   supportingDocuments: stepValues?.form2Faculty7Doc,
+        // },
+        // facultyDevelopmentResearchFocusDto: {
+        //   id: "2.2.3",
+        //   teachersInResearchDevelopmentProgramsCount: Number(
+        //     stepValues?.form2Faculty25
+        //   ),
+        //   supportingDocuments: stepValues?.form2Faculty7Doc,
+        // },
+        facultyDevelopmentMultidisciplinaryDto: {
+          id: "2.3.3.1",
+          facultyAttendedMultiDisciplineAreaCount: Number(
+            stepValues?.form2Faculty26
+          ),
+          supportingDocuments: stepValues?.form2Faculty26Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -765,7 +784,7 @@ export default function HealthScienceU({
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 10) {
+              } else if (index === 9) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -840,40 +859,8 @@ export default function HealthScienceU({
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
-          clinicalMaterials: {
-            outpatients: stepValues?.form3InfrastructuresCM2,
-            opdAttendance: stepValues?.form3InfrastructuresCM3[0],
-            casualtyAttendance: stepValues?.form3InfrastructuresCM3[1],
-            admissions: stepValues?.form3InfrastructuresCM3[2],
-            discharges: stepValues?.form3InfrastructuresCM3[3],
-            bedOccupancy: stepValues?.form3InfrastructuresCM3[4],
-            medicoLegalCases: stepValues?.form3InfrastructuresCM3[5],
-            births: stepValues?.form3InfrastructuresCM3[6],
-            deaths: stepValues?.form3InfrastructuresCM3[7],
-            majorSurgicalOperations: stepValues?.form3InfrastructuresCM3[8],
-            minorSurgicalOperations: stepValues?.form3InfrastructuresCM3[9],
-            normalDeliveries: stepValues?.form3InfrastructuresCM3[10],
-            caesarianSections: stepValues?.form3InfrastructuresCM3[11],
-            radiologicalInvestigations: {
-              xray: stepValues?.form3InfrastructuresCM4[0],
-              ultrasonography: stepValues?.form3InfrastructuresCM4[1],
-              contrastXrays: stepValues?.form3InfrastructuresCM4[2],
-              ctScans: stepValues?.form3InfrastructuresCM4[3],
-              mri: stepValues?.form3InfrastructuresCM4[4],
-              angiography: stepValues?.form3InfrastructuresCM4[5],
-            },
-            laboratoryInvestigations: {
-              biochemistry: stepValues?.form3InfrastructuresCM5[0],
-              microbiology: stepValues?.form3InfrastructuresCM5[1],
-              serology: stepValues?.form3InfrastructuresCM5[2],
-              virology: stepValues?.form3InfrastructuresCM5[3],
-              hematology: stepValues?.form3InfrastructuresCM5[4],
-              clinicalPathology: stepValues?.form3InfrastructuresCM5[5],
-              histopathology: stepValues?.form3InfrastructuresCM5[6],
-              immunohistoChemistry: stepValues?.form3InfrastructuresCM5[7],
-              cytopathology: stepValues?.form3InfrastructuresCM5[8],
-            },
-          },
+          upgradedLibraryForMultidisciplinaryLearning:
+            stepValues?.form3Infrastructure23,
         },
         researchResources: {
           id: "3.3",
@@ -890,15 +877,6 @@ export default function HealthScienceU({
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
-          hasTelemedicineFacility: stepValues?.form3Infrastructure43,
-          // telemedicineFacility: {
-          //   id: "3.4.3",
-          //   supportingDocuments:
-          //     stepValues?.form3Infrastructure43 === "true"
-          //       ? [stepValues?.form3Infrastructure43Doc]
-          //       : null,
-          //   hasTelemedicineFacility: stepValues?.form3Infrastructure43,
-          // },
         },
         divyangjanFriendlyFacilities: {
           id: "3.5",
@@ -926,26 +904,41 @@ export default function HealthScienceU({
       const form4PayLoad = {
         capitalData: {
           capitalIncome: {
-            id: "4.1.1",
+            id: "4.1.1.1",
             data: stepValues?.form4Financial12[0],
             supportingDocuments: stepValues?.form4Financial12Doc,
           },
           capitalExpenditure: {
-            id: "4.1.2",
+            id: "4.1.1.2",
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
+          },
+          capitalIncomemultiDisciplinary: {
+            id: "4.1.2.1",
+            data: stepValues?.form4Financial23[0],
+            supportingDocuments: stepValues?.form4Financial23Doc,
+          },
+          capitalExpenditureMultiDisciplinary: {
+            id: "4.1.2.2",
+            data: stepValues?.form4Financial25[0],
+            supportingDocuments: stepValues?.form4Financial25Doc,
           },
         },
         revenueData: {
           revenueIncome: {
-            id: "4.2.1",
+            id: "4.2.1.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.2.2",
+            id: "4.2.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
+          },
+          revenueIncomeMultiDisciplinary: {
+            id: "4.2.2.1",
+            data: stepValues?.form4Financial42[0],
+            supportingDocuments: stepValues?.form4Financial42Doc,
           },
         },
         financialSustainabilityControls: {
@@ -1107,14 +1100,6 @@ export default function HealthScienceU({
                 : null,
             isAdopted: stepValues?.form6Field12,
           },
-          legalAidCamps: {
-            legalAidCampsIds: stepValues?.form6Field13?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form6Field13?.map(
-              (item) => item?.documents
-            ),
-          },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -1137,11 +1122,11 @@ export default function HealthScienceU({
               (item) => item?.optionId
             ),
           },
-          // autonomousCollegesData: {
-          //   autonomousCount: stepValues?.form7Field3,
-          //   totalAffiliatedCount: stepValues?.form7Field4,
-          //   autonomousPercentage: 0,
-          // },
+          autonomousCollegesData: {
+            autonomousCount: stepValues?.form7Field3,
+            totalAffiliatedCount: stepValues?.form7Field4,
+            autonomousPercentage: 0,
+          },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -1155,34 +1140,8 @@ export default function HealthScienceU({
             (item) => item?.documents
           ),
         },
-        hospitalQualityAssurance: {
-          id: "7.4",
-          accreditations: {
-            id: "7.4.1",
-            accreditationCount: stepValues?.form7Field41,
-            supportingDocuments: stepValues?.form7Field41Doc,
-          },
-          infectionControlPractices: {
-            id: "7.4.2",
-            selectedPractices: stepValues?.form7Field42?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form7Field42?.map(
-              (item) => item?.documents
-            ),
-          },
-          hqacMonitoringActivities: {
-            id: "7.4.3",
-            selectedActivities: stepValues?.form7Field43?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form7Field43?.map(
-              (item) => item?.documents
-            ),
-          },
-        },
         statutoryCompliance: {
-          id: "7.5",
+          id: "7.4",
           selectedDisclosureIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
@@ -1191,7 +1150,7 @@ export default function HealthScienceU({
           ),
         },
         employeeWelfare: {
-          id: "7.6",
+          id: "7.5",
           selectedWelfareIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
@@ -1201,7 +1160,7 @@ export default function HealthScienceU({
           ),
         },
         effortsForEmployability: {
-          id: "7.7",
+          id: "7.6",
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
@@ -1211,7 +1170,7 @@ export default function HealthScienceU({
           ),
         },
         grievanceHandling: {
-          id: "7.8",
+          id: "7.7",
           selectedRedressalCellIds: stepValues?.form7Field9.map(
             (item) => item?.optionId
           ),
@@ -1221,7 +1180,7 @@ export default function HealthScienceU({
           ),
         },
         egovernance: {
-          id: "7.9",
+          id: "7.8",
           selectedEgovIds: stepValues?.form7Field10.map(
             (item) => item?.optionId
           ),
@@ -1231,12 +1190,13 @@ export default function HealthScienceU({
           ),
         },
         collaborations: {
-          id: "7.10",
+          id: "7.9",
           collaborationItems: stepValues?.form7Field11,
         },
         facultyRetention: {
-          id: "7.11",
+          id: "7.10",
           retentionPercentage: stepValues?.form7Field12,
+          // teachersWorkedInTheInstitution: stepValues?.form7Field13,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
@@ -1247,6 +1207,10 @@ export default function HealthScienceU({
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          studentsAdmittedInMultidisciplinaryPrograms:
+            stepValues?.form8Student8121[0],
+          sanctionedSeatsInMultidisciplinaryPrograms:
+            stepValues?.form8Student8122[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -1278,12 +1242,15 @@ export default function HealthScienceU({
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
+          multiDisciplinaryResearchProjects: stepValues?.form9External15[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
+          publicationsCount: stepValues?.form9External22,
+
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -1291,24 +1258,33 @@ export default function HealthScienceU({
           highIndex: stepValues?.form9External3,
           citationIndex: stepValues?.form9External31,
         },
-        researchFellowships: {
+        phdsAwarded: {
           id: "9.4",
+          phdsAwardedCount: stepValues?.form9External4,
+          recognizedGuidesCount: stepValues?.form9External41,
+          phdsAwardedInMultiDisciplinaryAreaCount: stepValues?.form9External42,
+          supportingDocuments: stepValues?.form9External4Doc,
+        },
+        researchFellowships: {
+          id: "9.5",
           jrfSrfCount: stepValues?.form9External5,
           phdScholarsCount: stepValues?.form9External51,
           supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
-          id: "9.5",
+          id: "9.6",
           iprGranted: stepValues?.form9External61[0],
           iprPublished: stepValues?.form9External61[1],
           oerContributed: stepValues?.form9External64[0],
           supportingDocuments: stepValues?.form9External6Doc,
         },
         consultancyAndTraining: {
-          id: "9.6",
+          id: "9.7",
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],
+            revenueGeneratedInMultiDisciplinaryArea:
+              stepValues?.form9External74[0],
           },
           training: {
             programsCount: stepValues?.form9External75[0],
@@ -1316,12 +1292,6 @@ export default function HealthScienceU({
           },
           supportingDocuments: stepValues?.form9External7Doc,
         },
-        // phdsAwarded: {
-        //   id: "9.4",
-        //   phdsAwardedCount: stepValues?.form9External4,
-        //   recognizedGuidesCount: stepValues?.form9External41,
-        //   supportingDocuments: stepValues?.form9External4Doc,
-        // },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (currentStep == 10) {
@@ -1370,7 +1340,6 @@ export default function HealthScienceU({
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
-
     setSubmitting(false);
   };
 
@@ -1378,7 +1347,7 @@ export default function HealthScienceU({
     <>
       <Formik
         initialValues={{
-          ...intialValues,
+          ...intialvalues,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],

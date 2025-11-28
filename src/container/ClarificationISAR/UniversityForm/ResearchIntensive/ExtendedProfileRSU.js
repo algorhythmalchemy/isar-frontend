@@ -26,18 +26,13 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import {
-  section1,
-  section2,
-  section3,
-  section4,
-} from "../ExtendedProfile/dataHSU";
+import { section1, section2, section3, section4 } from "./dataRSU";
 import {
   getExtendedProfile,
   submitExtendedProfile,
 } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileHSU({
+function ExtendedProfileRSU({
   SubmitForm,
   setCountValue,
   disabled,
@@ -68,7 +63,7 @@ function ExtendedProfileHSU({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
+    getExtendedProfile(InstId, InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
@@ -608,4 +603,4 @@ function ExtendedProfileHSU({
   );
 }
 
-export default ExtendedProfileHSU;
+export default ExtendedProfileRSU;

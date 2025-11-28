@@ -35,8 +35,8 @@ import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { stepSchemas } from "./Validation";
 import intialvalues from "./intialvalue";
+import { stepSchemas } from "./ValidationRARU";
 
 const ExtendedProfileRARU = lazy(() => import("./ExtendedProfileRARU"));
 
@@ -60,7 +60,7 @@ const SustainabilityOutcomesRARU = lazy(() =>
   import("./SustainabilityOutcomesRARU")
 );
 
-export default function HealthScienceU({
+export default function RuralAndRemoteU({
   disabled,
   status,
   data,

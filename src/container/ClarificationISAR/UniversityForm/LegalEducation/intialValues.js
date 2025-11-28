@@ -613,3 +613,5 @@ const intialValue = {
     },
   ],
 };
+
+export default intialValue;

@@ -34,32 +34,32 @@ import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { stepSchemas } from "./Validation";
-import initialValues from "./intialValues";
+import { stepSchemas } from "./ValidationRSU";
+import intialValues from "./intialValues";
 
-const ExtendedProfileCEU = lazy(() => import("./ExtendedProfileCEU"));
+const ExtendedProfileRSU = lazy(() => import("./ExtendedProfileRSU"));
 
 // Section A Forms
-const CurriculumCEU = lazy(() => import("./CurriculumCEU"));
-const FacultyResourcesCEU = lazy(() => import("./FacultyResourcesCEU"));
-const InfrastructureCEU = lazy(() => import("./InfrastructureCEU"));
-const FinancialResourcesCEU = lazy(() => import("./FinancialResourcesCEU"));
+const CurriculumRSU = lazy(() => import("./CurriculumRSU"));
+const FacultyResourcesRSU = lazy(() => import("./FacultyResourcesRSU"));
+const InfrastructureRSU = lazy(() => import("./InfrastructureRSU"));
+const FinancialResourcesRSU = lazy(() => import("./FinancialResourcesRSU"));
 // Section B Forms
-const LearningAndTeachingCEU = lazy(() => import("./LearningAndTeachingCEU"));
-const ExtendedCurricularCEU = lazy(() => import("./ExtendedCurricularCEU"));
-const GovernanceAndAdministrationCEU = lazy(() =>
-  import("./GovernanceAndAdministrationCEU")
+const LearningAndTeachingRSU = lazy(() => import("./LearningAndTeachingRSU"));
+const ExtendedCurricularRSU = lazy(() => import("./ExtendedCurricularRSU"));
+const GovernanceAndAdministrationRSU = lazy(() =>
+  import("./GovernanceAndAdministrationRSU")
 );
 // Section C Forms
-const StudentOutcomesCEU = lazy(() => import("./StudentOutcomesCEU"));
-const ResearchAndInnovationCEU = lazy(() =>
-  import("./ResearchAndInnovationCEU")
+const StudentOutcomesRSU = lazy(() => import("./StudentOutcomesRSU"));
+const ResearchAndInnovationRSU = lazy(() =>
+  import("./ResearchAndInnovationRSU")
 );
-const SustainabilityOutcomesCEU = lazy(() =>
-  import("./SustainabilityOutcomesCEU")
+const SustainabilityOutcomesRSU = lazy(() =>
+  import("./SustainabilityOutcomesRSU")
 );
 
-export default function CommunityEngagement({
+export default function ResearchIntensiveU({
   disabled,
   status,
   data,
@@ -75,7 +75,6 @@ export default function CommunityEngagement({
   const { currentStep } = useSelector((s) => s.isarqualityform);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
-
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -87,6 +86,23 @@ export default function CommunityEngagement({
   const [researchInnovationFormCount, setResearchInnovationFormCount] =
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
+
+  useEffect(() => {
+    // Find which sectionKey corresponds to currentStep
+    let count = 0;
+    outer: for (const group of sectionGroups) {
+      for (const section of group.sections) {
+        if (count === currentStep) {
+          const node = sectionRefs.current[section.key];
+          if (node) {
+            node.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          break outer;
+        }
+        count++;
+      }
+    }
+  }, [currentStep]);
 
   const FinalDataHeiUpdate = async () => {
     const payload = {
@@ -129,7 +145,7 @@ export default function CommunityEngagement({
           key: "Extended Profile",
           title: "0. Extended Profile",
           questions: 4,
-          form: ExtendedProfileCEU,
+          form: ExtendedProfileRSU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
           questionData: data?.["extendedProfile"]?.["0"]?.questions,
@@ -145,7 +161,7 @@ export default function CommunityEngagement({
           title: "1. Curriculum",
           questions: 8,
           total: curriculumFormCount,
-          form: CurriculumCEU,
+          form: CurriculumRSU,
           setCount: setCurriculumFormCount,
           questionData: data?.["a"]?.["1"]?.questions,
         },
@@ -155,7 +171,7 @@ export default function CommunityEngagement({
           title: "2. Faculty Resources",
           questions: 3,
           total: facultyFormCount,
-          form: FacultyResourcesCEU,
+          form: FacultyResourcesRSU,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
         },
@@ -165,7 +181,7 @@ export default function CommunityEngagement({
           title: "3. Infrastructure",
           questions: 6,
           total: infrastructureFormCount,
-          form: InfrastructureCEU,
+          form: InfrastructureRSU,
           setCount: setInfrastructureFormCount,
           questionData: data?.["a"]?.["3"]?.questions,
         },
@@ -175,7 +191,7 @@ export default function CommunityEngagement({
           title: "4. Financial Resources & Management",
           questions: 3,
           total: financialFormCount,
-          form: FinancialResourcesCEU,
+          form: FinancialResourcesRSU,
           setCount: setFinancialFormCount,
           questionData: data?.["a"]?.["4"]?.questions,
         },
@@ -190,7 +206,7 @@ export default function CommunityEngagement({
           title: "5. Learning & Teaching",
           questions: 7,
           total: learningTeachingFormCount,
-          form: LearningAndTeachingCEU,
+          form: LearningAndTeachingRSU,
           setCount: setLearningTeachingFormCount,
           questionData: data?.["b"]?.["5"]?.questions,
         },
@@ -200,7 +216,7 @@ export default function CommunityEngagement({
           title: "6. Extended Curricular Engagements",
           questions: 6,
           total: extendedFormCount,
-          form: ExtendedCurricularCEU,
+          form: ExtendedCurricularRSU,
           setCount: setExtendedFormCount,
           questionData: data?.["b"]?.["6"]?.questions,
         },
@@ -210,7 +226,7 @@ export default function CommunityEngagement({
           title: "7. Governance & Administration",
           questions: 10,
           total: governanceFormCount,
-          form: GovernanceAndAdministrationCEU,
+          form: GovernanceAndAdministrationRSU,
           setCount: setGovernanceFormCount,
           questionData: data?.["b"]?.["7"]?.questions,
         },
@@ -225,7 +241,7 @@ export default function CommunityEngagement({
           title: "8. Student Outcomes",
           questions: 4,
           total: studentOutcomesFormCount,
-          form: StudentOutcomesCEU,
+          form: StudentOutcomesRSU,
           setCount: setStudentOutcomesFormCount,
           questionData: data?.["c"]?.["8"]?.questions,
         },
@@ -235,7 +251,7 @@ export default function CommunityEngagement({
           title: "9. Research & Innovation Outcomes",
           questions: 7,
           total: researchInnovationFormCount,
-          form: ResearchAndInnovationCEU,
+          form: ResearchAndInnovationRSU,
           setCount: setResearchInnovationFormCount,
           questionData: data?.["c"]?.["9"]?.questions,
         },
@@ -245,7 +261,7 @@ export default function CommunityEngagement({
           title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           total: sustainabilityFormCount,
-          form: SustainabilityOutcomesCEU,
+          form: SustainabilityOutcomesRSU,
           setCount: setSustainabilityFormCount,
           questionData: data?.["c"]?.["10"]?.questions,
         },
@@ -267,7 +283,7 @@ export default function CommunityEngagement({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -291,10 +307,11 @@ export default function CommunityEngagement({
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(8);
+        // dispatch(setStep(null))
       }
     } catch (error) {
       notify({
@@ -317,10 +334,11 @@ export default function CommunityEngagement({
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -343,10 +361,11 @@ export default function CommunityEngagement({
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setInfrastructureFormCount(6);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -369,10 +388,11 @@ export default function CommunityEngagement({
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -389,16 +409,16 @@ export default function CommunityEngagement({
       });
     }
   };
-
   const submitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -421,10 +441,11 @@ export default function CommunityEngagement({
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(6);
+        setExtendedFormCount(7);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -447,10 +468,11 @@ export default function CommunityEngagement({
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(10);
+        setGovernanceFormCount(7);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -473,10 +495,11 @@ export default function CommunityEngagement({
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(10);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -499,10 +522,11 @@ export default function CommunityEngagement({
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setResearchInnovationFormCount(7);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -525,10 +549,11 @@ export default function CommunityEngagement({
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(4);
+        setSustainabilityFormCount(7);
+        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -578,32 +603,23 @@ export default function CommunityEngagement({
         sd_numberOfCoursesWithoutRepeatCount: stepValues?.form0Field4Doc,
       };
       submitCurriculumForm0(payload);
-    }
-    if (currentStep == 1) {
+    } else if (currentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
-          id: "1.1",
+          id: "1.1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
               ? [stepValues?.form1Curriculum1Doc]
               : null,
           isObeAligned: stepValues?.form1Curriculum1,
-          courseComponents: {
+          researchFocus: {
             id: "1.1.2",
             supportingDocuments:
               stepValues?.form1Curriculum112 === "true"
                 ? [stepValues?.form1Curriculum112Doc]
                 : null,
-            hasCourseComponents: stepValues?.form1Curriculum112,
-          },
-          fieldProject: {
-            id: "1.1.3",
-            supportingDocuments:
-              stepValues?.form1Curriculum113 === "true"
-                ? [stepValues?.form1Curriculum113Doc]
-                : null,
-            hasProvisionForFieldProject: stepValues?.form1Curriculum113,
+            isResearchFocus: stepValues?.form1Curriculum112,
           },
         },
         stakeholderParticipation: {
@@ -630,7 +646,6 @@ export default function CommunityEngagement({
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
-          communityEngagementProgramsCount: stepValues?.form1Curriculum47,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -663,7 +678,6 @@ export default function CommunityEngagement({
         curriculumRevision: {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
-          revisedWithCommunityCoursesCount: stepValues?.form1Curriculum83,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
@@ -685,12 +699,10 @@ export default function CommunityEngagement({
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
-        facultyQualityCommunityEngagementDto: {
+        facultyQualityResearchExperienceDto: {
           id: "2.2.3.1",
-          noOfCommunityEngagementExperienceTeachers: Number(
-            stepValues?.form2Faculty15
-          ),
-          supportingDocuments: stepValues?.form2Faculty16Doc,
+          noOfResearchExperienceTeachers: Number(stepValues?.form2Faculty2231),
+          supportingDocuments: stepValues?.form2Faculty223Doc,
         },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
@@ -702,12 +714,12 @@ export default function CommunityEngagement({
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
         },
-        facultyDevelopmentCommunityEngagementDto: {
+        facultyDevelopmentResearchFocusDto: {
           id: "2.3.3.1",
-          facultyAttendedCommunityEngagementCount: Number(
-            stepValues?.form2Faculty18
+          teachersInResearchDevelopmentProgramsCount: Number(
+            stepValues?.form2Faculty2331
           ),
-          supportingDocuments: stepValues?.form2Faculty19Doc,
+          supportingDocuments: stepValues?.form2Faculty233Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -733,7 +745,7 @@ export default function CommunityEngagement({
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 10) {
+              } else if (index === 9) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -851,24 +863,14 @@ export default function CommunityEngagement({
       const form4PayLoad = {
         capitalData: {
           capitalIncome: {
-            id: "4.1.1.1",
+            id: "4.1.1",
             data: stepValues?.form4Financial12[0],
             supportingDocuments: stepValues?.form4Financial12Doc,
           },
           capitalExpenditure: {
-            id: "4.1.1.2",
+            id: "4.1.2",
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
-          },
-          capitalIncomeCommunity: {
-            id: "4.1.2.1",
-            data: stepValues?.form4Financial4[0],
-            supportingDocuments: stepValues?.form4Financial4Doc,
-          },
-          capitalExpenditureCommunity: {
-            id: "4.1.2.2",
-            data: stepValues?.form4Financial5[0],
-            supportingDocuments: stepValues?.form4Financial5Doc,
           },
         },
         revenueData: {
@@ -882,10 +884,15 @@ export default function CommunityEngagement({
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
           },
-          revenueCommunity: {
+          fundGeneration: {
             id: "4.2.2.1",
-            data: stepValues?.form4Financial26[0],
-            supportingDocuments: stepValues?.form4Financial26Doc,
+            data: stepValues?.form4Financial4221[0],
+            supportingDocuments: stepValues?.form4Financial422Doc,
+          },
+          researchFundExpenditure: {
+            id: "4.2.3.1",
+            data: stepValues?.form4Financial4231[0],
+            supportingDocuments: stepValues?.form4Financial423Doc,
           },
         },
         financialSustainabilityControls: {
@@ -1152,7 +1159,10 @@ export default function CommunityEngagement({
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
+          studentsAdmittedInResearchIntensivePrograms:
+            stepValues?.form8Student12[1],
           sanctionedSeats: stepValues?.form8Student13[0],
+          phdStudentsAdmittedCount: stepValues?.form8Student14,
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -1163,14 +1173,12 @@ export default function CommunityEngagement({
             year3: stepValues?.form8Student21[2],
           },
           studentsGraduated: stepValues?.form8Student23[0],
-          studentsEmployedInCommunityService: stepValues?.form8Student25[0],
           supportingDocuments: stepValues?.form8Student2Doc,
         },
         awardsAndRecognitions: {
           id: "8.3",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
-          communalHarmonyAwardsCount: stepValues?.form8Student32,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
         // learningExperienceSurvey: {
@@ -1185,15 +1193,14 @@ export default function CommunityEngagement({
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
-          communityProjectsCount: stepValues?.form9External13[0],
           grantsReceived: stepValues?.form9External14[0],
+          deptRecognizedForFundingCount: stepValues?.form9External15[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
-          publicationsCount: stepValues?.form9External22,
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -1205,14 +1212,12 @@ export default function CommunityEngagement({
           id: "9.4",
           phdsAwardedCount: stepValues?.form9External4,
           recognizedGuidesCount: stepValues?.form9External41,
-          phdsAwardedInSocialEventsCount: stepValues?.form9External7,
           supportingDocuments: stepValues?.form9External4Doc,
         },
         researchFellowships: {
           id: "9.5",
           jrfSrfCount: stepValues?.form9External5,
           phdScholarsCount: stepValues?.form9External51,
-          phdScholarFocusingOnJustice: stepValues?.form9External9,
           supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
@@ -1250,41 +1255,23 @@ export default function CommunityEngagement({
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
-          communityEnvironmentalQuality: {
+          sustainabilityCenter: {
             id: "10.1.3",
-            selectedCommunityEnvironmentalQualityOptions:
-              stepValues?.form10Field14?.map((item) => item?.optionId),
-            supportingDocuments: stepValues?.form10Field14?.map(
-              (item) => item?.documents
-            ),
+            supportingDocuments: [
+              {
+                optionId: [stepValues?.form10Field1013?.optionId?.toString()],
+                documents: [stepValues?.form10Field1013?.documents],
+              },
+            ],
           },
-          livelihoodOppurtunities: {
+          sustainabilityResearchProjects: {
             id: "10.1.4",
-            selectedLivelihoodOptions: stepValues?.form10Field15?.map(
-              (item) => item?.optionId
-            ),
-            otherLivelihoodDetails: stepValues?.form10Field15OtherDetails,
-            supportingDocuments: stepValues?.form10Field15?.map(
-              (item) => item?.documents
-            ),
-          },
-          economicBenefits: {
-            id: "10.1.5",
-            selectedBenefits: stepValues?.form10Field16?.map(
-              (item) => item?.optionId
-            ),
-            otherEconomicBenefitsDetails: stepValues?.form10Field16OtherDetails,
-            supportingDocuments: stepValues?.form10Field16?.map(
-              (item) => item?.documents
-            ),
-          },
-          localPolicyInfluence: {
-            id: "10.1.6",
-            supportingDocuments:
-              stepValues?.form10Field17 === "true"
-                ? [stepValues?.form10Field17Doc]
-                : null,
-            hasInfluenced: stepValues?.form10Field17,
+            supportingDocuments: [
+              {
+                optionId: [stepValues?.form10Field1014?.optionId?.toString()],
+                documents: [stepValues?.form10Field1014?.documents],
+              },
+            ],
           },
         },
         waterAndWasteManagement: {
@@ -1314,11 +1301,6 @@ export default function CommunityEngagement({
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
-          replicatedGreenModels: {
-            id: "10.4.2",
-            noOfReplications: Number(stepValues?.form10Field18),
-            supportingDocuments: stepValues?.form10Field18Doc,
-          },
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
@@ -1330,7 +1312,7 @@ export default function CommunityEngagement({
     <>
       <Formik
         initialValues={{
-          ...initialValues,
+          ...intialValues,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],

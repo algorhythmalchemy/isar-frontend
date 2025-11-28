@@ -26,15 +26,13 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
+import { section1, section2, section3, section4 } from "./dataRARU";
 import {
-  section1,
-  section2,
-  section3,
-  section4,
-} from "../ExtendedProfile/dataSKU";
-import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
+  getExtendedProfile,
+  submitExtendedProfile,
+} from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileSKU({
+function ExtendedProfileRARU({
   SubmitForm,
   setCountValue,
   disabled,
@@ -65,7 +63,7 @@ function ExtendedProfileSKU({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.SK_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
@@ -138,7 +136,7 @@ function ExtendedProfileSKU({
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t(
-                  "1. Number of students enrolled year-wise during the last three years"
+                  "1. Number of students on roll year-wise during the last three years"
                 )}
               </Typography>
               <HelpTooltip
@@ -257,7 +255,7 @@ function ExtendedProfileSKU({
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t(
-                  "2. Number of full-time teachers on rolls including Trainers/Instructors year-wise during the last three years"
+                  "2. Number of full-time teachers on rolls year-wise during the last three years"
                 )}
               </Typography>
               <HelpTooltip
@@ -374,7 +372,7 @@ function ExtendedProfileSKU({
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
                 {t(
-                  "3. Number of full-time teachers on rolls including Trainers/Instructors (without repeat count) during the last three years"
+                  "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
                 )}
               </Typography>
               <HelpTooltip
@@ -605,4 +603,4 @@ function ExtendedProfileSKU({
   );
 }
 
-export default ExtendedProfileSKU;
+export default ExtendedProfileRARU;

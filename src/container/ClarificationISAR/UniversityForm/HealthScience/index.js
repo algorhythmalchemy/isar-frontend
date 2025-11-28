@@ -27,7 +27,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -35,32 +34,32 @@ import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { stepSchemas } from "./Validation";
-import intialvalues from "./intialvalue";
+import intialValues from "./intialValue";
+import { stepSchemas } from "./ValidationHSU";
 
-const ExtendedProfileTEIU = lazy(() => import("./ExtendedProfileTEIU"));
+const ExtendedProfileHSU = lazy(() => import("./ExtendedProfileHSU"));
 
 // Section A Forms
-const CurriculumTEIU = lazy(() => import("./CurriculumTEIU"));
-const FacultyResourcesTEIU = lazy(() => import("./FacultyResourcesTEIU"));
-const InfrastructureTEIU = lazy(() => import("./InfrastructureTEIU"));
-const FinancialResourcesTEIU = lazy(() => import("./FinancialResourcesTEIU"));
+const CurriculumHSU = lazy(() => import("./CurriculumHSU"));
+const FacultyResourcesHSU = lazy(() => import("./FacultyResourcesHSU"));
+const InfrastructureHSU = lazy(() => import("./InfrastructureHSU"));
+const FinancialResourcesHSU = lazy(() => import("./FinancialResourcesHSU"));
 // Section B Forms
-const LearningAndTeachingTEIU = lazy(() => import("./LearningAndTeachingTEIU"));
-const ExtendedCurricularTEIU = lazy(() => import("./ExtendedCurricularTEIU"));
-const GovernanceAndAdministrationTEIU = lazy(() =>
-  import("./GovernanceAndAdministrationTEIU")
+const LearningAndTeachingHSU = lazy(() => import("./LearningAndTeachingHSU"));
+const ExtendedCurricularHSU = lazy(() => import("./ExtendedCurricularHSU"));
+const GovernanceAndAdministrationHSU = lazy(() =>
+  import("./GovernanceAndAdministrationHSU")
 );
 // Section C Forms
-const StudentOutcomesTEIU = lazy(() => import("./StudentOutcomesTEIU"));
-const ResearchAndInnovationTEIU = lazy(() =>
-  import("./ResearchAndInnovationTEIU")
+const StudentOutcomesHSU = lazy(() => import("./StudentOutcomesHSU"));
+const ResearchAndInnovationHSU = lazy(() =>
+  import("./ResearchAndInnovationHSU")
 );
-const SustainabilityOutcomesTEIU = lazy(() =>
-  import("./SustainabilityOutcomesTEIU")
+const SustainabilityOutcomesHSU = lazy(() =>
+  import("./SustainabilityOutcomesHSU")
 );
 
-export default function TeachingIntensiveU({
+export default function HealthScienceU({
   disabled,
   status,
   data,
@@ -73,9 +72,7 @@ export default function TeachingIntensiveU({
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
-  const { currentStep, valuesA, valuesB } = useSelector(
-    (s) => s.isarqualityform
-  );
+  const { currentStep } = useSelector((s) => s.isarqualityform);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -89,6 +86,24 @@ export default function TeachingIntensiveU({
   const [researchInnovationFormCount, setResearchInnovationFormCount] =
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
+  const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
+
+  useEffect(() => {
+    // Find which sectionKey corresponds to currentStep
+    let count = 0;
+    outer: for (const group of sectionGroups) {
+      for (const section of group.sections) {
+        if (count === currentStep) {
+          const node = sectionRefs.current[section.key];
+          if (node) {
+            node.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          break outer;
+        }
+        count++;
+      }
+    }
+  }, [currentStep]);
 
   const FinalDataHeiUpdate = async () => {
     const payload = {
@@ -130,8 +145,8 @@ export default function TeachingIntensiveU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
-          form: ExtendedProfileTEIU,
+          questions: 4,
+          form: ExtendedProfileHSU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
           questionData: data?.["extendedProfile"]?.["0"]?.questions,
@@ -147,7 +162,7 @@ export default function TeachingIntensiveU({
           title: "1. Curriculum",
           questions: 8,
           total: curriculumFormCount,
-          form: CurriculumTEIU,
+          form: CurriculumHSU,
           setCount: setCurriculumFormCount,
           questionData: data?.["a"]?.["1"]?.questions,
         },
@@ -157,7 +172,7 @@ export default function TeachingIntensiveU({
           title: "2. Faculty Resources",
           questions: 3,
           total: facultyFormCount,
-          form: FacultyResourcesTEIU,
+          form: FacultyResourcesHSU,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
         },
@@ -167,7 +182,7 @@ export default function TeachingIntensiveU({
           title: "3. Infrastructure",
           questions: 6,
           total: infrastructureFormCount,
-          form: InfrastructureTEIU,
+          form: InfrastructureHSU,
           setCount: setInfrastructureFormCount,
           questionData: data?.["a"]?.["3"]?.questions,
         },
@@ -177,7 +192,7 @@ export default function TeachingIntensiveU({
           title: "4. Financial Resources & Management",
           questions: 3,
           total: financialFormCount,
-          form: FinancialResourcesTEIU,
+          form: FinancialResourcesHSU,
           setCount: setFinancialFormCount,
           questionData: data?.["a"]?.["4"]?.questions,
         },
@@ -192,7 +207,7 @@ export default function TeachingIntensiveU({
           title: "5. Learning & Teaching",
           questions: 7,
           total: learningTeachingFormCount,
-          form: LearningAndTeachingTEIU,
+          form: LearningAndTeachingHSU,
           setCount: setLearningTeachingFormCount,
           questionData: data?.["b"]?.["5"]?.questions,
         },
@@ -200,9 +215,9 @@ export default function TeachingIntensiveU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
-          form: ExtendedCurricularTEIU,
+          form: ExtendedCurricularHSU,
           setCount: setExtendedFormCount,
           questionData: data?.["b"]?.["6"]?.questions,
         },
@@ -210,9 +225,9 @@ export default function TeachingIntensiveU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 11,
           total: governanceFormCount,
-          form: GovernanceAndAdministrationTEIU,
+          form: GovernanceAndAdministrationHSU,
           setCount: setGovernanceFormCount,
           questionData: data?.["b"]?.["7"]?.questions,
         },
@@ -225,9 +240,9 @@ export default function TeachingIntensiveU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 3,
           total: studentOutcomesFormCount,
-          form: StudentOutcomesTEIU,
+          form: StudentOutcomesHSU,
           setCount: setStudentOutcomesFormCount,
           questionData: data?.["c"]?.["8"]?.questions,
         },
@@ -235,9 +250,9 @@ export default function TeachingIntensiveU({
           id: 9,
           key: "researchInnovation",
           title: "9. Research & Innovation Outcomes",
-          questions: 7,
+          questions: 6,
           total: researchInnovationFormCount,
-          form: ResearchAndInnovationTEIU,
+          form: ResearchAndInnovationHSU,
           setCount: setResearchInnovationFormCount,
           questionData: data?.["c"]?.["9"]?.questions,
         },
@@ -245,9 +260,9 @@ export default function TeachingIntensiveU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
-          form: SustainabilityOutcomesTEIU,
+          form: SustainabilityOutcomesHSU,
           setCount: setSustainabilityFormCount,
           questionData: data?.["c"]?.["10"]?.questions,
         },
@@ -269,7 +284,7 @@ export default function TeachingIntensiveU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -293,7 +308,7 @@ export default function TeachingIntensiveU({
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(8);
@@ -307,10 +322,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -319,7 +335,7 @@ export default function TeachingIntensiveU({
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
@@ -333,10 +349,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -345,7 +362,7 @@ export default function TeachingIntensiveU({
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setInfrastructureFormCount(6);
@@ -359,10 +376,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -371,7 +389,7 @@ export default function TeachingIntensiveU({
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
@@ -385,10 +403,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -397,7 +416,7 @@ export default function TeachingIntensiveU({
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
@@ -411,10 +430,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -423,7 +443,7 @@ export default function TeachingIntensiveU({
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setExtendedFormCount(6);
@@ -437,10 +457,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -449,10 +470,10 @@ export default function TeachingIntensiveU({
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(10);
+        setGovernanceFormCount(11);
       }
     } catch (error) {
       notify({
@@ -463,10 +484,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -475,10 +497,10 @@ export default function TeachingIntensiveU({
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
       }
     } catch (error) {
       notify({
@@ -489,10 +511,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -501,10 +524,10 @@ export default function TeachingIntensiveU({
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setResearchInnovationFormCount(7);
+        setResearchInnovationFormCount(6);
       }
     } catch (error) {
       notify({
@@ -515,10 +538,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -527,7 +551,7 @@ export default function TeachingIntensiveU({
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.TEI_UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setSustainabilityFormCount(4);
@@ -541,10 +565,11 @@ export default function TeachingIntensiveU({
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
     }
   };
 
@@ -561,6 +586,7 @@ export default function TeachingIntensiveU({
           stepValues?.form0Field1[0]?.year3
         ),
         sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
+
         lastThreeYearTeachersCountYear1: Number(
           stepValues?.form0Field2[0]?.year1
         ),
@@ -571,28 +597,24 @@ export default function TeachingIntensiveU({
           stepValues?.form0Field2[0]?.year3
         ),
         sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
+
         lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
         sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
+
+        numberOfCoursesWithoutRepeatCount: Number(stepValues?.form0Field4),
+        sd_numberOfCoursesWithoutRepeatCount: stepValues?.form0Field4Doc,
       };
       submitCurriculumForm0(payload);
-    } else if (currentStep == 0) {
+    } else if (currentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
-          id: "1.1.1",
+          id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
               ? [stepValues?.form1Curriculum1Doc]
               : null,
           isObeAligned: stepValues?.form1Curriculum1,
-          assessmentMapping: {
-            id: "1.1.2",
-            supportingDocuments:
-              stepValues?.form1Curriculum112 === "true"
-                ? [stepValues?.form1Curriculum112Doc]
-                : null,
-            hasProvisionForAssessmentMapping: stepValues?.form1Curriculum112,
-          },
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -613,24 +635,34 @@ export default function TeachingIntensiveU({
             },
           ],
         },
-        practicalAndIndustryFocus: {
+        skillOrientedPracticalAndIndustryFocus: {
           id: "1.4",
-          skillBasedCoursesCount: stepValues?.form1Curriculum42,
-          programsWithProjectsCount: stepValues?.form1Curriculum44,
-          totalProgramsCount: stepValues?.form1Curriculum45,
-          supportingDocuments: stepValues?.form1Curriculum4Doc,
-        },
-        skillOrientation: {
-          id: "1.5",
+          // skillBasedCoursesCount: stepValues?.form1Curriculum42,
+          // programsWithProjectsCount: stepValues?.form1Curriculum44,
+          // totalProgramsCount: stepValues?.form1Curriculum45,
+          // supportingDocuments: stepValues?.form1Curriculum4Doc,
           frameworkDocuments: [
             {
-              optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
-              documents: [stepValues?.form1Curriculum5?.documents],
+              optionId: stepValues?.form1Curriculum4?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum4?.map(
+                (item) => item?.documents
+              ),
             },
           ],
         },
+        // skillOrientation: {
+        //   id: "1.5",
+        //   frameworkDocuments: [
+        //     {
+        //       optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+        //       documents: [stepValues?.form1Curriculum5?.documents],
+        //     },
+        //   ],
+        // },
         indianKnowledgeSystem: {
-          id: "1.6",
+          id: "1.5",
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -643,18 +675,41 @@ export default function TeachingIntensiveU({
           ],
         },
         onlineAndBlendedLearning: {
-          id: "1.7",
+          id: "1.6",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
         },
-        curriculumRevision: {
+        inclusionofCrossCuttingIssues: {
+          id: "1.7",
+          supportingDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum17?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum17?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
+        },
+        curricularEnrichment: {
           id: "1.8",
-          revisedCoursesCount: stepValues?.form1Curriculum81,
-          supportingDocuments: stepValues?.form1Curriculum84,
+          // revisedCoursesCount: stepValues?.form1Curriculum81,
+          // supportingDocuments: stepValues?.form1Curriculum84,
+          supportingDocuments: [
+            {
+              optionId: stepValues?.form1Curriculum8?.map((item) =>
+                item?.optionId.toString()
+              ),
+              documents: stepValues?.form1Curriculum8?.map(
+                (item) => item?.documents
+              ),
+            },
+          ],
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (currentStep == 1) {
+    } else if (currentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -671,19 +726,24 @@ export default function TeachingIntensiveU({
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
+        facultyQualityIndustryExperienceDto: {
+          id: "2.2.3.1",
+          totalFacultyIndustryExperience: Number(stepValues?.form2Faculty7),
+          supportingDocuments: stepValues?.form2Faculty8Doc,
+        },
         facultyDevelopmentDto: {
-          id: "2.3.1.1",
+          id: "2.3.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
           supportingDocuments: stepValues?.form2Faculty10Doc,
         },
         facultyDevelopmentTrainingDto: {
-          id: "2.3.2.1",
+          id: "2.3.2",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (currentStep == 2) {
+    } else if (currentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -705,7 +765,7 @@ export default function TeachingIntensiveU({
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 8) {
+              } else if (index === 10) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -780,6 +840,40 @@ export default function TeachingIntensiveU({
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
+          clinicalMaterials: {
+            outpatients: stepValues?.form3InfrastructuresCM2,
+            opdAttendance: stepValues?.form3InfrastructuresCM3[0],
+            casualtyAttendance: stepValues?.form3InfrastructuresCM3[1],
+            admissions: stepValues?.form3InfrastructuresCM3[2],
+            discharges: stepValues?.form3InfrastructuresCM3[3],
+            bedOccupancy: stepValues?.form3InfrastructuresCM3[4],
+            medicoLegalCases: stepValues?.form3InfrastructuresCM3[5],
+            births: stepValues?.form3InfrastructuresCM3[6],
+            deaths: stepValues?.form3InfrastructuresCM3[7],
+            majorSurgicalOperations: stepValues?.form3InfrastructuresCM3[8],
+            minorSurgicalOperations: stepValues?.form3InfrastructuresCM3[9],
+            normalDeliveries: stepValues?.form3InfrastructuresCM3[10],
+            caesarianSections: stepValues?.form3InfrastructuresCM3[11],
+            radiologicalInvestigations: {
+              xray: stepValues?.form3InfrastructuresCM4[0],
+              ultrasonography: stepValues?.form3InfrastructuresCM4[1],
+              contrastXrays: stepValues?.form3InfrastructuresCM4[2],
+              ctScans: stepValues?.form3InfrastructuresCM4[3],
+              mri: stepValues?.form3InfrastructuresCM4[4],
+              angiography: stepValues?.form3InfrastructuresCM4[5],
+            },
+            laboratoryInvestigations: {
+              biochemistry: stepValues?.form3InfrastructuresCM5[0],
+              microbiology: stepValues?.form3InfrastructuresCM5[1],
+              serology: stepValues?.form3InfrastructuresCM5[2],
+              virology: stepValues?.form3InfrastructuresCM5[3],
+              hematology: stepValues?.form3InfrastructuresCM5[4],
+              clinicalPathology: stepValues?.form3InfrastructuresCM5[5],
+              histopathology: stepValues?.form3InfrastructuresCM5[6],
+              immunohistoChemistry: stepValues?.form3InfrastructuresCM5[7],
+              cytopathology: stepValues?.form3InfrastructuresCM5[8],
+            },
+          },
         },
         researchResources: {
           id: "3.3",
@@ -796,6 +890,15 @@ export default function TeachingIntensiveU({
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
+          hasTelemedicineFacility: stepValues?.form3Infrastructure43,
+          // telemedicineFacility: {
+          //   id: "3.4.3",
+          //   supportingDocuments:
+          //     stepValues?.form3Infrastructure43 === "true"
+          //       ? [stepValues?.form3Infrastructure43Doc]
+          //       : null,
+          //   hasTelemedicineFacility: stepValues?.form3Infrastructure43,
+          // },
         },
         divyangjanFriendlyFacilities: {
           id: "3.5",
@@ -818,7 +921,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (currentStep == 3) {
+    } else if (currentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         capitalData: {
@@ -856,7 +959,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (currentStep == 4) {
+    } else if (currentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -919,8 +1022,6 @@ export default function TeachingIntensiveU({
             stepValues?.form5AcademicGrievanceRedressal?.map(
               (item) => item?.optionId
             ),
-          grievanceOtherComponentDetails:
-            stepValues?.form5GrievanceRedressalOtherDetails,
           supportingDocuments: stepValues?.form5AcademicGrievanceRedressal?.map(
             (item) => item?.documents
           ),
@@ -934,7 +1035,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (currentStep == 5) {
+    } else if (currentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -1006,10 +1107,18 @@ export default function TeachingIntensiveU({
                 : null,
             isAdopted: stepValues?.form6Field12,
           },
+          legalAidCamps: {
+            legalAidCampsIds: stepValues?.form6Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field13?.map(
+              (item) => item?.documents
+            ),
+          },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (currentStep == 6) {
+    } else if (currentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -1028,11 +1137,11 @@ export default function TeachingIntensiveU({
               (item) => item?.optionId
             ),
           },
-          autonomousCollegesData: {
-            autonomousCount: stepValues?.form7Field3,
-            totalAffiliatedCount: stepValues?.form7Field4,
-            autonomousPercentage: 0,
-          },
+          // autonomousCollegesData: {
+          //   autonomousCount: stepValues?.form7Field3,
+          //   totalAffiliatedCount: stepValues?.form7Field4,
+          //   autonomousPercentage: 0,
+          // },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -1046,8 +1155,34 @@ export default function TeachingIntensiveU({
             (item) => item?.documents
           ),
         },
-        statutoryCompliance: {
+        hospitalQualityAssurance: {
           id: "7.4",
+          accreditations: {
+            id: "7.4.1",
+            accreditationCount: stepValues?.form7Field41,
+            supportingDocuments: stepValues?.form7Field41Doc,
+          },
+          infectionControlPractices: {
+            id: "7.4.2",
+            selectedPractices: stepValues?.form7Field42?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field42?.map(
+              (item) => item?.documents
+            ),
+          },
+          hqacMonitoringActivities: {
+            id: "7.4.3",
+            selectedActivities: stepValues?.form7Field43?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field43?.map(
+              (item) => item?.documents
+            ),
+          },
+        },
+        statutoryCompliance: {
+          id: "7.5",
           selectedDisclosureIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
@@ -1056,7 +1191,7 @@ export default function TeachingIntensiveU({
           ),
         },
         employeeWelfare: {
-          id: "7.5",
+          id: "7.6",
           selectedWelfareIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
@@ -1066,7 +1201,7 @@ export default function TeachingIntensiveU({
           ),
         },
         effortsForEmployability: {
-          id: "7.6",
+          id: "7.7",
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
@@ -1076,7 +1211,7 @@ export default function TeachingIntensiveU({
           ),
         },
         grievanceHandling: {
-          id: "7.7",
+          id: "7.8",
           selectedRedressalCellIds: stepValues?.form7Field9.map(
             (item) => item?.optionId
           ),
@@ -1086,7 +1221,7 @@ export default function TeachingIntensiveU({
           ),
         },
         egovernance: {
-          id: "7.8",
+          id: "7.9",
           selectedEgovIds: stepValues?.form7Field10.map(
             (item) => item?.optionId
           ),
@@ -1096,16 +1231,16 @@ export default function TeachingIntensiveU({
           ),
         },
         collaborations: {
-          id: "7.9",
+          id: "7.10",
           collaborationItems: stepValues?.form7Field11,
         },
         facultyRetention: {
-          id: "7.10",
+          id: "7.11",
           retentionPercentage: stepValues?.form7Field12,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (currentStep == 7) {
+    } else if (currentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -1136,7 +1271,7 @@ export default function TeachingIntensiveU({
         // },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (currentStep == 8) {
+    } else if (currentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -1156,27 +1291,21 @@ export default function TeachingIntensiveU({
           highIndex: stepValues?.form9External3,
           citationIndex: stepValues?.form9External31,
         },
-        phdsAwarded: {
-          id: "9.4",
-          phdsAwardedCount: stepValues?.form9External4,
-          recognizedGuidesCount: stepValues?.form9External41,
-          supportingDocuments: stepValues?.form9External4Doc,
-        },
         researchFellowships: {
-          id: "9.5",
+          id: "9.4",
           jrfSrfCount: stepValues?.form9External5,
           phdScholarsCount: stepValues?.form9External51,
           supportingDocuments: stepValues?.form9External5Doc,
         },
         intellectualProperty: {
-          id: "9.6",
+          id: "9.5",
           iprGranted: stepValues?.form9External61[0],
           iprPublished: stepValues?.form9External61[1],
           oerContributed: stepValues?.form9External64[0],
           supportingDocuments: stepValues?.form9External6Doc,
         },
         consultancyAndTraining: {
-          id: "9.7",
+          id: "9.6",
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],
@@ -1187,9 +1316,15 @@ export default function TeachingIntensiveU({
           },
           supportingDocuments: stepValues?.form9External7Doc,
         },
+        // phdsAwarded: {
+        //   id: "9.4",
+        //   phdsAwardedCount: stepValues?.form9External4,
+        //   recognizedGuidesCount: stepValues?.form9External41,
+        //   supportingDocuments: stepValues?.form9External4Doc,
+        // },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (currentStep == 9) {
+    } else if (currentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1235,6 +1370,7 @@ export default function TeachingIntensiveU({
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
+
     setSubmitting(false);
   };
 
@@ -1242,7 +1378,7 @@ export default function TeachingIntensiveU({
     <>
       <Formik
         initialValues={{
-          ...intialvalues,
+          ...intialValues,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],
@@ -1362,31 +1498,6 @@ export default function TeachingIntensiveU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

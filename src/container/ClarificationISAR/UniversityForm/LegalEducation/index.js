@@ -35,51 +35,32 @@ import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { stepSchemas } from "./Validation";
-import intialValues from "./intialValue";
+import { stepSchemas } from "./ValidationsLEU";
+import intialValue from "./intialValues";
 
-const ExtendedProfileSKU = lazy(() => import("./ExtendedProfileSKU"));
+const ExtendedProfileLEU = lazy(() => import("./ExtendedProfileLEU"));
 
 // Section A Forms
-const CurriculumSKU = lazy(() => import("./CurriculumSKU"));
-const FacultyResourcesSKU = lazy(() => import("./FacultyResourcesSKU"));
-const InfrastructureSKU = lazy(() => import("./InfrastructureSKU"));
-const FinancialResourcesSKU = lazy(() => import("./FinancialResourcesSKU"));
+const CurriculumLEU = lazy(() => import("./CurriculumLEU"));
+const FacultyResourcesLEU = lazy(() => import("./FacultyResourcesLEU"));
+const InfrastructureLEU = lazy(() => import("./InfrastructureLEU"));
+const FinancialResourcesLEU = lazy(() => import("./FinancialResourcesLEU"));
 // Section B Forms
-const LearningAndTeachingSKU = lazy(() => import("./LearningAndTeachingSKU"));
-const ExtendedCurricularSKU = lazy(() => import("./ExtendedCurricularSKU"));
-const GovernanceAndAdministrationSKU = lazy(() =>
-  import("./GovernanceAndAdministrationSKU")
+const LearningTeachingLEU = lazy(() => import("./LearningAndTeachingLEU"));
+const ExtendedCurricularLEU = lazy(() => import("./ExtendedCurricularLEU"));
+const GovernanceAndAdministrationLEU = lazy(() =>
+  import("./GovernanceAndAdministrationLEU")
 );
 // Section C Forms
-const StudentOutcomesSKU = lazy(() => import("./StudentOutcomesSKU"));
-const ResearchAndInnovationSKU = lazy(() =>
-  import("./ResearchAndInnovationSKU")
+const StudentOutcomesLEU = lazy(() => import("./StudentOutcomesLEU"));
+const ResearchAndInnovationLEU = lazy(() =>
+  import("./ResearchAndInnovationLEU")
 );
-const SustainabilityOutcomesSKU = lazy(() =>
-  import("./SustainabilityOutcomesSKU")
+const SustainabilityOutcomesLEU = lazy(() =>
+  import("./SustainabilityOutcomesLEU")
 );
 
-const questionShape = Yup.object().shape({
-  clarification: Yup.object().shape({
-    heiResponse: Yup.string().when(
-      "review2.reviewer2Decision",
-      (depValue, schema) => {
-        if (depValue === false) {
-          return schema
-            .required(
-              "Clarification is required when reviewer2Decision is false"
-            )
-            .min(5, "Minimum 5 characters")
-            .max(500, "Maximum 500 characters");
-        }
-        return schema.nullable();
-      }
-    ),
-  }),
-});
-
-export default function SkillIntensiveU({
+export default function HealthScienceU({
   disabled,
   status,
   data,
@@ -165,7 +146,7 @@ export default function SkillIntensiveU({
           key: "Extended Profile",
           title: "0. Extended Profile",
           questions: 3,
-          form: ExtendedProfileSKU,
+          form: ExtendedProfileLEU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
           questionData: data?.["extendedProfile"]?.["0"]?.questions,
@@ -179,9 +160,9 @@ export default function SkillIntensiveU({
           id: 1,
           key: "curriculum",
           title: "1. Curriculum",
-          questions: 8,
+          questions: 7,
           total: curriculumFormCount,
-          form: CurriculumSKU,
+          form: CurriculumLEU,
           setCount: setCurriculumFormCount,
           questionData: data?.["a"]?.["1"]?.questions,
         },
@@ -191,7 +172,7 @@ export default function SkillIntensiveU({
           title: "2. Faculty Resources",
           questions: 3,
           total: facultyFormCount,
-          form: FacultyResourcesSKU,
+          form: FacultyResourcesLEU,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
         },
@@ -199,9 +180,9 @@ export default function SkillIntensiveU({
           id: 3,
           key: "infrastructure",
           title: "3. Infrastructure",
-          questions: 6,
+          questions: 5,
           total: infrastructureFormCount,
-          form: InfrastructureSKU,
+          form: InfrastructureLEU,
           setCount: setInfrastructureFormCount,
           questionData: data?.["a"]?.["3"]?.questions,
         },
@@ -211,7 +192,7 @@ export default function SkillIntensiveU({
           title: "4. Financial Resources & Management",
           questions: 3,
           total: financialFormCount,
-          form: FinancialResourcesSKU,
+          form: FinancialResourcesLEU,
           setCount: setFinancialFormCount,
           questionData: data?.["a"]?.["4"]?.questions,
         },
@@ -226,7 +207,7 @@ export default function SkillIntensiveU({
           title: "5. Learning & Teaching",
           questions: 7,
           total: learningTeachingFormCount,
-          form: LearningAndTeachingSKU,
+          form: LearningTeachingLEU,
           setCount: setLearningTeachingFormCount,
           questionData: data?.["b"]?.["5"]?.questions,
         },
@@ -234,9 +215,9 @@ export default function SkillIntensiveU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
-          form: ExtendedCurricularSKU,
+          form: ExtendedCurricularLEU,
           setCount: setExtendedFormCount,
           questionData: data?.["b"]?.["6"]?.questions,
         },
@@ -244,9 +225,9 @@ export default function SkillIntensiveU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
-          form: GovernanceAndAdministrationSKU,
+          form: GovernanceAndAdministrationLEU,
           setCount: setGovernanceFormCount,
           questionData: data?.["b"]?.["7"]?.questions,
         },
@@ -259,9 +240,9 @@ export default function SkillIntensiveU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 5,
           total: studentOutcomesFormCount,
-          form: StudentOutcomesSKU,
+          form: StudentOutcomesLEU,
           setCount: setStudentOutcomesFormCount,
           questionData: data?.["c"]?.["8"]?.questions,
         },
@@ -271,7 +252,7 @@ export default function SkillIntensiveU({
           title: "9. Research & Innovation Outcomes",
           questions: 7,
           total: researchInnovationFormCount,
-          form: ResearchAndInnovationSKU,
+          form: ResearchAndInnovationLEU,
           setCount: setResearchInnovationFormCount,
           questionData: data?.["c"]?.["9"]?.questions,
         },
@@ -279,9 +260,9 @@ export default function SkillIntensiveU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
-          form: SustainabilityOutcomesSKU,
+          form: SustainabilityOutcomesLEU,
           setCount: setSustainabilityFormCount,
           questionData: data?.["c"]?.["10"]?.questions,
         },
@@ -297,15 +278,16 @@ export default function SkillIntensiveU({
       });
     }
   }, [FieldId]);
+
   const submitCurriculumForm0 = async (payload) => {
     try {
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setCurriculumFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
@@ -326,11 +308,10 @@ export default function SkillIntensiveU({
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(8);
-        // dispatch(setStep(null))
+        setCurriculumFormCount(7);
       }
     } catch (error) {
       notify({
@@ -353,11 +334,10 @@ export default function SkillIntensiveU({
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -380,11 +360,10 @@ export default function SkillIntensiveU({
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setInfrastructureFormCount(6);
-        // dispatch(setStep(null));
+        setInfrastructureFormCount(5);
       }
     } catch (error) {
       notify({
@@ -407,11 +386,10 @@ export default function SkillIntensiveU({
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -428,16 +406,16 @@ export default function SkillIntensiveU({
       });
     }
   };
-  const submitSubmitLearningTeachingForm5 = async (payload) => {
+
+  const submitLearningTeachingForm5 = async (payload) => {
     try {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -460,11 +438,10 @@ export default function SkillIntensiveU({
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setExtendedFormCount(7);
-        // dispatch(setStep(null));
+        setExtendedFormCount(6);
       }
     } catch (error) {
       notify({
@@ -487,11 +464,10 @@ export default function SkillIntensiveU({
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setGovernanceFormCount(7);
-        // dispatch(setStep(null));
+        setGovernanceFormCount(10);
       }
     } catch (error) {
       notify({
@@ -514,11 +490,10 @@ export default function SkillIntensiveU({
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(10);
-        // dispatch(setStep(null));
+        setStudentOutcomesFormCount(5);
       }
     } catch (error) {
       notify({
@@ -541,11 +516,10 @@ export default function SkillIntensiveU({
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
         setResearchInnovationFormCount(7);
-        // dispatch(setStep(null));
       }
     } catch (error) {
       notify({
@@ -568,11 +542,10 @@ export default function SkillIntensiveU({
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setSustainabilityFormCount(7);
-        // dispatch(setStep(null));
+        setSustainabilityFormCount(4);
       }
     } catch (error) {
       notify({
@@ -652,30 +625,24 @@ export default function SkillIntensiveU({
             },
           ],
         },
-        practicalAndIndustryFocus: {
+        practicalAndFieldFocus: {
           id: "1.4",
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
-        skillUniversitySkillOrientation: {
-          id: "1.5",
-          frameworkDocuments: [
-            {
-              optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
-              documents: [stepValues?.form1Curriculum5?.documents],
-            },
-          ],
-          skillProgramCount: stepValues?.form1Curriculum52,
-          totalProgramCount: stepValues?.form1Curriculum53,
-          totalCourses: stepValues?.form1Curriculum54,
-          newSkillQualificationCount: stepValues?.form1Curriculum55,
-          newSkillQualificationCountInternational:
-            stepValues?.form1Curriculum56,
-        },
+        // skillOrientation: {
+        //   id: "1.5",
+        //   frameworkDocuments: [
+        //     {
+        //       optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
+        //       documents: [stepValues?.form1Curriculum5?.documents],
+        //     },
+        //   ],
+        // },
         indianKnowledgeSystem: {
-          id: "1.6",
+          id: "1.5",
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -687,14 +654,13 @@ export default function SkillIntensiveU({
             },
           ],
         },
-        skillUniversityOnlineAndBlendedLearning: {
-          id: "1.7",
+        onlineAndBlendedLearning: {
+          id: "1.6",
           onlineCoursesCount: stepValues?.form1Curriculum71,
           supportingDocuments: stepValues?.form1Curriculum7Doc,
-          countOfMOOCs: stepValues?.form1Curriculum72,
         },
         curriculumRevision: {
-          id: "1.8",
+          id: "1.7",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
@@ -716,11 +682,6 @@ export default function SkillIntensiveU({
             stepValues?.form2Faculty6
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
-        },
-        facultyQualityIndustryExperienceDto: {
-          id: "2.2.3.1",
-          totalFacultyIndustryExperience: Number(stepValues?.form2Faculty15),
-          supportingDocuments: stepValues?.form2Faculty16Doc,
         },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
@@ -756,7 +717,7 @@ export default function SkillIntensiveU({
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 14) {
+              } else if (index === 8) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -846,7 +807,6 @@ export default function SkillIntensiveU({
           id: "3.4",
           totalBandwidthMbps: stepValues?.form3Infrastructure4,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
-          wifiAvailable: stepValues?.form3Infrastructure43,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -858,16 +818,16 @@ export default function SkillIntensiveU({
             (item) => item?.documents
           ),
         },
-        innovationResources: {
-          id: "3.6",
-          availableResources: stepValues?.form3Infrastructures6?.map(
-            (item) => item?.optionId
-          ),
-          otherResourcesdetails: stepValues?.form3Infrastructures6Other,
-          supportingDocuments: stepValues?.form3Infrastructures6?.map(
-            (item) => item?.documents
-          ),
-        },
+        // innovationResources: {
+        //   id: "3.6",
+        //   availableResources: stepValues?.form3Infrastructures6?.map(
+        //     (item) => item?.optionId
+        //   ),
+        //   otherResourcesdetails: stepValues?.form3Infrastructures6Other,
+        //   supportingDocuments: stepValues?.form3Infrastructures6?.map(
+        //     (item) => item?.documents
+        //   ),
+        // },
       };
       submitInfrastructureForm3(form3PayLoad);
     } else if (currentStep == 4) {
@@ -936,7 +896,7 @@ export default function SkillIntensiveU({
             (item) => item?.optionId
           ),
         },
-        industryAcademiaLinkage: {
+        fieldAcademiaLinkage: {
           id: "5.3",
           selectedCollaborationIds:
             stepValues?.form5IndustryAcademiaLinkage?.map(
@@ -974,8 +934,6 @@ export default function SkillIntensiveU({
           supportingDocuments: stepValues?.form5AcademicGrievanceRedressal?.map(
             (item) => item?.documents
           ),
-          grievanceOtherComponentDetails:
-            stepValues?.form5GrievanceOtherDetails,
         },
         academicCalendarAdherence: {
           id: "5.7",
@@ -985,7 +943,7 @@ export default function SkillIntensiveU({
           supportingDocuments: stepValues?.form5Learning7Doc,
         },
       };
-      submitSubmitLearningTeachingForm5(form5PayLoad);
+      submitLearningTeachingForm5(form5PayLoad);
     } else if (currentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
@@ -1058,6 +1016,14 @@ export default function SkillIntensiveU({
                 : null,
             isAdopted: stepValues?.form6Field12,
           },
+          legalAidCamps: {
+            legalAidCampsIds: stepValues?.form6Field13?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form6Field13?.map(
+              (item) => item?.documents
+            ),
+          },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
@@ -1080,11 +1046,11 @@ export default function SkillIntensiveU({
               (item) => item?.optionId
             ),
           },
-          autonomousCollegesData: {
-            autonomousCount: stepValues?.form7Field3,
-            totalAffiliatedCount: stepValues?.form7Field4,
-            autonomousPercentage: 0,
-          },
+          // autonomousCollegesData: {
+          //   autonomousCount: stepValues?.form7Field3,
+          //   totalAffiliatedCount: stepValues?.form7Field4,
+          //   autonomousPercentage: 0,
+          // },
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -1176,14 +1142,19 @@ export default function SkillIntensiveU({
           studentsGraduated: stepValues?.form8Student23[0],
           supportingDocuments: stepValues?.form8Student2Doc,
         },
-        awardsAndRecognitions: {
+        independentLaw: {
           id: "8.3",
+          studentsGraduated: stepValues?.form8law2[0],
+          supportingDocuments: stepValues?.form8lawDoc,
+        },
+        awardsAndRecognitions: {
+          id: "8.4",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
         // learningExperienceSurvey: {
-        //   id: "8.4",
+        //   id: "8.5",
         //   supportingDocuments: stepValues?.form8Student4Doc,
         // },
       };
@@ -1236,7 +1207,6 @@ export default function SkillIntensiveU({
           training: {
             programsCount: stepValues?.form9External75[0],
             revenueGenerated: stepValues?.form9External77[0],
-            masterTrainerCount: stepValues?.form9External78,
           },
           supportingDocuments: stepValues?.form9External7Doc,
         },
@@ -1252,8 +1222,8 @@ export default function SkillIntensiveU({
             studentsParticipated: stepValues?.form10Field5[0],
           },
           collaborationActivities: {
-            collaborationActivitiesConducted: stepValues?.form10Field9[0],
             totalCommunityActivities: stepValues?.form10Field7[0],
+            collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
@@ -1295,7 +1265,7 @@ export default function SkillIntensiveU({
     <>
       <Formik
         initialValues={{
-          ...intialValues,
+          ...intialValue,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],
@@ -1415,31 +1385,6 @@ export default function SkillIntensiveU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={
-                                isSubmitting ||
-                                disabled ||
-                                !item?.questionData ||
-                                Object.keys(item?.questionData).length === 0
-                              }
-                              onClick={submitForm}
-                            >
-                              {t("Save")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

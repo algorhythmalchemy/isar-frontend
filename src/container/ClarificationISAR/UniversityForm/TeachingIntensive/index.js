@@ -27,6 +27,7 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
+  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -34,32 +35,32 @@ import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { stepSchemas } from "./Validation";
-import intialvalues from "./intialvalues";
+import intialvalues from "./intialvalue";
+import { stepSchemas } from "./ValidationTEIU";
 
-const ExtendedProfileMLTU = lazy(() => import("./ExtendedProfileMLTU"));
+const ExtendedProfileTEIU = lazy(() => import("./ExtendedProfileTEIU"));
 
 // Section A Forms
-const CurriculumMLTU = lazy(() => import("./CurriculumMLTU"));
-const FacultyResourcesMLTU = lazy(() => import("./FacultyResourcesMLTU"));
-const InfrastructureMLTU = lazy(() => import("./InfrastructureMLTU"));
-const FinancialResourcesMLTU = lazy(() => import("./FinancialResourcesMLTU"));
+const CurriculumTEIU = lazy(() => import("./CurriculumTEIU"));
+const FacultyResourcesTEIU = lazy(() => import("./FacultyResourcesTEIU"));
+const InfrastructureTEIU = lazy(() => import("./InfrastructureTEIU"));
+const FinancialResourcesTEIU = lazy(() => import("./FinancialResourcesTEIU"));
 // Section B Forms
-const LearningAndTeachingMLTU = lazy(() => import("./LearningAndTeachingMLTU"));
-const ExtendedCurricularMLTU = lazy(() => import("./ExtendedCurricularMLTU"));
-const GovernanceAndAdministrationMLTU = lazy(() =>
-  import("./GovernanceAndAdministrationMLTU")
+const LearningAndTeachingTEIU = lazy(() => import("./LearningAndTeachingTEIU"));
+const ExtendedCurricularTEIU = lazy(() => import("./ExtendedCurricularTEIU"));
+const GovernanceAndAdministrationTEIU = lazy(() =>
+  import("./GovernanceAndAdministrationTEIU")
 );
 // Section C Forms
-const StudentOutcomesMLTU = lazy(() => import("./StudentOutcomesMLTU"));
-const ResearchAndInnovationMLTU = lazy(() =>
-  import("./ResearchAndInnovationMLTU")
+const StudentOutcomesTEIU = lazy(() => import("./StudentOutcomesTEIU"));
+const ResearchAndInnovationTEIU = lazy(() =>
+  import("./ResearchAndInnovationTEIU")
 );
-const SustainabilityOutcomesMLTU = lazy(() =>
-  import("./SustainabilityOutcomesMLTU")
+const SustainabilityOutcomesTEIU = lazy(() =>
+  import("./SustainabilityOutcomesTEIU")
 );
 
-export default function MultiDiscplinaryU({
+export default function TeachingIntensiveU({
   disabled,
   status,
   data,
@@ -72,7 +73,9 @@ export default function MultiDiscplinaryU({
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
-  const { currentStep } = useSelector((s) => s.isarqualityform);
+  const { currentStep, valuesA, valuesB } = useSelector(
+    (s) => s.isarqualityform
+  );
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -86,24 +89,6 @@ export default function MultiDiscplinaryU({
   const [researchInnovationFormCount, setResearchInnovationFormCount] =
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
-  const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
-
-  useEffect(() => {
-    // Find which sectionKey corresponds to currentStep
-    let count = 0;
-    outer: for (const group of sectionGroups) {
-      for (const section of group.sections) {
-        if (count === currentStep) {
-          const node = sectionRefs.current[section.key];
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          break outer;
-        }
-        count++;
-      }
-    }
-  }, [currentStep]);
 
   const FinalDataHeiUpdate = async () => {
     const payload = {
@@ -145,8 +130,8 @@ export default function MultiDiscplinaryU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 4,
-          form: ExtendedProfileMLTU,
+          questions: 3,
+          form: ExtendedProfileTEIU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
           questionData: data?.["extendedProfile"]?.["0"]?.questions,
@@ -162,7 +147,7 @@ export default function MultiDiscplinaryU({
           title: "1. Curriculum",
           questions: 8,
           total: curriculumFormCount,
-          form: CurriculumMLTU,
+          form: CurriculumTEIU,
           setCount: setCurriculumFormCount,
           questionData: data?.["a"]?.["1"]?.questions,
         },
@@ -172,7 +157,7 @@ export default function MultiDiscplinaryU({
           title: "2. Faculty Resources",
           questions: 3,
           total: facultyFormCount,
-          form: FacultyResourcesMLTU,
+          form: FacultyResourcesTEIU,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
         },
@@ -182,7 +167,7 @@ export default function MultiDiscplinaryU({
           title: "3. Infrastructure",
           questions: 6,
           total: infrastructureFormCount,
-          form: InfrastructureMLTU,
+          form: InfrastructureTEIU,
           setCount: setInfrastructureFormCount,
           questionData: data?.["a"]?.["3"]?.questions,
         },
@@ -192,7 +177,7 @@ export default function MultiDiscplinaryU({
           title: "4. Financial Resources & Management",
           questions: 3,
           total: financialFormCount,
-          form: FinancialResourcesMLTU,
+          form: FinancialResourcesTEIU,
           setCount: setFinancialFormCount,
           questionData: data?.["a"]?.["4"]?.questions,
         },
@@ -207,7 +192,7 @@ export default function MultiDiscplinaryU({
           title: "5. Learning & Teaching",
           questions: 7,
           total: learningTeachingFormCount,
-          form: LearningAndTeachingMLTU,
+          form: LearningAndTeachingTEIU,
           setCount: setLearningTeachingFormCount,
           questionData: data?.["b"]?.["5"]?.questions,
         },
@@ -217,7 +202,7 @@ export default function MultiDiscplinaryU({
           title: "6. Extended Curricular Engagements",
           questions: 7,
           total: extendedFormCount,
-          form: ExtendedCurricularMLTU,
+          form: ExtendedCurricularTEIU,
           setCount: setExtendedFormCount,
           questionData: data?.["b"]?.["6"]?.questions,
         },
@@ -227,7 +212,7 @@ export default function MultiDiscplinaryU({
           title: "7. Governance & Administration",
           questions: 7,
           total: governanceFormCount,
-          form: GovernanceAndAdministrationMLTU,
+          form: GovernanceAndAdministrationTEIU,
           setCount: setGovernanceFormCount,
           questionData: data?.["b"]?.["7"]?.questions,
         },
@@ -242,7 +227,7 @@ export default function MultiDiscplinaryU({
           title: "8. Student Outcomes",
           questions: 10,
           total: studentOutcomesFormCount,
-          form: StudentOutcomesMLTU,
+          form: StudentOutcomesTEIU,
           setCount: setStudentOutcomesFormCount,
           questionData: data?.["c"]?.["8"]?.questions,
         },
@@ -252,7 +237,7 @@ export default function MultiDiscplinaryU({
           title: "9. Research & Innovation Outcomes",
           questions: 7,
           total: researchInnovationFormCount,
-          form: ResearchAndInnovationMLTU,
+          form: ResearchAndInnovationTEIU,
           setCount: setResearchInnovationFormCount,
           questionData: data?.["c"]?.["9"]?.questions,
         },
@@ -262,7 +247,7 @@ export default function MultiDiscplinaryU({
           title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 7,
           total: sustainabilityFormCount,
-          form: SustainabilityOutcomesMLTU,
+          form: SustainabilityOutcomesTEIU,
           setCount: setSustainabilityFormCount,
           questionData: data?.["c"]?.["10"]?.questions,
         },
@@ -284,7 +269,7 @@ export default function MultiDiscplinaryU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.AFFILIATE
       );
       if (res) {
         setCurriculumFormCount(3);
@@ -304,17 +289,14 @@ export default function MultiDiscplinaryU({
   };
 
   const submitCurriculumForm1 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(8);
-
-        setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
     } catch (error) {
       notify({
@@ -329,18 +311,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
@@ -358,18 +337,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setInfrastructureFormCount(6);
@@ -387,18 +363,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
@@ -416,18 +389,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
@@ -445,18 +415,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setExtendedFormCount(6);
@@ -474,18 +441,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setGovernanceFormCount(10);
@@ -503,21 +467,18 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(3);
+        setStudentOutcomesFormCount(4);
       }
     } catch (error) {
       notify({
@@ -532,18 +493,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setResearchInnovationFormCount(7);
@@ -561,18 +519,15 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.MLT_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
         setSustainabilityFormCount(4);
@@ -590,8 +545,6 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -608,7 +561,6 @@ export default function MultiDiscplinaryU({
           stepValues?.form0Field1[0]?.year3
         ),
         sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
-
         lastThreeYearTeachersCountYear1: Number(
           stepValues?.form0Field2[0]?.year1
         ),
@@ -619,24 +571,28 @@ export default function MultiDiscplinaryU({
           stepValues?.form0Field2[0]?.year3
         ),
         sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
-
         lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
         sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
-
-        numberOfCoursesWithoutRepeatCount: Number(stepValues?.form0Field4),
-        sd_numberOfCoursesWithoutRepeatCount: stepValues?.form0Field4Doc,
       };
       submitCurriculumForm0(payload);
-    } else if (currentStep == 1) {
+    } else if (currentStep == 0) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
-          id: "1.1",
+          id: "1.1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
               ? [stepValues?.form1Curriculum1Doc]
               : null,
           isObeAligned: stepValues?.form1Curriculum1,
+          assessmentMapping: {
+            id: "1.1.2",
+            supportingDocuments:
+              stepValues?.form1Curriculum112 === "true"
+                ? [stepValues?.form1Curriculum112Doc]
+                : null,
+            hasProvisionForAssessmentMapping: stepValues?.form1Curriculum112,
+          },
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -662,7 +618,6 @@ export default function MultiDiscplinaryU({
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
-          hasCapstoneProjects: stepValues?.form1Curriculum46,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -696,11 +651,10 @@ export default function MultiDiscplinaryU({
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
           supportingDocuments: stepValues?.form1Curriculum84,
-          isFocusingOnMultiDisciplinaryLearning: stepValues?.form1Curriculum182,
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (currentStep == 2) {
+    } else if (currentStep == 1) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -717,13 +671,6 @@ export default function MultiDiscplinaryU({
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
-        facultyQualityMultidisciplinaryDto: {
-          id: "2.2.3.1",
-          teachersInMoreThanOneDisciplineCount: Number(
-            stepValues?.form2Faculty24
-          ),
-          supportingDocuments: stepValues?.form2Faculty24Doc,
-        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -734,35 +681,9 @@ export default function MultiDiscplinaryU({
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
         },
-        // facultyDevelopmentTrainingDto: {
-        //   id: "2.3.3.1",
-        //   facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty26),
-        //   supportingDocuments: stepValues?.form2Faculty26Doc,
-        // },
-        // facultyQualityIndustryExperienceDto: {
-        //   id: "2.2.3",
-        //   totalFacultyTeachingExperienceYears: Number(
-        //     stepValues?.form2Faculty23
-        //   ),
-        //   supportingDocuments: stepValues?.form2Faculty7Doc,
-        // },
-        // facultyDevelopmentResearchFocusDto: {
-        //   id: "2.2.3",
-        //   teachersInResearchDevelopmentProgramsCount: Number(
-        //     stepValues?.form2Faculty25
-        //   ),
-        //   supportingDocuments: stepValues?.form2Faculty7Doc,
-        // },
-        facultyDevelopmentMultidisciplinaryDto: {
-          id: "2.3.3.1",
-          facultyAttendedMultiDisciplineAreaCount: Number(
-            stepValues?.form2Faculty26
-          ),
-          supportingDocuments: stepValues?.form2Faculty26Doc,
-        },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (currentStep == 3) {
+    } else if (currentStep == 2) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -784,7 +705,7 @@ export default function MultiDiscplinaryU({
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 9) {
+              } else if (index === 8) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -859,8 +780,6 @@ export default function MultiDiscplinaryU({
           expenditureOnBooks: stepValues?.form3Infrastructure22[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
-          upgradedLibraryForMultidisciplinaryLearning:
-            stepValues?.form3Infrastructure23,
         },
         researchResources: {
           id: "3.3",
@@ -899,46 +818,31 @@ export default function MultiDiscplinaryU({
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (currentStep == 4) {
+    } else if (currentStep == 3) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         capitalData: {
           capitalIncome: {
-            id: "4.1.1.1",
+            id: "4.1.1",
             data: stepValues?.form4Financial12[0],
             supportingDocuments: stepValues?.form4Financial12Doc,
           },
           capitalExpenditure: {
-            id: "4.1.1.2",
+            id: "4.1.2",
             data: stepValues?.form4Financial14[0],
             supportingDocuments: stepValues?.form4Financial14Doc,
-          },
-          capitalIncomemultiDisciplinary: {
-            id: "4.1.2.1",
-            data: stepValues?.form4Financial23[0],
-            supportingDocuments: stepValues?.form4Financial23Doc,
-          },
-          capitalExpenditureMultiDisciplinary: {
-            id: "4.1.2.2",
-            data: stepValues?.form4Financial25[0],
-            supportingDocuments: stepValues?.form4Financial25Doc,
           },
         },
         revenueData: {
           revenueIncome: {
-            id: "4.2.1.1",
+            id: "4.2.1",
             data: stepValues?.form4Financial22[0],
             supportingDocuments: stepValues?.form4Financial21Doc,
           },
           revenueExpenditure: {
-            id: "4.2.1.2",
+            id: "4.2.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
-          },
-          revenueIncomeMultiDisciplinary: {
-            id: "4.2.2.1",
-            data: stepValues?.form4Financial42[0],
-            supportingDocuments: stepValues?.form4Financial42Doc,
           },
         },
         financialSustainabilityControls: {
@@ -952,7 +856,7 @@ export default function MultiDiscplinaryU({
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (currentStep == 5) {
+    } else if (currentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -1015,6 +919,8 @@ export default function MultiDiscplinaryU({
             stepValues?.form5AcademicGrievanceRedressal?.map(
               (item) => item?.optionId
             ),
+          grievanceOtherComponentDetails:
+            stepValues?.form5GrievanceRedressalOtherDetails,
           supportingDocuments: stepValues?.form5AcademicGrievanceRedressal?.map(
             (item) => item?.documents
           ),
@@ -1028,7 +934,7 @@ export default function MultiDiscplinaryU({
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (currentStep == 6) {
+    } else if (currentStep == 5) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -1103,7 +1009,7 @@ export default function MultiDiscplinaryU({
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (currentStep == 7) {
+    } else if (currentStep == 6) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -1196,21 +1102,16 @@ export default function MultiDiscplinaryU({
         facultyRetention: {
           id: "7.10",
           retentionPercentage: stepValues?.form7Field12,
-          // teachersWorkedInTheInstitution: stepValues?.form7Field13,
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (currentStep == 8) {
+    } else if (currentStep == 7) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
-          studentsAdmittedInMultidisciplinaryPrograms:
-            stepValues?.form8Student8121[0],
-          sanctionedSeatsInMultidisciplinaryPrograms:
-            stepValues?.form8Student8122[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -1235,22 +1136,19 @@ export default function MultiDiscplinaryU({
         // },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (currentStep == 9) {
+    } else if (currentStep == 8) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
-          multiDisciplinaryResearchProjects: stepValues?.form9External15[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
-          publicationsCount: stepValues?.form9External22,
-
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -1262,7 +1160,6 @@ export default function MultiDiscplinaryU({
           id: "9.4",
           phdsAwardedCount: stepValues?.form9External4,
           recognizedGuidesCount: stepValues?.form9External41,
-          phdsAwardedInMultiDisciplinaryAreaCount: stepValues?.form9External42,
           supportingDocuments: stepValues?.form9External4Doc,
         },
         researchFellowships: {
@@ -1283,8 +1180,6 @@ export default function MultiDiscplinaryU({
           consultancy: {
             projectsCount: stepValues?.form9External71[0],
             revenueGenerated: stepValues?.form9External73[0],
-            revenueGeneratedInMultiDisciplinaryArea:
-              stepValues?.form9External74[0],
           },
           training: {
             programsCount: stepValues?.form9External75[0],
@@ -1294,7 +1189,7 @@ export default function MultiDiscplinaryU({
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (currentStep == 10) {
+    } else if (currentStep == 9) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1467,6 +1362,31 @@ export default function MultiDiscplinaryU({
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
                             />
                           </Suspense>
+                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
+                            {globalIndex > 0 && (
+                              <Button
+                                variant="outlined"
+                                onClick={() =>
+                                  dispatch(setStep(globalIndex - 1))
+                                }
+                                sx={{ mr: 1 }}
+                              >
+                                {t("Back")}
+                              </Button>
+                            )}
+                            <Button
+                              variant="contained"
+                              disabled={
+                                isSubmitting ||
+                                disabled ||
+                                !item?.questionData ||
+                                Object.keys(item?.questionData).length === 0
+                              }
+                              onClick={submitForm}
+                            >
+                              {t("Save")}
+                            </Button>
+                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
