@@ -497,6 +497,7 @@ const StudentDetailsATC = () => {
                             ref={(el) => (inputRefs.current[index] = el)}
                           />
                           <TextField
+                            autoComplete="off"
                             fullWidth
                             placeholder={t("Choose a file")}
                             name={`uploads.${index}.file`}
