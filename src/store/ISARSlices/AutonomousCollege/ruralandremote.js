@@ -600,7 +600,7 @@ const initialState = {
 };
 
 const formWizardSlice = createSlice({
-  name: "isarraratcform",
+  name: "rar_auto_college",
   initialState,
   reducers: {
     saveRARATCStep: (state, action) => {

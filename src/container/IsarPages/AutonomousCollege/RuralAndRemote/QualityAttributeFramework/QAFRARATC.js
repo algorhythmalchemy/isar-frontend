@@ -69,7 +69,7 @@ const QAFRARATC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { RARATCCurrentStep, valuesA } = useSelector((s) => s.isarraratcform);
+  const { RARATCCurrentStep, valuesA } = useSelector((s) => s.rar_auto_college);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);

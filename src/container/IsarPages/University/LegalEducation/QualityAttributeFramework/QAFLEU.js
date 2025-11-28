@@ -71,7 +71,7 @@ const QAFLEU = () => {
   const router = useRouter();
 
   const { LEUniversityCurrentStep, valuesA } = useSelector(
-    (s) => s.isarleuform
+    (s) => s.le_university
   );
 
   const [loading, setLoading] = useState(false);

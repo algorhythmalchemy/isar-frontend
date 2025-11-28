@@ -71,7 +71,7 @@ const QAFSKU = () => {
   const router = useRouter();
 
   const { SKUniversityCurrentStep, valuesA } = useSelector(
-    (s) => s.isarskuform
+    (s) => s.sk_university
   );
 
   const [loading, setLoading] = useState(false);

@@ -75,7 +75,7 @@ const QAFTEIATC = () => {
   const router = useRouter();
 
   const { collegeTEIATCCurrentStep, valuesA } = useSelector(
-    (s) => s.isarteiatcform
+    (s) => s.tei_auto_college
   );
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);

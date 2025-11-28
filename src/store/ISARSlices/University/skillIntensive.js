@@ -585,7 +585,7 @@ const initialState = {
 };
 
 const formWizardSlice = createSlice({
-  name: "isarskuform",
+  name: "sk_university",
   initialState,
   reducers: {
     saveSKUniversityStep: (state, action) => {

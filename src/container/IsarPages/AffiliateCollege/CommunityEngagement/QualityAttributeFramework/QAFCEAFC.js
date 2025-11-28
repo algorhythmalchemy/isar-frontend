@@ -69,9 +69,7 @@ const QAFCEAFC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { collegeCEAFCCurrentStep, valuesA } = useSelector(
-    (s) => s.ce_afc_college
-  );
+  const { collegeCEAFCCurrentStep, valuesA } = useSelector((s) => s.ce_college);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);

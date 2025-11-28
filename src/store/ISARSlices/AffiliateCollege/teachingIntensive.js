@@ -401,7 +401,7 @@ const initialState = {
 };
 
 const formWizardSlice = createSlice({
-  name: "isarteiafcform",
+  name: "tei_college",
   initialState,
   reducers: {
     saveCollegeTEIAFCStep: (state, action) => {

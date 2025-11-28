@@ -664,7 +664,7 @@ const initialState = {
 };
 
 const formWizardSlice = createSlice({
-  name: "isarrsatcform",
+  name: "rs_auto_college",
   initialState,
   reducers: {
     saveRSATCStep: (state, action) => {

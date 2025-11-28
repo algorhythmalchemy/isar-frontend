@@ -70,7 +70,7 @@ const QAFCEATC = () => {
   const router = useRouter();
 
   const { collegCEATCCurrentStep, valuesA } = useSelector(
-    (s) => s.isarceatcform
+    (s) => s.ce_auto_college
   );
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);

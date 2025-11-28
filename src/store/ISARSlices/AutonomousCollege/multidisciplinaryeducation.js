@@ -729,7 +729,7 @@ const initialState = {
 };
 
 const formWizardSlice = createSlice({
-  name: "isarmltatcform",
+  name: "mlt_auto_college",
   initialState,
   reducers: {
     saveMLTATCStep: (state, action) => {

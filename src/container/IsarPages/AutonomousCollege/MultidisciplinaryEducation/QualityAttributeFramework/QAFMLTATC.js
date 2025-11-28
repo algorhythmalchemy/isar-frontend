@@ -69,7 +69,7 @@ const QAFMLTATC = () => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { MLTATCCurrentStep, valuesA } = useSelector((s) => s.isarmltatcform);
+  const { MLTATCCurrentStep, valuesA } = useSelector((s) => s.mlt_auto_college);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);

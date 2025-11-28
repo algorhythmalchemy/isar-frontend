@@ -4,25 +4,25 @@ import alertReducer from "./alertSlice";
 import instituteSlice from "./instituteSlice";
 import isarAFCSlice from "./isarAFCSlice";
 import isarATCSlice from "./isarATCSlice";
-import isarLEUSlice from "./ISARSlices/University/legalEducation";
-import isarSKUSlice from "./ISARSlices/University/skillIntensive";
 import isarqualityform from "./isarQualitySlice";
 import irbaClarificationReducer from "./irbaClarificationSlice";
 import universityBasicSlice from "./universityBasicEligibilitySlice";
 import uiHelperSlice from "./uiHelperSlice";
-import RARATCSLICE from "./ISARSlices/AutonomousCollege/ruralandremote";
-import TEIAFCSLICE from "./ISARSlices/AffiliateCollege/teachingIntensive";
-import RSATCSLICE from "./ISARSlices/AutonomousCollege/researchintensive";
-import MLTATCSLICE from "./ISARSlices/AutonomousCollege/multidisciplinaryeducation";
+import HSUSlice from "./ISARSlices/University/healthScience";
+import SKUSlice from "./ISARSlices/University/skillIntensive";
+import LEUSlice from "./ISARSlices/University/legalEducation";
 import RSUSlice from "./ISARSlices/University/researchIntensive";
+import CEUSlice from "./ISARSlices/University/communityEngagement";
 import TEIUSlice from "./ISARSlices/University/teachingIntensive";
 import MLTUSlice from "./ISARSlices/University/multidiscplinary";
 import RARUSlice from "./ISARSlices/University/ruralAndRemote";
+import TEIAFCSlice from "./ISARSlices/AffiliateCollege/teachingIntensive";
+import CEAFCSlice from "./ISARSlices/AffiliateCollege/communityEngagement";
 import TEIATCSlice from "./ISARSlices/AutonomousCollege/teachingintensive";
-import CEATC from "./ISARSlices/AutonomousCollege/communityengagement";
-import CEAFC from "./ISARSlices/AffiliateCollege/communityEngagement";
-import CEUSlice from "./ISARSlices/University/communityEngagement";
-import HSUSlice from "./ISARSlices/University/healthScience";
+import CEATCSlice from "./ISARSlices/AutonomousCollege/communityengagement";
+import RARATCSlice from "./ISARSlices/AutonomousCollege/ruralandremote";
+import MLTATCSlice from "./ISARSlices/AutonomousCollege/multidisciplinaryeducation";
+import RSATCSlice from "./ISARSlices/AutonomousCollege/researchintensive";
 
 // import { loadThemeValueState } from "./preLoadUiHelperSlice";
 
@@ -37,21 +37,33 @@ const store = configureStore({
     irbaClarification: irbaClarificationReducer,
     isarafcform: isarAFCSlice,
     isaratcform: isarATCSlice,
-    isarleuform: isarLEUSlice,
-    isarraratcform: RARATCSLICE,
-    isarteiafcform: TEIAFCSLICE,
-    isarskuform: isarSKUSlice,
-    isarrsatcform: RSATCSLICE,
-    isarmltatcform: MLTATCSLICE,
+
+    // ISAR - University Slices
+    hs_university: HSUSlice,
+    sk_university: SKUSlice,
+    le_university: LEUSlice,
     rs_university: RSUSlice,
+    ce_university: CEUSlice,
     tei_university: TEIUSlice,
     mlt_university: MLTUSlice,
     rar_university: RARUSlice,
-    isarteiatcform: TEIATCSlice,
-    isarceatcform: CEATC,
-    ce_afc_college: CEAFC,
-    ce_university: CEUSlice,
-    hs_university: HSUSlice,
+
+    // ISAR - Affiliate College Slices
+    // hs_college: HSAFCSlice,
+    // le_college: LEAFCSlice,
+    // te_college: TEIAFCSlice,
+    tei_college: TEIAFCSlice,
+    ce_college: CEAFCSlice,
+    // rar_college: RARAFCSlice,
+    // mlt_college: MLTAFCSlice,
+    // rs_college: RSAFCSlice,
+
+    // ISAR - Autonomous College Slices
+    tei_auto_college: TEIATCSlice,
+    ce_auto_college: CEATCSlice,
+    rar_auto_college: RARATCSlice,
+    mlt_auto_college: MLTATCSlice,
+    rs_auto_college: RSATCSlice,
   },
   // preloadedState: {
   //   ui: persistedThemeState,
