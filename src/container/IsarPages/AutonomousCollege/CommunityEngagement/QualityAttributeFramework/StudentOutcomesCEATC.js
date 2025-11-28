@@ -603,17 +603,9 @@ const StudentOutcomesCEATC = ({ setCountValue }) => {
       </Grid>
 
       {/* 8.4 Learning Experience */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t(
-                  "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                )}
-              </Typography>
-              <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -642,7 +634,6 @@ const StudentOutcomesCEATC = ({ setCountValue }) => {
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
                   {form8Student4Doc.value.map((item, idx) => (
                     <Box
@@ -684,7 +675,7 @@ const StudentOutcomesCEATC = ({ setCountValue }) => {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

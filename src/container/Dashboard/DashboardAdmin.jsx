@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -7,11 +7,8 @@ import {
   Tabs,
   Tab,
   Box,
-  Chip,
-  Divider,
   useTheme,
   Avatar,
-  LinearProgress,
   useMediaQuery,
   Button,
   CircularProgress,
@@ -38,6 +35,7 @@ import { useRouter } from "next/router";
 import routes from "@/utils/routes";
 import { getDashboardStatistics } from "@/lib/axiosApiServices";
 import { useTranslation } from "react-i18next";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 
 const AdminDashboard = () => {
   const { t } = useTranslation();
@@ -50,6 +48,9 @@ const AdminDashboard = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const [showAllActivities, setShowAllActivities] = useState(false);
   const handleTabChange = (event, newValue) => setActiveTab(newValue);
+  const isXL = useMediaQuery(theme.breakpoints.up("xl"));
+  const isLG = useMediaQuery(theme.breakpoints.only("lg"));
+  const sliceCount = isXL ? 4 : isLG ? 3 : 2;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -113,11 +114,7 @@ const AdminDashboard = () => {
     fetchData();
   }, []);
 
-  const COLORS = [
-    theme.palette.primary.main,
-    theme.palette.secondary.main,
-    theme.palette.info.main,
-  ];
+  const COLORS = ["#162F6A", "#5279D7"];
 
   const renderBarChart = (data) => {
     if (!data) return null;
@@ -129,9 +126,10 @@ const AdminDashboard = () => {
     }));
 
     return (
-      <ResponsiveContainer width="100%" height={isSmallScreen ? 200 : 280}>
+      <ResponsiveContainer width="100%" height={isSmallScreen ? 200 : 190}>
         <BarChart
           data={chartData}
+          barSize={isSmallScreen ? 20 : 15} // ⬅️ Resize bar here
           margin={{
             top: 20,
             right: isSmallScreen ? 10 : 20,
@@ -143,6 +141,7 @@ const AdminDashboard = () => {
           <XAxis dataKey="name" />
           <YAxis />
           <RechartsTooltip
+            cursor={{ fill: "#f6f6f6" }}
             contentStyle={{
               backgroundColor: theme.palette.background.default,
               borderColor: theme.palette.divider,
@@ -153,13 +152,13 @@ const AdminDashboard = () => {
           <Legend />
           <Bar
             dataKey="New Registration"
-            fill={theme.palette.primary.main}
+            fill={"#FFC107"}
             radius={[4, 4, 0, 0]}
             animationDuration={1500}
           />
           <Bar
             dataKey="Total"
-            fill={theme.palette.secondary.main}
+            fill={"#162F6A"}
             radius={[4, 4, 0, 0]}
             animationDuration={1500}
           />
@@ -186,14 +185,14 @@ const AdminDashboard = () => {
           ];
 
     return (
-      <ResponsiveContainer width="100%" height={isSmallScreen ? 200 : 250}>
+      <ResponsiveContainer width="100%" height={isSmallScreen ? 200 : 190}>
         <PieChart>
           <Pie
             data={data}
             cx="50%"
             cy="50%"
             labelLine={false}
-            outerRadius={isSmallScreen ? 70 : 90}
+            outerRadius={isSmallScreen ? 70 : 75}
             fill={theme.palette.warning.main}
             dataKey="value"
             label={({
@@ -323,10 +322,8 @@ const AdminDashboard = () => {
     <Box
       sx={{
         p: isSmallScreen ? 2 : 3,
-        width: "100%",
-        backgroundColor: theme.palette.grey[50],
+        backgroundColor: "transparent",
         overflowX: "hidden",
-        height: "100vh",
         display: "flex",
         flexDirection: "column",
       }}
@@ -337,10 +334,6 @@ const AdminDashboard = () => {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          maxWidth: 1800,
-          mx: "auto",
-          width: "100%",
-          px: isSmallScreen ? 2 : 4,
         }}
       >
         {/* Top Row - Stats Cards */}
@@ -349,9 +342,7 @@ const AdminDashboard = () => {
           spacing={isSmallScreen ? 2 : 3}
           sx={{
             mb: isSmallScreen ? 2 : 3,
-            justifyContent: "center",
             alignItems: "center",
-            width: "100%",
           }}
         >
           {/* First Card - Total IRBA */}
@@ -361,32 +352,17 @@ const AdminDashboard = () => {
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "48%",
             }}
           >
             <Card
+              variant="outlined"
               sx={{
+                backgroundColor: "transparent",
                 height: "100%",
-                minHeight: isSmallScreen ? "180px" : "220px",
-                boxShadow: theme.shadows[1],
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-2px)",
-                  boxShadow: theme.shadows[3],
-                },
-                borderRadius: "12px",
-                background: `linear-gradient(135deg, ${theme.palette.warning.main} 0%, ${theme.palette.background.paper} 100%)`,
+                border: `2px solid #162f4b`,
+                borderRadius: 3,
                 position: "relative",
                 overflow: "hidden",
-                "&:before": {
-                  content: '""',
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "4px",
-                  backgroundColor: theme.palette.warning.main,
-                },
               }}
             >
               <CardContent
@@ -411,44 +387,25 @@ const AdminDashboard = () => {
                 >
                   <Box>
                     <Typography
-                      variant="subtitle1"
+                      variant="h6"
                       color="text.secondary"
                       gutterBottom
-                      sx={{
-                        fontWeight: 600,
-                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
-                        color: theme.palette.getContrastText(
-                          theme.palette.warning.main
-                        ),
-                      }}
                     >
                       {t("Total IRBA")}
                     </Typography>
-                    <Typography
-                      variant={isSmallScreen ? "h4" : "h3"}
-                      component="div"
-                      sx={{
-                        fontWeight: 700,
-                        color: theme.palette.getContrastText(
-                          theme.palette.warning.main
-                        ),
-                        lineHeight: 1.2,
-                      }}
-                    >
+                    <Typography variant={isSmallScreen ? "h4" : "h1"}>
                       {dashboardData.cards[0]?.value || 0}
                     </Typography>
                   </Box>
-                  <Avatar
-                    sx={{
-                      bgcolor: theme.palette.background.paper,
-                      color: theme.palette.warning.main,
-                      width: isSmallScreen ? 40 : 44,
-                      height: isSmallScreen ? 40 : 44,
-                      boxShadow: theme.shadows[1],
+                  <img
+                    src="/dashboardImages/checkImage.png"
+                    alt="IRBA Icon"
+                    style={{
+                      width: 40,
+                      height: 40,
+                      objectFit: "contain",
                     }}
-                  >
-                    <SchoolIcon fontSize={isSmallScreen ? "medium" : "large"} />
-                  </Avatar>
+                  />
                 </Box>
 
                 {/* College/University stats */}
@@ -458,13 +415,12 @@ const AdminDashboard = () => {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      mb: 0.5,
                     }}
                   >
                     <Typography
-                      variant="body2"
+                      gutterBottom
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
                         color: theme.palette.getContrastText(
                           theme.palette.warning.main
                         ),
@@ -474,10 +430,8 @@ const AdminDashboard = () => {
                       {t("College")}
                     </Typography>
                     <Typography
-                      variant="body2"
-                      fontWeight="bold"
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
                         color: theme.palette.getContrastText(
                           theme.palette.warning.main
                         ),
@@ -494,9 +448,8 @@ const AdminDashboard = () => {
                     }}
                   >
                     <Typography
-                      variant="body2"
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
                         color: theme.palette.getContrastText(
                           theme.palette.warning.main
                         ),
@@ -506,10 +459,8 @@ const AdminDashboard = () => {
                       {t("University")}
                     </Typography>
                     <Typography
-                      variant="body2"
-                      fontWeight="bold"
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
                         color: theme.palette.getContrastText(
                           theme.palette.warning.main
                         ),
@@ -518,28 +469,6 @@ const AdminDashboard = () => {
                       {dashboardData.cards[0]?.university || 0}
                     </Typography>
                   </Box>
-                </Box>
-
-                <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <LinearProgress
-                    variant="determinate"
-                    value={
-                      (dashboardData.cards[0]?.college /
-                        (dashboardData.cards[0]?.value || 1)) *
-                      100
-                    }
-                    sx={{
-                      flexGrow: 1,
-                      height: 6,
-                      borderRadius: 3,
-                      backgroundColor: "rgba(255,255,255,0.2)",
-                      "& .MuiLinearProgress-bar": {
-                        backgroundColor: theme.palette.getContrastText(
-                          theme.palette.warning.main
-                        ),
-                      },
-                    }}
-                  />
                 </Box>
               </CardContent>
             </Card>
@@ -552,32 +481,20 @@ const AdminDashboard = () => {
             sx={{
               display: "flex",
               flexDirection: "column",
-              minWidth: isSmallScreen ? "100%" : "48%",
             }}
           >
             <Card
+              variant="outlined"
               sx={{
                 height: "100%",
-                minHeight: isSmallScreen ? "180px" : "220px",
-                boxShadow: theme.shadows[1],
-                transition: "all 0.3s ease",
-                "&:hover": {
-                  transform: "translateY(-2px)",
-                  boxShadow: theme.shadows[3],
-                },
-                borderRadius: "12px",
-                background: `linear-gradient(135deg, ${theme.palette.success.main} 0%, ${theme.palette.background.paper} 100%)`,
+                backgroundColor: "transparent",
+
+                border: `2px solid #162f4b`,
+
+                borderRadius: 3,
+
                 position: "relative",
                 overflow: "hidden",
-                "&:before": {
-                  content: '""',
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: "4px",
-                  backgroundColor: theme.palette.success.main,
-                },
               }}
             >
               <CardContent
@@ -602,46 +519,25 @@ const AdminDashboard = () => {
                 >
                   <Box>
                     <Typography
-                      variant="subtitle1"
+                      variant="h6"
                       color="text.secondary"
                       gutterBottom
-                      sx={{
-                        fontWeight: 600,
-                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
-                        color: theme.palette.getContrastText(
-                          theme.palette.success.main
-                        ),
-                      }}
                     >
                       {t("Total ISAR")}
                     </Typography>
-                    <Typography
-                      variant={isSmallScreen ? "h4" : "h3"}
-                      component="div"
-                      sx={{
-                        fontWeight: 700,
-                        color: theme.palette.getContrastText(
-                          theme.palette.success.main
-                        ),
-                        lineHeight: 1.2,
-                      }}
-                    >
+                    <Typography variant={isSmallScreen ? "h4" : "h1"}>
                       {dashboardData.cards[1]?.value || 0}
                     </Typography>
                   </Box>
-                  <Avatar
-                    sx={{
-                      bgcolor: theme.palette.background.paper,
-                      color: theme.palette.success.main,
-                      width: isSmallScreen ? 40 : 44,
-                      height: isSmallScreen ? 40 : 44,
-                      boxShadow: theme.shadows[1],
+                  <img
+                    src="/dashboardImages/checkImage.png"
+                    alt="ISAR Icon"
+                    style={{
+                      width: 40,
+                      height: 40,
+                      objectFit: "contain",
                     }}
-                  >
-                    <CheckCircleIcon
-                      fontSize={isSmallScreen ? "medium" : "large"}
-                    />
-                  </Avatar>
+                  />
                 </Box>
 
                 {/* College/University stats */}
@@ -651,15 +547,15 @@ const AdminDashboard = () => {
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      mb: 0.5,
+                      // mb: 0.5,
                     }}
                   >
                     <Typography
-                      variant="body2"
+                      variant="h6"
+                      gutterBottom
                       sx={{
-                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
                         color: theme.palette.getContrastText(
-                          theme.palette.success.main
+                          theme.palette.warning.main
                         ),
                         opacity: 0.9,
                       }}
@@ -667,12 +563,10 @@ const AdminDashboard = () => {
                       {t("College")}
                     </Typography>
                     <Typography
-                      variant="body2"
-                      fontWeight="bold"
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
                         color: theme.palette.getContrastText(
-                          theme.palette.success.main
+                          theme.palette.warning.main
                         ),
                       }}
                     >
@@ -687,11 +581,10 @@ const AdminDashboard = () => {
                     }}
                   >
                     <Typography
-                      variant="body2"
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
                         color: theme.palette.getContrastText(
-                          theme.palette.success.main
+                          theme.palette.warning.main
                         ),
                         opacity: 0.9,
                       }}
@@ -699,40 +592,16 @@ const AdminDashboard = () => {
                       {t("University")}
                     </Typography>
                     <Typography
-                      variant="body2"
-                      fontWeight="bold"
+                      variant="h6"
                       sx={{
-                        fontSize: isSmallScreen ? "0.875rem" : "1rem",
                         color: theme.palette.getContrastText(
-                          theme.palette.success.main
+                          theme.palette.warning.main
                         ),
                       }}
                     >
                       {dashboardData.cards[1]?.university || 0}
                     </Typography>
                   </Box>
-                </Box>
-
-                <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <LinearProgress
-                    variant="determinate"
-                    value={
-                      (dashboardData.cards[1]?.college /
-                        (dashboardData.cards[1]?.value || 1)) *
-                      100
-                    }
-                    sx={{
-                      flexGrow: 1,
-                      height: 6,
-                      borderRadius: 3,
-                      backgroundColor: "rgba(255,255,255,0.2)",
-                      "& .MuiLinearProgress-bar": {
-                        backgroundColor: theme.palette.getContrastText(
-                          theme.palette.success.main
-                        ),
-                      },
-                    }}
-                  />
                 </Box>
               </CardContent>
             </Card>
@@ -749,21 +618,18 @@ const AdminDashboard = () => {
           }}
         >
           {/* Registration Overview */}
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 4 }}>
             <Card
+              variant="outlined"
               sx={{
-                height: "100%",
-                minHeight: "250px",
-                boxShadow: theme.shadows[1],
-                borderRadius: "12px",
-                transition: "box-shadow 0.3s ease",
-                "&:hover": { boxShadow: theme.shadows[3] },
+                borderRadius: 3,
+                border: `2px solid #162f4b`,
               }}
             >
               <CardContent
                 sx={{
                   p: isSmallScreen ? 2 : 3,
-                  height: "100%",
+                  // height: "100%",
                   display: "flex",
                   flexDirection: "column",
                 }}
@@ -776,14 +642,7 @@ const AdminDashboard = () => {
                     mb: isSmallScreen ? 1 : 2,
                   }}
                 >
-                  <Typography
-                    variant="h6"
-                    component="h2"
-                    sx={{
-                      fontWeight: 600,
-                      fontSize: isSmallScreen ? "1rem" : "1.25rem",
-                    }}
-                  >
+                  <Typography variant="h6">
                     {t("Registration Overview")}
                   </Typography>
                 </Box>
@@ -833,15 +692,15 @@ const AdminDashboard = () => {
           </Grid>
 
           {/* Institution Distribution */}
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 4 }}>
             <Card
+              variant="outlined"
               sx={{
-                height: "100%",
-                minHeight: "250px",
-                boxShadow: theme.shadows[1],
-                borderRadius: "12px",
-                transition: "box-shadow 0.3s ease",
-                "&:hover": { boxShadow: theme.shadows[3] },
+                borderRadius: 3,
+                border: `2px solid #162f4b`,
+                height: "auto",
+                backgroundColor: "transparent",
+                height: "auto",
               }}
             >
               <CardContent
@@ -852,18 +711,6 @@ const AdminDashboard = () => {
                   flexDirection: "column",
                 }}
               >
-                {/* <Typography
-                  variant="h6"
-                  component="h2"
-                  sx={{
-                    fontWeight: 600,
-                    fontSize: isSmallScreen ? "1rem" : "1.25rem",
-                    mb: isSmallScreen ? 1 : 2,
-                  }}
-                >
-                  Institution Distribution
-                </Typography> */}
-
                 <Box
                   sx={{
                     display: "flex",
@@ -872,22 +719,29 @@ const AdminDashboard = () => {
                     mb: isSmallScreen ? 1 : 2,
                   }}
                 >
-                  <Typography
-                    variant="h6"
-                    component="h2"
-                    sx={{
-                      fontWeight: 600,
-                      fontSize: isSmallScreen ? "1rem" : "1.25rem",
-                    }}
-                  >
+                  <Typography variant="h6">
                     {t("Institution Distribution")}
                   </Typography>
+                </Box>
+
+                {renderPieChart()}
+                <Box
+                  sx={{
+                    mt: 2,
+                    mb: 5,
+                    display: "flex",
+                    justifyContent: "center",
+                    flexWrap: "wrap",
+                    gap: 1,
+                  }}
+                >
                   <Button
+                    variant="outlined"
                     size="small"
                     color="primary"
                     sx={{
                       textTransform: "none",
-                      fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                      borderRadius: 2,
                     }}
                     onClick={() => {
                       router.push(routes.ALLINSTITUTES);
@@ -896,46 +750,20 @@ const AdminDashboard = () => {
                     {t("View All Institution")}
                   </Button>
                 </Box>
-
-                {renderPieChart()}
-                <Box
-                  sx={{
-                    mt: 1,
-                    display: "flex",
-                    justifyContent: "center",
-                    flexWrap: "wrap",
-                    gap: 1,
-                  }}
-                >
-                  {["College", "University"].map((label, index) => (
-                    <Chip
-                      key={label}
-                      label={label}
-                      size="small"
-                      sx={{
-                        backgroundColor: COLORS[index % COLORS.length],
-                        color: theme.palette.getContrastText(
-                          COLORS[index % COLORS.length]
-                        ),
-                        fontSize: isSmallScreen ? "0.625rem" : "0.75rem",
-                      }}
-                    />
-                  ))}
-                </Box>
               </CardContent>
             </Card>
           </Grid>
 
           {/* Notifications (10 activities) */}
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 4 }}>
             <Card
+              variant="outlined"
               sx={{
-                height: "100%",
-                minHeight: "250px",
-                boxShadow: theme.shadows[1],
-                borderRadius: "12px",
-                transition: "box-shadow 0.3s ease",
-                "&:hover": { boxShadow: theme.shadows[3] },
+                borderRadius: 3,
+                border: `2px solid #162f4b`,
+                height: "auto",
+
+                height: "auto",
               }}
             >
               <CardContent
@@ -965,11 +793,13 @@ const AdminDashboard = () => {
                     {t("Notifications")}
                   </Typography>
                   <Button
+                    variant="outlined"
                     size="small"
                     color="primary"
                     sx={{
                       textTransform: "none",
                       fontSize: isSmallScreen ? "0.75rem" : "0.875rem",
+                      borderRadius: 2,
                     }}
                     onClick={() => setShowAllActivities(!showAllActivities)}
                     disabled={dashboardData.recentActivities.length <= 5}
@@ -980,8 +810,6 @@ const AdminDashboard = () => {
                 <Box
                   sx={{
                     flex: 1,
-                    maxHeight: "100%",
-                    overflow: "auto",
                     pr: 1,
                     "&::-webkit-scrollbar": { width: "6px" },
                     "&::-webkit-scrollbar-track": {
@@ -997,7 +825,7 @@ const AdminDashboard = () => {
                   {dashboardData.recentActivities.length > 0 ? (
                     (showAllActivities
                       ? dashboardData.recentActivities
-                      : dashboardData.recentActivities.slice(0, 5)
+                      : dashboardData.recentActivities.slice(0, sliceCount)
                     ).map((activity) => (
                       <Box
                         key={activity.id}
@@ -1023,20 +851,17 @@ const AdminDashboard = () => {
                         >
                           <Avatar
                             sx={{
-                              bgcolor:
-                                activity.type === "college"
-                                  ? theme.palette.info.main
-                                  : theme.palette.warning.main,
+                              bgcolor: "#EDEEFC",
+
                               width: isSmallScreen ? 32 : 36,
                               height: isSmallScreen ? 32 : 36,
                               mr: 1.5,
                             }}
                           >
-                            {activity.type === "college" ? (
-                              <SchoolIcon fontSize="small" />
-                            ) : (
-                              <EventIcon fontSize="small" />
-                            )}
+                            <NotificationsNoneIcon
+                              fontSize="small"
+                              sx={{ color: "#162f4b" }}
+                            />
                           </Avatar>
                           <Box sx={{ flex: 1 }}>
                             <Typography
@@ -1050,7 +875,7 @@ const AdminDashboard = () => {
                               }}
                             >
                               {t(activity.title)}
-                              {/* {activity.title} */}
+
                               {activity.unread && (
                                 <Box
                                   component="span"
@@ -1079,13 +904,6 @@ const AdminDashboard = () => {
                             </Typography>
                           </Box>
                         </Box>
-                        <Divider
-                          sx={{
-                            mt: 1,
-                            borderColor: theme.palette.divider,
-                            opacity: 0.5,
-                          }}
-                        />
                       </Box>
                     ))
                   ) : (

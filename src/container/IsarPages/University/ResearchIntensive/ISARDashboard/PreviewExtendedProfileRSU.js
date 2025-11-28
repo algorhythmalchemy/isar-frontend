@@ -119,7 +119,7 @@ const PreviewExtendedProfileRSU = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
