@@ -288,7 +288,7 @@ function StudentOutcomesRRLAFC({ setCountValue }) {
               <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                 <Typography variant="h6">
                   {t(
-                    "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years_____ "
+                    "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years"
                   )}
                 </Typography>
               </Box>
