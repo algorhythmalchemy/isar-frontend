@@ -26,8 +26,16 @@ import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const CurriculumHSAFC = ({ setCountValue }) => {
+const CurriculumHSAFC = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -125,6 +133,9 @@ const CurriculumHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.1"
+          key={"1.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -161,9 +172,22 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                   )}
                 >
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
+                  {errorForm1CurriculumAcademic.touched &&
+                    errorForm1CurriculumAcademic.error && (
+                      <FormHelperText>
+                        {errorForm1CurriculumAcademic.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
 
@@ -199,6 +223,13 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                          "rejected"
+                      }
                       QuestionId={"1.8"}
                       nameFile={`form1CurriculumAcademicDoc[${idx}].fileId`}
                       namepreviewUrl={`form1CurriculumAcademicDoc[${idx}].previewUrl`}
@@ -208,23 +239,6 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
                     />
 
                     {form1CurriculumAcademicDoc.value.length > 1 && (
@@ -257,6 +271,27 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.1"
+                />
+              )}
+
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -266,6 +301,9 @@ const CurriculumHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.2"
+          key={"1.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -305,6 +343,13 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                 >
                   {/* Pass only the string name (not value) */}
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
                     QuestionId={"1.2"}
                     name={form1CurriculumIndian.name}
                     value={form1CurriculumIndian.value}
@@ -314,9 +359,36 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                       t("None of the above"),
                     ]}
                   />
+                  {errorForm1CurriculumIndian.touched &&
+                    errorForm1CurriculumIndian.error && (
+                      <FormHelperText>
+                        {errorForm1CurriculumIndian.error}
+                      </FormHelperText>
+                    )}
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.2"
+                />
+              )}
+
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -326,6 +398,9 @@ const CurriculumHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.3"
+          key={"1.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -352,6 +427,13 @@ const CurriculumHSAFC = ({ setCountValue }) => {
               )}
             >
               <MultiSelectCheckboxField
+                disabled={
+                  disabled ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision ===
+                    undefined ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision !==
+                    "rejected"
+                }
                 QuestionId={"1.3"}
                 name={form1CurriculumFeedback.name}
                 value={form1CurriculumFeedback.value}
@@ -363,7 +445,34 @@ const CurriculumHSAFC = ({ setCountValue }) => {
                   t("None of the above"),
                 ]}
               />
+              {errorForm1CurriculumFeedback.touched &&
+                errorForm1CurriculumFeedback.error && (
+                  <FormHelperText>
+                    {errorForm1CurriculumFeedback.error}
+                  </FormHelperText>
+                )}
             </FormControl>
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.3"
+                />
+              )}
+
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

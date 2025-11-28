@@ -27,10 +27,20 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FormHelperText from "@mui/material/FormHelperText";
+import { useDispatch } from "react-redux";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const LearningAndTeachingHSAFC = ({ setCountValue }) => {
+const LearningAndTeachingHSAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
+  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
@@ -196,18 +206,28 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.1"
+          key={"5.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
+              <Typography variant="h6">
+                {t("5.1 Pedagogical Approaches")}
+              </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.1.1 Teaching-learning strategies include
+                  {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
@@ -219,7 +239,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Problem-based Learning",
                     "Evidence-based medicine and practice through appropriate incorporation of e- resource ",
                     "Community-based learning",
-                    "Any other",
+                    t("Any other, please specify"),
                   ]}
                 />
               </Grid>
@@ -247,6 +267,11 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   )}
                 >
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form5AdvancedStrategiesCount.name}
                     value={form5AdvancedStrategiesCount.value}
                   />
@@ -262,6 +287,11 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   programme relating to:
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5AdvancedStrategies"
                   value={form5AdvancedStrategies.value}
                   otherDetailsName="form5OtherStrategyDetails"
@@ -275,6 +305,27 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.1"
+                />
+              )}
+
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -284,18 +335,25 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.2"
+          key={"5.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.2 Learning Management System
+                {t("5.2 Learning Management System")}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
-                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
+                      t(
+                        "Screen shots/Web-link of selected LMS modules should reflect institution name"
+                      ),
+                      t(
+                        "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -306,22 +364,49 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.2.1 Effective use of the Institution’s LMS is reflected
-                  through the following:
+                  {t(
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    "Sharing teaching materials",
-                    "Discussion forum and chat rooms",
-                    "Submission of Assignments",
-                    "Assessment of outcomes",
+                    t("Sharing teaching materials"),
+                    t("Discussion forum and chat rooms"),
+                    t("Submission of Assignments"),
+                    t("Assessment of outcomes"),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.2"
+                />
+              )}
+
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -331,6 +416,9 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.3"
+          key={"5.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
@@ -360,6 +448,11 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   incorporating
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5HolisticApproach"
                   value={form5HolisticApproach.value}
                   options={[
@@ -377,9 +470,13 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  5.3.2 Internships, Projects, etc.
+                  {t("5.3 Internships,Projects, etc.")}
                 </Typography>
-                <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
+                <HelpTooltip
+                  title={t(
+                    "Relevant proof showing timely handing over of degree certificates"
+                  )}
+                />
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -389,9 +486,10 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
               </Box>
             </Box>
             <Grid container direction="column" spacing={2}>
-              <Typography variant="h6">
-                Percentage of students undertaking projects, internships, and
-                on-the-job-training (OJT) during the last three years
+              <Typography>
+                {t(
+                  "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+                )}
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
@@ -401,6 +499,11 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                   years
                 </Typography>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form5InternshipDataYearsCount.name}
                   value={form5InternshipDataYearsCount.value}
                   option={[
@@ -412,16 +515,26 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Academic Calendar attested by the competent authority (Registrar)",
-                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
-                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
-                          "Examination timetable released by the Controller of Examination",
-                          "Notification/Invitation reflecting the date of Convocation held",
+                          t(
+                            "Academic Calendar attested by the competent authority (Registrar)"
+                          ),
+                          t(
+                            "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period"
+                          ),
+                          t(
+                            "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise"
+                          ),
+                          t(
+                            "Examination timetable released by the Controller of Examination"
+                          ),
+                          t(
+                            "Notification/Invitation reflecting the date of Convocation held"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -441,6 +554,11 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"5.3.2"}
                       namepreviewUrl={`form5InternshipSupportingDocument[${idx}].previewUrl`}
                       namePurpose={`form5InternshipSupportingDocument[${idx}].purpose`}
@@ -450,32 +568,15 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated =
-                          form5InternshipSupportingDocument.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                        dispatch(
-                          saveStep({
-                            form5InternshipSupportingDocument: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form5InternshipSupportingDocument.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                        dispatch(
-                          saveStep({
-                            form5InternshipSupportingDocument: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form5InternshipSupportingDocument.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form5InternshipSupportingDocument", idx)
@@ -491,6 +592,11 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                       form5InternshipSupportingDocument.value.length - 1 &&
                       form5InternshipSupportingDocument.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd(
@@ -508,6 +614,27 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.3"
+                />
+              )}
+
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -517,20 +644,28 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.4"
+          key={"5.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.4 Catering to Learning Diversity
+                {t("5.4 Catering to Learning Diversity")}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.4.1 Support for Differential Learning includes:
+                  {t("5.4.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
@@ -544,6 +679,27 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.4"
+                />
+              )}
+
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

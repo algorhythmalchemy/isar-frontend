@@ -26,8 +26,16 @@ import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FacultyResourcesHSAFC = ({ setCountValue }) => {
+const FacultyResourcesHSAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -220,6 +228,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.1"
+          key={"2.1"}
+          ref={Ref}
         >
           <CardContent>
             <Typography variant="h6">
@@ -246,6 +257,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.2"
+          key={"2.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -335,6 +349,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={
                       form2FacultyTeachersWithDoctoralOrEquivalentCount.name
                     }
@@ -377,6 +396,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyQualityDoctoralDoc1[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyQualityDoctoralDoc1[${idx}].previewUrl`}
                       namePurpose={`form2FacultyQualityDoctoralDoc1[${idx}].purpose`}
@@ -412,6 +436,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityDoctoralDoc1.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form2FacultyQualityDoctoralDoc1", idx)
@@ -427,6 +456,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {idx === form2FacultyQualityDoctoralDoc1.value.length - 1 &&
                       form2FacultyQualityDoctoralDoc1.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd(
@@ -467,6 +501,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2FacultyTotalFacultyTeachingExperienceYears.name}
                     value={
                       form2FacultyTotalFacultyTeachingExperienceYears.value
@@ -507,6 +546,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyQualityExperienceDoc2[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyQualityExperienceDoc2[${idx}].previewUrl`}
                       namePurpose={`form2FacultyQualityExperienceDoc2[${idx}].purpose`}
@@ -542,6 +586,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityExperienceDoc2.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form2FacultyQualityExperienceDoc2", idx)
@@ -558,6 +607,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                       form2FacultyQualityExperienceDoc2.value.length - 1 &&
                       form2FacultyQualityExperienceDoc2.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd(
@@ -575,6 +629,27 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.2"
+                />
+              )}
+
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -584,6 +659,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.3"
+          key={"2.3"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -658,6 +736,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2FacultyTeachersInDevelopmentProgramsCount.name}
                     value={form2FacultyTeachersInDevelopmentProgramsCount.value}
                     label={t("Please Enter Number")}
@@ -696,6 +779,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyDevelopmentDoc[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyDevelopmentDoc[${idx}].previewUrl`}
                       namePurpose={`form2FacultyDevelopmentDoc[${idx}].purpose`}
@@ -729,6 +817,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyDevelopmentDoc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form2FacultyDevelopmentDoc", idx)
@@ -744,6 +837,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {idx === form2FacultyDevelopmentDoc.value.length - 1 &&
                       form2FacultyDevelopmentDoc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2FacultyDevelopmentDoc", "2.3.1.1")
@@ -780,6 +878,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2FacultySponsoredForTrainingCount.name}
                     value={form2FacultySponsoredForTrainingCount.value}
                     label={t("Please Enter Number")}
@@ -819,6 +922,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyDevelopmentTrainingDoc2[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyDevelopmentTrainingDoc2[${idx}].previewUrl`}
                       namePurpose={`form2FacultyDevelopmentTrainingDoc2[${idx}].purpose`}
@@ -854,6 +962,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyDevelopmentTrainingDoc2.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove(
@@ -873,6 +986,11 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                       form2FacultyDevelopmentTrainingDoc2.value.length - 1 &&
                       form2FacultyDevelopmentTrainingDoc2.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd(
@@ -890,6 +1008,27 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.3"
+                />
+              )}
+
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

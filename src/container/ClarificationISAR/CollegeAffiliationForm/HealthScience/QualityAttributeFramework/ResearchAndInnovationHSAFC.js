@@ -26,8 +26,16 @@ import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServ
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
+function ResearchAndInnovationHSAFC({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -117,6 +125,9 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.1"
+          key={"9.1"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -178,6 +189,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form9External1.name}
                   value={form9External1.value}
                   option={["Grants (INR in Lakhs) "]}
@@ -216,6 +232,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"9.1.1"}
                       nameFile={`form9External2Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
@@ -225,22 +246,15 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
                     />
 
                     {form9External2Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External2Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -253,6 +267,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                     {idx === form9External2Doc.value.length - 1 &&
                       form9External2Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External2Doc", "9.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -265,6 +284,27 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.1"
+                />
+              )}
+
+            {QuestionData?.["9.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -272,6 +312,9 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="9.2"
+          key={"9.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -311,6 +354,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External3.name}
                     value={form9External3.value}
                     placeholder="Enter total publications"
@@ -332,6 +380,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form9External4.name}
                     value={form9External4.value}
                     placeholder="Enter total books/publications"
@@ -375,6 +428,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="9.2.2.1"
                       nameFile={`form9External5Doc[${idx}].fileId`}
                       namepreviewUrl={`form9External5Doc[${idx}].previewUrl`}
@@ -384,22 +442,15 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
                     />
 
                     {form9External5Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form9External5Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -412,6 +463,11 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                     {idx === form9External5Doc.value.length - 1 &&
                       form9External5Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["9.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form9External5Doc", "9.2")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -424,11 +480,32 @@ const ResearchAndInnovationHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`9.questions[9.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["9.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="9"
+                  questionId="9.2"
+                />
+              )}
+
+            {QuestionData?.["9.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["9.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["9.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
     </Grid>
   );
-};
+}
 
 export default ResearchAndInnovationHSAFC;

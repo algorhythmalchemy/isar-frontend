@@ -27,7 +27,16 @@ import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+function GovernanceAndAdministrationHSAFC({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -194,32 +203,69 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.1"
+          key={"7.1"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.1 Institutional Development Plan
+                    {t("7.1 Institutional Development Plan")}
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.1.1 The Institution has clearly stated its vision and
-                  mission which are aligned with the Institutional Development
-                  Plan (IDP) / strategic plan through:
+                  {t(
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "The IDP/strategic plan along with long-term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional websit ",
-                    "Displaying vision and mission and quality policy in various strategic locations, on th  website, brochures, and advertisements",
+                    // t(
+                    //   "Stakeholder’s involvement in the formulation of IDP/strategic plan"
+                    // ),
+
+                    t(
+                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
+                    ),
+                    t(
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
+                    ),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.1"
+                />
+              )}
+
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -228,32 +274,68 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.2"
+          key={"7.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.2 Effective Leadership</Typography>
+                  <Typography variant="h6">
+                    {t("7.2 Effective Leadership")}
+                  </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.2.1 Effective leadership is reflected in various
-                  Institutional practices through:
+                  {t(
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    "Adequate representation of stakeholders in decision-making",
-                    "Delegation of administrative powers",
-                    "Delegation of financial powers",
-                    "Effective feedback system",
-                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    t(
+                      "Adequate representation of stakeholders in decision-making"
+                    ),
+                    t("Delegation of administrative powers"),
+                    t("Delegation of financial powers"),
+                    t("Effective feedback system"),
+                    t(
+                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
+                    ),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.2"
+                />
+              )}
+
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -262,33 +344,75 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.3"
+          key={"7.3"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.3 Quality Assurance System
+                    {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  <HelpTooltip
+                    title={t(
+                      "Academic Administrative Audit (AAA) to be conducted only by external experts"
+                    )}
+                  />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.3.1 The institution has a dynamic Internal Quality Assurance
-                  Cell /System and its facets are:
+                  {t(
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    "IQAS/IQAC involves all relevant stakeholders.",
-                    "IQAS/IQAC involves all relevant stakeholders",
-                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
-                    "Practice of Quality Circles",
+                    t("IQAS/IQAC involves all relevant stakeholders."),
+
+                    t(
+                      " IQAC/IQAS intertwines its activities through various committees of the institution "
+                    ),
+                    t(
+                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc."
+                    ),
+                    // t(
+                    //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                    // ),
+                    t("Practice of Quality Circles"),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.3"
+                />
+              )}
+
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -299,13 +423,16 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.4"
+          key={"7.4"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.4 Hospital Quality Assurance
+                    {t("7.4 Hospital Quality Assurance")}
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
@@ -323,6 +450,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     )}
                   >
                     <InputTextField
+                      disabled={
+                        disabled ||
+                        QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       name={form7Field41.name}
                       value={form7Field41.value}
                     />
@@ -357,7 +489,12 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        disabled={
+                          disabled ||
+                          QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"7.4"}
                         nameFile={`form7Field41Doc[${idx}].fileId`}
                         namepreviewUrl={`form7Field41Doc[${idx}].previewUrl`}
                         namePurpose={`form7Field41Doc[${idx}].purpose`}
@@ -366,22 +503,15 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                        onChange={(file) => {
-                          const updated = form7Field41Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form7Field41Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form7Field41Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form7Field41Doc: updated }));
-                        }}
                       />
 
                       {form7Field41Doc.value.length > 1 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleRemove("form7Field41Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -394,6 +524,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                       {idx === form7Field41Doc.value.length - 1 &&
                         form7Field41Doc.value.length < 5 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["7.4"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
                               handleAdd("form7Field41Doc", "7.4.1")
@@ -410,11 +545,16 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  7.4.2 Infection prevention and control practices are
-                  implemented in the hospital and campus premises to ensure the
-                  safety and well-being of staff, students, and visitors:
+                  {t(
+                    "7.4.2 Infection prevention and control practices are implemented in the hospital and campus premises to ensure the safety and well-being of staff, students, and visitors"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field42"
                   value={form7Field42.value}
                   otherDetailsName={"form7Field42OtherDetails"}
@@ -434,6 +574,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   conducts and monitors:
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field43"
                   value={form7Field43.value}
                   otherDetailsName={"form7Field43OtherDetails"}
@@ -447,6 +592,27 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.4"
+                />
+              )}
+
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -455,6 +621,9 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.5"
+          key={"7.5"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -489,6 +658,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   and non-teaching staff which include the following:
                 </Typography> */}
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field5"
                   value={form7Field5.value}
                   otherDetailsName="form7Field5OtherDetails"
@@ -504,6 +678,27 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.5"
+                />
+              )}
+
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -512,6 +707,9 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.6"
+          key={"7.6"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -534,6 +732,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   />
                 </Box>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field6"
                   value={form7Field6.value}
                   otherDetailsName="form7Field6OtherDetails"
@@ -551,6 +754,27 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.6"
+                />
+              )}
+
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -559,6 +783,9 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.7"
+          key={"7.7"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -569,9 +796,14 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   7.7.1 The Institution has the following redressal cells to
-                  resolve grievances:
+                  resolve grievances
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.7"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field7"
                   value={form7Field7.value}
                   otherDetailsName="form7Field7OtherDetails"
@@ -587,6 +819,27 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.7"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.7]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.7"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.7"
+                />
+              )}
+
+            {QuestionData?.["7.7"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.7"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.7"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -594,6 +847,9 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.8"
+          key={"7.8"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -607,6 +863,11 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   and its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.8"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field8"
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
@@ -622,11 +883,32 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.8"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.8]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.8"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.8"
+                />
+              )}
+
+            {QuestionData?.["7.8"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.8"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.8"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
     </Grid>
   );
-};
+}
 
 export default GovernanceAndAdministrationHSAFC;
