@@ -30,8 +30,16 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
+const SustainabilityOutcomesRSATC = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -221,6 +229,9 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.1"
+          key={"10.1"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -292,6 +303,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field3.name}
                   value={form10Field3.value}
                   option={[
@@ -310,6 +326,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
@@ -333,6 +354,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
@@ -351,10 +377,15 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field9.name}
                   value={form10Field9.value}
                   option={[
-                    " number of activities conducted by NSS/NCC and/or other for community engagement year wise during last 3 years",
+                    "Number of activities conducted by NSS/NCC and/or other for community engagement year wise during last 3 years",
                   ]}
                   label={t("Academic Year")}
                 />
@@ -386,6 +417,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="10.1.2.2"
                       nameFile={`form10Field10Doc[${idx}].fileId`}
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
@@ -395,21 +431,14 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                       maxFileSizeMB={2}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveRSATCStep({ form10Field10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveRSATCStep({ form10Field10Doc: updated }));
-                      }}
                     />
                     {form10Field10Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form10Field10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -421,6 +450,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                     {idx === form10Field10Doc.value.length - 1 &&
                       form10Field10Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["10.1"]?.review2
+                              ?.reviewer2Decision != "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form10Field10Doc", "10.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -441,6 +475,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               </Grid>
 
               <MultiSelectCheckboxField
+                disabled={
+                  disabled ||
+                  QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 QuestionId="10.1.3"
                 name="form10Field12"
                 value={form10Field12.value}
@@ -534,6 +573,30 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 />
               </FormControl> */}
             </Grid>
+
+            {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.1"
+                />
+              )}
+
+            {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -543,6 +606,9 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.2"
+          key={"10.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -559,6 +625,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
@@ -577,6 +648,29 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["10.2"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.2"
+                />
+              )}
+
+            {QuestionData?.["10.2"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -586,6 +680,9 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.3"
+          key={"10.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -613,6 +710,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.3"
                   name="form10Field19"
                   value={form10Field19.value}
@@ -628,6 +730,28 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.3"
+                />
+              )}
+            {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -637,6 +761,9 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.4"
+          key={"10.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -653,6 +780,11 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
@@ -667,6 +799,28 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.4"
+                />
+              )}
+            {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

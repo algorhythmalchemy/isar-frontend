@@ -23,8 +23,16 @@ import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const StudentOutcomesRSATC = ({ setCountValue }) => {
+const StudentOutcomesRSATC = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -204,7 +212,13 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
     <Grid container direction="column" spacing={3}>
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.1"
+          key={"8.1"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -243,6 +257,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student12.name}
                 value={form8Student12.value}
                 option={[
@@ -252,6 +271,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
               />
 
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student22.name}
                 value={form8Student22.value}
                 option={[
@@ -268,6 +292,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student13.name}
                 value={form8Student13.value}
                 option={[
@@ -292,6 +321,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student18.name}
                 value={form8Student18.value}
                 option={[
@@ -327,6 +361,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"8.1"}
                     nameFile={`form8Student1Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student1Doc[${idx}].previewUrl`}
@@ -336,29 +375,44 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveRSATCStep({ form8Student1Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveRSATCStep({ form8Student1Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.1"
+                />
+              )}
+
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.2 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.2"
+          key={"8.2"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -406,6 +460,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student21.name}
                 value={form8Student21.value}
                 option={[
@@ -422,6 +481,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student23.name}
                 value={form8Student23.value}
                 option={["Number of students who graduated"]}
@@ -455,6 +519,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"8.2"}
                     nameFile={`form8Student2Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student2Doc[${idx}].previewUrl`}
@@ -464,29 +533,44 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveRSATCStep({ form8Student2Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveRSATCStep({ form8Student2Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.2"
+                />
+              )}
+
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.3 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.3"
+          key={"8.3"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -510,6 +594,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student3.name}
                     value={form8Student3.value}
                     label={"Please Enter Number"}
@@ -525,6 +614,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student31.name}
                     value={form8Student31.value}
                     label={"Please Enter Number"}
@@ -552,6 +646,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         QuestionId={"8.3"}
                         nameFile={`form8Student3Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student3Doc[${idx}].previewUrl`}
@@ -561,35 +660,46 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveRSATCStep({ form8Student3Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveRSATCStep({ form8Student3Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.3"
+                />
+              )}
+
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.4 Learning Experience */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.4"
+          key={"8.4"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -640,6 +750,11 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         QuestionId={"8.4"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
@@ -649,28 +764,33 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveRSATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveRSATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.4"
+                />
+              )}
+
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
