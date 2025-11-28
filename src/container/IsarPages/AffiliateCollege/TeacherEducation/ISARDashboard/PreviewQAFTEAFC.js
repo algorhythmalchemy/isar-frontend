@@ -85,7 +85,8 @@ const PreviewQAFTEAFC = () => {
           if (!previewData?.studentOutcome) fetchStudentOutcomesTEAFC();
           break;
         case "researchInnovation":
-          if (!previewData?.researchInnovation) fetchResearchAndInnovationTEAFC();
+          if (!previewData?.researchInnovation)
+            fetchResearchAndInnovationTEAFC();
           break;
         case "sustainabilityOutcomes":
           if (!previewData?.sustainabilityOutcomes)
@@ -119,7 +120,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -147,7 +148,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -175,7 +176,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -203,7 +204,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -231,7 +232,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -259,7 +260,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -290,7 +291,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -321,7 +322,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -352,7 +353,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -383,7 +384,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -414,7 +415,7 @@ const PreviewQAFTEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -491,7 +492,9 @@ const PreviewQAFTEAFC = () => {
             <Typography>{t("3. Infrastructure")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewInfrastructureTEAFC formData={previewData?.infrastructure} />
+            <PreviewInfrastructureTEAFC
+              formData={previewData?.infrastructure}
+            />
           </AccordionDetails>
         </Accordion>
 
@@ -614,7 +617,9 @@ const PreviewQAFTEAFC = () => {
             <Typography>{t("8. Student Outcomes")}</Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <PreviewStudentOutcomesTEAFC formData={previewData?.studentOutcome} />
+            <PreviewStudentOutcomesTEAFC
+              formData={previewData?.studentOutcome}
+            />
           </AccordionDetails>
         </Accordion>
 

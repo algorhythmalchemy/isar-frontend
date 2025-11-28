@@ -27,9 +27,9 @@ const isarSections = [
   "Executive Summary",
   "Extended Profile",
   "Quality Attribute Framework (QAF)",
-  "Payment",
+  // "Payment",
   "Student Details for Survey",
-  "Submit ISAR",
+  // "Submit ISAR",
 ];
 
 const ISARDashboardAFC = () => {
@@ -65,17 +65,17 @@ const ISARDashboardAFC = () => {
     return <PreviewQAFAFC />;
   };
 
-  const renderPaymentAFC = () => {
-    return <p>{t("Payment")}</p>;
-  };
+  // const renderPaymentAFC = () => {
+  //   return <p>{t("Payment")}</p>;
+  // };
 
   const renderStudentDetailsAFC = () => {
     return <PreviewStudentDetailsAFC />;
   };
 
-  const renderSubmitISARAFC = () => {
-    return <p>{t("Successfully Submitted")}</p>;
-  };
+  // const renderSubmitISARAFC = () => {
+  //   return <p>{t("Successfully Submitted")}</p>;
+  // };
 
   // Function to dynamically render the correct section content
   const renderSectionContent = () => {
@@ -88,12 +88,12 @@ const ISARDashboardAFC = () => {
         return renderExtendedProfileAFC();
       case "Quality Attribute Framework (QAF)":
         return renderQAFAFC();
-      case "Payment":
-        return renderPaymentAFC();
+      // case "Payment":
+      //   return renderPaymentAFC();
       case "Student Details for Survey":
         return renderStudentDetailsAFC();
-      case "Submit ISAR":
-        return renderSubmitISARAFC();
+      // case "Submit ISAR":
+      //   return renderSubmitISARAFC();
       default:
         return <p>Section content not found.</p>;
     }

@@ -49,7 +49,7 @@ const PreviewProfileOfLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })

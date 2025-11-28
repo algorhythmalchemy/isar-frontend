@@ -1175,7 +1175,11 @@ const QAFRIAFC = () => {
                         </AccordionSummary>
                         <AccordionDetails>
                           <Suspense
-                            fallback={<Typography>Loading form…</Typography>}
+                            fallback={
+                              <Typography variant="body1" gutterBottom>
+                                {t("Loading form")}
+                              </Typography>
+                            }
                           >
                             <FormComponent setCountValue={item?.setCount} />
                           </Suspense>
