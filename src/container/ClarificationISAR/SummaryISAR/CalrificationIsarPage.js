@@ -1,19 +1,28 @@
 import React, { useEffect, useState } from "react";
 import Divider from "@mui/material/Divider";
 import Typography from "@mui/material/Typography";
-import Box from "@mui/system/Box";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+
 import { useAuth } from "@/context/AuthContext";
 import {
   getIsarHeiResponse,
   getIsarHeiStatus,
   getIsarHeiSummary,
 } from "@/lib/axiosApiServices";
-import Grid from "@mui/system/Grid";
+
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 import { useDispatch } from "react-redux";
-import { setStep } from "@/store/isarQualitySlice";
 
+import { setStep } from "@/store/isarQualitySlice";
+import { setCollegeAFCStep } from "@/store/isarAFCSlice";
+import { setCollegeATCStep } from "@/store/isarATCSlice";
+
+import { UNIVERSITY_SOB } from "@/utils/constant";
+import routes from "@/utils/routes";
+
+// University Forms
 import UniversityForm from "../UniversityForm/General";
 import HealthScienceU from "../UniversityForm/HealthScience";
 import LegalEducationU from "../UniversityForm/LegalEducation";
@@ -24,28 +33,23 @@ import SkillIntensiveU from "../UniversityForm/SkillIntensive";
 import TeachingIntensiveU from "../UniversityForm/TeachingIntensive";
 import CommunityEngagementU from "../UniversityForm/CommunityEngagement";
 
+// College Forms
 import AffiliateGeneral from "../CollegeAffiliationForm/General/QualityAttributeFramework";
 import AutonomousGeneralClarification from "../CollegeAutomation/General/QualityAttributeFramework";
 
-import { setCollegeAFCStep } from "@/store/isarAFCSlice";
-import { setCollegeATCStep } from "@/store/isarATCSlice";
-import { UNIVERSITY_SOB } from "@/utils/constant";
-import routes from "@/utils/routes";
-
-function CalrificationIsarPage() {
+function ClarificationIsarPage() {
   const router = useRouter();
-  const { section, field } = router.query;
-
-  const [globalStatus, setGlobalStatus] = useState(true);
-  const [heiData, setHeiData] = useState({});
-
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { userInfo, instituteData } = useAuth();
 
+  const { section, field } = router.query;
   const InstId = userInfo?.instituteId;
 
-  // Mapping for university subcategory → component
+  const [globalStatus, setGlobalStatus] = useState(true);
+  const [heiData, setHeiData] = useState({});
+
+  // Mapping for university components
   const universityComponents = {
     [UNIVERSITY_SOB.HEALTH_SCIENCE]: HealthScienceU,
     [UNIVERSITY_SOB.SKILL_INTENSIVE]: SkillIntensiveU,
@@ -59,19 +63,19 @@ function CalrificationIsarPage() {
   };
 
   // Fetch HEI data
-  const getDataCalrificationHei = async () => {
+  const getDataClarificationHei = async () => {
     try {
-      const res = await getIsarHeiResponse(userInfo?.instituteId);
+      const res = await getIsarHeiResponse(InstId);
       setHeiData(res?.data);
     } catch (error) {
       console.error(error);
     }
   };
 
-  // Fetch summary data
+  // Fetch summary
   const getSummaryData = async () => {
     try {
-      await getIsarHeiSummary(userInfo?.instituteId);
+      await getIsarHeiSummary(InstId);
     } catch (error) {
       console.error(error);
     }
@@ -81,7 +85,6 @@ function CalrificationIsarPage() {
   const getGlobalStatus = async () => {
     try {
       const res = await getIsarHeiStatus(InstId);
-
       if (res?.data?.status === "hei-clarification-inprogress") {
         setGlobalStatus(false);
       }
@@ -91,19 +94,23 @@ function CalrificationIsarPage() {
   };
 
   useEffect(() => {
-    getDataCalrificationHei();
+    getDataClarificationHei();
     getSummaryData();
     getGlobalStatus();
 
-    dispatch(setStep(section));
-    dispatch(setCollegeATCStep(section));
-    dispatch(setCollegeAFCStep(section));
-  }, []);
+    if (section) {
+      dispatch(setStep(section));
+      dispatch(setCollegeATCStep(section));
+      dispatch(setCollegeAFCStep(section));
+    }
+  }, [section]);
 
-  // ✔ Render correct University form
+  // University Form Render
   const renderUniversityForm = () => {
-    const Component =
-      universityComponents[instituteData?.subCategory] || UniversityForm;
+    const disciplineKey =
+      instituteData?.instituteDiscipline?.toLowerCase() ?? "";
+
+    const Component = universityComponents[disciplineKey] || UniversityForm;
 
     return (
       <Component
@@ -115,9 +122,10 @@ function CalrificationIsarPage() {
     );
   };
 
-  // ✔ Render correct College form
+  // College Form Render
   const renderCollegeForm = () => {
-    const isAffiliate = instituteData?.subCategory === UNIVERSITY_SOB.AFFILIATE;
+    const isAffiliate =
+      instituteData?.institutionType === UNIVERSITY_SOB.AFFILIATE;
 
     const Component = isAffiliate
       ? AffiliateGeneral
@@ -133,27 +141,25 @@ function CalrificationIsarPage() {
     );
   };
 
-  // ---------------------------------------------------------------
-  // ✔ Final render — returns UnauthorizedComponent instead of null
-  // ---------------------------------------------------------------
+  // Final Render Logic With Redirect
   const renderComponent = () => {
-    if (instituteData?.institutionType === "unversity") {
-      return renderUniversityForm();
-    }
+    const type = instituteData?.institutionType?.toLowerCase();
 
-    if (instituteData?.institutionType === "College") {
-      return renderCollegeForm();
-    }
-    router.push(routes?.UNAUTHORIZED); // 🔥 No NULL — Always returns a component
+    if (type === "university") return renderUniversityForm();
+    if (type === "college") return renderCollegeForm();
+
+    router.push(routes.UNAUTHORIZED);
+    return null; // important to avoid rendering issues
   };
 
   return (
-    <Grid container direction={"column"}>
+    <Grid container direction="column">
       <Grid item>
         <Box p={3}>
           <Typography variant="h4" gutterBottom>
             ISAR Clarification
           </Typography>
+
           <Divider />
 
           {renderComponent()}
@@ -163,4 +169,4 @@ function CalrificationIsarPage() {
   );
 }
 
-export default CalrificationIsarPage;
+export default ClarificationIsarPage;
