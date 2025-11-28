@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 export const stepSchemas = [
-  //Form 0 Validation
+  // Form 0 Validations
   Yup.object().shape({
     form0Field1: Yup.array()
       .of(
@@ -60,7 +60,20 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+
+    form0Field4: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form0Field4Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
   }),
+
   // Form 1 Validations
   Yup.object().shape({
     form1Curriculum1: Yup.boolean().required("Please select Yes or No"),

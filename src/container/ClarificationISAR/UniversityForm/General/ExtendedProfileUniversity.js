@@ -31,6 +31,7 @@ import {
   section1,
   section2,
   section3,
+  section4,
 } from "@/container/IsarPages/University/General/ExtendedProfile/dataU";
 function ExtendedProfileUniversity({
   SubmitForm,
@@ -52,7 +53,8 @@ function ExtendedProfileUniversity({
   const [form0Field1Doc, errorForm0Field1Doc] = useField("form0Field1Doc");
   const [form0Field2Doc, errorForm0Field2Doc] = useField("form0Field2Doc");
   const [form0Field3Doc, errorForm0Field3Doc] = useField("form0Field3Doc");
-
+  const [form0Field4, errorForm0Field4] = useField("form0Field4");
+  const [form0Field4Doc, errorForm0Field4Doc] = useField("form0Field4Doc");
   useEffect(() => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
@@ -65,7 +67,6 @@ function ExtendedProfileUniversity({
     getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
-          console.log(res);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,
@@ -93,14 +94,25 @@ function ExtendedProfileUniversity({
             ]
           );
           setFieldValue(
+            "form0Field3",
+            res?.lastThreeYearTeachersWithoutRepeatCount || ""
+          );
+          setFieldValue(
             "form0Field3Doc",
             res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments || [
               { purpose: "", fileId: "", questionId: "0.3", previewUrl: "" },
             ]
           );
+
           setFieldValue(
-            "form0Field3",
-            res?.lastThreeYearTeachersWithoutRepeatCount || ""
+            "form0Field4",
+            res?.numberOfCoursesWithoutRepeatCount || ""
+          );
+          setFieldValue(
+            "form0Field4Doc",
+            res?.numberOfCoursesWithoutRepeatCountSupportingDocuments || [
+              { purpose: "", fileId: "", questionId: "0.4", previewUrl: "" },
+            ]
           );
         } else {
         }
@@ -236,8 +248,8 @@ function ExtendedProfileUniversity({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="0.1"
-          key={"0.1"}
+          id="0.2"
+          key={"0.2"}
           ref={Ref}
         >
           <CardContent>
@@ -353,8 +365,8 @@ function ExtendedProfileUniversity({
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="0.1"
-          key={"0.1"}
+          id="0.3"
+          key={"0.3"}
           ref={Ref}
         >
           <CardContent>
@@ -463,6 +475,126 @@ function ExtendedProfileUniversity({
                 <CommonCalrificationReplay
                   message={QuestionData?.["0.3"]?.review2?.reviewer2Message}
                   reply={QuestionData?.["0.3"]?.clarification?.heiResponse}
+                />
+              )}
+          </CardContent>
+        </Card>
+      </Grid>
+
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="0.4"
+          key={"0.4"}
+          ref={Ref}
+        >
+          <CardContent>
+            <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                {t(
+                  "4. Number of courses (without repeat count) across all the programmes during the last three years."
+                )}
+              </Typography>
+              <HelpTooltip
+                title={
+                  <ul>
+                    {section4?.map((item, index) => (
+                      <li key={index}>{t(item)}</li>
+                    ))}
+                  </ul>
+                }
+              />
+            </Box>
+            <Grid container direction="column" spacing={2}>
+              <FormControl
+                component="fieldset"
+                error={Boolean(
+                  errorForm0Field3.touched && errorForm0Field3.error
+                )}
+              >
+                <InputTextField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["0.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
+                  name={form0Field4.name}
+                  value={form0Field4.value}
+                />
+                {errorForm0Field3.touched && errorForm0Field3.error && (
+                  <FormHelperText>{errorForm0Field3.error}</FormHelperText>
+                )}
+              </FormControl>
+            </Grid>
+            <Grid>
+              <Box>
+                <Box sx={{ display: "flex", mt: 2 }}>
+                  <Typography>{t("Supporting Document")}</Typography>
+                  {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                </Box>
+
+                {form0Field4Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["0.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
+                      QuestionId={"0.4"}
+                      nameFile={`form0Field4Doc[${idx}].fileId`}
+                      namepreviewUrl={`form0Field4Doc[${idx}].previewUrl`}
+                      namePurpose={`form0Field4Doc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      onChange={(file) => {
+                        const updated = form0Field4Doc.value.map((d, i) =>
+                          i === idx ? { ...d, fileItem: file } : d
+                        );
+                        dispatch(saveStep({ form0Field4Doc: updated }));
+                      }}
+                      onDescriptionChange={(desc) => {
+                        const updated = form0Field4Doc.value.map((d, i) =>
+                          i === idx ? { ...d, discription: desc } : d
+                        );
+                        dispatch(saveStep({ form0Field4Doc: updated }));
+                      }}
+                    />
+                  </Box>
+                ))}
+              </Box>
+            </Grid>
+            {QuestionData?.["0.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`0.questions[0.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["0.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="extendedProfile"
+                  sectionId="0"
+                  questionId="0.4"
+                />
+              )}
+
+            {QuestionData?.["0.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["0.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["0.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>
