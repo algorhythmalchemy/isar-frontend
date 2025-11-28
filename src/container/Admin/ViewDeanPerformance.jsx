@@ -306,11 +306,11 @@ const ViewDeanPerformance = () => {
           <Table stickyHeader>
             <TableHead>
               <TableRow>
-                <TableCell>Dean</TableCell>
-                <TableCell align="center">Assigned</TableCell>
-                <TableCell align="center">In-Progress</TableCell>
-                <TableCell align="center">Completed</TableCell>
-                <TableCell align="center">Actions</TableCell>
+                <TableCell align="left">Dean</TableCell>
+                <TableCell align="left">Assigned</TableCell>
+                <TableCell align="left">In-Progress</TableCell>
+                <TableCell align="left">Completed</TableCell>
+                <TableCell align="left">Actions</TableCell>
               </TableRow>
             </TableHead>
 
@@ -321,7 +321,7 @@ const ViewDeanPerformance = () => {
                   <React.Fragment key={dean.id}>
                     <TableRow hover>
                       {/* NAME */}
-                      <TableCell>
+                      <TableCell align="left">
                         <Box display="flex" gap={2}>
                           <Avatar sx={{ bgcolor: theme.palette.primary.main }}>
                             {dean.name?.[0]}
@@ -331,19 +331,19 @@ const ViewDeanPerformance = () => {
                       </TableCell>
 
                       {/* PERFORMANCE VALUES */}
-                      <TableCell align="center">
+                      <TableCell align="left">
                         <CountDisplay
                           count={dean.totalAssigned}
                           type="assigned"
                         />
                       </TableCell>
-                      <TableCell align="center">
+                      <TableCell align="left">
                         <CountDisplay
                           count={dean.totalInProgress}
                           type="pending"
                         />
                       </TableCell>
-                      <TableCell align="center">
+                      <TableCell align="left">
                         <CountDisplay
                           count={dean.totalCompleted}
                           type="completed"
@@ -351,7 +351,7 @@ const ViewDeanPerformance = () => {
                       </TableCell>
 
                       {/* EXPAND BUTTON */}
-                      <TableCell align="center">
+                      <TableCell align="left">
                         <Tooltip
                           title={
                             expandedRow === dean.id
@@ -376,8 +376,8 @@ const ViewDeanPerformance = () => {
                         <Collapse in={expandedRow === dean.id}>
                           <Box sx={{ p: 3 }}>
                             <Typography variant="h6" display="flex" gap={1}>
-                              <PersonIcon color="primary" /> TeamLeads Under
-                              This Dean
+                              <PersonIcon color="primary" /> TeamLeads under
+                              this Dean
                             </Typography>
 
                             <Divider sx={{ my: 2 }} />
