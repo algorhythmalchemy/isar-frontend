@@ -44,9 +44,7 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
   const [form10Field9, errorForm10Field9] = useField("form10Field9"); // [{ year1, year2, year3 }]
   const [form10Field10Doc, errorForm10Field10Doc] =
     useField("form10Field10Doc"); // [{ purpose, fileId }]
-  const [form3Infrastructure5, errorForm3Infrastructure5] = useField(
-    "form3Infrastructure5"
-  );
+
   const [form10Field11, errorForm10Field11] = useField("form10Field11"); // []
   const [form10Field12, errorForm10Field12] = useField("form10Field12"); // []
   const [form10Field13, errorForm10Field13] = useField("form10Field13"); // []
@@ -171,14 +169,20 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">10.1 Community Activities</Typography>
+                <Typography variant="h6">
+                  {t("10.1 Community Activities")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "May be supplemented with newspaper reports of events",
-                        "Only extension activities for the benefit of the community will be considered",
-                        "Exclude national festivals",
+                        t(
+                          "May be supplemented with newspaper reports of events"
+                        ),
+                        t(
+                          "Only extension activities for the benefit of the community will be considered"
+                        ),
+                        t("Exclude national festivals"),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -198,8 +202,9 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.1 Percentage of student’s participation in community
-                  activities during the last three years
+                  {t(
+                    "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                  )}
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -217,57 +222,59 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
 
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  10.1.1.1 Number of activities conducted by NSS/NCC and/or
-                  other recognized bodies for community engagement year-wise
-                  during the last three years
-                </Typography>
-              </Grid>
-
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.1.2 Number of students who participated in activities
-                  conducted by NSS/NCC and/or other recognized bodies for
-                  community engagement year-wise during the last three years
+                  {t(
+                    "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
 
               {/* fiscal-year picker for field3 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
-                  name={form3Infrastructure5.name}
-                  value={form3Infrastructure5.value}
+                  name={form10Field3.name}
+                  value={form10Field3.value}
                   option={[
                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
-                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
-                  label="Academic Year"
                 />
               </Grid>
 
+              {/* 10.1.1.2 */}
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="body1" gutterBottom>
+                  {t(
+                    "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                  )}
+                </Typography>
+              </Grid>
+
               {/* fiscal-year picker for field5 */}
-              {/* <Grid size={{ xs: 12 }}>
+              <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
-                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
+                    t(
+                      "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
+                    ),
                   ]}
                 />
-              </Grid> */}
+              </Grid>
 
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2 Percentage of community activities conducted in
-                  collaboration with industry/NGOs/ professional bodies during
-                  the last three years
+                  {t(
+                    "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
+                  )}
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2.1 Total number of community engagement activities
-                  conducted year-wise during the last three years
+                  {t(
+                    "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
 
@@ -277,18 +284,19 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
-                    "Total number of community engagement activities conducted",
+                    t(
+                      "Total number of community engagement activities conducted"
+                    ),
                   ]}
-                  label="Academic Year"
                 />
               </Grid>
 
               {/* 10.1.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2.2 Number of activities conducted in collaboration with
-                  industry/NGOs/ professional bodies for community engagement
-                  year-wise during the last three years
+                  {t(
+                    "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
+                  )}
                 </Typography>
               </Grid>
 
@@ -300,7 +308,6 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
                   option={[
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
-                  label="Academic Year"
                 />
               </Grid>
 
@@ -308,13 +315,17 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
-                          "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
+                          t(
+                            "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority"
+                          ),
+                          t(
+                            "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -396,28 +407,32 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                10.2 Water Conservation and Waste Management
+                {t("10.2 Water Conservation and Waste Management")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The institution effectively implements measures to conserve
-                  resources and manage waste through:
+                  {t(
+                    "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
-                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
-                    "Waste water recycling and management",
-                    "Segregation of Solid Waste at Source",
-                    "Bio-Waste Management",
-                    "e-Waste Management",
-                    "Bio-Medical Waste management",
-                    "Paper waste recycling",
+                    t(
+                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
+                    ),
+                    t("Waste water recycling and management"),
+                    t("Segregation of Solid Waste at Source"),
+                    t("Bio-Waste Management"),
+                    t("e-Waste Management"),
+                    // t("Bio-Medical Waste management"),
+                    t("Paper waste recycling"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -437,14 +452,18 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                10.3 Progressing towards Net Zero
+                {t("10.3 Progressing towards Net Zero")}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      "Diesel generator set as backup cannot be considered in this metric",
-                      "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
+                      t(
+                        "Diesel generator set as backup cannot be considered in this metric"
+                      ),
+                      t(
+                        "Bills for the purchase of equipments for the facilities claimed may be sought during verification"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -455,8 +474,9 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The facilities for alternate sources of energy and energy
-                  conservation measures in the institution includes:
+                  {t(
+                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"
@@ -464,11 +484,13 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    "Solar energy",
-                    "Biogas plant",
-                    "Sensor-based energy conservation",
-                    "Use of LED bulbs/ power efficient equipment",
-                    "Any other, please specify",
+                    t("Solar energy"),
+                    t("Biogas plant"),
+                    // t("Wheeling to the Grid"),
+                    t("Sensor-based energy conservation"),
+                    t("Use of LED bulbs/ power efficient equipment"),
+                    t("Any other, please specify"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
@@ -486,23 +508,27 @@ const SustainabilityOutcomesHSAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                10.4 Green Audits and Initiatives
+                {t("10.4 Green Audits and Initiatives")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  Environmental Quality of the institution and its surrounding
-                  is regularly monitored by:
+                  {t(
+                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    "Energy Audit",
-                    "Maintaining Clean and Green Campus",
+                    // t("Green Audit"),
+                    t("Energy Audit"),
+                    t("Maintaining Clean and Green Campus"),
+                    // t("Use of electric vehicles"),
+                    t("None of the above"),
                   ]}
                 />
               </Grid>
