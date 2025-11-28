@@ -112,7 +112,16 @@ const PreviewExtendedCurricularU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 6.1 Domain-related Clubs and Activities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("6.1 Domain-related Clubs and Activities")}
@@ -138,7 +147,16 @@ const PreviewExtendedCurricularU = ({ formData }) => {
 
       {/* 6.2 Cultural Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("6.2 Cultural Clubs, Activities and Festivals")}
@@ -164,7 +182,16 @@ const PreviewExtendedCurricularU = ({ formData }) => {
 
       {/* 6.3 Mental Well-being Clubs and Activities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("6.3 Mental Well-being Clubs and Activities")}
@@ -192,7 +219,16 @@ const PreviewExtendedCurricularU = ({ formData }) => {
 
       {/* 6.4 Value Education */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("6.4 Value Education")}
@@ -204,7 +240,14 @@ const PreviewExtendedCurricularU = ({ formData }) => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
@@ -219,7 +262,14 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "6.4.2 Number of lectures/seminars on Value Education during the last three years"
@@ -246,14 +296,30 @@ const PreviewExtendedCurricularU = ({ formData }) => {
 
       {/* 6.5 Sports Clubs/Teams and Activities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("6.5 Sports Clubs/Teams and Activities")}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
@@ -274,13 +340,26 @@ const PreviewExtendedCurricularU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -378,14 +457,30 @@ const PreviewExtendedCurricularU = ({ formData }) => {
 
       {/* 6.6 Community Focused Activities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("6.6 Community Focused Activities")}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
@@ -409,7 +504,14 @@ const PreviewExtendedCurricularU = ({ formData }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t("6.6.2 Health and Hygiene-related activities")}
                   </Typography>
@@ -431,7 +533,14 @@ const PreviewExtendedCurricularU = ({ formData }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t("6.6.3 Adoption of villages (such as UBA)")}
                   </Typography>
