@@ -846,11 +846,11 @@ export const getPerformanceAllORT = async () => {
   }
 };
 
-// ADMIN : Performance All Team Lead
+// ADMIN : Performance All Dean
 export const getPerformanceAllDean = async () => {
   try {
     const token = getAuthToken();
-    const path = `isar/performance/all`;
+    const path = `dean/get/stat`;
     const res = await axiosInstance(BASE_URL_UM, token).get(path);
     if (!res?.data) {
       throw new Error("No data received from API");
@@ -858,6 +858,44 @@ export const getPerformanceAllDean = async () => {
     return res.data;
   } catch (error) {
     // console.error("Error fetching TeaMlead:", error);
+    throw error;
+  }
+};
+
+export const getPerformanceAllTeamlead = async (deanId) => {
+  try {
+    if (!deanId) {
+      throw new Error("Dean ID is required");
+    }
+    const token = getAuthToken();
+    const path = `teamlead/get/stat/${deanId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+    return res.data;
+  } catch (error) {
+    console.error(`Error fetching dean performance for ID ${deanId}:`, error);
+    throw error;
+  }
+};
+
+export const getPerformanceAllReviewer = async (teamleadId) => {
+  try {
+    if (!teamleadId) {
+      throw new Error("Teamlead ID is required");
+    }
+    const token = getAuthToken();
+    const path = `reviewer/get/stat/${teamleadId}`;
+    const res = await axiosInstance(BASE_URL_UM, token).get(path);
+
+    if (!res?.data) {
+      throw new Error("No data received from API");
+    }
+    return res.data;
+  } catch (error) {
+    console.error(`Error fetching TL performance for ID ${teamleadId}:`, error);
     throw error;
   }
 };

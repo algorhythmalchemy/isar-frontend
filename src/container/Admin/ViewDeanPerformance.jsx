@@ -17,325 +17,144 @@ import {
   Avatar,
   useTheme,
   useMediaQuery,
-  TableSortLabel,
   Button,
   Chip,
   Collapse,
   Divider,
   Card,
   CardContent,
-  Grid,
+  Dialog,
+  DialogTitle,
+  DialogContent,
   LinearProgress,
   styled,
 } from "@mui/material";
+
 import {
   Search as SearchIcon,
-  Info as InfoIcon,
   ExpandMore as ExpandMoreIcon,
   ExpandLess as ExpandLessIcon,
-  Refresh as RefreshIcon,
-  Person as PersonIcon,
-  Work as WorkIcon,
-  Assignment as AssignmentIcon,
-  Pending as PendingIcon,
-  Done as DoneIcon,
 } from "@mui/icons-material";
 
-import { getPerformanceAllDean } from "@/lib/axiosApiServices";
-import { useTranslation } from "react-i18next";
+import {
+  getPerformanceAllDean,
+  getPerformanceAllTeamlead,
+  getPerformanceAllReviewer,
+} from "@/lib/axiosApiServices";
 
 const StyledCard = styled(Card)(({ theme }) => ({
   borderRadius: "12px",
-  boxShadow: "0 4px 20px 0 rgba(0,0,0,0.08)",
-  transition: "transform 0.3s, box-shadow 0.3s",
-  "&:hover": {
-    transform: "translateY(-4px)",
-    boxShadow: "0 8px 24px 0 rgba(0,0,0,0.12)",
-  },
+  boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
 }));
 
-const AssignmentCount = ({ count, type }) => {
-  const theme = useTheme();
-  const iconMap = {
-    assigned: <AssignmentIcon fontSize="small" />,
-    completed: <DoneIcon fontSize="small" />,
-    pending: <PendingIcon fontSize="small" />,
-  };
-
-  const colorMap = {
-    assigned: theme.palette.info.main,
-    completed: theme.palette.success.main,
-    pending: theme.palette.warning.main,
-  };
-
-  return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-      {iconMap[type]}
-      <Typography variant="body2" color={colorMap[type]}>
-        {count}
-      </Typography>
-    </Box>
-  );
-};
-
 const ViewDeanPerformance = () => {
-  const { t } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  // teamLeads ->
-  const [teamLeads, setTeamLeads] = useState([]);
+  const [deans, setDeans] = useState([]);
+  const [expandedRow, setExpandedRow] = useState(null);
+  const [teamLeadsByDean, setTeamLeadsByDean] = useState({});
+  const [reviewerModalOpen, setReviewerModalOpen] = useState(false);
+  const [reviewers, setReviewers] = useState([]);
+  const [reviewerLoading, setReviewerLoading] = useState(false);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [searchTerm, setSearchTerm] = useState("");
-  const [expandedRow, setExpandedRow] = useState(null);
-  const [order, setOrder] = useState("desc");
-  const [orderBy, setOrderBy] = useState("lastActivityDate");
 
   useEffect(() => {
-    const fetchData = async () => {
+    const loadDeans = async () => {
       try {
         setLoading(true);
-        const data = await getPerformanceAllDean();
-        if (data) {
-          setTeamLeads(data);
-        } else {
-          setError("No data received");
-        }
+        let res = await getPerformanceAllDean();
+        const normalized = Array.isArray(res) ? res : res?.data ? res.data : [];
+
+        setDeans(normalized);
       } catch (err) {
-        setError(err.message || "Failed to fetch team lead data");
+        setError("Failed to load dean performance");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchData();
+    loadDeans();
   }, []);
 
-  const handleRequestSort = (property) => {
-    const isAsc = orderBy === property && order === "asc";
-    setOrder(isAsc ? "desc" : "asc");
-    setOrderBy(property);
-  };
+  const handleRowExpand = async (deanId) => {
+    if (expandedRow === deanId) {
+      setExpandedRow(null);
+      return;
+    }
 
-  const stableSort = (array, comparator) => {
-    const stabilized = array.map((el, index) => [el, index]);
-    stabilized.sort((a, b) => {
-      const ord = comparator(a[0], b[0]);
-      if (ord !== 0) return ord;
-      return a[1] - b[1];
-    });
-    return stabilized.map((el) => el[0]);
-  };
+    setExpandedRow(deanId);
 
-  const getComparator = (order, orderBy) =>
-    order === "desc"
-      ? (a, b) => desc(a, b, orderBy)
-      : (a, b) => -desc(a, b, orderBy);
+    if (!teamLeadsByDean[deanId]) {
+      let res = await getPerformanceAllTeamlead(deanId);
+      const normalized = Array.isArray(res) ? res : res?.data ? res.data : [];
 
-  const desc = (a, b, orderBy) => {
-    if (b[orderBy] < a[orderBy]) return -1;
-    if (b[orderBy] > a[orderBy]) return 1;
-    return 0;
-  };
-
-  const handleChangePage = (_, newPage) => setPage(newPage);
-
-  const handleChangeRowsPerPage = (e) => {
-    setRowsPerPage(parseInt(e.target.value, 10));
-    setPage(0);
-  };
-
-  const handleSearch = (e) => {
-    setSearchTerm(e.target.value);
-    setPage(0);
-  };
-
-  const handleRefresh = async () => {
-    try {
-      setLoading(true);
-      const data = await getPerformanceAllDean();
-      if (data) {
-        setTeamLeads(data);
-        setError(null);
-      } else {
-        setError("No data received");
-      }
-    } catch (err) {
-      setError(err.message || "Failed to refresh data");
-    } finally {
-      setLoading(false);
+      setTeamLeadsByDean((prev) => ({
+        ...prev,
+        [deanId]: normalized,
+      }));
     }
   };
 
-  const handleRowExpand = (id) => {
-    setExpandedRow(expandedRow === id ? null : id);
+  const handleReviewerClick = async (teamLeadId) => {
+    try {
+      setReviewerLoading(true);
+      let res = await getPerformanceAllReviewer(teamLeadId);
+
+      const normalized = Array.isArray(res) ? res : res?.data ? res.data : [];
+
+      setReviewers(normalized);
+      setReviewerModalOpen(true);
+    } finally {
+      setReviewerLoading(false);
+    }
   };
 
-  const formatDate = (date) => {
-    if (!date) return "Never";
-    return new Date(date).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
-
-  const getLoadColor = (load) => {
-    if (load <= 3) return "success";
-    if (load <= 6) return "warning";
-    return "error";
-  };
-
-  // rename coordinators → teamLeads
-  const filteredTeamLeads = teamLeads.filter((tl) => {
-    return (
-      tl.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      tl.reviewerId?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-  });
-
-  const sortedTeamLeads = stableSort(
-    filteredTeamLeads,
-    getComparator(order, orderBy)
+  const filteredDeans = deans.filter((d) =>
+    d.name?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  if (loading) {
+  if (loading)
     return (
-      <Box
-        sx={{
-          minHeight: "60vh",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Box textAlign="center">
-          <CircularProgress size={60} thickness={4} />
-          <Typography variant="h6" mt={2} color="textSecondary">
-            Loading team lead data...
-          </Typography>
-        </Box>
+      <Box sx={{ display: "flex", justifyContent: "center", mt: 10 }}>
+        <CircularProgress size={60} />
       </Box>
     );
-  }
 
-  if (error) {
+  if (error)
     return (
-      <StyledCard sx={{ p: 4, textAlign: "center" }}>
-        <Box color={theme.palette.error.main} mb={2}>
-          <InfoIcon fontSize="large" />
-        </Box>
-        <Typography variant="h6" gutterBottom>
-          Error Loading Data
-        </Typography>
-        <Typography color="textSecondary" paragraph>
-          {error}
-        </Typography>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={handleRefresh}
-          startIcon={<RefreshIcon />}
-          sx={{ mt: 2 }}
-        >
-          Retry
-        </Button>
-      </StyledCard>
+      <Typography color="error" textAlign="center" mt={4}>
+        {error}
+      </Typography>
     );
-  }
 
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box>
       {/* HEADER */}
-      <Box
-        sx={{
-          mb: 4,
-          display: "flex",
-          flexDirection: isMobile ? "column" : "row",
-          justifyContent: "space-between",
-          alignItems: isMobile ? "flex-start" : "center",
-          gap: 2,
-        }}
-      >
+      <Box sx={{ mb: 3, display: "flex", justifyContent: "space-between" }}>
         <Typography variant="h4" fontWeight="bold">
-          {t("TeamLead Performance")}
+          Dean Performance
         </Typography>
 
-        <Box sx={{ display: "flex", gap: 2 }}>
-          <TextField
-            placeholder={t("Search TeamLead")}
-            variant="outlined"
-            size="small"
-            value={searchTerm}
-            onChange={handleSearch}
-            slotProps={{
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon color="action" />
-                  </InputAdornment>
-                ),
-              },
-            }}
-            sx={{ width: 250 }}
-          />
-          <Tooltip title="Refresh">
-            <IconButton onClick={handleRefresh}>
-              <RefreshIcon />
-            </IconButton>
-          </Tooltip>
-        </Box>
+        <TextField
+          size="small"
+          placeholder="Search Dean"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+          }}
+        />
       </Box>
-
-      {/* SUMMARY */}
-      {!searchTerm && (
-        <Grid container spacing={3} sx={{ mb: 4 }}>
-          <Grid item xs={12} sm={6} md={3}>
-            <StyledCard>
-              <CardContent>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Box>
-                    <Typography color="textSecondary">
-                      {t("Total TeamLeads")}
-                    </Typography>
-                    <Typography variant="h4" fontWeight="bold">
-                      {teamLeads.length}
-                    </Typography>
-                  </Box>
-                  <Avatar>
-                    <PersonIcon />
-                  </Avatar>
-                </Box>
-              </CardContent>
-            </StyledCard>
-          </Grid>
-
-          <Grid item xs={12} sm={6} md={3}>
-            <StyledCard>
-              <CardContent>
-                <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-                  <Box>
-                    <Typography color="textSecondary">
-                      {t("Active Current Load")}
-                    </Typography>
-                    <Typography variant="h4" fontWeight="bold">
-                      {teamLeads.reduce((a, b) => a + b.currentLoad, 0)}
-                    </Typography>
-                  </Box>
-                  <Avatar>
-                    <WorkIcon />
-                  </Avatar>
-                </Box>
-              </CardContent>
-            </StyledCard>
-          </Grid>
-        </Grid>
-      )}
 
       {/* TABLE */}
       <StyledCard>
@@ -343,105 +162,48 @@ const ViewDeanPerformance = () => {
           <Table stickyHeader>
             <TableHead>
               <TableRow>
-                <TableCell>
-                  <TableSortLabel
-                    active={orderBy === "name"}
-                    direction={order}
-                    onClick={() => handleRequestSort("name")}
-                  >
-                    {t("TeamLead")}
-                  </TableSortLabel>
-                </TableCell>
-
-                <TableCell align="center">{t("Total Assign")}</TableCell>
-                <TableCell align="center">{t("Total Completed")}</TableCell>
-                <TableCell align="center">{t("Total Pending")}</TableCell>
-
-                <TableCell align="center">
-                  <TableSortLabel
-                    active={orderBy === "currentLoad"}
-                    direction={order}
-                    onClick={() => handleRequestSort("currentLoad")}
-                  >
-                    {t("Current Load")}
-                  </TableSortLabel>
-                </TableCell>
-
-                <TableCell align="center">
-                  <TableSortLabel
-                    active={orderBy === "lastActivityDate"}
-                    direction={order}
-                    onClick={() => handleRequestSort("lastActivityDate")}
-                  >
-                    {t("Last Active")}
-                  </TableSortLabel>
-                </TableCell>
-
-                <TableCell align="center">{t("Actions")}</TableCell>
+                <TableCell>Dean</TableCell>
+                <TableCell align="center">Assigned</TableCell>
+                <TableCell align="center">In-Progress</TableCell>
+                <TableCell align="center">Completed</TableCell>
+                <TableCell align="center">Pending</TableCell>
+                <TableCell align="center">Actions</TableCell>
               </TableRow>
             </TableHead>
 
             <TableBody>
-              {sortedTeamLeads.length > 0 ? (
-                sortedTeamLeads
-                  .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((teamLead) => (
-                    <React.Fragment key={teamLead.reviewerId}>
+              {filteredDeans
+                .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                .map((dean) => {
+                  const pending =
+                    dean.totalAssigned -
+                    dean.totalCompleted -
+                    dean.totalInProgress;
+
+                  return (
+                    <React.Fragment key={dean.id}>
                       <TableRow hover>
                         <TableCell>
                           <Box sx={{ display: "flex", gap: 2 }}>
-                            <Avatar>{teamLead.name?.[0] || "T"}</Avatar>
-                            <Typography>{teamLead.name}</Typography>
+                            <Avatar>{dean.name?.[0]}</Avatar>
+                            <Typography>{dean.name}</Typography>
                           </Box>
                         </TableCell>
 
                         <TableCell align="center">
-                          <AssignmentCount
-                            count={teamLead.totalAssigned}
-                            type="assigned"
-                          />
+                          {dean.totalAssigned}
                         </TableCell>
+                        <TableCell align="center">
+                          {dean.totalInProgress}
+                        </TableCell>
+                        <TableCell align="center">
+                          {dean.totalCompleted}
+                        </TableCell>
+                        <TableCell align="center">{pending}</TableCell>
 
                         <TableCell align="center">
-                          <AssignmentCount
-                            count={teamLead.totalCompleted}
-                            type="completed"
-                          />
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <AssignmentCount
-                            count={teamLead.totalPending}
-                            type="pending"
-                          />
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <Box>
-                            <Typography>{teamLead.currentLoad}</Typography>
-                            <LinearProgress
-                              variant="determinate"
-                              value={Math.min(
-                                (teamLead.currentLoad / 10) * 100,
-                                100
-                              )}
-                              color={getLoadColor(teamLead.currentLoad)}
-                              sx={{ mt: 1 }}
-                            />
-                          </Box>
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <Typography>
-                            {formatDate(teamLead.lastActivityDate)}
-                          </Typography>
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <IconButton
-                            onClick={() => handleRowExpand(teamLead.reviewerId)}
-                          >
-                            {expandedRow === teamLead.reviewerId ? (
+                          <IconButton onClick={() => handleRowExpand(dean.id)}>
+                            {expandedRow === dean.id ? (
                               <ExpandLessIcon />
                             ) : (
                               <ExpandMoreIcon />
@@ -450,95 +212,54 @@ const ViewDeanPerformance = () => {
                         </TableCell>
                       </TableRow>
 
-                      {/* EXPANDED ROW */}
+                      {/* EXPANDED ROW → TEAMLEADS */}
                       <TableRow>
-                        <TableCell colSpan={7} sx={{ p: 0 }}>
-                          <Collapse
-                            in={expandedRow === teamLead.reviewerId}
-                            timeout="auto"
-                            unmountOnExit
-                          >
+                        <TableCell colSpan={6} sx={{ p: 0 }}>
+                          <Collapse in={expandedRow === dean.id}>
                             <Box sx={{ p: 3 }}>
                               <Typography variant="h6">
-                                {t("Recent Assignments")}
+                                TeamLeads Under This Dean
                               </Typography>
-                              <Divider sx={{ mb: 2 }} />
+                              <Divider sx={{ my: 2 }} />
 
                               <Table size="small">
                                 <TableHead>
                                   <TableRow>
-                                    <TableCell>{t("Institute")}</TableCell>
-                                    <TableCell>{t("Status")}</TableCell>
-                                    <TableCell>{t("Assigned Date")}</TableCell>
-                                    <TableCell>
-                                      {t("Completion Date")}
-                                    </TableCell>
-                                    <TableCell>{t("Days Pending")}</TableCell>
-                                    <TableCell>{t("Progress")}</TableCell>
+                                    <TableCell>TeamLead</TableCell>
+                                    <TableCell>Assigned</TableCell>
+                                    <TableCell>In-Progress</TableCell>
+                                    <TableCell>Completed</TableCell>
+                                    <TableCell>Actions</TableCell>
                                   </TableRow>
                                 </TableHead>
-
                                 <TableBody>
-                                  {teamLead.recentAssignments?.length > 0 ? (
-                                    teamLead.recentAssignments.map(
-                                      (assignment, i) => (
-                                        <TableRow key={i}>
-                                          <TableCell>
-                                            {assignment.instituteName}
-                                          </TableCell>
+                                  {(teamLeadsByDean[dean.id] || []).map(
+                                    (tl) => (
+                                      <TableRow key={tl.id}>
+                                        <TableCell>{tl.name}</TableCell>
+                                        <TableCell>
+                                          {tl.totalAssigned}
+                                        </TableCell>
+                                        <TableCell>
+                                          {tl.totalInProgress}
+                                        </TableCell>
+                                        <TableCell>
+                                          {tl.totalCompleted}
+                                        </TableCell>
 
-                                          <TableCell>
-                                            <Chip
-                                              label={assignment.status}
-                                              size="small"
-                                            />
-                                          </TableCell>
-
-                                          <TableCell>
-                                            {formatDate(
-                                              assignment.assignmentDate
-                                            )}
-                                          </TableCell>
-
-                                          <TableCell>
-                                            {formatDate(
-                                              assignment.completedDate
-                                            )}
-                                          </TableCell>
-
-                                          <TableCell>
-                                            {assignment.daysPending}
-                                          </TableCell>
-
-                                          <TableCell>
-                                            <LinearProgress
-                                              variant="determinate"
-                                              value={
-                                                assignment.status ===
-                                                "COMPLETED"
-                                                  ? 100
-                                                  : assignment.status ===
-                                                    "IN_PROGRESS"
-                                                  ? 50
-                                                  : 10
-                                              }
-                                            />
-                                          </TableCell>
-                                        </TableRow>
-                                      )
+                                        <TableCell>
+                                          <Button
+                                            variant="outlined"
+                                            size="small"
+                                            onClick={() =>
+                                              handleReviewerClick(tl.id)
+                                            }
+                                          >
+                                            View Reviewers
+                                          </Button>
+                                        </TableCell>
+                                      </TableRow>
                                     )
-                                  ) : (
-                                    <TableRow>
-                                      <TableCell
-                                        colSpan={6}
-                                        align="center"
-                                        sx={{ py: 2 }}
-                                      >
-                                        <Typography color="textSecondary">
-                                          No recent assignments
-                                        </Typography>
-                                      </TableCell>
-                                    </TableRow>
                                   )}
                                 </TableBody>
                               </Table>
@@ -547,15 +268,8 @@ const ViewDeanPerformance = () => {
                         </TableCell>
                       </TableRow>
                     </React.Fragment>
-                  ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={7} align="center" sx={{ py: 6 }}>
-                    <InfoIcon sx={{ fontSize: 60, opacity: 0.5 }} />
-                    <Typography>No team leads found</Typography>
-                  </TableCell>
-                </TableRow>
-              )}
+                  );
+                })}
             </TableBody>
           </Table>
         </TableContainer>
@@ -564,13 +278,57 @@ const ViewDeanPerformance = () => {
         <TablePagination
           rowsPerPageOptions={[5, 10, 25]}
           component="div"
-          count={sortedTeamLeads.length}
+          count={filteredDeans.length}
           rowsPerPage={rowsPerPage}
           page={page}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
+          onPageChange={(e, p) => setPage(p)}
+          onRowsPerPageChange={(e) =>
+            setRowsPerPage(parseInt(e.target.value, 10))
+          }
         />
       </StyledCard>
+
+      {/* REVIEWER POPUP */}
+      <Dialog
+        open={reviewerModalOpen}
+        onClose={() => setReviewerModalOpen(false)}
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle>Reviewer Details</DialogTitle>
+        <DialogContent>
+          {reviewerLoading ? (
+            <Box textAlign="center" py={4}>
+              <CircularProgress />
+            </Box>
+          ) : reviewers.length ? (
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell>Name</TableCell>
+                  <TableCell>Reviewer Type</TableCell>
+                  <TableCell>Assigned</TableCell>
+                  <TableCell>In-Progress</TableCell>
+                  <TableCell>Completed</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {reviewers.map((rv, i) => (
+                  <TableRow key={i}>
+                    <TableCell>{rv.name}</TableCell>
+                    <TableCell>{rv.reviewerType}</TableCell>
+                    <TableCell>{rv.totalAssigned}</TableCell>
+                    <TableCell>{rv.totalInProgress}</TableCell>
+                    <TableCell>{rv.totalCompleted}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
+            <Typography>No reviewer data found</Typography>
+          )}
+        </DialogContent>
+      </Dialog>
     </Box>
   );
 };
