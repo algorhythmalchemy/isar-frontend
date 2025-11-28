@@ -75,7 +75,7 @@ const StudentOutcomesRSU = ({ setCountValue, onFormLoadComplete }) => {
         API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
-        setCountValue(4);
+        setCountValue(3);
 
         onFormLoadComplete();
 

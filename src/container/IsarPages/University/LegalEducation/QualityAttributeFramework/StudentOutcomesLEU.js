@@ -79,7 +79,7 @@ const StudentOutcomesLEU = ({ setCountValue, onFormLoadComplete }) => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCountValue(5);
+        setCountValue(4);
 
         onFormLoadComplete();
 

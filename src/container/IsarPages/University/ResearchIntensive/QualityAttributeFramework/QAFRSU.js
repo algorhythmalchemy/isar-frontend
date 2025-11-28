@@ -172,7 +172,7 @@ const QAFRSU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesRSU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -536,7 +536,7 @@ const QAFRSU = () => {
         API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setRSUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",

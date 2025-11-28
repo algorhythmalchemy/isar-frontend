@@ -172,7 +172,7 @@ const QAFCEU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesCEU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -536,7 +536,7 @@ const QAFCEU = () => {
         API_VARIANT_TYPE?.CE_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setCEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",

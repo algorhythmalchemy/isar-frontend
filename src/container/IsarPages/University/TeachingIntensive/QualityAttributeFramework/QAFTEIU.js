@@ -172,7 +172,7 @@ const QAFTEIU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesTEIU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -536,7 +536,7 @@ const QAFTEIU = () => {
         API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setTEIUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",

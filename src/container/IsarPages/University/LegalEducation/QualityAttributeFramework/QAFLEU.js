@@ -172,7 +172,7 @@ const QAFLEU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 5,
+          questions: 4,
           form: StudentOutcomesLEU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -536,7 +536,7 @@ const QAFLEU = () => {
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(5);
+        setStudentOutcomesFormCount(4);
         dispatch(setLEUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",

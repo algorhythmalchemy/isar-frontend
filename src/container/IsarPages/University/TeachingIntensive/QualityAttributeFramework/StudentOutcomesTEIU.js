@@ -74,7 +74,7 @@ const StudentOutcomesTEIU = ({ setCountValue, onFormLoadComplete }) => {
         API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
-        setCountValue(4);
+        setCountValue(3);
 
         onFormLoadComplete();
 

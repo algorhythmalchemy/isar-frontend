@@ -172,7 +172,7 @@ const QAFRARU = () => {
         {
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
-          questions: 4,
+          questions: 3,
           form: StudentOutcomesRARU,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
@@ -536,7 +536,7 @@ const QAFRARU = () => {
         API_VARIANT_TYPE?.RAR_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
         dispatch(setRARUniversityStep(null));
         notify({
           message: res?.message || "Submitted Successfully",
