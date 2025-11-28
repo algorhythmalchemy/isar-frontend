@@ -326,6 +326,7 @@ const ExtendedProfileRARATC = () => {
               ].map((field) => (
                 <Grid size={{ xs: 4, md: 3 }} key={field}>
                   <TextField
+                    autoComplete="off"
                     fullWidth
                     size="small"
                     name={field}
@@ -398,6 +399,7 @@ const ExtendedProfileRARATC = () => {
               ].map((field) => (
                 <Grid size={{ xs: 4, md: 3 }} key={field}>
                   <TextField
+                    autoComplete="off"
                     fullWidth
                     size="small"
                     name={field}
@@ -454,6 +456,7 @@ const ExtendedProfileRARATC = () => {
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
+                  autoComplete="off"
                   fullWidth
                   size="small"
                   placeholder={t("Number of full-time teachers")}
@@ -517,6 +520,7 @@ const ExtendedProfileRARATC = () => {
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6, md: 4 }}>
                 <TextField
+                  autoComplete="off"
                   fullWidth
                   size="small"
                   placeholder={t("Number of courses")}

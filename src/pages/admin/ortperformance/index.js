@@ -1,16 +1,15 @@
 "use client";
-import React from "react";
 
-import ViewCoordinator from "@/container/Reports/ViewCoordinator";
+import ViewORTPerformance from "@/container/Admin/ViewORTPerformance";
 import { useAuth } from "@/context/AuthContext";
 
-export default function CoordinatorReport() {
+export default function ORTReport() {
   const { userInfo } = useAuth();
   const userRole = userInfo?.instRole?.toLowerCase();
 
   return (
     <>
-      {userRole === "admin" && <ViewCoordinator />}
+      {userRole === "admin" && <ViewORTPerformance />}
       {/* Optional fallback for unknown roles */}
       {!["admin"].includes(userRole) && (
         <div>No report available for this role.</div>

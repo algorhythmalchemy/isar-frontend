@@ -163,13 +163,12 @@ export const sidebarItems = [
     path: routes?.VIEWORT,
     roles: [ROLES?.ADMIN],
   },
-
-  // {
-  //   text: "View Dean",
-  //   type: "text",
-  //   path: routes?.VIEWDEAN,
-  //   roles: [ROLES?.ADMIN],
-  // },
+  {
+    text: "View Dean",
+    type: "text",
+    path: routes?.VIEWDEAN,
+    roles: [ROLES?.ADMIN],
+  },
 
   {
     text: "manage_isar",

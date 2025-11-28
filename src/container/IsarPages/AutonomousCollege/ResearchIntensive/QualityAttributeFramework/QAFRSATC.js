@@ -1100,10 +1100,10 @@ const QAFRSATC = () => {
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (RSATCCurrentStep == 8) {
@@ -1355,7 +1355,11 @@ const QAFRSATC = () => {
                         </AccordionSummary>
                         <AccordionDetails>
                           <Suspense
-                            fallback={<Typography>Loading form…</Typography>}
+                            fallback={
+                              <Typography variant="body1" gutterBottom>
+                                {t("Loading form")}
+                              </Typography>
+                            }
                           >
                             <FormComponent setCountValue={item?.setCount} />
                           </Suspense>

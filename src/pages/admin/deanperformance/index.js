@@ -1,6 +1,6 @@
 "use client";
 
-import ViewDeanPerformance from "@/container/Reports/ViewDeanPerformance";
+import ViewDeanPerformance from "@/container/Admin/ViewDeanPerformance";
 import { useAuth } from "@/context/AuthContext";
 
 export default function DeanReport() {

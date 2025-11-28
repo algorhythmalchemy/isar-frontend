@@ -477,7 +477,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
       </Grid>
 
       {/* 8.4 Learning Experience (Student and Alumni Feedback survey) */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
@@ -500,7 +500,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
             </Box>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

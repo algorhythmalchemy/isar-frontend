@@ -58,20 +58,20 @@ const StyledCard = styled(Card)(({ theme }) => ({
   },
 }));
 
-const PerformanceBadge = styled(Chip)(({ theme, score }) => {
-  let color;
-  if (score >= 8) color = theme.palette.success.main;
-  else if (score >= 5) color = theme.palette.warning.main;
-  else color = theme.palette.error.main;
+// const PerformanceBadge = styled(Chip)(({ theme, score }) => {
+//   let color;
+//   if (score >= 8) color = theme.palette.success.main;
+//   else if (score >= 5) color = theme.palette.warning.main;
+//   else color = theme.palette.error.main;
 
-  return {
-    backgroundColor: `${color}20`,
-    color: color,
-    fontWeight: 600,
-    borderRadius: "12px",
-    padding: theme.spacing(0.5),
-  };
-});
+//   return {
+//     backgroundColor: `${color}20`,
+//     color: color,
+//     fontWeight: 600,
+//     borderRadius: "12px",
+//     padding: theme.spacing(0.5),
+//   };
+// });
 
 const AssignmentCount = ({ count, type }) => {
   const theme = useTheme();

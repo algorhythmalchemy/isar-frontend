@@ -583,11 +583,11 @@ const QAFTEIATC = () => {
           id: "1.1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
           isObeAligned: stepValues?.form1Curriculum1,
-          assessmentMapping:{
-          id: "1.1.2",
-          supportingDocuments: [stepValues?.form1Curriculum12Doc],
-          hasProvisionForAssessmentMapping: stepValues?.form1Curriculum12,}
-          
+          assessmentMapping: {
+            id: "1.1.2",
+            supportingDocuments: [stepValues?.form1Curriculum12Doc],
+            hasProvisionForAssessmentMapping: stepValues?.form1Curriculum12,
+          },
         },
         stakeholderParticipation: {
           id: "1.2",
@@ -1078,10 +1078,10 @@ const QAFTEIATC = () => {
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegeTEIATCCurrentStep == 8) {
@@ -1320,7 +1320,11 @@ const QAFTEIATC = () => {
                         </AccordionSummary>
                         <AccordionDetails>
                           <Suspense
-                            fallback={<Typography>Loading form…</Typography>}
+                            fallback={
+                              <Typography variant="body1" gutterBottom>
+                                {t("Loading form")}
+                              </Typography>
+                            }
                           >
                             <FormComponent setCountValue={item?.setCount} />
                           </Suspense>
