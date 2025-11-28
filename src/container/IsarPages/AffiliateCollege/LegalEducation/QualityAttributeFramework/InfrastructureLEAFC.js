@@ -431,7 +431,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form3Infrastructure6Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)
@@ -619,7 +619,7 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form3Infrastructure11Doc.value.map(
                           (d, i) => (i === idx ? { ...d, fileItem: file } : d)

@@ -410,10 +410,10 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form10Field10Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -685,10 +685,10 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                         namepreviewUrl={`form10Field17Doc[${idx}].previewUrl`}
                         namePurpose={`form10Field17Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".xlsx,.xls"
-                        maxFileSizeMB={2}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form10Field17Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileId: file } : d

@@ -314,7 +314,7 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student4Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
@@ -487,7 +487,7 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student8Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
@@ -645,7 +645,7 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student12Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
@@ -768,7 +768,7 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                         acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form8Student15Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d

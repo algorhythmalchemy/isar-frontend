@@ -322,7 +322,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student4Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
@@ -488,7 +488,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student8Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
@@ -640,7 +640,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                     acceptedFileTypes=".pdf,.xls,.xlsx"
                     maxFileSizeMB={10}
                     title="Choose a file"
-                    placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                    placeholder="upload supporting document"
                     onChange={(file) => {
                       const updated = form8Student12Doc.value.map((d, i) =>
                         i === idx ? { ...d, fileItem: file } : d
@@ -763,7 +763,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                         acceptedFileTypes=".pdf,.xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form8Student15Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d
@@ -857,7 +857,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"1.8"}
+                        QuestionId={"8.5"}
                         nameFile={`form8Student16Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student16Doc[${idx}].purpose`}
@@ -865,7 +865,7 @@ function StudentOutcomesAFC({ setCountValue }) {
                         acceptedFileTypes=".xls,.xlsx"
                         maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                         onChange={(file) => {
                           const updated = form8Student16Doc.value.map((d, i) =>
                             i === idx ? { ...d, fileItem: file } : d

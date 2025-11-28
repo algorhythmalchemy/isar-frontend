@@ -353,8 +353,8 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
@@ -508,8 +508,8 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
@@ -607,8 +607,8 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
                     namepreviewUrl={`form9External45Doc[${idx}].previewUrl`}
                     namePurpose={`form9External45Doc[${idx}].purpose`}
                     value={item.fileId}
-                    acceptedFileTypes=".xlsx,.xls"
-                    maxFileSizeMB={2}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
                     onChange={(file) => {
@@ -865,8 +865,8 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {

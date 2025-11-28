@@ -275,7 +275,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial32Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -386,7 +386,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial6Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -504,7 +504,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial7Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d
@@ -623,7 +623,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form4Financial8Doc.value.map((d, i) =>
                           i === idx ? { ...d, fileId: file } : d

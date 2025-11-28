@@ -599,7 +599,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"

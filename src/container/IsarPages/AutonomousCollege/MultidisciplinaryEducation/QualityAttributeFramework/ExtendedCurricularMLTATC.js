@@ -592,8 +592,8 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                       onChange={(file) => {
@@ -746,7 +746,7 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       fullWidth
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
                   </Box>
                 )}

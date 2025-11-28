@@ -379,9 +379,9 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
                       namePurpose={`form2FacultyQualityDoctoralDoc1[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated =
                           form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
@@ -511,7 +511,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated =
                           form2FacultyQualityExperienceDoc2.value.map((d, i) =>
@@ -700,7 +700,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated = form2FacultyDevelopmentDoc.value.map(
                           (d, i) => (i === idx ? { ...d, fileId: file } : d)
@@ -823,7 +823,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated =
                           form2FacultyDevelopmentTrainingDoc2.value.map(

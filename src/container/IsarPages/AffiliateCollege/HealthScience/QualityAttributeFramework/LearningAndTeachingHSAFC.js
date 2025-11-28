@@ -446,10 +446,10 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                       namePurpose={`form5InternshipSupportingDocument[${idx}].purpose`}
                       nameFile={`form5InternshipSupportingDocument[${idx}].fileId`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                       onChange={(file) => {
                         const updated =
                           form5InternshipSupportingDocument.value.map((d, i) =>
