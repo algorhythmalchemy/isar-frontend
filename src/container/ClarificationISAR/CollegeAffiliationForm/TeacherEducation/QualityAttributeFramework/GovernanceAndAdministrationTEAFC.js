@@ -18,8 +18,16 @@ import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServic
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
+function GovernanceAndAdministrationTEAFC({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -133,32 +141,72 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.1"
+          key={"7.1"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.1 Institutional Development Plan
+                    {t("7.1 Institutional Development Plan")}
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.1.1 The Institution has clearly stated its vision and
-                  mission which are aligned with the Institutional Development
-                  Plan (IDP) / strategic plan through:
+                  {t(
+                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    "The IDP/ strategic plan along with long term goals, Operational Goals, clearly defined milestones are widely published and hosted on institutional website",
-                    "Displaying vision and mission, values and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    // t(
+                    //   "Stakeholder’s involvement in the formulation of IDP/strategic plan"
+                    // ),
+
+                    t(
+                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
+                    ),
+                    t(
+                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
+                    ),
                     t("None of the above"),
+                    // t(
+                    //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
+                    // ),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.1"
+                />
+              )}
+
+            {QuestionData?.["7.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -167,32 +215,68 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.2"
+          key={"7.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">7.2 Effective Leadership</Typography>
+                  <Typography variant="h6">
+                    {t("7.2 Effective Leadership")}
+                  </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.2.1 Effective leadership is reflected in various
-                  Institutional practices through:
+                  {t(
+                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    "Adequate representation of stakeholders in decision-making",
-                    "Delegation of administrative and financial powers",
-                    "Delegation of academic powers",
-                    "Adaptive/ distributed Leadership",
-                    "Effective feedback system Inclusion and diversity in leadership (e.g.gender/cadre)",
+                    t(
+                      "Adequate representation of stakeholders in decision-making"
+                    ),
+                    t("Delegation of administrative powers"),
+                    t("Delegation of financial powers"),
+                    t("Effective feedback system"),
+                    t(
+                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
+                    ),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.2"
+                />
+              )}
+
+            {QuestionData?.["7.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -201,33 +285,75 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.3"
+          key={"7.3"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.3 Quality Assurance System
+                    {t("7.3 Quality Assurance System")}
                   </Typography>
-                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
+                  <HelpTooltip
+                    title={t(
+                      "Academic Administrative Audit (AAA) to be conducted only by external experts"
+                    )}
+                  />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.3.1 The institution has a dynamic Internal Quality Assurance
-                  Cell /System and its facets are:
+                  {t(
+                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    "IQAS/IQAC involves all relevant stakeholders.",
-                    "IQAC/IQAS intertwines its activities through various committees of the institution",
-                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
-                    "Practice of Quality Circles",
+                    t("IQAS/IQAC involves all relevant stakeholders."),
+
+                    t(
+                      " IQAC/IQAS intertwines its activities through various committees of the institution "
+                    ),
+                    t(
+                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc."
+                    ),
+                    // t(
+                    //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
+                    // ),
+                    t("Practice of Quality Circles"),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.3"
+                />
+              )}
+
+            {QuestionData?.["7.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -238,37 +364,82 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.4"
+          key={"7.4"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    7.4 Student and Employee Welfare
+                    {t("7.4 Student and Employee Welfare")}
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  7.4.1 The Institution has effective welfare measures for
-                  teaching and non-teaching staff and other beneficiaries which
-                  include the following:
+                  {t(
+                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following "
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field4"
                   value={form7Field4.value}
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
-                    "Subsidized interest/interest free loans for student and employee welfare",
-                    "Provisions/Reservations for employees' dependents in admission",
-                    "Health and life insurance schemes",
-                    "Scholarships for needy students, free ships/ fee waivers",
-                    "CAS and other promotion avenues for faculty and staff",
-                    "Any other, please specify",
+                    t(
+                      "Subsidized interest/interest free loans for student and employee welfare "
+                    ),
+                    t(
+                      " Provisions/Reservations for employees' dependents in admission"
+                    ),
+                    t("Health and life insurance schemes"),
+                    t(
+                      "Scholarships for needy students, freeships/ fee waivers"
+                    ),
+                    // t(
+                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
+                    // ),
+                    // t(
+                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
+                    // ),
+                    t("CAS and other promotion avenues for faculty and staff"),
+                    // t(
+                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
+                    // ),
+
+                    t("Any other, please specify"),
                     t("None of the above"),
                   ]}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.4"
+                />
+              )}
+
+            {QuestionData?.["7.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -277,6 +448,9 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.5"
+          key={"7.5"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -301,6 +475,11 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   resolve grievances
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field5"
                   value={form7Field5.value}
                   otherDetailsName="form7Field5OtherDetails"
@@ -316,6 +495,27 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.5"
+                />
+              )}
+
+            {QuestionData?.["7.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -324,6 +524,9 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="7.6"
+          key={"7.6"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -348,6 +551,11 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   and its e-governance activities are reflected through:
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["7.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form7Field6"
                   value={form7Field6.value}
                   otherDetailsName="form7Field6OtherDetails"
@@ -363,11 +571,32 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`7.questions[7.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["7.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="7"
+                  questionId="7.6"
+                />
+              )}
+
+            {QuestionData?.["7.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["7.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["7.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
     </Grid>
   );
-};
+}
 
 export default GovernanceAndAdministrationTEAFC;

@@ -23,8 +23,16 @@ import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPISe
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FinancialResourcesTEAFC = ({ setCountValue }) => {
+const FinancialResourcesTEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -137,22 +145,29 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.1"
+          key={"4.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                4.1 Ratio of Revenue Income Vs Revenue Expenditure
+                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
               </Typography>
-              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
+              <HelpTooltip
+                title={t(
+                  "Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh"
+                )}
+              />
             </Box>
 
             <Grid container direction="column" spacing={2}>
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The revenue income from multiple sources like Fees, R&D
-                  grants, Salary grants, Alumni contribution, Consultancy,
-                  Endowments, Donation, Scholarships, etc. (INR in lakhs)
+                  {t(
+                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -174,20 +189,30 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total revenue income from multiple sources like Fees, R&D grants, Salary grants, Alumni contribution, Consultancy, Endowments,Donation, Scholarships, etc.",
+                    "Total revenue income from multiple sources like fees, R&D grants, salary grants,alumni contribution, consultancy, endowments, donation, scholarships, etc",
                   ]}
+                  label="Financial Year"
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                          t(
+                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
+                          ),
+                          t(
+                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -207,6 +232,11 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial32Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial32Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial32Doc[${idx}].purpose`}
@@ -215,22 +245,15 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form4Financial32Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial32Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial32Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial32Doc: updated }));
-                      }}
                     />
 
                     {form4Financial32Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial32Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -243,6 +266,11 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                     {idx === form4Financial32Doc.value.length - 1 &&
                       form4Financial32Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial32Doc", "4.1.1")
@@ -260,11 +288,9 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  4.1.2 The revenue expenditure on various heads like salaries,
-                  maintenance,administration,scholarships and assistance,
-                  electricity,transport, career guidance and skilling,employee
-                  benefits, extracurricular and co-curricular activities,
-                  etc.(INR in lakhs)
+                  {t(
+                    "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
+                  )}
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -283,23 +309,32 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total revenue expenditure on various head like salaries,maintenance, administration, scholarships,Research projects and assistance,electricity, transport, career guidance and skilling,employee benefits,extended ,curricular activities, etc.",
+                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities,",
                   ]}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
-                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
+                          t(
+                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
+                          ),
+                          t(
+                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -319,6 +354,11 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial6Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial6Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial6Doc[${idx}].purpose`}
@@ -327,22 +367,15 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form4Financial6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial6Doc: updated }));
-                      }}
                     />
 
                     {form4Financial6Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial6Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -355,6 +388,11 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                     {idx === form4Financial6Doc.value.length - 1 &&
                       form4Financial6Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial6Doc", "4.1.2")
@@ -369,6 +407,27 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.1"
+                />
+              )}
+
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

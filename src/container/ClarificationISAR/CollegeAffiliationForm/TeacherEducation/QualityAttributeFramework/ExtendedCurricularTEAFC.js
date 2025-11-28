@@ -25,8 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const ExtendedCurricularTEAFC = ({ setCountValue }) => {
+const ExtendedCurricularTEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -116,8 +124,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 }))
           );
 
-          console.log(res?.valueEducation?.supportingDocuments);
-
           // if you still want the raw docs array
           setFieldValue(
             "form6Field4Mulity",
@@ -204,11 +210,14 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.1"
+          key={"6.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                6.1 Domain-related Clubs and Activities
+                {t("6.1 Domain-related Clubs and Activities")}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -216,10 +225,15 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.1.1 Institution has established domain-related clubs
+                  {t("6.1.1 Institution has established domain-related clubs")}
                 </Typography>
 
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
@@ -231,6 +245,26 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.1"
+                />
+              )}
+            {QuestionData?.["6.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -238,6 +272,9 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.2"
+          key={"6.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -249,16 +286,28 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  6.2.1 Institution has established Cultural Clubs
+                  {t("6.2.1 Institution has established cultural clubs")}
                 </Typography>
+
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    "Cultural Clubs",
-                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
-                    "Participation of other institutions in the activities of the clubs",
-                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    t("Cultural Clubs"),
+                    t(
+                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
+                    ),
+                    t(
+                      "Participation of other institutions in the activities of the clubs"
+                    ),
+                    t(
+                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
+                    ),
                     t("None of the above"),
                   ]}
                 />
@@ -277,6 +326,11 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 </Typography>
 
                 <LevelTableFieldAffiliated
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field8"
                   value={values.form6Field8}
                 />
@@ -308,6 +362,11 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                       }}
                     >
                       <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["6.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         QuestionId="6.2.2"
                         nameFile={`form6Field9Doc[${idx}].fileId`}
                         namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
@@ -317,22 +376,15 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                         maxFileSizeMB={2}
                         title="Choose a file"
                         placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                        onChange={(file) => {
-                          const updated = form6Field9Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                          dispatch(saveStep({ form6Field9Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form6Field9Doc.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                          dispatch(saveStep({ form6Field9Doc: updated }));
-                        }}
                       />
 
                       {form6Field9Doc.value.length > 1 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["6.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleRemove("form6Field9Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -345,6 +397,11 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                       {idx === form6Field9Doc.value.length - 1 &&
                         form6Field9Doc.value.length < 5 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["6.2"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() => handleAdd("form6Field9Doc", "10.1")}
                             sx={{ color: "#162F6A", ml: 1 }}
@@ -358,6 +415,27 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 </Grid>
               </Grid>
             </Grid>
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.2"
+                />
+              )}
+
+            {QuestionData?.["6.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -401,6 +479,9 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="6.4"
+          key={"6.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -415,6 +496,11 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   morals, etc., during the last three years.
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field4Mulity"
                   value={form6Field4Mulity.value}
                   options={[
@@ -426,6 +512,27 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.4"
+                />
+              )}
+
+            {QuestionData?.["6.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -435,12 +542,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                6.5 Sports Clubs/Teams and Activities
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -463,22 +564,28 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   by the institution on communities can be illustrated through
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field10"
                   value={form6Field10.value}
+                  otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    "Improved gender ratio",
-                    "Improved GER",
-                    "Clean Village / Swachh Bharat",
-                    "Disease-free village",
-                    "Awareness on finiteness of resources",
-                    "Constitutional awareness",
-                    "Eco-friendly communities/villages",
-                    "Improved literacy levels / NIPUN Bharat",
-                    "Empowered women communities",
-                    "School reach-out programmes",
-                    "Energy literacy awareness",
-                    "Electoral literacy",
-                    "Any other to be specified",
+                    t("Improved gender ratio"),
+                    t("Improved GER"),
+                    t("Clean Village"),
+                    t("Disease-free village"),
+                    t("Awareness on finiteness of resources"),
+                    t("Constitutional awareness"),
+                    t("Eco-friendly communities/villages"),
+                    t("Improved literacy levels"),
+                    t("Empowered women communities"),
+                    t("School reach-out programmes"),
+                    t("Energy literacy awareness"),
+                    t("Electoral literacy"),
+                    t("Any other, please specify"),
                     t("None of the above"),
                   ]}
                 />
@@ -488,6 +595,11 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   6.5.2 Health and Hygiene-related activities
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["6.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
@@ -504,6 +616,27 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`6.questions[6.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["6.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="6"
+                  questionId="6.5"
+                />
+              )}
+
+            {QuestionData?.["6.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["6.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["6.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

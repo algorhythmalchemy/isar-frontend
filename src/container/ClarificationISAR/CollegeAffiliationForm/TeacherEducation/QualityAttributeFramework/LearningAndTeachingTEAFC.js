@@ -17,10 +17,20 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import { useDispatch } from "react-redux";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const LearningAndTeachingTEAFC = ({ setCountValue }) => {
+const LearningAndTeachingTEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
+  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
@@ -198,10 +208,15 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.1"
+          key={"5.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
+              <Typography variant="h6">
+                {t("5.1 Pedagogical Approaches")}
+              </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -210,6 +225,11 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                   5.1.1 Student centered Teaching-learning strategies include
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
@@ -224,6 +244,27 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.1"
+                />
+              )}
+
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -233,18 +274,25 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.2"
+          key={"5.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                5.2 Learning Management System
+                {t("5.2 Learning Management System")}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
-                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
+                      t(
+                        "Screen shots/Web-link of selected LMS modules should reflect institution name"
+                      ),
+                      t(
+                        "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -255,10 +303,16 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  5.2.1 Effective use of the Institution’s LMS is reflected
-                  through the following:
+                  {t(
+                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
+                  )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
@@ -271,6 +325,27 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.2"
+                />
+              )}
+
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -280,6 +355,9 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.3"
+          key={"5.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -295,6 +373,11 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                   diversities
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
@@ -312,6 +395,27 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.3"
+                />
+              )}
+
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -321,6 +425,9 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.4"
+          key={"5.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -335,6 +442,11 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                   evaluation
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5InternalAssessment"
                   value={form5InternalAssessment.value}
                   options={[
@@ -348,6 +460,27 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.4"
+                />
+              )}
+
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -358,6 +491,9 @@ post */}
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.5"
+          key={"5.5"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -376,6 +512,11 @@ post */}
                   such as
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5FieldEngagement"
                   value={form5FieldEngagement.value}
                   options={[
@@ -399,6 +540,11 @@ post */}
                   necessary preparedness
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5FieldEngagement1"
                   value={form5FieldEngagement1.value}
                   options={[
@@ -419,6 +565,11 @@ post */}
                   of
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5FieldEngagement2"
                   value={form5FieldEngagement2.value}
                   options={[
@@ -444,6 +595,11 @@ post */}
                   observations prepared by of different persons such as
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5FieldEngagement3"
                   value={form5FieldEngagement3.value}
                   options={[
@@ -463,6 +619,11 @@ post */}
                   persons assessment include
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.5"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5FieldEngagement4"
                   value={form5FieldEngagement4.value}
                   options={[
@@ -477,6 +638,27 @@ post */}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.5]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.5"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.5"
+                />
+              )}
+
+            {QuestionData?.["5.5"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.5"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.5"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -486,6 +668,9 @@ post */}
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.6"
+          key={"5.6"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -499,6 +684,11 @@ post */}
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.6"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5FieldEngagement5"
                   value={form5FieldEngagement5.value}
                   options={[
@@ -511,6 +701,27 @@ post */}
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.6]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.6"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.6"
+                />
+              )}
+
+            {QuestionData?.["5.6"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.6"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.6"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
