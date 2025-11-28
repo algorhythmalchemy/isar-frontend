@@ -990,10 +990,10 @@ const QAFCEAFC = () => {
           communalHarmonyAwardsCount: stepValues?.form8Student14b,
           supportingDocuments: stepValues?.form8Student15Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.5",
-          supportingDocuments: stepValues?.form8Student16Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.5",
+        //   supportingDocuments: stepValues?.form8Student16Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegeCEAFCCurrentStep == 8) {
@@ -1245,7 +1245,11 @@ const QAFCEAFC = () => {
                         </AccordionSummary>
                         <AccordionDetails>
                           <Suspense
-                            fallback={<Typography>Loading form…</Typography>}
+                            fallback={
+                              <Typography variant="body1" gutterBottom>
+                                {t("Loading form")}
+                              </Typography>
+                            }
                           >
                             <FormComponent setCountValue={item?.setCount} />
                           </Suspense>

@@ -190,6 +190,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartA1.name}
           value={form11IUPartA1.value}
           fullWidth
@@ -204,6 +205,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartA2.name}
           value={form11IUPartA2.value}
           fullWidth
@@ -220,6 +222,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartA3.name}
           value={form11IUPartA3.value}
           fullWidth
@@ -238,6 +241,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartA4.name}
           value={form11IUPartA4.value}
           fullWidth
@@ -272,6 +276,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
               {/* Start Date */}
               <Grid size={{ xs: 12, md: 5 }}>
                 <TextField
+                  autoComplete="off"
                   label={t("Start Date")}
                   type="date"
                   fullWidth
@@ -302,6 +307,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
               {/* End Date */}
               <Grid size={{ xs: 12, md: 5 }}>
                 <TextField
+                  autoComplete="off"
                   label={t("End Date")}
                   type="date"
                   fullWidth
@@ -363,6 +369,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB1.name}
           value={form11IUPartB1.value}
           fullWidth
@@ -381,6 +388,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB2.name}
           value={form11IUPartB2.value}
           fullWidth
@@ -399,6 +407,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB3.name}
           value={form11IUPartB3.value}
           fullWidth
@@ -417,6 +426,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB4.name}
           value={form11IUPartB4.value}
           fullWidth
@@ -435,6 +445,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB5.name}
           value={form11IUPartB5.value}
           fullWidth
@@ -453,6 +464,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB6.name}
           value={form11IUPartB6.value}
           fullWidth
@@ -471,6 +483,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartB7.name}
           value={form11IUPartB7.value}
           fullWidth
@@ -527,6 +540,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartC1.name}
           value={form11IUPartC1.value}
           fullWidth
@@ -545,6 +559,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartC2.name}
           value={form11IUPartC2.value}
           fullWidth
@@ -561,6 +576,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartC3.name}
           value={form11IUPartC3.value}
           fullWidth
@@ -579,6 +595,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartC4.name}
           value={form11IUPartC4.value}
           fullWidth
@@ -597,6 +614,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11IUPartC5.name}
           value={form11IUPartC5.value}
           fullWidth
@@ -654,6 +672,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartA1.name}
           value={form11SPartA1.value}
           fullWidth
@@ -668,6 +687,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartA2.name}
           value={form11SPartA2.value}
           fullWidth
@@ -686,6 +706,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartA3.name}
           value={form11SPartA3.value}
           fullWidth
@@ -742,6 +763,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartB1.name}
           value={form11SPartB1.value}
           fullWidth
@@ -758,6 +780,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartB2.name}
           value={form11SPartB2.value}
           fullWidth
@@ -776,6 +799,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartB3.name}
           value={form11SPartB3.value}
           fullWidth
@@ -794,6 +818,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartB4.name}
           value={form11SPartB4.value}
           fullWidth
@@ -812,6 +837,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartB5.name}
           value={form11SPartB5.value}
           fullWidth
@@ -830,6 +856,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartB6.name}
           value={form11SPartB6.value}
           fullWidth
@@ -886,6 +913,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartC1.name}
           value={form11SPartC1.value}
           fullWidth
@@ -902,6 +930,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartC2.name}
           value={form11SPartC2.value}
           fullWidth
@@ -920,6 +949,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartC3.name}
           value={form11SPartC3.value}
           fullWidth
@@ -938,6 +968,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartC4.name}
           value={form11SPartC4.value}
           fullWidth
@@ -956,6 +987,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <TextField
+          autoComplete="off"
           name={form11SPartC5.name}
           value={form11SPartC5.value}
           fullWidth

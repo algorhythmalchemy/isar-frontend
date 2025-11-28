@@ -875,14 +875,9 @@ function StudentOutcomesCEAFC({ setCountValue }) {
       </Grid>
 
       {/* 8.5 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
+      {/* <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                8.5 Learning Experience (Student and Alumni Feedback survey)
-              </Typography>
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -912,7 +907,6 @@ function StudentOutcomesCEAFC({ setCountValue }) {
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                   </Box>
 
                   {form8Student16Doc.value.map((item, idx) => (
@@ -959,7 +953,7 @@ function StudentOutcomesCEAFC({ setCountValue }) {
             </Grid>
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 }

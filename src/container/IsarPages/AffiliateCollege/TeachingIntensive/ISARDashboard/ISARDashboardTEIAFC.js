@@ -27,9 +27,9 @@ const isarSections = [
   "Executive Summary",
   "Extended Profile",
   "Quality Attribute Framework (QAF)",
-  "Payment",
+  // "Payment",
   "Student Details for Survey",
-  "Submit ISAR",
+  // "Submit ISAR",
 ];
 
 const ISARDashboardTEIAFC = () => {
@@ -65,17 +65,17 @@ const ISARDashboardTEIAFC = () => {
     return <PreviewQAFTEIAFC />;
   };
 
-  const renderPaymentTEIAFC = () => {
-    return <p>{t("Payment")}</p>;
-  };
+  // const renderPaymentTEIAFC = () => {
+  //   return <p>{t("Payment")}</p>;
+  // };
 
   const renderStudentDetailsTEIAFC = () => {
     return <PreviewStudentDetailsTEIAFC />;
   };
 
-  const renderSubmitISARTEIAFC = () => {
-    return <p>{t("Successfully Submitted")}</p>;
-  };
+  // const renderSubmitISARTEIAFC = () => {
+  //   return <p>{t("Successfully Submitted")}</p>;
+  // };
 
   // Function to dynamically render the correct section content
   const renderSectionContent = () => {
@@ -88,12 +88,12 @@ const ISARDashboardTEIAFC = () => {
         return renderExtendedProfileTEIAFC();
       case "Quality Attribute Framework (QAF)":
         return renderQAFTEIAFC();
-      case "Payment":
-        return renderPaymentTEIAFC();
+      // case "Payment":
+      //   return renderPaymentTEIAFC();
       case "Student Details for Survey":
         return renderStudentDetailsTEIAFC();
-      case "Submit ISAR":
-        return renderSubmitISARTEIAFC();
+      // case "Submit ISAR":
+      //   return renderSubmitISARTEIAFC();
       default:
         return <p>Section content not found.</p>;
     }

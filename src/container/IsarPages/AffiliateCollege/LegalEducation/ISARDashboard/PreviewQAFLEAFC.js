@@ -120,7 +120,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -148,7 +148,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -176,7 +176,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -204,7 +204,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -232,7 +232,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -260,7 +260,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -291,7 +291,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -322,7 +322,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -353,7 +353,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -384,7 +384,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
@@ -415,7 +415,7 @@ const PreviewQAFLEAFC = () => {
           variant: "error",
           anchorOrigin: {
             vertical: "top",
-            horizontal: "center",
+            horizontal: "right",
           },
         });
       })
