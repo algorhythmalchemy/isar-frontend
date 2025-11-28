@@ -26,7 +26,12 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import { section1, section2, section3, section4 } from "./dataHSU";
+import {
+  section1,
+  section2,
+  section3,
+  section4,
+} from "../ExtendedProfile/dataRARU";
 import {
   getExtendedProfile,
   submitExtendedProfile,
@@ -63,7 +68,7 @@ function ExtendedProfileRARU({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
