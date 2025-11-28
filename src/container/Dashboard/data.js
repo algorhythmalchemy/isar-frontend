@@ -111,7 +111,7 @@ export const sidebarItems = [
     roles: [ROLES?.ADMIN],
     children: [
       {
-        text: "Registerd Committee",
+        text: "Registered Committee",
         path: routes?.COMMITTEE,
         roles: [ROLES?.ADMIN],
       },
