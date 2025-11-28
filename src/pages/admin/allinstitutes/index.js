@@ -1,6 +1,4 @@
-// import ManageOrganization from "@/container/Admin/ManageOrganization/ManageOrganization";
-// import AllInstitutes from "@/container/Admin/AllInstitutes";
-import AllInstitutes from "@/container/Admin/allinstitutes";
+import AllInstitutes from "@/container/Admin/AllInstitutes";
 import Box from "@mui/material/Box";
 import Head from "next/head";
 import React from "react";
