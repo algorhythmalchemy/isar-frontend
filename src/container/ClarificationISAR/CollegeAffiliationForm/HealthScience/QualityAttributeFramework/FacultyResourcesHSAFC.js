@@ -118,22 +118,25 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(3);
-
-          setFieldValue("form2FacultyRatio", res?.facultyStudentRatio || 0);
-
           setFieldValue(
             "form2FacultyTeachersWithDoctoralOrEquivalentCount",
             res?.facultyQualityDoctoralDto
               ?.teachersWithDoctoralOrEquivalentCount
           );
           setFieldValue(
-            "form2FacultyTeachersWithDoctoralOrEquivalentPercentage",
-            res?.facultyQualityDoctoralDto
-              ?.teachersWithDoctoralOrEquivalentPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyQualityDoctoralDoc1",
-            res?.facultyQualityDoctoralDto?.supportingDocuments
+            res?.facultyQualityDoctoralDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityDoctoralDto?.supportingDocuments != null
+              ? res?.facultyQualityDoctoralDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -142,12 +145,20 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
               ?.totalFacultyTeachingExperienceYears
           );
           setFieldValue(
-            "form2FacultyAverageExperienceYears",
-            res?.facultyQualityExperienceDto?.averageExperienceYears || 0
-          );
-          setFieldValue(
             "form2FacultyQualityExperienceDoc2",
-            res?.facultyQualityExperienceDto?.supportingDocuments
+
+            res?.facultyQualityExperienceDto?.supportingDocuments?.length > 0 &&
+              res?.facultyQualityExperienceDto?.supportingDocuments != null
+              ? res?.facultyQualityExperienceDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -155,28 +166,42 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || 0
           );
           setFieldValue(
-            "form2FacultyTeachersInDevelopmentProgramsPercentage",
-            res?.facultyDevelopmentDto
-              ?.teachersInDevelopmentProgramsPercentage || 0
-          );
-          setFieldValue(
             "form2FacultyDevelopmentDoc",
-            res?.facultyDevelopmentDto?.supportingDocuments || 0
-          );
 
+            res?.facultyDevelopmentDto?.supportingDocuments?.length > 0 &&
+              res?.facultyDevelopmentDto?.supportingDocuments != null
+              ? res?.facultyDevelopmentDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
+          );
           setFieldValue(
             "form2FacultySponsoredForTrainingCount",
             res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingCount || 0
-          );
-          setFieldValue(
-            "form2FacultySponsoredForTrainingPercentage",
-            res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingPercentage || 0
+              ?.facultySponsoredForTrainingCount || 0
           );
           setFieldValue(
             "form2FacultyDevelopmentTrainingDoc2",
-            res?.facultyDevelopmentTrainingDto?.supportingDocuments || 0
+
+            res?.facultyDevelopmentTrainingDto?.supportingDocuments?.length >
+              0 &&
+              res?.facultyDevelopmentTrainingDto?.supportingDocuments != null
+              ? res?.facultyDevelopmentTrainingDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -197,8 +222,13 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
+            <Typography variant="h6">
+              {t("2.1 Catering to Student Diversity")}
+            </Typography>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">2.1 Faculty-Student Ratio</Typography>
+              <Typography variant="h6">
+                {t("2.1.1 Faculty-Student Ratio (Auto Calculated)")}
+              </Typography>
             </Box>
 
             <FormControl component="fieldset">
@@ -226,7 +256,7 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     {[
                       "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
                       "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included",
+                      "Honorary Doctorate Degrees are not to be included/considered",
                       "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                       "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                     ].map((item, index) => (
@@ -238,16 +268,26 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">2.2 Faculty Quality</Typography>
+                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
-                        "Previous experience of the teachers may be considered",
-                        "Honorary Doctorate Degrees are not to be included",
-                        "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
-                        "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
+                        t(
+                          "“Without repeat count” means one full-time teacher to be counted only once during the last three years"
+                        ),
+                        t(
+                          "Previous experience of the teachers may be considered"
+                        ),
+                        t(
+                          "Honorary Doctorate Degrees are not to be included/considered"
+                        ),
+                        t(
+                          "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded"
+                        ),
+                        t(
+                          "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -266,13 +306,14 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1 Percentage of teachers with doctoral degree and other
-                  eligibilities
+                  {/* {t(
+                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities "
+                  )} */}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
-                  Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B
-                  Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last
-                  three years
+                  {t(
+                    "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -288,9 +329,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.1.1 Number of full-time teachers with MD/MS/MDS/M.Sc
-                  Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality
-                  /LL.D/D.Sc./D.Litt./NET/SET during the last three years
+                  {t(
+                    "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -300,19 +341,23 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     value={
                       form2FacultyTeachersWithDoctoralOrEquivalentCount.value
                     }
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List of teachers with qualifications and their total experience, certified by the competent authority",
-                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                          t(
+                            "List of teachers with qualifications and their total experience, certified by the competent authority"
+                          ),
+                          t(
+                            "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -399,12 +444,13 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>2.2.2 Average Experience</Typography>
+                {/* <Typography sx={{ mb: 1 }}>
+                  {t("2.2.2 Average Experience")}
+                </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  Average teaching experience/clinical experience of all the
-                  full-time teachers including their previous experience (Data
-                  to be provided only for the latest completed academic year, in
-                  number of years)
+                  {t(
+                    "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -415,9 +461,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.2.2.1 Total teaching experience/clinical experience of all
-                  the full-time teachers including their previous experience for
-                  the latest completed academic year
+                  {t(
+                    "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -425,40 +471,23 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     value={
                       form2FacultyTotalFacultyTeachingExperienceYears.value
                     }
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
-                  2.2.3 Faculty representation in National / International
-                  regulatory bodies
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  2.2.3.1 Number of faculty in National /International
-                  Apex/Regulatory bodies or societies in last three years
-                </Typography>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form2FacultyTotalFacultyTeachingExperienceYears.name}
-                    value={
-                      form2FacultyTotalFacultyTeachingExperienceYears.value
-                    }
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List of teachers with qualifications and their total experience, certified by the competent authority",
-                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                          t(
+                            "List of teachers with qualifications and their total experience, certified by the competent authority"
+                          ),
+                          t(
+                            "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -574,13 +603,19 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">2.3 Faculty Development</Typography>
+                <Typography variant="h6">
+                  {t("2.3 Faculty Development")}
+                </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
-                        "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
+                        t(
+                          "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification"
+                        ),
+                        t(
+                          "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -599,14 +634,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.1 Percentage of faculty who attended orientation
-                  programme/ faculty development programmes and/or refresher
-                  courses organized by Govt. of India organization such as
-                  MMTTC, AICTE, UGC and ARPIT and those who attended special
-                  training programmes such as Basic Course in Medical Education,
-                  Basic Life Support, Advanced Life Support, Research
-                  Methodology, Curriculum Implementation Support Programmes
-                  (CISP) and similar programmes during the last three years.
+                  {t(
+                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC,ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -622,32 +652,31 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.1.1 Number of full-time teachers who attended orientation
-                  programme/ faculty development programmes and/or refresher
-                  courses organized by Govt. of India organization such as
-                  MMTTC, AICTE, UGC and ARPIT and those who attended special
-                  training programmes such as Basic Course in Medical Education,
-                  Basic Life Support, Advanced Life Support, Research
-                  Methodology, Curriculum Implementation Support Programmes
-                  (CISP) and similar programmes during the last three years
+                  {t(
+                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                  )}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2FacultyTeachersInDevelopmentProgramsCount.name}
                     value={form2FacultyTeachersInDevelopmentProgramsCount.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
-                          "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
+                          t(
+                            "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority"
+                          ),
+                          t(
+                            "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -731,9 +760,9 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  2.3.2 Number of faculty members sponsored for industrial
-                  training, social sector projects, fellowships, etc. during the
-                  last three years
+                  {t(
+                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
+                  )}
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -744,24 +773,33 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {t(
+                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
+                  )}
+                </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2FacultySponsoredForTrainingCount.name}
                     value={form2FacultySponsoredForTrainingCount.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>Supporting Document</Typography>
+                  <Typography>{t("Supporting Document")}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
-                          "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
+                          t(
+                            "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority"
+                          ),
+                          t(
+                            "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority"
+                          ),
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}

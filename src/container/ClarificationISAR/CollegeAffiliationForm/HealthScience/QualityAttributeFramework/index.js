@@ -7,19 +7,17 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-
 import CheckIcon from "@mui/icons-material/Check";
-
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 import { useTranslation } from "react-i18next";
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
+  submitExtendedProfile,
   submitFacultyResources,
   submitFinancialResourcesManagement,
   submitGovernanceAdministration,
@@ -30,7 +28,7 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsHSAFC";
+import { stepSchemas } from "./ValidationsAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -38,7 +36,9 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
+import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 
+const ExtendedProfileHSAFC = lazy(() => import("./ExtendedProfileHSAFC"));
 // Section A Forms
 const CurriculumHSAFC = lazy(() => import("./CurriculumHSAFC"));
 const FacultyResourcesHSAFC = lazy(() => import("./FacultyResourcesHSAFC"));
@@ -60,10 +60,8 @@ const ResearchAndInnovationHSAFC = lazy(() =>
 const SustainabilityOutcomesHSAFC = lazy(() =>
   import("./SustainabilityOutcomesHSAFC")
 );
-// Section D Form
-const UniquenessImpactHSAFC = lazy(() => import("./UniquenessImpactHSAFC"));
 
-const QAFHSAFC = () => {
+const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -72,6 +70,8 @@ const QAFHSAFC = () => {
   const router = useRouter();
 
   const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+
+  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
@@ -86,136 +86,204 @@ const QAFHSAFC = () => {
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
+  const FinalDataHeiUpdate = async () => {
+    const payload = {
+      status: "r2-marking-pending",
+    };
+    try {
+      const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
+      notify({
+        message: res?.message || "Submitted Successfully",
+        variant: "success",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    } catch (error) {
+      notify({
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "bottom",
+          horizontal: "center",
+        },
+      });
+    }
+  };
+
   const sectionRefs = useRef({});
 
   // Group sections under headings
   const sectionGroups = [
     {
-      header: "A. Input Attribute",
+      header: "Extended Profile",
       sections: [
         {
+          id: 0,
+          key: "Extended Profile",
+          title: "0. Extended Profile",
+          questions: 3,
+          form: ExtendedProfileHSAFC,
+          total: extendProfileFormCount,
+          setCount: setExtendProfileFormCount,
+          questionData: data?.["extendedProfile"]?.["0"]?.questions,
+        },
+      ],
+    },
+    {
+      header: t("A. Input Attribute"),
+      sections: [
+        {
+          id: 1,
           key: "curriculum",
-          title: "1. Curriculum",
+          title: t("1. Curriculum"),
           questions: 3,
           form: CurriculumHSAFC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
+          questionData: data?.["a"]?.["1"]?.questions,
         },
         {
+          id: 2,
           key: "faculty",
-          title: "2. Faculty Resources",
+          title: t("2. Faculty Resources"),
           questions: 3,
           form: FacultyResourcesHSAFC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
+          questionData: data?.["a"]?.["2"]?.questions,
         },
         {
+          id: 3,
           key: "infrastructure",
-          title: "3. Infrastructure",
+          title: t("3. Infrastructure"),
           questions: 4,
           form: InfrastructureHSAFC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
+          questionData: data?.["a"]?.["3"]?.questions,
         },
         {
+          id: 4,
           key: "financial",
-          title: "4. Financial Resources & Management",
+          title: t("4. Financial Resources & Management"),
           questions: 1,
           form: FinancialResourcesHSAFC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
+          questionData: data?.["a"]?.["4"]?.questions,
         },
       ],
     },
     {
-      header: "B. Process Attribute",
+      header: t("B. Process Attribute"),
       sections: [
         {
+          id: 5,
           key: "learningTeaching",
-          title: "5. Learning & Teaching",
+          title: t("5. Learning & Teaching"),
           questions: 4,
           form: LearningAndTeachingHSAFC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
+          questionData: data?.["b"]?.["5"]?.questions,
         },
         {
-          key: "Extended",
-          title: "6. Extended Curricular Engagements",
+          id: 6,
+          key: "extended",
+          title: t("6. Extended Curricular Engagements"),
           questions: 6,
           form: ExtendedCurricularHSAFC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
+          questionData: data?.["b"]?.["6"]?.questions,
         },
         {
-          key: "Governance",
-          title: "7. Governance & Administration",
+          id: 7,
+          key: "governance",
+          title: t("7. Governance & Administration"),
           questions: 7,
           form: GovernanceAndAdministrationHSAFC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
+          questionData: data?.["b"]?.["7"]?.questions,
         },
       ],
     },
     {
-      header: "C. Outcome Attribute",
+      header: t("C. Outcome Attribute"),
       sections: [
         {
+          id: 8,
           key: "studentOutcomes",
-          title: "8. Student Outcomes",
+          title: t("8. Student Outcomes"),
           questions: 5,
           form: StudentOutcomesHSAFC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
+          questionData: data?.["c"]?.["8"]?.questions,
         },
         {
+          id: 9,
           key: "researchInnovation",
-          title: "9. Research & Innovation Outcomes",
+          title: t("9. Research & Innovation Outcomes"),
           questions: 2,
           form: ResearchAndInnovationHSAFC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
+          questionData: data?.["c"]?.["9"]?.questions,
         },
         {
-          key: "Sustainability",
-          title: "10. Sustainability Outcomes including Green Initiatives",
+          id: 10,
+          key: "sustainability",
+          title: t("10. Sustainability Outcomes including Green Initiatives"),
           questions: 4,
           form: SustainabilityOutcomesHSAFC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
-        },
-      ],
-    },
-    {
-      header: "D. Extended Attribute",
-      sections: [
-        {
-          key: "uniqueness",
-          title: "11. Uniqueness-Impact/Situatedness",
-          questions: 1,
-          form: UniquenessImpactHSAFC,
-          total: uniquenessFormCount,
-          setCount: setUniquenessFormCount,
+          questionData: data?.["c"]?.["10"]?.questions,
         },
       ],
     },
   ];
 
   useEffect(() => {
-    // Find which sectionKey corresponds to collegeAFCCurrentStep
-    let count = 0;
-    outer: for (const group of sectionGroups) {
-      for (const section of group.sections) {
-        if (count === collegeAFCCurrentStep) {
-          const node = sectionRefs.current[section.key];
-          if (node) {
-            node.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-          break outer;
-        }
-        count++;
-      }
+    if (FieldId && sectionRefs.current[FieldId]) {
+      sectionRefs.current[FieldId].scrollIntoView({
+        behavior: "smooth",
+        block: "start", // or "center", "nearest"
+      });
     }
-  }, [collegeAFCCurrentStep]);
+  }, [FieldId]);
+
+  const submitCurriculumForm0 = async (payload) => {
+    try {
+      const res = await submitExtendedProfile(
+        payload,
+        InstId,
+        API_VARIANT_TYPE?.AFFILIATE
+      );
+      if (res) {
+        setCurriculumFormCount(3);
+        // dispatch(setCollegeAFCStep(null));
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      notify({
+        message: err?.message || "Something went wrong",
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
+    }
+  };
 
   const submitCurriculumForm1 = async (payload) => {
     try {
@@ -226,20 +294,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setCurriculumFormCount(3);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -258,20 +318,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -290,20 +342,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setInfrastructureFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -322,20 +366,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -354,20 +390,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setLearningTeachingFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -386,20 +414,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -418,20 +438,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setGovernanceFormCount(7);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -450,20 +462,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setStudentOutcomesFormCount(5);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -482,20 +486,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setResearchInnovationFormCount(2);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -514,53 +510,12 @@ const QAFHSAFC = () => {
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
+        //dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", err);
+      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
-        variant: "error",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
-    }
-  };
-
-  const submitUniquenessImpactForm11 = async (payload) => {
-    try {
-      const res = await submitUniquenessImpact(
-        payload,
-        InstId,
-        API_VARIANT_TYPE?.HS_COLLEGE
-      );
-      if (res) {
-        setUniquenessFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        router.push(routes?.ISAR_HS_COLLEGE_STUDENT_DETAILS);
-      }
-    } catch (error) {
-      console.error("Error submitting form:", err);
-      notify({
-        message: err?.message || "Something went wrong",
+        message: error?.message || "Something went wrong",
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -572,6 +527,32 @@ const QAFHSAFC = () => {
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegeAFCCurrentStep == 0) {
+      const payload = {
+        lastThreeYearStudentsCountYear1: Number(
+          stepValues?.form0Field1[0]?.year1
+        ),
+        lastThreeYearStudentsCountYear2: Number(
+          stepValues?.form0Field1[0]?.year2
+        ),
+        lastThreeYearStudentsCountYear3: Number(
+          stepValues?.form0Field1[0]?.year3
+        ),
+        sd_lastThreeYearStudentsCount: stepValues?.form0Field1Doc,
+        lastThreeYearTeachersCountYear1: Number(
+          stepValues?.form0Field2[0]?.year1
+        ),
+        lastThreeYearTeachersCountYear2: Number(
+          stepValues?.form0Field2[0]?.year2
+        ),
+        lastThreeYearTeachersCountYear3: Number(
+          stepValues?.form0Field2[0]?.year3
+        ),
+        sd_lastThreeYearTeachersCount: stepValues?.form0Field2Doc,
+        lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
+        sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
+      };
+      submitCurriculumForm0(payload);
+    } else if (collegeAFCCurrentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         academicEnrichment: {
@@ -599,7 +580,7 @@ const QAFHSAFC = () => {
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (collegeAFCCurrentStep == 1) {
+    } else if (collegeAFCCurrentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -622,13 +603,13 @@ const QAFHSAFC = () => {
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          form2FacultySponsoredForTrainingCount:
+          facultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (collegeAFCCurrentStep == 2) {
+    } else if (collegeAFCCurrentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -666,8 +647,44 @@ const QAFHSAFC = () => {
         },
         learningResources: {
           id: "3.2",
+          expenditureYearWise: stepValues?.form3Infrastructure4,
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
+          clinicalMaterials: {
+            opdAttendance: stepValues?.form3InfrastructuresCM2[0],
+            casualtyAttendance: stepValues?.form3InfrastructuresCM2[1],
+            admissions: stepValues?.form3InfrastructuresCM2[2],
+            discharges: stepValues?.form3InfrastructuresCM2[3],
+            bedOccupancy: stepValues?.form3InfrastructuresCM2[4],
+            medicoLegalCases: stepValues?.form3InfrastructuresCM2[5],
+            births: stepValues?.form3InfrastructuresCM2[6],
+            deaths: stepValues?.form3InfrastructuresCM2[7],
+            operativeWork: stepValues?.form3InfrastructuresCM2[8],
+
+            majorSurgicalOperations: stepValues?.form3InfrastructuresCM2[9],
+            minorSurgicalOperations: stepValues?.form3InfrastructuresCM2[10],
+            normalDeliveries: stepValues?.form3InfrastructuresCM2[11],
+            caesarianSections: stepValues?.form3InfrastructuresCM2[12],
+            radiologicalInvestigations: {
+              xray: stepValues?.form3InfrastructuresCM3[0],
+              ultrasonography: stepValues?.form3InfrastructuresCM3[1],
+              contrastXrays: stepValues?.form3InfrastructuresCM3[2],
+              ctScans: stepValues?.form3InfrastructuresCM3[3],
+              mri: stepValues?.form3InfrastructuresCM3[4],
+              angiography: stepValues?.form3InfrastructuresCM3[5],
+            },
+            laboratoryInvestigations: {
+              biochemistry: stepValues?.form3InfrastructuresCM4[0],
+              microbiology: stepValues?.form3InfrastructuresCM4[1],
+              serology: stepValues?.form3InfrastructuresCM4[2],
+              virology: stepValues?.form3InfrastructuresCM4[3],
+              hematology: stepValues?.form3InfrastructuresCM4[4],
+              clinicalPathology: stepValues?.form3InfrastructuresCM4[5],
+              histopathology: stepValues?.form3InfrastructuresCM4[6],
+              immunohistoChemistry: stepValues?.form3InfrastructuresCM4[7],
+              cytopathology: stepValues?.form3InfrastructuresCM4[8],
+            },
+          },
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
         divyangjanFriendlyFacilities: {
@@ -679,15 +696,19 @@ const QAFHSAFC = () => {
             ?.filter((item) => item.optionId != null)
             .map((item) => item.documents),
         },
+
         itInfrastructure: {
           id: "3.4",
+
           totalBandwidthMbps: stepValues?.form3Infrastructure8,
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure10,
           supportingDocuments: stepValues?.form3Infrastructure11Doc,
+
+          hasTelemedicineFacility: Boolean(stepValues?.form3WifiAvailable),
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (collegeAFCCurrentStep == 3) {
+    } else if (collegeAFCCurrentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         revenueData: {
@@ -704,27 +725,37 @@ const QAFHSAFC = () => {
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (collegeAFCCurrentStep == 4) {
+    } else if (collegeAFCCurrentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
           id: "5.1",
-          selectedStrategyIds: stepValues?.form5Strategy.map(
-            (item) => item.optionId
-          ),
-          otherStrategyDetails: stepValues?.form5OtherStrategyDetails,
-          supportingDocuments: stepValues?.form5Strategy.map(
-            (item) => item.documents
-          ),
+          basicStrategies: {
+            id: "5.1.2.2",
+            selectedStrategyIds: stepValues?.form5Strategy.map(
+              (item) => item.optionId
+            ),
+            otherStrategyDetails: stepValues?.form5OtherStrategyDetails,
+            supportingDocuments: stepValues?.form5Strategy.map(
+              (item) => item.documents
+            ),
+          },
+          advancedStrategies: {
+            id: "5.1.2.1",
+            interDisciplinaryCourseCount:
+              stepValues?.form5AdvancedStrategiesCount,
+
+            selectedStrategyIds: stepValues?.form5AdvancedStrategies.map(
+              (item) => item.optionId
+            ),
+
+            supportingDocuments: stepValues?.form5AdvancedStrategies.map(
+              (item) => item.documents
+            ),
+          },
         },
         learningManagementSystem: {
           id: "5.2",
-          effectiveUses: [
-            {
-              optionId: "string",
-              details: "string",
-            },
-          ],
           supportingDocuments: stepValues?.form5EffectiveUses?.map(
             (item) => item?.documents
           ),
@@ -741,15 +772,27 @@ const QAFHSAFC = () => {
             (item) => item?.documents
           ),
         },
-        ojtAndInternships: {
+
+        holisticAndExperientialLearning: {
           id: "5.3",
-          data: stepValues?.form5ResultToDegreeDays[0],
-          supportingDocuments: stepValues?.form5Learning7Doc,
-          ojtPercentage: 0,
+          holisticApproach: {
+            id: "5.3.1",
+            selectedActivityIds: stepValues?.form5HolisticApproach?.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form5HolisticApproach?.map(
+              (item) => item?.documents
+            ),
+          },
+          internshipData: {
+            id: "5.3.2",
+            numberOfStudents: stepValues?.form5InternshipDataYearsCount[0],
+            supportingDocuments: stepValues?.form5InternshipSupportingDocument,
+          },
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (collegeAFCCurrentStep == 5) {
+    } else if (collegeAFCCurrentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -789,9 +832,10 @@ const QAFHSAFC = () => {
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            interCollegiate: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -815,17 +859,16 @@ const QAFHSAFC = () => {
             ),
           },
           villageAdopted: {
-            supportingDocuments: stepValues?.form6Field12?.map(
-              (item) => item?.documents
-            ),
-            adopted:
-              stepValues?.form6Field12?.map((item) => item?.optionId).length >
-              0,
+            supportingDocuments:
+              stepValues?.form6Field12 === "true"
+                ? [stepValues?.form6Field12Doc]
+                : null,
+            isAdopted: stepValues?.form6Field12,
           },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (collegeAFCCurrentStep == 6) {
+    } else if (collegeAFCCurrentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -857,49 +900,74 @@ const QAFHSAFC = () => {
             (item) => item?.documents
           ),
         },
-        employeeWelfare: {
-          id: "7.4",
-          selectedWelfareIds: stepValues?.form7Field4.map(
-            (item) => item?.optionId
-          ),
-          otherWelfareDetails: stepValues?.form7Field4OtherDetails,
-          supportingDocuments: stepValues?.form7Field4.map(
-            (item) => item?.documents
-          ),
+        hospitalQualityAssurance: {
+          accreditations: {
+            id: "7.4.1",
+            accreditationCount: stepValues?.form7Field41,
+            supportingDocuments: stepValues?.form7Field41Doc,
+          },
+          infectionControlPractices: {
+            id: "7.4.2",
+            selectedPractices: stepValues?.form7Field42.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field42.map(
+              (item) => item?.documents
+            ),
+          },
+          hqacMonitoringActivities: {
+            id: "7.4.3",
+            selectedPractices: stepValues?.form7Field43.map(
+              (item) => item?.optionId
+            ),
+            supportingDocuments: stepValues?.form7Field43.map(
+              (item) => item?.documents
+            ),
+          },
         },
-        effortsForEmployability: {
+        employeeWelfare: {
           id: "7.5",
-          selectedEmployabilityIds: stepValues?.form7Field5.map(
+          selectedWelfareIds: stepValues?.form7Field5.map(
             (item) => item?.optionId
           ),
-          otherEmployabilityDetails: stepValues?.form7Field5OtherDetails,
+          otherWelfareDetails: stepValues?.form7Field5OtherDetails,
           supportingDocuments: stepValues?.form7Field5.map(
             (item) => item?.documents
           ),
         },
-        grievanceHandling: {
+        effortsForEmployability: {
           id: "7.6",
-          selectedRedressalCellIds: stepValues?.form7Field6.map(
+          selectedEmployabilityIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
-          otherCellDetails: stepValues?.form7Field6OtherDetails,
+          otherEmployabilityDetails: stepValues?.form7Field6OtherDetails,
           supportingDocuments: stepValues?.form7Field6.map(
             (item) => item?.documents
           ),
         },
-        egovernance: {
+        grievanceHandling: {
           id: "7.7",
-          selectedEgovIds: stepValues?.form7Field7.map(
+          selectedRedressalCellIds: stepValues?.form7Field7.map(
             (item) => item?.optionId
           ),
-          otherEgovDetails: stepValues?.form7Field7OtherDetails,
+          otherCellDetails: stepValues?.form7Field7OtherDetails,
           supportingDocuments: stepValues?.form7Field7.map(
+            (item) => item?.documents
+          ),
+        },
+        egovernance: {
+          id: "7.8",
+          selectedEgovIds: stepValues?.form7Field8.map(
+            (item) => item?.optionId
+          ),
+          otherEgovDetails: stepValues?.form7Field8OtherDetails,
+          supportingDocuments: stepValues?.form7Field8.map(
             (item) => item?.documents
           ),
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (collegeAFCCurrentStep == 7) {
+    } else if (collegeAFCCurrentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -931,13 +999,9 @@ const QAFHSAFC = () => {
           curricularAndSportsAwardsCount: stepValues?.form8Student14,
           supportingDocuments: stepValues?.form8Student15Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.5",
-          supportingDocuments: stepValues?.form8Student16Doc,
-        },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (collegeAFCCurrentStep == 8) {
+    } else if (collegeAFCCurrentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -953,7 +1017,7 @@ const QAFHSAFC = () => {
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (collegeAFCCurrentStep == 9) {
+    } else if (collegeAFCCurrentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -998,56 +1062,18 @@ const QAFHSAFC = () => {
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
-    } else if (collegeAFCCurrentStep == 10) {
-      // Uniqueness & Impact Form
-      const isInstitutional =
-        stepValues?.form11AttributeType === "institutional";
-      const prefix = isInstitutional ? "form11IU" : "form11S";
-      const form11Payload = {
-        id: "11.1",
-        reportAttributeType: stepValues?.form11AttributeType || "",
-        entryA: {
-          attributeType: stepValues?.form11AttributeType || "",
-          title: stepValues?.[`${prefix}PartA1`] || "",
-          briefNote: stepValues?.[`${prefix}PartA2`] || "",
-          contextOrLimitations: stepValues?.[`${prefix}PartA3`] || "",
-          conceptualization: stepValues?.[`${prefix}PartA4`] || "",
-          implementationPeriodFrom: stepValues?.[`${prefix}PartA5`] || "",
-          implementationPeriodTo: stepValues?.[`${prefix}PartA6`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartASD`] || [],
-        },
-        entryB: {
-          stakeholderOrSituatedness: stepValues?.[`${prefix}PartB1`] || "",
-          areasToImproveOrStakeholders: stepValues?.[`${prefix}PartB2`] || "",
-          stepsTaken: stepValues?.[`${prefix}PartB3`] || "",
-          resources: stepValues?.[`${prefix}PartB4`] || "",
-          communication: stepValues?.[`${prefix}PartB5`] || "",
-          collaboration: stepValues?.[`${prefix}PartB6`] || "",
-          challenges: stepValues?.[`${prefix}PartB7`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartBSD`] || [],
-        },
-        entryC: {
-          successStoriesOrImprovements: stepValues?.[`${prefix}PartC1`] || "",
-          plan: stepValues?.[`${prefix}PartC2`] || "",
-          impactOrInterventions: stepValues?.[`${prefix}PartC3`] || "",
-          commentOrConcerns: stepValues?.[`${prefix}PartC4`] || "",
-          details: stepValues?.[`${prefix}PartC5`] || "",
-          supportingDocuments: stepValues?.[`${prefix}PartCSD`] || [],
-        },
-      };
-      submitUniquenessImpactForm11(form11Payload);
     }
     setSubmitting(false);
   };
-
   return (
     <Box>
-      <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
-      </Typography>
       <Formik
         initialValues={{
           ...valuesA,
+          ...data["extendedProfile"],
+          ...data["a"],
+          ...data["b"],
+          ...data["c"],
         }}
         validationSchema={stepSchemas[collegeAFCCurrentStep]}
         onSubmit={handleNext}
@@ -1088,14 +1114,13 @@ const QAFHSAFC = () => {
                         width: "95%",
                         mx: "auto",
                       }}
-                      ref={(el) => (sectionRefs.current[item.key] = el)}
                     >
                       <Accordion
-                        expanded={collegeAFCCurrentStep === globalIndex}
+                        expanded={collegeAFCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeAFCStep(
-                              collegeAFCCurrentStep === globalIndex
+                              collegeAFCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )
@@ -1148,7 +1173,8 @@ const QAFHSAFC = () => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                Answered: {item?.total} / {item.questions}
+                                {t("Answered")}: {item?.total} /{" "}
+                                {item.questions}
                               </Typography>
                             )}
                           </Box>
@@ -1157,28 +1183,14 @@ const QAFHSAFC = () => {
                           <Suspense
                             fallback={<Typography>Loading form…</Typography>}
                           >
-                            <FormComponent setCountValue={item?.setCount} />
+                            <FormComponent
+                              setCountValue={item?.setCount}
+                              QuestionData={item?.questionData}
+                              disabled={disabled}
+                              SubmitForm={submitForm}
+                              Ref={(el) => (sectionRefs.current[FieldId] = el)}
+                            />
                           </Suspense>
-                          <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setCollegeAFCStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={isSubmitting}
-                              onClick={submitForm}
-                            >
-                              {t("Save & Next")}
-                            </Button>
-                          </Box>
                         </AccordionDetails>
                       </Accordion>
                     </Paper>
@@ -1189,8 +1201,27 @@ const QAFHSAFC = () => {
           </Form>
         )}
       </Formik>
+
+      {!disabled && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Button
+            variant="contained"
+            onClick={() => {
+              FinalDataHeiUpdate();
+            }}
+          >
+            Submit To Coordinator
+          </Button>
+        </Box>
+      )}
     </Box>
   );
 };
 
-export default QAFHSAFC;
+export default HealthScienceAFC;

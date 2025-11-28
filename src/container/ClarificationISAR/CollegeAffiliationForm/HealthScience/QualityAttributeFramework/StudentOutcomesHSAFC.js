@@ -62,9 +62,6 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
   const [form8Student15Doc, errorForm8Student15Doc] =
     useField("form8Student15Doc");
 
-  const [form8Student16Doc, errorForm8Student16Doc] =
-    useField("form8Student16Doc");
-
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -197,18 +194,6 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
               },
             ]
           );
-
-          setFieldValue(
-            "form8Student16Doc",
-            res?.learningExperienceSurvey?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.5",
-                previewUrl: "",
-              },
-            ]
-          );
         } else {
           console.error("No data found");
         }
@@ -226,13 +211,19 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.1 Student Enrollment</Typography>
+              <Typography variant="h6">
+                {t("8.1 Student Enrollment")}
+              </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                      t(
+                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
+                      ),
+                      t(
+                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
+                      ),
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -242,6 +233,11 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student1Auto.name}
                 value={form8Student1Auto.value}
@@ -250,8 +246,9 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.1 Total number students admitted in the first year of
-                various programmes year-wise, during the last three years
+                {t(
+                  "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student2.name}
@@ -265,8 +262,9 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.1.2 Total number of sanctioned seats in the first year of
-                various programmes year-wise, during the last three years
+                {t(
+                  "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student3.name}
@@ -280,13 +278,15 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>Supporting Document</Typography>
+                <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
-                        "Approvals of sanctioned strength for admission",
+                        t(
+                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
+                        ),
+                        t("Approvals of sanctioned strength for admission"),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -379,13 +379,17 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">8.2 Pass Percentage</Typography>
+                <Typography variant="h6">{t("8.2 Pass Percentage")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
+                        t(
+                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
+                        ),
+                        t(
+                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -402,6 +406,11 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.2.1 Pass percentage of students during last three years  (excluding backlog students) during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student5Auto.name}
                 value={form8Student5Auto.value}
@@ -410,14 +419,15 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.1 Number of final year students who passed the university
-                examination year-wise during the last three years
+                {t(
+                  "8.2.1.1 Number of final year students who passed the university examination year-wise during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
-                  "Number of final year sstudents who passed sthe university sexaminatio s",
+                  "Number of final year students who passed the university examination ",
                 ]}
                 label="Academic year"
               />
@@ -425,14 +435,15 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.2 Number of final year students who appeared for the
-                university examination year-wise during the last three years
+                {t(
+                  "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
-                  "Number of final year students who appeared for the university examination",
+                  "Number of final year students who appeared for the university examination ",
                 ]}
                 label="Academic year"
               />
@@ -440,13 +451,15 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>Supporting Document</Typography>
+                <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
-                        "Approvals of sanctioned strength for admission",
+                        t(
+                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
+                        ),
+                        t("Approvals of sanctioned strength for admission"),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -528,8 +541,14 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">8.3 Graduate Progression</Typography>
-                <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
+                <Typography variant="h6">
+                  {t("8.3 Graduate Progression")}
+                </Typography>
+                <HelpTooltip
+                  title={t(
+                    "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
+                  )}
+                />
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -540,6 +559,11 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             </Box>
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
+              <Typography variant="body1" gutterBottom>
+                {t(
+                  "8.3.1 Percentage of graduates progressing  to higher education/placement/employment, self employment/entrepreneur /research and social work during the last three years"
+                )}
+              </Typography>
               <AutoFieldText
                 name={form8Student9Auto.name}
                 value={form8Student9Auto.value}
@@ -548,9 +572,9 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.1 Number of graduates progressing to higher education/
-                placement/ employment, self-employment /entrepreneur/ research
-                and social work year-wise during the last three years
+                {t(
+                  "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                )}
               </Typography>
 
               <FinancialYearField
@@ -561,14 +585,14 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
                 ]}
-                label="Academic Year"
               />
             </Box>
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.2 Number of students graduated year-wise, during the last
-                three years
+                {t(
+                  "8.3.1.2 Number of students graduated year-wise, during the last three years"
+                )}
               </Typography>
               <FinancialYearField
                 name={form8Student11.name}
@@ -580,14 +604,20 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>Supporting Document</Typography>
+                <Typography>{t("Supporting Document")}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        "List of students progressing to higher education, certified by the competent authority",
-                        "Placement records of the assessment period certified by the competent authority",
-                        "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority",
+                        t(
+                          "List of students progressing to higher education, certified by the competent authority"
+                        ),
+                        t(
+                          "Placement records of the assessment period certified by the competent authority"
+                        ),
+                        t(
+                          "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority"
+                        ),
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -665,33 +695,38 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                8.4 Awards/Prizes/Recognitions in curricular and extended
-                curricular areas.
+                {t(
+                  "8.4 Awards/Prizes/Recognitions in curricular and extended curricular areas."
+                )}
               </Typography>
-              <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
+              <HelpTooltip
+                title={t(
+                  "Only awards received from or in collaboration with universities, government and certified associations to be considered"
+                )}
+              />
             </Box>
 
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  8.4.1 Number of external academic awards and recognitions
-                  received by the students during the last three years
+                  {t(
+                    "8.4.1 Number of external academic awards and recognitions received by the students during the last three years"
+                  )}
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
                     name={form8Student13.name}
                     value={form8Student13.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography>
-                  8.4.2 Number of external awards/ medals for extended
-                  curricular activities and sports at District/University/
-                  Inter- university/State/National events for students during
-                  the last three years
+                  {t(
+                    "8.4.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/University/ Inter university/State/National events for students during the last three years"
+                  )}
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
@@ -699,15 +734,19 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                   <InputTextField
                     name={form8Student14.name}
                     value={form8Student14.value}
-                    label={"Please Enter Number"}
+                    label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
-                    <HelpTooltip title="Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students" />
+                    <Typography>{t("Supporting Document")}</Typography>
+                    <HelpTooltip
+                      title={t(
+                        "Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students"
+                      )}
+                    />
                   </Box>
 
                   {form8Student15Doc.value.map((item, idx) => (
@@ -768,85 +807,6 @@ const StudentOutcomesHSAFC = ({ setCountValue }) => {
                             <AddIcon fontSize="small" />
                           </IconButton>
                         )}
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 8.5 Final “Database” section */}
-      <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                8.5 Learning Experience (Student and Alumni Feedback survey)
-              </Typography>
-            </Box> */}
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  8.5 Learning Experience (Student and Alumni Feedback survey)
-                </Typography>
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.5"}
-                  attributeType={"affiliated"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  (Database of all students on roll and alumni during the last
-                  three years needs to be prepared as per data template and
-                  shared with NAAFC along with the online submission of QAF)
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>Supporting Document</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
-                  </Box>
-
-                  {form8Student16Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"1.8"}
-                        nameFile={`form8Student16Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student16Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                        onChange={(file) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                      />
                     </Box>
                   ))}
                 </Box>
