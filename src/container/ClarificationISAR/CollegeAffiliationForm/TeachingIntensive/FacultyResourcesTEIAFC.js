@@ -180,7 +180,7 @@ const FacultyResourcesTEIAFC = ({
           setFieldValue(
             "form2FacultySponsoredForTrainingPercentage",
             res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingPercentage || 0
+              ?.facultySponsoredForTrainingPercentage || 0
           );
           setFieldValue(
             "form2FacultyDevelopmentTrainingDoc2",
