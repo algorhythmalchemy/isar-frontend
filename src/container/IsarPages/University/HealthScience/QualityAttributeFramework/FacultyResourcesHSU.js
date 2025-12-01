@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -29,7 +28,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -204,7 +202,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {"2.1 Faculty-Student Ratio"}
               </Typography>
             </Box>
             <FormControl component="fieldset">
@@ -226,7 +224,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -237,7 +235,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                         "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                         "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -254,14 +252,14 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of teachers with doctoral degrees and similar qualifications"
-                  )}
+                  }
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -272,21 +270,21 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -294,7 +292,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -368,12 +366,12 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {"2.2.2 Average Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2 Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -384,22 +382,22 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -407,7 +405,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -481,26 +479,26 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.3 Faculty representation in National / International regulatory bodies"
-                  )}
+                  }
                 </Typography>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.3.1 Number of faculty in National /International/Apex/Regulatory bodies or societies in the last three year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2Faculty7.name}
                     value={form2Faculty7.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -508,7 +506,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -594,7 +592,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -603,7 +601,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                         "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
                         "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -620,9 +618,9 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -634,9 +632,9 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -648,7 +646,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -656,7 +654,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                           "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -731,22 +729,22 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -754,7 +752,7 @@ const FacultyResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                           "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }

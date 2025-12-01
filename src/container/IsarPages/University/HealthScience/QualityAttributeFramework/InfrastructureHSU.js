@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
@@ -116,7 +115,6 @@ const table2 = [
 ];
 
 const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -454,14 +452,14 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
+                {"3.1 Physical Infrastructure"}
               </Typography>
             </Box>
 
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
+              {
                 "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
 
             {/* Essential Facilities Table */}
@@ -469,7 +467,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
               variant="subtitle1"
               sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             <FacilitiesTable
               name={form3Infrastructure1.name}
@@ -488,7 +486,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
               variant="subtitle1"
               sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
             >
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             <FacilitiesTable2
               name={form3InfrastructureAuxilliary.name}
@@ -511,22 +509,20 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.2 Learning Resources"}</Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Expenditure on purchase of Newspapers and Magazines to be excluded"
-                )}
+                }
               />
             </Box>
 
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 <AutoFieldText
                   name={form3Infrastructure2.name}
@@ -536,9 +532,9 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form3Infrastructure22.name}
@@ -546,15 +542,15 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                   option={[
                     "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form3Infrastructure21.name}
@@ -562,7 +558,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                   option={[
                     "Total revenue expenditure excluding salary (INR in Lakhs)",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                   InputMode="decimal"
                   Pattern="[0-9]*[.,]?[0-9]*"
                 />
@@ -570,7 +566,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -662,15 +658,15 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
-                  {t("Clinical Materials")}
+                  {"Clinical Materials"}
                 </Typography>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -682,24 +678,24 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3InfrastructuresCM2.name}
                     value={form3InfrastructuresCM2.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.2.2 Number of patients treated as inpatients in the teaching hospital year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form3InfrastructuresCM3.name}
@@ -719,7 +715,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                     "No. of normal deliveries",
                     "No. of caesarian sections",
                   ]}
-                  label={t("Item")}
+                  label={"Item"}
                   InputMode="decimal"
                   Pattern="[0-9]*[.,]?[0-9]*"
                 />
@@ -740,9 +736,9 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom mt={4}>
-                  {t(
+                  {
                     "3.2.3 Average number of investigations in the teaching hospital for the last three years"
-                  )}
+                  }
                 </Typography>
                 <OpdLpdTable
                   label="Laboratory Investigations  (No. of cases)"
@@ -771,14 +767,12 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.3 Research Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.3 Research Resources"}</Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "3.3.1 Research resources available at the institution during the last three years"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               QuestionId="3.3"
@@ -786,14 +780,14 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
               value={form3Infrastructure3.value}
               otherDetailsName="form3Infrastructure3Other"
               options={[
-                t("e – journals / consortia membership/subscription"),
-                t("Membership/subscription of e – Shodh Sindhu"),
-                t("Discipline-specific Databases"),
-                t("Plagiarism Check software"),
-                t("Licensed statistical software"),
-                t("Discipline-specific simulation software"),
-                t("Any other to be specified"),
-                t("None of the above"),
+                "e – journals / consortia membership/subscription",
+                "Membership/subscription of e – Shodh Sindhu",
+                "Discipline-specific Databases",
+                "Plagiarism Check software",
+                "Licensed statistical software",
+                "Discipline-specific simulation software",
+                "Any other to be specified",
+                "None of the above",
               ]}
             />
           </CardContent>
@@ -805,36 +799,36 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">{"3.4 IT Infrastructure"}</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              {t(
+              {
                 "The IT infrastructure facilities available in the institution viz"
-              )}
+              }
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure4.name}
                     value={form3Infrastructure4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 2 }}>
-                  {t(
+                  {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -845,9 +839,9 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -866,7 +860,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -956,7 +950,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t("3.4.3 Institution has the telemedicine facility")}
+                  {"3.4.3 Institution has the telemedicine facility"}
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -979,11 +973,11 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                 {/* {form3Infrastructure43?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip
-                        title={t(
+                        title={
                           "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs"
-                        )}
+                        }
                       />
                     </Box>
                     <SupportingDocument
@@ -1011,33 +1005,25 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.5 Divyangjan-friendly Facilities")}
+                {"3.5 Divyangjan-friendly Facilities"}
               </Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               QuestionId="3.5"
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
-                ),
-                t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                ),
-                t("None of the above"),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                "None of the above",
               ]}
             />
           </CardContent>
@@ -1049,20 +1035,18 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.6 Innovation Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.6 Innovation Resources"}</Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{"3.6.1 Availability of"}</Typography>
             <MultiSelectCheckboxField
               QuestionId="3.6"
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
               options={[
-                t("Innovation/tinkering labs"),
-                t("Any other, please specify"),
-                t("None of the above"),
+                "Innovation/tinkering labs",
+                "Any other, please specify",
+                "None of the above",
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />
