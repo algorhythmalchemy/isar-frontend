@@ -9,7 +9,6 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import parse from "html-react-parser";
-import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -21,7 +20,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewExecutiveSummaryHSU = () => {
-  const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -79,12 +77,11 @@ const PreviewExecutiveSummaryHSU = () => {
             expanded={expanded === "panel1"}
             onChange={handleChange("panel1")}
             sx={{
-              backgroundColor: (theme) => `${theme.palette.grey.A100}`,
-              color: (theme) => `${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -93,13 +90,27 @@ const PreviewExecutiveSummaryHSU = () => {
               id="vision-mission-history-header"
             >
               <Typography variant="body1">
-                {t(
-                  "1. State the Vision, Mission, and History of the institution"
-                )}
+                {"1. State the Vision, Mission, and History of the institution"}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              {parse(previewData.visionMissionHistory)}
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                {parse(previewData.visionMissionHistory)}
+              </Box>
             </AccordionDetails>
           </Accordion>
 
@@ -107,12 +118,11 @@ const PreviewExecutiveSummaryHSU = () => {
             expanded={expanded === "panel2"}
             onChange={handleChange("panel2")}
             sx={{
-              backgroundColor: (theme) => `${theme.palette.grey.A100}`,
-              color: (theme) => `${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -121,13 +131,29 @@ const PreviewExecutiveSummaryHSU = () => {
               id="achievement-research-development-header"
             >
               <Typography variant="body1">
-                {t(
+                {
                   "2. Major achievements in academics, research and development, community engagements etc."
-                )}
+                }
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              {parse(previewData.achievementResearchDevelopment)}
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                {parse(previewData.achievementResearchDevelopment)}
+              </Box>
             </AccordionDetails>
           </Accordion>
 
@@ -135,12 +161,11 @@ const PreviewExecutiveSummaryHSU = () => {
             expanded={expanded === "panel3"}
             onChange={handleChange("panel3")}
             sx={{
-              backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-              color: (theme) => ` ${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -149,13 +174,29 @@ const PreviewExecutiveSummaryHSU = () => {
               id="swoc-header"
             >
               <Typography variant="body1">
-                {t(
+                {
                   "3. Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution"
-                )}
+                }
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              {parse(previewData.strengthWeaknessOpportunitiesChallenges)}
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                {parse(previewData.strengthWeaknessOpportunitiesChallenges)}
+              </Box>
             </AccordionDetails>
           </Accordion>
 
@@ -163,12 +204,11 @@ const PreviewExecutiveSummaryHSU = () => {
             expanded={expanded === "panel4"}
             onChange={handleChange("panel4")}
             sx={{
-              backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-              color: (theme) => ` ${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -177,16 +217,32 @@ const PreviewExecutiveSummaryHSU = () => {
               id="future-strategic-initiatives-header"
             >
               <Typography variant="body1">
-                {t("4. Future strategic initiatives")}
+                {"4. Future strategic initiatives"}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              {parse(previewData.futureStrategicInititives)}
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                {parse(previewData.futureStrategicInititives)}
+              </Box>
             </AccordionDetails>
           </Accordion>
         </Box>
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );

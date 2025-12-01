@@ -9,14 +9,11 @@ import Button from "@mui/material/Button";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewFacultyResourcesHSU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -55,7 +52,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -80,10 +77,19 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 2.1 Faculty Student Ratio */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("2.1 Faculty-Student Ratio")}
+              {"2.1 Faculty-Student Ratio"}
             </Typography>
             <Typography
               variant="h5"
@@ -97,23 +103,39 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
 
       {/* 2.2 Faculty Quality */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("2.2 Faculty Quality")}
+              {"2.2 Faculty Quality"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2">
-                    {t(
+                    {
                       "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -127,11 +149,18 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.2.1.1 Number of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -142,7 +171,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityDoctoralDto?.supportingDocuments
@@ -151,14 +180,21 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("2.2.2 Average Experience")}
+                    {"2.2.2 Average Experience"}
                   </Typography>
                   <Typography variant="subtitle2">
-                    {t(
+                    {
                       "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -172,11 +208,18 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -187,7 +230,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityExperienceDto?.supportingDocuments
@@ -202,18 +245,34 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
 
       {/* 2.3 Faculty Development */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("2.3 Faculty Development")}
+              {"2.3 Faculty Development"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -227,11 +286,18 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -242,7 +308,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentDto?.supportingDocuments
@@ -251,11 +317,18 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -266,7 +339,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentTrainingDto

@@ -17,14 +17,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +78,7 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -106,17 +103,26 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.1 Institutional Development Plan")}
+              {"7.1 Institutional Development Plan"}
             </Typography>
             {renderSelectedOptions(
               formData?.institutionalDevelopmentPlan?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.institutionalDevelopmentPlan?.supportingDocuments,
@@ -129,17 +135,26 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.2 Effective Leadership */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.2 Effective Leadership")}
+              {"7.2 Effective Leadership"}
             </Typography>
             {renderSelectedOptions(
               formData?.effectiveLeadership?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.effectiveLeadership?.supportingDocuments,
@@ -152,22 +167,31 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.3 Quality Assurance System */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.3 Quality Assurance System")}
+              {"7.3 Quality Assurance System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.qualityAssuranceSystem?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.qualityAssuranceSystem?.supportingDocuments,
@@ -180,22 +204,31 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.4 Student and Employee Welfare */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.4 Student and Employee Welfare")}
+              {"7.4 Student and Employee Welfare"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.employeeWelfare?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.employeeWelfare?.supportingDocuments,
@@ -208,17 +241,26 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.5 Efforts for Employability */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.5 Efforts for Employability")}
+              {"7.5 Efforts for Employability"}
             </Typography>
             {renderSelectedOptions(
               formData?.effortsForEmployability?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.effortsForEmployability?.supportingDocuments,
@@ -231,22 +273,31 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.6 Grievance Handling */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.6 Grievance Handling")}
+              {"7.6 Grievance Handling"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has the following redressal cells to resolve grievances"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.grievanceHandling?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.grievanceHandling?.supportingDocuments,
@@ -259,20 +310,29 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.7 e-Governance */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.7 e-Governance")}
+              {"7.7 e-Governance"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.egovernance?.supportingDocuments,
@@ -285,17 +345,34 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
 
       {/* 7.8 National and International Collaborations */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.8 National and International Collaborations")}
+              {"7.8 National and International Collaborations"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The University promotes national and/or international Collaborations through"
-              )}
+              }
             </Typography>
-            <TableContainer component={Paper}>
+            <TableContainer
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#fff",
+                marginBottom: 4,
+                p: 2,
+              }}
+            >
               <Table
                 sx={{ minWidth: 650 }}
                 size="small"
@@ -303,13 +380,11 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
               >
                 <TableHead>
                   <TableRow>
-                    <TableCell>{t("Sr.no")}</TableCell>
-                    <TableCell align="left">{t("Items")}</TableCell>
-                    <TableCell align="right">{t("National")}</TableCell>
-                    <TableCell align="right">{t("International")}</TableCell>
-                    <TableCell align="right">
-                      {t("Supporting Document")}
-                    </TableCell>
+                    <TableCell>{"Sr.no"}</TableCell>
+                    <TableCell align="left">{"Items"}</TableCell>
+                    <TableCell align="right">{"National"}</TableCell>
+                    <TableCell align="right">{"International"}</TableCell>
+                    <TableCell align="right">{"Supporting Document"}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -328,7 +403,7 @@ const PreviewGovernanceAndAdministrationHSU = ({ formData }) => {
                         <TableRow key={item.collaborationId}>
                           <TableCell align="left">{index + 1}</TableCell>
                           <TableCell align="left">
-                            {t(itemLabels[index]) || "-"}
+                            {itemLabels[index] || "-"}
                           </TableCell>
                           <TableCell align="right">
                             {item.national ? "Yes" : "No"}

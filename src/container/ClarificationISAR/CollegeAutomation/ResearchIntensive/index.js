@@ -30,7 +30,6 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsATC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -39,7 +38,8 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
-import intialvalue from "./intialvalue";
+import { stepSchemas } from "./ValidationsRSATC";
+import intialvalues from "./intialvalues";
 
 const ExtendedProfileRSATC = lazy(() => import("./ExtendedProfileRSATC"));
 
@@ -1181,7 +1181,7 @@ const ResearchIntensiveATC = ({
     <Box>
       <Formik
         initialValues={{
-          ...intialvalue,
+          intialvalues,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],

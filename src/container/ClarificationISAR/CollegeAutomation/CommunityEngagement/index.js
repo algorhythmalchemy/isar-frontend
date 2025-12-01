@@ -31,7 +31,6 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsATC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -40,6 +39,7 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+import { stepSchemas } from "./ValidationsCEATC";
 import initialValues from "./intialvalues";
 
 const ExtendedProfileCEATC = lazy(() => import("./ExtendedProfileCEATC"));

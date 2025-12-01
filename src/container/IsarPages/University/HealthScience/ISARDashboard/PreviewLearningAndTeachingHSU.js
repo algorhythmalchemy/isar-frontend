@@ -17,14 +17,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewLearningAndTeachingHSU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +78,7 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -106,20 +103,29 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.1 Pedagogical Approaches")}
+              {"5.1 Pedagogical Approaches"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Teaching-learning strategies include")}
+              {"Teaching-learning strategies include"}
             </Typography>
             {renderSelectedOptions(
               formData?.pedagogicalApproaches?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.pedagogicalApproaches?.supportingDocuments,
@@ -132,22 +138,31 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
 
       {/* 5.2 Learning Management System */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.2 Learning Management System")}
+              {"5.2 Learning Management System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Effective use of the Institution’s LMS is reflected through the following:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.learningManagementSystem?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.learningManagementSystem?.supportingDocuments,
@@ -160,22 +175,31 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
 
       {/* 5.3 Industry -Academia Linkage */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.3 Industry -Academia Linkage")}
+              {"5.3 Industry -Academia Linkage"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Nature of industry-academia collaborations and activities including the following:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.industryAcademiaLinkage?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.industryAcademiaLinkage?.supportingDocuments,
@@ -188,20 +212,29 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
 
       {/* 5.4 Assessment Components */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.4 Assessment Components")}
+              {"5.4 Assessment Components"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("The Continuous Evaluation system involves the following:")}
+              {"The Continuous Evaluation system involves the following:"}
             </Typography>
             {renderSelectedOptions(
               formData?.assessmentComponents?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.assessmentComponents?.supportingDocuments,
@@ -214,20 +247,29 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
 
       {/* 5.5 Catering to Learning Diversity */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.5 Catering to Learning Diversity")}
+              {"5.5 Catering to Learning Diversity"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Support for Differential Learning includes:")}
+              {"Support for Differential Learning includes:"}
             </Typography>
             {renderSelectedOptions(
               formData?.learningDiversitySupport?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.learningDiversitySupport?.supportingDocuments,
@@ -240,20 +282,29 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
 
       {/* 5.6 Academic Grievances Redressal */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.6 Academic Grievances Redressal")}
+              {"5.6 Academic Grievances Redressal"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Academic-related grievance redressal includes:")}
+              {"Academic-related grievance redressal includes:"}
             </Typography>
             {renderSelectedOptions(
               formData?.academicGrievanceRedressal?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.academicGrievanceRedressal?.supportingDocuments,
@@ -266,18 +317,34 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
 
       {/* 5.7 Adherence to Academic Calendar */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("5.7 Adherence to Academic Calendar")}
+              {"5.7 Adherence to Academic Calendar"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "5.7.1 Average number of teaching days during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -291,13 +358,28 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "5.7.1.1 Number of teaching days year-wise during the last three years"
-                    )}
+                    }
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -305,16 +387,16 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t("Number of teaching days in a academic year")}
+                            {"Number of teaching days in a academic year"}
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -341,11 +423,18 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -359,13 +448,28 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
-                    )}
+                    }
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -373,16 +477,16 @@ const PreviewLearningAndTeachingHSU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t("Number of teaching days in a academic year")}
+                            {"Number of teaching days in a academic year"}
                           </TableCell>
                           <TableCell align="right">
                             {

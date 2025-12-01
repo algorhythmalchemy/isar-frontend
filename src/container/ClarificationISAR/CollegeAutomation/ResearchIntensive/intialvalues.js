@@ -1,4 +1,4 @@
-const intialvalue = {
+const intialvalues = {
   // Form 0 - Extend Profile
   form0Field1: [{ year1: "", year2: "", year3: "" }],
   form0Field1Doc: [
@@ -699,4 +699,4 @@ const intialvalue = {
   ],
 };
 
-export default intialvalue;
+export default intialvalues;

@@ -1117,7 +1117,7 @@ const MultiDisciplinaryEducationResearchIntensive = ({
     <Box>
       <Formik
         initialValues={{
-          intialValuesMD,
+          ...intialValuesMD,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],
