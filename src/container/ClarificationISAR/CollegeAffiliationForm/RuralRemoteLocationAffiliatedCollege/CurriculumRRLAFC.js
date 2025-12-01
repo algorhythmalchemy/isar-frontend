@@ -26,8 +26,16 @@ import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const CurriculumRRLAFC = ({ setCountValue }) => {
+const CurriculumRRLAFC = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -125,6 +133,9 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.1"
+          key={"1.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -150,7 +161,7 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
+                    "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                   )}
                 </Typography>
                 <FormControl
@@ -161,6 +172,13 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                   )}
                 >
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
@@ -205,6 +223,13 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                          "rejected"
+                      }
                       QuestionId={"1.8"}
                       nameFile={`form1CurriculumAcademicDoc[${idx}].fileId`}
                       namepreviewUrl={`form1CurriculumAcademicDoc[${idx}].previewUrl`}
@@ -263,6 +288,27 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.1"
+                />
+              )}
+
+            {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -272,6 +318,9 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.2"
+          key={"1.2"}
+          ref={Ref}
         >
           <CardContent>
             <Grid container direction="column" spacing={2}>
@@ -299,7 +348,7 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                 </Box>
                 <Typography sx={{ mb: 1 }}>
                   {t(
-                    "The promotion of Indian Knowledge System (IKS) is through"
+                    "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
                   )}
                 </Typography>
                 <FormControl
@@ -311,6 +360,13 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                 >
                   {/* Pass only the string name (not value) */}
                   <MultiSelectCheckboxField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.2"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
                     QuestionId={"1.2"}
                     name={form1CurriculumIndian.name}
                     value={form1CurriculumIndian.value}
@@ -329,6 +385,27 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
             </Grid>
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.2"
+                />
+              )}
+
+            {QuestionData?.["1.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -338,6 +415,9 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="1.3"
+          key={"1.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -352,7 +432,7 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
             </Box>
             <Typography sx={{ mb: 1 }}>
               {t(
-                "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
+                "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
               )}
             </Typography>
 
@@ -364,6 +444,13 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
               )}
             >
               <MultiSelectCheckboxField
+                disabled={
+                  disabled ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision ===
+                    undefined ||
+                  QuestionData?.["1.3"]?.review2?.reviewer2Decision !==
+                    "rejected"
+                }
                 QuestionId={"1.3"}
                 name={form1CurriculumFeedback.name}
                 value={form1CurriculumFeedback.value}
@@ -382,6 +469,27 @@ const CurriculumRRLAFC = ({ setCountValue }) => {
                   </FormHelperText>
                 )}
             </FormControl>
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.3"
+                />
+              )}
+
+            {QuestionData?.["1.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
