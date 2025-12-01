@@ -30,6 +30,8 @@ import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
 const table1 = [
   { id: 1, label: "Classrooms" },
@@ -51,7 +53,13 @@ const table2 = [
   { id: 14, label: "Ladies 	common room" },
 ];
 
-const InfrastructureLEAFC = ({ setCountValue }) => {
+const InfrastructureLEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -239,6 +247,9 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="3.1"
+          key={"3.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -321,6 +332,10 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
               {t("Essential Facilities")}
             </Typography>
             <FacilitiesTable
+              disabled={
+                disabled ||
+                QuestionData?.["3.1"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3Infrastructure1.name}
               value={form3Infrastructure1.value}
               FACILITIES={table1}
@@ -329,17 +344,47 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
               {t("Auxiliary Facilities")}
             </Typography>
             <FacilitiesTable2
+              disabled={
+                disabled ||
+                QuestionData?.["3.1"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3InfrastructureAuxilliary2.name}
               value={form3InfrastructureAuxilliary2.value}
               FACILITIES={table2}
             />
           </CardContent>
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision == "rejected" &&
+            !disabled && (
+              <CommonClarificationField
+                SubmitForm={SubmitForm}
+                FormName={`3.questions[3.1]clarification.heiResponse`}
+                ClarificationMessage={
+                  QuestionData?.["3.1"]?.review2?.reviewer2Message
+                }
+                groupId="a"
+                sectionId="3"
+                questionId="3.1"
+              />
+            )}
+          {QuestionData?.["3.1"]?.review2?.reviewer2Decision === "rejected" &&
+            disabled && (
+              <CommonCalrificationReplay
+                message={QuestionData?.["3.1"]?.review2?.reviewer2Message}
+                reply={QuestionData?.["3.1"]?.clarification?.heiResponse}
+              />
+            )}
         </Card>
       </Grid>
 
       {/* 3.2 Learning Resources */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="3.2"
+          key={"3.2"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
@@ -369,6 +414,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
 
             <FormControl>
               <InputTextField
+                disabled={
+                  disabled ||
+                  QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
@@ -381,6 +431,10 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
               )}
             </Typography>
             <FinancialYearField
+              disabled={
+                disabled ||
+                QuestionData?.["3.2"]?.review2?.reviewer2Decision != "rejected"
+              }
               name={form3Infrastructure5.name}
               value={form3Infrastructure5.value}
               option={[
@@ -423,6 +477,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"3.2"}
                       nameFile={`form3Infrastructure6Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure6Doc[${idx}].previewUrl`}
@@ -432,27 +491,15 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure6Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure6Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure6Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure6Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure6Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form3Infrastructure6Doc", idx)
@@ -467,6 +514,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     {idx === form3Infrastructure6Doc.value.length - 1 &&
                       form3Infrastructure6Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["3.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form3Infrastructure6Doc", "3.2")
@@ -481,13 +533,40 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.2"
+                />
+              )}
+
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 3.5 Divyangjan-friendly Facilities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="3.3"
+          key={"3.3"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
@@ -501,6 +580,10 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
             </Typography>
 
             <MultiSelectCheckboxField
+              disabled={
+                disabled ||
+                QuestionData?.["3.3"]?.review2?.reviewer2Decision != "rejected"
+              }
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
@@ -521,13 +604,40 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                 // ),
               ]}
             />
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.3"
+                />
+              )}
+
+            {QuestionData?.["3.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 3.4 IT Infrastructure */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="3.4"
+          key={"3.4"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
@@ -552,6 +662,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     name={form3Infrastructure8.name}
                     value={form3Infrastructure8.value}
                     label={"Please Enter Number"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                   />
                 </FormControl>
               </Grid>
@@ -579,6 +694,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
                     label={t("Please Enter Number")}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                   />
                 </FormControl>
               </Grid>
@@ -611,6 +731,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId={"3.4"}
                       nameFile={`form3Infrastructure11Doc[${idx}].fileId`}
                       namepreviewUrl={`form3Infrastructure11Doc[${idx}].previewUrl`}
@@ -620,27 +745,15 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure11Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure11Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure11Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure11Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure11Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form3Infrastructure11Doc", idx)
@@ -655,6 +768,11 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                     {idx === form3Infrastructure11Doc.value.length - 1 &&
                       form3Infrastructure11Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form3Infrastructure11Doc", "3.4")
@@ -669,6 +787,27 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.4"
+                />
+              )}
+
+            {QuestionData?.["3.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

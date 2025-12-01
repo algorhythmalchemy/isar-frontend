@@ -26,8 +26,16 @@ import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FacultyResourcesLEAFC = ({ setCountValue }) => {
+const FacultyResourcesLEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -186,6 +194,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.1"
+          key={"2.1"}
+          ref={Ref}
         >
           <CardContent>
             <Typography variant="h6">
@@ -212,6 +223,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.2"
+          key={"2.2"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -301,6 +315,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={
                       form2FacultyTeachersWithDoctoralOrEquivalentCount.name
                     }
@@ -343,6 +362,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyQualityDoctoralDoc1[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyQualityDoctoralDoc1[${idx}].previewUrl`}
                       namePurpose={`form2FacultyQualityDoctoralDoc1[${idx}].purpose`}
@@ -351,33 +375,16 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated =
-                          form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityDoctoralDoc1: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityDoctoralDoc1: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityDoctoralDoc1.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form2FacultyQualityDoctoralDoc1", idx)
@@ -393,6 +400,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     {idx === form2FacultyQualityDoctoralDoc1.value.length - 1 &&
                       form2FacultyQualityDoctoralDoc1.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd(
@@ -433,6 +445,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2FacultyTotalFacultyTeachingExperienceYears.name}
                     value={
                       form2FacultyTotalFacultyTeachingExperienceYears.value
@@ -473,6 +490,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyQualityExperienceDoc2[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyQualityExperienceDoc2[${idx}].previewUrl`}
                       namePurpose={`form2FacultyQualityExperienceDoc2[${idx}].purpose`}
@@ -481,33 +503,16 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated =
-                          form2FacultyQualityExperienceDoc2.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityExperienceDoc2: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form2FacultyQualityExperienceDoc2.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityExperienceDoc2: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyQualityExperienceDoc2.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form2FacultyQualityExperienceDoc2", idx)
@@ -524,6 +529,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                       form2FacultyQualityExperienceDoc2.value.length - 1 &&
                       form2FacultyQualityExperienceDoc2.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.2"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd(
@@ -541,6 +551,27 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.2"
+                />
+              )}
+
+            {QuestionData?.["2.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -550,6 +581,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="2.3"
+          key={"2.3"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -624,6 +658,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form2FacultyTeachersInDevelopmentProgramsCount.name}
                     value={form2FacultyTeachersInDevelopmentProgramsCount.value}
                     label={t("Please Enter Number")}
@@ -662,6 +701,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form2FacultyDevelopmentDoc[${idx}].fileId`}
                       namepreviewUrl={`form2FacultyDevelopmentDoc[${idx}].previewUrl`}
                       namePurpose={`form2FacultyDevelopmentDoc[${idx}].purpose`}
@@ -670,31 +714,16 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2FacultyDevelopmentDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                        );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyDevelopmentDoc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2FacultyDevelopmentDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, purpose: desc } : d)
-                        );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyDevelopmentDoc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
                     {form2FacultyDevelopmentDoc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form2FacultyDevelopmentDoc", idx)
@@ -710,6 +739,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     {idx === form2FacultyDevelopmentDoc.value.length - 1 &&
                       form2FacultyDevelopmentDoc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["2.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form2FacultyDevelopmentDoc", "2.3.1.1")
@@ -724,6 +758,27 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`2.questions[2.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["2.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="2"
+                  questionId="2.3"
+                />
+              )}
+
+            {QuestionData?.["2.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["2.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["2.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

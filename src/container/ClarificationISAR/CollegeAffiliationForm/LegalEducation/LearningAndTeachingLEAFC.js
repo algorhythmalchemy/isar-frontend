@@ -25,10 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { useDispatch } from "react-redux";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const LearningAndTeachingLEAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
-
+const LearningAndTeachingLEAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -148,6 +154,9 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.1"
+          key={"5.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -162,6 +171,11 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                   {t("5.1.1 Teaching-learning strategies include")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
@@ -176,6 +190,27 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.1"
+                />
+              )}
+
+            {QuestionData?.["5.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -185,6 +220,9 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.2"
+          key={"5.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -216,6 +254,11 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
@@ -229,6 +272,27 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.2"
+                />
+              )}
+
+            {QuestionData?.["5.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -238,6 +302,9 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.3"
+          key={"5.3"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -278,6 +345,11 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                   )}
                 </Typography>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form5ResultToDegreeDays.name}
                   value={form5ResultToDegreeDays.value}
                   option={[
@@ -328,7 +400,12 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
-                      QuestionId={"5.7"}
+                      disabled={
+                        disabled ||
+                        QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
+                      QuestionId={"5.3"}
                       namepreviewUrl={`form5Learning7Doc[${idx}].previewUrl`}
                       namePurpose={`form5Learning7Doc[${idx}].purpose`}
                       nameFile={`form5Learning7Doc[${idx}].fileId`}
@@ -337,22 +414,15 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
                     />
 
                     {form5Learning7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form5Learning7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -365,8 +435,13 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                     {idx === form5Learning7Doc.value.length - 1 &&
                       form5Learning7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["5.3"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
-                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
+                          onClick={() => handleAdd("form5Learning7Doc", "5.3")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -377,6 +452,27 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.3"
+                />
+              )}
+
+            {QuestionData?.["5.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -386,6 +482,9 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="5.4"
+          key={"5.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -400,6 +499,11 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                   {t("5.4.1 Support for Differential Learning includes")}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["5.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
@@ -414,6 +518,27 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`5.questions[5.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["5.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="b"
+                  sectionId="5"
+                  questionId="5.4"
+                />
+              )}
+
+            {QuestionData?.["5.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["5.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["5.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
