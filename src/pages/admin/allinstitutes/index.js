@@ -1,4 +1,4 @@
-import AllInstitutes from "@/container/Admin/AllInstitutes";
+import AllInstitutes from "@/container/Admin/Allinstitutes";
 import Box from "@mui/material/Box";
 import Head from "next/head";
 import React from "react";
