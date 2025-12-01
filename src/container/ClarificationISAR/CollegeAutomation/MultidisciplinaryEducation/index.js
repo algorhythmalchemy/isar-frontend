@@ -30,7 +30,6 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsATC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -39,6 +38,7 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+import { stepSchemas } from "./ValidationsMLTATC";
 import intialvalues from "./intialvalue";
 
 const ExtendedProfileMLTATC = lazy(() => import("./ExtendedProfileMLTATC"));
