@@ -18,17 +18,19 @@ import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
-import { section1, section2, section3 } from "../ExtendedProfile/dataAFC";
+
+import { section1, section2, section3 } from "./dataHSAFC";
+
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
-function ExtendedProfileAFC({
+
+function ExtendedProfileHSAFC({
   SubmitForm,
   setCountValue,
   disabled,
@@ -58,7 +60,7 @@ function ExtendedProfileAFC({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
           console.log(res);
@@ -468,4 +470,4 @@ function ExtendedProfileAFC({
   );
 }
 
-export default ExtendedProfileAFC;
+export default ExtendedProfileHSAFC;
