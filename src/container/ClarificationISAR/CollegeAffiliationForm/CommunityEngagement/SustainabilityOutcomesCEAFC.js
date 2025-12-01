@@ -28,8 +28,16 @@ import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-function SustainabilityOutcomesCEAFC({ setCountValue }) {
+function SustainabilityOutcomesCEAFC({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -211,6 +219,9 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.1"
+          key={"10.1"}
+          ref={Ref}
         >
           <CardContent>
             {/* <Box sx={{ display: "flex" }}>
@@ -296,6 +307,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               {/* fiscal-year picker for field3 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field3.name}
                   value={form10Field3.value}
                   option={[
@@ -316,6 +332,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               {/* fiscal-year picker for field5 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
@@ -343,6 +364,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               {/* fiscal-year picker for field7 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
@@ -365,6 +391,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
               {/* fiscal-year picker for field9 */}
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form10Field9.name}
                   value={form10Field9.value}
                   option={[
@@ -379,6 +410,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.1.3"
                   name="form10Field13"
                   value={form10Field13.value}
@@ -399,6 +435,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.1.4"
                   name="form10Field14"
                   value={form10Field14.value}
@@ -419,6 +460,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.1.5"
                   name="form10Field15"
                   value={form10Field15.value}
@@ -466,6 +512,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       QuestionId="10.1.2.2"
                       nameFile={`form10Field10Doc[${idx}].fileId`}
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
@@ -475,26 +526,15 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCollegeCEAFCStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeCEAFCStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form10Field10Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -507,6 +547,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     {idx === form10Field10Doc.value.length - 1 &&
                       form10Field10Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["10.1"]?.review2
+                              ?.reviewer2Decision != "rejected"
+                          }
                           size="small"
                           onClick={() => handleAdd("form10Field10Doc", "10.1")}
                           sx={{ color: "#162F6A", ml: 1 }}
@@ -519,6 +564,29 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.1"
+                />
+              )}
+
+            {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -528,6 +596,9 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.2"
+          key={"10.2"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -544,6 +615,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.2"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
@@ -563,6 +639,30 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                 />
               </Grid>
 
+              {QuestionData?.["10.2"]?.review2?.reviewer2Decision ===
+                "rejected" &&
+                !disabled && (
+                  <CommonClarificationField
+                    SubmitForm={SubmitForm}
+                    FormName={`10.questions[10.2]clarification.heiResponse`}
+                    ClarificationMessage={
+                      QuestionData?.["10.2"]?.review2?.reviewer2Message
+                    }
+                    groupId="c"
+                    sectionId="10"
+                    questionId="10.2"
+                  />
+                )}
+
+              {QuestionData?.["10.2"]?.review2?.reviewer2Decision ===
+                "rejected" &&
+                disabled && (
+                  <CommonCalrificationReplay
+                    message={QuestionData?.["10.2"]?.review2?.reviewer2Message}
+                    reply={QuestionData?.["10.2"]?.clarification?.heiResponse}
+                  />
+                )}
+
               {/* reuse supporting-docs block with form10Field10Doc if needed */}
             </Grid>
           </CardContent>
@@ -574,6 +674,9 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.3"
+          key={"10.3"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -605,6 +708,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.3"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.3"
                   name="form10Field12"
                   value={form10Field12.value}
@@ -621,6 +729,28 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                 />
               </Grid>
             </Grid>
+            {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.3"
+                />
+              )}
+            {QuestionData?.["10.3"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
@@ -630,6 +760,9 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="10.4"
+          key={"10.4"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -646,6 +779,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   )}
                 </Typography>
                 <MultiSelectCheckboxField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["10.4"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   QuestionId="10.4"
                   name="form10Field16"
                   value={form10Field16.value}
@@ -702,6 +840,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                       }}
                     >
                       <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["10.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         QuestionId="10.4.2"
                         nameFile={`form10Field17Doc[${idx}].fileId`}
                         namepreviewUrl={`form10Field17Doc[${idx}].previewUrl`}
@@ -711,27 +854,15 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                         maxFileSizeMB={5}
                         title="Choose a file"
                         placeholder="Upload supporting documents"
-                        // Added onChange and onDescriptionChange handlers
-                        onChange={(file) => {
-                          const updated = form10Field17Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                          dispatch(
-                            saveCollegeCEAFCStep({ form10Field17Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form10Field17Doc.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                          dispatch(
-                            saveCollegeCEAFCStep({ form10Field17Doc: updated })
-                          );
-                        }}
                       />
 
                       {form10Field17Doc.value.length > 1 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["10.4"]?.review2
+                              ?.reviewer2Decision != "rejected"
+                          }
                           size="small"
                           onClick={() => handleRemove("form10Field17Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -744,6 +875,11 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                       {idx === form10Field17Doc.value.length - 1 &&
                         form10Field17Doc.value.length < 5 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["10.4"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
                               handleAdd("form10Field17Doc", "10.4.2")
@@ -758,6 +894,28 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                   ))}
               </Grid>
             </Grid>
+            {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`10.questions[10.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["10.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="10"
+                  questionId="10.4"
+                />
+              )}
+            {QuestionData?.["10.4"]?.review2?.reviewer2Decision ===
+              "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["10.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["10.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
