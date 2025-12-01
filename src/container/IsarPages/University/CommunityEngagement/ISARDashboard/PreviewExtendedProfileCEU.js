@@ -137,12 +137,11 @@ const PreviewExtendedProfileCEU = () => {
             expanded={expanded === "panel1"}
             onChange={handleChange("panel1")}
             sx={{
-              backgroundColor: (theme) => `${theme.palette.grey.A100}`,
-              color: (theme) => `${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -156,47 +155,71 @@ const PreviewExtendedProfileCEU = () => {
                 )}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              <TableContainer component={Paper}>
-                <Table
-                  sx={{ minWidth: 650 }}
-                  size="small"
-                  aria-label="a dense table"
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                <TableContainer
+                  sx={{
+                    border: "1px dashed #BDBDBD",
+                    borderRadius: 3,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
+                  }}
                 >
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>{t("Academic Years")}</TableCell>
-                      <TableCell align="right">{t("Year-1")}</TableCell>
-                      <TableCell align="right">{t("Year-2")}</TableCell>
-                      <TableCell align="right">{t("Year-3")}</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell component="th" scope="row">
-                        {t("Number of students")}
-                      </TableCell>
-                      <TableCell align="right">
-                        {previewData.lastThreeYearStudentsCountYear1}
-                      </TableCell>
-                      <TableCell align="right">
-                        {previewData.lastThreeYearStudentsCountYear2}
-                      </TableCell>
-                      <TableCell align="right">
-                        {previewData.lastThreeYearStudentsCountYear3}
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </TableContainer>
-              <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
-                {formatDisplayValue(
-                  previewData.lastThreeYearStudentCountSupportingDocuments[0]
-                    ?.fileId,
-                  "file"
-                )}
-              </Typography>
+                  <Table
+                    sx={{ minWidth: 650 }}
+                    size="small"
+                    aria-label="a dense table"
+                  >
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>{t("Academic Years")}</TableCell>
+                        <TableCell align="right">{t("Year-1")}</TableCell>
+                        <TableCell align="right">{t("Year-2")}</TableCell>
+                        <TableCell align="right">{t("Year-3")}</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell component="th" scope="row">
+                          {t("Number of students")}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearStudentsCountYear1}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearStudentsCountYear2}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearStudentsCountYear3}
+                        </TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+
+                <Typography variant="body2" mt={1.5}>
+                  {t("Supporting Document")}:{" "}
+                  {formatDisplayValue(
+                    previewData.lastThreeYearStudentCountSupportingDocuments[0]
+                      ?.fileId,
+                    "file"
+                  )}
+                </Typography>
+              </Box>
             </AccordionDetails>
           </Accordion>
 
@@ -204,12 +227,11 @@ const PreviewExtendedProfileCEU = () => {
             expanded={expanded === "panel2"}
             onChange={handleChange("panel2")}
             sx={{
-              backgroundColor: (theme) => `${theme.palette.grey.A100}`,
-              color: (theme) => `${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -223,47 +245,70 @@ const PreviewExtendedProfileCEU = () => {
                 )}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              <TableContainer component={Paper}>
-                <Table
-                  sx={{ minWidth: 650 }}
-                  size="small"
-                  aria-label="a dense table"
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                <TableContainer
+                  sx={{
+                    border: "1px dashed #BDBDBD",
+                    borderRadius: 3,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
+                  }}
                 >
-                  <TableHead>
-                    <TableRow>
-                      <TableCell>{t("Academic Years")}</TableCell>
-                      <TableCell align="right">{t("Year-1")}</TableCell>
-                      <TableCell align="right">{t("Year-2")}</TableCell>
-                      <TableCell align="right">{t("Year-3")}</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell component="th" scope="row">
-                        {t("Number of full-time teachers")}
-                      </TableCell>
-                      <TableCell align="right">
-                        {previewData.lastThreeYearTeachersCountYear1}
-                      </TableCell>
-                      <TableCell align="right">
-                        {previewData.lastThreeYearTeachersCountYear2}
-                      </TableCell>
-                      <TableCell align="right">
-                        {previewData.lastThreeYearTeachersCountYear3}
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </TableContainer>
-              <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
-                {formatDisplayValue(
-                  previewData.lastThreeYearTeachersCountSupportingDocuments[0]
-                    ?.fileId,
-                  "file"
-                )}
-              </Typography>
+                  <Table
+                    sx={{ minWidth: 650 }}
+                    size="small"
+                    aria-label="a dense table"
+                  >
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>{t("Academic Years")}</TableCell>
+                        <TableCell align="right">{t("Year-1")}</TableCell>
+                        <TableCell align="right">{t("Year-2")}</TableCell>
+                        <TableCell align="right">{t("Year-3")}</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell component="th" scope="row">
+                          {t("Number of full-time teachers")}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearTeachersCountYear1}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearTeachersCountYear2}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearTeachersCountYear3}
+                        </TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+                <Typography variant="body2" mt={1.5}>
+                  {t("Supporting Document")}:{" "}
+                  {formatDisplayValue(
+                    previewData.lastThreeYearTeachersCountSupportingDocuments[0]
+                      ?.fileId,
+                    "file"
+                  )}
+                </Typography>
+              </Box>
             </AccordionDetails>
           </Accordion>
 
@@ -271,12 +316,11 @@ const PreviewExtendedProfileCEU = () => {
             expanded={expanded === "panel3"}
             onChange={handleChange("panel3")}
             sx={{
-              backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-              color: (theme) => ` ${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -290,20 +334,36 @@ const PreviewExtendedProfileCEU = () => {
                 )}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              <Typography variant="body1">
-                {t("Number of full-time teachers")}:{" "}
-                {previewData.lastThreeYearTeachersWithoutRepeatCount}
-              </Typography>
-              <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
-                {formatDisplayValue(
-                  previewData
-                    .lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
-                    ?.fileId,
-                  "file"
-                )}
-              </Typography>
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                <Typography variant="body1">
+                  {t("Number of full-time teachers")}:{" "}
+                  {previewData.lastThreeYearTeachersWithoutRepeatCount}
+                </Typography>
+                <Typography variant="body2" mt={1.5}>
+                  {t("Supporting Document")}:{" "}
+                  {formatDisplayValue(
+                    previewData
+                      .lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
+                      ?.fileId,
+                    "file"
+                  )}
+                </Typography>
+              </Box>
             </AccordionDetails>
           </Accordion>
 
@@ -311,12 +371,11 @@ const PreviewExtendedProfileCEU = () => {
             expanded={expanded === "panel4"}
             onChange={handleChange("panel4")}
             sx={{
-              backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-              color: (theme) => ` ${theme.palette.common.black}`,
-              border: 0.2,
               "&:before": { display: "none" },
-              borderRadius: "12px",
-              my: 1,
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary
@@ -330,20 +389,36 @@ const PreviewExtendedProfileCEU = () => {
                 )}
               </Typography>
             </AccordionSummary>
-            <AccordionDetails>
-              <Typography variant="body1">
-                {t("Number of courses")}:{" "}
-                {previewData.numberOfCoursesWithoutRepeatCount}
-              </Typography>
-              <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
-                {formatDisplayValue(
-                  previewData
-                    .numberOfCoursesWithoutRepeatCountSupportingDocuments[0]
-                    ?.fileId,
-                  "file"
-                )}
-              </Typography>
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                <Typography variant="body1">
+                  {t("Number of courses")}:{" "}
+                  {previewData.numberOfCoursesWithoutRepeatCount}
+                </Typography>
+                <Typography variant="body2" mt={1.5}>
+                  {t("Supporting Document")}:{" "}
+                  {formatDisplayValue(
+                    previewData
+                      .numberOfCoursesWithoutRepeatCountSupportingDocuments[0]
+                      ?.fileId,
+                    "file"
+                  )}
+                </Typography>
+              </Box>
             </AccordionDetails>
           </Accordion>
         </Box>
