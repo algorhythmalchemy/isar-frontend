@@ -40,31 +40,37 @@ import { setCollegeATCStep } from "@/store/isarATCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
-import initialValues from "./intialvalues";
+import initialValues from "./intialvalue";
 
-const ExtendedProfileCEATC = lazy(() => import("./ExtendedProfileCEATC"));
+const ExtendedProfileTEIATC = lazy(() => import("./ExtendedProfileTEIATC"));
 
 // Section A Forms
-const CurriculumATC = lazy(() => import("./CurriculumCEATC"));
-const FacultyResourcesATC = lazy(() => import("./FacultyResourcesCEATC"));
-const InfrastructureATC = lazy(() => import("./InfrastructureCEATC"));
-const FinancialResourcesATC = lazy(() => import("./FinancialResourcesCEATC"));
+const CurriculumTEIATC = lazy(() => import("./CurriculumTEIATC"));
+const FacultyResourcesTEIATC = lazy(() => import("./FacultyResourcesTEIATC"));
+const InfrastructureTEIATC = lazy(() => import("./InfrastructureTEIATC"));
+const FinancialResourcesTEIATC = lazy(() =>
+  import("./FinancialResourcesTEIATC")
+);
 // Section B Forms
-const LearningTeachingATC = lazy(() => import("./LearningAndTeachingCEATC"));
-const ExtendedCurricularATC = lazy(() => import("./ExtendedCurricularCEATC"));
-const GovernanceAndAdministrationATC = lazy(() =>
-  import("./GovernanceAndAdministrationCEATC")
+const LearningTeachingTEIATC = lazy(() =>
+  import("./LearningAndTeachingTEIATC")
+);
+const ExtendedCurricularTEIATC = lazy(() =>
+  import("./ExtendedCurricularTEIATC")
+);
+const GovernanceAndAdministrationTEIATC = lazy(() =>
+  import("./GovernanceAndAdministrationTEIATC")
 );
 // Section C Forms
-const StudentOutcomesATC = lazy(() => import("./StudentOutcomesCEATC"));
-const ResearchAndInnovationATC = lazy(() =>
-  import("./ResearchAndInnovationCEATC")
+const StudentOutcomesTEIATC = lazy(() => import("./StudentOutcomesTEIATC"));
+const ResearchAndInnovationTEIATC = lazy(() =>
+  import("./ResearchAndInnovationTEIATC")
 );
-const SustainabilityOutcomesATC = lazy(() =>
-  import("./SustainabilityOutcomesCEATC")
+const SustainabilityOutcomesTEIATC = lazy(() =>
+  import("./SustainabilityOutcomesTEIATC")
 );
 
-const CommunityEngagementU = ({
+const TeachingIntensiveATC = ({
   disabled,
   status,
   data,
@@ -136,7 +142,7 @@ const CommunityEngagementU = ({
           key: "Extended Profile",
           title: "0. Extended Profile",
           questions: 3,
-          form: ExtendedProfileCEATC,
+          form: ExtendedProfileTEIATC,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
           questionData: data?.["extendedProfile"]?.["0"]?.questions,
@@ -150,7 +156,7 @@ const CommunityEngagementU = ({
           key: "curriculum",
           title: t("1. Curriculum"),
           questions: 8,
-          form: CurriculumATC,
+          form: CurriculumTEIATC,
           total: curriculumFormCount,
           setCount: setCurriculumFormCount,
           questionData: data?.["a"]?.["1"]?.questions,
@@ -159,7 +165,7 @@ const CommunityEngagementU = ({
           key: "faculty",
           title: t("2. Faculty Resources"),
           questions: 3,
-          form: FacultyResourcesATC,
+          form: FacultyResourcesTEIATC,
           total: facultyFormCount,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
@@ -168,7 +174,7 @@ const CommunityEngagementU = ({
           key: "infrastructure",
           title: t("3. Infrastructure"),
           questions: 5,
-          form: InfrastructureATC,
+          form: InfrastructureTEIATC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
           questionData: data?.["a"]?.["3"]?.questions,
@@ -177,7 +183,7 @@ const CommunityEngagementU = ({
           key: "financial",
           title: t("4. Financial Resources & Management"),
           questions: 1,
-          form: FinancialResourcesATC,
+          form: FinancialResourcesTEIATC,
           total: financialFormCount,
           setCount: setFinancialFormCount,
           questionData: data?.["a"]?.["4"]?.questions,
@@ -191,7 +197,7 @@ const CommunityEngagementU = ({
           key: "learningTeaching",
           title: t("5. Learning & Teaching"),
           questions: 7,
-          form: LearningTeachingATC,
+          form: LearningTeachingTEIATC,
           total: learningTeachingFormCount,
           setCount: setLearningTeachingFormCount,
           questionData: data?.["b"]?.["5"]?.questions,
@@ -200,7 +206,7 @@ const CommunityEngagementU = ({
           key: "extended",
           title: t("6. Extended Curricular Engagements"),
           questions: 6,
-          form: ExtendedProfileCEATC,
+          form: ExtendedCurricularTEIATC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
           questionData: data?.["b"]?.["6"]?.questions,
@@ -209,7 +215,7 @@ const CommunityEngagementU = ({
           key: "governance",
           title: t("7. Governance & Administration"),
           questions: 8,
-          form: GovernanceAndAdministrationATC,
+          form: GovernanceAndAdministrationTEIATC,
           total: governanceFormCount,
           setCount: setGovernanceFormCount,
           questionData: data?.["b"]?.["7"]?.questions,
@@ -223,7 +229,7 @@ const CommunityEngagementU = ({
           key: "studentOutcomes",
           title: t("8. Student Outcomes"),
           questions: 4,
-          form: StudentOutcomesATC,
+          form: StudentOutcomesTEIATC,
           total: studentOutcomesFormCount,
           setCount: setStudentOutcomesFormCount,
           questionData: data?.["c"]?.["8"]?.questions,
@@ -232,7 +238,7 @@ const CommunityEngagementU = ({
           key: "researchInnovation",
           title: t("9. Research & Innovation Outcomes"),
           questions: 4,
-          form: ResearchAndInnovationATC,
+          form: ResearchAndInnovationTEIATC,
           total: researchInnovationFormCount,
           setCount: setResearchInnovationFormCount,
           questionData: data?.["c"]?.["9"]?.questions,
@@ -241,7 +247,7 @@ const CommunityEngagementU = ({
           key: "sustainability",
           title: t("10. Sustainability Outcomes"),
           questions: 4,
-          form: SustainabilityOutcomesATC,
+          form: SustainabilityOutcomesTEIATC,
           total: sustainabilityFormCount,
           setCount: setSustainabilityFormCount,
           questionData: data?.["c"]?.["10"]?.questions,
@@ -264,10 +270,10 @@ const CommunityEngagementU = ({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
-        setExtendProfileFormCount(3);
+        setCurriculumFormCount(3);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
@@ -288,11 +294,10 @@ const CommunityEngagementU = ({
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setCurriculumFormCount(8);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -312,11 +317,10 @@ const CommunityEngagementU = ({
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -336,11 +340,10 @@ const CommunityEngagementU = ({
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setInfrastructureFormCount(5);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -360,11 +363,10 @@ const CommunityEngagementU = ({
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -384,11 +386,10 @@ const CommunityEngagementU = ({
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -408,11 +409,10 @@ const CommunityEngagementU = ({
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -432,11 +432,10 @@ const CommunityEngagementU = ({
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setGovernanceFormCount(8);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -456,11 +455,10 @@ const CommunityEngagementU = ({
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setStudentOutcomesFormCount(4);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -480,11 +478,10 @@ const CommunityEngagementU = ({
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setResearchInnovationFormCount(4);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -504,11 +501,10 @@ const CommunityEngagementU = ({
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.CE_AUTO_COLLEGE
+        API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
       console.error("Error submitting form:", err);
@@ -559,18 +555,13 @@ const CommunityEngagementU = ({
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
-          id: "1.1",
-          isObeAligned: stepValues?.form1Curriculum1,
+          id: "1.1.1",
           supportingDocuments: [stepValues?.form1Curriculum1Doc],
-          courseComponents: {
+          isObeAligned: stepValues?.form1Curriculum1,
+          assessmentMapping: {
             id: "1.1.2",
-            hasCourseComponents: stepValues?.form1Curriculum1_2,
-            supportingDocuments: [stepValues?.form1Curriculum1_2Doc],
-          },
-          fieldProject: {
-            id: "1.1.3",
-            hasProvisionForFieldProject: stepValues?.form1Curriculum1_3,
-            supportingDocuments: [stepValues?.form1Curriculum1_3Doc],
+            supportingDocuments: [stepValues?.form1Curriculum12Doc],
+            hasProvisionForAssessmentMapping: stepValues?.form1Curriculum12,
           },
         },
         stakeholderParticipation: {
@@ -597,7 +588,6 @@ const CommunityEngagementU = ({
           skillBasedCoursesCount: stepValues?.form1Curriculum42,
           programsWithProjectsCount: stepValues?.form1Curriculum44,
           totalProgramsCount: stepValues?.form1Curriculum45,
-          communityEngagementProgramsCount: stepValues?.form1Curriculum47,
           supportingDocuments: stepValues?.form1Curriculum4Doc,
         },
         skillOrientation: {
@@ -634,7 +624,6 @@ const CommunityEngagementU = ({
         curriculumRevision: {
           id: "1.8",
           revisedCoursesCount: stepValues?.form1Curriculum81,
-          revisedWithCommunityCoursesCount: stepValues?.form1Curriculum82_1,
           supportingDocuments: stepValues?.form1Curriculum84,
         },
       };
@@ -656,13 +645,6 @@ const CommunityEngagementU = ({
           ),
           supportingDocuments: stepValues?.form2Faculty7Doc,
         },
-        facultyQualityCommunityEngagementDto: {
-          id: "2.2.3.1",
-          noOfCommunityEngagementExperienceTeachers: Number(
-            stepValues?.form2Faculty15
-          ),
-          supportingDocuments: stepValues?.form2Faculty7Doc,
-        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount: Number(stepValues?.form2Faculty9),
@@ -672,13 +654,6 @@ const CommunityEngagementU = ({
           id: "2.3.2.1",
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
-        },
-
-        facultyDevelopmentCommunityEngagementDto: {
-          id: "2.3.3.1",
-          facultyAttendedCommunityEngagementCount: Number(
-            stepValues?.form2Faculty17
-          ),
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
@@ -704,7 +679,7 @@ const CommunityEngagementU = ({
                   },
                   supportingDocuments: [item?.supportingDocuments],
                 };
-              } else if (index === 10) {
+              } else if (index === 8) {
                 return {
                   facilityId: index + 1,
                   facilityType: "ESSENTIAL",
@@ -820,11 +795,6 @@ const CommunityEngagementU = ({
             id: "4.1.2",
             data: stepValues?.form4Financial24[0],
             supportingDocuments: stepValues?.form4Financial22Doc,
-          },
-          fundGeneration: {
-            id: "4.1.2",
-            data: stepValues?.form4FinancialCsr[0],
-            supportingDocuments: stepValues?.form4FinancialCsrDoc,
           },
         },
       };
@@ -1076,10 +1046,6 @@ const CommunityEngagementU = ({
           },
           studentsGraduated: stepValues?.form8Student23[0],
           supportingDocuments: stepValues?.form8Student2Doc,
-
-          studentsEmployedInCommunityService: stepValues?.form8Student25[0],
-          communityServiceSupportingDocuments:
-            stepValues?.form8Student2DocCommunity,
         },
         awardsAndRecognitions: {
           id: "8.3",
@@ -1100,14 +1066,12 @@ const CommunityEngagementU = ({
           id: "9.1",
           projectsCount: stepValues?.form9External12[0],
           grantsReceived: stepValues?.form9External14[0],
-          communityProjectsCount: stepValues?.form9External15[0],
           supportingDocuments: stepValues?.form9External1Doc,
         },
         researchPublications: {
           id: "9.2",
           journalAndProceedingsCount: stepValues?.form9External2,
           bookAndChapterCount: stepValues?.form9External21,
-          publicationsCount: stepValues?.form9External22,
           supportingDocuments: stepValues?.form9External2Doc,
         },
         researchQuality: {
@@ -1142,42 +1106,6 @@ const CommunityEngagementU = ({
             totalCommunityActivities: stepValues?.form10Field7[0],
             collaborationActivitiesConducted: stepValues?.form10Field9[0],
           },
-          communityEnvironmentalQuality: {
-            id: "10.1.3",
-            selectedCommunityEnvironmentalQualityOptions:
-              stepValues?.form10Field14?.map((item) => item?.optionId),
-            supportingDocuments: stepValues?.form10Field14?.map(
-              (item) => item?.documents
-            ),
-          },
-          livelihoodOppurtunities: {
-            id: "10.1.4",
-            selectedLivelihoodOptions: stepValues?.form10Field15?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form10Field15?.map(
-              (item) => item?.documents
-            ),
-          },
-          economicBenefits: {
-            id: "10.1.5",
-            selectedBenefits: stepValues?.form10Field16?.map(
-              (item) => item?.optionId
-            ),
-            supportingDocuments: stepValues?.form10Field16?.map(
-              (item) => item?.documents
-            ),
-          },
-
-          localPolicyInfluence: {
-            id: "10.1.6",
-            hasInfluenced: stepValues?.form10Field17,
-            supportingDocuments:
-              stepValues?.form10Field17 === "true" &&
-              stepValues?.form10Field17Doc?.fileId
-                ? [stepValues.form10Field17Doc]
-                : null,
-          },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
         waterAndWasteManagement: {
@@ -1207,14 +1135,6 @@ const CommunityEngagementU = ({
           supportingDocuments: stepValues?.form10Field13?.map(
             (item) => item?.documents
           ),
-          // replicatedGreenModels: stepValues?.form10Field18,
-          replicatedGreenModels: {
-            id: "10.4.2",
-            noOfReplications: stepValues?.form10Field18,
-            supportingDocuments: stepValues?.form10Field18Doc?.fileId
-              ? [stepValues.form10Field18Doc]
-              : [],
-          },
         },
       };
       submitSustainabilityOutcomesForm10(form10Payload);
@@ -1400,4 +1320,4 @@ const CommunityEngagementU = ({
   );
 };
 
-export default CommunityEngagementU;
+export default TeachingIntensiveATC;

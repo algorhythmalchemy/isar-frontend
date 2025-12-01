@@ -26,10 +26,11 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import { section1, section2, section3, section4 } from "./dataHSU";
+import { section1, section2, section3, section4 } from "./dataRSATC";
+
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileRARATC({
+function ExtendedProfileRSATC({
   SubmitForm,
   setCountValue,
   disabled,
@@ -51,6 +52,7 @@ function ExtendedProfileRARATC({
   const [form0Field3Doc, errorForm0Field3Doc] = useField("form0Field3Doc");
   const [form0Field4, errorForm0Field4] = useField("form0Field4");
   const [form0Field4Doc, errorForm0Field4Doc] = useField("form0Field4Doc");
+
   useEffect(() => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
@@ -60,7 +62,7 @@ function ExtendedProfileRARATC({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
@@ -600,4 +602,4 @@ function ExtendedProfileRARATC({
   );
 }
 
-export default ExtendedProfileRARATC;
+export default ExtendedProfileRSATC;

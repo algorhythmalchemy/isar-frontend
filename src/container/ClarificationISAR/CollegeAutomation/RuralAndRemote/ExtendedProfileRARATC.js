@@ -26,15 +26,10 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import {
-  section1,
-  section2,
-  section3,
-  section4,
-} from "../ExtendedProfile/dataATC";
+import { section1, section2, section3, section4 } from "./dataRARATC";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileATC({
+function ExtendedProfileRARATC({
   SubmitForm,
   setCountValue,
   disabled,
@@ -65,7 +60,7 @@ function ExtendedProfileATC({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
@@ -605,4 +600,4 @@ function ExtendedProfileATC({
   );
 }
 
-export default ExtendedProfileATC;
+export default ExtendedProfileRARATC;

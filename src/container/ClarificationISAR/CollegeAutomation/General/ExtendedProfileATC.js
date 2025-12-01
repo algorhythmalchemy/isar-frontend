@@ -26,13 +26,10 @@ import CommonClarificationField from "@/components/InputFields/CommonClarificati
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 
-import { section1, section2, section3, section4 } from "./dataHSU";
-import {
-  getExtendedProfile,
-  submitExtendedProfile,
-} from "@/container/IsarPages/ISARAPIServices";
+import { section1, section2, section3, section4 } from "./dataATC";
+import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
-function ExtendedProfileTEIATC({
+function ExtendedProfileATC({
   SubmitForm,
   setCountValue,
   disabled,
@@ -63,7 +60,7 @@ function ExtendedProfileTEIATC({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [
@@ -603,4 +600,4 @@ function ExtendedProfileTEIATC({
   );
 }
 
-export default ExtendedProfileTEIATC;
+export default ExtendedProfileATC;
