@@ -1,37 +1,37 @@
-import { FormControlLabel, Radio, RadioGroup } from "@mui/material";
-import { useFormikContext } from "formik";
 import React from "react";
-import { useTranslation } from "react-i18next";
+
+import { useFormikContext } from "formik";
+
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
 
 function YesNoField({ name, value, disabled = false }) {
   const { setFieldValue } = useFormikContext();
-  const { t } = useTranslation();
   return (
-    <>
-      <RadioGroup
+    <RadioGroup
+      disabled={disabled}
+      row
+      name={name}
+      value={value || ""}
+      onChange={(e) => setFieldValue(name, e.target.value)}
+      sx={{
+        color: "#7A7A7A",
+      }}
+    >
+      <FormControlLabel
         disabled={disabled}
-        row
-        name={name}
-        value={value || ""}
-        onChange={(e) => setFieldValue(name, e.target.value)}
-        sx={{
-          color: "#7A7A7A",
-        }}
-      >
-        <FormControlLabel
-          disabled={disabled}
-          value={true}
-          control={<Radio />}
-          label={t("Yes")}
-        />
-        <FormControlLabel
-          disabled={disabled}
-          value={false}
-          control={<Radio />}
-          label={t("No")}
-        />
-      </RadioGroup>
-    </>
+        value={true}
+        control={<Radio />}
+        label={"Yes"}
+      />
+      <FormControlLabel
+        disabled={disabled}
+        value={false}
+        control={<Radio />}
+        label={"No"}
+      />
+    </RadioGroup>
   );
 }
 

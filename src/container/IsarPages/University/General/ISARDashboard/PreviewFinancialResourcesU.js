@@ -17,8 +17,6 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { useAuth } from "@/context/AuthContext";
@@ -28,7 +26,6 @@ import { PreviewFile } from "@/lib/axiosApiServices";
 import { LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewFinancialResourcesU = ({ formData }) => {
-  const { t } = useTranslation();
   const { instituteData } = useAuth();
   const yearsData =
     instituteData?.eligibleAcademicYears?.length > 0
@@ -91,7 +88,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -128,7 +125,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+              {"4.1 Ratio of Capital Income Vs Capital Expenditure"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -141,9 +138,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -159,13 +156,13 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {/* <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
-                              {t(label)}
+                              {label}
                             </TableCell>
                           ))}
                         </TableRow>
@@ -173,9 +170,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc."
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {formData?.capitalData?.capitalIncome?.data?.year1}
@@ -192,7 +189,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   </TableContainer>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.capitalData?.capitalIncome?.supportingDocuments
@@ -211,9 +208,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -229,13 +226,13 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {/* <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
-                              {t(label)}
+                              {label}
                             </TableCell>
                           ))}
                         </TableRow>
@@ -243,9 +240,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -271,7 +268,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   </TableContainer>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.capitalData?.capitalExpenditure
@@ -299,7 +296,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
+              {"4.2 Ratio of Revenue Income Vs Revenue Expenditure"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -312,9 +309,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -330,13 +327,13 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {/* <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
-                              {t(label)}
+                              {label}
                             </TableCell>
                           ))}
                         </TableRow>
@@ -344,9 +341,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {formData?.revenueData?.revenueIncome?.data?.year1}
@@ -363,7 +360,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   </TableContainer>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.revenueData?.revenueIncome?.supportingDocuments
@@ -382,9 +379,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -400,13 +397,13 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          {/* <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell> */}
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {/* <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
-                              {t(label)}
+                              {label}
                             </TableCell>
                           ))}
                         </TableRow>
@@ -414,9 +411,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc."
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -442,7 +439,7 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                   </TableContainer>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.revenueData?.revenueExpenditure
@@ -470,19 +467,17 @@ const PreviewFinancialResourcesU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("4.3 Financial Sustainability and Controls")}
+              {"4.3 Financial Sustainability and Controls"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "Strategies for financial sustainability and Controls include"
-              )}
+              {"Strategies for financial sustainability and Controls include"}
             </Typography>
             {renderSelectedOptions(
               formData?.financialSustainabilityControls?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.financialSustainabilityControls?.supportingDocuments,

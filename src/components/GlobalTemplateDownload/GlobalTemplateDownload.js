@@ -5,12 +5,9 @@ import Box from "@mui/material/Box";
 
 import DownloadIcon from "@mui/icons-material/Download";
 
-import { useTranslation } from "react-i18next";
-
 import { BASE_URL_DOWNLOAD_TEMPLATES } from "@/lib/apiConstant";
 
 const GlobalTemplateDownload = ({ questionId, attributeType }) => {
-  const { t } = useTranslation();
   // Pass the props from the parent component like this
   // questionId = "1.4.1" OR "10.1"
   // attributeType = "university" OR "autonomous" OR "affiliated";
@@ -146,7 +143,7 @@ const GlobalTemplateDownload = ({ questionId, attributeType }) => {
         onClick={handleDownloadSampleFiles}
         startIcon={<DownloadIcon />}
       >
-        {t("Download Template")}
+        {"Download Template"}
       </Button>
     </Box>
   );

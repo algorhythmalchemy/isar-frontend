@@ -13,7 +13,6 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -59,7 +58,6 @@ const SustainabilityOutcomesU = lazy(() => import("./SustainabilityOutcomesU"));
 const UniquenessImpactU = lazy(() => import("./UniquenessImpactU"));
 
 const QAFU = () => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -90,11 +88,11 @@ const QAFU = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumU,
           total: curriculumFormCount,
@@ -103,7 +101,7 @@ const QAFU = () => {
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesU,
           total: facultyFormCount,
@@ -112,7 +110,7 @@ const QAFU = () => {
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 6,
           form: InfrastructureU,
           total: infrastructureFormCount,
@@ -121,7 +119,7 @@ const QAFU = () => {
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 3,
           form: FinancialResourcesU,
           total: financialFormCount,
@@ -131,11 +129,11 @@ const QAFU = () => {
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningAndTeachingU,
           total: learningTeachingFormCount,
@@ -144,7 +142,7 @@ const QAFU = () => {
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularU,
           total: extendedFormCount,
@@ -153,7 +151,7 @@ const QAFU = () => {
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 10,
           form: GovernanceAndAdministrationU,
           total: governanceFormCount,
@@ -163,11 +161,11 @@ const QAFU = () => {
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 3,
           form: StudentOutcomesU,
           total: studentOutcomesFormCount,
@@ -176,7 +174,7 @@ const QAFU = () => {
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 7,
           form: ResearchAndInnovationU,
           total: researchInnovationFormCount,
@@ -185,7 +183,7 @@ const QAFU = () => {
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesU,
           total: sustainabilityFormCount,
@@ -195,11 +193,11 @@ const QAFU = () => {
       ],
     },
     {
-      header: t("D. Extended Attribute"),
+      header: "D. Extended Attribute",
       sections: [
         {
           key: "uniqueness",
-          title: t("11. Uniqueness‑Impact/Situatedness"),
+          title: "11. Uniqueness‑Impact/Situatedness",
           questions: 1,
           form: UniquenessImpactU,
           total: uniquenessFormCount,
@@ -1403,7 +1401,7 @@ const QAFU = () => {
     <Box>
       {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
+        {"Attributes of Quality (AoQ)"}
       </Typography>
       <Formik
         initialValues={{
@@ -1526,8 +1524,7 @@ const QAFU = () => {
                               </Box>
                               {item.questions == item?.total && (
                                 <Typography>
-                                  {t("Answered")}: {item?.total} /{" "}
-                                  {item.questions}
+                                  {"Answered"}: {item?.total}/{item.questions}
                                 </Typography>
                               )}
                             </Box>
@@ -1536,7 +1533,7 @@ const QAFU = () => {
                             <Suspense
                               fallback={
                                 <Typography variant="body1" gutterBottom>
-                                  {t("Loading form")}
+                                  {"Loading form"}
                                 </Typography>
                               }
                             >
@@ -1560,7 +1557,7 @@ const QAFU = () => {
                                   }
                                   sx={{ mr: 1 }}
                                 >
-                                  {t("Back")}
+                                  {"Back"}
                                 </Button>
                               )}
                               <Button
@@ -1568,7 +1565,7 @@ const QAFU = () => {
                                 disabled={isSubmitting}
                                 onClick={submitForm}
                               >
-                                {t("Save & Next")}
+                                {"Save & Next"}
                               </Button>
                             </Box>
                           </AccordionDetails>

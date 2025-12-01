@@ -14,15 +14,12 @@ import Typography from "@mui/material/Typography";
 import DownloadIcon from "@mui/icons-material/Download";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 
-import { useTranslation } from "react-i18next";
-
 const GlobalNotesCard = ({
   noteHeading = "",
   noteTitle = "",
   noteItems = "",
   buttonGroupOptions = [],
 }) => {
-  const { t } = useTranslation();
   const { isButtonGroup, downloadData, onDownloadClick } = buttonGroupOptions;
 
   return (
@@ -57,7 +54,7 @@ const GlobalNotesCard = ({
         {isButtonGroup && downloadData && (
           <Box>
             <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-              {t("Please Download the prescribed excel format")}
+              {"Please Download the prescribed excel format"}
             </Typography>
             <Grid container spacing={2}>
               {downloadData.map((data, index) => (
