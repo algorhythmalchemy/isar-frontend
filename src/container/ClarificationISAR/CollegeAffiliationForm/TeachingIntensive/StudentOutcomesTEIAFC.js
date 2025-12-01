@@ -27,8 +27,16 @@ import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-function StudentOutcomesTEIAFC({ setCountValue }) {
+function StudentOutcomesTEIAFC({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -220,7 +228,13 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
     <Grid container direction="column" spacing={3}>
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.1"
+          key={"8.1"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -264,6 +278,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student2.name}
                 value={form8Student2.value}
                 option={[
@@ -317,6 +336,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"3.4"}
                     nameFile={`form8Student4Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
@@ -326,18 +350,6 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
                   />
 
                   {form8Student4Doc.value.length > 1 && (
@@ -365,13 +377,40 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.1"
+                />
+              )}
+
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.2 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.2"
+          key={"8.2"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.2 Pass Percentage</Typography>
@@ -435,6 +474,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
@@ -450,6 +494,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
@@ -488,7 +537,12 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"3.4"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
+                    QuestionId={"8.2"}
                     nameFile={`form8Student8Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student8Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student8Doc[${idx}].purpose`}
@@ -497,22 +551,15 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
                   />
 
                   {form8Student8Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student8Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -525,6 +572,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                   {idx === form8Student8Doc.value.length - 1 &&
                     form8Student8Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleAdd("form8Student8Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -536,13 +588,40 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.2"
+                />
+              )}
+
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.3 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.3"
+          key={"8.3"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.3 Graduate Progression</Typography>
@@ -587,6 +666,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               </Typography>
 
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student10.name}
                 value={form8Student10.value}
                 option={[
@@ -604,6 +688,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
@@ -645,7 +734,12 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"3.4"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
+                    QuestionId={"8.3"}
                     nameFile={`form8Student12Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student12Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student12Doc[${idx}].purpose`}
@@ -654,22 +748,15 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
                   />
 
                   {form8Student12Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student12Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -682,6 +769,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                   {idx === form8Student12Doc.value.length - 1 &&
                     form8Student12Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleAdd("form8Student12Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -693,13 +785,40 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.3"
+                />
+              )}
+
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.4 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.4"
+          key={"8.4"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -724,6 +843,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student13.name}
                     value={form8Student13.value}
                     label={t("Please Enter Number")}
@@ -740,6 +864,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student14.name}
                     value={form8Student14.value}
                     label={t("Please Enter Number")}
@@ -768,7 +897,12 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"3.4"}
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"8.4"}
                         nameFile={`form8Student15Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student15Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student15Doc[${idx}].purpose`}
@@ -777,22 +911,15 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
                       />
 
                       {form8Student15Doc.value.length > 1 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleRemove("form8Student15Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -805,6 +932,11 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                       {idx === form8Student15Doc.value.length - 1 &&
                         form8Student15Doc.value.length < 5 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["8.4"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
                               handleAdd("form8Student15Doc", "3.4")
@@ -820,6 +952,27 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.4"
+                />
+              )}
+
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
