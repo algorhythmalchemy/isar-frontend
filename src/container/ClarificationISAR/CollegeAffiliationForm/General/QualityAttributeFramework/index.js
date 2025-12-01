@@ -59,8 +59,6 @@ const ResearchAndInnovationAFC = lazy(() =>
 const SustainabilityOutcomesAFC = lazy(() =>
   import("./SustainabilityOutcomesAFC")
 );
-// Section D Form
-const UniquenessImpactAFC = lazy(() => import("./UniquenessImpactAFC"));
 
 const AffiliateGeneral = ({ disabled, status, data, SectinKey, FieldId }) => {
   const { t } = useTranslation();
