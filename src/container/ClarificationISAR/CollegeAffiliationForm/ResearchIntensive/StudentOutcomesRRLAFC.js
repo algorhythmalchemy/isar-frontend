@@ -29,7 +29,16 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormHelperText from "@mui/material/FormHelperText";
 
-function StudentOutcomesRIAFC({ setCountValue }) {
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+
+function StudentOutcomesRIAFC({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -126,9 +135,10 @@ function StudentOutcomesRIAFC({ setCountValue }) {
 
           setFieldValue(
             "form8Student4Doc",
-            res?.studentEnrollment?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-            ]
+            res?.studentEnrollment?.supportingDocuments?.length > 0 &&
+              res?.studentEnrollment?.supportingDocuments !== null
+              ? res?.studentEnrollment?.supportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "8.1", previewUrl: "" }]
           );
 
           setFieldValue(
@@ -148,9 +158,10 @@ function StudentOutcomesRIAFC({ setCountValue }) {
 
           setFieldValue(
             "form8Student8Doc",
-            res?.passPercentage?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "8.1", previewUrl: "" },
-            ]
+            res?.passPercentage?.supportingDocuments?.length > 0 &&
+              res?.passPercentage?.supportingDocuments !== null
+              ? res?.passPercentage?.supportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "8.1", previewUrl: "" }]
           );
 
           setFieldValue(
@@ -177,14 +188,17 @@ function StudentOutcomesRIAFC({ setCountValue }) {
 
           setFieldValue(
             "form8Student12Doc",
-            res?.graduateProgression?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.3",
-                previewUrl: "",
-              },
-            ]
+            res?.graduateProgression?.supportingDocuments?.length > 0 &&
+              res?.graduateProgression?.supportingDocuments !== null
+              ? res?.graduateProgression?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "8.3",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -199,14 +213,17 @@ function StudentOutcomesRIAFC({ setCountValue }) {
 
           setFieldValue(
             "form8Student15Doc",
-            res?.awardsAndRecognitions?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "8.4",
-                previewUrl: "",
-              },
-            ]
+            res?.awardsAndRecognitions?.supportingDocuments?.length > 0 &&
+              res?.awardsAndRecognitions?.supportingDocuments !== null
+              ? res?.awardsAndRecognitions?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "8.4",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -222,7 +239,13 @@ function StudentOutcomesRIAFC({ setCountValue }) {
     <Grid container direction="column" spacing={3}>
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.1"
+          key={"8.1"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -247,7 +270,7 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             </Box>
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
-              <Typography>
+              <Typography variant="body1" gutterBottom>
                 {t(
                   "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                 )}
@@ -265,6 +288,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                label="Academic year"
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student2.name}
                 value={form8Student2.value}
                 option={[
@@ -281,6 +310,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
+                label="Academic year"
                 name={form8Student3.name}
                 value={form8Student3.value}
                 option={[
@@ -305,6 +340,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   )}
                 >
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student17.name}
                     value={form8Student17.value}
                   />
@@ -344,6 +384,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     QuestionId={"3.4"}
                     nameFile={`form8Student4Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
@@ -353,22 +398,15 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
                   />
 
                   {form8Student4Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student4Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -381,6 +419,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   {idx === form8Student4Doc.value.length - 1 &&
                     form8Student4Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleAdd("form8Student4Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -392,13 +435,40 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.1"
+                />
+              )}
+
+            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.2 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.2"
+          key={"8.2"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.2 Pass Percentage</Typography>
@@ -445,10 +515,8 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.2.1{" "}
-                {t(
-                  "Pass percentage of students during last three years (excluding backlog students) during the last three years"
-                )}
+                8.2.1 Pass percentage of students during last three years
+                (excluding backlog students) during the last three years
               </Typography>
               <AutoFieldText
                 name={form8Student5Auto.name}
@@ -463,6 +531,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
@@ -478,6 +551,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
@@ -516,7 +594,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"3.4"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
+                    QuestionId={"8.2"}
                     nameFile={`form8Student8Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student8Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student8Doc[${idx}].purpose`}
@@ -525,22 +608,15 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
                   />
 
                   {form8Student8Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student8Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -553,8 +629,13 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   {idx === form8Student8Doc.value.length - 1 &&
                     form8Student8Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
-                        onClick={() => handleAdd("form8Student8Doc", "3.4")}
+                        onClick={() => handleAdd("form8Student8Doc", "8.2")}
                         sx={{ color: "#162F6A", ml: 1 }}
                         aria-label="Add another document"
                       >
@@ -564,13 +645,40 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.2"
+                />
+              )}
+
+            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.3 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.3"
+          key={"8.3"}
+          ref={Ref}
+        >
           <CardContent>
             {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">8.3 Graduate Progression</Typography>
@@ -596,11 +704,10 @@ function StudentOutcomesRIAFC({ setCountValue }) {
             </Box>
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
-              <Typography variant="body1" gutterBottom>
-                8.3.1{" "}
-                {t(
-                  "Percentage of graduates progressing  to higher education/placement/employment, self employment/entrepreneur /research and social work during the last three years"
-                )}
+              <Typography>
+                8.3.1 Percentage of graduates progressing to higher
+                education/placement/employment, self employment/entrepreneur
+                /research and social work during the last three years
               </Typography>
               <AutoFieldText
                 name={form8Student9Auto.name}
@@ -616,6 +723,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
               </Typography>
 
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student10.name}
                 value={form8Student10.value}
                 option={[
@@ -633,6 +745,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 )}
               </Typography>
               <FinancialYearField
+                disabled={
+                  disabled ||
+                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                    "rejected"
+                }
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
@@ -674,7 +791,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   }}
                 >
                   <SupportingDocument
-                    QuestionId={"3.4"}
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
+                    QuestionId={"8.3"}
                     nameFile={`form8Student12Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student12Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student12Doc[${idx}].purpose`}
@@ -683,22 +805,15 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
                   />
 
                   {form8Student12Doc.value.length > 1 && (
                     <IconButton
+                      disabled={
+                        disabled ||
+                        QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       size="small"
                       onClick={() => handleRemove("form8Student12Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -711,8 +826,13 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                   {idx === form8Student12Doc.value.length - 1 &&
                     form8Student12Doc.value.length < 5 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
-                        onClick={() => handleAdd("form8Student12Doc", "3.4")}
+                        onClick={() => handleAdd("form8Student12Doc", "8.3")}
                         sx={{ color: "#162F6A", ml: 1 }}
                         aria-label="Add another document"
                       >
@@ -722,13 +842,40 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 </Box>
               ))}
             </Box>
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.3]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.3"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.3"
+                />
+              )}
+
+            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.4 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{ p: 2, borderRadius: 3 }}
+          id="8.4"
+          key={"8.4"}
+          ref={Ref}
+        >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
@@ -753,6 +900,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student13.name}
                     value={form8Student13.value}
                     label={t("Please Enter Number")}
@@ -769,6 +921,11 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
+                    disabled={
+                      disabled ||
+                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                        "rejected"
+                    }
                     name={form8Student14.name}
                     value={form8Student14.value}
                     label={t("Please Enter Number")}
@@ -797,7 +954,12 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                       }}
                     >
                       <SupportingDocument
-                        QuestionId={"3.4"}
+                        disabled={
+                          disabled ||
+                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"8.4"}
                         nameFile={`form8Student15Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student15Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student15Doc[${idx}].purpose`}
@@ -806,22 +968,15 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
                       />
 
                       {form8Student15Doc.value.length > 1 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() => handleRemove("form8Student15Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -834,9 +989,14 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                       {idx === form8Student15Doc.value.length - 1 &&
                         form8Student15Doc.value.length < 5 && (
                           <IconButton
+                            disabled={
+                              disabled ||
+                              QuestionData?.["8.4"]?.review2
+                                ?.reviewer2Decision != "rejected"
+                            }
                             size="small"
                             onClick={() =>
-                              handleAdd("form8Student15Doc", "3.4")
+                              handleAdd("form8Student15Doc", "8.4")
                             }
                             sx={{ color: "#162F6A", ml: 1 }}
                             aria-label="Add another document"
@@ -849,6 +1009,27 @@ function StudentOutcomesRIAFC({ setCountValue }) {
                 </Box>
               </Grid>
             </Grid>
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`8.questions[8.4]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["8.4"]?.review2?.reviewer2Message
+                  }
+                  groupId="c"
+                  sectionId="8"
+                  questionId="8.4"
+                />
+              )}
+
+            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["8.4"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>

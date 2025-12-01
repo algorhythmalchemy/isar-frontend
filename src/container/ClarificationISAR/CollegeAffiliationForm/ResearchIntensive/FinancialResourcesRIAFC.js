@@ -23,8 +23,16 @@ import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPISe
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
+import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FinancialResourcesRIAFC = ({ setCountValue }) => {
+const FinancialResourcesRIAFC = ({
+  setCountValue,
+  disabled,
+  QuestionData,
+  SubmitForm,
+  Ref,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -192,6 +200,9 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
+          id="4.1"
+          key={"4.1"}
+          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
@@ -227,6 +238,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                   )}
                 </FormControl> */}
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form4Financial2.name}
@@ -234,8 +246,15 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                   option={[
                     "Total revenue income from multiple sources like fees, R&D grants, salary grants,alumni contribution, consultancy, endowments, donation, scholarships, etc",
                   ]}
+                  label="Financial Year"
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                 />
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -268,6 +287,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial32Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial32Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial32Doc[${idx}].purpose`}
@@ -276,22 +300,15 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial32Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial32Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial32Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial32Doc: updated }));
-                      }}
                     />
 
                     {form4Financial32Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial32Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -304,6 +321,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     {idx === form4Financial32Doc.value.length - 1 &&
                       form4Financial32Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial32Doc", "4.1.1")
@@ -338,8 +360,14 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                   )}
                 </FormControl> */}
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
@@ -347,6 +375,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                   ]}
                 />
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
                   <Typography>{t("Supporting Document")}</Typography>
@@ -379,6 +408,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial6Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial6Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial6Doc[${idx}].purpose`}
@@ -387,22 +421,15 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial6Doc: updated }));
-                      }}
                     />
 
                     {form4Financial6Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial6Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -415,6 +442,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     {idx === form4Financial6Doc.value.length - 1 &&
                       form4Financial6Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial6Doc", "4.1.1.2")
@@ -428,7 +460,7 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-              {/*new */}
+              {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
@@ -458,6 +490,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial7.name}
                   value={form4Financial7.value}
                   option={[
@@ -497,6 +534,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial7Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial7Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial7Doc[${idx}].purpose`}
@@ -505,22 +547,15 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial7Doc: updated }));
-                      }}
                     />
 
                     {form4Financial7Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial7Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -533,6 +568,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     {idx === form4Financial7Doc.value.length - 1 &&
                       form4Financial7Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial7Doc", "4.1.2.1")
@@ -577,6 +617,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
                   name={form4Financial8.name}
                   value={form4Financial8.value}
                   option={[
@@ -616,6 +661,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     }}
                   >
                     <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                          "rejected"
+                      }
                       nameFile={`form4Financial8Doc[${idx}].fileId`}
                       namepreviewUrl={`form4Financial8Doc[${idx}].previewUrl`}
                       namePurpose={`form4Financial8Doc[${idx}].purpose`}
@@ -624,22 +674,15 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial8Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial8Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial8Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial8Doc: updated }));
-                      }}
                     />
 
                     {form4Financial8Doc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
                         size="small"
                         onClick={() => handleRemove("form4Financial8Doc", idx)}
                         sx={{ ml: 1, color: "error.main" }}
@@ -652,6 +695,11 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                     {idx === form4Financial8Doc.value.length - 1 &&
                       form4Financial8Doc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["4.1"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form4Financial8Doc", "4.2.2.1")
@@ -666,6 +714,27 @@ const FinancialResourcesRIAFC = ({ setCountValue }) => {
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`4.questions[4.1]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["4.1"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="4"
+                  questionId="4.1"
+                />
+              )}
+
+            {QuestionData?.["4.1"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["4.1"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["4.1"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
