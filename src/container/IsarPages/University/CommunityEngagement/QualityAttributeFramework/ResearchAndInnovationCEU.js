@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -30,7 +29,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -271,7 +269,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {"9.1 External Research Grants"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -298,9 +296,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -313,9 +311,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.2. Number of projects in collaboration with community-based participatory research"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form9External13.name}
@@ -328,9 +326,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.3 Total grants received from government/non-government sources such as industry, corporate houses, CSR/NGO national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form9External14.name}
@@ -341,7 +339,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -432,7 +430,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {"9.2 Research Publications"}
                 </Typography>
                 <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
               </Box>
@@ -447,20 +445,20 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1.1 Total number of publications in peer reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External2.name}
                     value={form9External2.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -468,42 +466,42 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2.1 Total Number of books published per teacher including OpEd articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External21.name}
                     value={form9External21.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.3. No of publication focusing on social science research, water, health, climate change, crisis"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External22.name}
                     value={form9External22.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -594,37 +592,37 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
+              <Typography variant="h6">{"9.3 Research Quality"}</Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.3.1 Institutional h-indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External3.name}
                     value={form9External3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.3.2 Institutional citation indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External31.name}
                     value={form9External31.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -640,7 +638,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("9.4 PhDs Awarded")}</Typography>
+                <Typography variant="h6">{"9.4 PhDs Awarded"}</Typography>
               </Box>
               <Box mb={2}>
                 <GlobalTemplateDownload
@@ -653,20 +651,20 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={0.5}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1 PhDs awarded per recognized guide during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1.1 Number of PhDs awarded by the institution during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External4.name}
                     value={form9External4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -675,9 +673,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography>
-                      {t(
+                      {
                         "9.4.1.2 Number of full-time teachers recognized as guides"
-                      )}
+                      }
                     </Typography>
                   </Box>
                   <Box mb={2}>
@@ -691,44 +689,44 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
                   <InputTextField
                     name={form9External41.name}
                     value={form9External41.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
-                  {t(
+                  {
                     "9.4.2 Number of PhDs awarded per recognized guide in social science research, water, health, climate change, crises etc by the institution during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl component="fieldset">
                   <InputTextField
                     name={form9External6.name}
                     value={form9External6.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.2.1 Number of PhDs awarded in social science research, water, health, climate change, crises etc by the institution during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External7.name}
                     value={form9External7.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -821,7 +819,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.5 Research Fellowships")}
+                  {"9.5 Research Fellowships"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -847,45 +845,45 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.5.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.5.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External5.name}
                     value={form9External5.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External51.name}
                     value={form9External51.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "9.5.2 Percentage of PhD scholars focussing on Social Issues/ Equity and Justice  during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -897,22 +895,22 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.5.2.1 Number of PhD scholars focussing on Social Issues/ Equity and Justice during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form9External9.name}
                     value={form9External9.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
                 </Box>
 
@@ -993,7 +991,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.6 Intellectual Property")}
+                  {"9.6 Intellectual Property"}
                 </Typography>
                 <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
               </Box>
@@ -1008,9 +1006,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.1 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -1019,9 +1017,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    `No. of IPRs granted: ${t(
-                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
-                    )}`,
+                    "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
                   ]}
                   label="Academic Year"
@@ -1030,9 +1026,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.2 Total number of OER contributed in the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -1048,7 +1044,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip title="e-copies of certificate of registration of patents, copyright, trademark, Geographical Indication (GI) and Design Registration" />
                   </Box>
 
@@ -1107,7 +1103,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.7 Consultancy and Training")}
+                  {"9.7 Consultancy and Training"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1131,7 +1127,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               </Box>
             </Box>
             {/* <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "9.7.1 Number of community based consultancy projects and their revenue during the last three years"
               )}
             </Typography> */}
@@ -1139,9 +1135,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 9.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.7.1 Number of community based consultancy projects year wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1155,9 +1151,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 9.7.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.7.2 Revenue generated through consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1173,12 +1169,12 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.7.3 Number of training  and social welfare programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.7.2.1 Number of training  social welfare programmes year-wise during the last three years"
                   )}
                 </Typography> */}
@@ -1194,9 +1190,9 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 9.7.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.7.4 Revenue generated through training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1212,7 +1208,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

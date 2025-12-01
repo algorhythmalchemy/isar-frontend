@@ -10,14 +10,11 @@ import Button from "@mui/material/Button";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewCurriculumCEU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderYesNo = (value) => {
@@ -80,7 +77,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -117,21 +114,21 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.1 Outcome-based curriculum")}
+              {"1.1 Outcome-based curriculum"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              )}
+              }
             </Typography>
             <Typography variant="body1" sx={{ fontWeight: 600 }}>
-              {t("Answer")}:{" "}
+              {"Answer"}:{" "}
               {renderYesNo(formData?.outcomeBasedCurriculum?.isObeAligned)}
             </Typography>
             {formData?.outcomeBasedCurriculum?.isObeAligned && (
               <Box sx={{ mt: 1 }}>
                 <Typography variant="subtitle2" gutterBottom>
-                  {t("Supporting Documents")}:
+                  {"Supporting Documents"}:
                 </Typography>
                 {renderDocuments(
                   formData?.outcomeBasedCurriculum?.supportingDocuments
@@ -156,19 +153,19 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.2 Stakeholder Participation")}
+              {"1.2 Stakeholder Participation"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.stakeholderParticipation?.stakeholderDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.stakeholderParticipation?.stakeholderDocuments,
@@ -193,10 +190,10 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.3 Curriculum Flexibility")}
+              {"1.3 Curriculum Flexibility"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Curriculum flexibility is reflected through the following:")}
+              {"Curriculum flexibility is reflected through the following:"}
             </Typography>
             {renderSelectedOptions(
               formData?.curriculumFlexibility?.flexibilityOptions?.[0]
@@ -204,7 +201,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.curriculumFlexibility?.flexibilityOptions?.[0]
@@ -230,7 +227,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.4 Practical and Industry Focus")}
+              {"1.4 Practical and Industry Focus"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -243,9 +240,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -271,9 +268,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -294,9 +291,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -322,9 +319,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -345,9 +342,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.4.2.2 Total number of programmes during the latest completed academic year."
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -361,7 +358,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.practicalAndIndustryFocus?.supportingDocuments
@@ -385,19 +382,19 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.5 Skill Orientation")}
+              {"1.5 Skill Orientation"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.skillOrientation?.frameworkDocuments?.[0]?.documents
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.skillOrientation?.frameworkDocuments?.[0]?.documents,
@@ -422,12 +419,10 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.6 Indian Knowledge System")}
+              {"1.6 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The promotion of Indian Knowledge System (IKS) is done through"
-              )}
+              {"The promotion of Indian Knowledge System (IKS) is done through"}
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.promotionMethodDocuments?.[0]
@@ -435,7 +430,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.indianKnowledgeSystem?.promotionMethodDocuments?.[0]
@@ -461,7 +456,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.7 Online and Blended Learning")}
+              {"1.7 Online and Blended Learning"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -474,9 +469,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -502,9 +497,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -518,7 +513,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.onlineAndBlendedLearning?.supportingDocuments
@@ -542,7 +537,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.8 Curriculum Revision")}
+              {"1.8 Curriculum Revision"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -555,9 +550,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of courses introduced or revised across all programmes during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -583,9 +578,9 @@ const PreviewCurriculumCEU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1.8.1 Number of courses introduced or revised across all programmes during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -598,7 +593,7 @@ const PreviewCurriculumCEU = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.curriculumRevision?.supportingDocuments
