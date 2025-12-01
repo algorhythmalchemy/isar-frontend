@@ -219,10 +219,10 @@ const MuiFileUploadComponent = ({
 
   const handleDeleteFile = async (e) => {
     try {
-      const res = await deleteUploadeFile(mediaId); // Assuming deleteUploadeFile is defined
+      
       notify({
-        message: res?.message || "File deleted successfully",
-        variant: "success",
+        message: "File deleted successfully",
+        variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "center",

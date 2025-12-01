@@ -53,6 +53,7 @@ import { hasClarificationMessage } from "@/utils/constant";
 import { AcademicValidationSchema } from "./GeneralDetailsValidationSchema";
 import { useTranslation } from "react-i18next";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { useSnackbarContext } from "@/context/SnackBarContext";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -87,6 +88,7 @@ export default function AcademicInformationCollege({
   const dispatch = useDispatch();
   const [isSection, setisSection] = useState({});
   const { notify } = useNotifier();
+  const { showSnackbar } = useSnackbarContext();
   const [isAffiliatingUniversities, setIsAffiliatingUniversities] = useState(
     []
   );
@@ -488,6 +490,7 @@ export default function AcademicInformationCollege({
     validateOnBlur: true,
     validateOnChange: true,
     validationSchema: validationSchema,
+
     onSubmit: (values) => {
       saveAcademicInformationData();
     },
@@ -1084,16 +1087,22 @@ export default function AcademicInformationCollege({
       formik,
       previewData.academicInformationForClg,
       getUniversityOptions,
-      getAcdamicDegree,
-      getsraRecognizationFirstDropdown
+      getAcdamicDegree
+      // getsraRecognizationFirstDropdown
     );
   };
 
+  // useEffect(() => {
+  //   if (previewData?.academicInformationForClg) {
+  //     handlePreData();
+  //   }
+  // }, [previewData]);
+
   useEffect(() => {
-    if (previewData?.academicInformationForClg) {
+    if (previewData?.academicInformationForClg && sraFirstOption.length > 0) {
       handlePreData();
     }
-  }, [previewData]);
+  }, [previewData, sraFirstOption]);
 
   // file releted functions
 

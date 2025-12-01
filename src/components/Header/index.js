@@ -200,12 +200,14 @@ const Header = () => {
       open={isMenuOpen}
       onClose={handleProfileMenuClose}
     >
-      <MenuItem onClick={handleProfileClick}>
-        <ListItemIcon>
-          <AccountCircleIcon fontSize="small" />
-        </ListItemIcon>
-        {t("View Profile")}
-      </MenuItem>
+      {userInfo?.userRole === "hei" && (
+        <MenuItem onClick={handleProfileClick}>
+          <ListItemIcon>
+            <AccountCircleIcon fontSize="small" />
+          </ListItemIcon>
+          {t("View Profile")}
+        </MenuItem>
+      )}
       <MenuItem onClick={handleLogout}>
         <ListItemIcon>
           <LogoutIcon fontSize="small" />

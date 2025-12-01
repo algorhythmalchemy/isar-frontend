@@ -288,7 +288,7 @@ export const getInstituteDetails = async (instituteId) => {
 
 export const UpdateNewFile = async (payload) => {
   const token = getAuthToken();
-  const path = `/update`;
+  const path = `media/update-versioned`;
   const res = await axiosInstance(
     BASE_URL_MEDIA,
     token,

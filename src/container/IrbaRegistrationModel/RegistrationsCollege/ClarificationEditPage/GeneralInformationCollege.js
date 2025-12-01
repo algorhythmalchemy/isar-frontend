@@ -52,6 +52,7 @@ import CommonMessageBox from "../../CommonMessageBox";
 import { hasClarificationMessage } from "@/utils/constant";
 import { getValidationSchema } from "./GeneralDetailsValidationSchema";
 import { useTranslation } from "react-i18next";
+import { useSnackbarContext } from "@/context/SnackBarContext";
 
 export default function GeneralInformationCollege({
   previewData,
@@ -82,7 +83,7 @@ export default function GeneralInformationCollege({
   );
   const userRegId = userInfo?.family_name;
   const institutionId = userInfo?.instituteId;
-
+  const { showSnackbar } = useSnackbarContext();
   useEffect(() => {
     if (!router.isReady) return;
 
@@ -296,7 +297,7 @@ export default function GeneralInformationCollege({
       minorityStatusYes: null,
       minorityStatusYesClarificationResponse: "",
       minorityStatusFileSize: 2,
-      minorityStatusFileId: null,
+      minorityStatusYesFileId: null,
       minorityStatusFileUrl: null,
       minorityStatusFileType: ".pdf",
 
@@ -2926,11 +2927,11 @@ export default function GeneralInformationCollege({
                   {values?.minorityStatus === "yes" && (
                     <Grid size={12}>
                       <MuiFileUploadComponent
-                        disabled={
-                          !formik?.values?.minorityStatusObj
-                            ?.minorityCertificateDocument
-                            ?.isClarificationRequired || status
-                        }
+                        // disabled={
+                        //   !formik?.values?.minorityStatusObj
+                        //     ?.minorityCertificateDocument
+                        //     ?.isClarificationRequired || status
+                        // }
                         name={"minorityStatusYes"}
                         value={values?.minorityStatusYes}
                         onClear={() => {
@@ -2958,6 +2959,13 @@ export default function GeneralInformationCollege({
                         maxFileSizeMB={values?.minorityStatusFileSize}
                         fullWidth
                         fError={errors?.minorityStatusYesFileId}
+                        // fError={
+                        //   (formik.values?.minorityStatusYes &&
+                        //     !formik.values?.minorityStatusFileId &&
+                        //     `Click the upload icon to upload the PDF.`) ||
+                        //   errors?.minorityStatusFileId ||
+                        //   errors?.minorityStatusYes
+                        // }
                         onBlur={formik.handleBlur}
                         placeholder="Upload file"
                         mediaId={values.minorityStatusYesFileId || ""}
