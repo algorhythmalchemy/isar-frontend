@@ -32,10 +32,9 @@ import RuralAndRemoteU from "../UniversityForm/RuralAndRemote";
 import SkillIntensiveU from "../UniversityForm/SkillIntensive";
 import TeachingIntensiveU from "../UniversityForm/TeachingIntensive";
 import CommunityEngagementU from "../UniversityForm/CommunityEngagement";
-
 // College Forms
-import AffiliateGeneral from "../CollegeAffiliationForm/General/QualityAttributeFramework";
-import AutonomousGeneralClarification from "../CollegeAutomation/General/QualityAttributeFramework";
+import AffiliateGeneral from "../CollegeAffiliationForm/General";
+import AutonomousGeneralClarification from "../CollegeAutomation/General";
 
 function ClarificationIsarPage() {
   const router = useRouter();

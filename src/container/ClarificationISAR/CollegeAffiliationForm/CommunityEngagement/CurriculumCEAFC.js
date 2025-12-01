@@ -28,6 +28,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import YesNoField from "@/components/InputFields/YesNoField";
 
 const CurriculumCEAFC = ({
   SubmitForm,
