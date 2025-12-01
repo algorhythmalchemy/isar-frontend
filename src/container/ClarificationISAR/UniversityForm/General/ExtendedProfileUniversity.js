@@ -64,7 +64,7 @@ function ExtendedProfileUniversity({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [

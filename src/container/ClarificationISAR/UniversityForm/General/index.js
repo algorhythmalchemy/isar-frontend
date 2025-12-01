@@ -284,7 +284,7 @@ export default function UniversityForm({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.AFFILIATE
+        API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);

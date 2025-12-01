@@ -302,7 +302,7 @@ export default function SkillIntensiveU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.SK_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);

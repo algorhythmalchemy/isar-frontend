@@ -283,7 +283,7 @@ export default function ResearchIntensiveU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);

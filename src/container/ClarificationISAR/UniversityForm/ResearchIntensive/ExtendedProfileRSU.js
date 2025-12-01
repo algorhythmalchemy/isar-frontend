@@ -63,7 +63,7 @@ function ExtendedProfileRSU({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
+    getExtendedProfile(InstId, InstId, API_VARIANT_TYPE?.RS_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [

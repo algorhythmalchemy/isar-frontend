@@ -63,7 +63,7 @@ function ExtendedProfileMLTU({
   }, [InstId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [

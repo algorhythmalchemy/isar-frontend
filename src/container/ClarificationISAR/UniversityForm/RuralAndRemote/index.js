@@ -285,7 +285,7 @@ export default function RuralAndRemoteU({
       const res = await submitExtendedProfile(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RAR_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(3);
