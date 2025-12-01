@@ -694,7 +694,7 @@ const TeachingIntensiveAFC = ({
         },
         facultyDevelopmentTrainingDto: {
           id: "2.3.2.1",
-          form2FacultySponsoredForTrainingCount:
+          facultySponsoredForTrainingCount:
             stepValues?.form2FacultySponsoredForTrainingCount,
           supportingDocuments: stepValues?.form2FacultyDevelopmentTrainingDoc2,
         },

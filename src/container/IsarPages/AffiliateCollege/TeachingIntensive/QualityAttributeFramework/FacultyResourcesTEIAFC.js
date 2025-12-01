@@ -167,7 +167,7 @@ const FacultyResourcesTEIAFC = ({ setCountValue }) => {
           setFieldValue(
             "form2FacultySponsoredForTrainingCount",
             res?.facultyDevelopmentTrainingDto
-              ?.form2FacultySponsoredForTrainingCount || 0
+              ?.facultySponsoredForTrainingCount || 0
           );
           setFieldValue(
             "form2FacultySponsoredForTrainingPercentage",

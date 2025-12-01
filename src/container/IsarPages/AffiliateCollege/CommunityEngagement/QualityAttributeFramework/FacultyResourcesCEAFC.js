@@ -194,7 +194,8 @@ const FacultyResourcesCEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form2FacultySponsoredForTrainingCount",
-            res?.facultyDevelopmentTrainingDto?.facultySponsoredForTrainingCount
+            res?.facultyDevelopmentTrainingDto
+              ?.facultySponsoredForTrainingCount || 0
           );
           setFieldValue(
             "form2FacultySponsoredForTrainingPercentage",
