@@ -8,7 +8,6 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -23,7 +22,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const LearningAndTeachingATC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -195,26 +193,26 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.1 Pedagogical Approaches")}
+                {"5.1 Pedagogical Approaches"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.1.1 Teaching-learning strategies include")}
+                  {"5.1.1 Teaching-learning strategies include"}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
-                    t("Individual learning/self-study"),
-                    t("Technology-based learning"),
-                    t("Peer teaching"),
-                    t("Problem-based Learning"),
-                    t("Any other, please specify"),
+                    "Collaborative and Cooperative Learning",
+                    "Individual learning/self-study",
+                    "Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
@@ -232,7 +230,7 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.2 Learning Management System")}
+                {"5.2 Learning Management System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -250,20 +248,20 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    t("Sharing teaching materials"),
-                    t("Discussion forum and chat rooms"),
-                    t("Submission of Assignments"),
-                    t("Assessment of outcomes"),
-                    t("Blended learning support"),
-                    t("No LMS Facility"),
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "Blended learning support",
+                    "No LMS Facility",
                   ]}
                 />
               </Grid>
@@ -281,31 +279,30 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.3 Industry -Academia Linkage")}
+                {"5.3 Industry -Academia Linkage"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Sample evaluative report submitted by the students upon completion of field/industry visits may be"
-                )}
+                }
               />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.3.1 Nature of industry-academia collaborations and activities including the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry experts"),
-                    t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
-                    ),
-                    t("Field/Industry visit"),
-                    t("None of the above"),
+                    "Lectures from Industry experts",
+
+                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
+                    "Field/Industry visit",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -323,28 +320,28 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.4 Assessment Components")}
+                {"5.4 Assessment Components"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.4.1 The Continuous Evaluation system involves the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5AssessmentComponents"
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    t("Quiz with MCQ"),
-                    t("Case Study"),
-                    t("Projects"),
-                    t("Assignments"),
-                    t("Seminar Presentations"),
-                    t("Any other, please specify"),
+                    "Quiz with MCQ",
+                    "Case Study",
+                    "Projects",
+                    "Assignments",
+                    "Seminar Presentations",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
@@ -362,26 +359,26 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.5 Catering to Learning Diversity")}
+                {"5.5 Catering to Learning Diversity"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.5.1 Support for Differential Learning includes")}
+                  {"5.5.1 Support for Differential Learning includes"}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    t("Remedial Teaching"),
-                    t("Bridge Courses"),
-                    t("Advanced Courses"),
-                    t("Language Proficiency Courses"),
-                    t("Teaching and writing examinations in Bharatiya Bhashas"),
-                    t("Providing textbooks in Bharatiya Bhashas"),
-                    t("None of the above"),
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Advanced Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -399,27 +396,27 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.6 Academic Grievances Redressal")}
+                {"5.6 Academic Grievances Redressal"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Sample documents for each option may be sought during verification"
-                )}
+                }
               />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.6.1 Academic-related grievance redressal includes")}
+                  {"5.6.1 Academic-related grievance redressal includes"}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
-                    t("Sharing copies of answer-scripts"),
-                    t("Re-totaling"),
-                    t("Re-evaluation"),
-                    t("Condonation of Shortage of attendance"),
+                    "Sharing copies of answer-scripts",
+                    "Re-totaling",
+                    "Re-evaluation",
+                    "Condonation of Shortage of attendance",
                   ]}
                 />
               </Grid>
@@ -448,12 +445,12 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("5.7 Adherence to Academic Calendar")}
+                  {"5.7 Adherence to Academic Calendar"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Relevant proof showing timely handing over of degree certificates"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -467,9 +464,9 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
               {/* 5.7.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.1 Average number of teaching days during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -482,24 +479,24 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
               {/* 5.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.1.1 Number of teaching days year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form5TeachingDays.name}
                   value={form5TeachingDays.value}
                   option={["Number of teaching days in a academic year"]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
 
               {/* 5.7.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -512,15 +509,15 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
               {/* 5.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form5ExamToResultDays.name}
                   value={form5ExamToResultDays.value}
                   option={["Number of days"]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
             </Grid>

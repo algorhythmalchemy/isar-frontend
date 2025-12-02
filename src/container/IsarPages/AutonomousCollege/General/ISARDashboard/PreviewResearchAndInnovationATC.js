@@ -16,14 +16,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewResearchAndInnovationATC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -62,7 +59,7 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -90,15 +87,15 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("9.1 External Research Grants")}
+              {"9.1 External Research Grants"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -108,15 +105,15 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>{t("Number of projects")}</TableCell>
+                          <TableCell>{"Number of projects"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.externalResearchGrants?.projectsCount
@@ -144,9 +141,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -156,18 +153,18 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Number of sanctioned seats in the first year of various programmes"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -196,7 +193,7 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.externalResearchGrants?.supportingDocuments
@@ -211,15 +208,15 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("9.2 Research Publications")}
+              {"9.2 Research Publications"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -229,9 +226,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                          )}
+                          }
                         </Typography>
                         <Typography
                           variant="h5"
@@ -248,9 +245,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -260,9 +257,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                          )}
+                          }
                         </Typography>
                         <Typography
                           variant="h5"
@@ -279,7 +276,7 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.researchPublications?.supportingDocuments
@@ -294,15 +291,15 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("9.3 Research Quality")}
+              {"9.3 Research Quality"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.3.1 Institutional h-indices from Scopus and Web of Science"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -315,9 +312,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.3.2 Institutional citation indices from Scopus and Web of Science"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -337,15 +334,15 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("9.4 Consultancy and Training")}
+              {"9.4 Consultancy and Training"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.4.1 Number of consultancy projects and their revenue during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -355,9 +352,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.4.1.1 Number of consultancy projects year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer component={Paper}>
                           <Table
@@ -367,22 +364,16 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t("Number of consultancy projects")}
+                                  {"Number of consultancy projects"}
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -415,9 +406,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer component={Paper}>
                           <Table
@@ -427,24 +418,18 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t(
+                                  {
                                     "Number of sanctioned seats in the first year of various programmes"
-                                  )}
+                                  }
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -476,9 +461,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -488,9 +473,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.4.2.1 Number of training programmes year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer component={Paper}>
                           <Table
@@ -500,22 +485,16 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t("Number of consultancy projects")}
+                                  {"Number of consultancy projects"}
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -548,9 +527,9 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer component={Paper}>
                           <Table
@@ -560,24 +539,18 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Financial Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t(
+                                  {
                                     "Revenue generated through training programmes (INR in Lakhs)"
-                                  )}
+                                  }
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -609,7 +582,7 @@ const PreviewResearchAndInnovationATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.consultancyAndTraining?.supportingDocuments
