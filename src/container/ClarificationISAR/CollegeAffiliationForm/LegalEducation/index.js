@@ -39,8 +39,8 @@ import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 
 const ExtendedProfileLEAFC = lazy(() => import("./ExtendedProfileLEAFC"));
 
-import intialValueLEAFC from "./intialValueLEAFC";
 import { stepSchemas } from "./ValidationsLEAFC";
+import intialValueLEAFC from "./intialValueLEAFC";
 
 // Section A Forms
 const CurriculumLEAFC = lazy(() => import("./CurriculumLEAFC"));
@@ -634,9 +634,6 @@ const LegalEducationAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
 
         lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3,
         sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
-
-        numberOfCoursesWithoutRepeatCount: Number(stepValues?.form0Field4),
-        sd_numberOfCoursesWithoutRepeatCount: stepValues?.form0Field4Doc,
       };
       submitCurriculumForm0(payload);
     } else if (collegeAFCCurrentStep == 1) {

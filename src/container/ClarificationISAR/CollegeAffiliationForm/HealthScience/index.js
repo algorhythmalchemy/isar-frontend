@@ -28,7 +28,6 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -37,6 +36,8 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+import { stepSchemas } from "./ValidationsHSAFC";
+import { intialValuesHsc } from "./intialValuesHsc";
 
 const ExtendedProfileHSAFC = lazy(() => import("./ExtendedProfileHSAFC"));
 // Section A Forms
@@ -69,7 +70,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const { notify } = useNotifier();
   const router = useRouter();
 
-  const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+  const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
@@ -1069,7 +1070,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
     <Box>
       <Formik
         initialValues={{
-          ...valuesA,
+          ...intialValuesHsc,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],

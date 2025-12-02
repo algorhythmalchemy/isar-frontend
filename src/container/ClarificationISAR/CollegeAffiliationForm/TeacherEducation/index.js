@@ -27,7 +27,6 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -36,7 +35,8 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
-import intialValueTEAFC from "./intialValueTEAFC";
+import { stepSchemas } from "./ValidationsTEAFC";
+import TECIntialValues from "./TECIntialValues";
 
 const ExtendedProfileTEAFC = lazy(() => import("./ExtendedProfileTEAFC"));
 
@@ -1168,7 +1168,7 @@ const TeacherEducationAFC = ({
     <Box>
       <Formik
         initialValues={{
-          ...intialValueTEAFC,
+          ...TECIntialValues,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],

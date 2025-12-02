@@ -37,8 +37,8 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 
+import { stepSchemas } from "./ValidationsRIAFC";
 import { intialValuesRI } from "./intialValuesRIAFC";
-import { stepSchemas } from "../MultiDisciplinaryEducationResearchIntensive/ValidationsMDAFC";
 
 const ExtendedProfileRIAFC = lazy(() => import("./ExtendedProfileRIAFC"));
 

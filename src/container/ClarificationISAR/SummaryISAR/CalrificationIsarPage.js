@@ -35,6 +35,18 @@ import CommunityEngagementU from "../UniversityForm/CommunityEngagement";
 // College Forms
 import AffiliateGeneral from "../CollegeAffiliationForm/General";
 import AutonomousGeneralClarification from "../CollegeAutomation/General";
+import LegalEducationAFC from "../CollegeAffiliationForm/LegalEducation";
+import TeacherEducationAFC from "../CollegeAffiliationForm/TeacherEducation";
+import HealthScienceAFC from "../CollegeAffiliationForm/HealthScience";
+import CommunityEngagementAFC from "../CollegeAffiliationForm/CommunityEngagement";
+import TeachingIntensiveAFC from "../CollegeAffiliationForm/TeachingIntensive";
+import RuralRemoteLocationAFC from "../CollegeAffiliationForm/RuralRemoteLocationAffiliatedCollege";
+import ResearchIntensiveAFC from "../CollegeAffiliationForm/ResearchIntensive";
+import MultiDisciplinaryEducationResearchIntensiveAFC from "../CollegeAffiliationForm/MultiDisciplinaryEducationResearchIntensive";
+import CommunityEngagementATC from "../CollegeAutomation/CommunityEngagement";
+import MultidisciplinaryEducationATC from "../CollegeAutomation/MultidisciplinaryEducation";
+import TeachingIntensiveATC from "../CollegeAutomation/TeachingIntensive/index.js";
+import ResearchIntensiveATC from "../CollegeAutomation/ResearchIntensive";
 
 function ClarificationIsarPage() {
   const router = useRouter();
@@ -59,6 +71,29 @@ function ClarificationIsarPage() {
     [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
       MultidiscplinaryU,
     [UNIVERSITY_SOB.RURAL_AND_REMOTE]: RuralAndRemoteU,
+  };
+
+  const AffiliatedCollegeComponents = {
+    "legal education": LegalEducationAFC,
+    general: AffiliateGeneral,
+    "teacher education": TeacherEducationAFC,
+    "health science": HealthScienceAFC,
+    "community engagement and service": CommunityEngagementAFC,
+    "teaching intensive": TeachingIntensiveAFC,
+    "rural and remote location": RuralRemoteLocationAFC,
+    "research intensive": ResearchIntensiveAFC,
+    "multi disciplinary education and research intensive":
+      MultiDisciplinaryEducationResearchIntensiveAFC,
+  };
+
+  // COLLEGE (AUTONOMOUS / STANDALONE) ROUTE MAP
+  const AutonomousCollegeComponents = {
+    general: AutonomousGeneralClarification,
+    "community engagement and service": CommunityEngagementATC,
+    "teaching intensive": TeachingIntensiveATC,
+    "multi disciplinary education and research intensive":
+      MultidisciplinaryEducationATC,
+    "research intensive": ResearchIntensiveATC,
   };
 
   // Fetch HEI data
@@ -123,12 +158,15 @@ function ClarificationIsarPage() {
 
   // College Form Render
   const renderCollegeForm = () => {
-    const isAffiliate =
-      instituteData?.institutionType === UNIVERSITY_SOB.AFFILIATE;
+    const subCategory = instituteData?.subCategory?.toLowerCase() ?? "";
+    const disciplineKey =
+      instituteData?.instituteDiscipline?.toLowerCase() ?? "";
+
+    const isAffiliate = subCategory === "affiliated college";
 
     const Component = isAffiliate
-      ? AffiliateGeneral
-      : AutonomousGeneralClarification;
+      ? AffiliatedCollegeComponents[disciplineKey]
+      : AutonomousCollegeComponents[disciplineKey];
 
     return (
       <Component

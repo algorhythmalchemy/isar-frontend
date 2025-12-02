@@ -35,7 +35,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
-import { stepSchemas } from "./ValidationsCEAFC";
+import { stepSchemas } from "./ValidationsRRLAFC";
 import { intialValuesRRL } from "./intialValuesRRLAFC";
 
 const ExtendedProfileRRLAFC = lazy(() => import("./ExtendedProfileRRLAFC"));

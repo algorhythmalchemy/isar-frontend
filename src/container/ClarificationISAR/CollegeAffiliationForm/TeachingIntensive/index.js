@@ -27,7 +27,6 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
 } from "@/container/IsarPages/ISARAPIServices";
-import { stepSchemas } from "./ValidationsAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -36,6 +35,7 @@ import { setCollegeAFCStep } from "@/store/isarAFCSlice";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
+import { stepSchemas } from "./ValidationsTEIAFC";
 import intialvalues from "./intialvalues";
 
 const ExtendedProfileTEIAFC = lazy(() => import("./ExtendedProfileTEIAFC"));

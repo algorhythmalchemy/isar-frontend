@@ -62,7 +62,7 @@ const SustainabilityOutcomesAFC = lazy(() =>
   import("./SustainabilityOutcomesMDAFC")
 );
 
-const MultiDisciplinaryEducationResearchIntensive = ({
+const MultiDisciplinaryEducationResearchIntensiveAFC = ({
   disabled,
   status,
   data,
@@ -1272,4 +1272,4 @@ const MultiDisciplinaryEducationResearchIntensive = ({
   );
 };
 
-export default MultiDisciplinaryEducationResearchIntensive;
+export default MultiDisciplinaryEducationResearchIntensiveAFC;
