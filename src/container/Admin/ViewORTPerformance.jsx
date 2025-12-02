@@ -484,292 +484,303 @@ const ViewORTPerformance = () => {
               {sortedOrts.length > 0 ? (
                 sortedOrts
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                  .map((ort) => (
-                    <React.Fragment key={ort.reviewerId}>
-                      <TableRow hover>
-                        <TableCell>
-                          <Box
-                            sx={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 2,
-                            }}
-                          >
-                            <Avatar
-                              sx={{
-                                width: 40,
-                                height: 40,
-                                bgcolor: theme.palette.primary.main,
-                              }}
-                            >
-                              {ort.name?.charAt(0) || "O"}
-                            </Avatar>
+                  .map((ort, index) => {
+                    const rowId = ort.reviewerId || index;
 
-                            <Box>
-                              <Typography fontWeight="medium">
-                                {ort.name || "-"}
-                              </Typography>
-                            </Box>
-                          </Box>
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <AssignmentCount
-                            count={ort.totalAssigned || 0}
-                            type="assigned"
-                          />
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <AssignmentCount
-                            count={ort.totalCompleted || 0}
-                            type="completed"
-                          />
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <AssignmentCount
-                            count={ort.totalPending || 0}
-                            type="pending"
-                          />
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <Box
-                            sx={{
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: 1,
-                            }}
-                          >
+                    return (
+                      <React.Fragment key={rowId}>
+                        <TableRow hover>
+                          <TableCell>
                             <Box
                               sx={{
                                 display: "flex",
                                 alignItems: "center",
+                                gap: 2,
+                              }}
+                            >
+                              <Avatar
+                                sx={{
+                                  width: 40,
+                                  height: 40,
+                                  bgcolor: theme.palette.primary.main,
+                                }}
+                              >
+                                {ort.name?.charAt(0) || "O"}
+                              </Avatar>
+
+                              <Box>
+                                <Typography fontWeight="medium">
+                                  {ort.name || "-"}
+                                </Typography>
+                              </Box>
+                            </Box>
+                          </TableCell>
+
+                          <TableCell align="center">
+                            <AssignmentCount
+                              count={ort.totalAssigned || 0}
+                              type="assigned"
+                            />
+                          </TableCell>
+
+                          <TableCell align="center">
+                            <AssignmentCount
+                              count={ort.totalCompleted || 0}
+                              type="completed"
+                            />
+                          </TableCell>
+
+                          <TableCell align="center">
+                            <AssignmentCount
+                              count={ort.totalPending || 0}
+                              type="pending"
+                            />
+                          </TableCell>
+
+                          <TableCell align="center">
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "column",
                                 gap: 1,
                               }}
                             >
-                              <WorkIcon
-                                fontSize="small"
-                                color={getLoadColor(ort.currentLoad)}
-                              />
-                              <Typography variant="body2">
-                                {ort.currentLoad} active
-                              </Typography>
-                            </Box>
-
-                            <LinearProgress
-                              variant="determinate"
-                              value={Math.min(
-                                (ort.currentLoad / 10) * 100,
-                                100
-                              )}
-                              color={getLoadColor(ort.currentLoad)}
-                              sx={{ height: 6, borderRadius: 3 }}
-                            />
-                          </Box>
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <Box
-                            sx={{
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: 0.5,
-                            }}
-                          >
-                            <Typography>
-                              {formatDate(ort.lastActivityDate)}
-                            </Typography>
-
-                            <Chip
-                              label={
-                                ort.daysSinceActivity === 0
-                                  ? "Today"
-                                  : `${ort.daysSinceActivity} days ago`
-                              }
-                              size="small"
-                              color={
-                                ort.daysSinceActivity === 0
-                                  ? "success"
-                                  : ort.daysSinceActivity > 7
-                                  ? "error"
-                                  : "warning"
-                              }
-                              variant="outlined"
-                            />
-                          </Box>
-                        </TableCell>
-
-                        <TableCell align="center">
-                          <Tooltip
-                            title={
-                              expandedRow === ort.reviewerId
-                                ? "Hide details"
-                                : "Show details"
-                            }
-                          >
-                            <IconButton
-                              size="small"
-                              onClick={() => handleRowExpand(ort.reviewerId)}
-                            >
-                              {expandedRow === ort.reviewerId ? (
-                                <ExpandLessIcon />
-                              ) : (
-                                <ExpandMoreIcon />
-                              )}
-                            </IconButton>
-                          </Tooltip>
-                        </TableCell>
-                      </TableRow>
-
-                      <TableRow>
-                        <TableCell colSpan={7} sx={{ p: 0, borderBottom: 0 }}>
-                          <Collapse in={expandedRow === ort.reviewerId}>
-                            <Box
-                              sx={{
-                                p: 3,
-                                backgroundColor:
-                                  theme.palette.background.default,
-                              }}
-                            >
-                              <Typography
-                                variant="h6"
-                                gutterBottom
+                              <Box
                                 sx={{
                                   display: "flex",
                                   alignItems: "center",
                                   gap: 1,
                                 }}
                               >
-                                <InfoIcon color="primary" />
-                                {t("Recent Assignments")}
+                                <WorkIcon
+                                  fontSize="small"
+                                  color={getLoadColor(ort.currentLoad)}
+                                />
+                                <Typography variant="body2">
+                                  {ort.currentLoad} active
+                                </Typography>
+                              </Box>
+
+                              <LinearProgress
+                                variant="determinate"
+                                value={Math.min(
+                                  (ort.currentLoad / 10) * 100,
+                                  100
+                                )}
+                                color={getLoadColor(ort.currentLoad)}
+                                sx={{ height: 6, borderRadius: 3 }}
+                              />
+                            </Box>
+                          </TableCell>
+
+                          <TableCell align="center">
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 0.5,
+                              }}
+                            >
+                              <Typography>
+                                {formatDate(ort.lastActivityDate)}
                               </Typography>
 
-                              <Divider sx={{ mb: 2 }} />
+                              <Chip
+                                label={
+                                  ort.daysSinceActivity === 0
+                                    ? "Today"
+                                    : `${ort.daysSinceActivity} days ago`
+                                }
+                                size="small"
+                                color={
+                                  ort.daysSinceActivity === 0
+                                    ? "success"
+                                    : ort.daysSinceActivity > 7
+                                    ? "error"
+                                    : "warning"
+                                }
+                                variant="outlined"
+                              />
+                            </Box>
+                          </TableCell>
 
-                              <Table size="small">
-                                <TableHead>
-                                  <TableRow>
-                                    <TableCell>{t("Institute")}</TableCell>
-                                    <TableCell>{t("Status")}</TableCell>
-                                    <TableCell>{t("Assigned Date")}</TableCell>
-                                    <TableCell>
-                                      {t("Completion Date")}
-                                    </TableCell>
-                                    <TableCell>{t("Days Pending")}</TableCell>
-                                    <TableCell>{t("Progress")}</TableCell>
-                                  </TableRow>
-                                </TableHead>
+                          <TableCell align="center">
+                            <Tooltip
+                              title={
+                                expandedRow === rowId
+                                  ? "Hide details"
+                                  : "Show details"
+                              }
+                            >
+                              <IconButton
+                                size="small"
+                                onClick={() => handleRowExpand(rowId)}
+                              >
+                                {expandedRow === rowId ? (
+                                  <ExpandLessIcon />
+                                ) : (
+                                  <ExpandMoreIcon />
+                                )}
+                              </IconButton>
+                            </Tooltip>
+                          </TableCell>
+                        </TableRow>
 
-                                <TableBody>
-                                  {ort.recentAssignments?.length > 0 ? (
-                                    ort.recentAssignments.map((a, index) => (
-                                      <TableRow key={index} hover>
-                                        <TableCell>{a.instituteName}</TableCell>
+                        <TableRow>
+                          <TableCell colSpan={7} sx={{ p: 0, borderBottom: 0 }}>
+                            <Collapse in={expandedRow === rowId}>
+                              <Box
+                                sx={{
+                                  p: 3,
+                                  backgroundColor:
+                                    theme.palette.background.default,
+                                }}
+                              >
+                                <Typography
+                                  variant="h6"
+                                  gutterBottom
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1,
+                                  }}
+                                >
+                                  <InfoIcon color="primary" />
+                                  {t("Recent Assignments")}
+                                </Typography>
 
-                                        <TableCell>
-                                          <Chip
-                                            label={a.status.replace("_", " ")}
-                                            size="small"
-                                            color={
-                                              a.status === "COMPLETED"
-                                                ? "success"
-                                                : a.status === "REASSIGNED"
-                                                ? "error"
-                                                : "primary"
-                                            }
-                                            icon={
-                                              a.status === "COMPLETED" && (
-                                                <CheckCircleIcon fontSize="small" />
-                                              )
-                                            }
-                                          />
-                                        </TableCell>
+                                <Divider sx={{ mb: 2 }} />
 
-                                        <TableCell>
-                                          {formatDate(a.assignmentDate)}
-                                        </TableCell>
-                                        <TableCell>
-                                          {formatDate(a.completedDate)}
-                                        </TableCell>
+                                <Table size="small">
+                                  <TableHead>
+                                    <TableRow>
+                                      <TableCell>{t("Institute")}</TableCell>
+                                      <TableCell>{t("Status")}</TableCell>
+                                      <TableCell>
+                                        {t("Assigned Date")}
+                                      </TableCell>
+                                      <TableCell>
+                                        {t("Completion Date")}
+                                      </TableCell>
+                                      <TableCell>{t("Days Pending")}</TableCell>
+                                      <TableCell>{t("Progress")}</TableCell>
+                                    </TableRow>
+                                  </TableHead>
 
-                                        <TableCell>
-                                          {a.daysPending !== null ? (
-                                            <Box
+                                  <TableBody>
+                                    {ort.recentAssignments?.length > 0 ? (
+                                      ort.recentAssignments.map((a, index) => (
+                                        <TableRow key={index} hover>
+                                          <TableCell>
+                                            {a.instituteName}
+                                          </TableCell>
+
+                                          <TableCell>
+                                            <Chip
+                                              label={a.status.replace("_", " ")}
+                                              size="small"
+                                              color={
+                                                a.status === "COMPLETED"
+                                                  ? "success"
+                                                  : a.status === "REASSIGNED"
+                                                  ? "error"
+                                                  : "primary"
+                                              }
+                                              icon={
+                                                a.status === "COMPLETED" && (
+                                                  <CheckCircleIcon fontSize="small" />
+                                                )
+                                              }
+                                            />
+                                          </TableCell>
+
+                                          <TableCell>
+                                            {formatDate(a.assignmentDate)}
+                                          </TableCell>
+                                          <TableCell>
+                                            {formatDate(a.completedDate)}
+                                          </TableCell>
+
+                                          <TableCell>
+                                            {a.daysPending !== null ? (
+                                              <Box
+                                                sx={{
+                                                  display: "flex",
+                                                  alignItems: "center",
+                                                  gap: 1,
+                                                }}
+                                              >
+                                                <ScheduleIcon
+                                                  fontSize="small"
+                                                  color={
+                                                    a.daysPending > 7
+                                                      ? "error"
+                                                      : a.daysPending > 3
+                                                      ? "warning"
+                                                      : "success"
+                                                  }
+                                                />
+                                                <Typography>
+                                                  {a.daysPending === 0
+                                                    ? "Today"
+                                                    : `${a.daysPending} days`}
+                                                </Typography>
+                                              </Box>
+                                            ) : (
+                                              "N/A"
+                                            )}
+                                          </TableCell>
+
+                                          <TableCell>
+                                            <LinearProgress
+                                              variant="determinate"
+                                              value={
+                                                a.status === "COMPLETED"
+                                                  ? 100
+                                                  : a.status === "IN_PROGRESS"
+                                                  ? 50
+                                                  : 10
+                                              }
+                                              color={
+                                                a.status === "COMPLETED"
+                                                  ? "success"
+                                                  : a.status === "IN_PROGRESS"
+                                                  ? "primary"
+                                                  : "secondary"
+                                              }
                                               sx={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 1,
+                                                height: 8,
+                                                borderRadius: 4,
                                               }}
-                                            >
-                                              <ScheduleIcon
-                                                fontSize="small"
-                                                color={
-                                                  a.daysPending > 7
-                                                    ? "error"
-                                                    : a.daysPending > 3
-                                                    ? "warning"
-                                                    : "success"
-                                                }
-                                              />
-                                              <Typography>
-                                                {a.daysPending === 0
-                                                  ? "Today"
-                                                  : `${a.daysPending} days`}
-                                              </Typography>
-                                            </Box>
-                                          ) : (
-                                            "N/A"
-                                          )}
-                                        </TableCell>
-
-                                        <TableCell>
-                                          <LinearProgress
-                                            variant="determinate"
-                                            value={
-                                              a.status === "COMPLETED"
-                                                ? 100
-                                                : a.status === "IN_PROGRESS"
-                                                ? 50
-                                                : 10
-                                            }
-                                            color={
-                                              a.status === "COMPLETED"
-                                                ? "success"
-                                                : a.status === "IN_PROGRESS"
-                                                ? "primary"
-                                                : "secondary"
-                                            }
-                                            sx={{ height: 8, borderRadius: 4 }}
-                                          />
+                                            />
+                                          </TableCell>
+                                        </TableRow>
+                                      ))
+                                    ) : (
+                                      <TableRow>
+                                        <TableCell
+                                          colSpan={5}
+                                          align="center"
+                                          sx={{ py: 2 }}
+                                        >
+                                          <Typography
+                                            variant="body2"
+                                            color="textSecondary"
+                                          >
+                                            No recent assignments found
+                                          </Typography>
                                         </TableCell>
                                       </TableRow>
-                                    ))
-                                  ) : (
-                                    <TableRow>
-                                      <TableCell
-                                        colSpan={5}
-                                        align="center"
-                                        sx={{ py: 2 }}
-                                      >
-                                        <Typography
-                                          variant="body2"
-                                          color="textSecondary"
-                                        >
-                                          No recent assignments found
-                                        </Typography>
-                                      </TableCell>
-                                    </TableRow>
-                                  )}
-                                </TableBody>
-                              </Table>
-                            </Box>
-                          </Collapse>
-                        </TableCell>
-                      </TableRow>
-                    </React.Fragment>
-                  ))
+                                    )}
+                                  </TableBody>
+                                </Table>
+                              </Box>
+                            </Collapse>
+                          </TableCell>
+                        </TableRow>
+                      </React.Fragment>
+                    );
+                  })
               ) : (
                 <TableRow>
                   <TableCell colSpan={7} align="center" sx={{ py: 6 }}>

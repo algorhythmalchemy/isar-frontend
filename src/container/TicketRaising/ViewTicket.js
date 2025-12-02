@@ -64,7 +64,6 @@ const ViewTicket = () => {
   const [markSolvedText, setMarkSolvedText] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const { userInfo } = useAuth();
-  const [roles, setRoles] = useState([]);
 
   useEffect(() => {
     if (!ticketId) return;
