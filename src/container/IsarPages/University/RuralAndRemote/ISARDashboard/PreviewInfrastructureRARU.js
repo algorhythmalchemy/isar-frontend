@@ -138,7 +138,15 @@ const PreviewInfrastructureRARU = ({ formData }) => {
   ];
 
   const renderEssentialTable = (data) => (
-    <TableContainer component={Paper} sx={{ marginBottom: 4 }}>
+    <TableContainer
+      sx={{
+        border: "1px dashed #BDBDBD",
+        borderRadius: 3,
+        backgroundColor: "#fff",
+        marginBottom: 4,
+        p: 2,
+      }}
+    >
       <Table>
         <TableHead>
           <TableRow>
@@ -178,7 +186,15 @@ const PreviewInfrastructureRARU = ({ formData }) => {
   );
 
   const renderAuxiliaryTable = (data) => (
-    <TableContainer component={Paper} sx={{ marginBottom: 4 }}>
+    <TableContainer
+      sx={{
+        border: "1px dashed #BDBDBD",
+        borderRadius: 3,
+        backgroundColor: "#fff",
+        marginBottom: 4,
+        p: 2,
+      }}
+    >
       <Table>
         <TableHead>
           <TableRow>
@@ -214,7 +230,16 @@ const PreviewInfrastructureRARU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("3.1 Physical Infrastructure")}
@@ -238,14 +263,30 @@ const PreviewInfrastructureRARU = ({ formData }) => {
 
       {/* 3.2 Learning Resources */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("3.2 Learning Resources")}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
@@ -266,13 +307,28 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -318,13 +374,28 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -384,7 +455,16 @@ const PreviewInfrastructureRARU = ({ formData }) => {
 
       {/* 3.3 Research Resources */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("3.3 Research Resources")}
@@ -412,7 +492,16 @@ const PreviewInfrastructureRARU = ({ formData }) => {
 
       {/* 3.4 IT Infrastructure */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("3.4 IT Infrastructure")}
@@ -424,7 +513,14 @@ const PreviewInfrastructureRARU = ({ formData }) => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
@@ -439,7 +535,14 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "3.4.2 Student-Computer ratio for the latest completed academic year"
@@ -460,7 +563,14 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "3.4.2.1 Number of desktops/laptops available for student’s usage"
@@ -488,7 +598,16 @@ const PreviewInfrastructureRARU = ({ formData }) => {
 
       {/* 3.5 Divyangjan-friendly Facilities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("3.5 Divyangjan-friendly Facilities")}
@@ -516,7 +635,16 @@ const PreviewInfrastructureRARU = ({ formData }) => {
 
       {/* 3.6 Innovation Resources */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("3.6 Innovation Resources")}
