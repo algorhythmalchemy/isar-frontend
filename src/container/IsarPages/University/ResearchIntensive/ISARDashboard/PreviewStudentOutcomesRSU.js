@@ -87,14 +87,30 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("8.1 Student Enrollment")}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
@@ -115,13 +131,28 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -167,13 +198,28 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -233,14 +279,30 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
 
       {/* 8.2 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("8.2 Graduate Progression")}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
@@ -261,13 +323,28 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -359,13 +436,28 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "8.2.2 Number of students graduated year-wise, during the last three years"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -423,7 +515,16 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
 
       {/* 8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas. */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t(
@@ -432,7 +533,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "8.3.1 Number of external academic awards and recognitions received by the students during the last three years"
@@ -448,7 +556,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="body1" gutterBottom color="primary">
                     {t(
                       "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
@@ -478,7 +593,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
 
       {/* 8.4 Learning Experience (Student and Alumni Feedback survey) */}
       {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card  variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t(
