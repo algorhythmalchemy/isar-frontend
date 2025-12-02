@@ -358,7 +358,6 @@ const CurriculumLEU = ({ setCountValue, onFormLoadComplete }) => {
                     options={[
                       "Students",
                       "Teachers",
-
                       "Law firms, Judges/ Sr. Counsels/Employers/ Civil Societies, Academic peers",
                       "Alumni",
                       "Feedback from Affiliated Colleges",
@@ -399,7 +398,6 @@ const CurriculumLEU = ({ setCountValue, onFormLoadComplete }) => {
                 options={[
                   "Academic Bank of Credits",
                   "Major / Minor Options",
-
                   "Creditization of Extended Curricular Engagements (Co-curricular and Extra-curricular)",
                   "Use of Bharatiya Bhashas in Learning and Teaching",
                   "Open Electives",

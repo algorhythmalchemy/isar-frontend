@@ -244,7 +244,6 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field1.value}
                   options={[
                     "Domain Clubs",
-
                     "Moot court, Workshops, Seminars, any other activities conducted by the clubs",
                     "Participation of other institutions in the activities of the clubs",
                     "Involvement of Legal Firms/Sr. Councils/Judges",
@@ -280,7 +279,6 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form6Field2.value}
                   options={[
                     "Cultural Clubs",
-
                     "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
                     "Participation of other institutions in the activities of the clubs",
                     "Involvement of Cultural/Professional organizations in the activities of the clubs",
@@ -645,7 +643,6 @@ const ExtendedCurricularLEU = ({ setCountValue, onFormLoadComplete }) => {
                     "School reach-out programmes",
                     "Energy literacy awareness",
                     "Electoral literacy",
-
                     "Any other to be specified (Social awareness and impact level to be added)",
                     "None of the above",
                   ]}

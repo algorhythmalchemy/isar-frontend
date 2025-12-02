@@ -9,7 +9,6 @@ import Typography from "@mui/material/Typography";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -29,7 +28,6 @@ const GovernanceAndAdministrationMLTU = ({
   setCountValue,
   onFormLoadComplete,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -194,35 +192,25 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.1 Institutional Development Plan")}
+                    {"7.1 Institutional Development Plan"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.1"
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t(
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
-                    ),
-                    t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    ),
-                    t(
-                      "Special focus given in IDP for Multi-disciplinary programs and Research"
-                    ),
-                    t("None of the above"),
+                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
+                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
+                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    "Special focus given in IDP for Multi-disciplinary programs and Research",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -242,29 +230,25 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.2 Effective Leadership")}
+                    {"7.2 Effective Leadership"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.2.1 Effective leadership is reflected in various Institutional practices through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.2"
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    t(
-                      "Adequate representation of stakeholders in decision-making"
-                    ),
-                    t("Delegation of administrative powers"),
-                    t("Delegation of financial powers"),
-                    t("Effective feedback system"),
-                    t(
-                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
-                    ),
-                    t("None of the above"),
+                    "Adequate representation of stakeholders in decision-making",
+                    "Delegation of administrative powers",
+                    "Delegation of financial powers",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -274,35 +258,35 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t(
+                    {
                       "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges"
-                    )}
+                    }
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.2.2.1 Total number of autonomous colleges affiliated to the University"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field3.name}
                     value={form7Field3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.2.2.2 Total number of colleges affiliated to the University"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field4.name}
                     value={form7Field4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -322,34 +306,26 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.3 Quality Assurance System")}
+                    {"7.3 Quality Assurance System"}
                   </Typography>
                   <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.3"
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
-                    t(
-                      "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
-                    ),
-                    t(
-                      "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution"
-                    ),
-                    t(
-                      "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
-                    ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    ),
-                    t("Practice of Quality Circles"),
-                    t("None of the above"),
+                    "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
+                    "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution",
+                    "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
+                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
+                    "Practice of Quality Circles",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -369,31 +345,25 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.4 Act, Statutory Compliance and Public Disclosure")}
+                    {"7.4 Act, Statutory Compliance and Public Disclosure"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.4.1 The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.4"
                   name="form7Field6"
                   value={form7Field6.value}
                   options={[
-                    t(
-                      "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines"
-                    ),
-                    t(
-                      "Details of the members of different statutory committees and their functions"
-                    ),
-                    t("Frequency of meetings and Minutes of meetings"),
-                    t("Annual reports"),
-                    t(
-                      "Curriculum, Academic regulation, calendar circulars, etc"
-                    ),
-                    t("None of the above"),
+                    "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines",
+                    "Details of the members of different statutory committees and their functions",
+                    "Frequency of meetings and Minutes of meetings",
+                    "Annual reports",
+                    "Curriculum, Academic regulation, calendar circulars, etc",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -413,13 +383,13 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.5 Student and Employee Welfare")}
+                    {"7.5 Student and Employee Welfare"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.5.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.5"
@@ -427,28 +397,16 @@ const GovernanceAndAdministrationMLTU = ({
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
                   options={[
-                    t(
-                      "Subsidized interest/interest free loans for student and employee welfare"
-                    ),
-                    t(
-                      "Provisions/Reservations for employees' dependents in admission"
-                    ),
-                    t("Health and life insurance schemes"),
-                    t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    ),
-                    t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    ),
-                    t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
-                    ),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Provisions/Reservations for employees' dependents in admission",
+                    "Health and life insurance schemes",
+                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
+                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
+                    "CAS and other promotion avenues for faculty and staff",
+                    "Safety audit and resultant maintenance for continuous quality living and ambience",
+                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -467,7 +425,7 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.6 Efforts for Employability")}
+                    {"7.6 Efforts for Employability"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -483,9 +441,9 @@ const GovernanceAndAdministrationMLTU = ({
                   />
                 </Box>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "7.6.1 The Institution has taken following efforts for employability"
-                  )}
+                  }
                 </Typography>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
@@ -497,17 +455,15 @@ const GovernanceAndAdministrationMLTU = ({
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
                   options={[
-                    t("Aptitude development"),
-                    t("Communication development"),
-                    t("Personality development"),
-                    t("Life Skills workshops"),
-                    t(
-                      "Organizing pooled campus interviews / Job Fair/Placement Drives"
-                    ),
-                    t("Mentoring/Career counseling for Employability"),
-                    t("Job-Ready Courses"),
-                    t("Any other employability-related initiatives"),
-                    t("None of the above"),
+                    "Aptitude development",
+                    "Communication development",
+                    "Personality development",
+                    "Life Skills workshops",
+                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
+                    "Mentoring/Career counseling for Employability",
+                    "Job-Ready Courses",
+                    "Any other employability-related initiatives",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -526,7 +482,7 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.7 Grievance Handling")}
+                    {"7.7 Grievance Handling"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -542,9 +498,9 @@ const GovernanceAndAdministrationMLTU = ({
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.7.1 The Institution has the following redressal cells to resolve grievances"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.7"
@@ -552,14 +508,14 @@ const GovernanceAndAdministrationMLTU = ({
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
                   options={[
-                    t("Complaints committee"),
-                    t("Anti-Ragging Cell"),
-                    t("Grievance redressal Cell"),
-                    t("Ombudsperson"),
-                    t("Access to e-Samadhan portal"),
-                    t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Specify if, there is any other Cell"),
-                    t("None of the above"),
+                    "Complaints committee",
+                    "Anti-Ragging Cell",
+                    "Grievance redressal Cell",
+                    "Ombudsperson",
+                    "Access to e-Samadhan portal",
+                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
+                    "Specify if, there is any other Cell",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -577,13 +533,13 @@ const GovernanceAndAdministrationMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">{t("7.8 e-Governance")}</Typography>
+                  <Typography variant="h6">{"7.8 e-Governance"}</Typography>
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.8.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="7.8"
@@ -591,22 +547,16 @@ const GovernanceAndAdministrationMLTU = ({
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
                   options={[
-                    t("NAD implementation"),
-                    t("ABC implementation"),
-                    t(
-                      "Administration including complaint management and paperless office"
-                    ),
-                    t("Finance and Accounts through digital systems"),
-                    t(
-                      "Student Admission and Support through e-governance platforms"
-                    ),
-                    t("Digital services in augmenting examination section"),
-                    t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
-                    ),
-                    t("Secured IT System"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "NAD implementation",
+                    "ABC implementation",
+                    "Administration including complaint management and paperless office",
+                    "Finance and Accounts through digital systems",
+                    "Student Admission and Support through e-governance platforms",
+                    "Digital services in augmenting examination section",
+                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
+                    "Secured IT System",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -625,13 +575,13 @@ const GovernanceAndAdministrationMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.9 National and International Collaborations")}
+                    {"7.9 National and International Collaborations"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.9.1 The University promotes national and/or international Collaborations through"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid>
@@ -669,7 +619,7 @@ const GovernanceAndAdministrationMLTU = ({
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography variant="h6">
-                      {t("7.10 Faculty Retention")}
+                      {"7.10 Faculty Retention"}
                     </Typography>
                     {/* <HelpTooltip
                       title={
@@ -692,9 +642,9 @@ const GovernanceAndAdministrationMLTU = ({
                   </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.10.1 Percentage of full-time teachers retained during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -705,15 +655,15 @@ const GovernanceAndAdministrationMLTU = ({
               </Grid>
               {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.10.1.1 Number of full time teachers worked in the institution throughout the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form7Field13.name}
                     value={form7Field13.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid> */}

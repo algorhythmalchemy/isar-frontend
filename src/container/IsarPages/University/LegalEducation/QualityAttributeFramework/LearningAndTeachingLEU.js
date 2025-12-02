@@ -346,7 +346,6 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
                   options={[
                     "Lectures from Legal experts",
                     "Court visit",
-
                     "Collaborative workshop with industry/ Registered Society/Law firms and Legal Education stakeholders",
                     "Police station visit/Prison visit/forensic science laboratory visit/ADR visits",
                     "None of the above",
@@ -388,7 +387,6 @@ const LearningAndTeachingLEU = ({ setCountValue, onFormLoadComplete }) => {
                     "Projects",
                     "Assignments",
                     "Seminar Presentations",
-
                     "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
                     "None of the above",
                   ]}

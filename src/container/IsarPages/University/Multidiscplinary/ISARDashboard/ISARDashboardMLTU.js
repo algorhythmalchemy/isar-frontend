@@ -14,8 +14,6 @@ import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import { useTranslation } from "react-i18next";
-
 import PreviewExecutiveSummaryMLTU from "./PreviewExecutiveSummaryMLTU";
 import PreviewExtendedProfileMLTU from "./PreviewExtendedProfileMLTU";
 import PreviewProfileOfMLTU from "./PreviewProfileOfMLTU";
@@ -33,7 +31,6 @@ const isarSections = [
 ];
 
 const ISARDashboardMLTU = () => {
-  const { t } = useTranslation();
   const [openDialog, setOpenDialog] = useState(false);
   const [currentSection, setCurrentSection] = useState(null);
 
@@ -104,10 +101,10 @@ const ISARDashboardMLTU = () => {
       {/* Header with title */}
       <Grid container justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="h6" fontWeight="bold">
-          {t("ISAR Dashboard")}
+          {"ISAR Dashboard"}
         </Typography>
         {/* <Button variant="outlined" size="small">
-          {t("Instruction for Institutional Self-Assessment Report (ISAR)")}
+          {"Instruction for Institutional Self-Assessment Report (ISAR)"}
         </Button> */}
       </Grid>
 
@@ -129,7 +126,7 @@ const ISARDashboardMLTU = () => {
             <Box display="flex" alignItems="center">
               <Checkbox checked />
               <Typography variant="body1" fontWeight="bold">
-                {index + 1}. {t(section)}
+                {index + 1}. {section}
               </Typography>
             </Box>
             <IconButton
@@ -158,7 +155,7 @@ const ISARDashboardMLTU = () => {
         >
           <Box>
             <Typography variant="h6" fontWeight="bold">
-              {t(currentSection)}
+              {currentSection}
             </Typography>
           </Box>
           <IconButton
