@@ -12,7 +12,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useFormik, FormikProvider } from "formik";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -43,7 +42,6 @@ import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const ExtendedProfileTEIU = () => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
@@ -130,7 +128,7 @@ const ExtendedProfileTEIU = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.TEI_UNIVERSITY)
       .then((res) => {
         notify({
-          message: res?.message || `${t("Submitted Successfully")}`,
+          message: res?.message || `${"Submitted Successfully"}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -143,7 +141,7 @@ const ExtendedProfileTEIU = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || `${t("Something went wrong")}`,
+          message: err?.message || `${"Something went wrong"}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -255,28 +253,24 @@ const ExtendedProfileTEIU = () => {
   };
 
   const noteItems = [
-    t(
-      "The ISAR has to be filled in an online format available on the NAAC portal."
-    ),
-    t(
-      "The QAF given below presents the Metrics for all the eleven Attributes."
-    ),
+    "The ISAR has to be filled in an online format available on the NAAC portal.",
+    "The QAF given below presents the Metrics for all the eleven Attributes.",
     <>
-      {t(
+      {
         "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
-      )}{" "}
+      }{" "}
       <Typography component="span" fontStyle="italic" display="inline">
-        {t(
+        {
           "The actual online format seeks only data in a specified manner which will be processed digitally."
-        )}
+        }
       </Typography>
     </>,
     <>
-      {t("Metric wise score is also given.")}{" "}
+      {"Metric wise score is also given."}{" "}
       <Typography component="div">
-        {t(
+        {
           "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
-        )}
+        }
       </Typography>
     </>,
   ];
@@ -286,37 +280,37 @@ const ExtendedProfileTEIU = () => {
       {loading && <NaaCLoader />}
       <FormikProvider value={formik}>
         <GlobalNotesCard
-          noteHeading={t("Extended Profile")}
-          noteTitle={t("Essential Note")}
+          noteHeading={"Extended Profile"}
+          noteTitle={"Essential Note"}
           noteItems={noteItems}
         />
         <form onSubmit={formik.handleSubmit}>
           {/* Section 1 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
-              {t(
-                "Number of students on roll year-wise during the last three years"
-              )}
+              {
+                "1. Number of students on roll year-wise during the last three years"
+              }
               <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
               />
             </Typography>
             <Grid container spacing={2}>
-              <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
+              <Grid size={{ xs: 12, md: 3 }}>{"Academic Years"}</Grid>
               {yearsData?.map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
-                  <Typography variant="subtitle2">{t(label)}</Typography>
+                  <Typography variant="subtitle2">{label}</Typography>
                 </Grid>
               ))}
               <Grid size={{ xs: 12, md: 3 }}>
                 <Typography variant="subtitle2">
-                  {t("Number of students")}
+                  {"Number of students"}
                 </Typography>
               </Grid>
               {[
@@ -339,7 +333,7 @@ const ExtendedProfileTEIU = () => {
                     // helperText={formik.touched[field] && formik.errors[field]}
                     helperText={
                       formik.touched[field] && formik.errors[field]
-                        ? t(formik.errors[field])
+                        ? formik.errors[field]
                         : ""
                     }
                   />
@@ -348,9 +342,9 @@ const ExtendedProfileTEIU = () => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
-                    {t("Supporting Document")}
+                    {"Supporting Document"}
                   </Typography>
-                  <HelpTooltip title={t(section1SD)} />
+                  <HelpTooltip title={section1SD} />
                 </Box>
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>
@@ -367,29 +361,29 @@ const ExtendedProfileTEIU = () => {
           {/* Section 2 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
-              {t(
-                "Number of full-time teachers on rolls year-wise during the last three years"
-              )}
+              {
+                "2. Number of full-time teachers on rolls year-wise during the last three years"
+              }
               <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
               />
             </Typography>
             <Grid container spacing={2}>
-              <Grid size={{ xs: 12, md: 3 }}>{t("Academic Years")}</Grid>
+              <Grid size={{ xs: 12, md: 3 }}>{"Academic Years"}</Grid>
               {yearsData?.map((label) => (
                 <Grid size={{ xs: 4, md: 3 }} key={label}>
-                  <Typography variant="subtitle2">{t(label)}</Typography>
+                  <Typography variant="subtitle2">{label}</Typography>
                 </Grid>
               ))}
               <Grid size={{ xs: 12, md: 3 }}>
                 <Typography variant="subtitle2">
-                  {t("Number of full-time teachers")}
+                  {"Number of full-time teachers"}
                 </Typography>
               </Grid>
               {[
@@ -412,7 +406,7 @@ const ExtendedProfileTEIU = () => {
                     // helperText={formik.touched[field] && formik.errors[field]}
                     helperText={
                       formik.touched[field] && formik.errors[field]
-                        ? t(formik.errors[field])
+                        ? formik.errors[field]
                         : ""
                     }
                   />
@@ -421,9 +415,9 @@ const ExtendedProfileTEIU = () => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
-                    {t("Supporting Document")}
+                    {"Supporting Document"}
                   </Typography>
-                  <HelpTooltip title={t(section2SD)} />
+                  <HelpTooltip title={section2SD} />
                 </Box>
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>
@@ -440,14 +434,14 @@ const ExtendedProfileTEIU = () => {
           {/* Section 3 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
-              {t(
-                "Number of full-time teachers on rolls (without repeat count) during the last three years"
-              )}
+              {
+                "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
+              }
               <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -459,7 +453,7 @@ const ExtendedProfileTEIU = () => {
                   autoComplete="off"
                   fullWidth
                   size="small"
-                  placeholder={t("Number of full-time teachers")}
+                  placeholder={"4. Number of full-time teachers"}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -477,7 +471,7 @@ const ExtendedProfileTEIU = () => {
                   helperText={
                     formik.touched.lastThreeYearTeachersWithoutRepeatCount &&
                     formik.errors.lastThreeYearTeachersWithoutRepeatCount
-                      ? t(formik.errors.lastThreeYearTeachersWithoutRepeatCount)
+                      ? formik.errors.lastThreeYearTeachersWithoutRepeatCount
                       : ""
                   }
                 />
@@ -485,9 +479,9 @@ const ExtendedProfileTEIU = () => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
-                    {t("Supporting Document")}
+                    {"Supporting Document"}
                   </Typography>
-                  <HelpTooltip title={t(section3SD)} />
+                  <HelpTooltip title={section3SD} />
                 </Box>
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>
@@ -504,14 +498,14 @@ const ExtendedProfileTEIU = () => {
           {/* Section 4 */}
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
-              {t(
-                "Number of courses (without repeat count) across all the programmes during the last three years."
-              )}
+              {
+                "4. Number of courses (without repeat count) across all the programmes during the last three years."
+              }
               <HelpTooltip
                 title={
                   <ul>
                     {section4?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -523,7 +517,7 @@ const ExtendedProfileTEIU = () => {
                   autoComplete="off"
                   fullWidth
                   size="small"
-                  placeholder={t("Number of courses")}
+                  placeholder={"Number of courses"}
                   name="numberOfCoursesWithoutRepeatCount"
                   value={formik.values.numberOfCoursesWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -539,7 +533,7 @@ const ExtendedProfileTEIU = () => {
                   helperText={
                     formik.touched.numberOfCoursesWithoutRepeatCount &&
                     formik.errors.numberOfCoursesWithoutRepeatCount
-                      ? t(formik.errors.numberOfCoursesWithoutRepeatCount)
+                      ? formik.errors.numberOfCoursesWithoutRepeatCount
                       : ""
                   }
                 />
@@ -547,13 +541,13 @@ const ExtendedProfileTEIU = () => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center" }}>
                   <Typography variant="body1" gutterBottom>
-                    {t("Supporting Document")}
+                    {"Supporting Document"}
                   </Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {section4SD?.map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -579,9 +573,7 @@ const ExtendedProfileTEIU = () => {
                         ]);
                       } else {
                         notify({
-                          message: `${t(
-                            "You can upload a maximum of 5 files."
-                          )}`,
+                          message: "You can upload a maximum of 5 files.",
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",
@@ -591,7 +583,7 @@ const ExtendedProfileTEIU = () => {
                       }
                     }}
                   >
-                    {t("Add Document")}
+                    {"Add Document"}
                   </Button>
                 </Grid>
               </Grid>
@@ -601,14 +593,14 @@ const ExtendedProfileTEIU = () => {
           {/* Navigation Buttons */}
           <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
             <Button variant="outlined" onClick={handleBack}>
-              {t("Back")}
+              {"Back"}
             </Button>
             <Button
               type="submit"
               variant="contained"
               endIcon={<ArrowForwardIcon />}
             >
-              {t("Save & Next")}
+              {"Save & Next"}
             </Button>
           </Box>
         </form>

@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -33,7 +32,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -306,16 +304,16 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {"1.1 Outcome-based curriculum"}
               </Typography>
               <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
             </Box>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.1.1 Curriculum framework is in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -337,7 +335,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                 {form1Curriculum1?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip
                         title={
                           <ul>
@@ -367,9 +365,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.1.2 The Curriculum framework have provision for Assessment mapping with learning outcomes?"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -392,7 +390,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                 {form1Curriculum112?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip
                         title={
                           <ul>
@@ -436,7 +434,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Stakeholder Participation")}
+                    {"1.2 Stakeholder Participation"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -452,9 +450,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -462,12 +460,12 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
-                      t("Feedback from Affiliated Colleges"),
-                      t("None of the above"),
+                      "Students",
+                      "Teachers",
+                      "Employers / Industry",
+                      "Alumni",
+                      "Feedback from Affiliated Colleges",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -486,14 +484,14 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Curriculum Flexibility")}
+                {"1.3 Curriculum Flexibility"}
               </Typography>
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "1.3.1 Curriculum flexibility is reflected through the following"
-              )}
+              }
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -501,13 +499,13 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
-                  t("None of the above"),
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+                  "None of the above",
                 ]}
               />
             </FormControl>
@@ -524,15 +522,15 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical and Industry Focus")}
+                {"1.4 Practical and Industry Focus"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -544,9 +542,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -566,9 +564,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -586,9 +584,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -600,9 +598,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.2.2 Total number of programmes during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -615,7 +613,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -625,7 +623,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                           "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
                           "Copies of correspondence/MoUs may be sought during verification",
                         ]?.map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -714,24 +712,24 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+              <Typography variant="h6">{"1.5 Skill Orientation"}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <RadioSelectWithDocument
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
                     options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                      t("None of the above"),
+                      "NSQF only",
+                      "NHEQF only",
+                      "NSQF & NHEQF",
+                      "None of the above",
                     ]}
                     skipDocumentForIndex={[3]}
                   />
@@ -751,7 +749,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.6 Indian Knowledge System")}
+                {"1.6 Indian Knowledge System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -769,9 +767,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -779,11 +777,11 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
-                      t("Any other, please specify"),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                      "Any other, please specify",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -803,7 +801,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.7 Online and Blended Learning")}
+                  {"1.7 Online and Blended Learning"}
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
               </Box>
@@ -817,9 +815,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -830,22 +828,22 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -944,7 +942,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.8 Curriculum Revision")}
+                  {"1.8 Curriculum Revision"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -969,9 +967,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -982,9 +980,9 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1.1 Number of courses introduced or revised across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -997,7 +995,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

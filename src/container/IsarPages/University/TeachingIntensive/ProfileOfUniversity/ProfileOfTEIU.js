@@ -9,8 +9,6 @@ import Typography from "@mui/material/Typography";
 
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -28,7 +26,6 @@ const profileSections = [
 ];
 
 const ProfileOfTEIU = () => {
-  const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -76,7 +73,7 @@ const ProfileOfTEIU = () => {
       {loading && <NaaCLoader />}
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        {t("isar_profile")}
+        {"Profile of University"}
       </Typography>
 
       {previewData ? (

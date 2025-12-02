@@ -9,14 +9,11 @@ import Button from "@mui/material/Button";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewFacultyResourcesTEIU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -55,7 +52,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -92,7 +89,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("2.1 Faculty-Student Ratio")}
+              {"2.1 Faculty-Student Ratio"}
             </Typography>
             <Typography variant="subtitle2" gutterBottom>
               (Auto-calculated value based on the formula)
@@ -121,7 +118,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("2.2 Faculty Quality")}
+              {"2.2 Faculty Quality"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -134,14 +131,14 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2">
-                    {t(
+                    {
                       "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -167,9 +164,9 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -180,7 +177,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityDoctoralDto?.supportingDocuments
@@ -198,12 +195,12 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("2.2.2 Average Experience")}
+                    {"2.2.2 Average Experience"}
                   </Typography>
                   <Typography variant="subtitle2">
-                    {t(
+                    {
                       "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -229,9 +226,9 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -242,7 +239,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityExperienceDto?.supportingDocuments
@@ -269,7 +266,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("2.3 Faculty Development")}
+              {"2.3 Faculty Development"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -282,9 +279,9 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -310,9 +307,9 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -323,7 +320,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentDto?.supportingDocuments
@@ -341,9 +338,9 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -359,7 +356,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   </Typography> */}
                   {/* <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentTrainingDto
@@ -378,9 +375,9 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects, fellowship, etc. during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -391,7 +388,7 @@ const PreviewFacultyResourcesTEIU = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentTrainingDto
