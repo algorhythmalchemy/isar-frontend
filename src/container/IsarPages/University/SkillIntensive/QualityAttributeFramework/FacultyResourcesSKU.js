@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -29,7 +28,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -206,7 +204,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {"2.1 Faculty-Student Ratio"}
               </Typography>
             </Box>
             <FormControl component="fieldset">
@@ -228,7 +226,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -257,14 +255,14 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
-                  )}
+                  }
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -276,21 +274,21 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -371,12 +369,12 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {"2.2.2 Average Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2 Average teaching experience of all the full-time teachers (including Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -387,9 +385,9 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching experience of all the full-time teachers (including Trainers/Instructors) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -401,7 +399,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -482,12 +480,12 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.3 Average Industry Experience")}
+                  {"2.2.3 Average Industry Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.3 Average Industry experience of all the full-time teachers (including, Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -498,9 +496,9 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.3.1 Total Industry experience of all the full-time teachers for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -512,7 +510,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -606,7 +604,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -632,9 +630,9 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty (including, Trainers/Instructors) attended training programmes (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -646,9 +644,9 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "2.3.1.1  Number of full-time teachers (including Trainers/Instructors) who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
-                  )}
+                  {
+                    "2.3.1.1 Number of full-time teachers (including Trainers/Instructors) who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -660,7 +658,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -743,9 +741,9 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
 
               {/* <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2 Number of faculty members (including, Trainers/Instructors) sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -756,9 +754,9 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2 Number of faculty members (including, Trainers/Instructors) sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -771,7 +769,7 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -30,7 +29,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -243,13 +241,13 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.1 Pedagogical Approaches")}
+                {"5.1 Pedagogical Approaches"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.1.1 Teaching-learning strategies include")}
+                  {"5.1.1 Teaching-learning strategies include"}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.1"
@@ -257,15 +255,15 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Collaborative and Cooperative Learning"),
-                    t("Individual learning/self-study"),
-                    t("Technology-based learning"),
-                    t("Peer teaching"),
-                    t("Problem-based Learning"),
-                    t("Live Project"),
-                    t("On-the-Job Training"),
-                    t("Digital Pedagogy"),
-                    t("Any other"),
+                    "Collaborative and Cooperative Learning",
+                    "Individual learning/self-study",
+                    "Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Live Project",
+                    "On-the-Job Training",
+                    "Digital Pedagogy",
+                    "Any other",
                   ]}
                 />
               </Grid>
@@ -283,7 +281,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.2 Learning Management System")}
+                {"5.2 Learning Management System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -292,7 +290,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                       "Screenshots/Web-link of selected LMS modules should reflect institution name",
                       "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during the verification",
                     ]?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -301,21 +299,21 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.2"
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    t("Sharing teaching materials"),
-                    t("Discussion forum and chat rooms"),
-                    t("Submission of Assignments"),
-                    t("Assessment of outcomes"),
-                    t("Blended learning support"),
-                    t("No LMS Facility"),
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "Blended learning support",
+                    "No LMS Facility",
                   ]}
                 />
               </Grid>
@@ -333,43 +331,39 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.3 Industry-Academia Collaborations and Linkages")}
+                {"5.3 Industry-Academia Collaborations and Linkages"}
               </Typography>
               <HelpTooltip title="Sample evaluative report submitted by the students upon completion of field/industry visits may be sought" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.3.1 Nature of industry-academia collaborations and activities including the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.3"
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   // options={[
-                  //   t("Lectures from Industry experts"),
-                  //   t(
+                  //   "Lectures from Industry experts",
+                  //
                   //     "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
-                  //   ),
-                  //   t("Field/Industry visit"),
+                  //   ,
+                  //   "Field/Industry visit",
                   // ]}
                   options={[
-                    t("Lectures from Industry experts"),
-                    t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and stakeholders"
-                    ),
-                    t("Field/Industry visit"),
-                    t("Short Term, UG and PG programme with Industry"),
-                    t("Up-skilling and re-skilling programme with Industry"),
-                    t(
-                      "Centre of Excellence developed in association (funds) with Industries"
-                    ),
-                    t(
-                      "Industries/ Corporate infrastructure being used for On-the- job training"
-                    ),
-                    t("None of the above"),
+                    "Lectures from Industry experts",
+
+                    "Collaborative workshops/ seminars/conferences/Webinars with industry and stakeholders",
+                    "Field/Industry visit",
+                    "Short Term, UG and PG programme with Industry",
+                    "Up-skilling and re-skilling programme with Industry",
+
+                    "Centre of Excellence developed in association (funds) with Industries",
+                    "Industries/ Corporate infrastructure being used for On-the- job training",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -387,7 +381,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.4 Assessment Components relating to  Learning Outcomes")}
+                {"5.4 Assessment Components relating to  Learning Outcomes"}
               </Typography>
               <HelpTooltip
                 title={
@@ -398,9 +392,9 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.4.1 The Continuous Evaluation system involves the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.4"
@@ -408,19 +402,18 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    t("Quiz with MCQ"),
-                    t("Case Study"),
-                    t("Projects"),
-                    t("Assignments"),
-                    t("Seminar Presentations"),
-                    t("Skill Assessment"),
-                    t("Hands-on skills/ Workshop skills"),
-                    t("Employability skills Soft skills, and life skills"),
-                    t("On Demand Assessment"),
-                    t(
-                      "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)"
-                    ),
-                    t("None of the above"),
+                    "Quiz with MCQ",
+                    "Case Study",
+                    "Projects",
+                    "Assignments",
+                    "Seminar Presentations",
+                    "Skill Assessment",
+                    "Hands-on skills/ Workshop skills",
+                    "Employability skills Soft skills, and life skills",
+                    "On Demand Assessment",
+
+                    "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -438,7 +431,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.5 Catering to Learning Diversity")}
+                {"5.5 Catering to Learning Diversity"}
                 <HelpTooltip
                   title={
                     "Circular and time-table of differential learning classes as claimed may be sought during verification"
@@ -449,21 +442,21 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.5.1 Support for Differential Learning includes")}
+                  {"5.5.1 Support for Differential Learning includes"}
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.5"
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    t("Remedial Teaching"),
-                    t("Bridge Courses"),
-                    t("Advanced Courses"),
-                    t("Language Proficiency Courses"),
-                    t("Teaching and writing examinations in Bharatiya Bhashas"),
-                    t("Employability skills Soft skills, and life skills"),
-                    t("Providing textbooks in Bharatiya Bhashas"),
-                    t("None of the above"),
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Advanced Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Employability skills Soft skills, and life skills",
+                    "Providing textbooks in Bharatiya Bhashas",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -481,16 +474,16 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.6 Academic and skilling-related Grievances Redressal")}
+                {"5.6 Academic and skilling-related Grievances Redressal"}
               </Typography>
               <HelpTooltip title="Sample documents for each option may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.6.1 Academic and skilling-related grievance redressal include"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="5.6"
@@ -498,12 +491,12 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5AcademicGrievanceRedressal.value}
                   otherDetailsName="form5GrievanceOtherDetails"
                   options={[
-                    t("Sharing copies of answer-scripts"),
-                    t("Re-totaling"),
-                    t("Re-evaluation"),
-                    t("Condonation of Shortage of attendance"),
-                    t("Any other innovative method employed"),
-                    t("None of the above"),
+                    "Sharing copies of answer-scripts",
+                    "Re-totaling",
+                    "Re-evaluation",
+                    "Condonation of Shortage of attendance",
+                    "Any other innovative method employed",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -522,7 +515,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("5.7 Adherence to Academic calendar")}
+                  {"5.7 Adherence to Academic calendar"}
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
@@ -537,16 +530,16 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 5.7.1 */}
               {/* <Grid size={{ xs: 12 }}>
                 <Typography variant="body1">
-                  {t(
+                  {
                     "5.7.1 Whether the number of teaching days are followed as per UGC guidelines"
-                  )}
+                  }
                 </Typography>
               </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.1 Average number of teaching (including internship, apprenticeship, on-the-job training, project work, training and collaboration with industry, etc.) followed as per UGC guidelines during the last three years "
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -559,9 +552,9 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 5.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.1.1Number of teaching days year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form5TeachingDays.name}
@@ -574,9 +567,9 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 5.7.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -589,9 +582,9 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 5.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form5ExamToResultDays.name}
@@ -604,9 +597,9 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 5.7.3 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -619,9 +612,9 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.3.1 Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form5ResultToDegreeDays.name}
@@ -633,7 +626,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

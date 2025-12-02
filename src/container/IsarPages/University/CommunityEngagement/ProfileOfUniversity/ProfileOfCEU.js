@@ -73,7 +73,7 @@ const ProfileOfCEU = () => {
       {loading && <NaaCLoader />}
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        {"isar_profile"}
+        {"Profile of University"}
       </Typography>
 
       {previewData ? (

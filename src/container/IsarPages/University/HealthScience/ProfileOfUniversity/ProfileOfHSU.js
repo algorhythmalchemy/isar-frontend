@@ -73,7 +73,7 @@ const ProfileOfHSU = () => {
       {loading && <NaaCLoader />}
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        {"Profile of Health Science University"}
+        {"Profile of University"}
       </Typography>
 
       {previewData ? (

@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -33,7 +32,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -304,7 +302,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {"1.1 Outcome-based curriculum"}
               </Typography>
               <HelpTooltip
                 title={
@@ -320,9 +318,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs and PEOs / PSOs and job roles?"
-              )}
+              }
             </Typography>
             <FormControl
               component="fieldset"
@@ -341,7 +339,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
             {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                 </Box>
                 <SupportingDocument
@@ -372,7 +370,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Stakeholder Participation")}
+                    {"1.2 Stakeholder Participation"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -388,9 +386,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.2.1 Inputs on curriculum design received from the following stakeholders are analyzed and incorporated into the curriculum in the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -398,12 +396,12 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
-                      t("Industry Partners "),
-                      t("None of the above"),
+                      "Students",
+                      "Teachers",
+                      "Employers / Industry",
+                      "Alumni",
+                      "Industry Partners ",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -422,14 +420,14 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Curriculum Flexibility")}
+                {"1.3 Curriculum Flexibility"}
               </Typography>
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "1.3.1 Curriculum flexibility is reflected through the following"
-              )}
+              }
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -437,18 +435,17 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("National Credit Framework (NCrF)"),
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
-                  t(
-                    "Creditisation of On the Job training/ Industry experience"
-                  ),
-                  t("Internship and apprenticeship"),
-                  t("None of the above"),
+                  "National Credit Framework (NCrF)",
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+
+                  "Creditisation of On the Job training/ Industry experience",
+                  "Internship and apprenticeship",
+                  "None of the above",
                 ]}
               />
             </FormControl>
@@ -465,16 +462,16 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical, Skill Development and Industry Focus")}
+                {"1.4 Practical, Skill Development and Industry Focus"}
               </Typography>
               <HelpTooltip title="Copies of MoUs may be sought during verification " />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.1 Percentage of courses with emphasis on skill-based training, internship, On-the-job training and/or field work during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -486,9 +483,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.1.1 Number of courses with emphasis on skill-based training, On-the-job training and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -508,9 +505,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited in the curriculum in association with Industry/corporate during the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -528,9 +525,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.2.1 Number of programmes with projects / internships, On the job training, (semester-long, summer, winter, etc.) in association with Industry/corporate bodies credited into the curriculum during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -542,9 +539,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.2.2 Total number of programmes in association with Industry/corporate bodies during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -557,7 +554,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -566,7 +563,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                           "List of programmes with a focus on projects/internship, On-the-job training embedded apprenticeship certified by the competent authority",
                           "Approved minutes of BoS / Academic Council meetings highlighting the details claimed",
                         ]?.map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -651,7 +648,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+              <Typography variant="h6">{"1.5 Skill Orientation"}</Typography>
               <HelpTooltip title="The mapping of Skill-oriented courses to NSQF and NHEQF for selected courses may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -666,10 +663,10 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                     QuestionId={"1.5.1"}
                     name="form1Curriculum5"
                     options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                      t("None of the above"),
+                      "NSQF only",
+                      "NHEQF only",
+                      "NSQF & NHEQF",
+                      "None of the above",
                     ]}
                     skipDocumentForIndex={[3]}
                   />
@@ -677,9 +674,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.2 Percentage of Skill/Vocational courses aligned with the NSQF and International Occupation Standards during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -690,9 +687,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.2.1 Total number of Skill /Vocational programme aligned with NSQF and International Occupation Standards during the last three years."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -704,9 +701,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.2.2 Total number of programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -718,9 +715,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.3. Total number of Recognised Prior Learning (RPL) courses included in the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -732,9 +729,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.4. Number of new skill qualifications developed (approved by NCVET) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -746,9 +743,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.5. Number of new skill-based courses/qualifications developed based on international occupation standards during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -772,7 +769,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.6 Indian Knowledge System")}
+                {"1.6 Indian Knowledge System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -791,9 +788,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -801,12 +798,12 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
-                      t("Heritage or Indian Traditional Certificate courses"),
-                      t("Courses on 64 Kalas under IKS"),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                      "Heritage or Indian Traditional Certificate courses",
+                      "Courses on 64 Kalas under IKS",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -826,7 +823,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.7 Online and Blended Learning")}
+                  {"1.7 Online and Blended Learning"}
                 </Typography>
                 <HelpTooltip title="Sample list of students enrolled and courses completion certificate may be sought during verification" />
               </Box>
@@ -840,9 +837,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.1 Percentage of online courses offered through SWAYAM/ SWAYAM Plus and other platforms recognized by the University and MOOCs courses developed and implemented for Skill/ Vocational courses aligned with NSQF, which are credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -853,36 +850,36 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, which are credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.2 Number of MOOCs courses developed and implemented for Skill/Vocational courses aligned with NSQF, which are credited into the curriculumn during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum72.name}
                     value={form1Curriculum72.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -978,7 +975,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.8 Curriculum/ Qualifications Revision")}
+                  {"1.8 Curriculum/ Qualifications Revision"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1003,9 +1000,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1 Percentage of new skill-based/vocational courses(NSQF aligned) in association with industry introduced or revised across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1016,9 +1013,9 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1.1 Number of new skill-based / vocational courses (NSQF aligned) in association with Industry introduced or revised across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1031,7 +1028,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
