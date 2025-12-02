@@ -442,7 +442,6 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
                   "Major / Minor Options",
                   "Use of Bharatiya Bhashas in Learning and Teaching",
                   "Open Electives",
-
                   "Creditisation of On the Job training/ Industry experience",
                   "Internship and apprenticeship",
                   "None of the above",

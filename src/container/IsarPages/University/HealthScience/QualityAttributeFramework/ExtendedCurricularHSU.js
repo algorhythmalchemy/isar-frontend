@@ -95,7 +95,7 @@ const ExtendedCurricularHSU = ({ setCountValue, onFormLoadComplete }) => {
     try {
       const res = await getExtendedCurricularEngagements(
         InstId,
-        API_VARIANT_TYPE?.UNIVERSITY
+        API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
         setCountValue(6);

@@ -205,7 +205,6 @@ const GovernanceAndAdministrationSKU = ({
                   options={[
                     "Stakeholder’s involvement in the formulation of IDP/strategic plan",
                     "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
-
                     "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
                     "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
                     "None of the above",
@@ -245,7 +244,6 @@ const GovernanceAndAdministrationSKU = ({
                     "Delegation of administrative powers",
                     "Delegation of financial powers",
                     "Effective feedback system",
-
                     "Inclusion and diversity in leadership (e.g. gender/cadre)",
                     "None of the above",
                   ]}
@@ -371,7 +369,6 @@ const GovernanceAndAdministrationSKU = ({
                     "Details of the members of different statutory committees and their functions",
                     "Frequency of meetings and Minutes of meetings",
                     "Annual reports",
-
                     "Curriculum, Academic regulation, calendar circulars, etc",
                     "None of the above",
                   ]}
@@ -412,11 +409,9 @@ const GovernanceAndAdministrationSKU = ({
                     "Subsidized interest/interest free loans for student and employee welfare",
                     "Provisions/Reservations for employees' dependents in admission",
                     "Health and life insurance schemes",
-
                     "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
                     "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
                     "CAS and other promotion avenues for faculty and staff",
-
                     "Safety audit and resultant maintenance for continuous quality living and ambience",
                     "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
                     "Any other, please specify",
@@ -469,7 +464,6 @@ const GovernanceAndAdministrationSKU = ({
                     "Communication development",
                     "Personality development",
                     "Life Skills workshops",
-
                     "Organizing pooled campus interviews / Job Fair/Placement Drives",
                     "Mentoring/Career counseling for Employability",
                     "Job-Ready Courses",
@@ -560,13 +554,10 @@ const GovernanceAndAdministrationSKU = ({
                   options={[
                     "NAD implementation",
                     "ABC implementation",
-
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-
                     "Student Admission and Support through e-governance platforms",
                     "Digital services in augmenting examination section",
-
                     "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
                     "Secured IT System",
                     "Any other, please specify",

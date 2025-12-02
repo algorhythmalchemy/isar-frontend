@@ -346,21 +346,12 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                   QuestionId="5.3"
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
-                  // options={[
-                  //   "Lectures from Industry experts",
-                  //
-                  //     "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
-                  //   ,
-                  //   "Field/Industry visit",
-                  // ]}
                   options={[
                     "Lectures from Industry experts",
-
                     "Collaborative workshops/ seminars/conferences/Webinars with industry and stakeholders",
                     "Field/Industry visit",
                     "Short Term, UG and PG programme with Industry",
                     "Up-skilling and re-skilling programme with Industry",
-
                     "Centre of Excellence developed in association (funds) with Industries",
                     "Industries/ Corporate infrastructure being used for On-the- job training",
                     "None of the above",
@@ -411,7 +402,6 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
                     "Hands-on skills/ Workshop skills",
                     "Employability skills Soft skills, and life skills",
                     "On Demand Assessment",
-
                     "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
                     "None of the above",
                   ]}
