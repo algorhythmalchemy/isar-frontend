@@ -15,8 +15,6 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
@@ -24,7 +22,6 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +78,7 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -118,7 +115,7 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("10.1 Community Activities")}
+              {"10.1 Community Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -131,9 +128,9 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -143,9 +140,9 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer
                           sx={{
@@ -163,24 +160,18 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Academic Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Academic Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t(
+                                  {
                                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
-                                  )}
+                                  }
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -216,9 +207,9 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer
                           sx={{
@@ -236,24 +227,18 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Academic Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Academic Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t(
+                                  {
                                     "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
-                                  )}
+                                  }
                                 </TableCell>
 
                                 <TableCell align="right">
@@ -296,9 +281,9 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -308,9 +293,9 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer
                           sx={{
@@ -328,24 +313,18 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Academic Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Academic Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t(
+                                  {
                                     "Total number of community engagement activities conducted"
-                                  )}
+                                  }
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -381,9 +360,9 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                          )}
+                          }
                         </Typography>
                         <TableContainer
                           sx={{
@@ -401,24 +380,18 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
                           >
                             <TableHead>
                               <TableRow>
-                                <TableCell>{t("Academic Year")}</TableCell>
-                                <TableCell align="right">
-                                  {t("Year-1")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-2")}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {t("Year-3")}
-                                </TableCell>
+                                <TableCell>{"Academic Year"}</TableCell>
+                                <TableCell align="right">{"Year-1"}</TableCell>
+                                <TableCell align="right">{"Year-2"}</TableCell>
+                                <TableCell align="right">{"Year-3"}</TableCell>
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {t(
+                                  {
                                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement"
-                                  )}
+                                  }
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -453,7 +426,7 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.communityActivities?.supportingDocuments
@@ -477,12 +450,12 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("10.2 Water Conservation and Waste Management")}
+              {"10.2 Water Conservation and Waste Management"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The institution effectively implements measures to conserve resources and manage waste through:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.waterAndWasteManagement?.supportingDocuments,
@@ -490,7 +463,7 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.waterAndWasteManagement?.supportingDocuments,
@@ -515,12 +488,12 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("10.3 Progressing towards Net Zero")}
+              {"10.3 Progressing towards Net Zero"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.netZeroProgression?.supportingDocuments,
@@ -528,7 +501,7 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.netZeroProgression?.supportingDocuments,
@@ -553,12 +526,12 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("10.4 Green Audits and Initiatives")}
+              {"10.4 Green Audits and Initiatives"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Environmental Quality of the institution and its surrounding is regularly monitored by:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.greenAudits?.supportingDocuments,
@@ -566,7 +539,7 @@ const PreviewSustainabilityOutcomesRSU = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.greenAudits?.supportingDocuments,

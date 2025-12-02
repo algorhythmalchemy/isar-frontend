@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -29,7 +28,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -247,7 +245,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {"4.1 Ratio of Capital Income Vs Capital Expenditure"}
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -256,9 +254,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -288,7 +286,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -372,9 +370,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -404,7 +402,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -498,7 +496,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.2.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.2.1 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
             </Box>
 
@@ -506,9 +504,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.2.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -536,7 +534,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -619,9 +617,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.1.2 The revenue expenditure on various heads like  research funds, seed money, salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -649,7 +647,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -733,9 +731,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "4.2.2. Percentage of fund generated for research and seed money out of the total income"
-                  )}
+                  }
                 </Typography>
                 <FormControl fullWidth>
                   <AutoFieldText
@@ -746,9 +744,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.2.1 The revenue income from multiple sources like  research funds, seed money, Support for attending research conferences"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <FinancialYearField
@@ -763,7 +761,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -852,9 +850,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               {/* 4.2.3 */}
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "4.2.3. Percentage of Expenditure towards research and seed money out of the total expenditure"
-                  )}
+                  }
                 </Typography>
                 <FormControl fullWidth>
                   <AutoFieldText
@@ -865,9 +863,9 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.3.1 Total Expenditure towards like  research funds, seed money, Support for attending research conferences"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <FinancialYearField
@@ -882,7 +880,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -982,26 +980,26 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.3 Financial Sustainability and Controls")}
+                {"4.3 Financial Sustainability and Controls"}
               </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.3.1 Strategies for financial sustainability and Controls include"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="4.3"
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
-                    t("Funds kept for exigencies"),
-                    t("Internal audits"),
-                    t("External/statutory audit"),
-                    t("None of the above"),
+                    "Funds kept for exigencies",
+                    "Internal audits",
+                    "External/statutory audit",
+                    "None of the above",
                   ]}
                 />
               </Grid>

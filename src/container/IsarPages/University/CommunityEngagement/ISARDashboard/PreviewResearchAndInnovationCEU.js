@@ -635,7 +635,7 @@ const PreviewResearchAndInnovationCEU = ({ formData }) => {
                         <TableRow>
                           <TableCell>
                             {
-                              "No.  of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration"
+                              "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration"
                             }
                           </TableCell>
                           <TableCell align="right">
