@@ -425,7 +425,17 @@ const PreviewQAFSKU = () => {
       {loading && <NaaCLoader />}
       <Box>
         {/* A. Input Attribute */}
-        <Paper elevation={3} sx={{ padding: 2, marginBottom: 2 }}>
+        <Paper
+          elevation={3}
+          sx={{
+            padding: 2,
+            marginTop: 3,
+            marginBottom: 2,
+            borderRadius: 2,
+            backgroundColor: "#162F6A",
+            color: "#fff",
+          }}
+        >
           <Typography variant="h6">{"A. Input Attribute"}</Typography>
         </Paper>
 
@@ -434,19 +444,34 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "curriculum"}
           onChange={handleAccordionChange("curriculum")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"1. Curriculum"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewCurriculumSKU formData={previewData?.curriculum} />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewCurriculumSKU formData={previewData?.curriculum} />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -455,19 +480,34 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "faculty"}
           onChange={handleAccordionChange("faculty")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"2. Faculty Resources"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewFacultyResourcesSKU formData={previewData?.faculty} />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewFacultyResourcesSKU formData={previewData?.faculty} />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -476,19 +516,36 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "infrastructure"}
           onChange={handleAccordionChange("infrastructure")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"3. Infrastructure"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewInfrastructureSKU formData={previewData?.infrastructure} />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewInfrastructureSKU
+                formData={previewData?.infrastructure}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -497,26 +554,51 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "financialResource"}
           onChange={handleAccordionChange("financialResource")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"4. Financial Resources & Management"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewFinancialResourcesSKU
-              formData={previewData?.financialResource}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewFinancialResourcesSKU
+                formData={previewData?.financialResource}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
         {/* B. Process Attribute */}
-        <Paper elevation={3} sx={{ padding: 2, marginTop: 3, marginBottom: 2 }}>
+        <Paper
+          elevation={3}
+          sx={{
+            padding: 2,
+            marginTop: 3,
+            marginBottom: 2,
+            borderRadius: 2,
+            backgroundColor: "#162F6A",
+            color: "#fff",
+          }}
+        >
           <Typography variant="h6">{"B. Process Attribute"}</Typography>
         </Paper>
 
@@ -525,21 +607,36 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "learningTeaching"}
           onChange={handleAccordionChange("learningTeaching")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"5. Learning & Teaching"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewLearningAndTeachingSKU
-              formData={previewData?.learningTeaching}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewLearningAndTeachingSKU
+                formData={previewData?.learningTeaching}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -548,21 +645,36 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "extendedCurricular"}
           onChange={handleAccordionChange("extendedCurricular")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"6. Extended Curricular Engagements"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewExtendedCurricularSKU
-              formData={previewData?.extendedCurricular}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewExtendedCurricularSKU
+                formData={previewData?.extendedCurricular}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -571,26 +683,51 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "governanceAdministration"}
           onChange={handleAccordionChange("governanceAdministration")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"7. Governance & Administration"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewGovernanceAndAdministrationSKU
-              formData={previewData?.governanceAdministration}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewGovernanceAndAdministrationSKU
+                formData={previewData?.governanceAdministration}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
         {/* C. Outcome Attribute */}
-        <Paper elevation={3} sx={{ padding: 2, marginTop: 3, marginBottom: 2 }}>
+        <Paper
+          elevation={3}
+          sx={{
+            padding: 2,
+            marginTop: 3,
+            marginBottom: 2,
+            borderRadius: 2,
+            backgroundColor: "#162F6A",
+            color: "#fff",
+          }}
+        >
           <Typography variant="h6">{"C. Outcome Attribute"}</Typography>
         </Paper>
 
@@ -599,19 +736,36 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "studentOutcome"}
           onChange={handleAccordionChange("studentOutcome")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"8. Student Outcomes"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewStudentOutcomesSKU formData={previewData?.studentOutcome} />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewStudentOutcomesSKU
+                formData={previewData?.studentOutcome}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -620,21 +774,36 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "researchInnovation"}
           onChange={handleAccordionChange("researchInnovation")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"9. Research & Innovation Outcomes"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewResearchAndInnovationSKU
-              formData={previewData?.researchInnovation}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewResearchAndInnovationSKU
+                formData={previewData?.researchInnovation}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
@@ -643,12 +812,11 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "sustainabilityOutcomes"}
           onChange={handleAccordionChange("sustainabilityOutcomes")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
@@ -656,15 +824,41 @@ const PreviewQAFSKU = () => {
               {"10. Sustainability Outcomes including Green Initiatives"}
             </Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewSustainabilityOutcomesSKU
-              formData={previewData?.sustainabilityOutcomes}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewSustainabilityOutcomesSKU
+                formData={previewData?.sustainabilityOutcomes}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
 
         {/* D. Extended Attribute */}
-        <Paper elevation={3} sx={{ padding: 2, marginTop: 3, marginBottom: 2 }}>
+        <Paper
+          elevation={3}
+          sx={{
+            padding: 2,
+            marginTop: 3,
+            marginBottom: 2,
+            borderRadius: 2,
+            backgroundColor: "#162F6A",
+            color: "#fff",
+          }}
+        >
           <Typography variant="h6">{"D. Extended Attribute"}</Typography>
         </Paper>
 
@@ -673,21 +867,36 @@ const PreviewQAFSKU = () => {
           expanded={expandedPanel === "uniquenessImpact"}
           onChange={handleAccordionChange("uniquenessImpact")}
           sx={{
-            backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-            color: (theme) => ` ${theme.palette.common.black}`,
-            border: 0.2,
             "&:before": { display: "none" },
-            borderRadius: "12px",
-            my: 1,
+            boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+            borderRadius: 2,
+            mb: 1,
+            p: 0.3,
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>{"11. Uniqueness-Impact/Situatedness"}</Typography>
           </AccordionSummary>
-          <AccordionDetails>
-            <PreviewUniquenessImpactSKU
-              formData={previewData?.uniquenessImpact}
-            />
+          <AccordionDetails
+            sx={{
+              border: "2px solid #162F6A",
+              borderRadius: "12px",
+              p: 3,
+              backgroundColor: "#EDEEFC",
+            }}
+          >
+            <Box
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: "12px",
+                padding: "24px",
+                backgroundColor: "#fff",
+              }}
+            >
+              <PreviewUniquenessImpactSKU
+                formData={previewData?.uniquenessImpact}
+              />
+            </Box>
           </AccordionDetails>
         </Accordion>
       </Box>

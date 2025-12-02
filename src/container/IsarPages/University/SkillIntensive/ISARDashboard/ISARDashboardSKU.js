@@ -143,7 +143,7 @@ const ISARDashboardSKU = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="md" // Makes the dialog width responsive
+        maxWidth="lg" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

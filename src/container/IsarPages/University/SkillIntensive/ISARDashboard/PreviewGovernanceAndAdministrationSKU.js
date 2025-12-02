@@ -103,7 +103,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.1 Institutional Development Plan"}
@@ -131,14 +140,30 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.2 Effective Leadership */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.2 Effective Leadership"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "7.2.1 Effective leadership is reflected in various Institutional practices through"
@@ -159,7 +184,14 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "7.2.2 Percentage of Autonomous colleges out of the total number of Colleges"
@@ -216,7 +248,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.3 Quality Assurance System */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.3 Quality Assurance System"}
@@ -244,7 +285,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.4 Act, Statutory Compliance and Public Disclosure */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.4 Act, Statutory Compliance and Public Disclosure"}
@@ -272,7 +322,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.5 Student and Employee Welfare */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.5 Student and Employee Welfare"}
@@ -300,7 +359,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.6 Efforts for Employability */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.6 Efforts for Employability"}
@@ -323,7 +391,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.7 Grievance Handling */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.7 Grievance Handling"}
@@ -351,7 +428,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.8 e-Governance */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.8 e-Governance"}
@@ -377,7 +463,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.9 National and International Collaborations */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.9 National and International Collaborations"}
@@ -387,7 +482,15 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
                 "The University promotes national and/or international Collaborations through"
               }
             </Typography>
-            <TableContainer component={Paper}>
+            <TableContainer
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#f6f6f6",
+                marginBottom: 4,
+                p: 2,
+              }}
+            >
               <Table
                 sx={{ minWidth: 650 }}
                 size="small"
@@ -442,7 +545,16 @@ const PreviewGovernanceAndAdministrationSKU = ({ formData }) => {
 
       {/* 7.10 Faculty Retention */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.10 Faculty Retention"}
