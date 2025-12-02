@@ -54,6 +54,7 @@ import { AcademicValidationSchema } from "./GeneralDetailsValidationSchema";
 import { useTranslation } from "react-i18next";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import { useSnackbarContext } from "@/context/SnackBarContext";
+import AddIcon from "@mui/icons-material/Add";
 
 export default function AcademicInformationCollege({
   previewData,
@@ -75,26 +76,15 @@ export default function AcademicInformationCollege({
   const theme = useTheme();
   const [sraFirstOption, setSraFirstOption] = useState([]);
   const [levelOption, setLevelOption] = useState([]);
-  const [degreeOption, setDegreOption] = useState([]);
   const [sateOp, setSateOp] = useState([]);
-  const [sraLevelOption, setSraLevelOption] = useState([]);
   const [collegeByDisciplines, setCollegeByDisciplines] = useState([]);
   const [statusOfAffilation, setStatusOfAffilation] = useState([]);
-  const [universitynameOption, setUniversityOption] = useState([]);
   const [universityAllData, setUniversityAllData] = useState([]);
-  const [dropdownLoading, setDropdownLoading] = useState(false);
   const [selectedLevels, setSelectedLevels] = useState([]);
   const [selectedSrs, setSelectedSrs] = useState([]);
   const dispatch = useDispatch();
-  const [isSection, setisSection] = useState({});
   const { notify } = useNotifier();
   const { showSnackbar } = useSnackbarContext();
-  const [isAffiliatingUniversities, setIsAffiliatingUniversities] = useState(
-    []
-  );
-  const [isTotalProgramsByLevel, setIsTotalProgramsByLevel] = useState([]);
-  const [isAcademicProgramDetails, setIsAcademicProgramDetails] = useState({});
-  const [isSraCompliance, setIsSraCompliance] = useState([]);
 
   useEffect(() => {
     if (!router.isReady) return;
@@ -121,16 +111,6 @@ export default function AcademicInformationCollege({
 
   useEffect(() => {
     if (requireToUpadte && Object.keys(requireToUpadte).length !== 0) {
-      setisSection(requireToUpadte?.ugcRecognitionDetails);
-
-      setIsSraCompliance(
-        requireToUpadte?.sraCompliance?.recognizedPrograms || []
-      );
-      setIsAcademicProgramDetails(requireToUpadte?.academicProgramDetails);
-      setIsAffiliatingUniversities(
-        requireToUpadte?.affiliatingUniversities || []
-      );
-
       setFieldValue(
         "affiliatingUniversities",
         requireToUpadte?.affiliatingUniversities || []
@@ -151,6 +131,11 @@ export default function AcademicInformationCollege({
       );
 
       setFieldValue(
+        "sraCompliance.isOffersRecognizedPrograms",
+        requireToUpadte?.sraCompliance?.isOffersRecognizedPrograms || {}
+      );
+
+      setFieldValue(
         `totalProgramsByLevel`,
         requireToUpadte?.academicProgramDetails?.totalProgramsByLevel || []
       );
@@ -160,11 +145,6 @@ export default function AcademicInformationCollege({
       );
     }
   }, [requireToUpadte]);
-
-  const LevelOptionsMap = {
-    degree: degreeOption,
-    SRARecognition: sraLevelOption,
-  };
 
   const ClarificationSchema = Yup.lazy((value) => {
     // if flag is true, require clarificationResponse
@@ -356,13 +336,16 @@ export default function AcademicInformationCollege({
           recognitionDocument: ClarificationSchema,
         })
       ),
+      isOffersRecognizedPrograms: ClarificationSchema,
     }),
     ugcRecognitionDetails: Yup.object({
       section2f: Yup.object({
+        recognitionStatus: ClarificationSchema,
         recognitionDocument: ClarificationSchema,
         dateOfRecognition: ClarificationSchema,
       }),
       section12b: Yup.object({
+        recognitionStatus: ClarificationSchema,
         recognitionDocument: ClarificationSchema,
         dateOfRecognition: ClarificationSchema,
       }),
@@ -396,6 +379,7 @@ export default function AcademicInformationCollege({
     initialValues: {
       sraCompliance: {
         recognizedPrograms: [],
+        isOffersRecognizedPrograms: {},
       },
       ugcRecognitionDetails: {},
       totalProgramsByLevel: [],
@@ -496,19 +480,41 @@ export default function AcademicInformationCollege({
     },
   });
 
-  const getStatusLabel = (status) => {
-    if (!status) return "";
-    switch (status.toLowerCase()) {
-      case "yes":
-        return "Yes";
-      case "no":
-        return "No";
-      case "notapplicable":
-        return "Not Applicable";
-      default:
-        return "";
+  useEffect(() => {
+    if (formik.values.isSRA !== "yes") return;
+
+    const recognitionsCount = formik.values.sraRecognitions?.length || 0;
+    const existingCount =
+      formik.values.sraCompliance?.recognizedPrograms?.length || 0;
+
+    let updated = [...formik.values.sraCompliance.recognizedPrograms];
+
+    if (recognitionsCount > existingCount) {
+      const count = recognitionsCount - existingCount;
+
+      for (let i = 0; i < count; i++) {
+        updated.push({
+          selectedSra: {
+            isClarificationRequired: false,
+            clarificationMessage: "",
+            clarificationResponse: "",
+          },
+          recognitionDocument: {
+            isClarificationRequired: false,
+            clarificationMessage: "",
+            clarificationResponse: "",
+          },
+        });
+      }
     }
-  };
+
+    if (existingCount > recognitionsCount) {
+      const count = existingCount - recognitionsCount;
+      updated = updated.slice(0, existingCount - count);
+    }
+
+    setFieldValue("sraCompliance.recognizedPrograms", updated);
+  }, [formik.values.isSRA, formik.values.sraRecognitions?.length]);
 
   const UpdateMeassageResponse = async () => {
     const payload = {
@@ -711,14 +717,6 @@ export default function AcademicInformationCollege({
       showFileAndDate: true,
     },
   ];
-  const disciplineFields = [
-    { label: "Degree", name: "degree" },
-    { label: "Specialization", name: "specialization" },
-    { label: "Department", name: "department" },
-    { label: "University affiliated to", name: "universityAffiliated" },
-    { label: "SRA Recognition", name: "SRARecognition" },
-    { label: "Status Of Affiliation", name: "StatusOfAffilation" },
-  ];
 
   const handleProgrammeChange = async (index, field, value) => {
     const updated = [...formik.values.programmes];
@@ -824,8 +822,6 @@ export default function AcademicInformationCollege({
     ]);
   };
   useEffect(() => {
-    setDropdownLoading(true);
-
     fetchDropdowns()
       .then(
         ([
@@ -893,9 +889,7 @@ export default function AcademicInformationCollege({
       .catch((error) => {
         console.error("Error fetching university dropdowns:", error);
       })
-      .finally(() => {
-        setDropdownLoading(false);
-      });
+      .finally(() => {});
   }, []);
 
   const handleAddAffiliation = () => {
@@ -924,7 +918,6 @@ export default function AcademicInformationCollege({
               value: ele?.universityId,
             };
           });
-          // setUniversityOption(newData);
           formik.setFieldValue(
             `affiliations[${index}].universityOption`,
             newData
@@ -942,11 +935,7 @@ export default function AcademicInformationCollege({
       getUniversityOptions(value, index);
     } else {
       // Clear university options if state is cleared
-      setUniversityOption((prev) => {
-        const updated = [...prev];
-        updated[index] = [];
-        return updated;
-      });
+
       setFieldValue(`affiliations[${index}].university`, "");
     }
   };
@@ -1481,6 +1470,10 @@ export default function AcademicInformationCollege({
             <Grid size={12}>
               <FormControl component="fieldset">
                 <RadioGroup
+                  disabled={
+                    !formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                      ?.isClarificationRequired || status
+                  }
                   sx={{ mt: 1, color: "grey" }}
                   row
                   name="isSRA"
@@ -1514,13 +1507,19 @@ export default function AcademicInformationCollege({
                   }}
                 >
                   <FormControlLabel
-                    disabled={true}
+                    disabled={
+                      !formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                        ?.isClarificationRequired || status
+                    }
                     value="yes"
                     control={<Radio sx={{ color: "grey" }} />}
                     label={t("Yes")}
                   />
                   <FormControlLabel
-                    disabled={true}
+                    disabled={
+                      !formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                        ?.isClarificationRequired || status
+                    }
                     value="no"
                     control={<Radio sx={{ color: "grey" }} />}
                     label={t("No")}
@@ -1532,6 +1531,90 @@ export default function AcademicInformationCollege({
                   </Typography>
                 )}
               </FormControl>
+
+              {formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                ?.isClarificationRequired && !status ? (
+                <>
+                  <Typography sx={clarificationMessageStyle}>
+                    Clarification Requested:{" "}
+                    {
+                      formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                        ?.clarificationMessage
+                    }
+                  </Typography>
+                  <FormControl
+                    component="fieldset"
+                    fullWidth
+                    error={
+                      getIn(
+                        formik.touched,
+                        `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                      ) &&
+                      Boolean(
+                        getIn(
+                          formik.errors,
+                          `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                        )
+                      )
+                    }
+                  >
+                    <TextField
+                      disabled={status}
+                      sx={textAreaStyle}
+                      label={t("Clarification_Message")}
+                      multiline
+                      rows={2}
+                      name="sraCompliance.isOffersRecognizedPrograms.clarificationResponse"
+                      value={
+                        getIn(
+                          formik.values,
+                          "sraCompliance.isOffersRecognizedPrograms.clarificationResponse"
+                        ) || ""
+                      }
+                      onChange={(e) => {
+                        setFieldValue(
+                          "sraCompliance.isOffersRecognizedPrograms.clarificationResponse",
+                          e.target.value
+                        );
+                      }}
+                      error={
+                        getIn(
+                          formik.touched,
+                          "sraCompliance.isOffersRecognizedPrograms.clarificationResponse"
+                        ) &&
+                        Boolean(
+                          getIn(
+                            formik.errors,
+                            "sraCompliance.isOffersRecognizedPrograms.clarificationResponse"
+                          )
+                        )
+                      }
+                      helperText={
+                        getIn(
+                          formik.touched,
+                          "sraCompliance.isOffersRecognizedPrograms.clarificationResponse"
+                        ) &&
+                        getIn(
+                          formik.errors,
+                          "sraCompliance.isOffersRecognizedPrograms.clarificationResponse"
+                        )
+                      }
+                    />
+                  </FormControl>
+                </>
+              ) : formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                  ?.isClarificationRequired && status ? (
+                <CommonMessageBox
+                  message={
+                    formik?.values?.sraCompliance?.isOffersRecognizedPrograms
+                      ?.clarificationMessage
+                  }
+                  reply={getIn(
+                    formik.values,
+                    `sraCompliance.isOffersRecognizedPrograms.clarificationResponse`
+                  )}
+                />
+              ) : null}
             </Grid>
             <Grid size={12}>
               {values.isSRA === "yes" &&
@@ -1547,9 +1630,17 @@ export default function AcademicInformationCollege({
                             </Typography>
                             <SelectDropdown
                               disabled={
-                                !formik?.values?.sraCompliance
-                                  ?.recognizedPrograms?.[index]?.selectedSra
-                                  ?.isClarificationRequired || status
+                                status === true
+                                  ? true
+                                  : formik?.values?.sraCompliance
+                                      ?.isOffersRecognizedPrograms
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : formik?.values?.sraCompliance
+                                      ?.recognizedPrograms?.[index]?.selectedSra
+                                      ?.isClarificationRequired === true
+                                  ? false
+                                  : true
                               }
                               fullWidth
                               label={"Select"}
@@ -1645,12 +1736,17 @@ export default function AcademicInformationCollege({
                                   }
                                 >
                                   <TextField
-                                    disabled={status}
                                     sx={textAreaStyle}
                                     label={t("Clarification_Message")}
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
                                     name={`sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`}
+                                    value={
+                                      getIn(
+                                        formik.values,
+                                        `sraCompliance.recognizedPrograms[${index}].selectedSra.clarificationResponse`
+                                      ) || ""
+                                    }
                                     onChange={(e) => {
                                       const value = e.target.value;
                                       setFieldValue(
@@ -1708,10 +1804,18 @@ export default function AcademicInformationCollege({
                             >
                               <MuiFileUploadComponent
                                 disabled={
-                                  !formik?.values?.sraCompliance
-                                    ?.recognizedPrograms[index]
-                                    ?.recognitionDocument
-                                    ?.isClarificationRequired || status
+                                  status === true
+                                    ? true
+                                    : formik?.values?.sraCompliance
+                                        ?.isOffersRecognizedPrograms
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : formik?.values?.sraCompliance
+                                        ?.recognizedPrograms?.[index]
+                                        ?.recognitionDocument
+                                        ?.isClarificationRequired === true
+                                    ? false
+                                    : true
                                 }
                                 name={`sraRecognitions[${index}].isSRAFile`}
                                 value={sra?.isSRAFile}
@@ -1785,6 +1889,12 @@ export default function AcademicInformationCollege({
                                     name={`sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`}
                                     multiline
                                     rows={2} // You can adjust this number based on the desired height
+                                    value={
+                                      getIn(
+                                        formik.values,
+                                        `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`
+                                      ) || ""
+                                    }
                                     onChange={(e) => {
                                       formik.setFieldValue(
                                         `sraCompliance.recognizedPrograms[${index}].recognitionDocument.clarificationResponse`,
@@ -1832,58 +1942,68 @@ export default function AcademicInformationCollege({
                               />
                             ) : null}
                           </Grid>
-                          {/* {index === values?.sraRecognitions.length - 1 && (
-                          <Grid
-                            size={12}
-                            display="flex"
-                            justifyContent="center"
-                            alignItems="center"
-                          >
-                            <Button
-                              variant="outlined"
-                              onClick={() => {
-                                const newSra = {
-                                  sraRecognition: "",
-                                  isSRAFile: "",
-                                  isSRAFileId: null,
-                                  isSRAFileUrl: null,
-                                };
-                                setFieldValue("sraRecognitions", [
-                                  ...values.sraRecognitions,
-                                  newSra,
-                                ]);
-                              }}
-                              sx={{
-                                color: "primary",
-                                px: 4,
-                                py: 1,
-                              }}
+                          {index === values?.sraRecognitions.length - 1 && (
+                            <Grid
+                              size={12}
+                              display="flex"
+                              justifyContent="center"
+                              alignItems="center"
                             >
-                              <AddIcon />
-                            </Button>
-                            {index !== 0 && (
-                              <IconButton
-                                aria-label="remove"
-                                sx={{ ml: 1 }}
+                              <Button
+                                disabled={
+                                  !formik?.values?.sraCompliance
+                                    ?.isOffersRecognizedPrograms
+                                    ?.isClarificationRequired || status
+                                }
+                                variant="outlined"
                                 onClick={() => {
-                                  const removedSrs =
-                                    values.sraRecognitions[index]
-                                      .sraRecognition;
-                                  const updated = [...values.sraRecognitions];
-                                  updated.splice(index, 1);
-                                  setFieldValue("sraRecognitions", updated);
-                                  setSelectedSrs((prev) =>
-                                    prev.filter((val) => val !== removedSrs)
-                                  );
+                                  const newSra = {
+                                    sraRecognition: "",
+                                    isSRAFile: "",
+                                    isSRAFileId: null,
+                                    isSRAFileUrl: null,
+                                  };
+                                  setFieldValue("sraRecognitions", [
+                                    ...values.sraRecognitions,
+                                    newSra,
+                                  ]);
                                 }}
-                                size="large"
-                                color="error"
+                                sx={{
+                                  color: "primary",
+                                  px: 4,
+                                  py: 1,
+                                }}
                               >
-                                <DeleteIcon />
-                              </IconButton>
-                            )}
-                          </Grid>
-                        )} */}
+                                <AddIcon />
+                              </Button>
+                              {index !== 0 && (
+                                <IconButton
+                                  disabled={
+                                    !formik?.values?.sraCompliance
+                                      ?.isOffersRecognizedPrograms
+                                      ?.isClarificationRequired || status
+                                  }
+                                  aria-label="remove"
+                                  sx={{ ml: 1 }}
+                                  onClick={() => {
+                                    const removedSrs =
+                                      values.sraRecognitions[index]
+                                        .sraRecognition;
+                                    const updated = [...values.sraRecognitions];
+                                    updated.splice(index, 1);
+                                    setFieldValue("sraRecognitions", updated);
+                                    setSelectedSrs((prev) =>
+                                      prev.filter((val) => val !== removedSrs)
+                                    );
+                                  }}
+                                  size="large"
+                                  color="error"
+                                >
+                                  <DeleteIcon />
+                                </IconButton>
+                              )}
+                            </Grid>
+                          )}
                         </Grid>
                       </Box>
                     </React.Fragment>
@@ -2393,25 +2513,32 @@ export default function AcademicInformationCollege({
                     >
                       {["Yes", "No", "Not Applicable"].map((option) => (
                         <FormControlLabel
+                          disabled={
+                            !formik?.values?.ugcRecognitionDetails?.[
+                              section.label
+                            ]?.recognitionStatus?.isClarificationRequired ||
+                            status
+                          }
                           key={option}
                           value={option}
                           control={<Radio sx={{ color: "grey" }} />}
-                          disabled={true}
                           label={t(option)}
                         />
                       ))}
                     </RadioGroup>
 
-                    {/* Clarification message for status */}
-                    {/* {formik?.values?.ugcRecognitionDetails?.[section.label]
-                      ?.recognitionStatus?.clarificationMessage && (
+                    {touched?.[section.name] && errors?.[section.name] && (
+                      <Typography color="error" variant="caption">
+                        {errors?.[section.name]}
+                      </Typography>
+                    )}
+
+                    {formik?.values?.ugcRecognitionDetails?.[section.label]
+                      ?.recognitionStatus?.isClarificationRequired &&
+                    !status ? (
                       <>
-                        <Typography
-                          component="div"
-                          color="error"
-                          variant="body2"
-                          sx={clarificationMessageStyle}
-                        >
+                        <Typography sx={clarificationMessageStyle}>
+                          Clarification Requested:{" "}
                           {
                             formik?.values?.ugcRecognitionDetails?.[
                               section.label
@@ -2421,33 +2548,30 @@ export default function AcademicInformationCollege({
                         <FormControl component="fieldset" fullWidth>
                           <TextField
                             sx={textAreaStyle}
-                           label={t("Clarification_Message")}
+                            label={t("Clarification_Message")}
                             multiline
                             rows={2}
                             name={`ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`}
-                            value={
-                              formik?.values?.ugcRecognitionDetails?.[
-                                section.label
-                              ]?.recognitionStatus?.clarificationResponse
-                            }
+                            value={getIn(
+                              values,
+                              `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                            )}
                             onChange={(e) =>
                               formik.setFieldValue(
                                 `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`,
                                 e.target.value
                               )
                             }
-                            error={
+                            error={Boolean(
                               getIn(
                                 formik.touched,
                                 `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
                               ) &&
-                              Boolean(
                                 getIn(
                                   formik.errors,
                                   `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
                                 )
-                              )
-                            }
+                            )}
                             helperText={
                               getIn(
                                 formik.touched,
@@ -2461,13 +2585,20 @@ export default function AcademicInformationCollege({
                           />
                         </FormControl>
                       </>
-                    )} */}
-
-                    {touched?.[section.name] && errors?.[section.name] && (
-                      <Typography color="error" variant="caption">
-                        {errors?.[section.name]}
-                      </Typography>
-                    )}
+                    ) : formik?.values?.ugcRecognitionDetails?.[section.label]
+                        ?.recognitionStatus?.isClarificationRequired &&
+                      status ? (
+                      <CommonMessageBox
+                        message={
+                          formik?.values?.ugcRecognitionDetails?.[section.label]
+                            ?.recognitionStatus?.clarificationMessage
+                        }
+                        reply={getIn(
+                          formik.values,
+                          `ugcRecognitionDetails.${section.label}.recognitionStatus.clarificationResponse`
+                        )}
+                      />
+                    ) : null}
                   </FormControl>
 
                   {/* Show file + date only if “Yes” */}
@@ -2478,10 +2609,19 @@ export default function AcademicInformationCollege({
                         <Box display="flex" mt={1}>
                           <MuiFileUploadComponent
                             disabled={
-                              !formik?.values?.ugcRecognitionDetails?.[
-                                section.label
-                              ]?.recognitionDocument?.isClarificationRequired ||
-                              status
+                              status === true
+                                ? true
+                                : formik?.values?.ugcRecognitionDetails?.[
+                                    section.label
+                                  ]?.recognitionStatus
+                                    ?.isClarificationRequired === true
+                                ? false
+                                : formik?.values?.ugcRecognitionDetails?.[
+                                    section.label
+                                  ]?.recognitionDocument
+                                    ?.isClarificationRequired === true
+                                ? false
+                                : true
                             }
                             name={`${section.name}File`}
                             value={values?.[`${section.name}File`]}
@@ -2629,10 +2769,19 @@ export default function AcademicInformationCollege({
 
                           <DatePicker
                             disabled={
-                              !formik?.values?.ugcRecognitionDetails?.[
-                                section.label
-                              ]?.dateOfRecognition?.isClarificationRequired ||
-                              status
+                              status === true
+                                ? true
+                                : formik?.values?.ugcRecognitionDetails?.[
+                                    section.label
+                                  ]?.recognitionStatus
+                                    ?.isClarificationRequired === true
+                                ? false
+                                : formik?.values?.ugcRecognitionDetails?.[
+                                    section.label
+                                  ]?.dateOfRecognition
+                                    ?.isClarificationRequired === true
+                                ? false
+                                : true
                             }
                             fullWidth
                             format="DD-MM-YYYY"
@@ -3050,9 +3199,6 @@ export default function AcademicInformationCollege({
                                       size={{
                                         xs: 12,
                                         md: 4,
-                                        xl: 3,
-                                        lg: 4,
-                                        sm: 4,
                                       }}
                                     >
                                       <Typography variant="subtitle1">
@@ -3205,8 +3351,7 @@ export default function AcademicInformationCollege({
                                       size={{
                                         xs: 12,
                                         md: 4,
-                                        xl: 3,
-                                        lg: 4,
+
                                         sm: 4,
                                       }}
                                     >
@@ -3357,8 +3502,7 @@ export default function AcademicInformationCollege({
                                       size={{
                                         xs: 12,
                                         md: 4,
-                                        xl: 3,
-                                        lg: 4,
+
                                         sm: 4,
                                       }}
                                     >
@@ -3511,8 +3655,7 @@ export default function AcademicInformationCollege({
                                         size={{
                                           xs: 12,
                                           md: 4,
-                                          xl: 2,
-                                          lg: 4,
+
                                           sm: 4,
                                         }}
                                       >
@@ -3670,8 +3813,6 @@ export default function AcademicInformationCollege({
                                       size={{
                                         xs: 12,
                                         md: 4,
-                                        xl: 3,
-                                        lg: 4,
                                         sm: 4,
                                       }}
                                     >
@@ -3833,8 +3974,7 @@ export default function AcademicInformationCollege({
                                         size={{
                                           xs: 12,
                                           md: 4,
-                                          xl: 2,
-                                          lg: 4,
+
                                           sm: 4,
                                         }}
                                       >

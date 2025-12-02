@@ -585,11 +585,6 @@ export default function BasicEligibilityCollege({
 
   return (
     <Box>
-      {/* <FeildShower
-        title="1. Basic Eligibility"
-        answered={answered}
-        total={total}
-      /> */}
       <PopupDialog
         open={openPopup}
         onClose={() => setOpenPopup(false)}
@@ -642,37 +637,12 @@ export default function BasicEligibilityCollege({
             </Grid>
             <Grid size={12}>
               <Typography variant="h6">
-                1.2 {t("Month_and_Year_of_Establishment_of_the_College")}{" "}
+                1.2 {t("Month_and_Year_of_Establishment_of_the_College")}
                 {requireSpan()}
                 <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
               </Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
-              {/* <TextField
-                disabled={!fieldEstablishmentInfoDate?.isClarificationRequired}
-                autoComplete="off"
-                required
-                label="Select date (MM-YYYY)"
-                name="doeotuDate"
-                type="month"
-                value={values?.doeotuDate}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                slotProps={{
-                  inputLabel: {
-                    shrink: true,
-                  },
-                  htmlInput: {
-                    max: maxYear,
-                  },
-                }}
-                placeholder="MM-YYYY"
-                helperText={touched?.doeotuDate && errors?.doeotuDate}
-                error={touched.doeotuDate && Boolean(errors.doeotuDate)}
-                sx={textField}
-                fullWidth
-              /> */}
-
+            <Grid size={{ xs: 12, md: 6 }}>
               <DatePicker
                 disabled={
                   !fieldEstablishmentInfoDate?.isClarificationRequired || status
@@ -760,7 +730,7 @@ export default function BasicEligibilityCollege({
                 />
               ) : null}
             </Grid>
-            <Grid size={{ xs: 12, md: 8 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 display={"flex"}
                 alignItems="center"
@@ -813,6 +783,7 @@ export default function BasicEligibilityCollege({
                     {fieldEstablishmentInfoDocument?.clarificationMessage}
                   </Typography>
                   <FormControl
+                    fullWidth
                     error={
                       touched.doeotuClarificationResponse &&
                       Boolean(errors.doeotuClarificationResponse)
@@ -895,24 +866,6 @@ export default function BasicEligibilityCollege({
                   <Box>
                     <HelpTooltip title="Year of graduation of latest Batch" />
                   </Box>
-
-                  {/* <YearDropdown
-                  disabled={
-                    !fieldEstablishmentInfoYear1?.isClarificationRequired
-                  }
-                  name="startYear1"
-                  label="Academic Year1"
-                  value={values?.startYear1}
-                  onChange={(val) => {
-                    setFieldValue("startYear1", val);
-                  }}
-                  minYear={minStartYear1}
-                  maxYear={maxYear}
-                  error={touched.startYear1 && Boolean(errors.startYear1)}
-                  helperText={touched.startYear1 && errors.startYear1}
-                  sx={textField}
-                  required
-                /> */}
                   <Grid item xs={12} md={6}>
                     <FormControl
                       fullWidth
@@ -1045,23 +998,7 @@ export default function BasicEligibilityCollege({
                       </FormHelperText>
                     </FormControl>
                   </Grid>
-                  {/* <YearDropdown
-                  disabled={
-                    !fieldEstablishmentInfoYear2?.isClarificationRequired
-                  }
-                  name="startYear2"
-                  label="Academic Year2"
-                  value={values?.startYear2}
-                  onChange={(val) => {
-                    setFieldValue("startYear2", val);
-                  }}
-                  minYear={minStartYear2}
-                  maxYear={maxYear}
-                  error={touched.startYear2 && Boolean(errors.startYear2)}
-                  helperText={touched.startYear2 && errors.startYear2}
-                  sx={textField}
-                  required
-                /> */}
+
                   {fieldEstablishmentInfoYear2?.isClarificationRequired &&
                   !status ? (
                     <>

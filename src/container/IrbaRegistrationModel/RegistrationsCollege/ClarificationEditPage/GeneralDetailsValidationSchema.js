@@ -775,6 +775,7 @@ export const AcademicValidationSchema = Yup.object({
     is: "yes",
     then: (s) => s.required("File is required for Section 2(f)"),
   }),
+
   section2fDate: Yup.string()
     .nullable()
     .when("section2f", {
@@ -785,10 +786,12 @@ export const AcademicValidationSchema = Yup.object({
   section12B: Yup.string().required(
     "Please select an option for Section 12(B)"
   ),
+
   section12BFileId: Yup.string().when("section12B", {
     is: "yes",
     then: (s) => s.required("File is required for Section 12(B)"),
   }),
+
   section12BDate: Yup.string()
     .nullable()
     .when("section12B", {
