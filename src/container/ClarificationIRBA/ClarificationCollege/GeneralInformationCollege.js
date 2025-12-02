@@ -334,16 +334,20 @@ export default function GeneralInformationCollege({
     const isLocked = (key) => cData[key]?.isClarificationRequired === true;
 
     // --- 2.8 Minority Status Logic ---
-    // Parent: minorityStatus (Radio: Yes/No)
-    // Child: minorityStatusYes (File Upload)
-
     const isMinorityParentActive = isLocked("minorityStatus");
     const isMinorityChildActive = isLocked("minorityStatusYes");
+    // --- 2.9 Nature of College Logic ---
+    const isNatureParentActive = isLocked("natureByManagement");
+    const isNatureChildActive = isLocked("natureOfFunding");
 
     return {
       minorityStatus: {
-        lockParent: isMinorityChildActive, // Disable Parent button if Child has clarification
-        lockChild: isMinorityParentActive, // Disable Child button if Parent has clarification
+        lockParent: isMinorityChildActive,
+        lockChild: isMinorityParentActive,
+      },
+      natureByManagement: {
+        lockParent: isNatureChildActive, // Disable Parent (Radio) if Child (Dropdown) has clarification
+        lockChild: isNatureParentActive, // Disable Child (Dropdown) if Parent (Radio) has clarification
       },
     };
   }, [formik.values.clarificationData]);
@@ -1267,6 +1271,10 @@ fieldId="dataVerClasr"
                 fieldLabel="Nature of the College by Management"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
+                // LOCK PARENT: Disable if Child (natureOfFunding) has clarification
+                isClarificationDisabled={
+                  clarificationLocks.natureByManagement.lockParent
+                }
               >
                 <FormControl component="fieldset">
                   <RadioGroup
@@ -1301,6 +1309,10 @@ fieldId="dataVerClasr"
                   fieldLabel="nature by management"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
+                  // LOCK CHILD: Disable if Parent (natureByManagement) has clarification
+                  isClarificationDisabled={
+                    clarificationLocks.natureByManagement.lockChild
+                  }
                 >
                   <SelectDropdown
                     disabled={clarificationId}
