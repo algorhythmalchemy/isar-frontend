@@ -138,7 +138,8 @@ const Staff = () => {
   };
 
   const handleSelect = (user) => {
-    setSelectedUserId(user.lastName);
+    // setSelectedUserId(user.lastName);
+    setSelectedUserId(user.userName);
     setSelectedUserEmail(user.email);
     setSelectedUserName(user.firstName);
     setOpenViewDialog(false);
