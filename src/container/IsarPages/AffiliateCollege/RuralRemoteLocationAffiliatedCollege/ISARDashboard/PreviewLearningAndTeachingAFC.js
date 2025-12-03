@@ -106,7 +106,16 @@ const PreviewLearningAndTeachingAFC = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("5.1 Pedagogical Approaches")}
@@ -132,7 +141,16 @@ const PreviewLearningAndTeachingAFC = ({ formData }) => {
 
       {/* 5.2 Learning Management System */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("5.2 Learning Management System")}
@@ -160,7 +178,16 @@ const PreviewLearningAndTeachingAFC = ({ formData }) => {
 
       {/* 5.3 Internships,Projects, etc */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("5.3 Internships,Projects, etc")}
@@ -172,13 +199,28 @@ const PreviewLearningAndTeachingAFC = ({ formData }) => {
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {t(
                       "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
                     )}
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -229,7 +271,16 @@ const PreviewLearningAndTeachingAFC = ({ formData }) => {
 
       {/* 5.4 Catering to Learning Diversity */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {t("5.4 Catering to Learning Diversity")}
