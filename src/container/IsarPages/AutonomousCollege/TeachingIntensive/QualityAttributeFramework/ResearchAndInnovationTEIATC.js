@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -29,7 +28,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 
 const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -192,7 +190,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                       "Sponsorship to conferences / seminars, etc. to be avoided",
                       "The duration of the grant period should fall within the assessment period",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -201,7 +199,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {"9.1 External Research Grants"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -211,7 +209,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                         "Sponsorship to conferences / seminars, etc. to be avoided",
                         "The duration of the grant period should fall within the assessment period",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -227,9 +225,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project  during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -241,9 +239,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -255,7 +253,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -263,7 +261,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                           "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies",
                           "Proof of bank transaction for grants received from non-government sources",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -355,12 +353,12 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {"9.2 Research Publications"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Calendar year publications to be considered (Jan-Dec)"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -373,9 +371,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                  )}
+                  }
                 </Typography>
 
                 <FormControl fullWidth sx={{ mb: 3 }}>
@@ -385,9 +383,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                   />
                 </FormControl>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -400,9 +398,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl fullWidth sx={{ mb: 3 }}>
                   <AutoFieldText
@@ -411,9 +409,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                   />
                 </FormControl>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -425,7 +423,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -435,7 +433,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                           "First page of books/chapters showing author affiliation and ISBN to be provided",
                           "Any other document in support the claim, if any",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -515,15 +513,15 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
-              <HelpTooltip title={t("INFLIBNET will be verifying the data")} />
+              <Typography variant="h6">{"9.3 Research Quality"}</Typography>
+              <HelpTooltip title={"INFLIBNET will be verifying the data"} />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.3.1 Institutional h-indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
                 <FormControl fullWidth sx={{ mb: 3 }}>
                   <AutoFieldText
@@ -541,9 +539,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.3.2 Institutional citation indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
                 <FormControl fullWidth sx={{ mb: 3 }}>
                   <AutoFieldText
@@ -583,7 +581,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                       "Consultancy fee from any sister institution / same Trust will not be considered.",
                       "Corporate training is inclusive of all monetized training",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -592,7 +590,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.4 Consultancy and Training")}
+                  {"9.4 Consultancy and Training"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -602,7 +600,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                         "Consultancy fee from any sister institution / same Trust will not be considered.",
                         "Corporate training is inclusive of all monetized training",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -627,9 +625,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               {/* 9.4.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1 Number of consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -642,9 +640,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               {/* 9.4.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.2 Revenue generated through consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -659,9 +657,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               {/* 9.4.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "9.4.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* <Typography variant="body1" gutterBottom>
                   {t(
@@ -679,9 +677,9 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               {/* 9.4.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.4 Revenue generated through training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -696,7 +694,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -706,7 +704,7 @@ const ResearchAndInnovationTEIATC = ({ setCountValue }) => {
                           "Certified list of Training Programmes conducted along with brief reports with date and captions",
                           "Proof of bank transactions for funds received highlighting the same",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }

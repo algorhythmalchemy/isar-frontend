@@ -9,8 +9,6 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -45,7 +43,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewQAFTEIATC = () => {
-  const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -430,7 +427,7 @@ const PreviewQAFTEIATC = () => {
       <Box>
         {/* A. Input Attribute */}
         <Paper elevation={3} sx={{ padding: 2, marginBottom: 2 }}>
-          <Typography variant="h6">{t("A. Input Attribute")}</Typography>
+          <Typography variant="h6">{"A. Input Attribute"}</Typography>
         </Paper>
 
         {/* 1. Curriculum */}
@@ -447,7 +444,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("1. Curriculum")}</Typography>
+            <Typography>{"1. Curriculum"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewCurriculumTEIATC formData={previewData?.curriculum} />
@@ -468,7 +465,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("2. Faculty Resources")}</Typography>
+            <Typography>{"2. Faculty Resources"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewFacultyResourcesTEIATC formData={previewData?.faculty} />
@@ -489,7 +486,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("3. Infrastructure")}</Typography>
+            <Typography>{"3. Infrastructure"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewInfrastructureTEIATC
@@ -512,7 +509,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("4. Financial Resources & Management")}</Typography>
+            <Typography>{"4. Financial Resources & Management"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewFinancialResourcesTEIATC
@@ -523,7 +520,7 @@ const PreviewQAFTEIATC = () => {
 
         {/* B. Process Attribute */}
         <Paper elevation={3} sx={{ padding: 2, marginTop: 3, marginBottom: 2 }}>
-          <Typography variant="h6">{t("B. Process Attribute")}</Typography>
+          <Typography variant="h6">{"B. Process Attribute"}</Typography>
         </Paper>
 
         {/* 5. Learning And Teaching */}
@@ -540,7 +537,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("5. Learning & Teaching")}</Typography>
+            <Typography>{"5. Learning & Teaching"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewLearningAndTeachingTEIATC
@@ -563,7 +560,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("6. Extended Curricular Engagements")}</Typography>
+            <Typography>{"6. Extended Curricular Engagements"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewExtendedCurricularTEIATC
@@ -586,7 +583,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("7. Governance & Administration")}</Typography>
+            <Typography>{"7. Governance & Administration"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewGovernanceAndAdministrationTEIATC
@@ -597,7 +594,7 @@ const PreviewQAFTEIATC = () => {
 
         {/* C. Outcome Attribute */}
         <Paper elevation={3} sx={{ padding: 2, marginTop: 3, marginBottom: 2 }}>
-          <Typography variant="h6">{t("C. Outcome Attribute")}</Typography>
+          <Typography variant="h6">{"C. Outcome Attribute"}</Typography>
         </Paper>
 
         {/* 8. Student Outcomes */}
@@ -614,7 +611,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("8. Student Outcomes")}</Typography>
+            <Typography>{"8. Student Outcomes"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewStudentOutcomesTEIATC
@@ -637,7 +634,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("9. Research & Innovation Outcomes")}</Typography>
+            <Typography>{"9. Research & Innovation Outcomes"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewResearchAndInnovationTEIATC
@@ -661,7 +658,7 @@ const PreviewQAFTEIATC = () => {
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>
-              {t("10. Sustainability Outcomes including Green Initiatives")}
+              {"10. Sustainability Outcomes including Green Initiatives"}
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
@@ -673,7 +670,7 @@ const PreviewQAFTEIATC = () => {
 
         {/* D. Extended Attribute */}
         <Paper elevation={3} sx={{ padding: 2, marginTop: 3, marginBottom: 2 }}>
-          <Typography variant="h6">{t("D. Extended Attribute")}</Typography>
+          <Typography variant="h6">{"D. Extended Attribute"}</Typography>
         </Paper>
 
         {/* 11. Uniqueness Impact */}
@@ -690,7 +687,7 @@ const PreviewQAFTEIATC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("11. Uniqueness‑Impact/Situatedness")}</Typography>
+            <Typography>{"11. Uniqueness‑Impact/Situatedness"}</Typography>
           </AccordionSummary>
           <AccordionDetails>
             <PreviewUniquenessImpactTEIATC

@@ -17,8 +17,6 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -31,7 +29,6 @@ import { PreviewFile } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewExtendedProfileTEIATC = () => {
-  const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -86,7 +83,7 @@ const PreviewExtendedProfileTEIATC = () => {
             onClick={handlePreview}
             loading={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </React.Fragment>
       );
@@ -151,9 +148,9 @@ const PreviewExtendedProfileTEIATC = () => {
               id=""
             >
               <Typography variant="body1">
-                {t(
+                {
                   "1. Number of students on roll year-wise during the last three years"
-                )}
+                }
               </Typography>
             </AccordionSummary>
             <AccordionDetails>
@@ -165,16 +162,16 @@ const PreviewExtendedProfileTEIATC = () => {
                 >
                   <TableHead>
                     <TableRow>
-                      <TableCell>{t("Academic Years")}</TableCell>
-                      <TableCell align="right">{t("Year-1")}</TableCell>
-                      <TableCell align="right">{t("Year-2")}</TableCell>
-                      <TableCell align="right">{t("Year-3")}</TableCell>
+                      <TableCell>{"Academic Years"}</TableCell>
+                      <TableCell align="right">{"Year-1"}</TableCell>
+                      <TableCell align="right">{"Year-2"}</TableCell>
+                      <TableCell align="right">{"Year-3"}</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     <TableRow>
                       <TableCell component="th" scope="row">
-                        {t("Number of students")}
+                        {"Number of students"}
                       </TableCell>
                       <TableCell align="right">
                         {previewData.lastThreeYearStudentsCountYear1}
@@ -190,7 +187,7 @@ const PreviewExtendedProfileTEIATC = () => {
                 </Table>
               </TableContainer>
               <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
+                {"Supporting Document"}:{" "}
                 {formatDisplayValue(
                   previewData.lastThreeYearStudentCountSupportingDocuments[0]
                     ?.fileId,
@@ -218,9 +215,9 @@ const PreviewExtendedProfileTEIATC = () => {
               id=""
             >
               <Typography variant="body1">
-                {t(
+                {
                   "2. Number of full-time teachers on rolls year-wise during the last three years"
-                )}
+                }
               </Typography>
             </AccordionSummary>
             <AccordionDetails>
@@ -232,16 +229,16 @@ const PreviewExtendedProfileTEIATC = () => {
                 >
                   <TableHead>
                     <TableRow>
-                      <TableCell>{t("Academic Years")}</TableCell>
-                      <TableCell align="right">{t("Year-1")}</TableCell>
-                      <TableCell align="right">{t("Year-2")}</TableCell>
-                      <TableCell align="right">{t("Year-3")}</TableCell>
+                      <TableCell>{"Academic Years"}</TableCell>
+                      <TableCell align="right">{"Year-1"}</TableCell>
+                      <TableCell align="right">{"Year-2"}</TableCell>
+                      <TableCell align="right">{"Year-3"}</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
                     <TableRow>
                       <TableCell component="th" scope="row">
-                        {t("Number of full-time teachers")}
+                        {"Number of full-time teachers"}
                       </TableCell>
                       <TableCell align="right">
                         {previewData.lastThreeYearTeachersCountYear1}
@@ -257,7 +254,7 @@ const PreviewExtendedProfileTEIATC = () => {
                 </Table>
               </TableContainer>
               <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
+                {"Supporting Document"}:{" "}
                 {formatDisplayValue(
                   previewData.lastThreeYearTeachersCountSupportingDocuments[0]
                     ?.fileId,
@@ -285,18 +282,18 @@ const PreviewExtendedProfileTEIATC = () => {
               id=""
             >
               <Typography variant="body1">
-                {t(
+                {
                   "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
-                )}
+                }
               </Typography>
             </AccordionSummary>
             <AccordionDetails>
               <Typography variant="body1">
-                {t("Number of full-time teachers")}:{" "}
+                {"Number of full-time teachers"}:{" "}
                 {previewData.lastThreeYearTeachersWithoutRepeatCount}
               </Typography>
               <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
+                {"Supporting Document"}:{" "}
                 {formatDisplayValue(
                   previewData
                     .lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
@@ -325,18 +322,18 @@ const PreviewExtendedProfileTEIATC = () => {
               id=""
             >
               <Typography variant="body1">
-                {t(
+                {
                   "4. Number of courses (without repeat count) across all the programmes during the last three years."
-                )}
+                }
               </Typography>
             </AccordionSummary>
             <AccordionDetails>
               <Typography variant="body1">
-                {t("Number of courses")}:{" "}
+                {"Number of courses"}:{" "}
                 {previewData.numberOfCoursesWithoutRepeatCount}
               </Typography>
               <Typography variant="body2" mt={1.5}>
-                {t("Supporting Document")}:{" "}
+                {"Supporting Document"}:{" "}
                 {formatDisplayValue(
                   previewData
                     .numberOfCoursesWithoutRepeatCountSupportingDocuments[0]
@@ -348,7 +345,7 @@ const PreviewExtendedProfileTEIATC = () => {
           </Accordion>
         </Box>
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );
