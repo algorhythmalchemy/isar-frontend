@@ -103,7 +103,7 @@ const PreviewExtendedProfileAFC = () => {
 
   const fetchExtendedProfile = () => {
     setLoading(true);
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);
@@ -180,45 +180,45 @@ const PreviewExtendedProfileAFC = () => {
                     p: 2,
                   }}
                 >
-                  <Table
-                    sx={{ minWidth: 650 }}
-                    size="small"
-                    aria-label="a dense table"
-                  >
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>{t("Academic Years")}</TableCell>
-                        <TableCell align="right">{t("Year-1")}</TableCell>
-                        <TableCell align="right">{t("Year-2")}</TableCell>
-                        <TableCell align="right">{t("Year-3")}</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      <TableRow>
-                        <TableCell component="th" scope="row">
-                          {t("Number of students")}
-                        </TableCell>
-                        <TableCell align="right">
-                          {previewData.lastThreeYearStudentsCountYear1}
-                        </TableCell>
-                        <TableCell align="right">
-                          {previewData.lastThreeYearStudentsCountYear2}
-                        </TableCell>
-                        <TableCell align="right">
-                          {previewData.lastThreeYearStudentsCountYear3}
-                        </TableCell>
-                      </TableRow>
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-                <Typography variant="body2" mt={1.5}>
-                  {t("Supporting Document")}:{" "}
-                  {formatDisplayValue(
-                    previewData.lastThreeYearStudentCountSupportingDocuments[0]
-                      ?.fileId,
-                    "file"
-                  )}
-                </Typography>
+                <Table
+                  sx={{ minWidth: 650 }}
+                  size="small"
+                  aria-label="a dense table"
+                >
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>{t("Academic Years")}</TableCell>
+                      <TableCell align="right">{t("Year-1")}</TableCell>
+                      <TableCell align="right">{t("Year-2")}</TableCell>
+                      <TableCell align="right">{t("Year-3")}</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell component="th" scope="row">
+                        {t("Number of students")}
+                      </TableCell>
+                      <TableCell align="right">
+                        {previewData.lastThreeYearStudentsCountYear1}
+                      </TableCell>
+                      <TableCell align="right">
+                        {previewData.lastThreeYearStudentsCountYear2}
+                      </TableCell>
+                      <TableCell align="right">
+                        {previewData.lastThreeYearStudentsCountYear3}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </TableContainer>
+              <Typography variant="body2" mt={1.5}>
+                {t("Supporting Document")}:{" "}
+                {formatDisplayValue(
+                  previewData.lastThreeYearStudentCountSupportingDocuments[0]
+                    ?.fileId,
+                  "file"
+                )}
+              </Typography>
               </Box>
             </AccordionDetails>
           </Accordion>
@@ -270,45 +270,45 @@ const PreviewExtendedProfileAFC = () => {
                     p: 2,
                   }}
                 >
-                  <Table
-                    sx={{ minWidth: 650 }}
-                    size="small"
-                    aria-label="a dense table"
-                  >
-                    <TableHead>
-                      <TableRow>
-                        <TableCell>{t("Academic Years")}</TableCell>
-                        <TableCell align="right">{t("Year-1")}</TableCell>
-                        <TableCell align="right">{t("Year-2")}</TableCell>
-                        <TableCell align="right">{t("Year-3")}</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      <TableRow>
-                        <TableCell component="th" scope="row">
-                          {t("Number of full-time teachers")}
-                        </TableCell>
-                        <TableCell align="right">
-                          {previewData.lastThreeYearTeachersCountYear1}
-                        </TableCell>
-                        <TableCell align="right">
-                          {previewData.lastThreeYearTeachersCountYear2}
-                        </TableCell>
-                        <TableCell align="right">
-                          {previewData.lastThreeYearTeachersCountYear3}
-                        </TableCell>
-                      </TableRow>
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-                <Typography variant="body2" mt={1.5}>
-                  {t("Supporting Document")}:{" "}
-                  {formatDisplayValue(
-                    previewData.lastThreeYearTeachersCountSupportingDocuments[0]
-                      ?.fileId,
-                    "file"
-                  )}
-                </Typography>
+                <Table
+                  sx={{ minWidth: 650 }}
+                  size="small"
+                  aria-label="a dense table"
+                >
+                  <TableHead>
+                    <TableRow>
+                      <TableCell>{t("Academic Years")}</TableCell>
+                      <TableCell align="right">{t("Year-1")}</TableCell>
+                      <TableCell align="right">{t("Year-2")}</TableCell>
+                      <TableCell align="right">{t("Year-3")}</TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell component="th" scope="row">
+                        {t("Number of full-time teachers")}
+                      </TableCell>
+                      <TableCell align="right">
+                        {previewData.lastThreeYearTeachersCountYear1}
+                      </TableCell>
+                      <TableCell align="right">
+                        {previewData.lastThreeYearTeachersCountYear2}
+                      </TableCell>
+                      <TableCell align="right">
+                        {previewData.lastThreeYearTeachersCountYear3}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </TableContainer>
+              <Typography variant="body2" mt={1.5}>
+                {t("Supporting Document")}:{" "}
+                {formatDisplayValue(
+                  previewData.lastThreeYearTeachersCountSupportingDocuments[0]
+                    ?.fileId,
+                  "file"
+                )}
+              </Typography>
               </Box>
             </AccordionDetails>
           </Accordion>
@@ -351,19 +351,19 @@ const PreviewExtendedProfileAFC = () => {
                   backgroundColor: "#fff",
                 }}
               >
-                <Typography variant="body1">
-                  {t("Number of full-time teachers")}:{" "}
-                  {previewData.lastThreeYearTeachersWithoutRepeatCount}
-                </Typography>
-                <Typography variant="body2" mt={1.5}>
-                  {t("Supporting Document")}:{" "}
-                  {formatDisplayValue(
-                    previewData
-                      .lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
-                      ?.fileId,
-                    "file"
-                  )}
-                </Typography>
+              <Typography variant="body1">
+                {t("Number of full-time teachers")}:{" "}
+                {previewData.lastThreeYearTeachersWithoutRepeatCount}
+              </Typography>
+              <Typography variant="body2" mt={1.5}>
+                {t("Supporting Document")}:{" "}
+                {formatDisplayValue(
+                  previewData
+                    .lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
+                    ?.fileId,
+                  "file"
+                )}
+              </Typography>
               </Box>
             </AccordionDetails>
           </Accordion>

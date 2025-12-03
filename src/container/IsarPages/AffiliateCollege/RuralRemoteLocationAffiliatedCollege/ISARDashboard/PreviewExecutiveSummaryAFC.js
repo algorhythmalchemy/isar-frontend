@@ -45,7 +45,7 @@ const PreviewExecutiveSummaryAFC = () => {
 
   const fetchExecutiveSummary = () => {
     setLoading(true);
-    getExecutiveSummary(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);
@@ -113,7 +113,7 @@ const PreviewExecutiveSummaryAFC = () => {
                   backgroundColor: "#fff",
                 }}
               >
-                {parse(previewData.visionMissionHistory)}
+              {parse(previewData.visionMissionHistory)}
               </Box>
             </AccordionDetails>
           </Accordion>
@@ -156,7 +156,7 @@ const PreviewExecutiveSummaryAFC = () => {
                   backgroundColor: "#fff",
                 }}
               >
-                {parse(previewData.achievementResearchDevelopment)}
+              {parse(previewData.achievementResearchDevelopment)}
               </Box>
             </AccordionDetails>
           </Accordion>
@@ -199,7 +199,7 @@ const PreviewExecutiveSummaryAFC = () => {
                   backgroundColor: "#fff",
                 }}
               >
-                {parse(previewData.strengthWeaknessOpportunitiesChallenges)}
+              {parse(previewData.strengthWeaknessOpportunitiesChallenges)}
               </Box>
             </AccordionDetails>
           </Accordion>
@@ -240,7 +240,7 @@ const PreviewExecutiveSummaryAFC = () => {
                   backgroundColor: "#fff",
                 }}
               >
-                {parse(previewData.futureStrategicInititives)}
+              {parse(previewData.futureStrategicInititives)}
               </Box>
             </AccordionDetails>
           </Accordion>

@@ -103,7 +103,7 @@ const PreviewQAFAFC = () => {
   const fetchCurriculumAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getCurriculum(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getCurriculum(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, curriculum: res }));
@@ -131,7 +131,7 @@ const PreviewQAFAFC = () => {
   const fetchFacultyResourcesAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getFacultyResources(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getFacultyResources(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, faculty: res }));
@@ -159,7 +159,7 @@ const PreviewQAFAFC = () => {
   const fetchInfrasturctureAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getInfrastructure(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getInfrastructure(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, infrastructure: res }));
@@ -187,7 +187,7 @@ const PreviewQAFAFC = () => {
   const fetchFinancialResourcesAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, financialResource: res }));
@@ -215,7 +215,7 @@ const PreviewQAFAFC = () => {
   const fetchLearningAndTeachingAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getLearningTeaching(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getLearningTeaching(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, learningTeaching: res }));
@@ -243,7 +243,7 @@ const PreviewQAFAFC = () => {
   const fetchExtendedCurricularAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({ ...prev, extendedCurricular: res }));
@@ -271,7 +271,7 @@ const PreviewQAFAFC = () => {
   const fetchGovernanceAndAdministrationAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getGovernanceAdministration(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -302,7 +302,7 @@ const PreviewQAFAFC = () => {
   const fetchStudentOutcomesAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getStudentOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getStudentOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -333,7 +333,7 @@ const PreviewQAFAFC = () => {
   const fetchResearchAndInnovationAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -364,7 +364,7 @@ const PreviewQAFAFC = () => {
   const fetchSustainabilityOutcomesAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({
@@ -395,7 +395,7 @@ const PreviewQAFAFC = () => {
   const fetchUniquenessImpactAFC = () => {
     if (!InstId) return;
     setLoading(true);
-    getUniquenessImpact(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData((prev) => ({

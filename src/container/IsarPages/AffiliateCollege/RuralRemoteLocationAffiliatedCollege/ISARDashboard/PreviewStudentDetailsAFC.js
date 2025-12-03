@@ -98,7 +98,7 @@ const PreviewStudentDetailsAFC = () => {
 
   const fetchStudentDetails = () => {
     setLoading(true);
-    getStudentDetails(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getStudentDetails(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);

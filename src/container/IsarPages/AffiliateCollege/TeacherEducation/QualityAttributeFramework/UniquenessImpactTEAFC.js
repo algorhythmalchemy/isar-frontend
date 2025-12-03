@@ -97,7 +97,7 @@ const UniquenessImpactTEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
-    getUniquenessImpact(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getUniquenessImpact(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(1);

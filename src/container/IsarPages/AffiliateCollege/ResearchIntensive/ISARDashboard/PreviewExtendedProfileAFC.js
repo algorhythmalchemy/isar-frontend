@@ -103,7 +103,7 @@ const PreviewExtendedProfileAFC = () => {
 
   const fetchExtendedProfile = () => {
     setLoading(true);
-    getExtendedProfile(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);

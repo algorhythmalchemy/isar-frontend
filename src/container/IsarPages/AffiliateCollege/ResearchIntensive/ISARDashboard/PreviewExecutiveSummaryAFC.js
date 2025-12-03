@@ -45,7 +45,7 @@ const PreviewExecutiveSummaryAFC = () => {
 
   const fetchExecutiveSummary = () => {
     setLoading(true);
-    getExecutiveSummary(InstId, API_VARIANT_TYPE?.AFFILIATE)
+    getExecutiveSummary(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
           setPreviewData(res);
