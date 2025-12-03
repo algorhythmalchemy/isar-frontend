@@ -337,16 +337,23 @@ export default function GeneralInformation({
     const isLocked = (key) => cData[key]?.isClarificationRequired === true;
 
     // --- 2.12 Minority Status Logic ---
-    // Parent: minorityStatus (Radio: Yes/No)
-    // Child: minorityStatusYes (File Upload)
-
     const isMinorityParentActive = isLocked("minorityStatus");
     const isMinorityChildActive = isLocked("minorityStatusYes");
+    const isGenderParentActive = isLocked("genderSpecific");
+    const isGenderChildActive =
+      isLocked("maleStudents") ||
+      isLocked("femaleStudents") ||
+      isLocked("transgenderStudents");
 
     return {
       minorityStatus: {
-        lockParent: isMinorityChildActive, // Disable Parent button if Child has clarification
-        lockChild: isMinorityParentActive, // Disable Child button if Parent has clarification
+        lockParent: isMinorityChildActive,
+        lockChild: isMinorityParentActive,
+      },
+      // New logic for Gender vs Student counts
+      genderStats: {
+        lockParent: isGenderChildActive, // Lock Gender Dropdown if student counts have clarification
+        lockChild: isGenderParentActive, // Lock Student inputs if Gender Dropdown has clarification
       },
     };
   }, [formik.values.clarificationData]);
@@ -1278,6 +1285,8 @@ export default function GeneralInformation({
               </ClarifiableField>
             </Box>
           </Grid>
+
+          {/* 2.11 Gender Specific (PARENT) */}
           <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" gutterBottom>
               2.11 {t("Specify_the_University_by_Gender")} {requireSpan()}
@@ -1290,6 +1299,10 @@ export default function GeneralInformation({
                 fieldLabel="Select"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
+                // LOCK PARENT: Disable if any Child (Student Counts) has clarification
+                isClarificationDisabled={
+                  clarificationLocks.genderStats.lockParent
+                }
               >
                 <SelectDropdown
                   disabled={clarificationId}
@@ -1324,13 +1337,11 @@ export default function GeneralInformation({
                   fieldLabel=" Minority Status of the University"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
-                  // ADDED LOCK: Disable if Child (file) has clarification
                   isClarificationDisabled={
                     clarificationLocks.minorityStatus.lockParent
                   }
                 >
                   <RadioGroup
-                    //  disabled={isFieldDisabled("minorityStatus")}
                     disabled={clarificationId}
                     row
                     name="minorityStatus"
@@ -1352,7 +1363,6 @@ export default function GeneralInformation({
                   </RadioGroup>
                 </ClarifiableField>
               </FormControl>
-              {/* </ClarifiableField> */}
             </Box>
           </Grid>
           {values?.minorityStatus === "yes" && (
@@ -1369,7 +1379,6 @@ export default function GeneralInformation({
                   fieldLabel="Upload file"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
-                  // ADDED LOCK: Disable if Parent (Radio) has clarification
                   isClarificationDisabled={
                     clarificationLocks.minorityStatus.lockChild
                   }
@@ -1468,8 +1477,8 @@ export default function GeneralInformation({
               </ClarifiableField>
             </Box>
           </Grid>
-          {/* 12-15 Student counts */}
 
+          {/* 2.15 Student counts (CHILD) */}
           <Grid size={12}>
             <Typography variant="h6" gutterBottom>
               2.15 {t("Number_of_students_on_roll_by_gender")} {requireSpan()}
@@ -1519,6 +1528,10 @@ export default function GeneralInformation({
                       fieldLabel={placeholder}
                       values={values}
                       openClarificationDialog={openClarificationDialog}
+                      // LOCK CHILD: Disable if Parent (Gender Dropdown) has clarification
+                      isClarificationDisabled={
+                        clarificationLocks.genderStats.lockChild
+                      }
                     >
                       <TextField
                         disabled={clarificationId}

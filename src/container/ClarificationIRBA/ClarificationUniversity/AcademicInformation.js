@@ -108,7 +108,6 @@ export default function AcademicInformation({
     isministryFile: "parentMinistryJurisdiction.jurisdictionDocument",
 
     // 3.5 Academic Programme Details
-
     // Part 1: Level-wise program counts
     "programmes[${index}].level":
       "academicProgramDetails.totalProgramsByLevel[${index}].level",
@@ -174,7 +173,6 @@ export default function AcademicInformation({
     };
 
     const savePayload = getClarificationPayload(updatedFormikValues2);
-    console.log("savePayload", savePayload);
 
     setPayload(savePayload);
     await formik.setFieldValue("clarificationData", newClarificationData);
@@ -234,7 +232,6 @@ export default function AcademicInformation({
       isSRAFileSize: 2,
       isSRAFileType: ".pdf",
 
-      // ✅ New field added here
       isRecognized: "",
 
       hasRegionalCentre: "",
@@ -337,21 +334,15 @@ export default function AcademicInformation({
   const handlePreData = async (data) => {
     await handleAcademicInfoUni(formik, data);
 
-    // 2. FIX: Only extract the STRING name, do not set the whole object
     if (data?.parentMinistryJurisdiction?.nameOfTheMinistry) {
       const ministryObj = data.parentMinistryJurisdiction.nameOfTheMinistry;
 
-      // Check if we have a Central Ministry Name and set it
       if (ministryObj.centralMinistryName) {
-        // CHANGE HERE: Set only the string name
         await formik.setFieldValue(
           "nameofministry",
           ministryObj.centralMinistryName
         );
-      }
-      // Fallback for State if needed
-      else if (ministryObj.stateMinistryName) {
-        // CHANGE HERE: Set only the string name
+      } else if (ministryObj.stateMinistryName) {
         await formik.setFieldValue(
           "nameofministry",
           ministryObj.stateMinistryName
@@ -392,8 +383,6 @@ export default function AcademicInformation({
     const isLocked = (key) => cData[key]?.isClarificationRequired === true;
 
     // --- 3.1 Logic ---
-    // Parent: isOffersRecognizedPrograms
-    // Children: sraRecognitions[...]
     const is31ParentActive = isLocked("isOffersRecognizedPrograms");
     const is31ChildActive = values.sraRecognitions?.some(
       (item, idx) =>
@@ -402,8 +391,6 @@ export default function AcademicInformation({
     );
 
     // --- 3.2 Logic ---
-    // Parent: isRecognized
-    // Children: campuses[...]
     const is32ParentActive = isLocked("isRecognized");
     const is32ChildActive = values.campuses?.some(
       (item, idx) =>
@@ -415,7 +402,6 @@ export default function AcademicInformation({
     );
 
     // --- 3.3 Logic (UGC Sections) ---
-    // Per section: Parent (Status) vs Children (File, Date)
     const getUgcLocks = (sectionName) => {
       const parentActive = isLocked(sectionName);
       const childActive =
@@ -427,13 +413,35 @@ export default function AcademicInformation({
     };
 
     // --- 3.4 Logic ---
-    // Parent: isUnderJurisdiction
-    // Children: isUniversitystatecentral, nameofministry, isministryFile
     const is34ParentActive = isLocked("isUnderJurisdiction");
     const is34ChildActive =
       isLocked("isUniversitystatecentral") ||
       isLocked("nameofministry") ||
       isLocked("isministryFile");
+
+    // --- 3.5 Programme Details Logic ---
+    const section3_5_Programmes = (values.programmes || []).map(
+      (prog, pIndex) => {
+        const parentKey = `programmes[${pIndex}].numberOfProgrammes`;
+        const isParentLocked = isLocked(parentKey);
+
+        // Check if ANY child field in ANY discipline row for this programme is locked
+        const isAnyChildLocked = prog.disciplines?.some((disc, dIndex) => {
+          const prefix = `programmes[${pIndex}].disciplines[${dIndex}]`;
+          return (
+            isLocked(`${prefix}.degree`) ||
+            isLocked(`${prefix}.department`) ||
+            isLocked(`${prefix}.specialization`) ||
+            isLocked(`${prefix}.sRARecognition`)
+          );
+        });
+
+        return {
+          lockParent: isAnyChildLocked,
+          lockChildren: isParentLocked,
+        };
+      }
+    );
 
     return {
       section3_1: {
@@ -453,12 +461,12 @@ export default function AcademicInformation({
         lockParent: is34ChildActive,
         lockChild: is34ParentActive,
       },
+      section3_5_Programmes, 
     };
   }, [formik.values.clarificationData, values]);
   // =============== END CLARIFICATION LOCK LOGIC ===============
 
   const fieldRefs = useRef({});
-  // +++ THIS IS THE NEW, CORRECTED CODE +++
   useEffect(() => {
     if (
       !targetField ||
@@ -471,14 +479,11 @@ export default function AcademicInformation({
     let refKey;
     const { fieldId, fieldIndex, levelId } = targetField;
 
-    // This logic correctly handles all cases, including nested and simple fields.
     if (levelId !== undefined && fieldIndex !== undefined) {
       refKey = `${fieldId}-${levelId}-${fieldIndex}`;
     } else if (fieldIndex !== undefined) {
       refKey = `${fieldId}-${fieldIndex}`;
     } else {
-      // The key is simply the fieldId from the JSON.
-      // e.g., 'section2f.recognitionDocument', 'section12b.recognitionStatus'
       refKey = fieldId;
     }
 
@@ -486,42 +491,10 @@ export default function AcademicInformation({
 
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-
-      // Optional: Highlight the element
       targetElement.style.transition = "background-color 0.5s ease-in-out";
-      targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-    } else {
-      // "Target element not found for ref key:", refKey;
+      targetElement.style.backgroundColor = "#fff9c4";
     }
-  }, [targetField, formik.values]); // formik.values is important to re-run when fields render
-  // useEffect(() => {
-  //   if (
-  //     targetField &&
-  //     targetField.sectionKey === "academicInformation" &&
-  //     targetField.fieldId
-  //   ) {
-  //     let refKey;
-
-  //     if (targetField.levelId) {
-  //       refKey = `${targetField.fieldId}-${targetField.levelId}-${targetField.fieldIndex}`;
-  //     } else if (
-  //       targetField.fieldIndex !== undefined &&
-  //       targetField.fieldIndex !== null
-  //     ) {
-  //       refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
-  //     } else {
-  //       refKey = targetField.fieldId;
-  //     }
-
-  //     const targetElement = fieldRefs.current[refKey];
-
-  //     if (targetElement) {
-  //       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-  //       targetElement.style.transition = "background-color 0.5s ease-in-out";
-  //       targetElement.style.backgroundColor = "#fff9c4"; // Light yellow
-  //     }
-  //   }
-  // }, [targetField]);
+  }, [targetField, formik.values]);
 
   return (
     <Box>
@@ -547,7 +520,6 @@ export default function AcademicInformation({
                   fieldLabel="Does the university offer any programmes recognized by any other Statutory Regulatory Authority (SRA)?"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
-                  // ADDED LOCK: Disable if children have clarification
                   isClarificationDisabled={
                     clarificationLocks.section3_1.lockParent
                   }
@@ -599,7 +571,6 @@ export default function AcademicInformation({
                               fieldLabel="Select"
                               values={values}
                               openClarificationDialog={openClarificationDialog}
-                              // ADDED LOCK: Disable if parent has clarification
                               isClarificationDisabled={
                                 clarificationLocks.section3_1.lockChild
                               }
@@ -659,7 +630,6 @@ export default function AcademicInformation({
                                 openClarificationDialog={
                                   openClarificationDialog
                                 }
-                                // ADDED LOCK: Disable if parent has clarification
                                 isClarificationDisabled={
                                   clarificationLocks.section3_1.lockChild
                                 }
@@ -710,7 +680,6 @@ export default function AcademicInformation({
                   fieldLabel="Is the university recognized by the relevant authorities?"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
-                  // ADDED LOCK: Disable if children have clarification
                   isClarificationDisabled={
                     clarificationLocks.section3_2.lockParent
                   }
@@ -760,7 +729,6 @@ export default function AcademicInformation({
                           fieldLabel="Name of the University"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
-                          // ADDED LOCK: Disable if parent has clarification
                           isClarificationDisabled={
                             clarificationLocks.section3_2.lockChild
                           }
@@ -801,11 +769,9 @@ export default function AcademicInformation({
                             dataQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.${index}.approvalDocument`}
                             clarificationQuery={`academicInformation.recognizedRegionalUnits.recognizedRegionalUnitsList.${index}.approvalDocument`}
                             fieldName={`campuses[${index}].uploadUGC`}
-                            fieldLabel="Upload UGC/MoE approval letter/provision in the
-                        university act"
+                            fieldLabel="Upload UGC/MoE approval letter/provision in the university act"
                             values={values}
                             openClarificationDialog={openClarificationDialog}
-                            // ADDED LOCK: Disable if parent has clarification
                             isClarificationDisabled={
                               clarificationLocks.section3_2.lockChild
                             }
@@ -813,7 +779,6 @@ export default function AcademicInformation({
                             <MuiFileUploadComponent
                               disabled={clarificationId}
                               name={`campuses[${index}].uploadUGC`}
-                              // value={values?.[`campuses[${index}].uploadUGC`]}
                               value={campus.uploadUGC || null}
                               onClear={() => {}}
                               acceptedFileTypes=".pdf"
@@ -845,7 +810,6 @@ export default function AcademicInformation({
                           fieldLabel="country"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
-                          // ADDED LOCK: Disable if parent has clarification
                           isClarificationDisabled={
                             clarificationLocks.section3_2.lockChild
                           }
@@ -892,7 +856,6 @@ export default function AcademicInformation({
                           fieldLabel="Select"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
-                          // ADDED LOCK: Disable if parent has clarification
                           isClarificationDisabled={
                             clarificationLocks.section3_2.lockChild
                           }
@@ -951,7 +914,6 @@ export default function AcademicInformation({
                           fieldLabel="Address"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
-                          // ADDED LOCK: Disable if parent has clarification
                           isClarificationDisabled={
                             clarificationLocks.section3_2.lockChild
                           }
@@ -983,7 +945,6 @@ export default function AcademicInformation({
           </Grid>
           {ugcSections.map((section) => {
             const dateKey = `${section.name}Date`;
-            // Get locks for this specific section (2f, 12b, 3)
             const sectionLocks =
               clarificationLocks.section3_3[section.name] || {};
 
@@ -999,7 +960,6 @@ export default function AcademicInformation({
                     fieldLabel={section.label}
                     values={values}
                     openClarificationDialog={openClarificationDialog}
-                    // ADDED LOCK: Disable if child (file/date) has clarification
                     isClarificationDisabled={sectionLocks.parentLocked}
                   >
                     <FormControl component="fieldset">
@@ -1047,7 +1007,6 @@ export default function AcademicInformation({
                         fieldLabel={section.label}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
-                        // ADDED LOCK: Disable if parent (status) has clarification
                         isClarificationDisabled={sectionLocks.childLocked}
                       >
                         <MuiFileUploadComponent
@@ -1080,14 +1039,12 @@ export default function AcademicInformation({
                         fieldLabel={`Select date for ${section.label}`}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
-                        // ADDED LOCK: Disable if parent (status) has clarification
                         isClarificationDisabled={sectionLocks.childLocked}
                       >
                         <DatePicker
                           disabled={clarificationId}
                           fullWidth
                           views={["year", "month", "day"]}
-                          // label="Select date (DD-MM-YYYY)"
                           label={`${t("Select_Date")} (MM-YYYY)`}
                           name={dateKey}
                           value={
@@ -1122,11 +1079,9 @@ export default function AcademicInformation({
                 dataQuery={`academicInformation.parentMinistryJurisdiction.isUnderJurisdiction`}
                 clarificationQuery={`academicInformation.parentMinistryJurisdiction.isUnderJurisdiction`}
                 fieldName="isUnderJurisdiction"
-                fieldLabel="Is the university direct under the purview of the parent
-              Ministry/Authority?"
+                fieldLabel="Is the university direct under the purview of the parent Ministry/Authority?"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
-                // ADDED LOCK: Disable if children have clarification
                 isClarificationDisabled={
                   clarificationLocks.section3_4.lockParent
                 }
@@ -1166,7 +1121,6 @@ export default function AcademicInformation({
                   fieldLabel="is university state central"
                   values={values}
                   openClarificationDialog={openClarificationDialog}
-                  // ADDED LOCK: Disable if parent has clarification
                   isClarificationDisabled={
                     clarificationLocks.section3_4.lockChild
                   }
@@ -1215,7 +1169,6 @@ export default function AcademicInformation({
                     fieldLabel="Select"
                     values={values}
                     openClarificationDialog={openClarificationDialog}
-                    // ADDED LOCK: Disable if parent has clarification
                     isClarificationDisabled={
                       clarificationLocks.section3_4.lockChild
                     }
@@ -1237,7 +1190,6 @@ export default function AcademicInformation({
                         values.nameofministry
                           ? [
                               {
-                                // Extract the string for the label
                                 label:
                                   typeof values.nameofministry === "object" &&
                                   values.nameofministry !== null
@@ -1289,7 +1241,6 @@ export default function AcademicInformation({
                       fieldLabel="Upload proof of establishment"
                       values={values}
                       openClarificationDialog={openClarificationDialog}
-                      // ADDED LOCK: Disable if parent has clarification
                       isClarificationDisabled={
                         clarificationLocks.section3_4.lockChild
                       }
@@ -1314,6 +1265,7 @@ export default function AcademicInformation({
               </Grid>
             </>
           )}
+
           {/*   3.5 Programme Details?*/}
           <Grid size={12}>
             <Typography variant="h6">
@@ -1375,6 +1327,11 @@ export default function AcademicInformation({
                           fieldLabel="No. of Programmes"
                           values={values}
                           openClarificationDialog={openClarificationDialog}
+                          // LOCK PARENT: If any child is locked
+                          isClarificationDisabled={
+                            clarificationLocks.section3_5_Programmes[pIndex]
+                              ?.lockParent
+                          }
                         >
                           <TextField
                             disabled={clarificationId}
@@ -1392,175 +1349,190 @@ export default function AcademicInformation({
 
                     <Grid size={12}>
                       <Box>
-                        {prog.disciplines.map((d, dIndex) => (
-                          <Box
-                            border={1}
-                            p={2}
-                            borderRadius={2}
-                            mt={1}
-                            key={dIndex}
-                          >
-                            <Grid
-                              container
-                              spacing={2}
-                              key={`disc-${pIndex}-${dIndex}`}
-                            >
-                              <Grid size={12}>
-                                <Typography variant="subtitle1" mt={2}>
-                                  {t("List_of_programmes")} {dIndex + 1}
-                                </Typography>
-                              </Grid>
-                              {/* Degree (Select) */}
-                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
-                                <Typography variant="subtitle1">
-                                  {t("Degree")}
-                                </Typography>
-                                <Box
-                                  ref={(el) =>
-                                    (fieldRefs.current[
-                                      `degreeName-${prog.level}-${dIndex}`
-                                    ] = el)
-                                  }
-                                >
-                                  <ClarifiableField
-                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.degreeName.programName`}
-                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.degreeName`}
-                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                    fieldLabel="Degree"
-                                    values={values}
-                                    openClarificationDialog={
-                                      openClarificationDialog
-                                    }
-                                  >
-                                    {" "}
-                                    <SelectDropdown
-                                      disabled={clarificationId}
-                                      autoComplete="off"
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
-                                      value={d.degree}
-                                      options={[
-                                        { label: d.degree, value: d.degree },
-                                      ]}
-                                      sx={styeleTextDropdwon}
-                                    />
-                                  </ClarifiableField>
-                                </Box>
-                              </Grid>
-                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
-                                <Typography variant="subtitle1">
-                                  {t("Specialization")}
-                                  <HelpTooltip
-                                    title={
-                                      'Enter "Not Applicable" If you do not have any Specialization'
-                                    }
-                                  />
-                                </Typography>
-                                <Box
-                                  ref={(el) =>
-                                    (fieldRefs.current[
-                                      `specializationName-${prog.level}-${dIndex}`
-                                    ] = el)
-                                  }
-                                >
-                                  <ClarifiableField
-                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.specializationName`}
-                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.specializationName`}
-                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                    fieldLabel="Specialization"
-                                    values={values}
-                                    openClarificationDialog={
-                                      openClarificationDialog
-                                    }
-                                  >
-                                    <TextField
-                                      disabled={clarificationId}
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
-                                      value={d.specialization}
-                                      sx={textField}
-                                    />
-                                  </ClarifiableField>
-                                </Box>
-                              </Grid>
+                        {prog.disciplines.map((d, dIndex) => {
+                          // Get lock state for children of this programme
+                          const isChildLocked =
+                            clarificationLocks.section3_5_Programmes[pIndex]
+                              ?.lockChildren;
 
-                              {/* Department (Text) */}
-                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
-                                <Typography variant="subtitle1">
-                                  {t("Department")}
-                                  <HelpTooltip
-                                    title={
-                                      'Enter "Not Applicable" If you do not have any Department'
-                                    }
-                                  />
-                                </Typography>
-                                <Box
-                                  ref={(el) =>
-                                    (fieldRefs.current[
-                                      `departmentName-${prog.level}-${dIndex}`
-                                    ] = el)
-                                  }
-                                >
-                                  <ClarifiableField
-                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.departmentName`}
-                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.departmentName`}
-                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                    fieldLabel="Department"
-                                    values={values}
-                                    openClarificationDialog={
-                                      openClarificationDialog
-                                    }
-                                  >
-                                    <TextField
-                                      disabled={clarificationId}
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
-                                      value={d.department}
-                                      sx={textField}
-                                    />
-                                  </ClarifiableField>
-                                </Box>
-                              </Grid>
-                              <Grid size={{ xs: 12, md: 6, xl: 4 }}>
-                                <Typography variant="subtitle1">
-                                  {t("SRA_Recognition")}
-                                </Typography>
-                                <Box
-                                  ref={(el) =>
-                                    (fieldRefs.current[
-                                      `sraRecognitionStatus-${prog.level}-${dIndex}`
-                                    ] = el)
-                                  }
-                                >
-                                  <ClarifiableField
-                                    dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.sraRecognitionStatus.sraName`}
-                                    clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.sraRecognitionStatus`}
-                                    fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                    fieldLabel=" SRA Recognition"
-                                    values={values}
-                                    openClarificationDialog={
-                                      openClarificationDialog
+                          return (
+                            <Box
+                              border={1}
+                              p={2}
+                              borderRadius={2}
+                              mt={1}
+                              key={dIndex}
+                            >
+                              <Grid
+                                container
+                                spacing={2}
+                                key={`disc-${pIndex}-${dIndex}`}
+                              >
+                                <Grid size={12}>
+                                  <Typography variant="subtitle1" mt={2}>
+                                    {t("List_of_programmes")} {dIndex + 1}
+                                  </Typography>
+                                </Grid>
+                                {/* Degree (Select) */}
+                                <Grid size={{ xs: 12, md: 6, xl: 4 }}>
+                                  <Typography variant="subtitle1">
+                                    {t("Degree")}
+                                  </Typography>
+                                  <Box
+                                    ref={(el) =>
+                                      (fieldRefs.current[
+                                        `degreeName-${prog.level}-${dIndex}`
+                                      ] = el)
                                     }
                                   >
-                                    <SelectDropdown
-                                      disabled={clarificationId}
-                                      fullWidth
-                                      name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
-                                      value={d.sRARecognition}
-                                      options={[
-                                        {
-                                          label: d.sRARecognition,
-                                          value: d.sRARecognition,
-                                        },
-                                      ]}
-                                      sx={styeleTextDropdwon}
+                                    <ClarifiableField
+                                      dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.degreeName.programName`}
+                                      clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.degreeName`}
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                      fieldLabel="Degree"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
+                                      }
+                                      // LOCK CHILD
+                                      isClarificationDisabled={isChildLocked}
+                                    >
+                                      {" "}
+                                      <SelectDropdown
+                                        disabled={clarificationId}
+                                        autoComplete="off"
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].degree`}
+                                        value={d.degree}
+                                        options={[
+                                          { label: d.degree, value: d.degree },
+                                        ]}
+                                        sx={styeleTextDropdwon}
+                                      />
+                                    </ClarifiableField>
+                                  </Box>
+                                </Grid>
+                                <Grid size={{ xs: 12, md: 6, xl: 4 }}>
+                                  <Typography variant="subtitle1">
+                                    {t("Specialization")}
+                                    <HelpTooltip
+                                      title={
+                                        'Enter "Not Applicable" If you do not have any Specialization'
+                                      }
                                     />
-                                  </ClarifiableField>
-                                </Box>
+                                  </Typography>
+                                  <Box
+                                    ref={(el) =>
+                                      (fieldRefs.current[
+                                        `specializationName-${prog.level}-${dIndex}`
+                                      ] = el)
+                                    }
+                                  >
+                                    <ClarifiableField
+                                      dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.specializationName`}
+                                      clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.specializationName`}
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                      fieldLabel="Specialization"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
+                                      }
+                                      // LOCK CHILD
+                                      isClarificationDisabled={isChildLocked}
+                                    >
+                                      <TextField
+                                        disabled={clarificationId}
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].specialization`}
+                                        value={d.specialization}
+                                        sx={textField}
+                                      />
+                                    </ClarifiableField>
+                                  </Box>
+                                </Grid>
+
+                                {/* Department (Text) */}
+                                <Grid size={{ xs: 12, md: 6, xl: 4 }}>
+                                  <Typography variant="subtitle1">
+                                    {t("Department")}
+                                    <HelpTooltip
+                                      title={
+                                        'Enter "Not Applicable" If you do not have any Department'
+                                      }
+                                    />
+                                  </Typography>
+                                  <Box
+                                    ref={(el) =>
+                                      (fieldRefs.current[
+                                        `departmentName-${prog.level}-${dIndex}`
+                                      ] = el)
+                                    }
+                                  >
+                                    <ClarifiableField
+                                      dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.departmentName`}
+                                      clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.departmentName`}
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                      fieldLabel="Department"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
+                                      }
+                                      // LOCK CHILD
+                                      isClarificationDisabled={isChildLocked}
+                                    >
+                                      <TextField
+                                        disabled={clarificationId}
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].department`}
+                                        value={d.department}
+                                        sx={textField}
+                                      />
+                                    </ClarifiableField>
+                                  </Box>
+                                </Grid>
+                                <Grid size={{ xs: 12, md: 6, xl: 4 }}>
+                                  <Typography variant="subtitle1">
+                                    {t("SRA_Recognition")}
+                                  </Typography>
+                                  <Box
+                                    ref={(el) =>
+                                      (fieldRefs.current[
+                                        `sraRecognitionStatus-${prog.level}-${dIndex}`
+                                      ] = el)
+                                    }
+                                  >
+                                    <ClarifiableField
+                                      dataQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.sraRecognitionStatus.sraName`}
+                                      clarificationQuery={`academicInformation.academicProgramDetails.programDisciplinesByLevel.${prog.level}.${dIndex}.sraRecognitionStatus`}
+                                      fieldName={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                      fieldLabel=" SRA Recognition"
+                                      values={values}
+                                      openClarificationDialog={
+                                        openClarificationDialog
+                                      }
+                                      // LOCK CHILD
+                                      isClarificationDisabled={isChildLocked}
+                                    >
+                                      <SelectDropdown
+                                        disabled={clarificationId}
+                                        fullWidth
+                                        name={`programmes[${pIndex}].disciplines[${dIndex}].sRARecognition`}
+                                        value={d.sRARecognition}
+                                        options={[
+                                          {
+                                            label: d.sRARecognition,
+                                            value: d.sRARecognition,
+                                          },
+                                        ]}
+                                        sx={styeleTextDropdwon}
+                                      />
+                                    </ClarifiableField>
+                                  </Box>
+                                </Grid>
                               </Grid>
-                            </Grid>
-                          </Box>
-                        ))}
+                            </Box>
+                          );
+                        })}
                       </Box>
                     </Grid>
                   </Grid>

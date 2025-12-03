@@ -336,6 +336,12 @@ export default function GeneralInformationCollege({
     // --- 2.8 Minority Status Logic ---
     const isMinorityParentActive = isLocked("minorityStatus");
     const isMinorityChildActive = isLocked("minorityStatusYes");
+    const isGenderParentActive = isLocked("genderSpecific");
+    const isGenderChildActive =
+      isLocked("maleStudents") ||
+      isLocked("femaleStudents") ||
+      isLocked("transgenderStudents");
+
     // --- 2.9 Nature of College Logic ---
     const isNatureParentActive = isLocked("natureByManagement");
     const isNatureChildActive = isLocked("natureOfFunding");
@@ -344,6 +350,10 @@ export default function GeneralInformationCollege({
       minorityStatus: {
         lockParent: isMinorityChildActive,
         lockChild: isMinorityParentActive,
+      },
+      genderStats: {
+        lockParent: isGenderChildActive, // Lock Gender Dropdown if student counts have clarification
+        lockChild: isGenderParentActive, // Lock Student inputs if Gender Dropdown has clarification
       },
       natureByManagement: {
         lockParent: isNatureChildActive, // Disable Parent (Radio) if Child (Dropdown) has clarification
@@ -1346,6 +1356,10 @@ fieldId="dataVerClasr"
                 fieldLabel="Specify the College by Gender"
                 values={values}
                 openClarificationDialog={openClarificationDialog}
+                // LOCK PARENT: Disable if any Child (Student Counts) has clarification
+                isClarificationDisabled={
+                  clarificationLocks.genderStats.lockParent
+                }
               >
                 <SelectDropdown
                   disabled={clarificationId}
@@ -1439,6 +1453,10 @@ fieldId="dataVerClasr"
                         fieldLabel={label}
                         values={values}
                         openClarificationDialog={openClarificationDialog}
+                        // LOCK CHILD: Disable if Parent (Gender Dropdown) has clarification
+                        isClarificationDisabled={
+                          clarificationLocks.genderStats.lockChild
+                        }
                       >
                         {" "}
                         <TextField
