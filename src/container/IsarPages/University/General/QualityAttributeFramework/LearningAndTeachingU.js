@@ -341,7 +341,6 @@ const LearningAndTeachingU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
                     "Lectures from Industry experts",
-
                     "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
                     "Field/Industry visit",
                     "None of the above",
@@ -383,7 +382,6 @@ const LearningAndTeachingU = ({ setCountValue, onFormLoadComplete }) => {
                     "Projects",
                     "Assignments",
                     "Seminar Presentations",
-
                     "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
                     "None of the above",
                   ]}

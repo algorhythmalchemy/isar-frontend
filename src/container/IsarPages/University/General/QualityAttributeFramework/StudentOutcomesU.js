@@ -550,7 +550,7 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                   </Box>
 
                   {form8Student4Doc.value.map((item, idx) => (

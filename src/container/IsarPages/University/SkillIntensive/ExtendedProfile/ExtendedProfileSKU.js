@@ -499,7 +499,7 @@ const ExtendedProfileSKU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {
-                "Number of courses (without repeat count) across all the programmes during the last three years."
+                "4. Number of courses (without repeat count) across all the programmes during the last three years."
               }
               <HelpTooltip
                 title={

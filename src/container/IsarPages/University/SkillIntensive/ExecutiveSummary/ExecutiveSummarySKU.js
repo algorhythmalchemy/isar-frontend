@@ -291,7 +291,7 @@ const ExecutiveSummarySKU = () => {
 
           {/* Section 4 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title={"Future strategic initiatives"} />
+            <GlobalSectionHeader title={"4. Future strategic initiatives"} />
             <GlobalEditor
               value={formik.values.futureStrategicInititives}
               onChange={(value) =>

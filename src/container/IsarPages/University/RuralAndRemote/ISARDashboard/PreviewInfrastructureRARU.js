@@ -6,7 +6,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -17,14 +16,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewInfrastructureRARU = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +77,7 @@ const PreviewInfrastructureRARU = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -150,11 +146,11 @@ const PreviewInfrastructureRARU = ({ formData }) => {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>{t("Sr. No.")}</TableCell>
-            <TableCell>{t("Facilities")}</TableCell>
-            <TableCell>{t("Number")}</TableCell>
-            <TableCell>{t("Details")}</TableCell>
-            <TableCell>{t("Supporting Documents")}</TableCell>
+            <TableCell>{"Sr. No."}</TableCell>
+            <TableCell>{"Facilities"}</TableCell>
+            <TableCell>{"Number"}</TableCell>
+            <TableCell>{"Details"}</TableCell>
+            <TableCell>{"Supporting Documents"}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -163,7 +159,7 @@ const PreviewInfrastructureRARU = ({ formData }) => {
             return (
               <TableRow key={facility?.facilityId}>
                 <TableCell>{index + 1}</TableCell>
-                <TableCell>{t(essentialFacilitiesLabels[index])}</TableCell>
+                <TableCell>{essentialFacilitiesLabels[index]}</TableCell>
                 <TableCell>
                   {isSrNo9
                     ? "Yes"
@@ -198,18 +194,18 @@ const PreviewInfrastructureRARU = ({ formData }) => {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>{t("Sr. No.")}</TableCell>
-            <TableCell>{t("Facilities")}</TableCell>
-            <TableCell>{t("Number")}</TableCell>
-            <TableCell>{t("Details")}</TableCell>
-            <TableCell>{t("Supporting Documents")}</TableCell>
+            <TableCell>{"Sr. No."}</TableCell>
+            <TableCell>{"Facilities"}</TableCell>
+            <TableCell>{"Number"}</TableCell>
+            <TableCell>{"Details"}</TableCell>
+            <TableCell>{"Supporting Documents"}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {data?.map((facility, index) => (
             <TableRow key={facility?.facilityId}>
               <TableCell>{index + 1}</TableCell>
-              <TableCell>{t(auxiliaryFacilitiesLabels[index])}</TableCell>
+              <TableCell>{auxiliaryFacilitiesLabels[index]}</TableCell>
               <TableCell>
                 {facility?.details?.capacity || facility?.details?.text}
               </TableCell>
@@ -242,19 +238,19 @@ const PreviewInfrastructureRARU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.1 Physical Infrastructure")}
+              {"3.1 Physical Infrastructure"}
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             {renderEssentialTable(essentialFacilities)}
             <Typography variant="h6" sx={{ mb: 1 }}>
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             {renderAuxiliaryTable(auxiliaryFacilities)}
           </CardContent>
@@ -275,7 +271,7 @@ const PreviewInfrastructureRARU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.2 Learning Resources")}
+              {"3.2 Learning Resources"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -288,9 +284,9 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -316,9 +312,9 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -336,18 +332,18 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -383,9 +379,9 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -403,18 +399,18 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Total Revenue expenditure excluding salary (INR in Lakhs)"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -443,7 +439,7 @@ const PreviewInfrastructureRARU = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.learningResources?.supportingDocuments
@@ -467,19 +463,19 @@ const PreviewInfrastructureRARU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.3 Research Resources")}
+              {"3.3 Research Resources"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Research resources available at the institution during the last three years"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.researchResources?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.researchResources?.supportingDocuments,
@@ -504,12 +500,12 @@ const PreviewInfrastructureRARU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.4 IT Infrastructure")}
+              {"3.4 IT Infrastructure"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The IT infrastructure facilities available in the institution viz:"
-              )}
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -522,9 +518,9 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -544,9 +540,9 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.4.2 Student-Computer ratio for the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -572,9 +568,9 @@ const PreviewInfrastructureRARU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -588,7 +584,7 @@ const PreviewInfrastructureRARU = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(formData?.itInfrastructure?.supportingDocuments)}
             </Box>
@@ -610,19 +606,19 @@ const PreviewInfrastructureRARU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.5 Divyangjan-friendly Facilities")}
+              {"3.5 Divyangjan-friendly Facilities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.divyangjanFriendlyFacilities?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.divyangjanFriendlyFacilities?.supportingDocuments,
@@ -647,17 +643,17 @@ const PreviewInfrastructureRARU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.6 Innovation Resources")}
+              {"3.6 Innovation Resources"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Availability of")}
+              {"Availability of"}
             </Typography>
             {renderSelectedOptions(
               formData?.innovationResources?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.innovationResources?.supportingDocuments,

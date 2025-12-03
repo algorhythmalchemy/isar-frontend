@@ -13,7 +13,6 @@ import { useField, useFormikContext } from "formik";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";

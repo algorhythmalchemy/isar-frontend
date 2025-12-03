@@ -6,7 +6,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -140,7 +139,7 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                  }
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>

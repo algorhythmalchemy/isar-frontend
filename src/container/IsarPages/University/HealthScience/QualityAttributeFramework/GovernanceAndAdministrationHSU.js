@@ -15,7 +15,6 @@ import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";

@@ -289,7 +289,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {
-                "Number of students on roll year-wise during the last three years"
+                "1. Number of students on roll year-wise during the last three years"
               }
               <HelpTooltip
                 title={
@@ -362,7 +362,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {
-                "Number of full-time teachers on rolls year-wise during the last three years"
+                "2. Number of full-time teachers on rolls year-wise during the last three years"
               }
               <HelpTooltip
                 title={
@@ -435,7 +435,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {
-                "Number of full-time teachers on rolls (without repeat count) during the last three years"
+                "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
               }
               <HelpTooltip
                 title={
@@ -499,7 +499,7 @@ const ExtendedProfileU = () => {
           <Paper elevation={3} sx={{ p: 3, mb: 4, mt: 2 }}>
             <Typography variant="h6" fontWeight="bold" mb={2}>
               {
-                "Number of courses (without repeat count) across all the programmes during the last three years."
+                "4. Number of courses (without repeat count) across all the programmes during the last three years."
               }
               <HelpTooltip
                 title={

@@ -343,7 +343,6 @@ const LearningAndTeachingCEU = ({ setCountValue, onFormLoadComplete }) => {
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
                     "Lectures from Industry/micro business experts",
-
                     "Interfacing Gramodyog Vikas Yojana (KVIC) & Central Cottage Industries Corporation Limited",
                     "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
                     "Field/Industry visit",
@@ -386,7 +385,6 @@ const LearningAndTeachingCEU = ({ setCountValue, onFormLoadComplete }) => {
                     "Projects",
                     "Assignments",
                     "Seminar Presentations",
-
                     "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
                     "None of the above",
                   ]}

@@ -898,7 +898,6 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
               options={[
                 "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
                 "Divyangjan-friendly washrooms",
-
                 "Signage including tactile path, lights, display boards and sign posts",
                 "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
                 "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
