@@ -3161,7 +3161,7 @@ export default function GeneralInformationCollege({
                   disabled={
                     !(
                       formik?.values?.classification.natureByManagement
-                        ?.ownership.isClarificationRequired ||
+                        ?.ownership?.isClarificationRequired ||
                       formik?.values?.classification?.natureByManagement
                         ?.privateCategory?.isClarificationRequired ||
                       formik?.values?.classification?.natureByManagement
@@ -3169,7 +3169,7 @@ export default function GeneralInformationCollege({
                     ) ||
                     !(
                       formik?.values?.classification.natureByManagement
-                        ?.ownership.isClarificationRequired ||
+                        ?.ownership?.isClarificationRequired ||
                       formik?.values?.classification?.natureByManagement
                         ?.privateCategory?.isClarificationRequired
                     ) ||

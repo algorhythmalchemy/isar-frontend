@@ -3431,9 +3431,16 @@ export default function GeneralInformation({
               <Grid size={12}>
                 <MuiFileUploadComponent
                   disabled={
-                    !formik?.values?.minorityStatusObj
-                      ?.minorityCertificateDocument?.isClarificationRequired ||
-                    status
+                    status === true
+                      ? true
+                      : formik?.values?.minorityStatusObj?.minorityInstitution
+                          ?.isClarificationRequired === true
+                      ? false
+                      : formik?.values?.minorityStatusObj
+                          ?.minorityCertificateDocument
+                          ?.isClarificationRequired === true
+                      ? false
+                      : true
                   }
                   name={"minorityStatusYes"}
                   value={values?.minorityStatusYes}

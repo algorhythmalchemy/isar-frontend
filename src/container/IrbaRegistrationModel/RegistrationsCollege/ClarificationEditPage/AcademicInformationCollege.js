@@ -481,7 +481,10 @@ export default function AcademicInformationCollege({
   });
 
   useEffect(() => {
-    if (formik.values.isSRA !== "yes") return;
+    if (formik.values.isSRA !== "yes") {
+      setFieldValue("sraCompliance.recognizedPrograms", []);
+      return;
+    }
 
     const recognitionsCount = formik.values.sraRecognitions?.length || 0;
     const existingCount =
@@ -515,6 +518,42 @@ export default function AcademicInformationCollege({
 
     setFieldValue("sraCompliance.recognizedPrograms", updated);
   }, [formik.values.isSRA, formik.values.sraRecognitions?.length]);
+
+  useEffect(() => {
+    const programDisciplinesByLevel = formik.values.programmes.reduce(
+      (acc, prog) => {
+        if (prog.level) {
+          acc[prog.level] = prog.disciplines.map((disc) => ({
+            degreeName: {
+              isClarificationRequired: false,
+              clarificationMessage: "",
+              clarificationResponse: "",
+            },
+            departmentName: {
+              isClarificationRequired: false,
+              clarificationMessage: "",
+              clarificationResponse: "",
+            },
+            specializationName: {
+              isClarificationRequired: false,
+              clarificationMessage: "",
+              clarificationResponse: "",
+            },
+            sraRecognitionStatus: {
+              isClarificationRequired: false,
+              clarificationMessage: "",
+              clarificationResponse: "",
+            },
+          }));
+        }
+
+        return acc; // 🔥 REQUIRED
+      },
+      {}
+    );
+
+    setFieldValue("programDisciplinesByLevel", programDisciplinesByLevel);
+  }, [formik.values.programmes]);
 
   const UpdateMeassageResponse = async () => {
     const payload = {

@@ -112,7 +112,7 @@ export default function BasicEligibilityCollege({
 
   const dynamicSchema = Yup.object({
     doeotuDateClarificationResponse: Yup.string().when([], {
-      is: () => fieldEstablishmentInfoDate.isClarificationRequired,
+      is: () => fieldEstablishmentInfoDate?.isClarificationRequired,
       then: () =>
         Yup.string()
           .min(5, t("Clarification response must be at least 5 characters"))
@@ -122,7 +122,7 @@ export default function BasicEligibilityCollege({
     }),
 
     doeotuClarificationResponse: Yup.string().when([], {
-      is: () => fieldEstablishmentInfoDocument.isClarificationRequired,
+      is: () => fieldEstablishmentInfoDocument?.isClarificationRequired,
       then: () =>
         Yup.string()
           .min(5, t("Clarification response must be at least 5 characters"))
@@ -655,7 +655,7 @@ export default function BasicEligibilityCollege({
                 <HelpTooltip title="(Upload University Grants Commission's approval letter and University Act or any other approval" />
               </Typography>
             </Grid>
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Box id="establishmentDate">
                 <DatePicker
                   disabled={
@@ -747,7 +747,7 @@ export default function BasicEligibilityCollege({
                 ) : null}
               </Box>
             </Grid>
-            <Grid size={{ xs: 12, md: 8 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 display={"flex"}
                 alignItems="center"
@@ -805,6 +805,7 @@ export default function BasicEligibilityCollege({
                     {fieldEstablishmentInfoDocument?.clarificationMessage}
                   </Typography>
                   <FormControl
+                    fullWidth
                     error={
                       touched.doeotuClarificationResponse &&
                       Boolean(errors.doeotuClarificationResponse)
