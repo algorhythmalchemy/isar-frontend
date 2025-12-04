@@ -34,6 +34,7 @@ const StudentOutcomesMLTU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -78,7 +79,7 @@ const StudentOutcomesMLTU = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = async () => {
     setLoading(true);

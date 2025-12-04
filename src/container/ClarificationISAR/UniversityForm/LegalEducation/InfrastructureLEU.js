@@ -100,6 +100,7 @@ const InfrastructureLEU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -185,7 +186,7 @@ const InfrastructureLEU = ({
     if (isValidInstId) {
       fetchInfrastructure();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchInfrastructure = async () => {
     try {

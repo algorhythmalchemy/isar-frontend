@@ -34,6 +34,7 @@ const GovernanceAndAdministrationCEU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -62,7 +63,7 @@ const GovernanceAndAdministrationCEU = ({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = async () => {
     try {

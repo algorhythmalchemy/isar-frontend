@@ -30,7 +30,14 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
-const FacultyResourcesCEU = ({ setCountValue }) => {
+const FacultyResourcesCEU = ({
+  SubmitForm,
+  setCountValue,
+  disabled,
+  QuestionData,
+  Ref,
+  FieldId,
+}) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -89,7 +96,7 @@ const FacultyResourcesCEU = ({ setCountValue }) => {
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = async () => {
     try {

@@ -34,6 +34,7 @@ const FinancialResourcesMLTU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -120,7 +121,7 @@ const FinancialResourcesMLTU = ({
     if (isValidInstId) {
       fetchFinancialResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFinancialResources = async () => {
     setLoading(true);

@@ -36,6 +36,7 @@ const FacultyResourcesHSU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -90,7 +91,7 @@ const FacultyResourcesHSU = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = async () => {
     try {

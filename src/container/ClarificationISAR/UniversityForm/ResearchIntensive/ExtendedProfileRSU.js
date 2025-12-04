@@ -38,6 +38,7 @@ function ExtendedProfileRSU({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -60,7 +61,7 @@ function ExtendedProfileRSU({
     if (isValidInstId) {
       fetchExtendedProfile();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId, InstId, API_VARIANT_TYPE?.RS_UNIVERSITY)

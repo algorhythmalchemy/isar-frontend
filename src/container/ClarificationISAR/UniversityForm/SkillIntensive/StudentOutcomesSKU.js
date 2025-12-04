@@ -33,6 +33,7 @@ const StudentOutcomesSKU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -70,7 +71,7 @@ const StudentOutcomesSKU = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = async () => {
     try {

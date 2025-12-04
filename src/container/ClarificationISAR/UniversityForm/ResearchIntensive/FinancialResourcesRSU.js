@@ -36,6 +36,7 @@ const FinancialResourcesRSU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -116,7 +117,7 @@ const FinancialResourcesRSU = ({
     if (isValidInstId) {
       fetchFinancialResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFinancialResources = async () => {
     try {

@@ -41,6 +41,7 @@ const ExtendedCurricularMLTU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -98,7 +99,7 @@ const ExtendedCurricularMLTU = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = async () => {
     setLoading(true);

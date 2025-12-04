@@ -35,6 +35,7 @@ const CurriculumHSU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -95,7 +96,7 @@ const CurriculumHSU = ({
     if (isValidInstId) {
       fetchCurriculum();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchCurriculum = async () => {
     try {

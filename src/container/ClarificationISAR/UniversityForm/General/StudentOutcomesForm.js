@@ -32,6 +32,7 @@ const StudentOutcomesForm = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -69,7 +70,7 @@ const StudentOutcomesForm = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = async () => {
     try {

@@ -40,6 +40,7 @@ const CurriculumCEU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -139,7 +140,7 @@ const CurriculumCEU = ({
     if (isValidInstId) {
       fetchCurriculum();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchCurriculum = async () => {
     try {

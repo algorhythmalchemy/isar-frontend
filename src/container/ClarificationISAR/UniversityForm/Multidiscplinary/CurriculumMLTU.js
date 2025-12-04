@@ -39,6 +39,7 @@ const CurriculumMLTU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -133,7 +134,7 @@ const CurriculumMLTU = ({
     if (isValidInstId) {
       fetchCurriculum();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchCurriculum = async () => {
     setLoading(true);

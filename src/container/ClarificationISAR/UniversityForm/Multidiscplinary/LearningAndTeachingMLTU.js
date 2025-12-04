@@ -37,6 +37,7 @@ const LearningAndTeachingMLTU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -121,7 +122,7 @@ const LearningAndTeachingMLTU = ({
     if (isValidInstId) {
       fetchLearningAndTeaching();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = async () => {
     setLoading(true);

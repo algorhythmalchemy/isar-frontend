@@ -35,6 +35,7 @@ const SustainabilityOutcomesForm = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -80,7 +81,7 @@ const SustainabilityOutcomesForm = ({
     if (isValidInstId) {
       fetchSustainabilityOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = async () => {
     try {

@@ -38,6 +38,7 @@ function ExtendedProfileLEU({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -60,7 +61,7 @@ function ExtendedProfileLEU({
     if (isValidInstId) {
       fetchExtendedProfile();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId, InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)

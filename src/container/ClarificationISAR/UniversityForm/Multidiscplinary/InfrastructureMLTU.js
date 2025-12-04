@@ -110,6 +110,7 @@ const InfrastructureMLTU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -203,7 +204,7 @@ const InfrastructureMLTU = ({
     if (isValidInstId) {
       fetchInfrastructure();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchInfrastructure = async () => {
     setLoading(true);

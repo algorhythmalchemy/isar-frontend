@@ -34,6 +34,7 @@ const GovernanceAndAdministrationMLTU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -64,7 +65,7 @@ const GovernanceAndAdministrationMLTU = ({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = async () => {
     setLoading(true);

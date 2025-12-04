@@ -36,6 +36,7 @@ const ResearchAndInnovationLEU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -112,7 +113,7 @@ const ResearchAndInnovationLEU = ({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = async () => {
     try {
