@@ -41,6 +41,7 @@ const ExtendedCurricularMLTATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -92,7 +93,7 @@ const ExtendedCurricularMLTATC = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = () => {
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)

@@ -30,6 +30,7 @@ const LearningAndTeachingMLTATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -86,7 +87,7 @@ const LearningAndTeachingMLTATC = ({
     if (isValidInstId) {
       fetchLearningAndTeaching();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = () => {
     getLearningTeaching(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)

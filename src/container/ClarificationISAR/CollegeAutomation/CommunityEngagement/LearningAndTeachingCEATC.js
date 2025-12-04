@@ -30,6 +30,7 @@ const LearningAndTeachingCEATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -86,7 +87,7 @@ const LearningAndTeachingCEATC = ({
     if (isValidInstId) {
       fetchLearningAndTeaching();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = () => {
     getLearningTeaching(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)

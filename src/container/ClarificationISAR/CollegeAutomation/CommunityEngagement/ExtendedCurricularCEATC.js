@@ -40,6 +40,7 @@ const ExtendedCurricularCEATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -91,7 +92,7 @@ const ExtendedCurricularCEATC = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = () => {
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)

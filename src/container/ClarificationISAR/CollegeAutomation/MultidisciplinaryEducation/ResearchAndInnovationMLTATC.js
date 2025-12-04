@@ -35,6 +35,7 @@ const ResearchAndInnovationMLTATC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -100,7 +101,7 @@ const ResearchAndInnovationMLTATC = ({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)

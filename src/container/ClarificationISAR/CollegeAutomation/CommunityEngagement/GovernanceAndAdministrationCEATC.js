@@ -28,6 +28,7 @@ const GovernanceAndAdministrationCEATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -74,7 +75,7 @@ const GovernanceAndAdministrationCEATC = ({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstIdm, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)

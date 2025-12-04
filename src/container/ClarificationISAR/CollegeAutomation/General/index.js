@@ -62,8 +62,6 @@ const ResearchAndInnovationATC = lazy(() =>
 const SustainabilityOutcomesATC = lazy(() =>
   import("./SustainabilityOutcomesATC")
 );
-// Section D Form
-const UniquenessImpactATC = lazy(() => import("./UniquenessImpactATC"));
 
 const AutonomousGeneralClarification = ({
   disabled,
@@ -1309,6 +1307,7 @@ const AutonomousGeneralClarification = ({
                               disabled={disabled}
                               SubmitForm={submitForm}
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
+                              FieldId={FieldId}
                             />
                           </Suspense>
                           {/* <Box mt={2} display="flex" justifyContent="flex-end">

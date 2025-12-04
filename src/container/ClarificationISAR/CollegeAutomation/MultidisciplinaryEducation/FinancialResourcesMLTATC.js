@@ -32,6 +32,7 @@ const FinancialResourcesMLTATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -82,7 +83,7 @@ const FinancialResourcesMLTATC = ({
     if (isValidInstId) {
       fetchFinancialResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFinancialResources = () => {
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)

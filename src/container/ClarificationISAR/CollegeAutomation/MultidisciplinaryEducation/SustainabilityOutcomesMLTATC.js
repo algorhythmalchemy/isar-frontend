@@ -35,6 +35,7 @@ const SustainabilityOutcomesMLTATC = ({
   setCountValue,
   disabled,
   QuestionData,
+  FieldId,
   Ref,
 }) => {
   const { t } = useTranslation();
@@ -81,7 +82,7 @@ const SustainabilityOutcomesMLTATC = ({
     if (isValidInstId) {
       fetchSustainabilityOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)

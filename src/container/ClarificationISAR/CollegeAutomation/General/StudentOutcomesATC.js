@@ -32,6 +32,7 @@ const StudentOutcomesATC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -66,7 +67,7 @@ const StudentOutcomesATC = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = () => {
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
