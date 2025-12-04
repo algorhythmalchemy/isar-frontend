@@ -197,6 +197,11 @@ const InfrastructureRRLAFC = ({ setCountValue }) => {
           );
 
           setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
+
+          setFieldValue(
             "form3Infrastructure8",
             res?.itInfrastructure?.totalBandwidthMbps
           );
