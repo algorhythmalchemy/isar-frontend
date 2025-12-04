@@ -36,6 +36,7 @@ function StudentOutcomesCEAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -99,7 +100,7 @@ function StudentOutcomesCEAFC({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = () => {
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.CE_COLLEGE)

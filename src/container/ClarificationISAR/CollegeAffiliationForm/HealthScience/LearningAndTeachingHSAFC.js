@@ -37,6 +37,7 @@ const LearningAndTeachingHSAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -95,7 +96,7 @@ const LearningAndTeachingHSAFC = ({
     if (isValidInstId) {
       fetchLearningAndTeaching();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = () => {
     getLearningTeaching(InstId, API_VARIANT_TYPE?.HS_COLLEGE)

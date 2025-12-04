@@ -35,6 +35,7 @@ function ResearchAndInnovationHSAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -76,7 +77,7 @@ function ResearchAndInnovationHSAFC({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.HS_COLLEGE)

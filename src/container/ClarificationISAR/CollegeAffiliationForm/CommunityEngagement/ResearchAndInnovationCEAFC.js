@@ -35,6 +35,7 @@ function ResearchAndInnovationCEAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -78,7 +79,7 @@ function ResearchAndInnovationCEAFC({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.CE_COLLEGE)

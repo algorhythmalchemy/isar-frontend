@@ -37,6 +37,7 @@ function SustainabilityOutcomesHSAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -81,7 +82,7 @@ function SustainabilityOutcomesHSAFC({
     if (isValidInstId) {
       fetchSustainabilityOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.HS_COLLEGE)

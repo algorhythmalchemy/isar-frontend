@@ -27,6 +27,7 @@ function GovernanceAndAdministrationCEAFC({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -50,7 +51,7 @@ function GovernanceAndAdministrationCEAFC({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.CE_COLLEGE)

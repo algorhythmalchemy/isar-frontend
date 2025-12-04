@@ -61,6 +61,7 @@ const InfrastructureCEAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -137,7 +138,7 @@ const InfrastructureCEAFC = ({
     if (isValidInstId) {
       fetchInfrastructure();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
     getInfrastructure(InstId, API_VARIANT_TYPE?.CE_COLLEGE)

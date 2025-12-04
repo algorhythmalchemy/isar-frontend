@@ -32,6 +32,7 @@ const FinancialResourcesLEAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -74,7 +75,7 @@ const FinancialResourcesLEAFC = ({
     if (isValidInstId) {
       fetchFinancialResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFinancialResources = () => {
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.LE_COLLEGE)

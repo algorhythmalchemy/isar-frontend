@@ -36,6 +36,7 @@ function StudentOutcomesHSAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -95,7 +96,7 @@ function StudentOutcomesHSAFC({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = () => {
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
