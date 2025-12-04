@@ -1,39 +1,34 @@
 import React from "react";
+
+import Paper from "@mui/material/Paper";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+
 import { useFormikContext } from "formik";
-import {
-  Table,
-  TableHead,
-  TableRow,
-  TableContainer,
-  TableCell,
-  TableBody,
-  TextField,
-  Paper,
-  Typography,
-} from "@mui/material";
-import { useTranslation } from "react-i18next";
+
 import { useAuth } from "@/context/AuthContext";
 
-/**
- * FinancialYearField
- *
- * Props:
- *   name: string - base path in Formik (e.g. "form2Student21")
- *   value: array of objects
- *   option: array of labels for each row
- */
-export default function FinancialYearField({
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+const FincialYearField = ({
   name,
   value,
   option = [],
   label = "Financial Year",
   disabled = false,
-  InputMode,
-  Pattern,
-}) {
+}) => {
   const { setFieldValue, errors, touched } = useFormikContext();
-  const { t } = useTranslation();
   const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   // Determine which keys to use for the 3 columns
   const getKeys = () => {
     if (
@@ -57,7 +52,6 @@ export default function FinancialYearField({
   };
 
   const fieldKeys = getKeys();
-
   return (
     <TableContainer component={Paper} elevation={0} sx={{ boxShadow: "none" }}>
       <Table
@@ -74,16 +68,14 @@ export default function FinancialYearField({
             <TableCell>
               {/* If the label contains a colon, display it directly. Otherwise, translate it. */}
               <Typography variant="body2">
-                {label.includes(":") ? label : t(label)}
+                {label.includes(":") ? label : label}
               </Typography>
             </TableCell>
-
-            {instituteData?.eligibleAcademicYears?.map((item) => (
-              <TableCell key={item}>{item}</TableCell>
+            {yearsData?.map((label, index) => (
+              <TableCell key={index} align="right">
+                {label}
+              </TableCell>
             ))}
-            {/* <TableCell>{t("Year-1")}</TableCell>
-            <TableCell>{t("Year-2")}</TableCell>
-            <TableCell>{t("Year-3")}</TableCell> */}
           </TableRow>
         </TableHead>
         <TableBody>
@@ -96,7 +88,7 @@ export default function FinancialYearField({
                 <TableCell>
                   {/* If the label contains a colon, display it directly. Otherwise, translate it. */}
                   <Typography variant="body2">
-                    {label.includes(":") ? label : t(label)}
+                    {label.includes(":") ? label : label}
                   </Typography>
                 </TableCell>
 
@@ -154,4 +146,6 @@ export default function FinancialYearField({
       </Table>
     </TableContainer>
   );
-}
+};
+
+export default FincialYearField;
