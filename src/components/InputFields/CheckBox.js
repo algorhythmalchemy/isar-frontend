@@ -443,7 +443,8 @@ function MultiSelectCheckboxField({
                     )}
                   </>
                 )}
-                {purpose === "Any other, please specify" && (
+                {(purpose === "Any other, please specify" ||
+                  purpose === "Any other specify") && (
                   <TextField
                     disabled={disabled}
                     label="Please specify"
