@@ -38,6 +38,7 @@ function SustainabilityOutcomesRRLAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -89,7 +90,7 @@ function SustainabilityOutcomesRRLAFC({
     if (isValidInstId) {
       fetchSustainabilityOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)

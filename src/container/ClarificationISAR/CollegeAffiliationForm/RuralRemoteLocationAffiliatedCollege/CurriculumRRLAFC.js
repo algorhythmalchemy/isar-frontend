@@ -35,6 +35,7 @@ const CurriculumRRLAFC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -80,7 +81,7 @@ const CurriculumRRLAFC = ({
     if (isValidInstId) {
       fetchCurriculum();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchCurriculum = () => {
     getCurriculum(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)

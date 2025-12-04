@@ -35,6 +35,7 @@ function ResearchAndInnovationMDAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -80,7 +81,7 @@ function ResearchAndInnovationMDAFC({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)

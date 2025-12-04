@@ -34,6 +34,7 @@ function ExtendedProfileMDAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -55,7 +56,7 @@ function ExtendedProfileMDAFC({
     if (isValidInstId) {
       fetchExtendedProfile();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)

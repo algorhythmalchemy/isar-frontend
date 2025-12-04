@@ -35,6 +35,7 @@ function ExtendedProfileTEAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -57,7 +58,7 @@ function ExtendedProfileTEAFC({
     if (isValidInstId) {
       fetchExtendedProfile();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId, API_VARIANT_TYPE?.TE_COLLEGE)

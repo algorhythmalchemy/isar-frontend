@@ -35,6 +35,7 @@ const FacultyResourcesTEAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -119,7 +120,7 @@ const FacultyResourcesTEAFC = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = () => {
     getFacultyResources(InstId, API_VARIANT_TYPE?.TE_COLLEGE)

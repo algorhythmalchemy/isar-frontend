@@ -67,6 +67,7 @@ const InfrastructureMDAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -151,7 +152,7 @@ const InfrastructureMDAFC = ({
     if (isValidInstId) {
       fetchInfrastructure();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
     getInfrastructure(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)

@@ -35,6 +35,7 @@ function ResearchAndInnovationRIAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -76,7 +77,7 @@ function ResearchAndInnovationRIAFC({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)

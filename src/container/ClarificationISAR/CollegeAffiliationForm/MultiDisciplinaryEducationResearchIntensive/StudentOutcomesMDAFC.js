@@ -36,6 +36,7 @@ function StudentOutcomesMDAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -99,7 +100,7 @@ function StudentOutcomesMDAFC({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = () => {
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)

@@ -35,6 +35,7 @@ const CurriculumTEAFC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -80,7 +81,7 @@ const CurriculumTEAFC = ({
     if (isValidInstId) {
       fetchCurriculum();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchCurriculum = () => {
     getCurriculum(InstId, API_VARIANT_TYPE?.TE_COLLEGE)

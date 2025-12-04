@@ -35,6 +35,7 @@ const FacultyResourcesMDAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -119,7 +120,7 @@ const FacultyResourcesMDAFC = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = () => {
     getFacultyResources(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)

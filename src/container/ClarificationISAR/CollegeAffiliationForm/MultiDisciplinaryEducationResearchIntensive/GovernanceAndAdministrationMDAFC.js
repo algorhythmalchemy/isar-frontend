@@ -27,6 +27,7 @@ function GovernanceAndAdministrationMDAFC({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -50,7 +51,7 @@ function GovernanceAndAdministrationMDAFC({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)

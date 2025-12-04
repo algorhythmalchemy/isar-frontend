@@ -37,6 +37,7 @@ function SustainabilityOutcomesRIAFC({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -81,7 +82,7 @@ function SustainabilityOutcomesRIAFC({
     if (isValidInstId) {
       fetchSustainabilityOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_COLLEGE)

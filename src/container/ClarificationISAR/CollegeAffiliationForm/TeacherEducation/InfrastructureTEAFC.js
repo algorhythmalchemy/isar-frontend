@@ -58,6 +58,7 @@ const InfrastructureTEAFC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -134,7 +135,7 @@ const InfrastructureTEAFC = ({
     if (isValidInstId) {
       fetchInfrastructure();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
     getInfrastructure(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
