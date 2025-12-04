@@ -106,47 +106,17 @@ function IsarSummaryTable() {
     ));
   };
 
+  // -------------------------
+  // CHECK IF ANY CLARIFICATION EXISTS
+  // -------------------------
+  const hasClarifications = Object.entries(heiSummaryData).some(([_, group]) =>
+    Object.values(group).some(
+      (sec) => Array.isArray(sec?.questions) && sec.questions.length > 0
+    )
+  );
+
   return (
     <Grid container direction={"column"}>
-      {/* <Grid item>
-        <Typography variant="h5">
-          {t("Clarifications requested by Reviewr")}
-        </Typography>
-      </Grid>
-
-      <Grid item>
-        <TableContainer component={Paper} sx={{ mt: 2 }}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>S.NO</TableCell>
-                <TableCell>Created At</TableCell>
-                <TableCell>Updated At</TableCell>
-                <TableCell align="center">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              <TableCell>1</TableCell>
-              <TableCell>createdAt</TableCell>
-              <TableCell>updatedAt</TableCell>
-              <TableCell align="center">
-                <Box
-                  sx={{
-                    display: "flex",
-                    gap: 1,
-                    justifyContent: "center",
-                  }}
-                >
-                  <Button variant="outlined" color="secondary" size="small">
-                    {t("View_Summary")}
-                  </Button>
-                </Box>
-              </TableCell>
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </Grid> */}
-
       <Grid item>
         <Typography variant="h5" gutterBottom>
           {t("Clarification_Summary")}
@@ -176,9 +146,20 @@ function IsarSummaryTable() {
 
             {/* Table Body */}
             <TableBody>
-              {Object.entries(heiSummaryData).map(([groupKey, groupData]) =>
-                renderGroup(groupKey, groupData)
+              {/* 🔥 Show when NO clarifications found */}
+              {!hasClarifications && (
+                <TableRow>
+                  <TableCell colSpan={5} align="center">
+                    No clarifications found
+                  </TableCell>
+                </TableRow>
               )}
+
+              {/* Existing rendering logic */}
+              {hasClarifications &&
+                Object.entries(heiSummaryData).map(([groupKey, groupData]) =>
+                  renderGroup(groupKey, groupData)
+                )}
             </TableBody>
           </Table>
         </TableContainer>
