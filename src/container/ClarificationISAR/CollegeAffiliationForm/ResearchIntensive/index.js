@@ -995,6 +995,8 @@ const ResearchIntensiveAFC = ({
       const form8Payload = {
         studentEnrollment: {
           id: "8.1",
+          studentsAdmittedInMultidisciplinaryPrograms:
+            stepValues?.form8Student2[1],
           studentsAdmitted: stepValues?.form8Student2[0],
           sanctionedSeats: stepValues?.form8Student3[0],
           supportingDocuments: stepValues?.form8Student4Doc,

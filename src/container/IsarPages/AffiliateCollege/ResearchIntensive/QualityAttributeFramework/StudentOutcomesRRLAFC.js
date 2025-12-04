@@ -98,16 +98,20 @@ function StudentOutcomesRIAFC({ setCountValue }) {
         if (res) {
           setCountValue(5);
 
-          setFieldValue(
-            "form8Student2",
-
-            res?.studentEnrollment?.studentsAdmitted != null
-              ? [res?.studentEnrollment?.studentsAdmitted]
-              : [
-                  { year1: "", year2: "", year3: "" },
-                  { year1: "", year2: "", year3: "" },
-                ]
-          );
+          setFieldValue("form8Student2", [
+            res?.studentEnrollment?.studentsAdmitted || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            res?.studentEnrollment
+              ?.studentsAdmittedInMultidisciplinaryPrograms || {
+              year1: "",
+              year2: "",
+              year3: "",
+            },
+            ,
+          ]);
 
           setFieldValue(
             "form8Student17",
