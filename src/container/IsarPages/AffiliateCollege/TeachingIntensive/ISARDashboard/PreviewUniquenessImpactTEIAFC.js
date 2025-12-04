@@ -82,7 +82,16 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
         <Grid container direction="column" spacing={2}>
           {/* Institutional - Part: A */}
           <Grid size={{ xs: 12 }}>
-            <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+            <Card
+              variant="outlined"
+              sx={{
+                p: 0,
+                borderRadius: 3,
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#F6F6F6",
+              }}
+            >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
                   {t("Part: A")}
@@ -90,7 +99,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -106,7 +120,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -122,7 +141,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -140,7 +164,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -158,7 +187,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -199,7 +233,16 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
 
           {/* Institutional - Part: B */}
           <Grid size={{ xs: 12 }}>
-            <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+            <Card
+              variant="outlined"
+              sx={{
+                p: 0,
+                borderRadius: 3,
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#F6F6F6",
+              }}
+            >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
                   {t("Part: B")}
@@ -207,7 +250,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -225,7 +273,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -243,7 +296,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -261,7 +319,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -279,7 +342,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -297,7 +365,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -315,7 +388,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -344,7 +422,16 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
 
           {/* Institutional - Part: C */}
           <Grid size={{ xs: 12 }}>
-            <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+            <Card
+              variant="outlined"
+              sx={{
+                p: 0,
+                borderRadius: 3,
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#F6F6F6",
+              }}
+            >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
                   {t("Part: C")}
@@ -352,7 +439,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -370,7 +462,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -386,7 +483,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -404,7 +506,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -422,7 +529,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -455,7 +567,16 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
         <Grid container direction="column" spacing={2}>
           {/* Situatedness - Part: A */}
           <Grid size={{ xs: 12 }}>
-            <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+            <Card
+              variant="outlined"
+              sx={{
+                p: 0,
+                borderRadius: 3,
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#F6F6F6",
+              }}
+            >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
                   {/* {t("Part: A")} */}
@@ -464,7 +585,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -480,7 +606,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -498,7 +629,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -527,7 +663,16 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
 
           {/* Situatedness - Part: B */}
           <Grid size={{ xs: 12 }}>
-            <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+            <Card
+              variant="outlined"
+              sx={{
+                p: 0,
+                borderRadius: 3,
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#F6F6F6",
+              }}
+            >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
                   {t("Part: B")}
@@ -535,7 +680,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -553,7 +703,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -571,7 +726,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -589,7 +749,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -607,7 +772,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -625,7 +795,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -654,7 +829,16 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
 
           {/* Situatedness - Part: C */}
           <Grid size={{ xs: 12 }}>
-            <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+            <Card
+              variant="outlined"
+              sx={{
+                p: 0,
+                borderRadius: 3,
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#F6F6F6",
+              }}
+            >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
                   {t("Part: C")}
@@ -662,7 +846,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -680,7 +869,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -698,7 +892,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -716,7 +915,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -734,7 +938,12 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                   </Grid>
                   <Grid size={{ xs: 12 }}>
                     <Box
-                      sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}
+                      sx={{
+                        p: 2,
+                        backgroundColor: "#fff",
+                        borderRadius: 3,
+                        border: "1px solid #BDBDBD",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
