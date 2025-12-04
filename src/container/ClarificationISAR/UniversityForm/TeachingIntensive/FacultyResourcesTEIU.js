@@ -35,6 +35,7 @@ const FacultyResourcesTEIU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -86,7 +87,7 @@ const FacultyResourcesTEIU = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = async () => {
     try {

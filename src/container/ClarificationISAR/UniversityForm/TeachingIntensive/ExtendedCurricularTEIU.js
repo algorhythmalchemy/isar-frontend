@@ -36,6 +36,7 @@ const ExtendedCurricularTEIU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -91,7 +92,7 @@ const ExtendedCurricularTEIU = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = async () => {
     try {

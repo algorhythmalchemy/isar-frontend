@@ -31,6 +31,7 @@ const GovernanceAndAdministrationRARU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -59,7 +60,7 @@ const GovernanceAndAdministrationRARU = ({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = async () => {
     try {

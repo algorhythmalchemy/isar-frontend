@@ -32,6 +32,7 @@ const StudentOutcomesRARU = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -71,7 +72,7 @@ const StudentOutcomesRARU = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = async () => {
     try {

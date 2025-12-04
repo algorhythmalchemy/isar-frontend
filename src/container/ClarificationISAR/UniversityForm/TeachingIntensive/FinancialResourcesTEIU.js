@@ -34,6 +34,7 @@ const FinancialResourcesTEIU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -97,7 +98,7 @@ const FinancialResourcesTEIU = ({
     if (isValidInstId) {
       fetchFinancialResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFinancialResources = async () => {
     try {

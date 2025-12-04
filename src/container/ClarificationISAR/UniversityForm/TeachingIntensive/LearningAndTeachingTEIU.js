@@ -35,6 +35,7 @@ const LearningAndTeachingTEIU = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -121,7 +122,7 @@ const LearningAndTeachingTEIU = ({
     if (isValidInstId) {
       fetchLearningAndTeaching();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = async () => {
     try {
