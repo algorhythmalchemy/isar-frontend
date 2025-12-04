@@ -29,7 +29,7 @@ function IsarSummaryTable() {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
-  const [globalStatus, setGlobalStatus] = useState(false);
+  const [isStatusCheck, setIsStatusCheck] = useState(false);
 
   const getSummaryData = async () => {
     try {
@@ -46,6 +46,7 @@ function IsarSummaryTable() {
     };
     try {
       const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
+      setIsStatusCheck(true);
     } catch (error) {
       console.error(error);
     }
@@ -56,6 +57,9 @@ function IsarSummaryTable() {
       const res = await getIsarHeiStatus(InstId);
       if (res?.data?.status == "hei-clarification-pending") {
         FinalDataHeiUpdate();
+      }
+      if (res?.data?.status == "hei-clarification-inprogress") {
+        setIsStatusCheck(true);
       }
     } catch (error) {
       console.error(error);
@@ -147,7 +151,7 @@ function IsarSummaryTable() {
             {/* Table Body */}
             <TableBody>
               {/* 🔥 Show when NO clarifications found */}
-              {!hasClarifications && (
+              {!hasClarifications && !isStatusCheck && (
                 <TableRow>
                   <TableCell colSpan={5} align="center">
                     No clarifications found
@@ -157,6 +161,7 @@ function IsarSummaryTable() {
 
               {/* Existing rendering logic */}
               {hasClarifications &&
+                isStatusCheck &&
                 Object.entries(heiSummaryData).map(([groupKey, groupData]) =>
                   renderGroup(groupKey, groupData)
                 )}
