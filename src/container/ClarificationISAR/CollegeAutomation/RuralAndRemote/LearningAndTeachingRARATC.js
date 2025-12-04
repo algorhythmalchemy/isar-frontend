@@ -30,6 +30,7 @@ const LearningAndTeachingRARATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const { userInfo } = useAuth();
@@ -86,7 +87,7 @@ const LearningAndTeachingRARATC = ({
     if (isValidInstId) {
       fetchLearningAndTeaching();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = () => {
     getLearningTeaching(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)

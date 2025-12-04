@@ -40,6 +40,7 @@ const ExtendedCurricularTEIATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -91,7 +92,7 @@ const ExtendedCurricularTEIATC = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = () => {
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)

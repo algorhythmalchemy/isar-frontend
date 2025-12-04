@@ -103,6 +103,7 @@ const InfrastructureRSATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -185,7 +186,7 @@ const InfrastructureRSATC = ({
     if (isValidInstId) {
       fetchInfrastructure();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
     getInfrastructure(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)

@@ -35,6 +35,7 @@ const FacultyResourcesTEIATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -87,7 +88,7 @@ const FacultyResourcesTEIATC = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = () => {
     getFacultyResources(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)

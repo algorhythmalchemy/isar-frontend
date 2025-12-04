@@ -28,6 +28,7 @@ const GovernanceAndAdministrationTEIATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -66,7 +67,7 @@ const GovernanceAndAdministrationTEIATC = ({
     if (isValidInstId) {
       fetchGovernanceAndAdministration();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)

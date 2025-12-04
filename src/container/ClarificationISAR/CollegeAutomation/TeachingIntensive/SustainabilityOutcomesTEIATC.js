@@ -36,6 +36,7 @@ const SustainabilityOutcomesTEIATC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -81,7 +82,7 @@ const SustainabilityOutcomesTEIATC = ({
     if (isValidInstId) {
       fetchSustainabilityOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)

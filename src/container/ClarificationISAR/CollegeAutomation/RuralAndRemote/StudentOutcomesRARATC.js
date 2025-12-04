@@ -32,6 +32,7 @@ const StudentOutcomesRARATC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -67,7 +68,7 @@ const StudentOutcomesRARATC = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = () => {
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)

@@ -35,6 +35,7 @@ const FacultyResourcesRARATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -86,7 +87,7 @@ const FacultyResourcesRARATC = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = () => {
     getFacultyResources(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)

@@ -35,6 +35,7 @@ const FacultyResourcesRSATC = ({
   QuestionData,
   SubmitForm,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -95,7 +96,7 @@ const FacultyResourcesRSATC = ({
     if (isValidInstId) {
       fetchFacultyResources();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchFacultyResources = () => {
     getFacultyResources(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)

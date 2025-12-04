@@ -37,6 +37,7 @@ const ResearchAndInnovationTEIATC = ({
   disabled,
   QuestionData,
   Ref,
+  FieldId,
 }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
@@ -100,7 +101,7 @@ const ResearchAndInnovationTEIATC = ({
     if (isValidInstId) {
       fetchResearchAndInnovation();
     }
-  }, [InstId]);
+  }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)

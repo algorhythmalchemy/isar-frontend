@@ -1304,6 +1304,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
                               disabled={disabled}
                               SubmitForm={submitForm}
                               Ref={(el) => (sectionRefs.current[FieldId] = el)}
+                              FieldId={FieldId}
                             />
                           </Suspense>
                           {/* <Box mt={2} display="flex" justifyContent="flex-end">
