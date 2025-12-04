@@ -16,14 +16,14 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
+
 
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewStudentOutcomesCEATC = ({ formData }) => {
-  const { t } = useTranslation();
+  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -62,7 +62,7 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -90,15 +90,15 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("8.1 Student Enrollment")}
+              {"8.1 Student Enrollment"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -117,9 +117,9 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -129,18 +129,18 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Number of students admitted in the first year of various programmes"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -169,9 +169,9 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -181,18 +181,18 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Number of sanctioned seats in the first year of various programmes"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -221,7 +221,7 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.studentEnrollment?.supportingDocuments
@@ -236,15 +236,15 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("8.2 Graduate Progression")}
+              {"8.2 Graduate Progression"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -263,9 +263,9 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -275,18 +275,18 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Academic Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Number of graduates who Progressed to higher education and research"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -309,7 +309,7 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
                         </TableRow>
                         <TableRow>
                           <TableCell>
-                            {t("Placed through campus interviews or otherwise")}
+                            {"Placed through campus interviews or otherwise"}
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -332,7 +332,7 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
                         </TableRow>
                         <TableRow>
                           <TableCell>
-                            {t("Entrepreneurs/self-employed / Social workers")}
+                            {"Entrepreneurs/self-employed / Social workers"}
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -361,9 +361,9 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "8.2.2 Number of students graduated year-wise, during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -373,16 +373,16 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t("Number of students who graduated")}
+                            {"Number of students who graduated"}
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -411,7 +411,7 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.graduateProgression?.supportingDocuments
@@ -426,17 +426,17 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t(
+              {
                 "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
-              )}
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "8.3.1 Number of external academic awards and recognitions received by the students during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -450,9 +450,9 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -466,7 +466,7 @@ const PreviewStudentOutcomesCEATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.awardsAndRecognitions?.supportingDocuments

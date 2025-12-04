@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -32,7 +31,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const CurriculumCEATC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -307,18 +305,18 @@ const CurriculumCEATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {"1.1 Outcome-based curriculum"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
-                )}
+                }
               />
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              )}
+              }
             </Typography>
             <FormControl
               component="fieldset"
@@ -337,11 +335,11 @@ const CurriculumCEATC = ({ setCountValue }) => {
             {form1Curriculum1?.value.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                    )}
+                    }
                   />
                 </Box>
                 <SupportingDocument
@@ -360,9 +358,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
             {/*  New Section for 1.1.2 */}
             <Box mt={4}>
               <Typography gutterBottom>
-                {t(
+                {
                   "1.1.2 Does the curriculum framework have courses/components in courses with community focus?"
-                )}
+                }
               </Typography>
               <FormControl
                 component="fieldset"
@@ -385,9 +383,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
               {form1Curriculum1_2?.value?.toString() === "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip
-                      title={t("Provide relevant supporting documents.")}
+                      title={"Provide relevant supporting documents."}
                     />
                   </Box>
                   <SupportingDocument
@@ -408,9 +406,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
             {/* New Section for 1.1.3 */}
             <Box mt={4}>
               <Typography gutterBottom>
-                {t(
+                {
                   "1.1.3 Does the curriculum have a provision for Field action projects?"
-                )}
+                }
               </Typography>
               <FormControl
                 component="fieldset"
@@ -433,9 +431,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
               {form1Curriculum1_3?.value?.toString() === "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip
-                      title={t("Provide relevant supporting documents.")}
+                      title={"Provide relevant supporting documents."}
                     />
                   </Box>
                   <SupportingDocument
@@ -467,18 +465,18 @@ const CurriculumCEATC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Stakeholder Participation")}
+                    {"1.2 Stakeholder Participation"}
                   </Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Only feedback concerned with curriculum design will be considered"
-                    )}
+                    }
                   />
                 </Box>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   {/* Pass only the string name (not value) */}
@@ -487,12 +485,12 @@ const CurriculumCEATC = ({ setCountValue }) => {
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
-                      t("Representatives of Society/Community"),
-                      t("None of the above"),
+                      "Students",
+                      "Teachers",
+                      "Employers / Industry",
+                      "Alumni",
+                      "Representatives of Society/Community",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -511,18 +509,18 @@ const CurriculumCEATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Curriculum Flexibility")}
+                {"1.3 Curriculum Flexibility"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Sample evidence may be sought during verification for the claims made"
-                )}
+                }
               />
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "1.3.1 Curriculum flexibility is reflected through the following"
-              )}
+              }
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -530,13 +528,13 @@ const CurriculumCEATC = ({ setCountValue }) => {
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
-                  t("None of the above"),
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+                  "None of the above",
                 ]}
               />
             </FormControl>
@@ -553,7 +551,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical and Industry Focus")}
+                {"1.4 Practical and Industry Focus"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -565,9 +563,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
                 </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -585,15 +583,15 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum42.name}
                     value={form1Curriculum42.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -605,9 +603,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
                 </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -625,37 +623,37 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum44.name}
                     value={form1Curriculum44.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.2.2 Total number of programmes during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum45.name}
                     value={form1Curriculum45.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.3 Percentage of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -666,9 +664,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.3.1 Number of programmes with Community oriented action research Projects /community immersions credited into the curriculum during the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -680,7 +678,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -690,7 +688,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                           "Approved minutes of BoS / Academic Council meeting highlighting the claims made",
                           "Copies of correspondence / MoUs may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -801,27 +799,27 @@ const CurriculumCEATC = ({ setCountValue }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+              <Typography variant="h6">{"1.5 Skill Orientation"}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
-                  )}
+                  }
                 </Typography>
                 <RadioWithSupportDoc
                   name="form1Curriculum5"
                   questionId="1.5"
                   labels={[
-                    t("NSQF only"),
-                    t("NHEQF only"),
-                    t("NSQF & NHEQF"),
-                    t("None of the above"),
+                    "NSQF only",
+                    "NHEQF only",
+                    "NSQF & NHEQF",
+                    "None of the above",
                   ]}
-                  helpText={t(
+                  helpText={
                     "Provide relevant documents for the selected option."
-                  )}
+                  }
                 />
                 {/* {form1Curriculum5.value &&
                   form1Curriculum5.value[0]?.optionId && (
@@ -864,7 +862,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.6 Indian Knowledge System")}
+                {"1.6 Indian Knowledge System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -873,7 +871,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                       "Only activities related to IKS to be claimed",
                       "Report should consists photographs, circulars, notifications, correspondence",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -882,9 +880,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -892,13 +890,11 @@ const CurriculumCEATC = ({ setCountValue }) => {
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
-                      t(
-                        "Certificate courses related to preserving local knowledge/skills"
-                      ),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                      "Certificate courses related to preserving local knowledge/skills",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -928,12 +924,12 @@ const CurriculumCEATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.7 Online and Blended Learning")}
+                  {"1.7 Online and Blended Learning"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -946,9 +942,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -959,21 +955,21 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.7.2 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -981,7 +977,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                           "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
                           "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -1069,7 +1065,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                       "Random 5% sample (system generated) will be asked",
                       "Renaming/minor changes in the course content not to be claimed",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -1078,7 +1074,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.8 Curriculum Revision")}
+                  {"1.8 Curriculum Revision"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1087,7 +1083,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                         "Random 5% sample (system generated) will be asked",
                         "Renaming/minor changes in the course content not to be claimed",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -1116,23 +1112,23 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form1Curriculum81.name}
                     value={form1Curriculum81.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.8.2 Percentage of courses introduced or revised with community focus across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1143,9 +1139,9 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.8.2.1 Number of courses introduced or revised with community focus across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1157,7 +1153,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1165,7 +1161,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
                           "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
                           "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }

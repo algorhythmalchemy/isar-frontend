@@ -7,7 +7,7 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
+
 
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -20,7 +20,7 @@ import { PreviewFile } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewStudentDetailsCEATC = () => {
-  const { t } = useTranslation();
+  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -66,7 +66,7 @@ const PreviewStudentDetailsCEATC = () => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -142,7 +142,7 @@ const PreviewStudentDetailsCEATC = () => {
             <Grid size={{ xs: 12 }}>
               <Box display="flex" alignItems="center" gap={1}>
                 <Typography variant="body1" fontWeight="bold">
-                  {t("Student Details")}:
+                  {"Student Details"}:
                 </Typography>
                 <Typography
                   variant="body2"
@@ -159,7 +159,7 @@ const PreviewStudentDetailsCEATC = () => {
             <Grid size={{ xs: 12 }}>
               <Box display="flex" alignItems="center" gap={1}>
                 <Typography variant="body1" fontWeight="bold">
-                  {t("Alumni Details")}:
+                  {"Alumni Details"}:
                 </Typography>
                 <Typography
                   variant="body2"
@@ -175,7 +175,7 @@ const PreviewStudentDetailsCEATC = () => {
           </Grid>
         </Box>
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );
