@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+
 import ISARDashboardAFC from "@/container/IsarPages/AffiliateCollege/MultiDisciplinaryEducationResearchIntensive/ISARDashboard/ISARDashboardAFC";
 
 export default function ISARDashboardMultidisciplinaryEducationAffiliateCollege() {
@@ -27,10 +28,6 @@ export default function ISARDashboardMultidisciplinaryEducationAffiliateCollege(
         />
       </Head>
       <ISARDashboardAFC />
-      {/* <p>
-        ISAR Dashboard | Multi disciplinary Education and Research Intensive
-        Affiliate College | NAAC
-      </p> */}
     </Box>
   );
 }

@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+
 import QAFRIAFC from "@/container/IsarPages/AffiliateCollege/ResearchIntensive/QualityAttributeFramework/QAFRIAFC";
 
 export default function QAFResearchIntensiveAffiliateCollege() {

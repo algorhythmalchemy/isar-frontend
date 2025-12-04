@@ -3,6 +3,7 @@ import React from "react";
 import Box from "@mui/material/Box";
 
 import Head from "next/head";
+
 import ExecutiveSummaryMDAFC from "@/container/IsarPages/AffiliateCollege/MultiDisciplinaryEducationResearchIntensive/ExecutiveSummary/ExecutiveSummaryMDAFC";
 
 export default function ExecutiveSummaryMultidisciplinaryEducationAffiliateCollege() {
