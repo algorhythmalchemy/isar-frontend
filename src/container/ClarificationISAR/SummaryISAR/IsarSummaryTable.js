@@ -151,7 +151,7 @@ function IsarSummaryTable() {
             {/* Table Body */}
             <TableBody>
               {/* 🔥 Show when NO clarifications found */}
-              {!hasClarifications && !isStatusCheck && (
+              {(!hasClarifications || !isStatusCheck) && (
                 <TableRow>
                   <TableCell colSpan={5} align="center">
                     No clarifications found
