@@ -16,14 +16,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewFinancialResourcesCEATC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -87,20 +84,44 @@ const PreviewFinancialResourcesCEATC = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 4.1 Ratio of Revenue Income Vs Revenue Expenditure */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"4.1 Ratio of Revenue Income Vs Revenue Expenditure"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                     }
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"
@@ -146,13 +167,28 @@ const PreviewFinancialResourcesCEATC = ({ formData }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                     }
                   </Typography>
-                  <TableContainer component={Paper}>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
                     <Table
                       sx={{ minWidth: 650 }}
                       size="small"

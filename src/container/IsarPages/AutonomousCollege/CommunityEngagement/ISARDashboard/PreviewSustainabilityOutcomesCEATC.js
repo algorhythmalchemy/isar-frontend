@@ -15,8 +15,6 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
@@ -24,7 +22,6 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -106,14 +103,30 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 10.1 Community Activities */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"10.1 Community Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "10.1.1 Percentage of student’s participation in community activities during the last three years"
@@ -131,7 +144,15 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
                           }
                         </Typography>
-                        <TableContainer component={Paper}>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#f6f6f6",
+                            marginBottom: 4,
+                            p: 2,
+                          }}
+                        >
                           <Table
                             sx={{ minWidth: 650 }}
                             size="small"
@@ -190,7 +211,15 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
                           }
                         </Typography>
-                        <TableContainer component={Paper}>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#f6f6f6",
+                            marginBottom: 4,
+                            p: 2,
+                          }}
+                        >
                           <Table
                             sx={{ minWidth: 650 }}
                             size="small"
@@ -243,7 +272,14 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
@@ -261,7 +297,15 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
                           }
                         </Typography>
-                        <TableContainer component={Paper}>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#f6f6f6",
+                            marginBottom: 4,
+                            p: 2,
+                          }}
+                        >
                           <Table
                             sx={{ minWidth: 650 }}
                             size="small"
@@ -320,7 +364,15 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
                           }
                         </Typography>
-                        <TableContainer component={Paper}>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#f6f6f6",
+                            marginBottom: 4,
+                            p: 2,
+                          }}
+                        >
                           <Table
                             sx={{ minWidth: 650 }}
                             size="small"
@@ -386,7 +438,16 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
 
       {/* 10.2 Water Conservation and Waste Management */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"10.2 Water Conservation and Waste Management"}
@@ -415,7 +476,16 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
 
       {/* 10.3 Progressing towards Net Zero */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"10.3 Progressing towards Net Zero"}
@@ -444,7 +514,16 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
 
       {/* 10.4 Green Audits and Initiatives */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"10.4 Green Audits and Initiatives"}
