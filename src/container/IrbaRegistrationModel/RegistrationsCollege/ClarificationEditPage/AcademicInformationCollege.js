@@ -254,6 +254,7 @@ export default function AcademicInformationCollege({
       is: "yes",
       then: (s) => s.required(t("File is required for Section 2(f)")),
     }),
+
     section2fDate: Yup.string()
       .nullable()
       .when("section2f", {
@@ -264,10 +265,12 @@ export default function AcademicInformationCollege({
     section12B: Yup.string().required(
       t("Please select an option for Section 12(B)")
     ),
+
     section12BFileId: Yup.string().when("section12B", {
       is: "yes",
       then: (s) => s.required(t("File is required for Section 12(B)")),
     }),
+
     section12BDate: Yup.string()
       .nullable()
       .when("section12B", {
@@ -540,6 +543,17 @@ export default function AcademicInformationCollege({
               clarificationResponse: "",
             },
             sraRecognitionStatus: {
+              isClarificationRequired: false,
+              clarificationMessage: "",
+              clarificationResponse: "",
+            },
+
+            universityAffiliated: {
+              isClarificationRequired: false,
+              clarificationMessage: "",
+              clarificationResponse: "",
+            },
+            affiliationStatus: {
               isClarificationRequired: false,
               clarificationMessage: "",
               clarificationResponse: "",
@@ -1029,6 +1043,7 @@ export default function AcademicInformationCollege({
   //     console.error(error);
   //   }
   // };
+
   const handleRadioChange = (event, fieldName, sectionName, dateKey) => {
     const value = event.target.value;
     formik.setFieldValue(sectionName, value);
@@ -1086,6 +1101,7 @@ export default function AcademicInformationCollege({
       }
     }
   };
+
   const getSateOptions = () => {
     fetchAllStates()
       .then((res) => {
