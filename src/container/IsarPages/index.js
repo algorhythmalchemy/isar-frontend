@@ -58,6 +58,7 @@ function IsarPages() {
     "multi disciplinary education and research intensive":
       routes.ISAR_MLT_AUTO_COLLEGE_EXECUTIVE_SUMMARY,
     "research intensive": routes.ISAR_RS_AUTO_COLLEGE_EXECUTIVE_SUMMARY,
+    "rural and remote location": routes.ISAR_RAR_AUTO_COLLEGE_EXECUTIVE_SUMMARY,
   };
 
   const getInstitutestatusType = () => {

@@ -14,7 +14,7 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -32,7 +32,7 @@ import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
 
 const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
-  const { t } = useTranslation();
+  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -262,7 +262,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                       "Only extension activities for the benefit of the community will be considered",
                       "Exclude national festivals",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -271,7 +271,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities/Promotion of SDGs")}
+                  {"10.1 Community Activities/Promotion of SDGs"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -281,7 +281,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                         "Only extension activities for the benefit of the community will be considered",
                         "Exclude national festivals",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -298,9 +298,9 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -312,9 +312,9 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -324,15 +324,15 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   option={[
                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               {/* 10.1.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -342,20 +342,20 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   option={[
                     "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -365,15 +365,15 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   option={[
                     "Total number of community engagement activities conducted",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               {/* 10.1.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -383,12 +383,12 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   option={[
                     "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -396,7 +396,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                           "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
                           "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -461,9 +461,9 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "10.1.3 HEI’s intervention led to green livelihood opportunities in the rural/remote location"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -473,19 +473,19 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                 value={form10Field12.value}
                 otherDetailsName={"form10OtherMeasureDetails"}
                 options={[
-                  t("organic farming"),
-                  t("solar techician roles"),
-                  t("agriculture entrepreneur"),
-                  t("Any other, please specify"),
-                  t("None of the above"),
+                  "organic farming",
+                  "solar techician roles",
+                  "agriculture entrepreneur",
+                  "Any other, please specify",
+                  "None of the above",
                 ]}
               />
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -495,21 +495,21 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                 value={form10Field22.value}
                 otherDetailsName={"form10EconimicbenfitsDetails"}
                 options={[
-                  t(" reduced energy bills"),
-                  t("increased income from ecofriendly enterprises"),
-                  t("Agricultural productivity"),
-                  t(" Cost Savings for Households"),
-                  t(" Funding and Market Linkages"),
-                  t(" Entrepreneurship Development"),
-                  t("None of the above"),
+                  "reduced energy bills",
+                  "increased income from ecofriendly enterprises",
+                  "Agricultural productivity",
+                  "Cost Savings for Households",
+                  "Funding and Market Linkages",
+                  "Entrepreneurship Development",
+                  "None of the above",
                 ]}
               />
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "10.1.5 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning ?"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -529,11 +529,11 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                 {form10Field29?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip
-                        title={t(
+                        title={
                           "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                        )}
+                        }
                       />
                     </Box>
                     <SupportingDocument
@@ -553,9 +553,9 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "10.1.6 Number of Sustainable Development Goals (SDGs) addressed by HEI through rural/remote location community initiatives?"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -580,31 +580,29 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.2 Water Conservation and Waste Management")}
+                {"10.2 Water Conservation and Waste Management"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "The institution effectively implements measures to conserve resources and manage waste through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
-                    t(
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
-                    ),
-                    t("Waste water recycling and management"),
-                    t("Segregation of Solid Waste at Source"),
-                    t("Bio-Waste Management"),
-                    t("e-Waste Management"),
-                    t("Paper waste recycling"),
-                    t("None of the above"),
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Paper waste recycling",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -622,7 +620,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.3 Progressing towards Net Zero")}
+                {"10.3 Progressing towards Net Zero"}
               </Typography>
               <HelpTooltip
                 title={
@@ -631,7 +629,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                       "Diesel generator set as backup cannot be considered in this metric",
                       "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -640,9 +638,9 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"
@@ -650,12 +648,12 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   value={form10Field19.value}
                   otherDetailsName={"form10NetOtherMeasureDetails"}
                   options={[
-                    t("Solar energy/Wind energy"),
-                    t("Biogas plant"),
-                    t("Sensor-based energy conservation"),
-                    t("Use of LED bulbs/ power efficient equipment"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Solar energy/Wind energy",
+                    "Biogas plant",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -673,34 +671,34 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
+                {"10.4 Green Audits and Initiatives"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.4"
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    t("Green Audit"),
-                    t("Energy Audit"),
-                    t("Maintaining Clean and Green Campus"),
-                    t("Use of electric vehicles"),
-                    t("None of the above"),
+                    "Green Audit",
+                    "Energy Audit",
+                    "Maintaining Clean and Green Campus",
+                    "Use of electric vehicles",
+                    "None of the above",
                   ]}
                 />
               </Grid>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities?"
-                )}
+                }
               </Typography>
 
               <FormControl
@@ -720,7 +718,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
               {form10Field18?.value == "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                   </Box>
                   <SupportingDocument
                     QuestionId={"10.4.2"}
