@@ -17,14 +17,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -106,7 +103,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
     <Grid container direction="column" spacing={2}>
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.1 Institutional Development Plan"}
@@ -129,7 +135,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.2 Effective Leadership */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.2 Effective Leadership"}
@@ -152,7 +167,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.3 Quality Assurance System */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.3 Quality Assurance System"}
@@ -180,7 +204,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.4 Student and Employee Welfare */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.4 Student and Employee Welfare"}
@@ -208,7 +241,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.5 Efforts for Employability */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.5 Efforts for Employability"}
@@ -231,7 +273,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.6 Grievance Handling */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.6 Grievance Handling"}
@@ -259,7 +310,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.7 e-Governance */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.7 e-Governance"}
@@ -285,7 +345,16 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
 
       {/* 7.8 National and International Collaborations */}
       <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.8 National and International Collaborations"}
@@ -295,7 +364,15 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
                 "The University promotes national and/or international Collaborations through"
               }
             </Typography>
-            <TableContainer component={Paper}>
+            <TableContainer
+              sx={{
+                border: "1px dashed #BDBDBD",
+                borderRadius: 3,
+                backgroundColor: "#fff",
+                marginBottom: 4,
+                p: 2,
+              }}
+            >
               <Table
                 sx={{ minWidth: 650 }}
                 size="small"
