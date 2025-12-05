@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -8,14 +8,11 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -24,13 +21,11 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
-
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const ExtendedCurricularAFC = ({ setCountValue }) => {
   const { t } = useTranslation();
@@ -39,7 +34,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form6Field1, errorForm6Field1] = useField("form6Field1");
   const [form6Field2, errorForm6Field2] = useField("form6Field2");
   const [form6Field3, errorForm6Field3] = useField("form6Field3");
@@ -90,6 +85,7 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
@@ -221,11 +217,14 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

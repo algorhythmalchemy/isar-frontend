@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -7,25 +7,20 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function StudentOutcomesAFC({ setCountValue }) {
@@ -35,7 +30,7 @@ function StudentOutcomesAFC({ setCountValue }) {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form8Student1Auto, errorForm8Student1Auto] =
     useField("form8Student1Auto");
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
@@ -93,6 +88,7 @@ function StudentOutcomesAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
@@ -216,11 +212,14 @@ function StudentOutcomesAFC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>

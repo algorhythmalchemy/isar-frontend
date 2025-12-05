@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -8,14 +8,12 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
@@ -26,11 +24,8 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
-
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormHelperText from "@mui/material/FormHelperText";
 
@@ -73,7 +68,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
     "form3InfrastructureType"
   );
@@ -163,6 +158,7 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
     getInfrastructure(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
@@ -326,11 +322,14 @@ const InfrastructureHSAFC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card

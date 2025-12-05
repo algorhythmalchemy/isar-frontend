@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -8,23 +8,18 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const CurriculumLEAFC = ({ setCountValue }) => {
@@ -35,6 +30,7 @@ const CurriculumLEAFC = ({ setCountValue }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
+  const [loading, setLoading] = useState(false);
   const [form1CurriculumAcademic, errorForm1CurriculumAcademic] = useField(
     "form1CurriculumAcademic"
   );
@@ -75,6 +71,7 @@ const CurriculumLEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
+    setLoading(true);
     getCurriculum(InstId, API_VARIANT_TYPE?.LE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -115,11 +112,14 @@ const CurriculumLEAFC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 1.1 Academic 	Enrichment */}
       <Grid size={{ xs: 12 }}>
         <Card

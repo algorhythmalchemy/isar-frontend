@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -8,25 +8,20 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function SustainabilityOutcomesAFC({ setCountValue }) {
@@ -36,7 +31,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form10Field1, errorForm10Field1] = useField("form10Field1");
   const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
@@ -76,6 +71,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.AFFILIATE)
       .then((res) => {
         if (res) {
@@ -140,11 +136,14 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

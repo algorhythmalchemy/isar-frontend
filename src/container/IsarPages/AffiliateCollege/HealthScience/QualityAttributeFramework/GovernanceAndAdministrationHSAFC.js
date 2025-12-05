@@ -1,29 +1,24 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormControl from "@mui/material/FormControl";
+import NaaCLoader from "@/components/NaaCLoader";
 import InputTextField from "@/components/InputFields/InputTextField";
 import FormHelperText from "@mui/material/FormHelperText";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import IconButton from "@mui/material/IconButton";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
@@ -35,6 +30,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
+  const [loading, setLoading] = useState(false);
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -77,6 +73,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
+    setLoading(true);
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
@@ -185,11 +182,14 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

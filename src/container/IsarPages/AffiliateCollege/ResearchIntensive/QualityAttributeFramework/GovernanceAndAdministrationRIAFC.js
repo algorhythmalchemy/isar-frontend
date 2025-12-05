@@ -1,22 +1,17 @@
-import React, { useEffect } from "react";
-
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function GovernanceAndAdministrationRIAFC({ setCountValue }) {
@@ -26,7 +21,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form7Field1, errorForm7Field1] = useField("form7Field1");
   const [form7Field2, errorForm7Field2] = useField("form7Field2");
   const [form7Field3, errorForm7Field3] = useField("form7Field3");
@@ -45,6 +40,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
+    setLoading(true);
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
@@ -133,11 +129,14 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

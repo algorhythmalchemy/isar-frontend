@@ -7,17 +7,13 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getUniquenessImpact } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 import Card from "@mui/material/Card";
@@ -29,6 +25,7 @@ const UniquenessImpactTEAFC = ({ setCountValue }) => {
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
 
   const [form11AttributeType, errorForm11AttributeType] = useField(
     "form11AttributeType"
@@ -97,6 +94,8 @@ const UniquenessImpactTEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchUniquenessImpact = () => {
+    setLoading(true);
+
     getUniquenessImpact(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -179,6 +178,9 @@ const UniquenessImpactTEAFC = ({ setCountValue }) => {
       })
       .catch((err) => {
         console.error(err);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -1039,6 +1041,7 @@ const UniquenessImpactTEAFC = ({ setCountValue }) => {
 
   return (
     <Box p={2}>
+      {loading && <NaaCLoader />}
       {/* Top Button Switch */}
       <Box display="flex" alignItems="center" mb={2}>
         <Typography variant="h6" fontWeight="bold" mr={2}>

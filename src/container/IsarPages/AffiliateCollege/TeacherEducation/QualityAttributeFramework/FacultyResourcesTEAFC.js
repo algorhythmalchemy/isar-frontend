@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -7,24 +7,19 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FacultyResourcesTEAFC = ({ setCountValue }) => {
@@ -35,6 +30,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
+  const [loading, setLoading] = useState(false);
   const [form2FacultyRatio, errorForm2FacultyRatio] =
     useField("form2FacultyRatio");
   const [
@@ -114,6 +110,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
+    setLoading(true);
     getFacultyResources(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -210,11 +207,14 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 2.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
