@@ -20,87 +20,124 @@ const normalizePath = (path) => {
   }
 };
 
+/** ISAR access helper — mirrors your previous logic but isolated for readability */
+const canAccessIsarPath = (rawPath = "", instituteData = {}) => {
+  // normalize: strip trailing slashes (except root)
+  const path = rawPath !== "/" ? rawPath.replace(/\/+$/, "") : rawPath;
+
+  const isIsarRoot = path === "/isar";
+  const isPayment =
+    path === "/isar/payment" || path.startsWith("/isar/payment/");
+  const isProfileDetails =
+    path === "/isar/profile" || path.startsWith("/isar/profile/");
+  const isClarification =
+    path === "/isar/clarification" || path.startsWith("/isar/clarification/?");
+  const isViewSummary =
+    path === "/isar/summary" || path.startsWith("/isar/summary/");
+  const isCertificate =
+    path === "/isar/certificate" || path.startsWith("/isar/certificate/");
+  const isStudentDetails =
+    path === "/isar/studentdetails" || path.startsWith("/isar/studentdetails/");
+  const isDashboard =
+    path === "/isar/isar-dashboard" || path.startsWith("/isar/isar-dashboard/");
+  const isExtendedProfile =
+    path === "/isar/extended-profile" ||
+    path.startsWith("/isar/extended-profile/");
+  const isExecutiveSummary =
+    path === "/isar/executive-summary" ||
+    path.startsWith("/isar/executive-summary/");
+  const isQafForm =
+    path === "/isar/qaf-form" || path.startsWith("/isar/qaf-form/");
+
+  const status = instituteData?.statusISAR;
+
+  // Sections that are accessible when status is not '-' and not 'new' and not 'saved'
+  if (
+    (isDashboard || isViewSummary || isClarification) &&
+    status &&
+    !["-", "new", "saved"].includes(status)
+  ) {
+    return true;
+  }
+
+  // Sections accessible when status exists and is 'new' or 'saved'
+  if (
+    (isExtendedProfile ||
+      isExecutiveSummary ||
+      isQafForm ||
+      isStudentDetails ||
+      isPayment) &&
+    (status === "new" || status === "saved")
+  ) {
+    return true;
+  }
+
+  // profile is always accessible
+  if (isProfileDetails) {
+    return true;
+  }
+
+  // certificate only when accepted
+  if (isCertificate && status === "accepted") {
+    return true;
+  }
+
+  // if trying top-level /isar, let upstream logic handle (fallthrough)
+  if (isIsarRoot) return true;
+
+  // institution-type based prefix matching
+  const norm = (s = "") =>
+    s
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/stand[ -]?alone/g, "stand-alone");
+
+  const institutionType = norm(instituteData?.institutionType);
+  const subCategory = norm(instituteData?.subCategory);
+
+  const isarAccessMap = {
+    university: "/isar/university",
+    "affiliated college": "/isar/affiliatecollege",
+    "autonomous college": "/isar/autonomouscollege",
+    "stand-alone institution": "/isar/autonomouscollege",
+  };
+
+  const typeKey = institutionType === "college" ? subCategory : institutionType;
+  const allowedPrefix = isarAccessMap[typeKey];
+
+  // block if there's no matching prefix or path doesn't start with allowed prefix
+  if (!allowedPrefix || !path.startsWith(allowedPrefix)) {
+    return false;
+  }
+
+  return true;
+};
+
 export default function AuthGuard({ children }) {
   const router = useRouter();
   const { authenticated, loading, keycloak, login, instituteData } = useAuth();
 
   const [authError, setAuthError] = useState(null);
   const [isTimeout, setIsTimeout] = useState(false);
-  const [redirectAttempts, setRedirectAttempts] = useState(0);
 
   const mountedRef = useRef(false);
   const timeoutRef = useRef(null);
   const hasLoginAttempted = useRef(false);
   const lastRedirectTime = useRef(0);
+  const redirectAttemptsRef = useRef(0);
 
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (mountedRef.current) {
-      hasLoginAttempted.current = false;
-      setAuthError(null);
-      setIsTimeout(false);
-      setRedirectAttempts(0);
-      lastRedirectTime.current = 0;
-    }
-  }, [router.pathname]);
-
-  useEffect(() => {
-    if (loading && !isTimeout) {
-      timeoutRef.current = setTimeout(() => {
-        if (mountedRef.current && loading) {
-          setIsTimeout(true);
-          setAuthError("Authentication service is taking too long to respond.");
-        }
-      }, AUTH_TIMEOUT);
-
-      return () => clearTimeout(timeoutRef.current);
-    }
-  }, [loading, isTimeout]);
-
-  useEffect(() => {
-    if (keycloak && mountedRef.current) {
-      const onError = (err) => {
-        console.error("[AuthGuard] Keycloak error:", err);
-        if (mountedRef.current)
-          setAuthError("Authentication error. Please try again.");
-      };
-
-      keycloak.onAuthError = onError;
-      keycloak.onTokenExpired = () => {
-        if (debug) console.log("[AuthGuard] Token expired");
-        keycloak.updateToken(30).catch((err) => {
-          console.error("[AuthGuard] Token refresh failed:", err);
-          if (mountedRef.current)
-            setAuthError("Session expired. Please log in again.");
-        });
-      };
-      keycloak.onAuthRefreshError = onError;
-
-      return () => {
-        keycloak.onAuthError = undefined;
-        keycloak.onTokenExpired = undefined;
-        keycloak.onAuthRefreshError = undefined;
-      };
-    }
-  }, [keycloak]);
-
-  const normalizedPath = useMemo(() => {
-    return normalizePath(router.route);
-  }, [router.route]);
-
+  // keep normalized route and routeConfig stable
+  const normalizedPath = useMemo(
+    () => normalizePath(router.route),
+    [router.route]
+  );
   const routeConfig = useMemo(() => {
-    const config = routesConfig?.[normalizedPath];
-    if (!config && debug && router.pathname !== routes.UNAUTHORIZED) {
+    const cfg = routesConfig?.[normalizedPath];
+    if (!cfg && debug && router.pathname !== routes.UNAUTHORIZED) {
       console.warn(`[AuthGuard] No route config for: ${normalizedPath}`);
     }
-    return config;
+    return cfg;
   }, [normalizedPath, router.pathname]);
 
   const clientId = useMemo(() => {
@@ -111,13 +148,77 @@ export default function AuthGuard({ children }) {
     return id;
   }, []);
 
+  // lifecycle mount/unmount
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  // reset ephemeral state on route changes
+  useEffect(() => {
+    if (!mountedRef.current) return;
+    hasLoginAttempted.current = false;
+    setAuthError(null);
+    setIsTimeout(false);
+    redirectAttemptsRef.current = 0;
+    lastRedirectTime.current = 0;
+  }, [router.pathname]);
+
+  // authentication timeout watcher
+  useEffect(() => {
+    if (!mountedRef.current) return;
+    if (loading && !isTimeout) {
+      timeoutRef.current = setTimeout(() => {
+        if (mountedRef.current && loading) {
+          setIsTimeout(true);
+          setAuthError("Authentication service is taking too long to respond.");
+        }
+      }, AUTH_TIMEOUT);
+      return () => clearTimeout(timeoutRef.current);
+    }
+  }, [loading, isTimeout]);
+
+  // attach Keycloak handlers
+  useEffect(() => {
+    if (!mountedRef.current || !keycloak) return;
+
+    const onError = (err) => {
+      console.error("[AuthGuard] Keycloak error:", err);
+      if (mountedRef.current)
+        setAuthError("Authentication error. Please try again.");
+    };
+
+    const onTokenExpired = () => {
+      if (debug) console.log("[AuthGuard] Token expired");
+      keycloak.updateToken(30).catch((err) => {
+        console.error("[AuthGuard] Token refresh failed:", err);
+        if (mountedRef.current)
+          setAuthError("Session expired. Please log in again.");
+      });
+    };
+
+    keycloak.onAuthError = onError;
+    keycloak.onAuthRefreshError = onError;
+    keycloak.onTokenExpired = onTokenExpired;
+
+    return () => {
+      keycloak.onAuthError = undefined;
+      keycloak.onAuthRefreshError = undefined;
+      keycloak.onTokenExpired = undefined;
+    };
+  }, [keycloak]);
+
   const validateRoles = useCallback((userRoles, requiredRoles) => {
     if (!Array.isArray(requiredRoles) || requiredRoles.length === 0)
       return true;
     if (!Array.isArray(userRoles)) return false;
-    return requiredRoles.some((role) => userRoles.includes(role));
+    return requiredRoles.some((r) => userRoles.includes(r));
   }, []);
 
+  // compute access (includes ISAR special-case)
   const hasAccess = useMemo(() => {
     if (!routeConfig) return false;
     if (routeConfig.guestOnly && authenticated) return false;
@@ -127,102 +228,22 @@ export default function AuthGuard({ children }) {
       const userRoles =
         keycloak?.tokenParsed?.resource_access?.[clientId]?.roles;
 
-      // ISAR restriction applies only to HEI users navigating under /isar
+      // ISAR special restriction for HEI users
       if (
-        userRoles?.[0] === ROLES.HEI &&
+        Array.isArray(userRoles) &&
+        userRoles[0] === ROLES.HEI &&
         instituteData &&
         router.pathname.startsWith("/isar")
       ) {
-        // Normalize path: strip trailing slashes except root
-        const rawPath = router.pathname;
-        const path = rawPath !== "/" ? rawPath.replace(/\/+$/, "") : rawPath;
-
-        const isIsarRoot = path === "/isar";
-        const isPayment =
-          path === "/isar/payment" || path.startsWith("/isar/payment/");
-
-        const isProfileDetails =
-          path === "/isar/profile" || path.startsWith("/isar/profile/");
-
-        const isClarification =
-          path === "/isar/clarification" ||
-          path.startsWith("/isar/clarification/?");
-
-        const isSummary =
-          path === "/isar/summary" || path.startsWith("/isar/summary/");
-
-        const isCertificate =
-          path === "/isar/certificate" || path.startsWith("/isar/certificate/");
-
-        const isStudentDetails =
-          path === "/isar/studentdetails" ||
-          path.startsWith("/isar/studentdetails/");
-
-        const isDashboard =
-          path === "/isar/isar-dashboard" ||
-          path.startsWith("/isar/isar-dashboard/");
-
-        const isExtendedProfile =
-          path === "/isar/extended-profile" ||
-          path.startsWith("/isar/extended-profile/");
-        const isExecutiveSummary =
-          path === "/isar/executive-summary" ||
-          path.startsWith("/isar/executive-summary/");
-        const isQafForm =
-          path === "/isar/qaf-form" || path.startsWith("/isar/qaf-form/");
-
-        if (
-          (isExtendedProfile ||
-            isExecutiveSummary ||
-            isQafForm ||
-            isStudentDetails) &&
-          (instituteData?.statusISAR === "new" ||
-            instituteData?.statusISAR === "saved")
-        ) {
-          return true;
-        }
-
-        if (
-          !(
-            isIsarRoot ||
-            isPayment ||
-            isProfileDetails ||
-            isClarification ||
-            isSummary ||
-            isCertificate
-          )
-        ) {
-          const norm = (s = "") =>
-            s
-              .toLowerCase()
-              .replace(/\s+/g, " ")
-              .trim()
-              .replace(/stand[ -]?alone/g, "stand-alone");
-
-          const institutionType = norm(instituteData.institutionType);
-          const subCategory = norm(instituteData.subCategory);
-
-          const isarAccessMap = {
-            university: "/isar/university",
-            "affiliated college": "/isar/affiliatecollege",
-            "autonomous college": "/isar/autonomouscollege",
-            "stand-alone institution": "/isar/autonomouscollege",
-          };
-
-          const typeKey =
-            institutionType === "college" ? subCategory : institutionType;
-          const allowedPrefix = isarAccessMap[typeKey];
-
-          if (!allowedPrefix || !path.startsWith(allowedPrefix)) {
-            return false; // block if route not allowed for this institution type/subcategory
-          }
-        }
+        const ok = canAccessIsarPath(router.pathname, instituteData);
+        if (!ok) return false;
       }
 
       if (!userRoles) {
         if (debug) console.warn(`[AuthGuard] No roles for ${clientId}`);
         return false;
       }
+
       return validateRoles(userRoles, routeConfig.allowedRoles);
     }
 
@@ -234,14 +255,15 @@ export default function AuthGuard({ children }) {
     clientId,
     validateRoles,
     instituteData,
-    router,
+    router.pathname,
   ]);
 
+  // safe router.replace with cooldown and attempt limit
   const safeRouterReplace = useCallback(
     async (path, reason = "") => {
       const now = Date.now();
       if (now - lastRedirectTime.current < REDIRECT_COOLDOWN) return false;
-      if (redirectAttempts >= MAX_REDIRECT_ATTEMPTS) {
+      if (redirectAttemptsRef.current >= MAX_REDIRECT_ATTEMPTS) {
         setAuthError("Navigation failed. Please refresh the page.");
         return false;
       }
@@ -250,7 +272,7 @@ export default function AuthGuard({ children }) {
         if (debug)
           console.log(`[AuthGuard] Redirecting to ${path} - ${reason}`);
         lastRedirectTime.current = now;
-        setRedirectAttempts((prev) => prev + 1);
+        redirectAttemptsRef.current += 1;
         await router.replace(path);
         return true;
       } catch (err) {
@@ -259,9 +281,10 @@ export default function AuthGuard({ children }) {
         return false;
       }
     },
-    [router, redirectAttempts]
+    [router]
   );
 
+  // main authorization side-effects
   useEffect(() => {
     if (!mountedRef.current) return;
     if (loading || keycloak == null || typeof authenticated === "undefined")
@@ -323,7 +346,7 @@ export default function AuthGuard({ children }) {
   const handleRetry = useCallback(() => {
     setAuthError(null);
     setIsTimeout(false);
-    setRedirectAttempts(0);
+    redirectAttemptsRef.current = 0;
     hasLoginAttempted.current = false;
     lastRedirectTime.current = 0;
 
@@ -337,6 +360,7 @@ export default function AuthGuard({ children }) {
     }
   }, [keycloak, authenticated, login]);
 
+  // Render states (unchanged UI/UX)
   if (
     (loading || keycloak == null || typeof authenticated === "undefined") &&
     !authError &&
