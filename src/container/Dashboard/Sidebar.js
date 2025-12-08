@@ -109,7 +109,6 @@ const Sidebar = ({ items, activeView, setActiveView }) => {
               main.text === "Certificate" &&
               instituteData?.statusISAR == "accepted"
             ) {
-              console.log(main.text);
               return true;
             } else if (
               main.text === "manage_isar" ||
