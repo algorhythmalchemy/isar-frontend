@@ -197,6 +197,7 @@ const AdminFileListing = () => {
                     onClick={() => {
                       setSelectedUser(user.uploadedByUsername);
                       setDialogOpen(true);
+                      setPage(1);
                     }}
                   >
                     View Files

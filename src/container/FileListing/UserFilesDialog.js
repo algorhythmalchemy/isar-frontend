@@ -130,7 +130,13 @@ const UserFilesDialog = ({ open, onClose, userId }) => {
         )}
       </DialogContent>
       <DialogActions>
-        <Button onClick={onClose} color="inherit">
+        <Button
+          onClick={() => {
+            onClose();
+            setPage(1);
+          }}
+          color="inherit"
+        >
           Close
         </Button>
       </DialogActions>
