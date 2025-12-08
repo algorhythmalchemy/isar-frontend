@@ -13,7 +13,7 @@ import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import { useTranslation } from "react-i18next";
+
 
 import PreviewExecutiveSummaryATC from "./PreviewExecutiveSummaryRSATC";
 import PreviewExtendedProfileATC from "./PreviewExtendedProfileRSATC";
@@ -32,7 +32,7 @@ const isarSections = [
 ];
 
 const ISARDashboardRSATC = () => {
-  const { t } = useTranslation();
+  
   const [openDialog, setOpenDialog] = useState(false);
   const [currentSection, setCurrentSection] = useState(null);
 
@@ -103,7 +103,7 @@ const ISARDashboardRSATC = () => {
       {/* Header with title */}
       <Grid container justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="h6" fontWeight="bold">
-          {t("ISAR Dashboard")}
+          {"ISAR Dashboard"}
         </Typography>
       </Grid>
 
@@ -125,7 +125,7 @@ const ISARDashboardRSATC = () => {
             <Box display="flex" alignItems="center">
               <Checkbox checked />
               <Typography variant="body1" fontWeight="bold">
-                {index + 1}. {t(section)}
+                {index + 1}. {section}
               </Typography>
             </Box>
             <IconButton
@@ -154,7 +154,7 @@ const ISARDashboardRSATC = () => {
         >
           <Box>
             <Typography variant="h6" fontWeight="bold">
-              {t(currentSection)}
+              {currentSection}
             </Typography>
           </Box>
           <IconButton

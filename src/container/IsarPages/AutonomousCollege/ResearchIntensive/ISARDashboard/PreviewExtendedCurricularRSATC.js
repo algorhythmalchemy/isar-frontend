@@ -17,14 +17,14 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
+
 
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewExtendedCurricularRSATC = ({ formData }) => {
-  const { t } = useTranslation();
+  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +81,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -109,17 +109,17 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.1 Domain-related Clubs and Activities")}
+              {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Institution has established domain-related clubs")}
+              {"Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.domainRelatedEngagements?.supportingDocuments,
@@ -135,17 +135,17 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.2 Cultural Clubs, Activities and Festivals")}
+              {"6.2 Cultural Clubs, Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Institution has established cultural clubs,")}
+              {"Institution has established cultural clubs,"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.culturalEngagements?.supportingDocuments,
@@ -161,19 +161,19 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.3 Mental Well-being Clubs and Activities")}
+              {"6.3 Mental Well-being Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.mentalWellbeing?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.mentalWellbeing?.supportingDocuments,
@@ -189,20 +189,20 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.4 Value Education")}
+              {"6.4 Value Education"}
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
-              )}
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -215,9 +215,9 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -230,7 +230,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(formData?.valueEducation?.supportingDocuments)}
             </Box>
@@ -243,15 +243,15 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.5 Sports Clubs/Teams and Activities")}
+              {"6.5 Sports Clubs/Teams and Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -270,9 +270,9 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer component={Paper}>
                     <Table
@@ -282,21 +282,21 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Level")}</TableCell>
+                          <TableCell>{"Level"}</TableCell>
                           <TableCell align="right">
-                            {t("State W1 (0.4)")}
+                            {"State W1 (0.4)"}
                           </TableCell>
                           <TableCell align="right">
-                            {t("Regional W2 (0.3)")}
+                            {"Regional W2 (0.3)"}
                           </TableCell>
                           <TableCell align="right">
-                            {t("National W3 (0.3)")}
+                            {"National W3 (0.3)"}
                           </TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>{t("Year-1")}</TableCell>
+                          <TableCell>{"Year-1"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
@@ -317,7 +317,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                           </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell>{t("Year-2")}</TableCell>
+                          <TableCell>{"Year-2"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
@@ -338,7 +338,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                           </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell>{t("Year-3")}</TableCell>
+                          <TableCell>{"Year-3"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
@@ -366,7 +366,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.sportsParticipation?.supportingDocuments
@@ -381,15 +381,15 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.6 Community Focused Activities")}
+              {"6.6 Community Focused Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
-                    )}
+                    }
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.communityFocus
@@ -397,7 +397,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Document"}:
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.communityFocus
@@ -411,7 +411,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("6.6.2 Health and Hygiene-related activities")}
+                    {"6.6.2 Health and Hygiene-related activities"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.healthRelated
@@ -419,7 +419,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Document"}:
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.healthRelated
@@ -433,7 +433,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ p: 2, backgroundColor: "#f8f9fa", borderRadius: 2 }}>
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("6.6.3")}
+                    {"6.6.3"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.villageAdopted
@@ -441,7 +441,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Document"}:
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.villageAdopted

@@ -13,7 +13,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
+
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -62,7 +62,7 @@ const SustainabilityOutcomesATC = lazy(() =>
 const UniquenessImpactATC = lazy(() => import("./UniquenessImpactRSATC"));
 
 const QAFRSATC = () => {
-  const { t } = useTranslation();
+  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -89,11 +89,11 @@ const QAFRSATC = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumATC,
           total: curriculumFormCount,
@@ -101,7 +101,7 @@ const QAFRSATC = () => {
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesATC,
           total: facultyFormCount,
@@ -109,7 +109,7 @@ const QAFRSATC = () => {
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 5,
           form: InfrastructureATC,
           total: infrastructureFormCount,
@@ -117,7 +117,7 @@ const QAFRSATC = () => {
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesATC,
           total: financialFormCount,
@@ -126,11 +126,11 @@ const QAFRSATC = () => {
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
@@ -138,7 +138,7 @@ const QAFRSATC = () => {
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularATC,
           total: extendedFormCount,
@@ -146,7 +146,7 @@ const QAFRSATC = () => {
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 8,
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
@@ -155,11 +155,11 @@ const QAFRSATC = () => {
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 4,
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
@@ -167,7 +167,7 @@ const QAFRSATC = () => {
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 4,
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
@@ -175,7 +175,7 @@ const QAFRSATC = () => {
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Sustainability Outcomes",
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
@@ -188,7 +188,7 @@ const QAFRSATC = () => {
       sections: [
         {
           key: "uniqueness",
-          title: t("11. Uniqueness & Impact"),
+          title: "11. Uniqueness & Impact",
           questions: 1,
           form: UniquenessImpactATC,
           total: uniquenessFormCount,
@@ -1243,7 +1243,7 @@ const QAFRSATC = () => {
   return (
     <Box>
       <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
+        {"Attributes of Quality (AoQ)"}
       </Typography>
       <Formik
         initialValues={{
@@ -1357,7 +1357,7 @@ const QAFRSATC = () => {
                           <Suspense
                             fallback={
                               <Typography variant="body1" gutterBottom>
-                                {t("Loading form")}
+                                {"Loading form"}
                               </Typography>
                             }
                           >
@@ -1372,7 +1372,7 @@ const QAFRSATC = () => {
                                 }
                                 sx={{ mr: 1 }}
                               >
-                                {t("Back")}
+                                {"Back"}
                               </Button>
                             )}
                             <Button
@@ -1380,7 +1380,7 @@ const QAFRSATC = () => {
                               disabled={isSubmitting}
                               onClick={submitForm}
                             >
-                              {t("Save & Next")}
+                              {"Save & Next"}
                             </Button>
                           </Box>
                         </AccordionDetails>

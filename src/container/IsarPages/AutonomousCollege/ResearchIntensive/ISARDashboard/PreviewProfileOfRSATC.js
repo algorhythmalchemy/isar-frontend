@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
-import { useTranslation } from "react-i18next";
+
 
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -15,7 +15,7 @@ import { useAuth } from "@/context/AuthContext";
 import { getInstituteDetails } from "@/lib/axiosApiServices";
 
 const PreviewProfileOfRSATC = () => {
-  const { t } = useTranslation();
+  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -71,7 +71,7 @@ const PreviewProfileOfRSATC = () => {
           type={previewData?.basicDetails?.institutionType}
         />
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );
