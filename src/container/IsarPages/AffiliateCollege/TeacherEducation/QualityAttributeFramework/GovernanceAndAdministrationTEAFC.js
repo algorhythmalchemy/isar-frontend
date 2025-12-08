@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -7,7 +6,6 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import NaaCLoader from "@/components/NaaCLoader";
@@ -16,7 +14,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -154,7 +151,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                   options={[
                     "The IDP/ strategic plan along with long term goals, Operational Goals, clearly defined milestones are widely published and hosted on institutional website",
                     "Displaying vision and mission, values and quality policy in various strategic locations, on the website, brochures, and advertisements",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -188,7 +185,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Delegation of academic powers",
                     "Adaptive/ distributed Leadership",
                     "Effective feedback system Inclusion and diversity in leadership (e.g.gender/cadre)",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -223,7 +220,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "IQAC/IQAS intertwines its activities through various committees of the institution",
                     "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
                     "Practice of Quality Circles",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -264,7 +261,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Scholarships for needy students, free ships/ fee waivers",
                     "CAS and other promotion avenues for faculty and staff",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -311,7 +308,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -358,7 +355,7 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Finance and Accounts through digital systems",
                     "Use of e-governance/ institutional MIS/ERP or similar platform",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

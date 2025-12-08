@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -7,13 +6,11 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import IconButton from "@mui/material/IconButton";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import NaaCLoader from "@/components/NaaCLoader";
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
@@ -23,7 +20,6 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
 const ExtendedCurricularTEAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -226,7 +222,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Domain Clubs",
                     "Workshops, Seminars, any other activities conducted by the clubs",
                     "Participation of other institutions in such activities conducted by the clubs",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -259,7 +255,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
                     "Participation of other institutions in the activities of the clubs",
                     "Involvement of Cultural/Professional organizations in the activities of the clubs",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -389,7 +385,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Meditation",
                     "Mentoring",
                     "Availability of trained counsellors",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -421,7 +417,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Courses on Value Education (credit)",
                     "Lectures/seminars on Value Education",
                     "MeditatBrainstorming and other regular practices related to lecture/seminars Value Educationion",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -479,7 +475,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Energy literacy awareness",
                     "Electoral literacy",
                     "Any other to be specified",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -499,7 +495,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Awareness camps for disease / disorder",
                     "Sex education camp",
                     "Vaccination awareness",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

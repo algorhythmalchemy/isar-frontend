@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -10,7 +9,6 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import NaaCLoader from "@/components/NaaCLoader";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -22,7 +20,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -417,7 +414,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                     "e-Waste Management",
                     "Paper waste recycling",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -470,7 +467,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                     "Sensor-based energy conservation",
                     "Use of LED bulbs/ power efficient equipment",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -505,7 +502,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   options={[
                     "Energy Audit",
                     "Maintaining Clean and Green Campus",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

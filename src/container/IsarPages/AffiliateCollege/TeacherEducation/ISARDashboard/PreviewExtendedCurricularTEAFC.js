@@ -1,12 +1,10 @@
-import React, { useState } from "react";
-
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -14,17 +12,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
-
 import { PreviewFile } from "@/lib/axiosApiServices";
-
 const PreviewExtendedCurricularTEAFC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +72,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View_File"}
           </Button>
         </>
       );
@@ -118,17 +109,17 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.1 Domain-related Clubs and Activities")}
+              {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Institution has established domain-related clubs")}
+              {"Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.domainRelatedEngagements?.supportingDocuments,
@@ -153,17 +144,17 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.2 Cultural Clubs, Activities and Festivals")}
+              {"6.2 Cultural Clubs, Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t("Institution has established cultural clubs,")}
+              {"Institution has established cultural clubs,"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.culturalEngagements?.supportingDocuments,
@@ -188,19 +179,19 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.3 Mental Well-being Clubs and Activities")}
+              {"6.3 Mental Well-being Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Activities or clubs involved in promoting mental wellbeing for students/faculty/staff"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.mentalWellbeing?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.mentalWellbeing?.supportingDocuments,
@@ -225,12 +216,12 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.4 Value Education")}
+              {"6.4 Value Education"}
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
-              )}
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -243,9 +234,9 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -265,9 +256,9 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -280,7 +271,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(formData?.valueEducation?.supportingDocuments)}
             </Box>
@@ -302,7 +293,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.5 Sports Clubs/Teams and Activities")}
+              {"6.5 Sports Clubs/Teams and Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -315,9 +306,9 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of students who participated in sports events organized by other institutions at the InterCollegiate (University) , District, State, Regional and National levels during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -343,9 +334,9 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.5.1 Number of students who participated in sports events organized by other institutions at the InterCollegiate (University) , District, State, Regional and National levels year-wise during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -363,24 +354,24 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Level")}</TableCell>
+                          <TableCell>{"Level"}</TableCell>
                           <TableCell>
-                            {t("InterCollegiate (University)/District (0.5)")}
+                            {"InterCollegiate (University)/District (0.5)"}
                           </TableCell>
                           <TableCell align="right">
-                            {t("State W1 (0.4)")}
+                            {"State W1 (0.4)"}
                           </TableCell>
                           <TableCell align="right">
-                            {t("Regional W2 (0.3)")}
+                            {"Regional W2 (0.3)"}
                           </TableCell>
                           <TableCell align="right">
-                            {t("National W3 (0.3)")}
+                            {"National W3 (0.3)"}
                           </TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>{t("Year-1")}</TableCell>
+                          <TableCell>{"Year-1"}</TableCell>
                           <TableCell></TableCell>
                           <TableCell align="right">
                             {
@@ -402,7 +393,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                           </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell>{t("Year-2")}</TableCell>
+                          <TableCell>{"Year-2"}</TableCell>
                           <TableCell></TableCell>
                           <TableCell align="right">
                             {
@@ -424,7 +415,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                           </TableCell>
                         </TableRow>
                         <TableRow>
-                          <TableCell>{t("Year-3")}</TableCell>
+                          <TableCell>{"Year-3"}</TableCell>
                           <TableCell></TableCell>
                           <TableCell align="right">
                             {
@@ -453,7 +444,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.sportsParticipation?.supportingDocuments
@@ -477,7 +468,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("6.6 Community Focused Activities")}
+              {"6.6 Community Focused Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -490,9 +481,9 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
-                    )}
+                    }
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.communityFocus
@@ -500,7 +491,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.communityFocus
@@ -521,7 +512,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("6.6.2 Health and Hygiene-related activities")}
+                    {"6.6.2 Health and Hygiene-related activities"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.healthRelated
@@ -529,7 +520,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.healthRelated
@@ -550,7 +541,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t("6.6.3")}
+                    {"6.6.3"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.villageAdopted
@@ -558,7 +549,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.villageAdopted

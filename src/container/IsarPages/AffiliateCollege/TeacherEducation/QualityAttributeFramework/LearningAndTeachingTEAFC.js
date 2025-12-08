@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -15,7 +13,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const LearningAndTeachingTEAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -268,7 +265,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
-                    t("No LMS Facility"),
+                    "No LMS Facility",
                   ]}
                 />
               </Grid>
@@ -309,7 +306,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Multilingual teaching learning process",
                     "Formal identification of learning needs",
                     "Providing textbooks / reference books in Bhartiya Bhashas",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -345,7 +342,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Provision of improvement opportunities",
                     "Internal assessment Grievance Redressal System",
                     "Assessment aligned with PLOs and CLOs",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -474,7 +471,7 @@ post */}
                     "Regularity, initiative and commitment",
                     "Adaptation to Understanding of school and its resources",
                     "Planning and preparation for teaching",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -508,7 +505,7 @@ post */}
                     "Gender sensitivity in classroom",
                     "Communicating with persons of different disabilities: Braille, Sign language and Speech training",
                     "E-content development",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

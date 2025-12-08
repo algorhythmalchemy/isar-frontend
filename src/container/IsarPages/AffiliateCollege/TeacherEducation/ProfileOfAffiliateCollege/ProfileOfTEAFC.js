@@ -1,25 +1,16 @@
 import React, { useEffect, useState } from "react";
-
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-
 import VisibilityIcon from "@mui/icons-material/Visibility";
-
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-
 import DynamicStepsUI from "@/container/ClarificationIRBA/DynamicStepsUI";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { getInstituteDetails } from "@/lib/axiosApiServices";
-
 const profileSections = [
   { title: "Basic Eligibility", answered: 0, total: 1 },
   { title: "General Details", answered: 0, total: 2 },
@@ -28,7 +19,6 @@ const profileSections = [
 ];
 
 const ProfileOfTEAFC = () => {
-  const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -76,7 +66,7 @@ const ProfileOfTEAFC = () => {
       {loading && <NaaCLoader />}
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        {t("Profile of Affiliate College")}
+        {"Profile of Affiliate College"}
       </Typography>
 
       {previewData ? (
