@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import parse from "html-react-parser";
-import { useTranslation } from "react-i18next";
+
 
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -21,7 +21,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewExecutiveSummaryAFC = () => {
-  const { t } = useTranslation();
+  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -92,9 +92,7 @@ const PreviewExecutiveSummaryAFC = () => {
               id="vision-mission-history-header"
             >
               <Typography variant="body1">
-                {t(
-                  "1. State the Vision, Mission, and History of the institution"
-                )}
+                {"1. State the Vision, Mission, and History of the institution"}
               </Typography>
             </AccordionSummary>
             <AccordionDetails
@@ -135,9 +133,9 @@ const PreviewExecutiveSummaryAFC = () => {
               id="achievement-research-development-header"
             >
               <Typography variant="body1">
-                {t(
+                {
                   "2. Major achievements in academics, research and development, community engagements etc."
-                )}
+                }
               </Typography>
             </AccordionSummary>
             <AccordionDetails
@@ -178,9 +176,9 @@ const PreviewExecutiveSummaryAFC = () => {
               id="swoc-header"
             >
               <Typography variant="body1">
-                {t(
+                {
                   "3. Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution"
-                )}
+                }
               </Typography>
             </AccordionSummary>
             <AccordionDetails
@@ -221,7 +219,7 @@ const PreviewExecutiveSummaryAFC = () => {
               id="future-strategic-initiatives-header"
             >
               <Typography variant="body1">
-                {t("4. Future strategic initiatives")}
+                {"4. Future strategic initiatives"}
               </Typography>
             </AccordionSummary>
             <AccordionDetails
@@ -246,7 +244,7 @@ const PreviewExecutiveSummaryAFC = () => {
           </Accordion>
         </Box>
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );
