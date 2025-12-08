@@ -1,36 +1,27 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
-
 import GlobalEditor from "@/components/GlobalEditor";
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-
 import {
   getExecutiveSummary,
   submitExecutiveSummary,
 } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
 const ExecutiveSummaryCEAFC = () => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
   const maxWords = 600;
@@ -174,28 +165,24 @@ const ExecutiveSummaryCEAFC = () => {
   };
 
   const noteItems = [
-    t(
-      "The ISAR has to be filled in an online format available on the NAAC portal."
-    ),
-    t(
-      "The QAF given below presents the Metrics for all the eleven Attributes."
-    ),
+    "The ISAR has to be filled in an online format available on the NAAC portal.",
+    "The QAF given below presents the Metrics for all the eleven Attributes.",
     <>
-      {t(
+      {
         "For those Metrics wherever the formula is given, it must be noted that these are given merely to inform the HEIs about the manner in which data submitted will be calculated."
-      )}{" "}
+      }{" "}
       <Typography component="span" fontStyle="italic" display="inline">
-        {t(
+        {
           "The actual online format seeks only data in a specified manner which will be processed digitally."
-        )}
+        }
       </Typography>
     </>,
     <>
-      {t("Metric wise score is also given.")}{" "}
+      {"Metric wise score is also given."}{" "}
       <Typography component="div">
-        {t(
+        {
           "The actual online format may change slightly from the QAF given in this Manual in order to be compatible with the IT design. Observe this carefully while filling up."
-        )}
+        }
       </Typography>
     </>,
   ];
@@ -204,8 +191,8 @@ const ExecutiveSummaryCEAFC = () => {
     <Box p={2}>
       {loading && <NaaCLoader />}
       <GlobalNotesCard
-        noteHeading={t("Executive Summary")}
-        noteTitle={t("Essential Note")}
+        noteHeading={"Executive Summary"}
+        noteTitle={"Essential Note"}
         noteItems={noteItems}
       />
       <form onSubmit={formik.handleSubmit}>
@@ -213,9 +200,9 @@ const ExecutiveSummaryCEAFC = () => {
           {/* Section 1 */}
           <Grid size={{ xs: 12 }}>
             <GlobalSectionHeader
-              title={t(
+              title={
                 "1. State the Vision, Mission, and History of the institution"
-              )}
+              }
             />
             <GlobalEditor
               value={formik.values.visionMissionHistory}
@@ -239,9 +226,9 @@ const ExecutiveSummaryCEAFC = () => {
           {/* Section 2 */}
           <Grid size={{ xs: 12 }}>
             <GlobalSectionHeader
-              title={t(
+              title={
                 "2. Major achievements in academics, research and development, community engagements etc."
-              )}
+              }
             />
             <GlobalEditor
               value={formik.values.achievementResearchDevelopment}
@@ -265,9 +252,9 @@ const ExecutiveSummaryCEAFC = () => {
           {/* Section 3 */}
           <Grid size={{ xs: 12 }}>
             <GlobalSectionHeader
-              title={t(
+              title={
                 "3. Strengths Weaknesses Opportunities and Challenges (SWOC) of the Institution"
-              )}
+              }
             />
             <GlobalEditor
               value={formik.values.strengthWeaknessOpportunitiesChallenges}
@@ -296,7 +283,7 @@ const ExecutiveSummaryCEAFC = () => {
 
           {/* Section 4 */}
           <Grid size={{ xs: 12 }}>
-            <GlobalSectionHeader title={t("4. Future strategic initiatives")} />
+            <GlobalSectionHeader title={"4. Future strategic initiatives"} />
             <GlobalEditor
               value={formik.values.futureStrategicInititives}
               onChange={(value) =>
@@ -320,14 +307,14 @@ const ExecutiveSummaryCEAFC = () => {
         {/* Navigation Buttons */}
         <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
           <Button variant="outlined" onClick={handleBack}>
-            {t("Back")}
+            {"Back"}
           </Button>
           <Button
             type="submit"
             variant="contained"
             endIcon={<ArrowForwardIcon />}
           >
-            {t("Save & Next")}
+            {"Save & Next"}
           </Button>
         </Box>
       </form>
