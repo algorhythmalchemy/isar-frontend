@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -7,7 +6,6 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
@@ -16,14 +14,12 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormControl from "@mui/material/FormControl";
 import NaaCLoader from "@/components/NaaCLoader";
 import InputTextField from "@/components/InputFields/InputTextField";
-import FormHelperText from "@mui/material/FormHelperText";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import IconButton from "@mui/material/IconButton";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
 const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -215,7 +211,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                   options={[
                     "The IDP/strategic plan along with long-term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional websit ",
                     "Displaying vision and mission and quality policy in various strategic locations, on th  website, brochures, and advertisements",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -249,7 +245,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Delegation of financial powers",
                     "Effective feedback system",
                     "Inclusion and diversity in leadership (e.g. gender/cadre)",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -284,7 +280,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "IQAS/IQAC involves all relevant stakeholders",
                     "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
                     "Practice of Quality Circles",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -424,7 +420,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Immunization for all care givers and trainees",
                     "Documented antimicrobial usage policy",
                     "Patient Safety Manuals",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -442,7 +438,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "PTraining and awareness in Hospital infection control, Patient safety etc",
                     "Mock Drills",
                     "Hospital quality indicators",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -499,7 +495,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Scholarships for needy students, free ships/ fee waivers",
                     "CAS and other promotion avenues for faculty and staff",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -546,7 +542,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Mentoring/Career counselling for Employability",
                     "Job-ready courses",
                     "Any other employability-related initiatives",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -582,7 +578,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -617,7 +613,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                     "Finance and Accounts through digital systems",
                     "Use of e-governance/ institutional MIS/ERP or similar platform",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

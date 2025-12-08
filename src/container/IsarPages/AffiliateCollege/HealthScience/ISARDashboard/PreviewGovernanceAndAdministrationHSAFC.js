@@ -1,30 +1,15 @@
-import React, { useState } from "react";
-
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
-
 import { PreviewFile } from "@/lib/axiosApiServices";
-
 const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +66,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View_File"}
           </Button>
         </>
       );
@@ -118,19 +103,19 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.1 Institutional Development Plan")}
+              {"7.1 Institutional Development Plan"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.institutionalDevelopmentPlan?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.institutionalDevelopmentPlan?.supportingDocuments,
@@ -155,7 +140,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.2 Effective Leadership")}
+              {"7.2 Effective Leadership"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -168,16 +153,16 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "7.2.1 Effective leadership is reflected in various Institutional practices through"
-                    )}
+                    }
                   </Typography>
                   {renderSelectedOptions(
                     formData?.effectiveLeadership?.supportingDocuments
                   )}
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.effectiveLeadership?.supportingDocuments,
@@ -205,19 +190,19 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.3 Quality Assurance System")}
+              {"7.3 Quality Assurance System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.qualityAssuranceSystem?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.qualityAssuranceSystem?.supportingDocuments,
@@ -242,19 +227,19 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.4 Student and Employee Welfare")}
+              {"7.4 Student and Employee Welfare"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.employeeWelfare?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.employeeWelfare?.supportingDocuments,
@@ -279,14 +264,14 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.5 Efforts for Employability")}
+              {"7.5 Efforts for Employability"}
             </Typography>
             {renderSelectedOptions(
               formData?.effortsForEmployability?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.effortsForEmployability?.supportingDocuments,
@@ -311,19 +296,19 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.6 Grievance Handling")}
+              {"7.6 Grievance Handling"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has the following redressal cells to resolve grievances"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.grievanceHandling?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.grievanceHandling?.supportingDocuments,
@@ -348,17 +333,17 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("7.7 e-Governance")}
+              {"7.7 e-Governance"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.egovernance?.supportingDocuments,

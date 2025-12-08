@@ -1,5 +1,4 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -7,16 +6,11 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-
 import CheckIcon from "@mui/icons-material/Check";
-
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -31,15 +25,11 @@ import {
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import { stepSchemas } from "./ValidationsHSAFC";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { intialValuesHsc } from "./intialValuesHsc";
-
 // Section A Forms
 const CurriculumHSAFC = lazy(() => import("./CurriculumHSAFC"));
 const FacultyResourcesHSAFC = lazy(() => import("./FacultyResourcesHSAFC"));
@@ -65,7 +55,6 @@ const SustainabilityOutcomesHSAFC = lazy(() =>
 const UniquenessImpactHSAFC = lazy(() => import("./UniquenessImpactHSAFC"));
 
 const QAFHSAFC = () => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -1127,7 +1116,7 @@ const QAFHSAFC = () => {
   return (
     <Box>
       <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
+        {"Attributes of Quality (AoQ)"}
       </Typography>
       <Formik
         initialValues={{
@@ -1241,7 +1230,7 @@ const QAFHSAFC = () => {
                           <Suspense
                             fallback={
                               <Typography variant="body1" gutterBottom>
-                                {t("Loading form")}
+                                {"Loading form"}
                               </Typography>
                             }
                           >
@@ -1256,7 +1245,7 @@ const QAFHSAFC = () => {
                                 }
                                 sx={{ mr: 1 }}
                               >
-                                {t("Back")}
+                                {"Back"}
                               </Button>
                             )}
                             <Button
@@ -1264,7 +1253,7 @@ const QAFHSAFC = () => {
                               disabled={isSubmitting}
                               onClick={submitForm}
                             >
-                              {t("Save & Next")}
+                              {"Save & Next"}
                             </Button>
                           </Box>
                         </AccordionDetails>

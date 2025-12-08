@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -9,7 +8,6 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import NaaCLoader from "@/components/NaaCLoader";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -21,10 +19,8 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormControl from "@mui/material/FormControl";
 import InputTextField from "@/components/InputFields/InputTextField";
-import FormHelperText from "@mui/material/FormHelperText";
 
 const LearningAndTeachingHSAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -270,7 +266,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Interdisciplinary and trans-disciplinary knowledge and skills",
                     "Clinical clerkship (learner doctor method of clinical training) to expose every learner to all aspects of clinical car ",
                     "Knowledge and complementary role of Indian System of Medicine in healthcare",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -317,7 +313,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -368,7 +364,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Early Clinical Exposure in hospital and community settings",
                     "Elective courses in Intra-disciplinary, Inter- disciplinary and trans-disciplinary domains (AI, ML, IOT, 3D Printing, Computational Biology, Robotics etc.)",
                     "Opportunities for community-based learning (eg. FAP, DRP)",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -539,7 +535,7 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
