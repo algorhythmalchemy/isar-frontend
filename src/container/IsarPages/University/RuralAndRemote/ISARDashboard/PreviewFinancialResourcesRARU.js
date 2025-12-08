@@ -18,9 +18,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewFinancialResourcesRARU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -135,9 +145,7 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -148,16 +156,18 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Total amount received towards Capital - Government grants, management contributions, loans, endowments, etc."
+                              "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc."
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -202,9 +212,7 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -215,9 +223,11 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -293,16 +303,14 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                      "4.2.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -313,9 +321,11 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -360,16 +370,14 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                      "4.2.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -380,9 +388,11 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -425,6 +435,102 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
                   </Box>
                 </Box>
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.2.2 Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityDoctoralDto?.teachersWithDoctoralOrEquivalentPercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.2.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total revenue income from sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.revenueData?.fundGeneration?.data?.year1}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.revenueData?.fundGeneration?.data?.year2}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.revenueData?.fundGeneration?.data?.year3}
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.revenueData?.fundGeneration?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -447,7 +553,9 @@ const PreviewFinancialResourcesRARU = ({ formData }) => {
               {"4.3 Financial Sustainability and Controls"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Strategies for financial sustainability and Controls include"}
+              {
+                "4.3.1 Strategies for financial sustainability and Controls include"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.financialSustainabilityControls?.supportingDocuments

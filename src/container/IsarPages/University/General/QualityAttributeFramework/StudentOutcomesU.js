@@ -527,9 +527,9 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
+                  }
                 </Typography>
               </Box>
               <Box mb={2}>
@@ -542,9 +542,9 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
             <Grid container>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.4.1 Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid>

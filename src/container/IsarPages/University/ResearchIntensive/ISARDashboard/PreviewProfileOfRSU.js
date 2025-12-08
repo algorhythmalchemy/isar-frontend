@@ -24,11 +24,11 @@ const PreviewProfileOfRSU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForRSU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForRSU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

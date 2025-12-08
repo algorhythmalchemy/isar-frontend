@@ -60,11 +60,7 @@ const PreviewProfileOfLEU = () => {
       {loading && <NaaCLoader />}
       {previewData ? (
         <DynamicStepsUI
-          previewData={{
-            ...previewData,
-            generalInformation: previewData?.generalInformationForClg,
-            academicInformation: previewData?.academicInformationForClg,
-          }}
+          previewData={previewData}
           type={previewData?.basicDetails?.institutionType}
         />
       ) : (

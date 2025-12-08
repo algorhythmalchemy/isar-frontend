@@ -17,9 +17,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewStudentOutcomesCEU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -109,7 +119,7 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -137,16 +147,14 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -157,9 +165,11 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -204,16 +214,14 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -224,9 +232,11 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -301,7 +311,7 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of graduates progressing to higher education programmes /placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -329,16 +339,14 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.2.1.1 Number of graduates progressing to higher education in programmes/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -349,9 +357,11 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -442,16 +452,14 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.2 Number of students graduated year-wise, during the last three years"
+                      "8.2.1.2 Number of students graduated year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -462,9 +470,11 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -488,6 +498,101 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                             {
                               formData?.graduateProgression?.studentsGraduated
                                 ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "8.2.3 Percentage of students employed in community service and in NGOs"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.graduateProgression?.graduateProgressionPercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "8.2.3.1 Number of students employed in community service and in NGOs during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of students employed in community service and in NGOs during the last three years"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.graduateProgression
+                                ?.studentsEmployedInCommunityService?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.graduateProgression
+                                ?.studentsEmployedInCommunityService?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.graduateProgression
+                                ?.studentsEmployedInCommunityService?.year3
                             }
                           </TableCell>
                         </TableRow>
@@ -571,6 +676,29 @@ const PreviewStudentOutcomesCEU = ({ formData }) => {
                   >
                     {formData?.awardsAndRecognitions
                       ?.curricularAndSportsAwardsCount || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "8.3.3 Number of external (eg: Communal harmony, litigation free community, crime free community etc.,) received by the students during the last three years."
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.awardsAndRecognitions
+                      ?.communalHarmonyAwardsCount || "0"}
                   </Typography>
                 </Box>
               </Grid>

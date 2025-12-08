@@ -118,7 +118,7 @@ const PreviewCurriculumU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
               }
             </Typography>
             <Typography variant="body1" sx={{ fontWeight: 600 }}>
@@ -157,7 +157,7 @@ const PreviewCurriculumU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -193,7 +193,9 @@ const PreviewCurriculumU = ({ formData }) => {
               {"1.3 Curriculum Flexibility"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Curriculum flexibility is reflected through the following"}
+              {
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.curriculumFlexibility?.flexibilityOptions?.[0]
@@ -386,7 +388,7 @@ const PreviewCurriculumU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
+                "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
               }
             </Typography>
             {renderSelectedOptions(
@@ -422,7 +424,9 @@ const PreviewCurriculumU = ({ formData }) => {
               {"1.6 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The promotion of Indian Knowledge System (IKS) is done through"}
+              {
+                "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.promotionMethodDocuments?.[0]

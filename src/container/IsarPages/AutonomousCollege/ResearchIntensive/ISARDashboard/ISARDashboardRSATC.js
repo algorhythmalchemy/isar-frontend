@@ -13,8 +13,6 @@ import Typography from "@mui/material/Typography";
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
-
-
 import PreviewExecutiveSummaryATC from "./PreviewExecutiveSummaryRSATC";
 import PreviewExtendedProfileATC from "./PreviewExtendedProfileRSATC";
 import PreviewProfileOfATC from "./PreviewProfileOfRSATC";
@@ -32,7 +30,6 @@ const isarSections = [
 ];
 
 const ISARDashboardRSATC = () => {
-  
   const [openDialog, setOpenDialog] = useState(false);
   const [currentSection, setCurrentSection] = useState(null);
 
@@ -142,7 +139,7 @@ const ISARDashboardRSATC = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="md" // Makes the dialog width responsive
+        maxWidth="lg" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

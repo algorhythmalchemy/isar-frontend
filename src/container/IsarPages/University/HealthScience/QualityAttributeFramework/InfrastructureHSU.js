@@ -324,6 +324,7 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
           res?.learningResources?.clinicalMaterials?.medicoLegalCases,
           res?.learningResources?.clinicalMaterials?.births,
           res?.learningResources?.clinicalMaterials?.deaths,
+          res?.learningResources?.clinicalMaterials?.operativeWork,
           res?.learningResources?.clinicalMaterials?.majorSurgicalOperations,
           res?.learningResources?.clinicalMaterials?.minorSurgicalOperations,
           res?.learningResources?.clinicalMaterials?.normalDeliveries,

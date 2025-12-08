@@ -181,19 +181,19 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
         );
         setFieldValue("form5TeachingDays", [
           res?.academicCalendarAdherence?.teachingDays != null
-            ? res.academicCalendarAdherence.teachingDays
+            ? res?.academicCalendarAdherence.teachingDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
         setFieldValue("form5ExamToResultDays", [
           res?.academicCalendarAdherence?.examToResultDays != null
-            ? res.academicCalendarAdherence.examToResultDays
+            ? res?.academicCalendarAdherence.examToResultDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
         setFieldValue("form5ResultToDegreeDays", [
           res?.academicCalendarAdherence?.resultToDegreeDays != null
-            ? res.academicCalendarAdherence.resultToDegreeDays
+            ? res?.academicCalendarAdherence.resultToDegreeDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
@@ -543,7 +543,7 @@ const LearningAndTeachingSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {
-                    "5.7.1.1Number of teaching days year-wise during the last three years"
+                    "5.7.1.1 Number of teaching days year-wise during the last three years"
                   }
                 </Typography>
                 <FinancialYearField

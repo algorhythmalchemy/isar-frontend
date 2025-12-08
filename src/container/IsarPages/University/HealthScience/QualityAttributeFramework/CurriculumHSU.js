@@ -124,7 +124,7 @@ const CurriculumHSU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+          res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -135,7 +135,7 @@ const CurriculumHSU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.4 Skill Orientation
         setFieldValue(
           "form1Curriculum4",
-          res.skillOrientedPracticalAndIndustryFocus?.frameworkDocuments[0]?.documents?.map(
+          res?.skillOrientedPracticalAndIndustryFocus?.frameworkDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -146,7 +146,7 @@ const CurriculumHSU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.5 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+          res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -173,7 +173,7 @@ const CurriculumHSU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.7 Inclusion of Cross-Cutting issues
         setFieldValue(
           "form1Curriculum17",
-          res.inclusionofCrossCuttingIssues?.supportingDocuments[0]?.documents?.map(
+          res?.inclusionofCrossCuttingIssues?.supportingDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -184,7 +184,7 @@ const CurriculumHSU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.8 Curriculum Revision
         setFieldValue(
           "form1Curriculum8",
-          res.curricularEnrichment?.supportingDocuments[0]?.documents?.map(
+          res?.curricularEnrichment?.supportingDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,

@@ -17,9 +17,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewStudentOutcomesHSU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -109,10 +119,13 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                     }
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -120,7 +133,7 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -134,16 +147,14 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -154,9 +165,11 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -201,16 +214,14 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -221,9 +232,11 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -298,10 +311,13 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                     }
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -309,7 +325,7 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -323,16 +339,14 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -343,9 +357,11 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -436,16 +452,14 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.2 Number of students graduated year-wise, during the last three years"
+                      "8.2.1.2 Number of students graduated year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -456,9 +470,11 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -583,14 +599,7 @@ const PreviewStudentOutcomesHSU = ({ formData }) => {
 
       {/* 8.4 Learning Experience (Student and Alumni Feedback survey) */}
       {/* <Grid size={{ xs: 12 }}>
-        <Card  variant="outlined"
-          sx={{
-            p: 0,
-            borderRadius: 3,
-            border: "1px dashed #BDBDBD",
-            borderRadius: 3,
-            backgroundColor: "#F6F6F6",
-          }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {

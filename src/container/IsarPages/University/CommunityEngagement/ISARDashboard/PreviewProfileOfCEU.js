@@ -24,11 +24,11 @@ const PreviewProfileOfCEU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForCEU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForCEU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

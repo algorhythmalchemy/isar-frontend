@@ -119,7 +119,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -165,9 +165,6 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -235,9 +232,6 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -317,7 +311,7 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -363,9 +357,6 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -479,9 +470,6 @@ const PreviewStudentOutcomesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -614,14 +602,14 @@ const PreviewStudentOutcomesU = ({ formData }) => {
         <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t(
+              {
                 "8.4 Learning Experience (Student and Alumni Feedback survey)"
-              )}
+              }
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "(Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF)"
-              )}
+              }
             </Typography>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>

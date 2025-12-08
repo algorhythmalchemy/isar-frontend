@@ -106,9 +106,9 @@ const UniquenessImpactCEU = ({ setCountValue, onFormLoadComplete }) => {
           setFieldValue("form11AttributeType", res?.reportAttributeType);
 
           if (res?.reportAttributeType === "institutional") {
-            const A = res.entryA || {};
-            const B = res.entryB || {};
-            const C = res.entryC || {};
+            const A = res?.entryA || {};
+            const B = res?.entryB || {};
+            const C = res?.entryC || {};
             // Part A
             setFieldValue("form11IUPartA1", A?.title || "");
             setFieldValue("form11IUPartA2", A?.briefNote || "");
@@ -142,9 +142,9 @@ const UniquenessImpactCEU = ({ setCountValue, onFormLoadComplete }) => {
           }
 
           if (res?.reportAttributeType === "situatedness") {
-            const A = res.entryA || {};
-            const B = res.entryB || {};
-            const C = res.entryC || {};
+            const A = res?.entryA || {};
+            const B = res?.entryB || {};
+            const C = res?.entryC || {};
             // Part A
             setFieldValue("form11SPartA1", A?.title || "");
             setFieldValue("form11SPartA2", A?.briefNote || "");

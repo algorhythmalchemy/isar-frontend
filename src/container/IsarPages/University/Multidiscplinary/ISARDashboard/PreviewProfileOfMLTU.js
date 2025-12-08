@@ -24,11 +24,11 @@ const PreviewProfileOfMLTU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForMLTU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForMLTU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

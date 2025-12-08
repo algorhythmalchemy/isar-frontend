@@ -30,7 +30,7 @@ import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
-``;
+
 const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -135,6 +135,13 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
 
   const fetchCurriculum = async () => {
     setLoading(true);
+    const defaultDoc = (questionId) => ({
+      purpose: "",
+      fileId: "",
+      questionId: questionId,
+      previewUrl: "",
+    });
+
     try {
       const res = await getCurriculum(InstId, API_VARIANT_TYPE?.CE_UNIVERSITY);
       if (res) {
@@ -142,34 +149,51 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
 
         onFormLoadComplete();
 
+        const getFirstDocument = (documents, questionId) => {
+          return Array.isArray(documents) && documents.length > 0
+            ? documents[0]
+            : defaultDoc(questionId);
+        };
+
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
-          res?.outcomeBasedCurriculum?.isObeAligned.toString()
+          res?.outcomeBasedCurriculum?.isObeAligned?.toString() || "false"
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          getFirstDocument(
+            res?.outcomeBasedCurriculum?.supportingDocuments,
+            "1.1"
+          )
         );
 
         // 1.1.2
         setFieldValue(
           "form1Curriculum112",
-          res?.outcomeBasedCurriculum?.courseComponents?.hasCourseComponents.toString()
+          res?.outcomeBasedCurriculum?.courseComponents?.hasCourseComponents?.toString() ||
+            "false"
         );
         setFieldValue(
           "form1Curriculum112Doc",
-          res?.outcomeBasedCurriculum?.courseComponents?.supportingDocuments[0]
+          getFirstDocument(
+            res?.outcomeBasedCurriculum?.courseComponents?.supportingDocuments,
+            "1.1.2"
+          )
         );
 
         // 1.1.3
         setFieldValue(
           "form1Curriculum113",
-          res?.outcomeBasedCurriculum?.fieldProject.hasProvisionForFieldProject?.toString()
+          res?.outcomeBasedCurriculum?.fieldProject?.hasProvisionForFieldProject?.toString() ||
+            "false"
         );
         setFieldValue(
           "form1Curriculum113Doc",
-          res?.outcomeBasedCurriculum?.fieldProject?.supportingDocuments[0]
+          getFirstDocument(
+            res?.outcomeBasedCurriculum?.fieldProject?.supportingDocuments,
+            "1.1.3"
+          )
         );
 
         // 1.2 Stakeholder Participation
@@ -178,104 +202,88 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
           res?.stakeholderParticipation?.stakeholderDocuments?.map((item) => ({
             optionId: item?.optionId,
             documents: item,
-          }))
+          })) || []
         );
 
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+          res?.curriculumFlexibility?.flexibilityOptions?.[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
             })
-          )
+          ) || []
         );
 
         // 1.4 Practical and Industry Focus
         // setFieldValue(
         //   "form1Curriculum41",
-        //   res.practicalAndIndustryFocus?.skillBasedPercentage || 0
+        //   res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
         // );
         // setFieldValue(
         //   "form1Curriculum43",
-        //   res.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
+        //   res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
         // );
 
         setFieldValue(
           "form1Curriculum42",
-          res.practicalAndIndustryFocus?.skillBasedCoursesCount
+          res?.practicalAndIndustryFocus?.skillBasedCoursesCount || 0
         );
         setFieldValue(
           "form1Curriculum44",
-          res.practicalAndIndustryFocus?.programsWithProjectsCount
-        );
-
-        setFieldValue(
-          "form1Curriculum46",
-          res.practicalAndIndustryFocus?.skillBasedCoursesCount
-        );
-        setFieldValue(
-          "form1Curriculum47",
-          res.practicalAndIndustryFocus?.communityEngagementProgramsCount || 0
+          res?.practicalAndIndustryFocus?.programsWithProjectsCount || 0
         );
 
         setFieldValue(
           "form1Curriculum45",
-          res.practicalAndIndustryFocus?.totalProgramsCount
+          res?.practicalAndIndustryFocus?.totalProgramsCount || 0
         );
         setFieldValue(
+          "form1Curriculum47",
+          res?.practicalAndIndustryFocus?.communityEngagementProgramsCount || 0
+        );
+
+        setFieldValue(
           "form1Curriculum4Doc",
-          res.practicalAndIndustryFocus?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
+          res?.practicalAndIndustryFocus?.supportingDocuments || [
+            defaultDoc("1.4"),
           ]
         );
 
         // 1.5 Skill Orientation
         const skillOrientationData =
-          res.skillOrientation?.frameworkDocuments?.[0];
+          res?.skillOrientation?.frameworkDocuments?.[0];
         if (skillOrientationData) {
-          const optionId = skillOrientationData.optionId?.[0]; // Extract from array
-          const document = skillOrientationData.documents?.[0]; // Extract from array
+          const optionId = skillOrientationData.documents?.[0]?.optionId;
+          const document = skillOrientationData.documents?.[0];
 
           setFieldValue("form1Curriculum5", {
             optionId: optionId ? parseInt(optionId) : null,
-            documents: document || {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "1.5",
-              previewUrl: "",
-            },
+            documents: document || defaultDoc("1.5"),
           });
         } else {
           setFieldValue("form1Curriculum5", {
             optionId: null,
-            documents: {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "1.5",
-              previewUrl: "",
-            },
+            documents: defaultDoc("1.5"),
           });
         }
 
         // 1.6 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+          res?.indianKnowledgeSystem?.promotionMethodDocuments?.[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
             })
-          )
+          ) || []
         );
 
         // 1.7 Online and Blended Learning
         setFieldValue(
           "form1Curriculum71",
-          res?.onlineAndBlendedLearning?.onlineCoursesCount
+          res?.onlineAndBlendedLearning?.onlineCoursesCount || 0
         );
         // setFieldValue(
         //   "form1Curriculum7",
@@ -284,7 +292,7 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
         setFieldValue(
           "form1Curriculum7Doc",
           res?.onlineAndBlendedLearning?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
+            defaultDoc("1.7"),
           ]
         );
 
@@ -295,7 +303,7 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
         // );
         setFieldValue(
           "form1Curriculum81",
-          res?.curriculumRevision?.revisedCoursesCount
+          res?.curriculumRevision?.revisedCoursesCount || 0
         );
         setFieldValue(
           "form1Curriculum83",
@@ -303,9 +311,7 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
         );
         setFieldValue(
           "form1Curriculum84",
-          res?.curriculumRevision?.supportingDocuments || [
-            { purpose: "", fileId: "", questionId: "1.8", previewUrl: "" },
-          ]
+          res?.curriculumRevision?.supportingDocuments || [defaultDoc("1.8")]
         );
       } else {
         console.error("No data found");

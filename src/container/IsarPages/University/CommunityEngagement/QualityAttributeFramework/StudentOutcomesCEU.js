@@ -390,7 +390,7 @@ const StudentOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
             <Box>
               <Typography sx={{ mb: 1 }}>
                 {
-                  "8.2.3. Percentage of students employed in community service and in NGOs"
+                  "8.2.3 Percentage of students employed in community service and in NGOs"
                 }
               </Typography>
               <FormControl component="fieldset">

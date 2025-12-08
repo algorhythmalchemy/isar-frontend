@@ -638,7 +638,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                   </Grid>
 
                   <Grid size={{ xs: 12 }}>
-                    kurukshetra6@yopmail.com
                     <FinancialYearField
                       name={form4Financial25.name}
                       value={form4Financial25.value}

@@ -18,9 +18,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewFinancialResourcesMLTU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -100,7 +110,7 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
 
   return (
     <Grid container direction="column" spacing={2}>
-      {/* 4.1 Ratio of Capital Income Vs Capital Expenditure */}
+      {/* 4.1.1 Ratio of Capital Income Vs Capital Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -114,7 +124,7 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"4.1 Ratio of Capital Income Vs Capital Expenditure"}
+              {"4.1.1 Ratio of Capital Income Vs Capital Expenditure"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -135,9 +145,7 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -148,16 +156,18 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Total amount received towards Capital - Government grants, management contributions, loans, endowments, etc."
+                              "Total amount received towards Capital -Government grants, management contributions, loans, endowments, etc."
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -202,9 +212,7 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -215,9 +223,11 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -260,6 +270,180 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                   </Box>
                 </Box>
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.1.3 Ratio of Capital/ Plan Income from multi-disciplinary centre Vs Capital/ Plan Expenditure towards multi- disciplinary centre"
+                    }
+                  </Typography>
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {
+                            "4.1.3.1 Amount received towards capital expenditure of multi- discipline centre during last three years"
+                          }
+                        </Typography>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#F6F6F6",
+                          }}
+                        >
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {
+                                    "Total Amount received towards capital expenditure of multi- centre"
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.capitalData
+                                      ?.capitalIncomemultiDisciplinary?.data
+                                      ?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.capitalData
+                                      ?.capitalIncomemultiDisciplinary?.data
+                                      ?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.capitalData
+                                      ?.capitalIncomemultiDisciplinary?.data
+                                      ?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                        <Box sx={{ mt: 1 }}>
+                          <Typography variant="subtitle2" gutterBottom>
+                            {"Supporting Documents"}:
+                          </Typography>
+                          {renderDocuments(
+                            formData?.capitalData
+                              ?.capitalIncomemultiDisciplinary
+                              ?.supportingDocuments
+                          )}
+                        </Box>
+                      </Box>
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {
+                            "4.1.3.2 Expenditure incurred onwards capital expenditure of multi-discipline centre during last three years"
+                          }
+                        </Typography>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#F6F6F6",
+                          }}
+                        >
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {
+                                    "Total Expenditure incurred onwards capital expenditure of multi- discipline centre"
+                                  }
+                                </TableCell>
+
+                                <TableCell align="right">
+                                  {
+                                    formData?.capitalData
+                                      ?.capitalExpenditureMultiDisciplinary
+                                      ?.data?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.capitalData
+                                      ?.capitalExpenditureMultiDisciplinary
+                                      ?.data?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.capitalData
+                                      ?.capitalExpenditureMultiDisciplinary
+                                      ?.data?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                        <Box sx={{ mt: 1 }}>
+                          <Typography variant="subtitle2" gutterBottom>
+                            {"Supporting Documents"}:
+                          </Typography>
+                          {renderDocuments(
+                            formData?.capitalData
+                              ?.capitalExpenditureMultiDisciplinary
+                              ?.supportingDocuments
+                          )}
+                        </Box>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -300,9 +484,7 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -313,9 +495,11 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -367,9 +551,7 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -380,9 +562,11 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -425,6 +609,102 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
                   </Box>
                 </Box>
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.2.3 Percentage of revenue income through multi-disciplinary programs and researches"
+                    }
+                  </Typography>
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {
+                            "4.2.3.1 Total revenue income through through multi-disciplinary programs and researches"
+                          }
+                        </Typography>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#F6F6F6",
+                          }}
+                        >
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{"Financial Year"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {
+                                    "Total revenue income through multi- disciplinary programs and researches"
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.revenueData
+                                      ?.revenueIncomeMultiDisciplinary?.data
+                                      ?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.revenueData
+                                      ?.revenueIncomeMultiDisciplinary?.data
+                                      ?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.revenueData
+                                      ?.revenueIncomeMultiDisciplinary?.data
+                                      ?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                        <Box sx={{ mt: 1 }}>
+                          <Typography variant="subtitle2" gutterBottom>
+                            {"Supporting Documents"}:
+                          </Typography>
+                          {renderDocuments(
+                            formData?.revenueData
+                              ?.revenueIncomeMultiDisciplinary
+                              ?.supportingDocuments
+                          )}
+                        </Box>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -447,7 +727,9 @@ const PreviewFinancialResourcesMLTU = ({ formData }) => {
               {"4.3 Financial Sustainability and Controls"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Strategies for financial sustainability and Controls include"}
+              {
+                "4.3.1 Strategies for financial sustainability and Controls include"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.financialSustainabilityControls?.supportingDocuments

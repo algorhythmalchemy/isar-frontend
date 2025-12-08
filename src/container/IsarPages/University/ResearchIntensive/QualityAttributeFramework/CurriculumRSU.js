@@ -206,8 +206,8 @@ const CurriculumRSU = ({ setCountValue, onFormLoadComplete }) => {
         setFieldValue(
           "form1Curriculum4Doc",
           res?.practicalAndIndustryFocus?.supportingDocuments &&
-            res.practicalAndIndustryFocus.supportingDocuments.length > 0
-            ? res.practicalAndIndustryFocus.supportingDocuments
+            res?.practicalAndIndustryFocus.supportingDocuments.length > 0
+            ? res?.practicalAndIndustryFocus.supportingDocuments
             : [{ purpose: "", fileId: "", questionId: "1.4", previewUrl: "" }]
         );
 
@@ -264,8 +264,8 @@ const CurriculumRSU = ({ setCountValue, onFormLoadComplete }) => {
         setFieldValue(
           "form1Curriculum7Doc",
           res?.onlineAndBlendedLearning?.supportingDocuments &&
-            res.onlineAndBlendedLearning.supportingDocuments.length > 0
-            ? res.onlineAndBlendedLearning.supportingDocuments
+            res?.onlineAndBlendedLearning.supportingDocuments.length > 0
+            ? res?.onlineAndBlendedLearning.supportingDocuments
             : [{ purpose: "", fileId: "", questionId: "1.7", previewUrl: "" }]
         );
 
@@ -281,8 +281,8 @@ const CurriculumRSU = ({ setCountValue, onFormLoadComplete }) => {
         setFieldValue(
           "form1Curriculum84",
           res?.curriculumRevision?.supportingDocuments &&
-            res.curriculumRevision.supportingDocuments.length > 0
-            ? res.curriculumRevision.supportingDocuments
+            res?.curriculumRevision.supportingDocuments.length > 0
+            ? res?.curriculumRevision.supportingDocuments
             : [{ purpose: "", fileId: "", questionId: "1.8", previewUrl: "" }]
         );
       } else {

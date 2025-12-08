@@ -123,7 +123,7 @@ const PreviewExtendedCurricularU = ({ formData }) => {
               {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established domain-related clubs"}
+              {"6.1.1 Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
@@ -158,7 +158,7 @@ const PreviewExtendedCurricularU = ({ formData }) => {
               {"6.2 Cultural Clubs, Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established cultural clubs,"}
+              {"6.2.1 Institution has established cultural clubs,"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
@@ -194,7 +194,7 @@ const PreviewExtendedCurricularU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
               }
             </Typography>
             {renderSelectedOptions(

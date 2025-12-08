@@ -24,11 +24,11 @@ const PreviewProfileOfRARU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForRARU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForRARU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

@@ -25,12 +25,16 @@ import { useAuth } from "@/context/AuthContext";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
-import { API_VARIANT_TYPE } from "@/utils/constant";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewExtendedProfileSKU = () => {
   const { notify } = useNotifier();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -147,7 +151,7 @@ const PreviewExtendedProfileSKU = () => {
             >
               <Typography variant="body1">
                 {
-                  "1. Number of students on roll year-wise during the last three years"
+                  "1. Number of students enrolled year-wise during the last three years"
                 }
               </Typography>
             </AccordionSummary>
@@ -171,9 +175,8 @@ const PreviewExtendedProfileSKU = () => {
                   sx={{
                     border: "1px dashed #BDBDBD",
                     borderRadius: 3,
-                    backgroundColor: "#f6f6f6",
-                    marginBottom: 4,
-                    p: 2,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
                   }}
                 >
                   <Table
@@ -184,9 +187,11 @@ const PreviewExtendedProfileSKU = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        <TableCell align="right">{"Year-1"}</TableCell>
-                        <TableCell align="right">{"Year-2"}</TableCell>
-                        <TableCell align="right">{"Year-3"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -237,7 +242,7 @@ const PreviewExtendedProfileSKU = () => {
             >
               <Typography variant="body1">
                 {
-                  "2. Number of full-time teachers on rolls year-wise during the last three years"
+                  "2. Number of full-time teachers on rolls including Trainers/Instructors year-wise during the last three years"
                 }
               </Typography>
             </AccordionSummary>
@@ -261,9 +266,8 @@ const PreviewExtendedProfileSKU = () => {
                   sx={{
                     border: "1px dashed #BDBDBD",
                     borderRadius: 3,
-                    backgroundColor: "#f6f6f6",
-                    marginBottom: 4,
-                    p: 2,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
                   }}
                 >
                   <Table
@@ -274,9 +278,11 @@ const PreviewExtendedProfileSKU = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        <TableCell align="right">{"Year-1"}</TableCell>
-                        <TableCell align="right">{"Year-2"}</TableCell>
-                        <TableCell align="right">{"Year-3"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -327,7 +333,7 @@ const PreviewExtendedProfileSKU = () => {
             >
               <Typography variant="body1">
                 {
-                  "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
+                  "3. Number of full-time teachers on rolls including Trainers/Instructors (without repeat count) during the last three years"
                 }
               </Typography>
             </AccordionSummary>

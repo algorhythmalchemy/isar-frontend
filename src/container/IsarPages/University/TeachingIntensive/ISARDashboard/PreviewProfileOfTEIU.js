@@ -24,11 +24,11 @@ const PreviewProfileOfTEIU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForTEIU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForTEIU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

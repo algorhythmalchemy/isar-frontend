@@ -17,9 +17,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewStudentOutcomesSKU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -109,7 +119,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in Short-term Training and in the first year of UG and PG programmes against the sanctioned seats during the last three years."
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -137,16 +147,14 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted in Short-term Training and in the first year of UG and PG Programmes year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -157,16 +165,18 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Number of students admitted in the first year of various programmes"
+                              "Number of students admitted in Short-term Training and in the first year of UG and PG programmes"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -204,16 +214,14 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats in Short-term Training and in the first year of UG and PG programmes year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -224,16 +232,18 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Number of sanctioned seats in the first year of various programmes"
+                              "Number of sanctioned seats in Short-term Training and in the first year of UG and PG programmes"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -301,7 +311,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of Certified/pass out students progressing to higher education/placement/employment, self-employment/entrepreneur research and social work"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -329,16 +339,14 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.2.1.1 Number of Certified/pass out students progressed to higher education/placements/ employment, self employment/entrepreneur, research and social work in the last three years."
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -349,16 +357,18 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Number of graduates who Progressed to higher education and research"
+                              "Those who progressed to higher education and research"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -442,16 +452,14 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.2 Number of students graduated year-wise, during the last three years"
+                      "8.2.1.2 Number of Certified/pass out students graduated year wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -462,15 +470,17 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {"Number of students who graduated"}
+                            {"Number of Certified/pass out students"}
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -524,7 +534,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {
-                "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
+                "8.3 Awards/Prizes/Recognitions in curricular, successful start-ups and extended curricular areas."
               }
             </Typography>
             <Grid container spacing={2}>
@@ -539,7 +549,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "8.3.1 Number of external academic awards and recognitions received by the students during the last three years"
+                      "8.3.1 Number of external academic awards and recognitions received by the students in the assessment period"
                     }
                   </Typography>
                   <Typography
@@ -562,7 +572,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                      "8.3.2 Number of external awards/ medals for outstanding performance in extended curricular activities / successful start-ups/ sports / Skill Competitions at Inter-University/State/National events for students during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -589,14 +599,7 @@ const PreviewStudentOutcomesSKU = ({ formData }) => {
 
       {/* 8.4 Learning Experience (Student and Alumni Feedback survey) */}
       {/* <Grid size={{ xs: 12 }}>
-        <Card   variant="outlined"
-          sx={{
-            p: 0,
-            borderRadius: 3,
-            border: "1px dashed #BDBDBD",
-            borderRadius: 3,
-            backgroundColor: "#F6F6F6",
-          }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {

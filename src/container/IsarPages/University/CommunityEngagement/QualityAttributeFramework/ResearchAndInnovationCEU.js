@@ -312,7 +312,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {
-                    "9.1.2. Number of projects in collaboration with community-based participatory research"
+                    "9.1.2 Number of projects in collaboration with community-based participatory research"
                   }
                 </Typography>
                 <FinancialYearField
@@ -487,7 +487,7 @@ const ResearchAndInnovationCEU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
                   {
-                    "9.2.3. No of publication focusing on social science research, water, health, climate change, crisis"
+                    "9.2.3 No of publication focusing on social science research, water, health, climate change, crisis"
                   }
                 </Typography>
                 <FormControl component="fieldset">

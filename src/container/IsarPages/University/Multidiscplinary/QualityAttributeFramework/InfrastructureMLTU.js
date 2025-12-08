@@ -730,7 +730,7 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
 
             <Typography sx={{ mt: 1 }}>
               {
-                "The IT infrastructure facilities available in the institution viz:"
+                "The IT infrastructure facilities available in the institution viz"
               }
             </Typography>
 

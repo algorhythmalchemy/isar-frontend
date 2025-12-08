@@ -337,9 +337,6 @@ const PreviewInfrastructureU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -407,9 +404,6 @@ const PreviewInfrastructureU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -479,7 +473,7 @@ const PreviewInfrastructureU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -516,7 +510,7 @@ const PreviewInfrastructureU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The IT infrastructure facilities available in the institution viz:"
+                "The IT infrastructure facilities available in the institution viz"
               }
             </Typography>
             <Grid container spacing={2}>
@@ -622,7 +616,7 @@ const PreviewInfrastructureU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
+                "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
               }
             </Typography>
             {renderSelectedOptions(
@@ -658,7 +652,7 @@ const PreviewInfrastructureU = ({ formData }) => {
               {"3.6 Innovation Resources"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Availability of"}
+              {"3.6.1 Availability of"}
             </Typography>
             {renderSelectedOptions(
               formData?.innovationResources?.supportingDocuments

@@ -177,19 +177,19 @@ const LearningAndTeachingHSU = ({ setCountValue, onFormLoadComplete }) => {
         );
         setFieldValue("form5TeachingDays", [
           res?.academicCalendarAdherence?.teachingDays != null
-            ? res.academicCalendarAdherence.teachingDays
+            ? res?.academicCalendarAdherence.teachingDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
         setFieldValue("form5ExamToResultDays", [
           res?.academicCalendarAdherence?.examToResultDays != null
-            ? res.academicCalendarAdherence.examToResultDays
+            ? res?.academicCalendarAdherence.examToResultDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
         setFieldValue("form5ResultToDegreeDays", [
           res?.academicCalendarAdherence?.resultToDegreeDays != null
-            ? res.academicCalendarAdherence.resultToDegreeDays
+            ? res?.academicCalendarAdherence.resultToDegreeDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
@@ -586,7 +586,7 @@ const LearningAndTeachingHSU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {
-                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
+                    "5.7.3.1 Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
                   }
                 </Typography>
                 <FinancialYearField

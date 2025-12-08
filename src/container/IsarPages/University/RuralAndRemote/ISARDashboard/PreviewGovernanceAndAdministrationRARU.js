@@ -118,7 +118,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -205,7 +205,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "a. Total number of autonomous colleges affiliated to the University"
+                            "7.2.2.1 Total number of autonomous colleges affiliated to the University"
                           }
                         </Typography>
                         <Typography
@@ -225,7 +225,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "b. Total number of colleges affiliated to the University"
+                            "7.2.2.2 Total number of colleges affiliated to the University"
                           }
                         </Typography>
                         <Typography
@@ -263,7 +263,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
+                "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
               }
             </Typography>
             {renderSelectedOptions(
@@ -300,7 +300,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
+                "7.4.1 The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
               }
             </Typography>
             {renderSelectedOptions(
@@ -337,7 +337,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
+                "7.5.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -371,6 +371,11 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.6 Efforts for Employability"}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {
+                "7.6.1 Efforts for enhancing Employability, making these students employment ready and getting them jobs or self-employment"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.effortsForEmployability?.supportingDocuments
@@ -406,7 +411,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has the following redressal cells to resolve grievances"
+                "7.7.1 The Institution has the following redressal cells to resolve grievances"
               }
             </Typography>
             {renderSelectedOptions(
@@ -443,7 +448,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                "7.8.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
               }
             </Typography>
             {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}
@@ -478,7 +483,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The University promotes national and/or international Collaborations through"
+                "7.9.1 The University promotes national and/or international Collaborations through"
               }
             </Typography>
             <TableContainer
@@ -486,8 +491,6 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
                 border: "1px dashed #BDBDBD",
                 borderRadius: 3,
                 backgroundColor: "#fff",
-                marginBottom: 4,
-                p: 2,
               }}
             >
               <Table
@@ -514,6 +517,8 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
                         "Mentorship programmes",
                         "Research Collaboration",
                         "Industry/Community collaboration",
+                        "Special collaborations to overcome disadvantage of Rural and remote location",
+                        "None of the above",
                       ];
 
                       return (
@@ -560,7 +565,7 @@ const PreviewGovernanceAndAdministrationRARU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Percentage of full-time teachers retained during the last three years"
+                "7.10.1 Percentage of full-time teachers retained during the last three years"
               }
             </Typography>
             <Typography variant="subtitle2" gutterBottom>

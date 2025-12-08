@@ -16,11 +16,21 @@ import Typography from "@mui/material/Typography";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -147,9 +157,7 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -160,9 +168,11 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -214,9 +224,7 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -227,9 +235,11 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -293,16 +303,14 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                            "10.1.2.1 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -313,76 +321,11 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Total number of community engagement activities conducted"
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.totalCommunityActivities?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.totalCommunityActivities?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.totalCommunityActivities?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -411,6 +354,73 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
                                     formData?.communityActivities
                                       ?.collaborationActivities
                                       ?.collaborationActivitiesConducted?.year3
+                                  }
+                                </TableCell>
+                              </TableRow>
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                      </Box>
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="body1"
+                          gutterBottom
+                          color="text.secondary"
+                        >
+                          {
+                            "10.1.2.2 Total number of community engagement activities conducted year-wise during the last three years"
+                          }
+                        </Typography>
+                        <TableContainer
+                          sx={{
+                            border: "1px dashed #BDBDBD",
+                            borderRadius: 3,
+                            backgroundColor: "#F6F6F6",
+                          }}
+                        >
+                          <Table
+                            sx={{ minWidth: 650 }}
+                            size="small"
+                            aria-label="a dense table"
+                          >
+                            <TableHead>
+                              <TableRow>
+                                <TableCell>{"Academic Year"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              <TableRow>
+                                <TableCell>
+                                  {
+                                    "Total number of community engagement activities conducted"
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.communityActivities
+                                      ?.collaborationActivities
+                                      ?.totalCommunityActivities?.year1
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.communityActivities
+                                      ?.collaborationActivities
+                                      ?.totalCommunityActivities?.year2
+                                  }
+                                </TableCell>
+                                <TableCell align="right">
+                                  {
+                                    formData?.communityActivities
+                                      ?.collaborationActivities
+                                      ?.totalCommunityActivities?.year3
                                   }
                                 </TableCell>
                               </TableRow>
@@ -453,7 +463,7 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution effectively implements measures to conserve resources and manage waste through:"
+                "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -491,7 +501,7 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
               }
             </Typography>
             {renderSelectedOptions(
@@ -529,7 +539,7 @@ const PreviewSustainabilityOutcomesSKU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
               }
             </Typography>
             {renderSelectedOptions(

@@ -599,9 +599,7 @@ const ResearchAndInnovationMLTU = ({ setCountValue, onFormLoadComplete }) => {
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {"9.3 Research Quality (Data will be fetched from institute)"}
-              </Typography>
+              <Typography variant="h6">{"9.3 Research Quality"}</Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>

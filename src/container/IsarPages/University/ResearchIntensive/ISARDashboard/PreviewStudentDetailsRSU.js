@@ -121,14 +121,7 @@ const PreviewStudentDetailsRSU = () => {
   };
 
   return (
-    <Box
-      sx={{
-        border: "2px solid #162F6A",
-        borderRadius: "12px",
-        p: 3,
-        backgroundColor: "#EDEEFC",
-      }}
-    >
+    <Box>
       {loading && <NaaCLoader />}
       {previewData ? (
         <Box
