@@ -22,7 +22,7 @@ import FolderIcon from "@mui/icons-material/Folder";
 import SaveIcon from "@mui/icons-material/Save";
 import GroupIcon from "@mui/icons-material/Group";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import {getFilesViewDashaboard } from "../../lib/axiosApiServices";
+import { getFilesViewDashaboard } from "../../lib/axiosApiServices";
 import UserFilesDialog from "./UserFilesDialog";
 
 const AdminFileListing = () => {
@@ -52,7 +52,14 @@ const AdminFileListing = () => {
 
   if (loading || !data) {
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "70vh" }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "70vh",
+        }}
+      >
         <CircularProgress />
       </Box>
     );
@@ -125,7 +132,12 @@ const AdminFileListing = () => {
       </Grid>
 
       {/* Table Header */}
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
+      <Box
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+        mb={1}
+      >
         <Typography variant="subtitle1">
           Showing {adminResponse.length} of {data.totalElement} users
         </Typography>
@@ -149,8 +161,14 @@ const AdminFileListing = () => {
             {adminResponse.map((user, index) => (
               <TableRow key={index} hover>
                 <TableCell>
-                  <Typography fontWeight={500}>{user.uploadedByUsername}</Typography>
-                  <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                  <Typography fontWeight={500}>
+                    {user.uploadedByUsername}
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: "block" }}
+                  >
                     Platform User
                   </Typography>
                 </TableCell>

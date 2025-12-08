@@ -20,7 +20,11 @@ import {
 } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import DownloadIcon from "@mui/icons-material/Download";
-import { downloadPreviewFileById, getFilesByuserIDDashaboard, previewFileById } from "../../lib/axiosApiServices";
+import {
+  downloadPreviewFileById,
+  getFilesByuserIDDashaboard,
+  previewFileById,
+} from "../../lib/axiosApiServices";
 
 const UserFilesDialog = ({ open, onClose, userId }) => {
   const [fileData, setFileData] = useState(null);
@@ -42,7 +46,7 @@ const UserFilesDialog = ({ open, onClose, userId }) => {
 
   useEffect(() => {
     if (open) fetchFiles();
-  }, [open,page]);
+  }, [open, page]);
 
   const handleView = (fileId) => {
     const url = previewFileById(fileId);
@@ -72,24 +76,27 @@ const UserFilesDialog = ({ open, onClose, userId }) => {
                   <TableCell>Purpose</TableCell>
                   <TableCell>Size (MB)</TableCell>
                   <TableCell>Uploaded On</TableCell>
+                  <TableCell>Status</TableCell>
                   <TableCell align="center">Action</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {fileData.content.files.map((file, i) => (
                   <TableRow key={i}>
-                    <TableCell>{file.originalFileName}</TableCell>
-                    <TableCell>{file.fileType}</TableCell>
-                    <TableCell>{file.mediaPurpose}</TableCell>
-                    <TableCell>{file.fileSize}</TableCell>
+                    <TableCell>{file?.originalFileName}</TableCell>
+                    <TableCell>{file?.fileType}</TableCell>
+                    <TableCell>{file?.mediaPurpose}</TableCell>
+                    <TableCell>{file?.fileSize}</TableCell>
                     <TableCell>
-                      {new Date(file.createdAt).toLocaleString()}
+                      {new Date(file?.createdAt).toLocaleString()}
                     </TableCell>
+                    <TableCell>{file?.approvalStatus}</TableCell>
+
                     <TableCell align="center">
                       <Tooltip title="View PDF">
                         <IconButton
                           size="small"
-                          onClick={() => handleView(file.mediaVersionId)}
+                          onClick={() => handleView(file?.mediaVersionId)}
                         >
                           <VisibilityIcon color="primary" fontSize="small" />
                         </IconButton>
