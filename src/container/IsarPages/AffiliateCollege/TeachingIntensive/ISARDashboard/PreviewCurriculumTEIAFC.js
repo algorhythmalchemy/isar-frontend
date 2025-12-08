@@ -117,7 +117,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.1 Academic Enrichment")}
+              {"1.1 Academic Enrichment"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -130,9 +130,9 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -142,7 +142,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {t("Supporting Documents")}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.academicEnrichment?.supportingDocuments
@@ -169,19 +169,17 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.2 Indian Knowledge System")}
+              {"1.2 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
-                "The promotion of Indian Knowledge System (IKS) is done through"
-              )}
+              {"The promotion of Indian Knowledge System (IKS) is done through"}
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.indianKnowledgeSystem?.supportingDocuments,
@@ -206,19 +204,19 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("1.3 Feedback to the affiliating University")}
+              {"1.3 Feedback to the affiliating University"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.feedbackToAffiliatingUniversity?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.feedbackToAffiliatingUniversity?.supportingDocuments,

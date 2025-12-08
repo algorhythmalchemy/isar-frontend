@@ -104,10 +104,10 @@ const ISARDashboardTEIAFC = () => {
       {/* Header with title */}
       <Grid container justifyContent="space-between" alignItems="center" mb={2}>
         <Typography variant="h6" fontWeight="bold">
-          {t("ISAR Dashboard")}
+          {"ISAR Dashboard"}
         </Typography>
         {/* <Button variant="outlined" size="small">
-          {t("Instruction for Institutional Self-Assessment Report (ISAR)")}
+          {("Instruction for Institutional Self-Assessment Report (ISAR)")}
         </Button> */}
       </Grid>
 
@@ -158,7 +158,7 @@ const ISARDashboardTEIAFC = () => {
         >
           <Box>
             <Typography variant="h6" fontWeight="bold">
-              {t(currentSection)}
+              {currentSection}
             </Typography>
           </Box>
           <IconButton

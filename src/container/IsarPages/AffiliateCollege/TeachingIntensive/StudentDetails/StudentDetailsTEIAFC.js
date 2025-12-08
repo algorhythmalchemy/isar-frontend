@@ -63,8 +63,8 @@ const StudentDetailsTEIAFC = () => {
 
   const initialValues = {
     uploads: [
-      { label: t("Upload for Student"), file: null, purpose: "STUDENT_SURVEY" },
-      { label: t("Upload for Alumni"), file: null, purpose: "ALUMNI_SURVEY" },
+      { label: "Upload for Student", file: null, purpose: "STUDENT_SURVEY" },
+      { label: "Upload for Alumni", file: null, purpose: "ALUMNI_SURVEY" },
     ],
   };
 
@@ -393,22 +393,22 @@ const StudentDetailsTEIAFC = () => {
   };
 
   const noteItems = [
-    t("Please use only .xls OR .xlsx format for uploading."),
-    t("Please Upload Maximum 500 entries per one Excel File."),
-    t("Please Ensure that Excel File contain only 1 Sheet."),
-    t("Sample images of Excel File: Correct ✅ Wrong ❌"),
-    t("All fields are Mandatory"),
-    t("Email ID and Enrollment ID must be unique"),
-    t("Do not use formulas in excel sheet."),
-    t("Do not use single quotes or special characters in excel sheet."),
-    t("Please enter Year of joining in yyyy format."),
+    "Please use only .xls OR .xlsx format for uploading.",
+    "Please Upload Maximum 500 entries per one Excel File.",
+    "Please Ensure that Excel File contain only 1 Sheet.",
+    "Sample images of Excel File: Correct ✅ Wrong ❌",
+    "All fields are Mandatory",
+    "Email ID and Enrollment ID must be unique",
+    "Do not use formulas in excel sheet.",
+    "Do not use single quotes or special characters in excel sheet.",
+    "Please enter Year of joining in yyyy format.",
   ];
 
   const buttonGroupOptions = {
     isButtonGroup: true,
     downloadData: [
       {
-        label: t("Student File Downloads"),
+        label: "Student File Downloads",
         files: [
           {
             label: "(.xlsx)",
@@ -423,7 +423,7 @@ const StudentDetailsTEIAFC = () => {
         ],
       },
       {
-        label: t("Alumni File Downloads"),
+        label: "Alumni File Downloads",
         files: [
           {
             label: "(.xlsx)",
@@ -451,8 +451,8 @@ const StudentDetailsTEIAFC = () => {
       {loading && <NaaCLoader />}
       {/* Instructions & Download sample section */}
       <GlobalNotesCard
-        noteHeading={t("Student details for satisfaction survey")}
-        noteTitle={t("Instructions")}
+        noteHeading={"Student details for satisfaction survey"}
+        noteTitle={"Instructions"}
         noteItems={noteItems}
         buttonGroupOptions={buttonGroupOptions}
       />
@@ -465,9 +465,7 @@ const StudentDetailsTEIAFC = () => {
           sx={{ p: 2, backgroundColor: "#fff", borderRadius: 2 }}
         >
           <Typography variant="body1" mb={2}>
-            {t(
-              "Upload the students details in prescribed format (.xls or .xlsx)"
-            )}
+            {"Upload the students details in prescribed format (.xls or .xlsx)"}
           </Typography>
           <FormikProvider value={formik}>
             <form onSubmit={formik.handleSubmit}>
@@ -483,7 +481,7 @@ const StudentDetailsTEIAFC = () => {
                     >
                       <Grid size={{ xs: 12 }}>
                         <Typography variant="body2" fontWeight="600">
-                          {t(upload.label)}
+                          {upload.label}
                         </Typography>
                       </Grid>
 
@@ -640,7 +638,7 @@ const StudentDetailsTEIAFC = () => {
                                 handleViewFile(uploadStatus[index]?.mediaId)
                               }
                             >
-                              {t("View File")}
+                              {"View File"}
                             </Button>
 
                             <Button
@@ -651,7 +649,7 @@ const StudentDetailsTEIAFC = () => {
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {t("clear")}
+                              {"clear"}
                             </Button>
                           </Box>
                         </Grid>
@@ -664,7 +662,7 @@ const StudentDetailsTEIAFC = () => {
               {/* Navigation Buttons */}
               <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
                 <Button variant="outlined" onClick={handleBack}>
-                  {t("Back")}
+                  {"Back"}
                 </Button>
 
                 {!paymentStatus && (
@@ -675,7 +673,7 @@ const StudentDetailsTEIAFC = () => {
                     endIcon={<ArrowForwardIcon />}
                     disabled={isSubmitDisabled}
                   >
-                    {t("Save & Next")}
+                    {"Save & Next"}
                   </Button>
                 )}
 
@@ -694,7 +692,7 @@ const StudentDetailsTEIAFC = () => {
                       router.push(routes?.HOME);
                     }}
                   >
-                    {t("Submit")}
+                    {"Submit"}
                   </Button>
                 )}
               </Box>

@@ -71,7 +71,7 @@ const PreviewProfileOfTEIAFC = () => {
           type={previewData?.basicDetails?.institutionType}
         />
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );

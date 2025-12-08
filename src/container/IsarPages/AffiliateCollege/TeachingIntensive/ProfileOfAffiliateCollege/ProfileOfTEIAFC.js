@@ -76,7 +76,7 @@ const ProfileOfTEIAFC = () => {
       {loading && <NaaCLoader />}
       {/* Section Header */}
       <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        {t("Profile of Affiliate College")}
+        {"Profile of Affiliate College"}
       </Typography>
 
       {previewData ? (

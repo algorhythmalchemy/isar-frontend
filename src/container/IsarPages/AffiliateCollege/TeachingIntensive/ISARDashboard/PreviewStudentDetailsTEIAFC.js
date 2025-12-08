@@ -67,7 +67,7 @@ const PreviewStudentDetailsTEIAFC = () => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -147,7 +147,7 @@ const PreviewStudentDetailsTEIAFC = () => {
             <Grid size={{ xs: 12 }}>
               <Box display="flex" alignItems="center" gap={1}>
                 <Typography variant="body1" fontWeight="bold">
-                  {t("Student Details")}:
+                  {"Student Details"}:
                 </Typography>
                 <Typography
                   variant="body2"
@@ -164,7 +164,7 @@ const PreviewStudentDetailsTEIAFC = () => {
             <Grid size={{ xs: 12 }}>
               <Box display="flex" alignItems="center" gap={1}>
                 <Typography variant="body1" fontWeight="bold">
-                  {t("Alumni Details")}:
+                  {"Alumni Details"}:
                 </Typography>
                 <Typography
                   variant="body2"
@@ -180,7 +180,7 @@ const PreviewStudentDetailsTEIAFC = () => {
           </Grid>
         </Box>
       ) : (
-        <Typography variant="body1">{t("No data available")}</Typography>
+        <Typography variant="body1">{"No data available"}</Typography>
       )}
     </Box>
   );

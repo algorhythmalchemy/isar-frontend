@@ -1050,7 +1050,7 @@ const QAFTEIAFC = () => {
   return (
     <Box>
       <Typography variant="h6" gutterBottom>
-        {t("Attributes of Quality (AoQ)")}
+        {"Attributes of Quality (AoQ)"}
       </Typography>
       <Formik
         initialValues={{
@@ -1155,8 +1155,7 @@ const QAFTEIAFC = () => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                {"Answered"}: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>
@@ -1165,7 +1164,7 @@ const QAFTEIAFC = () => {
                           <Suspense
                             fallback={
                               <Typography variant="body1" gutterBottom>
-                                {t("Loading form")}
+                                {"Loading form"}
                               </Typography>
                             }
                           >
@@ -1182,7 +1181,7 @@ const QAFTEIAFC = () => {
                                 }
                                 sx={{ mr: 1 }}
                               >
-                                {t("Back")}
+                                {"Back"}
                               </Button>
                             )}
                             <Button
@@ -1190,7 +1189,7 @@ const QAFTEIAFC = () => {
                               disabled={isSubmitting}
                               onClick={submitForm}
                             >
-                              {t("Save & Next")}
+                              {"Save & Next"}
                             </Button>
                           </Box>
                         </AccordionDetails>
