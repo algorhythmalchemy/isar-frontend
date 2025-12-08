@@ -346,6 +346,11 @@ const routes = {
   ISAR_RS_AUTO_COLLEGE_STUDENT_DETAILS:
     "/isar/autonomouscollege/researchintensive/studentdetails",
 
+  ISAR_EXTENDED_PROFILE: "/isar/extended-profile",
+  ISAR_EXECUTIVE_SUMMARY: "/isar/executive-summary",
+  ISAR_QAF_FORM: "/isar/qaf-form",
+  ISAR_DASHBOARD: "/isar/isar-dashboard",
+
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
   ISAR_PROFILE: "/isar/profile",

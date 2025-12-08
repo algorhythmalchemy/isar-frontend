@@ -158,12 +158,35 @@ export default function AuthGuard({ children }) {
           path === "/isar/studentdetails" ||
           path.startsWith("/isar/studentdetails/");
 
+        const isDashboard =
+          path === "/isar/isar-dashboard" ||
+          path.startsWith("/isar/isar-dashboard/");
+
+        const isExtendedProfile =
+          path === "/isar/extended-profile" ||
+          path.startsWith("/isar/extended-profile/");
+        const isExecutiveSummary =
+          path === "/isar/executive-summary" ||
+          path.startsWith("/isar/executive-summary/");
+        const isQafForm =
+          path === "/isar/qaf-form" || path.startsWith("/isar/qaf-form/");
+
+        if (
+          (isExtendedProfile ||
+            isExecutiveSummary ||
+            isQafForm ||
+            isStudentDetails) &&
+          (instituteData?.statusISAR === "new" ||
+            instituteData?.statusISAR === "saved")
+        ) {
+          return true;
+        }
+
         if (
           !(
             isIsarRoot ||
             isPayment ||
             isProfileDetails ||
-            isStudentDetails ||
             isClarification ||
             isSummary ||
             isCertificate
