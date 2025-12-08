@@ -441,7 +441,7 @@ const GovernanceAndAdministrationLEU = ({
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
-                    "The Institution has the following redressal cells to resolve grievances"
+                    "7.7.1 The Institution has the following redressal cells to resolve grievances"
                   }
                 </Typography>
                 <MultiSelectCheckboxField

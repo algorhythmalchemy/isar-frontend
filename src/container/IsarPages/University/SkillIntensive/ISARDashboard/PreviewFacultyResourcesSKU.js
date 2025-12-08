@@ -130,14 +130,14 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
                     }
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                      "2.2.1 Percentage of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt./NET/SET during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -165,7 +165,7 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                      "2.2.1.1 Number of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -194,12 +194,12 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {"2.2.2 Average Experience"}
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                      "2.2.2 Average teaching experience of all the full-time teachers (including Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -227,7 +227,7 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
+                      "2.2.2.1 Total teaching experience of all the full-time teachers (including Trainers/Instructors) for the latest completed academic year"
                     }
                   </Typography>
                   <Typography
@@ -243,6 +243,69 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityExperienceDto?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
+                    {"2.2.2 Average Experience"}
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.3 Average Industry experience of all the full-time teachers (including, Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityExperienceDto?.averageExperienceYears?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.3.1 Total Industry experience of all the full-time teachers for the latest completed academic year"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityIndustryExperienceDto
+                      ?.totalFacultyIndustryExperience || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.facultyQualityIndustryExperienceDto
+                        ?.supportingDocuments
                     )}
                   </Box>
                 </Box>
@@ -280,7 +343,7 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1 Percentage of faculty (including, Trainers/Instructors) attended training programmes (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -308,7 +371,7 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1.1 Number of full-time teachers (including Trainers/Instructors) who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
                     }
                   </Typography>
                   <Typography
@@ -339,44 +402,7 @@ const PreviewFacultyResourcesSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                    }
-                  </Typography>
-                  <Typography variant="subtitle2" gutterBottom>
-                    (Auto-calculated value based on the formula)
-                  </Typography>
-                  {/* <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.facultyDevelopmentTrainingDto?.facultySponsoredForTrainingPercentage?.toFixed(
-                      2
-                    ) || "0"}
-                    %
-                  </Typography> */}
-                  {/* <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Documents"}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.facultyDevelopmentTrainingDto
-                        ?.supportingDocuments
-                    )}
-                  </Box> */}
-                </Box>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
-                    {
-                      "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects, fellowship, etc. during the last three years"
+                      "2.3.2 Number of faculty members (including, Trainers/Instructors) sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                     }
                   </Typography>
                   <Typography

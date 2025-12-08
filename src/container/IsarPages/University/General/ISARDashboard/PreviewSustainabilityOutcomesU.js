@@ -168,15 +168,6 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
                                 {yearsData?.map((label, index) => (
                                   <TableCell key={index} align="right">
                                     {label}
@@ -244,15 +235,6 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
                                 {yearsData?.map((label, index) => (
                                   <TableCell key={index} align="right">
                                     {label}
@@ -339,15 +321,6 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
                                 {yearsData?.map((label, index) => (
                                   <TableCell key={index} align="right">
                                     {label}
@@ -415,15 +388,6 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
                                 {yearsData?.map((label, index) => (
                                   <TableCell key={index} align="right">
                                     {label}
@@ -499,7 +463,7 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution effectively implements measures to conserve resources and manage waste through:"
+                "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -537,7 +501,7 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
               }
             </Typography>
             {renderSelectedOptions(
@@ -575,7 +539,7 @@ const PreviewSustainabilityOutcomesU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
               }
             </Typography>
             {renderSelectedOptions(

@@ -738,7 +738,7 @@ const LearningAndTeachingSKU = ({
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {t(
-                    "5.7.1.1Number of teaching days year-wise during the last three years"
+                    "5.7.1.1 Number of teaching days year-wise during the last three years"
                   )}
                 </Typography>
                 <FinancialYearField

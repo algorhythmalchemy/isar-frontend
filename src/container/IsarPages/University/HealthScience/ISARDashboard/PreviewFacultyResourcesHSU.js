@@ -91,12 +91,15 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {"2.1 Faculty-Student Ratio"}
             </Typography>
-            <Typography
+            <Typography variant="subtitle2" gutterBottom>
+              (Auto-calculated value based on the formula)
+            </Typography>
+            {/* <Typography
               variant="h5"
               sx={{ fontWeight: 600, color: "text.secondary" }}
             >
               {formData?.facultyStudentRatio?.toFixed(2) || "0"}%
-            </Typography>
+            </Typography> */}
           </CardContent>
         </Card>
       </Grid>
@@ -127,17 +130,20 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    }
+                  </Typography> */}
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
+                      "2.2.1 Percentage of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                     }
                   </Typography>
-                  <Typography variant="subtitle2">
-                    {
-                      "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
-                    }
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
                   </Typography>
-                  <Typography
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -145,7 +151,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -159,7 +165,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.2.1.1 Number of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. during the last three years"
+                      "2.2.1.1 Number of full-time teachers with MD/MS/MDS/M.Sc Nursing/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. /NET/SET during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -188,15 +194,18 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {"2.2.2 Average Experience"}
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                      "2.2.2 Average teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     }
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -204,7 +213,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -218,7 +227,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)"
+                      "2.2.2.1 Total teaching /clinical experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     }
                   </Typography>
                   <Typography
@@ -234,6 +243,43 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityExperienceDto?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "2.2.3 Faculty representation in National / International regulatory bodies"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.3.1 Number of faculty in National /International/Apex/Regulatory bodies or societies in the last three year"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityIndustryExperienceDto
+                      ?.totalFacultyIndustryExperience || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.facultyQualityIndustryExperienceDto
+                        ?.supportingDocuments
                     )}
                   </Box>
                 </Box>
@@ -271,10 +317,13 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                     }
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -282,7 +331,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -296,7 +345,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses organized by Govt. of India organizations such as MMTTC, AICTE, UGC and ARPIT and those who attended special training programmes such as Basic Course in Medical Education, Basic Life Support, Advanced Life Support, Research Methodology, Curriculum Implementation Support Programmes (CISP) and similar programmes during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -327,7 +376,7 @@ const PreviewFacultyResourcesHSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                      "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
                     }
                   </Typography>
                   <Typography

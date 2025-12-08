@@ -119,7 +119,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "9.1.1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                      "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -137,9 +137,6 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -185,7 +182,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "9.1.2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                      "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -203,9 +200,6 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -516,7 +510,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
-                "Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                "9.5.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
               }
             </Typography>
             <Grid container spacing={2}>
@@ -531,7 +525,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "9.5.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
+                      "9.5.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -553,7 +547,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "9.5.2 Number of PhD Scholars enrolled during the last three years"
+                      "9.5.1.2 Number of PhD Scholars enrolled during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -623,9 +617,6 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -637,7 +628,7 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                         <TableRow>
                           <TableCell>
                             {
-                              "No. of IPRs granted patent, copyright, trademark, Geographical Indication (GI), Design Registration"
+                              "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -709,9 +700,6 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -785,157 +773,60 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "9.7.1 Number of consultancy projects and their revenue during the last three years"
+                      "9.7.1 Number of consultancy projects year-wise during the last three years"
                     }
                   </Typography>
-                  <Grid container spacing={1}>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "9.7.1.1 Number of consultancy projects year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#F6F6F6",
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Financial Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
-                                {yearsData?.map((label, index) => (
-                                  <TableCell key={index} align="right">
-                                    {label}
-                                  </TableCell>
-                                ))}
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {"Number of consultancy projects"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining
-                                      ?.consultancy?.projectsCount?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining
-                                      ?.consultancy?.projectsCount?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining
-                                      ?.consultancy?.projectsCount?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "9.7.1.2 Revenue generated through consultancy projects year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#F6F6F6",
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Financial Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
-                                {yearsData?.map((label, index) => (
-                                  <TableCell key={index} align="right">
-                                    {label}
-                                  </TableCell>
-                                ))}
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Revenue Generated through consultancy projects (INR in Lakhs)"
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining
-                                      ?.consultancy?.revenueGenerated?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining
-                                      ?.consultancy?.revenueGenerated?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining
-                                      ?.consultancy?.revenueGenerated?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                  </Grid>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {"Number of consultancy projects"}
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.consultancy
+                                ?.projectsCount?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.consultancy
+                                ?.projectsCount?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.consultancy
+                                ?.projectsCount?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -947,157 +838,195 @@ const PreviewResearchAndInnovationU = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "9.7.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                      "9.7.2 Revenue generated through consultancy projects year-wise during the last three years"
                     }
                   </Typography>
-                  <Grid container spacing={1}>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "9.7.2.1 Number of training programmes year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#F6F6F6",
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Financial Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
-                                {yearsData?.map((label, index) => (
-                                  <TableCell key={index} align="right">
-                                    {label}
-                                  </TableCell>
-                                ))}
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {"Number of Training Programmes conducted"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining?.training
-                                      ?.programsCount?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining?.training
-                                      ?.programsCount?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining?.training
-                                      ?.programsCount?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "9.7.2.2 Revenue generated through training programmes year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#F6F6F6",
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Financial Year"}</TableCell>
-                                {/* <TableCell align="right">
-                                  {"Year-1"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-2"}
-                                </TableCell>
-                                <TableCell align="right">
-                                  {"Year-3"}
-                                </TableCell> */}
-                                {yearsData?.map((label, index) => (
-                                  <TableCell key={index} align="right">
-                                    {label}
-                                  </TableCell>
-                                ))}
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Revenue generated through training programmes (INR in Lakhs)"
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining?.training
-                                      ?.revenueGenerated?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining?.training
-                                      ?.revenueGenerated?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.consultancyAndTraining?.training
-                                      ?.revenueGenerated?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                  </Grid>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Revenue Generated through consultancy projects (INR in Lakhs)"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.consultancy
+                                ?.revenueGenerated?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.consultancy
+                                ?.revenueGenerated?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.consultancy
+                                ?.revenueGenerated?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "9.7.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {" "}
+                            {"Number of Training Programmes conducted"}
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.training
+                                ?.programsCount?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.training
+                                ?.programsCount?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.training
+                                ?.programsCount?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "9.7.4 Revenue generated through training programmes year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Revenue generated through training programmes (INR in Lakhs)"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.training
+                                ?.revenueGenerated?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.training
+                                ?.revenueGenerated?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.consultancyAndTraining?.training
+                                ?.revenueGenerated?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
                 </Box>
               </Grid>
             </Grid>

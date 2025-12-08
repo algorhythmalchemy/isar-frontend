@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
@@ -103,9 +102,6 @@ const ISARDashboardRSU = () => {
         <Typography variant="h6" fontWeight="bold">
           {"ISAR Dashboard"}
         </Typography>
-        {/* <Button variant="outlined" size="small">
-          {"Instruction for Institutional Self-Assessment Report (ISAR)"}
-        </Button> */}
       </Grid>
 
       {/* Section list */}
@@ -143,7 +139,7 @@ const ISARDashboardRSU = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="lg" // Makes the dialog width responsive
+        maxWidth="xl" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

@@ -156,9 +156,6 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -226,9 +223,6 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -327,9 +321,6 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -397,9 +388,6 @@ const PreviewFinancialResourcesU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          {/* <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell> */}
                           {yearsData?.map((label, index) => (
                             <TableCell key={index} align="right">
                               {label}
@@ -469,7 +457,9 @@ const PreviewFinancialResourcesU = ({ formData }) => {
               {"4.3 Financial Sustainability and Controls"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Strategies for financial sustainability and Controls include"}
+              {
+                "4.3.1 Strategies for financial sustainability and Controls include"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.financialSustainabilityControls?.supportingDocuments

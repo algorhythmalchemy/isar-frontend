@@ -18,9 +18,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewFinancialResourcesCEU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -100,7 +110,7 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
 
   return (
     <Grid container direction="column" spacing={2}>
-      {/* 4.1 Ratio of Capital Income Vs Capital Expenditure */}
+      {/* 4.1.1 Ratio of Capital/ Plan Income Vs Capital/ Plan Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -114,7 +124,9 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"4.1 Ratio of Capital Income Vs Capital Expenditure"}
+              {
+                "4.1.1 Ratio of Capital/ Plan Income Vs Capital/ Plan Expenditure"
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -128,16 +140,14 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
+                      "4.1.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, Community services etc. (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -148,16 +158,18 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Total amount received towards Capital - Government grants, management contributions, loans, endowments, etc."
+                              "Total amount received towards Capital Government grants, management contributions, loans, endowments,Community services etc."
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -195,16 +207,14 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
+                      "4.1.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals, etc (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -215,16 +225,18 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities, payment of rentals"
+                              "Total expenditure on infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residences, amenities,etc payment of rentals"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -265,7 +277,7 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 4.2 Ratio of Revenue Income Vs Revenue Expenditure */}
+      {/* 4.1.2 Ratio of Capital/ Plan Income for Community services Vs Capital/ Plan Expenditure towards Community services */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -279,7 +291,9 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"4.2 Ratio of Revenue Income Vs Revenue Expenditure"}
+              {
+                "4.1.2 Ratio of Capital/ Plan Income for Community services Vs Capital/ Plan Expenditure towards Community services"
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -293,16 +307,14 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                      "4.1.2.1 The amount received from Government & non-government sources towards capital expenditure of Community services"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -313,9 +325,186 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total amount received from Government & non government sources towards capital expenditure of Community service"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.capitalData?.capitalIncomeCommunity
+                                ?.data?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.capitalData?.capitalIncomeCommunity
+                                ?.data?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.capitalData?.capitalIncomeCommunity
+                                ?.data?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.capitalData?.capitalIncomeCommunity
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.1.2.2 The Capital expenditure incurred towards Community services"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total Capital expenditure incurred towards Community services"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.capitalData?.capitalExpenditureCommunity
+                                ?.data?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.capitalData?.capitalExpenditureCommunity
+                                ?.data?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.capitalData?.capitalExpenditureCommunity
+                                ?.data?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.capitalData?.capitalExpenditureCommunity
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 4.2.1 Ratio of Revenue Income Vs Revenue Expenditure */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {"4.2.1 Ratio of Revenue Income Vs Revenue Expenditure"}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.2.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -360,16 +549,14 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                      "4.2.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -380,9 +567,11 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -425,6 +614,112 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
                   </Box>
                 </Box>
               </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.2.2 Percentage of CSR/Endowments funds for Community service programs and researches out of the total revenue income during the last three years"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.revenueData?.revenueCommunity?.skillBasedPercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.2.2.1 Total Amount received from CSR/Endowments funds for Community service programs and researches during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total Amount received from CSR/Endowments funds for Community service programs and researches"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.revenueData?.revenueCommunity?.data
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.revenueData?.revenueCommunity?.data
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.revenueData?.revenueCommunity?.data
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.revenueData?.revenueCommunity
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -447,7 +742,9 @@ const PreviewFinancialResourcesCEU = ({ formData }) => {
               {"4.3 Financial Sustainability and Controls"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Strategies for financial sustainability and Controls include"}
+              {
+                "4.3.1 Strategies for financial sustainability and Controls include"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.financialSustainabilityControls?.supportingDocuments

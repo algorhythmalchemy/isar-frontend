@@ -452,7 +452,7 @@ const SustainabilityOutcomesSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   {
-                    "10.1.3 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   }
                 </Typography>
                 <MultiSelectCheckboxField

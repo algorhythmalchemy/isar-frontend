@@ -158,7 +158,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+          res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -169,26 +169,26 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.4 Practical and Industry Focus
         setFieldValue(
           "form1Curriculum42",
-          res.practicalAndIndustryFocus?.skillBasedCoursesCount
+          res?.practicalAndIndustryFocus?.skillBasedCoursesCount
         );
         setFieldValue(
           "form1Curriculum44",
-          res.practicalAndIndustryFocus?.programsWithProjectsCount
+          res?.practicalAndIndustryFocus?.programsWithProjectsCount
         );
         setFieldValue(
           "form1Curriculum45",
-          res.practicalAndIndustryFocus?.totalProgramsCount
+          res?.practicalAndIndustryFocus?.totalProgramsCount
         );
         setFieldValue(
           "form1Curriculum4Doc",
-          res.practicalAndIndustryFocus?.supportingDocuments || [
+          res?.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
           ]
         );
 
         // 1.5 Skill Orientation
         const skillOrientationData =
-          res.skillUniversitySkillOrientation?.frameworkDocuments?.[0];
+          res?.skillUniversitySkillOrientation?.frameworkDocuments?.[0];
         if (skillOrientationData) {
           const optionId = skillOrientationData.optionId?.[0]; // Extract from array
           const document = skillOrientationData.documents?.[0]; // Extract from array
@@ -241,7 +241,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.6 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+          res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -715,7 +715,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "1.5.3. Total number of Recognised Prior Learning (RPL) courses included in the last three years"
+                    "1.5.3 Total number of Recognised Prior Learning (RPL) courses included in the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -729,7 +729,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "1.5.4. Number of new skill qualifications developed (approved by NCVET) during the last three years"
+                    "1.5.4 Number of new skill qualifications developed (approved by NCVET) during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -743,7 +743,7 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "1.5.5. Number of new skill-based courses/qualifications developed based on international occupation standards during the last three years"
+                    "1.5.5 Number of new skill-based courses/qualifications developed based on international occupation standards during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">

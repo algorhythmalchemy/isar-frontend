@@ -442,7 +442,6 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   {
                     "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
                   }
-                  :
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.3"

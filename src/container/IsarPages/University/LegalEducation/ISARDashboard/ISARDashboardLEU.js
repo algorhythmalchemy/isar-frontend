@@ -20,7 +20,7 @@ import PreviewQAFLEU from "./PreviewQAFLEU";
 import PreviewStudentDetailsLEU from "./PreviewStudentDetailsLEU";
 
 const isarSections = [
-  "Profile of Legal Education University",
+  "Profile of University",
   "Executive Summary",
   "Extended Profile",
   "Quality Attribute Framework (QAF)",
@@ -45,51 +45,51 @@ const ISARDashboardLEU = () => {
     setCurrentSection(null);
   };
 
-  const renderProfileOfLEU = () => {
+  const renderProfileOfU = () => {
     return <PreviewProfileOfLEU />;
   };
 
-  const renderExecutiveSummaryLEU = () => {
+  const renderExecutiveSummaryU = () => {
     return <PreviewExecutiveSummaryLEU />;
   };
 
-  const renderExtendedProfileLEU = () => {
+  const renderExtendedProfileU = () => {
     return <PreviewExtendedProfileLEU />;
   };
 
-  const renderQAFLEU = () => {
+  const renderQAFU = () => {
     return <PreviewQAFLEU />;
   };
 
-  // const renderPaymentLEU = () => {
+  // const renderPaymentU = () => {
   //   return <p>Payment</p>;
   // };
 
-  const renderStudentDetailsLEU = () => {
+  const renderStudentDetailsU = () => {
     return <PreviewStudentDetailsLEU />;
   };
 
-  // const renderSubmitISARLEU = () => {
+  // const renderSubmitISARU = () => {
   //   return <p>Successfully Submitted</p>;
   // };
 
   // Function to dynamically render the correct section content
   const renderSectionContent = () => {
     switch (currentSection) {
-      case "Profile of Legal Education University":
-        return renderProfileOfLEU();
+      case "Profile of University":
+        return renderProfileOfU();
       case "Executive Summary":
-        return renderExecutiveSummaryLEU();
+        return renderExecutiveSummaryU();
       case "Extended Profile":
-        return renderExtendedProfileLEU();
+        return renderExtendedProfileU();
       case "Quality Attribute Framework (QAF)":
-        return renderQAFLEU();
+        return renderQAFU();
       // case "Payment":
-      //   return renderPaymentLEU();
+      //   return renderPaymentU();
       case "Student Details for Survey":
-        return renderStudentDetailsLEU();
+        return renderStudentDetailsU();
       // case "Submit ISAR":
-      //   return renderSubmitISARLEU();
+      //   return renderSubmitISARU();
       default:
         return <p>Section content not found.</p>;
     }
@@ -139,7 +139,7 @@ const ISARDashboardLEU = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="lg" // Makes the dialog width responsive
+        maxWidth="xl" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

@@ -24,11 +24,11 @@ const PreviewProfileOfSKU = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForSKU();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForSKU = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

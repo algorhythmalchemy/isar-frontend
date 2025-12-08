@@ -732,7 +732,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {
-                    "4.2.2. Percentage of fund generated for research and seed money out of the total income"
+                    "4.2.2 Percentage of fund generated for research and seed money out of the total income"
                   }
                 </Typography>
                 <FormControl fullWidth>
@@ -851,7 +851,7 @@ const FinancialResourcesRSU = ({ setCountValue, onFormLoadComplete }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography>
                   {
-                    "4.2.3. Percentage of Expenditure towards research and seed money out of the total expenditure"
+                    "4.2.3 Percentage of Expenditure towards research and seed money out of the total expenditure"
                   }
                 </Typography>
                 <FormControl fullWidth>

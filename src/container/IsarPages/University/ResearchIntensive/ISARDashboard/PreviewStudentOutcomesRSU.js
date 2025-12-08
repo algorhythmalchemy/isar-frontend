@@ -17,9 +17,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewStudentOutcomesRSU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -109,7 +119,7 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted (including Ph.D and 4 year degree Programmes) in the first year of various programmes against the sanctioned seats, during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -137,16 +147,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted (including Ph.D and 4 year degree Programmes) in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -157,9 +165,11 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -188,6 +198,34 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                             }
                           </TableCell>
                         </TableRow>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.studentEnrollment
+                                ?.studentsAdmittedInResearchIntensivePrograms
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.studentEnrollment
+                                ?.studentsAdmittedInResearchIntensivePrograms
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.studentEnrollment
+                                ?.studentsAdmittedInResearchIntensivePrograms
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
                       </TableBody>
                     </Table>
                   </TableContainer>
@@ -204,16 +242,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats (including Ph.D and 4 year degree Programmes) in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -224,9 +260,11 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -258,6 +296,29 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                       </TableBody>
                     </Table>
                   </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "8.1.2 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.studentEnrollment?.phdStudentsAdmittedCount ||
+                      "0"}
+                  </Typography>
                 </Box>
               </Grid>
             </Grid>
@@ -301,7 +362,7 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -329,16 +390,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -349,9 +408,11 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -442,16 +503,14 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.2 Number of students graduated year-wise, during the last three years"
+                      "8.2.1.2 Number of students graduated year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -462,9 +521,11 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -589,24 +650,17 @@ const PreviewStudentOutcomesRSU = ({ formData }) => {
 
       {/* 8.4 Learning Experience (Student and Alumni Feedback survey) */}
       {/* <Grid size={{ xs: 12 }}>
-        <Card  variant="outlined"
-          sx={{
-            p: 0,
-            borderRadius: 3,
-            border: "1px dashed #BDBDBD",
-            borderRadius: 3,
-            backgroundColor: "#F6F6F6",
-          }}>
+        <Card variant="outlined" sx={{ p: 0, borderRadius: 3 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {
                 "8.4 Learning Experience (Student and Alumni Feedback survey)"
-              )}
+              }
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
                 "(Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF)"
-              )}
+              }
             </Typography>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>

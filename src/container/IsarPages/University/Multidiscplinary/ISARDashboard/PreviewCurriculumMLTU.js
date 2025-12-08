@@ -89,7 +89,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
     return documents.map((doc, index) => (
       <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
         {showPurpose && (
-          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ fontWeight: 500 }} gutterBottom>
             {doc.purpose}:
           </Typography>
         )}
@@ -116,25 +116,68 @@ const PreviewCurriculumMLTU = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {"1.1 Outcome-based curriculum"}
             </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              {
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              }
-            </Typography>
-            <Typography variant="body1" sx={{ fontWeight: 600 }}>
-              {"Answer"}:{" "}
-              {renderYesNo(formData?.outcomeBasedCurriculum?.isObeAligned)}
-            </Typography>
-            {formData?.outcomeBasedCurriculum?.isObeAligned && (
-              <Box sx={{ mt: 1 }}>
-                <Typography variant="subtitle2" gutterBottom>
-                  {"Supporting Documents"}:
-                </Typography>
-                {renderDocuments(
-                  formData?.outcomeBasedCurriculum?.supportingDocuments
-                )}
-              </Box>
-            )}
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.1.1 Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs"
+                    }
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.outcomeBasedCurriculum?.isObeAligned
+                    )}
+                  </Typography>
+                  {formData?.outcomeBasedCurriculum?.isObeAligned && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {"Supporting Documents"}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.outcomeBasedCurriculum?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.1.2 Percentage of programs with Multidisciplinary focus"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.practicalAndIndustryFocus?.skillBasedPercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -157,7 +200,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -193,7 +236,9 @@ const PreviewCurriculumMLTU = ({ formData }) => {
               {"1.3 Curriculum Flexibility"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Curriculum flexibility is reflected through the following:"}
+              {
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.curriculumFlexibility?.flexibilityOptions?.[0]
@@ -353,6 +398,14 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                     {formData?.practicalAndIndustryFocus?.totalProgramsCount ||
                       "0"}
                   </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.practicalAndIndustryFocus?.supportingDocuments
+                    )}
+                  </Box>
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -366,27 +419,18 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "1.4.2.3. Projects focusing Real life problems/Capstone projects."
+                      "1.4.3 Projects focusing Real life problems/Capstone projects."
                     }
                   </Typography>
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.practicalAndIndustryFocus
-                      ?.communityEngagementProgramsCount || "0"}
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.practicalAndIndustryFocus?.hasCapstoneProjects
+                    )}
                   </Typography>
                 </Box>
               </Grid>
             </Grid>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(
-                formData?.practicalAndIndustryFocus?.supportingDocuments
-              )}
-            </Box>
           </CardContent>
         </Card>
       </Grid>
@@ -409,7 +453,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
+                "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
               }
             </Typography>
             {renderSelectedOptions(
@@ -445,7 +489,9 @@ const PreviewCurriculumMLTU = ({ formData }) => {
               {"1.6 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The promotion of Indian Knowledge System (IKS) is done through"}
+              {
+                "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.promotionMethodDocuments?.[0]
@@ -493,7 +539,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                      "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -521,7 +567,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                      "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -574,7 +620,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of courses introduced or revised across all programmes during the last three years"
+                      "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -602,7 +648,7 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "1.8.1 Number of courses introduced or revised across all programmes during the last three years"
+                      "1.8.1.1 Number of courses introduced or revised across all programmes during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -611,17 +657,40 @@ const PreviewCurriculumMLTU = ({ formData }) => {
                   >
                     {formData?.curriculumRevision?.revisedCoursesCount || "0"}
                   </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.curriculumRevision?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.8.2 While reviewing the Curriculum whether the institution is focusing on multi-disciplinary learning?"
+                    }
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.curriculumRevision
+                        ?.isFocusingOnMultiDisciplinaryLearning
+                    )}
+                  </Typography>
                 </Box>
               </Grid>
             </Grid>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(
-                formData?.curriculumRevision?.supportingDocuments
-              )}
-            </Box>
           </CardContent>
         </Card>
       </Grid>

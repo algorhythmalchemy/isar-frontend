@@ -998,9 +998,9 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
               </Box>
             </Box>
             {/* <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "9.7.1 Number of consultancy projects and their revenue during the last three years"
-              )}
+              }
             </Typography> */}
             <Grid container direction="column" spacing={2}>
               {/* 9.7.1.1 */}
@@ -1045,9 +1045,9 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                   }
                 </Typography>
                 {/* <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.7.2.1 Number of training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>

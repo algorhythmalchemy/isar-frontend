@@ -376,7 +376,7 @@ const PreviewFacultyResourcesU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects, fellowship, etc. during the last three years"
+                      "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
                     }
                   </Typography>
                   <Typography

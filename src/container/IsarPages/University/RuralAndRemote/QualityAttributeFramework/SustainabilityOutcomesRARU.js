@@ -200,11 +200,11 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
 
         setFieldValue(
           "form10Field18",
-          res?.newsletterPublication?.isPublished.toString()
+          res?.greenAudits?.newsletterPublication?.isPublished?.toString()
         );
         setFieldValue(
           "form10Field18Doc",
-          res?.newsletterPublication?.supportingDocuments[0]
+          res?.greenAudits?.newsletterPublication?.supportingDocuments?.[0]
         );
       }
     } catch (err) {

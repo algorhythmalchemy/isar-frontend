@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
@@ -90,7 +89,7 @@ const ISARDashboardU = () => {
       case "Student Details for Survey":
         return renderStudentDetailsU();
       // case "Submit ISAR":
-      // return renderSubmitISARU();
+      //   return renderSubmitISARU();
       default:
         return <p>Section content not found.</p>;
     }
@@ -103,9 +102,6 @@ const ISARDashboardU = () => {
         <Typography variant="h6" fontWeight="bold">
           {"ISAR Dashboard"}
         </Typography>
-        {/* <Button variant="outlined" size="small">
-          {"Instruction for Institutional Self-Assessment Report (ISAR)"}
-        </Button> */}
       </Grid>
 
       {/* Section list */}

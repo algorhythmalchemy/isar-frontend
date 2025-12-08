@@ -16,11 +16,21 @@ import Typography from "@mui/material/Typography";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -100,7 +110,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
 
   return (
     <Grid container direction="column" spacing={2}>
-      {/* 10.1 Community Activities */}
+      {/* 10.1 Community Sustainability */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -114,7 +124,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"10.1 Community Activities"}
+              {"10.1 Community Sustainability"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -128,7 +138,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                      "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -147,9 +157,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -160,9 +168,11 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -214,9 +224,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -227,9 +235,11 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -300,9 +310,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -313,9 +321,11 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -367,9 +377,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                           sx={{
                             border: "1px dashed #BDBDBD",
                             borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
+                            backgroundColor: "#F6F6F6",
                           }}
                         >
                           <Table
@@ -380,9 +388,11 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -453,7 +463,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution effectively implements measures to conserve resources and manage waste through:"
+                "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -491,7 +501,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
               }
             </Typography>
             {renderSelectedOptions(
@@ -529,7 +539,7 @@ const PreviewSustainabilityOutcomesTEIU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
               }
             </Typography>
             {renderSelectedOptions(

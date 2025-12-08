@@ -121,14 +121,7 @@ const PreviewStudentDetailsRARU = () => {
   };
 
   return (
-    <Box
-      sx={{
-        border: "2px solid #162F6A",
-        borderRadius: "12px",
-        p: 3,
-        backgroundColor: "#EDEEFC",
-      }}
-    >
+    <Box>
       {loading && <NaaCLoader />}
       {previewData ? (
         <Box
@@ -137,7 +130,7 @@ const PreviewStudentDetailsRARU = () => {
             border: "1px dashed #BDBDBD",
             borderRadius: "12px",
             padding: "24px",
-            backgroundColor: "#fff",
+            backgroundColor: "#F6F6F6",
           }}
         >
           <Grid container spacing={2}>

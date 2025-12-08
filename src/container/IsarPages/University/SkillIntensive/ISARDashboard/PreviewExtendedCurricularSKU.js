@@ -6,7 +6,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -99,6 +98,12 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
     ));
   };
 
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
+  };
+
   return (
     <Grid container direction="column" spacing={2}>
       {/* 6.1 Domain-related Clubs and Activities */}
@@ -115,10 +120,14 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"6.1 Domain-related Clubs and Activities"}
+              {
+                "6.1 Skill Domain-related clubs, activities and Skill festivals/ Skills India competitions/ Skill related Hobbies/Clubs"
+              }
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established domain-related clubs"}
+              {
+                "6.1.1 Institution has established domain-related clubs and their activities / festivals"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
@@ -136,7 +145,7 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 6.2 Cultural Clubs, Activities and Festivals */}
+      {/* 6.2 Cultural Clubs and Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -150,10 +159,10 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"6.2 Cultural Clubs, Activities and Festivals"}
+              {"6.2 Cultural Clubs and Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established cultural clubs,"}
+              {"6.2.1 Institution has established cultural clubs,"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
@@ -189,7 +198,7 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                "6.3.1 Activities or clubs involved in promoting mental well being for students/faculty/staff"
               }
             </Typography>
             {renderSelectedOptions(
@@ -208,7 +217,7 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 6.4 Value Education */}
+      {/* 6.4 Value-based Education */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -222,11 +231,11 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"6.4 Value Education"}
+              {"6.4 Value-based Education"}
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
-                "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
+                "Activities which focus on inculcating values, ethics, morals, constitutional values, etc. during the last three years."
               }
             </Typography>
             <Grid container spacing={2}>
@@ -313,7 +322,7 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
+                      "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -341,16 +350,14 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "6.5.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
+                      "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -361,15 +368,9 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Level"}</TableCell>
-                          <TableCell align="right">
-                            {"State W1 (0.4)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"Regional W2 (0.3)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"National W3 (0.3)"}
-                          </TableCell>
+                          <TableCell align="right">{"State"}</TableCell>
+                          <TableCell align="right">{"Regional"}</TableCell>
+                          <TableCell align="right">{"National"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -541,22 +542,25 @@ const PreviewExtendedCurricularSKU = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.3"}
+                    {"6.6.3 Adoption of villages (such as UBA)"}
                   </Typography>
-                  {renderSelectedOptions(
-                    formData?.communityAndHealth?.villageAdopted
-                      ?.supportingDocuments
-                  )}
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Documents"}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.communityAndHealth?.villageAdopted
-                        ?.supportingDocuments,
-                      true
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.communityAndHealth?.villageAdopted?.isAdopted
                     )}
-                  </Box>
+                  </Typography>
+                  {formData?.communityAndHealth?.villageAdopted?.isAdopted && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {"Supporting Documents"}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.communityAndHealth?.villageAdopted
+                          ?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
                 </Box>
               </Grid>
             </Grid>

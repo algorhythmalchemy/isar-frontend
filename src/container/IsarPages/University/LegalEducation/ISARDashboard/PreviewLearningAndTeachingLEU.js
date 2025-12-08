@@ -18,9 +18,19 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
 
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewLearningAndTeachingLEU = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -117,7 +127,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
               {"5.1 Pedagogical Approaches"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Teaching-learning strategies include"}
+              {"5.1.1 Teaching-learning strategies include"}
             </Typography>
             {renderSelectedOptions(
               formData?.pedagogicalApproaches?.supportingDocuments
@@ -153,7 +163,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Effective use of the Institution’s LMS is reflected through the following:"
+                "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -172,7 +182,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 5.3 Industry -Academia Linkage */}
+      {/* 5.3 Field -Academia Linkage */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -186,22 +196,22 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"5.3 Industry -Academia Linkage"}
+              {"5.3 Field -Academia Linkage"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Nature of industry-academia collaborations and activities including the following:"
+                "5.3.1 Nature of field-academia collaborations and activities including the following"
               }
             </Typography>
             {renderSelectedOptions(
-              formData?.industryAcademiaLinkage?.supportingDocuments
+              formData?.fieldAcademiaLinkage?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
                 {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
-                formData?.industryAcademiaLinkage?.supportingDocuments,
+                formData?.fieldAcademiaLinkage?.supportingDocuments,
                 true
               )}
             </Box>
@@ -226,7 +236,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
               {"5.4 Assessment Components"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The Continuous Evaluation system involves the following:"}
+              {"5.4.1 The Continuous Evaluation system involves the following"}
             </Typography>
             {renderSelectedOptions(
               formData?.assessmentComponents?.supportingDocuments
@@ -261,7 +271,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
               {"5.5 Catering to Learning Diversity"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Support for Differential Learning includes:"}
+              {"5.5.1 Support for Differential Learning includes"}
             </Typography>
             {renderSelectedOptions(
               formData?.learningDiversitySupport?.supportingDocuments
@@ -296,7 +306,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
               {"5.6 Academic Grievances Redressal"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Academic-related grievance redressal includes:"}
+              {"5.6.1 Academic-related grievance redressal includes"}
             </Typography>
             {renderSelectedOptions(
               formData?.academicGrievanceRedressal?.supportingDocuments
@@ -345,7 +355,10 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                       "5.7.1 Average number of teaching days during the last three years"
                     }
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -353,7 +366,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -374,9 +387,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -387,9 +398,11 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -435,7 +448,10 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                       "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
                     }
                   </Typography>
-                  <Typography
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
@@ -443,7 +459,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                       2
                     ) || "0"}
                     %
-                  </Typography>
+                  </Typography> */}
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -464,9 +480,7 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -477,16 +491,16 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>
-                            {"Number of teaching days in a academic year"}
-                          </TableCell>
+                          <TableCell>{"Number of days"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.academicCalendarAdherence
@@ -511,7 +525,106 @@ const PreviewLearningAndTeachingLEU = ({ formData }) => {
                   </TableContainer>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.academicCalendarAdherence?.resultToDegreeAvg?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "5.7.3.1 Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>{"Number of days"}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.academicCalendarAdherence
+                                ?.resultToDegreeDays?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.academicCalendarAdherence
+                                ?.resultToDegreeDays?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.academicCalendarAdherence
+                                ?.resultToDegreeDays?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
             </Grid>
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.academicCalendarAdherence?.supportingDocuments
+              )}
+            </Box>
           </CardContent>
         </Card>
       </Grid>

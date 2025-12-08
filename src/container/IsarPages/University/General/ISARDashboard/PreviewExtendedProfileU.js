@@ -195,9 +195,6 @@ const PreviewExtendedProfileU = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        {/* <TableCell align="right">{"Year-1"}</TableCell>
-                      <TableCell align="right">{"Year-2"}</TableCell>
-                      <TableCell align="right">{"Year-3"}</TableCell> */}
                         {yearsData?.map((label, index) => (
                           <TableCell key={index} align="right">
                             {label}
@@ -297,9 +294,6 @@ const PreviewExtendedProfileU = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        {/* <TableCell align="right">{"Year-1"}</TableCell>
-                      <TableCell align="right">{"Year-2"}</TableCell>
-                      <TableCell align="right">{"Year-3"}</TableCell> */}
                         {yearsData?.map((label, index) => (
                           <TableCell key={index} align="right">
                             {label}
