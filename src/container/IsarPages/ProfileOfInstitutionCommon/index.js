@@ -27,7 +27,7 @@ const profileSections = [
   { title: "Declaration & Payment", answered: 0, total: 8 },
 ];
 
-const ProfileOfCommon = () => {
+const ProfileOfInstitutionCommonPage = () => {
   const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -124,4 +124,4 @@ const ProfileOfCommon = () => {
   );
 };
 
-export default ProfileOfCommon;
+export default ProfileOfInstitutionCommonPage;
