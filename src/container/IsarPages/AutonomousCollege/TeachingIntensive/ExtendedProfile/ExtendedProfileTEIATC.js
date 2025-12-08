@@ -128,7 +128,7 @@ const ExtendedProfileTEIATC = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         notify({
-          message: res?.message || `${"Submitted Successfully"}`,
+          message: res?.message || "Submitted Successfully",
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -141,7 +141,7 @@ const ExtendedProfileTEIATC = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || `${"Something went wrong"}`,
+          message: err?.message || "Something went wrong",
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -573,7 +573,7 @@ const ExtendedProfileTEIATC = () => {
                         ]);
                       } else {
                         notify({
-                          message: `${"You can upload a maximum of 5 files."}`,
+                          message: "You can upload a maximum of 5 files.",
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",

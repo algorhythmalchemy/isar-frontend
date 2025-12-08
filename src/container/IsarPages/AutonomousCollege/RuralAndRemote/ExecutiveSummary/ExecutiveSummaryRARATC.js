@@ -9,7 +9,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-
 import { useRouter } from "next/router";
 
 import GlobalEditor from "@/components/GlobalEditor";
@@ -30,7 +29,6 @@ import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
 const ExecutiveSummaryRARATC = () => {
-  
   const router = useRouter();
   const { notify } = useNotifier();
   const maxWords = 600;

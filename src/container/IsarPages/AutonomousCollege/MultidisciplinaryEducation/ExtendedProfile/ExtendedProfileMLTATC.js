@@ -13,7 +13,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useFormik, FormikProvider } from "formik";
 import { useRouter } from "next/router";
 
-
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
@@ -43,7 +42,6 @@ import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const ExtendedProfileMLTATC = () => {
-  
   const router = useRouter();
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
@@ -130,7 +128,7 @@ const ExtendedProfileMLTATC = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         notify({
-          message: res?.message || `${"Submitted Successfully"}`,
+          message: res?.message || "Submitted Successfully",
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -143,7 +141,7 @@ const ExtendedProfileMLTATC = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || `${"Something went wrong"}`,
+          message: err?.message || "Something went wrong",
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -346,7 +344,7 @@ const ExtendedProfileMLTATC = () => {
                   <Typography variant="body1" gutterBottom>
                     {"Supporting Document"}
                   </Typography>
-                  <HelpTooltip title={t(section1SD)} />
+                  <HelpTooltip title={section1SD} />
                 </Box>
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>
@@ -455,7 +453,7 @@ const ExtendedProfileMLTATC = () => {
                   autoComplete="off"
                   fullWidth
                   size="small"
-                  placeholder={t("Number of full-time teachers")}
+                  placeholder={"Number of full-time teachers"}
                   name="lastThreeYearTeachersWithoutRepeatCount"
                   value={formik.values.lastThreeYearTeachersWithoutRepeatCount}
                   onChange={formik.handleChange}
@@ -575,7 +573,7 @@ const ExtendedProfileMLTATC = () => {
                         ]);
                       } else {
                         notify({
-                          message: `${"You can upload a maximum of 5 files."}`,
+                          message: "You can upload a maximum of 5 files.",
                           variant: "warning",
                           anchorOrigin: {
                             vertical: "top",

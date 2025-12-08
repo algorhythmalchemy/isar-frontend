@@ -22,7 +22,6 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { FieldArray, FormikProvider, useFormik } from "formik";
 import { useRouter } from "next/router";
-
 import * as Yup from "yup";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
@@ -50,7 +49,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const StudentDetailsRSATC = () => {
-  
   const router = useRouter();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
