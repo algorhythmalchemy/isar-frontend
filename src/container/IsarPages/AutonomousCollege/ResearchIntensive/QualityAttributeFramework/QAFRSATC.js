@@ -14,7 +14,6 @@ import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -62,7 +61,6 @@ const SustainabilityOutcomesATC = lazy(() =>
 const UniquenessImpactATC = lazy(() => import("./UniquenessImpactRSATC"));
 
 const QAFRSATC = () => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -184,7 +182,7 @@ const QAFRSATC = () => {
       ],
     },
     {
-      header: t("D. Extended Attribute"),
+      header: "D. Extended Attribute",
       sections: [
         {
           key: "uniqueness",
