@@ -55,7 +55,7 @@ const PreviewFacultyResourcesTEIAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
