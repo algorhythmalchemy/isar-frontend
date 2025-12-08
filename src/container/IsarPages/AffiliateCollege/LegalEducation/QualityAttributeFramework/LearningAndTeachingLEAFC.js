@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -24,7 +24,7 @@ import { useDispatch } from "react-redux";
 const LearningAndTeachingLEAFC = ({ setCountValue }) => {
   const dispatch = useDispatch();
 
-  const { t } = useTranslation();
+  
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -151,14 +151,14 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.1 Pedagogical Approaches")}
+                {"5.1 Pedagogical Approaches"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.1.1 Teaching-learning strategies include")}
+                  {"5.1.1 Teaching-learning strategies include"}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5Strategy"
@@ -166,11 +166,11 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
                     // t("Collaborative and Cooperative Learning"),
-                    t("Individual learning/self-study"),
-                    // t("Technology-based learning"),
-                    t("Peer teaching"),
-                    t("Problem-based Learning"),
-                    t("Any other, please specify"),
+                    "Individual learning/self-study",
+                    // t("Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
@@ -188,18 +188,14 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.2 Learning Management System")}
+                {"5.2 Learning Management System"}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Screen shots/Web-link of selected LMS modules should reflect institution name"
-                      ),
-                      t(
-                        "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification"
-                      ),
+                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
+                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -210,19 +206,19 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    t("Sharing teaching materials"),
-                    t("Discussion forum and chat rooms"),
-                    t("Submission of Assignments"),
-                    t("Assessment of outcomes"),
-                    t("None of the above"),
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "None of the above",
                     // t("Blended learning support"),
                   ]}
                 />
@@ -248,12 +244,12 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("5.3 Internships,Projects, etc.")}
+                  {"5.3 Internships,Projects, etc."}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Relevant proof showing timely handing over of degree certificates"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -265,16 +261,16 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Typography>
-                {t(
+                {
                   "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
-                )}
+                }
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.3.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   name={form5ResultToDegreeDays.name}
@@ -288,26 +284,16 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Academic Calendar attested by the competent authority (Registrar)"
-                          ),
-                          t(
-                            "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period"
-                          ),
-                          t(
-                            "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise"
-                          ),
-                          t(
-                            "Examination timetable released by the Controller of Examination"
-                          ),
-                          t(
-                            "Notification/Invitation reflecting the date of Convocation held"
-                          ),
+                          "Academic Calendar attested by the competent authority (Registrar)",
+                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
+                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
+                          "Examination timetable released by the Controller of Examination",
+                          "Notification/Invitation reflecting the date of Convocation held",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -389,26 +375,26 @@ const LearningAndTeachingLEAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.4 Catering to Learning Diversity")}
+                {"5.4 Catering to Learning Diversity"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.4.1 Support for Differential Learning includes")}
+                  {"5.4.1 Support for Differential Learning includes"}
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    t("Remedial Teaching"),
-                    t("Bridge Courses"),
+                    "Remedial Teaching",
+                    "Bridge Courses",
                     // t("Advanced Courses"),
-                    t("Language Proficiency Courses"),
-                    t("Teaching and writing examinations in Bharatiya Bhashas"),
-                    t("Providing textbooks in Bharatiya Bhashas"),
-                    t("None of the above"),
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                    "None of the above",
                   ]}
                 />
               </Grid>

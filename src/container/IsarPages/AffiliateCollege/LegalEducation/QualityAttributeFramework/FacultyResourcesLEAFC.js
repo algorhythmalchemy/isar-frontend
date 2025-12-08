@@ -11,7 +11,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -23,7 +23,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FacultyResourcesLEAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
+  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -188,11 +188,11 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
         >
           <CardContent>
             <Typography variant="h6">
-              {t("2.1 Catering to Student Diversity")}
+              {"2.1 Catering to Student Diversity"}
             </Typography>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1.1 Faculty-Student Ratio (Auto Calculated)")}
+                {"2.1.1 Faculty-Student Ratio (Auto Calculated)"}
               </Typography>
             </Box>
 
@@ -233,26 +233,16 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "“Without repeat count” means one full-time teacher to be counted only once during the last three years"
-                        ),
-                        t(
-                          "Previous experience of the teachers may be considered"
-                        ),
-                        t(
-                          "Honorary Doctorate Degrees are not to be included/considered"
-                        ),
-                        t(
-                          "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded"
-                        ),
-                        t(
-                          "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority"
-                        ),
+                        "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
+                        "Previous experience of the teachers may be considered",
+                        "Honorary Doctorate Degrees are not to be included/considered",
+                        "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
+                        "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -276,9 +266,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                   )} */}
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -294,9 +284,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -306,23 +296,19 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     value={
                       form2FacultyTeachersWithDoctoralOrEquivalentCount.value
                     }
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List of teachers with qualifications and their total experience, certified by the competent authority"
-                          ),
-                          t(
-                            "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification"
-                          ),
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -413,9 +399,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                   {t("2.2.2 Average Experience")}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -426,9 +412,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -436,23 +422,19 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
                     value={
                       form2FacultyTotalFacultyTeachingExperienceYears.value
                     }
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List of teachers with qualifications and their total experience, certified by the competent authority"
-                          ),
-                          t(
-                            "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification"
-                          ),
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -569,18 +551,14 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification"
-                        ),
-                        t(
-                          "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only"
-                        ),
+                        "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
+                        "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -599,9 +577,9 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC,ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -617,31 +595,27 @@ const FacultyResourcesLEAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form2FacultyTeachersInDevelopmentProgramsCount.name}
                     value={form2FacultyTeachersInDevelopmentProgramsCount.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority"
-                          ),
-                          t(
-                            "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority"
-                          ),
+                          "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
+                          "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
