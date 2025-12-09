@@ -1,11 +1,9 @@
-import React, { useState } from "react";
-
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -13,17 +11,10 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
-
 import { PreviewFile } from "@/lib/axiosApiServices";
-
 const PreviewResearchAndInnovationAFC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -62,7 +53,7 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View_File"}
           </Button>
         </>
       );
@@ -99,7 +90,7 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("9.1 External Research Grants")}
+              {"9.1 External Research Grants"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -112,9 +103,9 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="body1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.1.1. Total grants received from government/nongovernment sources such as industry, corporate houses, national and international bodies (for non- govt. grants not less than Rs. 25 thousand per project) for research project during the last three years"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -132,15 +123,15 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>{t("Grants (INR in Lakhs)")}</TableCell>
+                          <TableCell>{"Grants (INR in Lakhs)"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.externalResearchGrants?.projectsCount
@@ -168,7 +159,7 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.externalResearchGrants?.supportingDocuments
@@ -192,7 +183,7 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("9.2 Research Publications")}
+              {"9.2 Research Publications"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -205,9 +196,9 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -217,9 +208,9 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                          )}
+                          }
                         </Typography>
                         <Typography
                           variant="h5"
@@ -243,9 +234,9 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
@@ -255,9 +246,9 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
                           gutterBottom
                           color="text.secondary"
                         >
-                          {t(
+                          {
                             "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                          )}
+                          }
                         </Typography>
                         <Typography
                           variant="h5"
@@ -274,7 +265,7 @@ const PreviewResearchAndInnovationAFC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.researchPublications?.supportingDocuments

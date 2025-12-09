@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-
+import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
@@ -14,43 +13,34 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ClearIcon from "@mui/icons-material/Clear";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-
 import { FieldArray, FormikProvider, useFormik } from "formik";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 import * as Yup from "yup";
-
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-
 import {
   getStudentDetails,
   PreviewFilePdf,
   submitStudentDetails,
   uploadSurveyFile,
 } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import {
   SAMPLE_SURVEY_FILE_ALUMNI_XLS,
   SAMPLE_SURVEY_FILE_ALUMNI_XLSX,
   SAMPLE_SURVEY_FILE_STUDENT_XLS,
   SAMPLE_SURVEY_FILE_STUDENT_XLSX,
 } from "@/lib/apiConstant";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const StudentDetailsRARAFC = () => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -63,8 +53,8 @@ const StudentDetailsRARAFC = () => {
 
   const initialValues = {
     uploads: [
-      { label: t("Upload for Student"), file: null, purpose: "STUDENT_SURVEY" },
-      { label: t("Upload for Alumni"), file: null, purpose: "ALUMNI_SURVEY" },
+      { label: "Upload for Student", file: null, purpose: "STUDENT_SURVEY" },
+      { label: "Upload for Alumni", file: null, purpose: "ALUMNI_SURVEY" },
     ],
   };
 
@@ -72,7 +62,7 @@ const StudentDetailsRARAFC = () => {
     uploads: Yup.array().of(
       Yup.object().shape({
         file: Yup.mixed()
-          .required(t("File is required"))
+          .required("File is required")
           .test("fileFormat", "Only .xls or .xlsx allowed", (value) =>
             value ? /\.(xls|xlsx)$/i.test(value.name) : false
           ),
@@ -393,22 +383,22 @@ const StudentDetailsRARAFC = () => {
   };
 
   const noteItems = [
-    t("Please use only .xls OR .xlsx format for uploading."),
-    t("Please Upload Maximum 500 entries per one Excel File."),
-    t("Please Ensure that Excel File contain only 1 Sheet."),
-    t("Sample images of Excel File: Correct ✅ Wrong ❌"),
-    t("All fields are Mandatory"),
-    t("Email ID and Enrollment ID must be unique"),
-    t("Do not use formulas in excel sheet."),
-    t("Do not use single quotes or special characters in excel sheet."),
-    t("Please enter Year of joining in yyyy format."),
+    "Please use only .xls OR .xlsx format for uploading.",
+    "Please Upload Maximum 500 entries per one Excel File.",
+    "Please Ensure that Excel File contain only 1 Sheet.",
+    "Sample images of Excel File: Correct ✅ Wrong ❌",
+    "All fields are Mandatory",
+    "Email ID and Enrollment ID must be unique",
+    "Do not use formulas in excel sheet.",
+    "Do not use single quotes or special characters in excel sheet.",
+    "Please enter Year of joining in yyyy format.",
   ];
 
   const buttonGroupOptions = {
     isButtonGroup: true,
     downloadData: [
       {
-        label: t("Student File Downloads"),
+        label: "Student File Downloads",
         files: [
           {
             label: "(.xlsx)",
@@ -423,7 +413,7 @@ const StudentDetailsRARAFC = () => {
         ],
       },
       {
-        label: t("Alumni File Downloads"),
+        label: "Alumni File Downloads",
         files: [
           {
             label: "(.xlsx)",
@@ -451,8 +441,8 @@ const StudentDetailsRARAFC = () => {
       {loading && <NaaCLoader />}
       {/* Instructions & Download sample section */}
       <GlobalNotesCard
-        noteHeading={t("Student details for satisfaction survey")}
-        noteTitle={t("Instructions")}
+        noteHeading={"Student details for satisfaction survey"}
+        noteTitle={"Instructions"}
         noteItems={noteItems}
         buttonGroupOptions={buttonGroupOptions}
       />
@@ -465,9 +455,7 @@ const StudentDetailsRARAFC = () => {
           sx={{ p: 2, backgroundColor: "#fff", borderRadius: 2 }}
         >
           <Typography variant="body1" mb={2}>
-            {t(
-              "Upload the students details in prescribed format (.xls or .xlsx)"
-            )}
+            {"Upload the students details in prescribed format (.xls or .xlsx)"}
           </Typography>
           <FormikProvider value={formik}>
             <form onSubmit={formik.handleSubmit}>
@@ -483,7 +471,7 @@ const StudentDetailsRARAFC = () => {
                     >
                       <Grid size={{ xs: 12 }}>
                         <Typography variant="body2" fontWeight="600">
-                          {t(upload.label)}
+                          {upload.label}
                         </Typography>
                       </Grid>
 
@@ -499,7 +487,7 @@ const StudentDetailsRARAFC = () => {
                           <TextField
                             autoComplete="off"
                             fullWidth
-                            placeholder={t("Choose a file")}
+                            placeholder={"Choose a file"}
                             name={`uploads.${index}.file`}
                             value={upload.file ? upload.file.name : ""}
                             onClick={() => {
@@ -545,7 +533,7 @@ const StudentDetailsRARAFC = () => {
                               !uploadStatus[index]?.success &&
                               !uploadStatus[index]?.errorMessages?.length &&
                               upload.file
-                                ? t("Click the upload icon to upload the file")
+                                ? "Click the upload icon to upload the file"
                                 : formik.touched.uploads?.[index]?.file &&
                                   formik.errors.uploads?.[index]?.file
                             }
@@ -640,7 +628,7 @@ const StudentDetailsRARAFC = () => {
                                 handleViewFile(uploadStatus[index]?.mediaId)
                               }
                             >
-                              {t("View File")}
+                              {"View File"}
                             </Button>
 
                             <Button
@@ -651,7 +639,7 @@ const StudentDetailsRARAFC = () => {
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {t("clear")}
+                              {"clear"}
                             </Button>
                           </Box>
                         </Grid>
@@ -664,7 +652,7 @@ const StudentDetailsRARAFC = () => {
               {/* Navigation Buttons */}
               <Box display="flex" justifyContent="flex-end" mt={3} gap={1}>
                 <Button variant="outlined" onClick={handleBack}>
-                  {t("Back")}
+                  {"Back"}
                 </Button>
 
                 {!paymentStatus && (
@@ -675,7 +663,7 @@ const StudentDetailsRARAFC = () => {
                     endIcon={<ArrowForwardIcon />}
                     disabled={isSubmitDisabled}
                   >
-                    {t("Save & Next")}
+                    {"Save & Next"}
                   </Button>
                 )}
 
@@ -694,7 +682,7 @@ const StudentDetailsRARAFC = () => {
                       router.push(routes?.HOME);
                     }}
                   >
-                    {t("Submit")}
+                    {"Submit"}
                   </Button>
                 )}
               </Box>

@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -10,7 +9,6 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -18,9 +16,7 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-
 const FinancialResourcesRRLAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -167,12 +163,12 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.1 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh"
-                )}
+                }
               />
             </Box>
 
@@ -180,9 +176,9 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -209,17 +205,13 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -291,9 +283,9 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
               {/* 4.1.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -320,17 +312,13 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -403,15 +391,15 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     " 4.1.2: Percentage of fund generated through special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments out of the total income"
-                  )}
+                  }
                 </Typography>
 
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "4.1.2.1 The revenue income from multiple sources though special schemes like Rural Infrastructure Development Fund (RIDF), PM USHA, DBT Star programs), special endowments"
-                  )}
+                  }
                 </Typography>
 
                 {/* <FormControl
@@ -440,17 +428,13 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
