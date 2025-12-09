@@ -103,11 +103,6 @@ const routesConfig = {
     guestOnly: false,
     allowedRoles: [ROLES?.HEI],
   },
-  [routes?.ISAR_PAYMENT]: {
-    protected: true,
-    guestOnly: false,
-    allowedRoles: [ROLES?.HEI],
-  },
 
   // ISAR - University - General
   [routes?.ISAR_UNIVERSITY_DASHBOARD]: {
@@ -844,7 +839,6 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
-
   // ISAR - Research Intensive Autonomous College
   [routes?.ISAR_RS_AUTO_COLLEGE_DASHBOARD]: {
     guestOnly: false,
@@ -872,22 +866,6 @@ const routesConfig = {
     allowedRoles: [ROLES?.HEI],
   },
   [routes?.ISAR_RS_AUTO_COLLEGE_STUDENT_DETAILS]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  [routes?.ISAR_PROFILE]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.ISAR_STUDENT_DETAILS]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-  [routes?.MANAGE_MEETINGS]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.HEI],
@@ -965,11 +943,6 @@ const routesConfig = {
     allowedRoles: [ROLES?.ADMIN],
   },
   [routes?.IRBAREPORT]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.ADMIN, ROLES?.HEI],
-  },
-  [routes?.ISARREPORT]: {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN, ROLES?.HEI],
@@ -1056,18 +1029,6 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.IRBAADMIN, ROLES?.ADMIN],
   },
-
-  [routes?.ISAR_CLARIFICATION]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
-
-  [routes?.ISAR_SUMMARY]: {
-    guestOnly: false,
-    protected: true,
-    allowedRoles: [ROLES?.HEI],
-  },
   [routes?.ROLES]: {
     guestOnly: false,
     protected: true,
@@ -1093,6 +1054,34 @@ const routesConfig = {
     guestOnly: false,
     protected: true,
     allowedRoles: [ROLES?.ADMIN],
+  },
+
+  [routes?.ADMIN_ISAR_REPORT]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.ADMIN],
+  },
+
+  //ISAR Protect Routes from Other Roles
+  [routes?.ISAR_CLARIFICATION]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_SUMMARY]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_PROFILE]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_STUDENT_DETAILS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
   },
   [routes?.ISAR_CERTIFICATE]: {
     guestOnly: false,
@@ -1123,6 +1112,21 @@ const routesConfig = {
   [routes?.ISAR_PREVIEW]: {
     guestOnly: false,
     protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_MANAGE_MEETINGS]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_PAYMENT]: {
+    protected: true,
+    guestOnly: false,
+    allowedRoles: [ROLES?.HEI],
+  },
+  [routes?.ISAR_REPORTS]: {
+    protected: true,
+    guestOnly: false,
     allowedRoles: [ROLES?.HEI],
   },
 };

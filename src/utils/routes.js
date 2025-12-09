@@ -39,7 +39,7 @@ const routes = {
   VIEWORT: "/admin/ortperformance",
   VIEWDEAN: "/admin/deanperformance",
   IRBAREPORT: "/reports/irbareport",
-  ISARREPORT: "/reports/isarreport",
+  ADMIN_ISAR_REPORT: "/reports/isarreport",
   CHATBOTOVERVIEW: "/chatbot/overview",
   CHATBOTADMINSUPPORT: "/chatbot/adminsupport",
   CHATBOTANALYTICS: "/chatbot/analytics",
@@ -346,11 +346,14 @@ const routes = {
   ISAR_RS_AUTO_COLLEGE_STUDENT_DETAILS:
     "/isar/autonomouscollege/researchintensive/studentdetails",
 
+  //Protect Routes for ISAR
   ISAR_EXTENDED_PROFILE: "/isar/extended-profile",
   ISAR_EXECUTIVE_SUMMARY: "/isar/executive-summary",
   ISAR_QAF_FORM: "/isar/qaf-form",
   ISAR_DASHBOARD: "/isar/isar-dashboard",
   ISAR_PREVIEW: "/isar/isar-preview",
+  ISAR_MANAGE_MEETINGS: "/isar/manage-meetings",
+  ISAR_REPORTS: "/isar/reports",
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
@@ -386,8 +389,6 @@ const routes = {
 
   //issues management from admin side Routes
   TICKET_OVERVIEW: "/ticket/overview",
-  //manage meeting hei
-  MANAGE_MEETINGS: "/meeting/manage-meetings",
   //manage meeting processowner
   MANAGE_MEETINGS_PO: "/meeting/manage-meeting-po",
   FILE_LISTING: "/filelist",

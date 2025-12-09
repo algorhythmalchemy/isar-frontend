@@ -10,8 +10,7 @@ export default function IsarPreview() {
     <Box>
       <Head>
         <title>
-          {instituteData?.subCategory || `ISAR MODULE`} |{" "}
-          {instituteData?.instituteDiscipline || `NAAC`}
+          {instituteData?.instituteDiscipline || `NAAC`} | ISAR Preview
         </title>
         <meta name="description" content="NAAC ISAR MODULE" />
         <meta property="og:title" content="ISAR MODULE" />

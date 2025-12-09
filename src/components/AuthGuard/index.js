@@ -50,13 +50,22 @@ const canAccessIsarPath = (rawPath = "", instituteData = {}) => {
     path === "/isar/qaf-form" || path.startsWith("/isar/qaf-form/");
   const isIsarPreview =
     path === "/isar/isar-preview" || path.startsWith("/isar/isar-preview/");
+  const isIsarMeeting =
+    path === "/isar/manage-meetings" ||
+    path.startsWith("/isar/manage-meetings/");
+  const isIsarReports =
+    path === "/isar/reports" || path.startsWith("/isar/reports/");
 
   const status = instituteData?.statusISAR;
 
   // Sections that are accessible when status is not '-' and not 'new' and not 'saved'
   if (
-    (isDashboard || isViewSummary || isClarification || isIsarPreview) &&
-    status &&
+    (isDashboard ||
+      isViewSummary ||
+      isClarification ||
+      isIsarPreview ||
+      isIsarMeeting ||
+      isIsarReports) &&
     !["-", "new", "saved"].includes(status)
   ) {
     return true;
@@ -195,7 +204,7 @@ export default function AuthGuard({ children }) {
     };
 
     const onTokenExpired = () => {
-      if (debug) console.log("[AuthGuard] Token expired");
+      // if (debug) console.log("[AuthGuard] Token expired");
       keycloak.updateToken(30).catch((err) => {
         console.error("[AuthGuard] Token refresh failed:", err);
         if (mountedRef.current)
@@ -273,8 +282,8 @@ export default function AuthGuard({ children }) {
 
       try {
         if (debug)
-          console.log(`[AuthGuard] Redirecting to ${path} - ${reason}`);
-        lastRedirectTime.current = now;
+          // console.log(`[AuthGuard] Redirecting to ${path} - ${reason}`);
+          lastRedirectTime.current = now;
         redirectAttemptsRef.current += 1;
         await router.replace(path);
         return true;

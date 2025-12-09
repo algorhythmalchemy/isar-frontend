@@ -12,7 +12,6 @@ export default function Reports() {
   return (
     <>
       {userRole === "admin" && <ISARReport />}
-      {userRole === "hei" && <ISARHEIReport />}
       {/* Optional fallback for unknown roles */}
       {!["hei", "admin"].includes(userRole) && (
         <div>No report available for this role.</div>

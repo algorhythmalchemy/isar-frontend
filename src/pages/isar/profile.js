@@ -11,8 +11,8 @@ export default function IsarProfile() {
     <Box>
       <Head>
         <title>
-          Profile of institutionT |{" "}
-          {instituteData?.instituteDiscipline || `NAAC`}
+          {instituteData?.instituteDiscipline || `NAAC`} | Profile of
+          institution
         </title>
         <meta name="description" content="NAAC ISAR MODULE" />
         <meta property="og:title" content="ISAR MODULE" />

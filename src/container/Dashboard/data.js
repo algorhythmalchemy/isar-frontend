@@ -25,8 +25,8 @@ export const sidebarItems = [
     children: [
       { text: "ISAR Preview", path: routes?.ISAR_PREVIEW },
       { text: "View Clarifications", path: routes?.ISAR_SUMMARY },
-      { text: "ISAR report", path: routes?.ISARREPORT },
-      { text: "Manage Meeting", path: routes?.MANAGE_MEETINGS },
+      { text: "ISAR Report", path: routes?.ISAR_REPORTS },
+      { text: "Manage Meeting", path: routes?.ISAR_MANAGE_MEETINGS },
     ],
   },
   {
@@ -200,7 +200,7 @@ export const sidebarItems = [
       },
       {
         text: "reports_isar",
-        path: routes?.ISARREPORT,
+        path: routes?.ADMIN_ISAR_REPORT,
         roles: [ROLES?.ADMIN],
       },
       {
