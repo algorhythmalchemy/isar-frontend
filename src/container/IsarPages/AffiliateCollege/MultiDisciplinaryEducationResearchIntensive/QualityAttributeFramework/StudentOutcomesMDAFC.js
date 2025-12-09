@@ -11,7 +11,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -24,7 +24,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function StudentOutcomesMDAFC({ setCountValue }) {
-  const { t } = useTranslation();
+  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -236,19 +236,13 @@ function StudentOutcomesMDAFC({ setCountValue }) {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.1 Student Enrollment")}
-              </Typography>
+              <Typography variant="h6">{"8.1 Student Enrollment"}</Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
-                      ),
-                      t(
-                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
-                      ),
+                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -259,9 +253,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
-                )}
+                }
               </Typography>
               <AutoFieldText
                 name={form8Student1Auto.name}
@@ -271,9 +265,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.1 Total number students admitted in the  first year of various programmes year-wise, during the last three years "
-                )}
+                }
               </Typography>
               <FinancialYearField
                 label="Academic year"
@@ -287,9 +281,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 label="Academic year"
@@ -304,9 +298,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             <Box>
               <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "8.1.2 Percentage of students admitted in the first year of various multidisciplinary programmes against the sanctioned seats, during the last three years"
-                  )}
+                  }
                 </Typography>
               </Box>
               {/* % admitted */}
@@ -320,9 +314,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
 
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.2.1 Total number students admitted in the  first year of various programmes year-wise, during the last three years "
-                )}
+                }
               </Typography>
               <FinancialYearField
                 label="Academic year"
@@ -336,9 +330,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/*8.1.2.2*/}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.2.2  Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 label="Academic year"
@@ -351,15 +345,13 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
-                        ),
-                        t("Approvals of sanctioned strength for admission"),
+                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
+                        "Approvals of sanctioned strength for admission",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -452,17 +444,13 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("8.2 Pass Percentage")}</Typography>
+                <Typography variant="h6">{"8.2 Pass Percentage"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
-                        ),
-                        t(
-                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
-                        ),
+                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -491,9 +479,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.1 Number of final year students who passed the university examination year-wise during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 name={form8Student6.name}
@@ -506,9 +494,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 name={form8Student7.name}
@@ -521,15 +509,13 @@ function StudentOutcomesMDAFC({ setCountValue }) {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
-                        ),
-                        t("Approvals of sanctioned strength for admission"),
+                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
+                        "Approvals of sanctioned strength for admission",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -612,12 +598,12 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("8.3 Graduate Progression")}
+                  {"8.3 Graduate Progression"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -642,9 +628,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
-                )}
+                }
               </Typography>
 
               <FinancialYearField
@@ -660,9 +646,9 @@ function StudentOutcomesMDAFC({ setCountValue }) {
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.3.1.2 Number of students graduated year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 name={form8Student11.name}
@@ -673,20 +659,14 @@ function StudentOutcomesMDAFC({ setCountValue }) {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "List of students progressing to higher education, certified by the competent authority"
-                        ),
-                        t(
-                          "Placement records of the assessment period certified by the competent authority"
-                        ),
-                        t(
-                          "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority"
-                        ),
+                        "List of students progressing to higher education, certified by the competent authority",
+                        "Placement records of the assessment period certified by the competent authority",
+                        "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -764,38 +744,38 @@ function StudentOutcomesMDAFC({ setCountValue }) {
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.4 Awards/Prizes/Recognitions in curricular and extended curricular areas."
-                )}
+                }
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Only awards received from or in collaboration with universities, government and certified associations to be considered"
-                )}
+                }
               />
             </Box>
 
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.4.1 Number of external academic awards and recognitions received by the students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
                     name={form8Student13.name}
                     value={form8Student13.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.4.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/University/ Inter university/State/National events for students during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
@@ -803,18 +783,18 @@ function StudentOutcomesMDAFC({ setCountValue }) {
                   <InputTextField
                     name={form8Student14.name}
                     value={form8Student14.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip
-                      title={t(
+                      title={
                         "Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students"
-                      )}
+                      }
                     />
                   </Box>
 

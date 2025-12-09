@@ -1,12 +1,10 @@
-import React, { useState } from "react";
-
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -17,14 +15,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewInfrastructureAFC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +76,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -144,11 +139,11 @@ const PreviewInfrastructureAFC = ({ formData }) => {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>{t("Sr. No.")}</TableCell>
-            <TableCell>{t("Facilities")}</TableCell>
-            <TableCell>{t("Number")}</TableCell>
-            <TableCell>{t("Details")}</TableCell>
-            <TableCell>{t("Supporting Documents")}</TableCell>
+            <TableCell>{"Sr. No."}</TableCell>
+            <TableCell>{"Facilities"}</TableCell>
+            <TableCell>{"Number"}</TableCell>
+            <TableCell>{"Details"}</TableCell>
+            <TableCell>{"Supporting Documents"}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -157,7 +152,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
             return (
               <TableRow key={facility?.facilityId}>
                 <TableCell>{index + 1}</TableCell>
-                <TableCell>{t(essentialFacilitiesLabels[index])}</TableCell>
+                <TableCell>{essentialFacilitiesLabels[index]}</TableCell>
                 <TableCell>
                   {facility?.details?.text}
                   {/* {isSrNo9
@@ -194,18 +189,18 @@ const PreviewInfrastructureAFC = ({ formData }) => {
       <Table>
         <TableHead>
           <TableRow>
-            <TableCell>{t("Sr. No.")}</TableCell>
-            <TableCell>{t("Facilities")}</TableCell>
-            <TableCell>{t("Number")}</TableCell>
-            <TableCell>{t("Details")}</TableCell>
-            <TableCell>{t("Supporting Documents")}</TableCell>
+            <TableCell>{"Sr. No."}</TableCell>
+            <TableCell>{"Facilities"}</TableCell>
+            <TableCell>{"Number"}</TableCell>
+            <TableCell>{"Details"}</TableCell>
+            <TableCell>{"Supporting Documents"}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {data?.map((facility, index) => (
             <TableRow key={facility?.facilityId}>
               <TableCell>{index + 1}</TableCell>
-              <TableCell>{t(auxiliaryFacilitiesLabels[index])}</TableCell>
+              <TableCell>{auxiliaryFacilitiesLabels[index]}</TableCell>
               <TableCell>
                 {facility?.details?.capacity || facility?.details?.text}
               </TableCell>
@@ -238,19 +233,19 @@ const PreviewInfrastructureAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.1 Physical Infrastructure")}
+              {"3.1 Physical Infrastructure"}
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             {renderEssentialTable(essentialFacilities)}
             <Typography variant="h6" sx={{ mb: 1 }}>
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             {renderAuxiliaryTable(auxiliaryFacilities)}
           </CardContent>
@@ -271,7 +266,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.2 Learning Resources")}
+              {"3.2 Learning Resources"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -284,9 +279,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -312,9 +307,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -330,16 +325,16 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{("Financial Year")}</TableCell>
+                          <TableCell align="right">{("Year-1")}</TableCell>
+                          <TableCell align="right">{("Year-2")}</TableCell>
+                          <TableCell align="right">{("Year-3")}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {(
                               "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
                             )}
                           </TableCell>
@@ -377,9 +372,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-                    )}
+                    }
                   </Typography>
                   <TableContainer
                     sx={{
@@ -397,18 +392,18 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{t("Financial Year")}</TableCell>
-                          <TableCell align="right">{t("Year-1")}</TableCell>
-                          <TableCell align="right">{t("Year-2")}</TableCell>
-                          <TableCell align="right">{t("Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          <TableCell align="right">{"Year-1"}</TableCell>
+                          <TableCell align="right">{"Year-2"}</TableCell>
+                          <TableCell align="right">{"Year-3"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -431,9 +426,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                         </TableRow>
                         <TableRow>
                           <TableCell>
-                            {t(
+                            {
                               "Total expenditure excluding salary (INR in Lakhs)"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -462,7 +457,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.learningResources?.supportingDocuments
@@ -486,19 +481,19 @@ const PreviewInfrastructureAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.3 Divyangjan-friendly Facilities")}
+              {"3.3 Divyangjan-friendly Facilities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
-              )}
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.divyangjanFriendlyFacilities?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
                 formData?.divyangjanFriendlyFacilities?.supportingDocuments,
@@ -523,12 +518,12 @@ const PreviewInfrastructureAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {t("3.4 IT Infrastructure")}
+              {"3.4 IT Infrastructure"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {t(
+              {
                 "The IT infrastructure facilities available in the institution viz:"
-              )}
+              }
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -541,9 +536,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -563,9 +558,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "3.4.2 Student-Computer ratio for the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
@@ -591,9 +586,9 @@ const PreviewInfrastructureAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {t(
+                    {
                       "a. Number of desktops/laptops available for student’s usage"
-                    )}
+                    }
                   </Typography>
                   <Typography
                     variant="h5"
@@ -607,7 +602,7 @@ const PreviewInfrastructureAFC = ({ formData }) => {
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {t("Supporting Documents")}:
+                {"Supporting Documents"}:
               </Typography>
               {renderDocuments(formData?.itInfrastructure?.supportingDocuments)}
             </Box>
