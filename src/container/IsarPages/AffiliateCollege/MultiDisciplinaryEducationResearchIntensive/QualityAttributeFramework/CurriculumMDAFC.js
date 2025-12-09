@@ -167,12 +167,6 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
-                  {errorForm1CurriculumAcademic.touched &&
-                    errorForm1CurriculumAcademic.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
@@ -195,12 +189,6 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                     name={form1CurriculumAcademic1.name}
                     value={form1CurriculumAcademic1.value}
                   />
-                  {errorForm1CurriculumAcademic1.touched &&
-                    errorForm1CurriculumAcademic1.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic1.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
@@ -241,23 +229,6 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
                     />
 
                     {form1CurriculumAcademicDoc.value.length > 1 && (
@@ -343,12 +314,6 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                       "None of the above",
                     ]}
                   />
-                  {errorForm1CurriculumIndian.touched &&
-                    errorForm1CurriculumIndian.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumIndian.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -398,12 +363,6 @@ const CurriculumMDAFC = ({ setCountValue }) => {
                   "None of the above",
                 ]}
               />
-              {errorForm1CurriculumFeedback.touched &&
-                errorForm1CurriculumFeedback.error && (
-                  <FormHelperText>
-                    {errorForm1CurriculumFeedback.error}
-                  </FormHelperText>
-                )}
             </FormControl>
           </CardContent>
         </Card>

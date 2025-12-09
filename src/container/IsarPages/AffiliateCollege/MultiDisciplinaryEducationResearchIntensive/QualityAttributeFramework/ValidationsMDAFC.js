@@ -3,6 +3,9 @@ import * as Yup from "yup";
 export const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
+    form1CurriculumAcademic1: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form1CurriculumAcademic: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -128,6 +131,10 @@ export const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
+    form3Infrastructure12: Yup.boolean().required("Please select Yes or No"),
+    form3Infrastructure4: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure1: Yup.array()
       .length(10, "You must add exactly 10 items Essential form.")
       .of(
@@ -794,6 +801,22 @@ export const stepSchemas = [
   }),
   // Form 8 Validations
   Yup.object().shape({
+    form8Student5: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
+
     form8Student2: Yup.array()
       .of(
         Yup.object().shape({
@@ -940,6 +963,21 @@ export const stepSchemas = [
   }),
   // Form 9 Validations
   Yup.object().shape({
+    form9External6: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
     form9External1: Yup.array()
       .of(
         Yup.object().shape({
@@ -969,6 +1007,17 @@ export const stepSchemas = [
     form9External4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
+    form9External7: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form9External5Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
   }),
   // Form 10 Validations
   Yup.object().shape({

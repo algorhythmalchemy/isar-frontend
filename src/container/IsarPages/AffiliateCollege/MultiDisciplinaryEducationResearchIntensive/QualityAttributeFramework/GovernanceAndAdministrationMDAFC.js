@@ -16,7 +16,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function GovernanceAndAdministrationMDAFC({ setCountValue }) {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -388,9 +387,8 @@ function GovernanceAndAdministrationMDAFC({ setCountValue }) {
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.6.1 The Institution has the following redressal cells to resolve grievances"
-                  )}
+                  7.6.1 The Institution has the following redressal cells to
+                  resolve grievances
                 </Typography>
                 <MultiSelectCheckboxField
                   name="form7Field6"
