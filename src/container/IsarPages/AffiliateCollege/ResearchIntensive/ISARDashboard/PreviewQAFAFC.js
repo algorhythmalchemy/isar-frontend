@@ -9,7 +9,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
-import { useTranslation } from "react-i18next";
+
 
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
@@ -45,7 +45,7 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewQAFAFC = () => {
-  const { t } = useTranslation();
+  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -439,7 +439,7 @@ const PreviewQAFAFC = () => {
             color: "#fff",
           }}
         >
-          <Typography variant="h6">{t("A. Input Attribute")}</Typography>
+          <Typography variant="h6">{"A. Input Attribute"}</Typography>
         </Paper>
 
         {/* 1. Curriculum */}
@@ -455,7 +455,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("1. Curriculum")}</Typography>
+            <Typography>{"1. Curriculum"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -491,7 +491,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("2. Faculty Resources")}</Typography>
+            <Typography>{"2. Faculty Resources"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -527,7 +527,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("3. Infrastructure")}</Typography>
+            <Typography>{"3. Infrastructure"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -565,7 +565,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("4. Financial Resources & Management")}</Typography>
+            <Typography>{"4. Financial Resources & Management"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -602,7 +602,7 @@ const PreviewQAFAFC = () => {
             color: "#fff",
           }}
         >
-          <Typography variant="h6">{t("B. Process Attribute")}</Typography>
+          <Typography variant="h6">{"B. Process Attribute"}</Typography>
         </Paper>
 
         {/* 5. Learning And Teaching */}
@@ -618,7 +618,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("5. Learning & Teaching")}</Typography>
+            <Typography>{"5. Learning & Teaching"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -656,7 +656,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("6. Extended Curricular Engagements")}</Typography>
+            <Typography>{"6. Extended Curricular Engagements"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -694,7 +694,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("7. Governance & Administration")}</Typography>
+            <Typography>{"7. Governance & Administration"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -731,7 +731,7 @@ const PreviewQAFAFC = () => {
             color: "#fff",
           }}
         >
-          <Typography variant="h6">{t("C. Outcome Attribute")}</Typography>
+          <Typography variant="h6">{"C. Outcome Attribute"}</Typography>
         </Paper>
 
         {/* 8. Student Outcomes */}
@@ -747,7 +747,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("8. Student Outcomes")}</Typography>
+            <Typography>{"8. Student Outcomes"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -785,7 +785,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("9. Research & Innovation Outcomes")}</Typography>
+            <Typography>{"9. Research & Innovation Outcomes"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -824,7 +824,7 @@ const PreviewQAFAFC = () => {
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography>
-              {t("10. Sustainability Outcomes including Green Initiatives")}
+              {"10. Sustainability Outcomes including Green Initiatives"}
             </Typography>
           </AccordionSummary>
           <AccordionDetails
@@ -862,7 +862,7 @@ const PreviewQAFAFC = () => {
             color: "#fff",
           }}
         >
-          <Typography variant="h6">{t("D. Extended Attribute")}</Typography>
+          <Typography variant="h6">{"D. Extended Attribute"}</Typography>
         </Paper>
 
         {/* 11. Uniqueness Impact */}
@@ -878,7 +878,7 @@ const PreviewQAFAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("11. Uniqueness‑Impact/Situatedness")}</Typography>
+            <Typography>{"11. Uniqueness‑Impact/Situatedness"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{

@@ -12,7 +12,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
@@ -49,7 +49,7 @@ const table2 = [
 ];
 
 const InfrastructureRIAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
+  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -238,13 +238,13 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
+                {"3.1 Physical Infrastructure"}
               </Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
+              {
                 "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
 
             {/* <Box
@@ -313,7 +313,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
               />
             )} */}
             <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             <FacilitiesTable
               name={form3Infrastructure1.name}
@@ -321,7 +321,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
               FACILITIES={table1}
             />
             <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             <FacilitiesTable2
               name={form3InfrastructureAuxilliary2.name}
@@ -337,19 +337,17 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.2 Learning Resources"}</Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Expenditure on purchase of Newspapers and Magazines to be excluded"
-                )}
+                }
               />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              {t(
+              {
                 "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
+              }
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -358,9 +356,9 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
 
             <Typography sx={{ mt: 2 }}>
               3.2.1{" "}
-              {t(
+              {
                 "Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
+              }
             </Typography>
 
             {/* <FormControl>
@@ -372,9 +370,9 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
             </FormControl> */}
 
             <Typography>
-              {t(
+              {
                 "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
+              }
             </Typography>
             <FinancialYearField
               name={form3Infrastructure5.name}
@@ -383,7 +381,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
                 "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
-              label={t("Financial Year")}
+              label={"Financial Year"}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
@@ -391,7 +389,7 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -487,34 +485,28 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.3 Divyangjan-friendly Facilities")}
+                {"3.3 Divyangjan-friendly Facilities"}
               </Typography>
             </Box>
             <Typography variant="h6">
-              {t(
+              {
                 "The institution has Divyangjan-friendly, barrierfree environment facilities like"
-              )}
+              }
             </Typography>
 
             <MultiSelectCheckboxField
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible "
-                ),
-                t(" website, screen-reading software, mechanized equipment"),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible ",
+                " website, screen-reading software, mechanized equipment",
                 // t(
                 //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
                 // ),
-                t("None of the above"),
+                "None of the above",
               ]}
             />
           </CardContent>
@@ -526,22 +518,22 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">{"3.4 IT Infrastructure"}</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography gutterBottom sx={{ mt: 1 }}>
-              {t(
+              {
                 "The IT infrastructure facilities available in the institution viz:"
-              )}
+              }
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -553,9 +545,9 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  {t(
+                  {
                     "3.4.2 Student and computer ratio for the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -566,22 +558,22 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

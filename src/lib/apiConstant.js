@@ -23,8 +23,8 @@ export const BASE_URL_DOWNLOAD_TEMPLATES =
   BASE_URL + "/downloads/data-templates/";
 export const BASE_URL_FEATURES = BASE_URL + "/features/";
 export const BASE_URL_INSTITUTE = BASE_URL + "/public/";
-export const BASE_URL_ISAR = BASE_URL + "/api/auth/isar/";
-// export const BASE_URL_ISAR = "http://10.244.2.97:8011" + "/api/auth/isar/";
+// export const BASE_URL_ISAR = BASE_URL + "/api/auth/isar/";
+export const BASE_URL_ISAR = "http://10.244.2.138:8011" + "/api/auth/isar/";
 export const BASE_URL_MASTER = BASE_URL + "/public/masters/";
 export const BASE_URL_MEDIA = BASE_URL + "/api/";
 export const BASE_URL_PAYMENT_ISAR = BASE_URL + "/api/payment";
