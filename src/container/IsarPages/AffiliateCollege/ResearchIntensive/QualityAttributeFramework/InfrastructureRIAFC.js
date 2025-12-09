@@ -49,7 +49,6 @@ const table2 = [
 ];
 
 const InfrastructureRIAFC = ({ setCountValue }) => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -177,6 +176,11 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
             res?.learningResources?.expenditureOnBooks,
             res?.learningResources?.totalExpenditureExcludingSalary,
           ]);
+
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
 
           setFieldValue(
             "form3Infrastructure6Doc",
@@ -361,13 +365,13 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
               }
             </Typography>
 
-            {/* <FormControl>
+            <FormControl>
               <InputTextField
                 name={form3Infrastructure4.name}
                 value={form3Infrastructure4.value}
                 label={"Please Enter Number"}
               />
-            </FormControl> */}
+            </FormControl>
 
             <Typography>
               {
@@ -426,23 +430,6 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure6Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure6Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure6Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure6Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure6Doc.value.length > 1 && (
@@ -608,23 +595,6 @@ const InfrastructureRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure11Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure11Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure11Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure11Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure11Doc.value.length > 1 && (

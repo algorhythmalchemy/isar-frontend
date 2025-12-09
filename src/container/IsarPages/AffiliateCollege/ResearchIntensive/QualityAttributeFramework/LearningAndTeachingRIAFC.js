@@ -22,7 +22,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import { useDispatch } from "react-redux";
 
 const LearningAndTeachingRIAFC = ({ setCountValue }) => {
-  
   const { userInfo } = useAuth();
   const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
@@ -321,18 +320,6 @@ const LearningAndTeachingRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
                     />
 
                     {form5Learning7Doc.value.length > 1 && (

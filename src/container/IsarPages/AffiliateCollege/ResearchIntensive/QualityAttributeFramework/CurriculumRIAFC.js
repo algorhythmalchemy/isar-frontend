@@ -23,7 +23,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const CurriculumRIAFC = ({ setCountValue }) => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -159,12 +158,6 @@ const CurriculumRIAFC = ({ setCountValue }) => {
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
-                  {errorForm1CurriculumAcademic.touched &&
-                    errorForm1CurriculumAcademic.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
@@ -205,23 +198,6 @@ const CurriculumRIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
                     />
 
                     {form1CurriculumAcademicDoc.value.length > 1 && (
@@ -307,12 +283,6 @@ const CurriculumRIAFC = ({ setCountValue }) => {
                       "None of the above",
                     ]}
                   />
-                  {errorForm1CurriculumIndian.touched &&
-                    errorForm1CurriculumIndian.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumIndian.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -362,12 +332,6 @@ const CurriculumRIAFC = ({ setCountValue }) => {
                   "None of the above",
                 ]}
               />
-              {errorForm1CurriculumFeedback.touched &&
-                errorForm1CurriculumFeedback.error && (
-                  <FormHelperText>
-                    {errorForm1CurriculumFeedback.error}
-                  </FormHelperText>
-                )}
             </FormControl>
           </CardContent>
         </Card>
