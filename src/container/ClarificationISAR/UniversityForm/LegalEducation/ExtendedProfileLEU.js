@@ -64,7 +64,7 @@ function ExtendedProfileLEU({
   }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
-    getExtendedProfile(InstId, InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
+    getExtendedProfile(InstId, API_VARIANT_TYPE?.LE_UNIVERSITY)
       .then((res) => {
         if (res) {
           setFieldValue("form0Field1", [

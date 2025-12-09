@@ -47,6 +47,7 @@ import CommunityEngagementATC from "../CollegeAutomation/CommunityEngagement";
 import MultidisciplinaryEducationATC from "../CollegeAutomation/MultidisciplinaryEducation";
 import TeachingIntensiveATC from "../CollegeAutomation/TeachingIntensive/index.js";
 import ResearchIntensiveATC from "../CollegeAutomation/ResearchIntensive";
+import RuralAndRemote from "../CollegeAutomation/RuralAndRemote";
 
 function ClarificationIsarPage() {
   const router = useRouter();
@@ -94,6 +95,7 @@ function ClarificationIsarPage() {
     "multi disciplinary education and research intensive":
       MultidisciplinaryEducationATC,
     "research intensive": ResearchIntensiveATC,
+    "rural and remote location": RuralAndRemote,
   };
 
   // Fetch HEI data
