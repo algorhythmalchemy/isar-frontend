@@ -48,12 +48,14 @@ const canAccessIsarPath = (rawPath = "", instituteData = {}) => {
     path.startsWith("/isar/executive-summary/");
   const isQafForm =
     path === "/isar/qaf-form" || path.startsWith("/isar/qaf-form/");
+  const isIsarPreview =
+    path === "/isar/isar-preview" || path.startsWith("/isar/isar-preview/");
 
   const status = instituteData?.statusISAR;
 
   // Sections that are accessible when status is not '-' and not 'new' and not 'saved'
   if (
-    (isDashboard || isViewSummary || isClarification) &&
+    (isDashboard || isViewSummary || isClarification || isIsarPreview) &&
     status &&
     !["-", "new", "saved"].includes(status)
   ) {
@@ -67,6 +69,7 @@ const canAccessIsarPath = (rawPath = "", instituteData = {}) => {
       isQafForm ||
       isStudentDetails ||
       isPayment) &&
+    status !== "-" &&
     (status === "new" || status === "saved")
   ) {
     return true;

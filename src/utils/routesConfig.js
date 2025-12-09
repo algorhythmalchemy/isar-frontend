@@ -1120,6 +1120,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.HEI],
   },
+  [routes?.ISAR_PREVIEW]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.HEI],
+  },
 };
 
 export default routesConfig;

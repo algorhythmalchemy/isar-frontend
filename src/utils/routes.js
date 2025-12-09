@@ -350,6 +350,7 @@ const routes = {
   ISAR_EXECUTIVE_SUMMARY: "/isar/executive-summary",
   ISAR_QAF_FORM: "/isar/qaf-form",
   ISAR_DASHBOARD: "/isar/isar-dashboard",
+  ISAR_PREVIEW: "/isar/isar-preview",
 
   // ISAR - Payment (i.e. - University | Affiliate | Autonomous)
   ISAR_PAYMENT: "/isar/payment",
