@@ -130,14 +130,14 @@ const PreviewFacultyResourcesATC = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
                     }
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1">
                     {
-                      "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
+                      "2.2.1 Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -195,13 +195,15 @@ const PreviewFacultyResourcesATC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"2.2.2 Average Experience"}
+                    {
+                      "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                    }
                   </Typography>
-                  <Typography variant="subtitle2">
+                  {/* <Typography variant="subtitle2">
                     {
                       "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     }
-                  </Typography>
+                  </Typography> */}
                   <Typography variant="subtitle2" gutterBottom>
                     (Auto-calculated value based on the formula)
                   </Typography>
@@ -280,7 +282,7 @@ const PreviewFacultyResourcesATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -308,7 +310,7 @@ const PreviewFacultyResourcesATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.3.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                     }
                   </Typography>
                   <Typography

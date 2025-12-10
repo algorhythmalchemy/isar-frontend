@@ -20,9 +20,16 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 
 const PreviewLearningAndTeachingATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
@@ -118,7 +125,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
               {"5.1 Pedagogical Approaches"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Teaching-learning strategies include"}
+              {"5.1.1 Teaching-learning strategies include"}
             </Typography>
             {renderSelectedOptions(
               formData?.pedagogicalApproaches?.supportingDocuments
@@ -154,7 +161,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Effective use of the Institution’s LMS is reflected through the following:"
+                "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -191,7 +198,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Nature of industry-academia collaborations and activities including the following:"
+                "5.3.1 Nature of industry-academia collaborations and activities including the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -227,7 +234,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
               {"5.4 Assessment Components"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The Continuous Evaluation system involves the following:"}
+              {"5.4.1 The Continuous Evaluation system involves the following"}
             </Typography>
             {renderSelectedOptions(
               formData?.assessmentComponents?.supportingDocuments
@@ -262,7 +269,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
               {"5.5 Catering to Learning Diversity"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Support for Differential Learning includes:"}
+              {"5.5.1 Support for Differential Learning includes"}
             </Typography>
             {renderSelectedOptions(
               formData?.learningDiversitySupport?.supportingDocuments
@@ -297,7 +304,7 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
               {"5.6 Academic Grievances Redressal"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Academic-related grievance redressal includes:"}
+              {"5.6.1 Academic-related grievance redressal includes"}
             </Typography>
             {renderSelectedOptions(
               formData?.academicGrievanceRedressal?.supportingDocuments
@@ -391,9 +398,11 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -484,16 +493,16 @@ const PreviewLearningAndTeachingATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>
-                            {"Number of teaching days in a academic year"}
-                          </TableCell>
+                          <TableCell>{"Number of days"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.academicCalendarAdherence

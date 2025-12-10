@@ -19,9 +19,15 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewStudentOutcomesATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const formatDisplayValue = (value, fieldType) => {
     if (value === null || value === undefined || value === "") return "N/A";
@@ -110,7 +116,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -138,7 +144,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -158,9 +164,11 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -205,7 +213,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -225,9 +233,11 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -302,7 +312,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
+                      "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -330,7 +340,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -350,9 +360,11 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -443,7 +455,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.2 Number of students graduated year-wise, during the last three years"
+                      "8.2.1.2 Number of students graduated year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -463,9 +475,11 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -563,7 +577,7 @@ const PreviewStudentOutcomesATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                      "8.3.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/ University/ inter-University / state/ national events for students during the last three years"
                     }
                   </Typography>
                   <Typography

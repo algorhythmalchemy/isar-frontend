@@ -18,11 +18,16 @@ import Typography from "@mui/material/Typography";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import NaaCLoader from "@/components/NaaCLoader";
-
+import { useAuth } from "@/context/AuthContext";
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 const PreviewInfrastructureATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
@@ -285,7 +290,7 @@ const PreviewInfrastructureATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                      "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -313,7 +318,7 @@ const PreviewInfrastructureATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                      "3.2.1.1  Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -333,9 +338,11 @@ const PreviewInfrastructureATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -380,7 +387,7 @@ const PreviewInfrastructureATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                      "3.2.1.2  Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -400,9 +407,11 @@ const PreviewInfrastructureATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -467,7 +476,7 @@ const PreviewInfrastructureATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -610,7 +619,7 @@ const PreviewInfrastructureATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
+                "3.5.1 The institution has Divyangjan-friendly, barrier- free environment facilities like"
               }
             </Typography>
             {renderSelectedOptions(
