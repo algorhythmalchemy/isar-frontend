@@ -1,16 +1,24 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
 import parse from "html-react-parser";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import { getExecutiveSummary } from "@/container/IsarPages/ISARAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
+
 const PreviewExecutiveSummaryAFC = () => {
   const { notify } = useNotifier();
   const { userInfo } = useAuth();

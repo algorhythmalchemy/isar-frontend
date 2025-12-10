@@ -9,14 +9,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewUniquenessImpactAFC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -579,8 +576,7 @@ const PreviewUniquenessImpactAFC = ({ formData }) => {
             >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
-                  {/* {t("Part: A")} */}
-                  {`${"Part"} ${"A"}`}
+                  {"Part: A"}
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>

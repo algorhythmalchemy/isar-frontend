@@ -7,8 +7,6 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -21,7 +19,6 @@ import { PreviewFile } from "@/lib/axiosApiServices";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewStudentDetailsAFC = () => {
-  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -67,7 +64,7 @@ const PreviewStudentDetailsAFC = () => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {" View File"}
+            {"View File"}
           </Button>
         </>
       );

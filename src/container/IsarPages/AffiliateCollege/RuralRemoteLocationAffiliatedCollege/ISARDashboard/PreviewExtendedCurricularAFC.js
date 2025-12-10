@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -12,9 +13,13 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
 const PreviewExtendedCurricularAFC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -72,7 +77,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -91,6 +96,12 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
         {formatDisplayValue(doc.fileId, "file")}
       </Box>
     ));
+  };
+
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
   };
 
   return (
@@ -112,7 +123,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
               {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established domain-related clubs"}
+              {"6.1.1 Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
@@ -147,7 +158,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
               {"6.2 Cultural Clubs, Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established cultural clubs,"}
+              {"6.2.1 Institution has established cultural clubs,"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
@@ -183,7 +194,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Activities or clubs involved in promoting mental wellbeing for students/faculty/staff"
+                "6.3.1 Activities or clubs involved in promoting mental well- being for students/faculty/staff"
               }
             </Typography>
             {renderSelectedOptions(
@@ -235,7 +246,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
+                      "6.4.1 Number of courses on Value Education (non-credit) during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -307,7 +318,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students who participated in sports events organized by other institutions at the InterCollegiate (University) , District, State, Regional and National levels during the last three years"
+                      "6.5.1 Percentage of students who participated in sports events organized by other institutions at the Inter Collegiate (University) , District, State, Regional and National levels during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -335,16 +346,14 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "6.5.1 Number of students who participated in sports events organized by other institutions at the InterCollegiate (University) , District, State, Regional and National levels year-wise during the last three years"
+                      "6.5.1.1 Number of students who participated in sports events organized by other institutions at the Inter Collegiate (University), District, State, Regional and National levels year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -355,28 +364,48 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Level"}</TableCell>
-                          <TableCell>
-                            {"InterCollegiate (University)/District (0.5)"}
-                          </TableCell>
                           <TableCell align="right">
-                            {"State W1 (0.4)"}
+                            {"Inter-Collegiate (University)/"}
                           </TableCell>
-                          <TableCell align="right">
-                            {"Regional W2 (0.3)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"National W3 (0.3)"}
-                          </TableCell>
+                          <TableCell align="right">{"State"}</TableCell>
+                          <TableCell align="right">{"Regional"}</TableCell>
+                          <TableCell align="right">{"National"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>{"Year-1"}</TableCell>
-                          <TableCell></TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.interCollegiate?.year1
+                            }
+                          </TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
                                 ?.state?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.regional?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.national?.year1
+                            }
+                          </TableCell>
+                        </TableRow>
+                        <TableRow>
+                          <TableCell>{"Year-2"}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.interCollegiate?.year2
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -388,45 +417,34 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
-                                ?.state?.year3
-                            }
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>{"Year-2"}</TableCell>
-                          <TableCell></TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.regional?.year1
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
                                 ?.regional?.year2
                             }
                           </TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
-                                ?.regional?.year3
+                                ?.national?.year2
                             }
                           </TableCell>
                         </TableRow>
                         <TableRow>
                           <TableCell>{"Year-3"}</TableCell>
-                          <TableCell></TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
-                                ?.national?.year1
+                                ?.interCollegiate?.year3
                             }
                           </TableCell>
                           <TableCell align="right">
                             {
                               formData?.sportsParticipation?.participationData
-                                ?.national?.year2
+                                ?.state?.year3
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.regional?.year3
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -482,7 +500,7 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                      "6.6.1 Community focused social awareness activities conducted by the institution on communities can be illustrated through"
                     }
                   </Typography>
                   {renderSelectedOptions(
@@ -541,22 +559,25 @@ const PreviewExtendedCurricularAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.3"}
+                    {"6.6.3 Adoption of villages (such as UBA)"}
                   </Typography>
-                  {renderSelectedOptions(
-                    formData?.communityAndHealth?.villageAdopted
-                      ?.supportingDocuments
-                  )}
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Documents"}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.communityAndHealth?.villageAdopted
-                        ?.supportingDocuments,
-                      true
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.communityAndHealth?.villageAdopted?.isAdopted
                     )}
-                  </Box>
+                  </Typography>
+                  {formData?.communityAndHealth?.villageAdopted?.isAdopted && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {"Supporting Documents"}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.communityAndHealth?.villageAdopted
+                          ?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
                 </Box>
               </Grid>
             </Grid>

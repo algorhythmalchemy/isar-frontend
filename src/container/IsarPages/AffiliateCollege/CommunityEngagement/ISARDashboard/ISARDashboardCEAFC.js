@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import Dialog from "@mui/material/Dialog";
@@ -8,8 +9,10 @@ import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+
 import PreviewExecutiveSummaryAFC from "./PreviewExecutiveSummaryCEAFC";
 import PreviewExtendedProfileAFC from "./PreviewExtendedProfileCEAFC";
 import PreviewProfileOfAFC from "./PreviewProfileOfCEAFC";
@@ -99,9 +102,6 @@ const ISARDashboardCEAFC = () => {
         <Typography variant="h6" fontWeight="bold">
           {"ISAR Dashboard"}
         </Typography>
-        {/* <Button variant="outlined" size="small">
-          {("Instruction for Institutional Self-Assessment Report (ISAR)")}
-        </Button> */}
       </Grid>
 
       {/* Section list */}
@@ -139,7 +139,7 @@ const ISARDashboardCEAFC = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="lg" // Makes the dialog width responsive
+        maxWidth="xl" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

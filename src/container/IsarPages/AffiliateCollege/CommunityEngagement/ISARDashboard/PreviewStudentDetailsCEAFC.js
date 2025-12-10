@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -64,7 +64,7 @@ const PreviewStudentDetailsCEAFC = () => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );

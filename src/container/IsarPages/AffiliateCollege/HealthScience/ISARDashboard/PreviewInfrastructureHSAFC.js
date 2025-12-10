@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -12,10 +13,24 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
+
+import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewInfrastructureHSAFC = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -72,7 +87,7 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -93,6 +108,12 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
     ));
   };
 
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
+  };
+
   const facilities = formData?.physicalInfrastructure?.facilities || [];
 
   const essentialFacilities = facilities.filter(
@@ -104,7 +125,9 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
 
   const essentialFacilitiesLabels = [
     "Classrooms",
-    "Teaching Laboratories",
+    "Teaching Laboratories / Clinical skill Laboratories/ Teaching Hospital/Diagnostic Laborator",
+    "Simulation Centre",
+    "Infrastructure for community- based learning (Rural, Urban and Satellite Health Centre",
     "Hostel",
     "Canteen",
     "Sports facilities",
@@ -116,20 +139,64 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
 
   const auxiliaryFacilitiesLabels = [
     "Language lab",
+    "Herbal Garden",
+    "Animal House/Holding facility",
     "Gymnasium",
     "Seminar halls",
     "Faculty Common Room",
     "Ladies Common Room",
   ];
 
+  const clinicalRows = [
+    { label: "O.P.D. attendance", key: "opdAttendance" },
+    { label: "Casualty attendance", key: "casualtyAttendance" },
+    { label: "No. of admissions", key: "admissions" },
+    { label: "No. of discharges", key: "discharges" },
+    { label: "Bed occupancy %", key: "bedOccupancy" },
+    { label: "No. of Medico-legal cases", key: "medicoLegalCases" },
+    { label: "No. of Births", key: "births" },
+    { label: "No. of Deaths", key: "deaths" },
+    { label: "Operative Work", key: "operativeWork" },
+    {
+      label: "No. of major surgical operations",
+      key: "majorSurgicalOperations",
+    },
+    {
+      label: "No. of minor/day-care surgical procedures",
+      key: "minorSurgicalOperations",
+    },
+    { label: "No. of normal deliveries", key: "normalDeliveries" },
+    { label: "No. of caesarian sections", key: "caesarianSections" },
+  ];
+
+  const radiologyRows = [
+    { label: "X-ray", key: "xray" },
+    { label: "Ultrasonography", key: "ultrasonography" },
+    { label: "Contrast X-rays", key: "contrastXrays" },
+    { label: "C.T. Scans", key: "ctScans" },
+    { label: "MRI", key: "mri" },
+    { label: "Angiography", key: "angiography" },
+  ];
+
+  const laboratoryRows = [
+    { label: "Biochemistry", key: "biochemistry" },
+    { label: "Microbiology", key: "microbiology" },
+    { label: "Serology", key: "serology" },
+    { label: "Virology", key: "virology" },
+    { label: "Hematology", key: "hematology" },
+    { label: "Clinical pathology / Lab medicine", key: "clinicalPathology" },
+    { label: "Histopathology", key: "histopathology" },
+    { label: "Immunohisto chemistry", key: "immunohistoChemistry" },
+    { label: "Cytopathology", key: "cytopathology" },
+  ];
+
   const renderEssentialTable = (data) => (
     <TableContainer
       sx={{
-        border: "1px dashed #BDBDBD",
-        borderRadius: 3,
-        backgroundColor: "#fff",
         marginBottom: 4,
-        p: 2,
+        border: "1px solid #BDBDBD",
+        borderRadius: 3,
+        backgroundColor: "#FFF",
       }}
     >
       <Table>
@@ -175,11 +242,10 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
   const renderAuxiliaryTable = (data) => (
     <TableContainer
       sx={{
-        border: "1px dashed #BDBDBD",
-        borderRadius: 3,
-        backgroundColor: "#fff",
         marginBottom: 4,
-        p: 2,
+        border: "1px solid #BDBDBD",
+        borderRadius: 3,
+        backgroundColor: "#FFF",
       }}
     >
       <Table>
@@ -218,13 +284,11 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card
-          variant="outlined"
           sx={{
-            p: 0,
-            borderRadius: 3,
-            border: "1px dashed #BDBDBD",
-            borderRadius: 3,
+            p: 2,
             backgroundColor: "#F6F6F6",
+            borderRadius: 3,
+            border: "1px solid #BDBDBD",
           }}
         >
           <CardContent>
@@ -233,7 +297,7 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               }
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
@@ -276,7 +340,7 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                      "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -304,22 +368,36 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                      "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
-                    {formData?.learningResources?.total || "0"}
+                    {formData?.learningResources?.expenditureYearWise || "0"}
                   </Typography>
-                  {/*<TableContainer
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                    }
+                  </Typography>
+                  <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -329,10 +407,12 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{"Financial Year")}</TableCell>
-                          <TableCell align="right">{"Year-1")}</TableCell>
-                          <TableCell align="right">{"Year-2")}</TableCell>
-                          <TableCell align="right">{"Year-3")}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -340,7 +420,7 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                           <TableCell>
                             {
                               "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
-                            )}
+                            }
                           </TableCell>
                           <TableCell align="right">
                             {
@@ -362,76 +442,11 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                           </TableCell>
                         </TableRow>
                       </TableBody>
-                    </Table>
-                  </TableContainer> */}
-                </Box>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
-                    {
-                      "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-                    }
-                  </Typography>
-                  <TableContainer
-                    sx={{
-                      border: "1px dashed #BDBDBD",
-                      borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
-                    }}
-                  >
-                    <Table
-                      sx={{ minWidth: 650 }}
-                      size="small"
-                      aria-label="a dense table"
-                    >
-                      <TableHead>
-                        <TableRow>
-                          <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
-                        </TableRow>
-                      </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.learningResources?.expenditureOnBooks
-                                ?.year1
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.learningResources?.expenditureOnBooks
-                                ?.year2
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.learningResources?.expenditureOnBooks
-                                ?.year3
-                            }
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>
-                            {
-                              "Total expenditure excluding salary (INR in Lakhs)"
+                              "Total revenue expenditure excluding salary (INR in Lakhs)"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -453,6 +468,333 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                             }
                           </TableCell>
                         </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography variant="h6">{"Clinical Materials"}</Typography>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.learningResources?.percentageOfExpenditure?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.learningResources?.clinicalMaterials
+                      ?.outpatients || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.2.2 Number of patients treated as inpatients in the teaching hospital year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="clinical materials table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>Item</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="center">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {clinicalRows.map((row, index) => {
+                          const rowData =
+                            formData?.learningResources?.clinicalMaterials?.[
+                              row.key
+                            ];
+                          return (
+                            <TableRow
+                              key={index}
+                              sx={{
+                                backgroundColor: "#FFF",
+                                "&:last-child td, &:last-child th": {
+                                  border: 0,
+                                },
+                              }}
+                            >
+                              <TableCell component="th" scope="row">
+                                {row.label}
+                              </TableCell>
+                              <TableCell align="center">
+                                {rowData?.year1 ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {rowData?.year2 ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {rowData?.year3 ?? "-"}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="radiological investigations table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell
+                            rowSpan={2}
+                            sx={{ verticalAlign: "middle" }}
+                          >
+                            Radiological Investigations (No. of cases)
+                          </TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell
+                              key={index}
+                              colSpan={2}
+                              align="center"
+                              sx={{
+                                borderBottom:
+                                  "1px solid rgba(224, 224, 224, 1)",
+                              }}
+                            >
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                        <TableRow>
+                          {yearsData?.map((_, index) => (
+                            <React.Fragment key={index}>
+                              <TableCell align="center">O.P.D</TableCell>
+                              <TableCell align="center">I.P.D</TableCell>
+                            </React.Fragment>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {radiologyRows.map((row) => {
+                          const item =
+                            formData?.learningResources?.clinicalMaterials
+                              ?.radiologicalInvestigations?.[row.key];
+                          return (
+                            <TableRow
+                              key={row.key}
+                              sx={{
+                                backgroundColor: "#FFF",
+                                "&:last-child td, &:last-child th": {
+                                  border: 0,
+                                },
+                              }}
+                            >
+                              <TableCell component="th" scope="row">
+                                {row.label}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year1?.opd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year1?.ipd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year2?.opd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year2?.ipd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year3?.opd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year3?.ipd ?? "-"}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.3.1 Number of investigations as outpatients in the teaching hospital year-wise during the last three years"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.learningResources?.clinicalMaterials
+                      ?.outpatients || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.3.2 Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="laboratory investigations table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell
+                            rowSpan={2}
+                            sx={{ verticalAlign: "middle" }}
+                          >
+                            Laboratory Investigations (No. of cases)
+                          </TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell
+                              key={index}
+                              colSpan={2}
+                              align="center"
+                              sx={{
+                                borderBottom:
+                                  "1px solid rgba(224, 224, 224, 1)",
+                              }}
+                            >
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                        <TableRow>
+                          {yearsData?.map((_, index) => (
+                            <React.Fragment key={index}>
+                              <TableCell align="center">O.P.D</TableCell>
+                              <TableCell align="center">I.P.D</TableCell>
+                            </React.Fragment>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {laboratoryRows.map((row) => {
+                          const item =
+                            formData?.learningResources?.clinicalMaterials
+                              ?.laboratoryInvestigations?.[row.key];
+                          return (
+                            <TableRow
+                              key={row.key}
+                              sx={{
+                                backgroundColor: "#FFF",
+                                "&:last-child td, &:last-child th": {
+                                  border: 0,
+                                },
+                              }}
+                            >
+                              <TableCell component="th" scope="row">
+                                {row.label}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year1?.opd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year1?.ipd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year2?.opd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year2?.ipd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year3?.opd ?? "-"}
+                              </TableCell>
+                              <TableCell align="center">
+                                {item?.year3?.ipd ?? "-"}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
                       </TableBody>
                     </Table>
                   </TableContainer>
@@ -489,7 +831,7 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
+                "3.3.1 The institution has Divyangjan-friendly, barrierfree environment facilities like"
               }
             </Typography>
             {renderSelectedOptions(
@@ -526,7 +868,7 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The IT infrastructure facilities available in the institution viz:"
+                "The IT infrastructure facilities available in the institution viz"
               }
             </Typography>
             <Grid container spacing={2}>
@@ -563,21 +905,24 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.4.2 Student-Computer ratio for the latest completed academic year"
+                      "3.4.2.1 Number of desktops/laptops available for student’s usage"
                     }
                   </Typography>
-                  <Typography variant="subtitle2" gutterBottom>
-                    (Auto-calculated value based on the formula)
-                  </Typography>
-                  {/* <Typography
+                  <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
-                    {formData?.itInfrastructure?.studentComputerRatio?.toFixed(
-                      2
-                    ) || "0"}
-                    %
-                  </Typography> */}
+                    {formData?.itInfrastructure
+                      ?.desktopsLaptopsForStudentsCount || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.itInfrastructure?.supportingDocuments
+                    )}
+                  </Box>
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -590,26 +935,17 @@ const PreviewInfrastructureHSAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {
-                      "a. Number of desktops/laptops available for student’s usage"
-                    }
+                    {"3.4.3 Institution has the telemedicine facility"}
                   </Typography>
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.itInfrastructure
-                      ?.desktopsLaptopsForStudentsCount || "0"}
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.itInfrastructure?.hasTelemedicineFacility
+                    )}
                   </Typography>
                 </Box>
               </Grid>
             </Grid>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(formData?.itInfrastructure?.supportingDocuments)}
-            </Box>
           </CardContent>
         </Card>
       </Grid>

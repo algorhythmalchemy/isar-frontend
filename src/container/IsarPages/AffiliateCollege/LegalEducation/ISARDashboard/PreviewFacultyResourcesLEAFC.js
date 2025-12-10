@@ -9,14 +9,11 @@ import Button from "@mui/material/Button";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewFacultyResourcesLEAFC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -78,7 +75,7 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
 
   return (
     <Grid container direction="column" spacing={2}>
-      {/* 2.1 Faculty Student Ratio */}
+      {/* 2.1 Catering to Student Diversity */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -92,17 +89,33 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"2.1 Faculty-Student Ratio"}
+              {"2.1 Catering to Student Diversity"}
             </Typography>
-            <Typography variant="subtitle2" gutterBottom>
-              (Auto-calculated value based on the formula)
-            </Typography>
-            {/* <Typography
-              variant="h5"
-              sx={{ fontWeight: 600, color: "text.secondary" }}
-            >
-              {formData?.facultyStudentRatio?.toFixed(2) || "0"}%
-            </Typography> */}
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {"2.1.1 Faculty-Student Ratio"}
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyStudentRatio?.toFixed(2) || "0"}%
+                  </Typography> */}
+                </Box>
+              </Grid>
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -135,12 +148,7 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
-                    }
-                  </Typography>
-                  <Typography variant="subtitle2">
-                    {
-                      "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B-Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
+                      "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -180,7 +188,7 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Document"}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityDoctoralDto?.supportingDocuments
@@ -198,11 +206,8 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"2.2.2 Average Experience"}
-                  </Typography>
-                  <Typography variant="subtitle2">
                     {
-                      "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                      "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -242,7 +247,7 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Document"}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyQualityExperienceDto?.supportingDocuments
@@ -283,7 +288,7 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC,ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -323,40 +328,11 @@ const PreviewFacultyResourcesLEAFC = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Document"}:
+                      {"Supporting Documents"}:
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentDto?.supportingDocuments
                     )}
-                  </Box>
-                </Box>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
-                    {
-                      "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowship, etc. during the last three years"
-                    }
-                  </Typography>
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.facultyDevelopmentTrainingDto
-                      ?.facultySponsoredForTrainingCount || "0"}
-                  </Typography>
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Document"}:
-                    </Typography>
-                    {renderDocuments(formData?.facultyDevelopmentDto?.doc)}
                   </Box>
                 </Box>
               </Grid>

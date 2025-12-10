@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -6,9 +7,13 @@ import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
 const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -66,7 +71,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -107,7 +112,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -194,7 +199,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
+                "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
               }
             </Typography>
             {renderSelectedOptions(
@@ -213,7 +218,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 7.4 Student and Employee Welfare */}
+      {/* 7.4 Hospital Quality Assurance */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -227,11 +232,125 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"7.4 Student and Employee Welfare"}
+              {"7.4 Hospital Quality Assurance"}
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "7.4.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.hospitalQualityAssurance?.accreditations
+                      ?.accreditationCount || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.hospitalQualityAssurance?.accreditations
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "7.4.2 Infection prevention and control practices are implemented in the hospital and campus premises to ensure the safety and well-being of staff, students, and visitors"
+                    }
+                  </Typography>
+                  {renderSelectedOptions(
+                    formData?.hospitalQualityAssurance
+                      ?.infectionControlPractices?.supportingDocuments
+                  )}
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.hospitalQualityAssurance
+                        ?.infectionControlPractices?.supportingDocuments,
+                      true
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "7.4.3 Hospital Quality Assurance Committee (HQAC) periodically conducts and monitors"
+                    }
+                  </Typography>
+                  {renderSelectedOptions(
+                    formData?.hospitalQualityAssurance?.hqacMonitoringActivities
+                      ?.supportingDocuments
+                  )}
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.hospitalQualityAssurance
+                        ?.hqacMonitoringActivities?.supportingDocuments,
+                      true
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+      </Grid>
+
+      {/* 7.5 Student and Employee Welfare */}
+      <Grid size={{ xs: 12 }}>
+        <Card
+          variant="outlined"
+          sx={{
+            p: 0,
+            borderRadius: 3,
+            border: "1px dashed #BDBDBD",
+            borderRadius: 3,
+            backgroundColor: "#F6F6F6",
+          }}
+        >
+          <CardContent>
+            <Typography variant="h6" gutterBottom color="primary">
+              {"7.5 Student and Employee Welfare"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
+                "7.5.1 The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -250,7 +369,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 7.5 Efforts for Employability */}
+      {/* 7.6 Efforts for Employability */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -264,7 +383,12 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"7.5 Efforts for Employability"}
+              {"7.6 Efforts for Employability"}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {
+                "7.6.1 The Institution has taken the following efforts for employability"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.effortsForEmployability?.supportingDocuments
@@ -282,7 +406,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 7.6 Grievance Handling */}
+      {/* 7.7 Grievance Handling */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -296,11 +420,11 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"7.6 Grievance Handling"}
+              {"7.7 Grievance Handling"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has the following redressal cells to resolve grievances"
+                "7.7.1 The Institution has the following redressal cells to resolve grievances"
               }
             </Typography>
             {renderSelectedOptions(
@@ -319,7 +443,7 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 7.7 e-Governance */}
+      {/* 7.8 e-Governance */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -333,11 +457,11 @@ const PreviewGovernanceAndAdministrationHSAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"7.7 e-Governance"}
+              {"7.8 e-Governance"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                "7.8.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
               }
             </Typography>
             {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}

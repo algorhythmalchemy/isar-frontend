@@ -1,13 +1,17 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
+
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import {
   getCurriculum,
   getExtendedCurricularEngagements,
@@ -21,6 +25,7 @@ import {
   getSustainabilityOutcomes,
   getUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
+
 import PreviewCurriculumHSAFC from "./PreviewCurriculumHSAFC";
 import PreviewExtendedCurricularHSAFC from "./PreviewExtendedCurricularHSAFC";
 import PreviewFacultyResourcesHSAFC from "./PreviewFacultyResourcesHSAFC";
@@ -32,8 +37,11 @@ import PreviewResearchAndInnovationHSAFC from "./PreviewResearchAndInnovationHSA
 import PreviewStudentOutcomesHSAFC from "./PreviewStudentOutcomesHSAFC";
 import PreviewSustainabilityOutcomesHSAFC from "./PreviewSustainabilityOutcomesHSAFC";
 import PreviewUniquenessImpactHSAFC from "./PreviewUniquenessImpactHSAFC";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
+
 const PreviewQAFHSAFC = () => {
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -868,7 +876,7 @@ const PreviewQAFHSAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{"11. Uniqueness‑Impact/Situatedness"}</Typography>
+            <Typography>{"11. Uniqueness-Impact/Situatedness"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{

@@ -52,7 +52,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -220,7 +220,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryA?.supportingDocuments)}
                 </Box>
@@ -409,7 +409,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryB?.supportingDocuments)}
                 </Box>
@@ -550,7 +550,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryC?.supportingDocuments)}
                 </Box>
@@ -576,8 +576,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
             >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
-                  {/* {("Part: A")} */}
-                  {`${"Part"} ${"A"}`}
+                  {"Part: A"}
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
@@ -650,7 +649,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryA?.supportingDocuments)}
                 </Box>
@@ -816,7 +815,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryB?.supportingDocuments)}
                 </Box>
@@ -959,7 +958,7 @@ const PreviewUniquenessImpactCEAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryC?.supportingDocuments)}
                 </Box>

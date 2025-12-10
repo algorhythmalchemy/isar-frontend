@@ -1,15 +1,23 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import { getStudentDetails } from "@/container/IsarPages/ISARAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
+
 const PreviewStudentDetailsHSAFC = () => {
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -56,7 +64,7 @@ const PreviewStudentDetailsHSAFC = () => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );

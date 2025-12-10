@@ -9,14 +9,11 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -223,7 +220,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryA?.supportingDocuments)}
                 </Box>
@@ -412,7 +409,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryB?.supportingDocuments)}
                 </Box>
@@ -553,7 +550,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryC?.supportingDocuments)}
                 </Box>
@@ -579,8 +576,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
             >
               <CardContent>
                 <Typography variant="h6" gutterBottom color="primary">
-                  {/* {t("Part: A")} */}
-                  {`${"Part"} ${"A"}`}
+                  {"Part: A"}
                 </Typography>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
@@ -653,7 +649,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryA?.supportingDocuments)}
                 </Box>
@@ -819,7 +815,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryB?.supportingDocuments)}
                 </Box>
@@ -962,7 +958,7 @@ const PreviewUniquenessImpactTEIAFC = ({ formData }) => {
                 </Grid>
                 <Box sx={{ mt: 1 }}>
                   <Typography variant="subtitle2" gutterBottom>
-                    {"Supporting Document"}:
+                    {"Supporting Documents"}:
                   </Typography>
                   {renderDocuments(formData?.entryC?.supportingDocuments)}
                 </Box>

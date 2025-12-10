@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,19 +12,29 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
-import { API_VARIANT_TYPE } from "@/utils/constant";
+
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 
 const PreviewExtendedProfileTEAFC = () => {
   const { notify } = useNotifier();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -75,7 +86,7 @@ const PreviewExtendedProfileTEAFC = () => {
             onClick={handlePreview}
             loading={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </React.Fragment>
       );
@@ -164,9 +175,8 @@ const PreviewExtendedProfileTEAFC = () => {
                   sx={{
                     border: "1px dashed #BDBDBD",
                     borderRadius: 3,
-                    backgroundColor: "#f6f6f6",
-                    marginBottom: 4,
-                    p: 2,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
                   }}
                 >
                   <Table
@@ -177,9 +187,11 @@ const PreviewExtendedProfileTEAFC = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        <TableCell align="right">{"Year-1"}</TableCell>
-                        <TableCell align="right">{"Year-2"}</TableCell>
-                        <TableCell align="right">{"Year-3"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -254,9 +266,8 @@ const PreviewExtendedProfileTEAFC = () => {
                   sx={{
                     border: "1px dashed #BDBDBD",
                     borderRadius: 3,
-                    backgroundColor: "#f6f6f6",
-                    marginBottom: 4,
-                    p: 2,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
                   }}
                 >
                   <Table
@@ -267,9 +278,11 @@ const PreviewExtendedProfileTEAFC = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        <TableCell align="right">{"Year-1"}</TableCell>
-                        <TableCell align="right">{"Year-2"}</TableCell>
-                        <TableCell align="right">{"Year-3"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -349,6 +362,98 @@ const PreviewExtendedProfileTEAFC = () => {
                   {formatDisplayValue(
                     previewData
                       .lastThreeYearTeachersWithoutRepeatCountSupportingDocuments[0]
+                      ?.fileId,
+                    "file"
+                  )}
+                </Typography>
+              </Box>
+            </AccordionDetails>
+          </Accordion>
+
+          <Accordion
+            expanded={expanded === "panel4"}
+            onChange={handleChange("panel4")}
+            sx={{
+              "&:before": { display: "none" },
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
+              mb: 1,
+              p: 0.3,
+            }}
+          >
+            <AccordionSummary
+              expandIcon={<ExpandMoreIcon />}
+              aria-controls=""
+              id=""
+            >
+              <Typography variant="body1">
+                {
+                  "4. Number of students graduated year-wise during the last three years"
+                }
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#EDEEFC",
+              }}
+            >
+              <Box
+                sx={{
+                  border: "1px dashed #BDBDBD",
+                  borderRadius: "12px",
+                  padding: "24px",
+                  backgroundColor: "#fff",
+                }}
+              >
+                <TableContainer
+                  sx={{
+                    border: "1px dashed #BDBDBD",
+                    borderRadius: 3,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
+                  }}
+                >
+                  <Table
+                    sx={{ minWidth: 650 }}
+                    size="small"
+                    aria-label="a dense table"
+                  >
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>{"Academic Years"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell component="th" scope="row">
+                          {"Number of full-time teachers"}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearStudentsGraduatedYear1}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearStudentsGraduatedYear2}
+                        </TableCell>
+                        <TableCell align="right">
+                          {previewData.lastThreeYearStudentsGraduatedYear3}
+                        </TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+                <Typography variant="body2" mt={1.5}>
+                  {"Supporting Document"}:{" "}
+                  {formatDisplayValue(
+                    previewData
+                      .lastThreeYearStudentsGraduatedYearSupportingDocuments[0]
                       ?.fileId,
                     "file"
                   )}

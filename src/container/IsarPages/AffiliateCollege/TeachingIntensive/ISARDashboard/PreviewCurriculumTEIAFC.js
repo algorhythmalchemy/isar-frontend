@@ -10,21 +10,12 @@ import Button from "@mui/material/Button";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewCurriculumTEIAFC = ({ formData }) => {
-  const { t } = useTranslation();
   const [isPreviewing, setIsPreviewing] = useState(false);
-
-  const renderYesNo = (value) => {
-    if (value === true || value === "true") return "Yes";
-    if (value === false || value === "false") return "No";
-    return "Not Specified";
-  };
 
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
@@ -80,7 +71,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {t("View_File")}
+            {"View File"}
           </Button>
         </>
       );
@@ -92,7 +83,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
     return documents.map((doc, index) => (
       <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
         {showPurpose && (
-          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ fontWeight: 500 }} gutterBottom>
             {doc.purpose}:
           </Typography>
         )}
@@ -131,7 +122,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years"
+                      "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                     }
                   </Typography>
                   <Typography
@@ -142,7 +133,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Documents"}:
+                      {"Supporting Document"}:
                     </Typography>
                     {renderDocuments(
                       formData?.academicEnrichment?.supportingDocuments
@@ -172,14 +163,16 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
               {"1.2 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The promotion of Indian Knowledge System (IKS) is done through"}
+              {
+                "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.indianKnowledgeSystem?.supportingDocuments,
@@ -208,7 +201,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
+                "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
               }
             </Typography>
             {renderSelectedOptions(
@@ -216,7 +209,7 @@ const PreviewCurriculumTEIAFC = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.feedbackToAffiliatingUniversity?.supportingDocuments,

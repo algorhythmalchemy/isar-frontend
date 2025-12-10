@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -12,9 +13,13 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
 const PreviewExtendedCurricularTEAFC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -72,7 +77,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -112,7 +117,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
               {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established domain-related clubs"}
+              {"6.1.1 Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
@@ -130,7 +135,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 6.2 Cultural Clubs, Activities and Festivals */}
+      {/* 6.2 Cultural Clubs, Sports Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -144,23 +149,194 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"6.2 Cultural Clubs, Activities and Festivals"}
+              {"6.2 Cultural Clubs, Sports Clubs, Activities and Festivals"}
             </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established cultural clubs,"}
-            </Typography>
-            {renderSelectedOptions(
-              formData?.culturalEngagements?.supportingDocuments
-            )}
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(
-                formData?.culturalEngagements?.supportingDocuments,
-                true
-              )}
-            </Box>
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {"6.2.1 Institution has established Cultural Club"}
+                  </Typography>
+                  {renderSelectedOptions(
+                    formData?.culturalEngagements?.supportingDocuments
+                  )}
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.culturalEngagements?.supportingDocuments,
+                      true
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "6.2.2 Percentage of students who participated in sports events organized by other institutions at the Inter-Collegiate (University), District, State, Regional and National levels during the last three years"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.sportsParticipation?.percentageOfStudentParticipated?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {"6.2.2.1 Number of students who participated in sports"}
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Level"}</TableCell>
+                          <TableCell align="right">
+                            {"Inter-Collegiate (University)/"}
+                          </TableCell>
+                          <TableCell align="right">{"State"}</TableCell>
+                          <TableCell align="right">{"Regional"}</TableCell>
+                          <TableCell align="right">{"National"}</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>{"Year-1"}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.interCollegiate?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.state?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.regional?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.national?.year1
+                            }
+                          </TableCell>
+                        </TableRow>
+                        <TableRow>
+                          <TableCell>{"Year-2"}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.interCollegiate?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.state?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.regional?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.national?.year2
+                            }
+                          </TableCell>
+                        </TableRow>
+                        <TableRow>
+                          <TableCell>{"Year-3"}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.interCollegiate?.year3
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.state?.year3
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.regional?.year3
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.sportsParticipation?.participationData
+                                ?.national?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.sportsParticipation?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -183,7 +359,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Activities or clubs involved in promoting mental wellbeing for students/faculty/staff"
+                "6.3.1 Activities or clubs involved in promoting mental well-being of students/faculty/staff"
               }
             </Typography>
             {renderSelectedOptions(
@@ -218,243 +394,28 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {"6.4 Value Education"}
             </Typography>
-            <Typography variant="subtitle1" color="text.secondary" gutterBottom>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
+                "6.4.1 Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
               }
             </Typography>
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
-                    {
-                      "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
-                    }
-                  </Typography>
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.valueEducation?.coursesCount || "0"}
-                  </Typography>
-                </Box>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="body1" gutterBottom color="primary">
-                    {
-                      "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                    }
-                  </Typography>
-                  <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.valueEducation?.lecturesSeminarsCount || "0"}
-                  </Typography>
-                </Box>
-              </Grid>
-            </Grid>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(formData?.valueEducation?.supportingDocuments)}
-            </Box>
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 6.5 Sports Clubs/Teams and Activities */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{
-            p: 0,
-            borderRadius: 3,
-            border: "1px dashed #BDBDBD",
-            borderRadius: 3,
-            backgroundColor: "#F6F6F6",
-          }}
-        >
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
-              {"6.5 Sports Clubs/Teams and Activities"}
-            </Typography>
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
-                    {
-                      "Percentage of students who participated in sports events organized by other institutions at the InterCollegiate (University) , District, State, Regional and National levels during the last three years"
-                    }
-                  </Typography>
-                  <Typography variant="subtitle2" gutterBottom>
-                    (Auto-calculated value based on the formula)
-                  </Typography>
-                  {/* <Typography
-                    variant="h5"
-                    sx={{ fontWeight: 600, color: "text.secondary" }}
-                  >
-                    {formData?.sportsParticipation?.percentageOfStudentParticipated?.toFixed(
-                      2
-                    ) || "0"}
-                    %
-                  </Typography> */}
-                </Box>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="body1" gutterBottom color="primary">
-                    {
-                      "6.5.1 Number of students who participated in sports events organized by other institutions at the InterCollegiate (University) , District, State, Regional and National levels year-wise during the last three years"
-                    }
-                  </Typography>
-                  <TableContainer
-                    sx={{
-                      border: "1px dashed #BDBDBD",
-                      borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
-                    }}
-                  >
-                    <Table
-                      sx={{ minWidth: 650 }}
-                      size="small"
-                      aria-label="a dense table"
-                    >
-                      <TableHead>
-                        <TableRow>
-                          <TableCell>{"Level"}</TableCell>
-                          <TableCell>
-                            {"InterCollegiate (University)/District (0.5)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"State W1 (0.4)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"Regional W2 (0.3)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"National W3 (0.3)"}
-                          </TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        <TableRow>
-                          <TableCell>{"Year-1"}</TableCell>
-                          <TableCell></TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.state?.year1
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.state?.year2
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.state?.year3
-                            }
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>{"Year-2"}</TableCell>
-                          <TableCell></TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.regional?.year1
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.regional?.year2
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.regional?.year3
-                            }
-                          </TableCell>
-                        </TableRow>
-                        <TableRow>
-                          <TableCell>{"Year-3"}</TableCell>
-                          <TableCell></TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.national?.year1
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.national?.year2
-                            }
-                          </TableCell>
-                          <TableCell align="right">
-                            {
-                              formData?.sportsParticipation?.participationData
-                                ?.national?.year3
-                            }
-                          </TableCell>
-                        </TableRow>
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
-                </Box>
-              </Grid>
-            </Grid>
+            {renderSelectedOptions(
+              formData?.valueEducation?.supportingDocuments
+            )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
                 {"Supporting Documents"}:
               </Typography>
               {renderDocuments(
-                formData?.sportsParticipation?.supportingDocuments
+                formData?.valueEducation?.supportingDocuments,
+                true
               )}
             </Box>
           </CardContent>
         </Card>
       </Grid>
 
-      {/* 6.6 Community Focused Activities */}
+      {/* 6.5 Community Related Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -468,7 +429,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"6.6 Community Focused Activities"}
+              {"6.5 Community Related Activities"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -482,7 +443,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
+                      "6.5.1 Community focused social awareness activities conducted by the institution on communities can be illustrated through"
                     }
                   </Typography>
                   {renderSelectedOptions(
@@ -512,7 +473,7 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.2 Health and Hygiene-related activities"}
+                    {"6.5.2 Health and Hygiene-related activities"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.healthRelated
@@ -524,35 +485,6 @@ const PreviewExtendedCurricularTEAFC = ({ formData }) => {
                     </Typography>
                     {renderDocuments(
                       formData?.communityAndHealth?.healthRelated
-                        ?.supportingDocuments,
-                      true
-                    )}
-                  </Box>
-                </Box>
-              </Grid>
-
-              <Grid size={{ xs: 12 }}>
-                <Box
-                  sx={{
-                    p: 2,
-                    backgroundColor: "#fff",
-                    borderRadius: 3,
-                    border: "1px solid #BDBDBD",
-                  }}
-                >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.3"}
-                  </Typography>
-                  {renderSelectedOptions(
-                    formData?.communityAndHealth?.villageAdopted
-                      ?.supportingDocuments
-                  )}
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Documents"}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.communityAndHealth?.villageAdopted
                         ?.supportingDocuments,
                       true
                     )}

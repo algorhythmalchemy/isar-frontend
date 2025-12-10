@@ -10,21 +10,12 @@ import Button from "@mui/material/Button";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewCurriculumAFC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
-
-  const renderYesNo = (value) => {
-    if (value === true || value === "true") return "Yes";
-    if (value === false || value === "false") return "No";
-    return "Not Specified";
-  };
 
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
@@ -92,7 +83,7 @@ const PreviewCurriculumAFC = ({ formData }) => {
     return documents.map((doc, index) => (
       <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
         {showPurpose && (
-          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ fontWeight: 500 }} gutterBottom>
             {doc.purpose}:
           </Typography>
         )}
@@ -131,7 +122,7 @@ const PreviewCurriculumAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years"
+                      "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                     }
                   </Typography>
                   <Typography
@@ -140,16 +131,39 @@ const PreviewCurriculumAFC = ({ formData }) => {
                   >
                     {formData?.academicEnrichment?.nonCreditCoursesCount || "0"}
                   </Typography>
-                  <Box sx={{ mt: 1 }}>
-                    <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Document"}:
-                    </Typography>
-                    {renderDocuments(
-                      formData?.academicEnrichment?.supportingDocuments
-                    )}
-                  </Box>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.1.2 Number of Certificate courses (non credit) with multidisciplinary focus"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.academicEnrichment
+                      ?.nonCreditCoursesWithMultiDisciplinaryCount || "0"}
+                  </Typography>
+                </Box>
+              </Grid>
+              <Box sx={{ mt: 1 }}>
+                <Typography variant="subtitle2" gutterBottom>
+                  {"Supporting Document"}:
+                </Typography>
+                {renderDocuments(
+                  formData?.academicEnrichment?.supportingDocuments
+                )}
+              </Box>
             </Grid>
           </CardContent>
         </Card>
@@ -172,7 +186,9 @@ const PreviewCurriculumAFC = ({ formData }) => {
               {"1.2 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The promotion of Indian Knowledge System (IKS) is done through"}
+              {
+                "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.supportingDocuments
@@ -208,7 +224,7 @@ const PreviewCurriculumAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
+                "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
               }
             </Typography>
             {renderSelectedOptions(

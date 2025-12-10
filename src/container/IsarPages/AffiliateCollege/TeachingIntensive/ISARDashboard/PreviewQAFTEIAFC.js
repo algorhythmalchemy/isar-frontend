@@ -9,8 +9,6 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
-import { useTranslation } from "react-i18next";
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -45,7 +43,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewQAFTEIAFC = () => {
-  const { t } = useTranslation();
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -456,7 +453,7 @@ const PreviewQAFTEIAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{t("1. Curriculum")}</Typography>
+            <Typography>{"1. Curriculum"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -863,7 +860,7 @@ const PreviewQAFTEIAFC = () => {
             color: "#fff",
           }}
         >
-          <Typography variant="h6">{t("D. Extended Attribute")}</Typography>
+          <Typography variant="h6">{"D. Extended Attribute"}</Typography>
         </Paper>
 
         {/* 11. Uniqueness Impact */}
@@ -879,7 +876,7 @@ const PreviewQAFTEIAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{"11. Uniqueness‑Impact/Situatedness"}</Typography>
+            <Typography>{"11. Uniqueness-Impact/Situatedness"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,18 +12,29 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
-import { API_VARIANT_TYPE } from "@/utils/constant";
+
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewExtendedProfileCEAFC = () => {
   const { notify } = useNotifier();
-  const { userInfo } = useAuth();
+  const { userInfo, instituteData } = useAuth();
   const InstId = userInfo?.instituteId;
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const [previewData, setPreviewData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -74,7 +86,7 @@ const PreviewExtendedProfileCEAFC = () => {
             onClick={handlePreview}
             loading={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </React.Fragment>
       );
@@ -163,9 +175,8 @@ const PreviewExtendedProfileCEAFC = () => {
                   sx={{
                     border: "1px dashed #BDBDBD",
                     borderRadius: 3,
-                    backgroundColor: "#f6f6f6",
-                    marginBottom: 4,
-                    p: 2,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
                   }}
                 >
                   <Table
@@ -176,9 +187,11 @@ const PreviewExtendedProfileCEAFC = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        <TableCell align="right">{"Year-1"}</TableCell>
-                        <TableCell align="right">{"Year-2"}</TableCell>
-                        <TableCell align="right">{"Year-3"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -253,9 +266,8 @@ const PreviewExtendedProfileCEAFC = () => {
                   sx={{
                     border: "1px dashed #BDBDBD",
                     borderRadius: 3,
-                    backgroundColor: "#f6f6f6",
-                    marginBottom: 4,
-                    p: 2,
+                    padding: 2,
+                    backgroundColor: "#F6F6F6",
                   }}
                 >
                   <Table
@@ -266,9 +278,11 @@ const PreviewExtendedProfileCEAFC = () => {
                     <TableHead>
                       <TableRow>
                         <TableCell>{"Academic Years"}</TableCell>
-                        <TableCell align="right">{"Year-1"}</TableCell>
-                        <TableCell align="right">{"Year-2"}</TableCell>
-                        <TableCell align="right">{"Year-3"}</TableCell>
+                        {yearsData?.map((label, index) => (
+                          <TableCell key={index} align="right">
+                            {label}
+                          </TableCell>
+                        ))}
                       </TableRow>
                     </TableHead>
                     <TableBody>

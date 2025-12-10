@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -26,17 +26,17 @@ import {
   getUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
-import PreviewCurriculumAFC from "./PreviewCurriculumCEAFC";
-import PreviewExtendedCurricularAFC from "./PreviewExtendedCurricularCEAFC";
-import PreviewFacultyResourcesAFC from "./PreviewFacultyResourcesCEAFC";
-import PreviewFinancialResourcesAFC from "./PreviewFinancialResourcesCEAFC";
-import PreviewGovernanceAndAdministrationAFC from "./PreviewGovernanceAndAdministrationCEAFC";
-import PreviewInfrastructureAFC from "./PreviewInfrastructureCEAFC";
-import PreviewLearningAndTeachingAFC from "./PreviewLearningAndTeachingCEAFC";
-import PreviewResearchAndInnovationAFC from "./PreviewResearchAndInnovationCEAFC";
-import PreviewStudentOutcomesAFC from "./PreviewStudentOutcomesCEAFC";
-import PreviewSustainabilityOutcomesAFC from "./PreviewSustainabilityOutcomesCEAFC";
-import PreviewUniquenessImpactAFC from "./PreviewUniquenessImpactCEAFC";
+import PreviewCurriculumCEAFC from "./PreviewCurriculumCEAFC";
+import PreviewExtendedCurricularCEAFC from "./PreviewExtendedCurricularCEAFC";
+import PreviewFacultyResourcesCEAFC from "./PreviewFacultyResourcesCEAFC";
+import PreviewFinancialResourcesCEAFC from "./PreviewFinancialResourcesCEAFC";
+import PreviewGovernanceAndAdministrationCEAFC from "./PreviewGovernanceAndAdministrationCEAFC";
+import PreviewInfrastructureCEAFC from "./PreviewInfrastructureCEAFC";
+import PreviewLearningAndTeachingCEAFC from "./PreviewLearningAndTeachingCEAFC";
+import PreviewResearchAndInnovationCEAFC from "./PreviewResearchAndInnovationCEAFC";
+import PreviewStudentOutcomesCEAFC from "./PreviewStudentOutcomesCEAFC";
+import PreviewSustainabilityOutcomesCEAFC from "./PreviewSustainabilityOutcomesCEAFC";
+import PreviewUniquenessImpactCEAFC from "./PreviewUniquenessImpactCEAFC";
 
 import { useAuth } from "@/context/AuthContext";
 
@@ -470,7 +470,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewCurriculumAFC formData={previewData?.curriculum} />
+              <PreviewCurriculumCEAFC formData={previewData?.curriculum} />
             </Box>
           </AccordionDetails>
         </Accordion>
@@ -506,7 +506,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewFacultyResourcesAFC formData={previewData?.faculty} />
+              <PreviewFacultyResourcesCEAFC formData={previewData?.faculty} />
             </Box>
           </AccordionDetails>
         </Accordion>
@@ -542,7 +542,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewInfrastructureAFC
+              <PreviewInfrastructureCEAFC
                 formData={previewData?.infrastructure}
               />
             </Box>
@@ -580,7 +580,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewFinancialResourcesAFC
+              <PreviewFinancialResourcesCEAFC
                 formData={previewData?.financialResource}
               />
             </Box>
@@ -633,7 +633,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewLearningAndTeachingAFC
+              <PreviewLearningAndTeachingCEAFC
                 formData={previewData?.learningTeaching}
               />
             </Box>
@@ -671,7 +671,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewExtendedCurricularAFC
+              <PreviewExtendedCurricularCEAFC
                 formData={previewData?.extendedCurricular}
               />
             </Box>
@@ -709,7 +709,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewGovernanceAndAdministrationAFC
+              <PreviewGovernanceAndAdministrationCEAFC
                 formData={previewData?.governanceAdministration}
               />
             </Box>
@@ -762,7 +762,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewStudentOutcomesAFC
+              <PreviewStudentOutcomesCEAFC
                 formData={previewData?.studentOutcome}
               />
             </Box>
@@ -800,7 +800,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewResearchAndInnovationAFC
+              <PreviewResearchAndInnovationCEAFC
                 formData={previewData?.researchInnovation}
               />
             </Box>
@@ -840,7 +840,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewSustainabilityOutcomesAFC
+              <PreviewSustainabilityOutcomesCEAFC
                 formData={previewData?.sustainabilityOutcomes}
               />
             </Box>
@@ -875,7 +875,7 @@ const PreviewQAFCEAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{"11. Uniqueness‑Impact/Situatedness"}</Typography>
+            <Typography>{"11. Uniqueness-Impact/Situatedness"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{
@@ -893,7 +893,7 @@ const PreviewQAFCEAFC = () => {
                 backgroundColor: "#fff",
               }}
             >
-              <PreviewUniquenessImpactAFC
+              <PreviewUniquenessImpactCEAFC
                 formData={previewData?.uniquenessImpact}
               />
             </Box>

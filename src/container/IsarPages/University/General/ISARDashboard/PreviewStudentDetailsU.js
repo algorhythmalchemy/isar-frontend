@@ -121,25 +121,23 @@ const PreviewStudentDetailsU = () => {
   };
 
   return (
-    <Box>
+    <Box
+      sx={{
+        border: "2px solid #162F6A",
+        borderRadius: "12px",
+        p: 3,
+        backgroundColor: "#EDEEFC",
+      }}
+    >
       {loading && <NaaCLoader />}
       {previewData ? (
         <Box
           p={2}
-          // sx={{
-          //   backgroundColor: (theme) => theme.palette.grey.A100,
-          //   color: (theme) => theme.palette.common.black,
-          //   border: "1px solid",
-          //   borderColor: (theme) => theme.palette.grey[300],
-          //   borderRadius: "12px",
-          //   boxShadow: 1,
-          //   my: 2,
-          // }}
           sx={{
             border: "1px dashed #BDBDBD",
             borderRadius: "12px",
             padding: "24px",
-            backgroundColor: "#F6F6F6",
+            backgroundColor: "#fff",
           }}
         >
           <Grid container spacing={2}>

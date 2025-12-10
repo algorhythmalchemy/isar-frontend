@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -12,10 +13,24 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+
 import NaaCLoader from "@/components/NaaCLoader";
+
+import { useAuth } from "@/context/AuthContext";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -72,7 +87,7 @@ const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -126,143 +141,153 @@ const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
                       "10.1.1 Percentage of student’s participation in community activities during the last three years"
                     }
                   </Typography>
-                  <Grid container spacing={1}>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.nssNccActivities?.activitiesConducted
-                                      ?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.nssNccActivities?.activitiesConducted
-                                      ?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.nssNccActivities?.activitiesConducted
-                                      ?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
-                                  }
-                                </TableCell>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.sportsParticipation?.percentageOfStudentParticipated?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities?.nssNccActivities
+                                ?.activitiesConducted?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities?.nssNccActivities
+                                ?.activitiesConducted?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities?.nssNccActivities
+                                ?.activitiesConducted?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
+                            }
+                          </TableCell>
 
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.nssNccActivities?.studentsParticipated
-                                      ?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.nssNccActivities?.studentsParticipated
-                                      ?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.nssNccActivities?.studentsParticipated
-                                      ?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                  </Grid>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities?.nssNccActivities
+                                ?.studentsParticipated?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities?.nssNccActivities
+                                ?.studentsParticipated?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities?.nssNccActivities
+                                ?.studentsParticipated?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
                 </Box>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -279,153 +304,169 @@ const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
                       "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
                     }
                   </Typography>
-                  <Grid container spacing={1}>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Total number of community engagement activities conducted"
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.totalCommunityActivities?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.totalCommunityActivities?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.totalCommunityActivities?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                    <Grid size={{ xs: 12 }}>
-                      <Box p={1}>
-                        <Typography
-                          variant="body1"
-                          gutterBottom
-                          color="text.secondary"
-                        >
-                          {
-                            "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                          }
-                        </Typography>
-                        <TableContainer
-                          sx={{
-                            border: "1px dashed #BDBDBD",
-                            borderRadius: 3,
-                            backgroundColor: "#f6f6f6",
-                            marginBottom: 4,
-                            p: 2,
-                          }}
-                        >
-                          <Table
-                            sx={{ minWidth: 650 }}
-                            size="small"
-                            aria-label="a dense table"
-                          >
-                            <TableHead>
-                              <TableRow>
-                                <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
-                              </TableRow>
-                            </TableHead>
-                            <TableBody>
-                              <TableRow>
-                                <TableCell>
-                                  {
-                                    "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement"
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.collaborationActivitiesConducted?.year1
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.collaborationActivitiesConducted?.year2
-                                  }
-                                </TableCell>
-                                <TableCell align="right">
-                                  {
-                                    formData?.communityActivities
-                                      ?.collaborationActivities
-                                      ?.collaborationActivitiesConducted?.year3
-                                  }
-                                </TableCell>
-                              </TableRow>
-                            </TableBody>
-                          </Table>
-                        </TableContainer>
-                      </Box>
-                    </Grid>
-                  </Grid>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.sportsParticipation?.percentageOfStudentParticipated?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total number of community engagement activities conducted"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities
+                                ?.collaborationActivities
+                                ?.totalCommunityActivities?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities
+                                ?.collaborationActivities
+                                ?.totalCommunityActivities?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities
+                                ?.collaborationActivities
+                                ?.totalCommunityActivities?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Academic Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities
+                                ?.collaborationActivities
+                                ?.collaborationActivitiesConducted?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities
+                                ?.collaborationActivities
+                                ?.collaborationActivitiesConducted?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.communityActivities
+                                ?.collaborationActivities
+                                ?.collaborationActivitiesConducted?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.communityActivities?.supportingDocuments
+                    )}
+                  </Box>
                 </Box>
               </Grid>
             </Grid>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(
-                formData?.communityActivities?.supportingDocuments
-              )}
-            </Box>
           </CardContent>
         </Card>
       </Grid>
@@ -448,7 +489,7 @@ const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution effectively implements measures to conserve resources and manage waste through:"
+                "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -486,7 +527,7 @@ const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
               }
             </Typography>
             {renderSelectedOptions(
@@ -524,7 +565,7 @@ const PreviewSustainabilityOutcomesHSAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
               }
             </Typography>
             {renderSelectedOptions(

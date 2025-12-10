@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Checkbox from "@mui/material/Checkbox";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
@@ -13,8 +12,6 @@ import Typography from "@mui/material/Typography";
 
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-
-
 
 import PreviewExecutiveSummaryLEAFC from "./PreviewExecutiveSummaryLEAFC";
 import PreviewExtendedProfileLEAFC from "./PreviewExtendedProfileLEAFC";
@@ -33,7 +30,6 @@ const isarSections = [
 ];
 
 const ISARDashboardLEAFC = () => {
-  
   const [openDialog, setOpenDialog] = useState(false);
   const [currentSection, setCurrentSection] = useState(null);
 
@@ -66,7 +62,7 @@ const ISARDashboardLEAFC = () => {
   };
 
   // const renderPaymentLEAFC = () => {
-  //   return <p>{t("Payment")}</p>;
+  //   return <p>{"Payment"}</p>;
   // };
 
   const renderStudentDetailsLEAFC = () => {
@@ -74,7 +70,7 @@ const ISARDashboardLEAFC = () => {
   };
 
   // const renderSubmitISARLEAFC = () => {
-  //   return <p>{t("Successfully Submitted")}</p>;
+  //   return <p>{"Successfully Submitted"}</p>;
   // };
 
   // Function to dynamically render the correct section content
@@ -106,9 +102,6 @@ const ISARDashboardLEAFC = () => {
         <Typography variant="h6" fontWeight="bold">
           {"ISAR Dashboard"}
         </Typography>
-        {/* <Button variant="outlined" size="small">
-          {t("Instruction for Institutional Self-Assessment Report (ISAR)")}
-        </Button> */}
       </Grid>
 
       {/* Section list */}
@@ -146,7 +139,7 @@ const ISARDashboardLEAFC = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="lg" // Makes the dialog width responsive
+        maxWidth="xl" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

@@ -121,7 +121,14 @@ const PreviewStudentDetailsSKU = () => {
   };
 
   return (
-    <Box>
+    <Box
+      sx={{
+        border: "2px solid #162F6A",
+        borderRadius: "12px",
+        p: 3,
+        backgroundColor: "#EDEEFC",
+      }}
+    >
       {loading && <NaaCLoader />}
       {previewData ? (
         <Box
@@ -130,7 +137,7 @@ const PreviewStudentDetailsSKU = () => {
             border: "1px dashed #BDBDBD",
             borderRadius: "12px",
             padding: "24px",
-            backgroundColor: "#F6F6F6",
+            backgroundColor: "#fff",
           }}
         >
           <Grid container spacing={2}>

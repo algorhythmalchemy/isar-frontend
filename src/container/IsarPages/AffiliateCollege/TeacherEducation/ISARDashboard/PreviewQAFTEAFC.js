@@ -1,13 +1,17 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
+
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import {
   getCurriculum,
   getExtendedCurricularEngagements,
@@ -21,6 +25,7 @@ import {
   getSustainabilityOutcomes,
   getUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
+
 import PreviewCurriculumTEAFC from "./PreviewCurriculumTEAFC";
 import PreviewExtendedCurricularTEAFC from "./PreviewExtendedCurricularTEAFC";
 import PreviewFacultyResourcesTEAFC from "./PreviewFacultyResourcesTEAFC";
@@ -32,7 +37,9 @@ import PreviewResearchAndInnovationTEAFC from "./PreviewResearchAndInnovationTEA
 import PreviewStudentOutcomesTEAFC from "./PreviewStudentOutcomesTEAFC";
 import PreviewSustainabilityOutcomesTEAFC from "./PreviewSustainabilityOutcomesTEAFC";
 import PreviewUniquenessImpactTEAFC from "./PreviewUniquenessImpactTEAFC";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const PreviewQAFTEAFC = () => {
@@ -869,7 +876,7 @@ const PreviewQAFTEAFC = () => {
           }}
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-            <Typography>{"11. Uniqueness‑Impact/Situatedness"}</Typography>
+            <Typography>{"11. Uniqueness-Impact/Situatedness"}</Typography>
           </AccordionSummary>
           <AccordionDetails
             sx={{

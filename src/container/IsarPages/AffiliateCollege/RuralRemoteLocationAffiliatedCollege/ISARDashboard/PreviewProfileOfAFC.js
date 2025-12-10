@@ -1,11 +1,17 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import DynamicStepsUI from "@/container/ClarificationIRBA/DynamicStepsUI";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { getInstituteDetails } from "@/lib/axiosApiServices";
+
 const PreviewProfileOfAFC = () => {
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
@@ -18,11 +24,11 @@ const PreviewProfileOfAFC = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForRARAFC();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForRARAFC = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

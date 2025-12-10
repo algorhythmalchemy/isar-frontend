@@ -3,8 +3,6 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -15,7 +13,6 @@ import { useAuth } from "@/context/AuthContext";
 import { getInstituteDetails } from "@/lib/axiosApiServices";
 
 const PreviewProfileOfAFC = () => {
-  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -27,11 +24,11 @@ const PreviewProfileOfAFC = () => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
     if (isValidInstId) {
-      fetchProfileForATC();
+      fetchProfileForMLTAFC();
     }
   }, [InstId]);
 
-  const fetchProfileForATC = () => {
+  const fetchProfileForMLTAFC = () => {
     setLoading(true);
     getInstituteDetails(InstId)
       .then((res) => {

@@ -5,7 +5,6 @@ import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -16,14 +15,21 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
+
+import { useAuth } from "@/context/AuthContext";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewStudentOutcomesAFC = ({ formData }) => {
-  
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const formatDisplayValue = (value, fieldType) => {
@@ -113,7 +119,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
+                      "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -141,16 +147,14 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -161,9 +165,11 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -192,6 +198,34 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                             }
                           </TableCell>
                         </TableRow>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.studentEnrollment
+                                ?.studentsAdmittedInMultidisciplinaryPrograms
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.studentEnrollment
+                                ?.studentsAdmittedInMultidisciplinaryPrograms
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.studentEnrollment
+                                ?.studentsAdmittedInMultidisciplinaryPrograms
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
                       </TableBody>
                     </Table>
                   </TableContainer>
@@ -208,16 +242,14 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
+                      "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -228,9 +260,11 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -264,6 +298,29 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                   </TableContainer>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "8.1.2 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.studentEnrollment?.phdStudentsAdmittedCount ||
+                      "0"}
+                  </Typography>
+                </Box>
+              </Grid>
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
@@ -277,7 +334,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 8.2 Pass Percentage  */}
+      {/* 8.2 Pass Percentage */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -291,7 +348,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"8.2 Pass Percentage "}
+              {"8.2 Pass Percentage"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -305,7 +362,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Pass percentage of students during last three years (excluding backlog students) during the last three years"
+                      "8.2.1 Pass percentage of students during last three years (excluding backlog students) during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -315,7 +372,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
                   >
-                    {formData?.passPercentage?.graduateProgressionPercentage?.toFixed(
+                    {formData?.graduateProgression?.graduateProgressionPercentage?.toFixed(
                       2
                     ) || "0"}
                     %
@@ -333,16 +390,14 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.1 Number of final year students who passed the university examination year-wise during the last three years"
+                      "8.2.1.1 Number of final year students who passed the university examination year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -352,10 +407,12 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -391,16 +448,14 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.2.2 Number of final year students who appeared for the university examination year-wise during the last three years"
+                      "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -411,9 +466,11 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -443,7 +500,9 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
               <Typography variant="subtitle2" gutterBottom>
                 {"Supporting Documents"}:
               </Typography>
-              {renderDocuments(formData?.passPercentage?.supportingDocuments)}
+              {renderDocuments(
+                formData?.graduateProgression?.supportingDocuments
+              )}
             </Box>
           </CardContent>
         </Card>
@@ -477,7 +536,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of graduates progressing to higher education/ placement/employment, self-employment/entrepreneur /research and social work during the last three years."
+                      "8.3.1 Percentage of graduates progressing to higher education/placement/employment, self employment/entrepreneur /research and social work during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -505,16 +564,14 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.3.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
+                      "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -524,10 +581,12 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -618,16 +677,14 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.3.2 Number of students graduated year-wise, during the last three years"
+                      "8.3.1.2 Number of students graduated year-wise, during the last three years"
                     }
                   </Typography>
                   <TableContainer
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -638,9 +695,11 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -738,7 +797,7 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "8.4.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
+                      "8.4.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/University/ Inter university/State/National events for students during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -762,39 +821,6 @@ const PreviewStudentOutcomesAFC = ({ formData }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 8.5 Learning Experience (Student and Alumni Feedback survey) */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card   variant="outlined"
-          sx={{
-            p: 0,
-            borderRadius: 3,
-            border: "1px dashed #BDBDBD",
-            borderRadius: 3,
-            backgroundColor: "#F6F6F6",
-          }}>
-          <CardContent>
-            <Typography variant="h6" gutterBottom color="primary">
-              {t(
-                "8.5 Learning Experience (Student and Alumni Feedback survey)"
-              )}
-            </Typography>
-            <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {t(
-                "(Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF)"
-              )}
-            </Typography>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(
-                formData?.learningExperienceSurvey?.supportingDocuments
-              )}
-            </Box>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

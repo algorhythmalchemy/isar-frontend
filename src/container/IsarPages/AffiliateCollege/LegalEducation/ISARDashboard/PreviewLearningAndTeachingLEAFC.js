@@ -6,7 +6,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -17,14 +16,21 @@ import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
+
+import { useAuth } from "@/context/AuthContext";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
+
 const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
-  
+  const { instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -121,7 +127,7 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
               {"5.1 Pedagogical Approaches"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Teaching-learning strategies include"}
+              {"5.1.1 Teaching-learning strategies include"}
             </Typography>
             {renderSelectedOptions(
               formData?.pedagogicalApproaches?.supportingDocuments
@@ -157,7 +163,7 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Effective use of the Institution’s LMS is reflected through the following:"
+                "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -176,7 +182,7 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
         </Card>
       </Grid>
 
-      {/* 5.3 Internships,Projects, etc */}
+      {/* 5.3 Internships,Projects, etc. */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -190,14 +196,37 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"5.3 Internships,Projects, etc"}
-            </Typography>
-            <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-              {
-                "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
-              }
+              {"5.3 Internships,Projects, etc."}
             </Typography>
             <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.ojtAndInternships?.ojtPercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box
                   sx={{
@@ -216,9 +245,7 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
                     sx={{
                       border: "1px dashed #BDBDBD",
                       borderRadius: 3,
-                      backgroundColor: "#f6f6f6",
-                      marginBottom: 4,
-                      p: 2,
+                      backgroundColor: "#F6F6F6",
                     }}
                   >
                     <Table
@@ -229,16 +256,18 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Academic Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Number of students undertaking projects, internships and on-thejob-training (OJT)"
+                              "Number of students undertaking projects, internships and on-the-job-training (OJT)"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -286,7 +315,7 @@ const PreviewLearningAndTeachingLEAFC = ({ formData }) => {
               {"5.4 Catering to Learning Diversity"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Support for Differential Learning includes:"}
+              {"5.4.1 Support for Differential Learning includes"}
             </Typography>
             {renderSelectedOptions(
               formData?.learningDiversitySupport?.supportingDocuments

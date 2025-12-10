@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -6,9 +7,13 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import Button from "@mui/material/Button";
+
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+
 import NaaCLoader from "@/components/NaaCLoader";
+
 import { PreviewFile } from "@/lib/axiosApiServices";
+
 const PreviewCurriculumCEAFC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
 
@@ -72,7 +77,7 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {"View_File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -84,7 +89,7 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
     return documents.map((doc, index) => (
       <Box key={index} sx={showPurpose ? { mb: 1 } : {}}>
         {showPurpose && (
-          <Typography variant="body2" sx={{ fontWeight: 500 }}>
+          <Typography variant="body2" sx={{ fontWeight: 500 }} gutterBottom>
             {doc.purpose}:
           </Typography>
         )}
@@ -123,7 +128,7 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years"
+                      "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
                     }
                   </Typography>
                   <Typography
@@ -134,12 +139,77 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
                   </Typography>
                   <Box sx={{ mt: 1 }}>
                     <Typography variant="subtitle2" gutterBottom>
-                      {"Supporting Documents"}:
+                      {"Supporting Document"}:
                     </Typography>
                     {renderDocuments(
                       formData?.academicEnrichment?.supportingDocuments
                     )}
                   </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {"1.1.2 Number of certificate courses with community focus"}
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.academicEnrichment?.communityCourses
+                      ?.communityCoursesCount || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Document"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.academicEnrichment?.communityCourses
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.1.3 Does the institution encourage non credited projects on community issues?"
+                    }
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.academicEnrichment?.nonCreditedProjects
+                        ?.hasNonCreditCommunityProjects
+                    )}
+                  </Typography>
+                  {formData?.academicEnrichment?.nonCreditedProjects
+                    ?.hasNonCreditCommunityProjects && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {"Supporting Documents"}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.academicEnrichment?.nonCreditedProjects
+                          ?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
                 </Box>
               </Grid>
             </Grid>
@@ -164,14 +234,16 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
               {"1.2 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The promotion of Indian Knowledge System (IKS) is done through"}
+              {
+                "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.supportingDocuments
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.indianKnowledgeSystem?.supportingDocuments,
@@ -200,7 +272,7 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
+                "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
               }
             </Typography>
             {renderSelectedOptions(
@@ -208,7 +280,7 @@ const PreviewCurriculumCEAFC = ({ formData }) => {
             )}
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
+                {"Supporting Document"}:
               </Typography>
               {renderDocuments(
                 formData?.feedbackToAffiliatingUniversity?.supportingDocuments,

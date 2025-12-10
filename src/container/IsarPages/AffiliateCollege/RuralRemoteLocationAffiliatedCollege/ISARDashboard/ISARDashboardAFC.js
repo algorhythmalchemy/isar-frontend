@@ -1,4 +1,5 @@
-import { useState } from "react";
+import React, { useState } from "react";
+
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import Dialog from "@mui/material/Dialog";
@@ -8,13 +9,16 @@ import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+
 import CloseIcon from "@mui/icons-material/Close";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+
 import PreviewExecutiveSummaryAFC from "./PreviewExecutiveSummaryAFC";
 import PreviewExtendedProfileAFC from "./PreviewExtendedProfileAFC";
 import PreviewProfileOfAFC from "./PreviewProfileOfAFC";
 import PreviewQAFAFC from "./PreviewQAFAFC";
 import PreviewStudentDetailsAFC from "./PreviewStudentDetailsAFC";
+
 const isarSections = [
   "Profile of Affiliate College",
   "Executive Summary",
@@ -58,7 +62,7 @@ const ISARDashboardAFC = () => {
   };
 
   // const renderPaymentAFC = () => {
-  //   return <p>{t("Payment")}</p>;
+  //   return <p>{"Payment"}</p>;
   // };
 
   const renderStudentDetailsAFC = () => {
@@ -66,7 +70,7 @@ const ISARDashboardAFC = () => {
   };
 
   // const renderSubmitISARAFC = () => {
-  //   return <p>{t("Successfully Submitted")}</p>;
+  //   return <p>{"Successfully Submitted"}</p>;
   // };
 
   // Function to dynamically render the correct section content
@@ -98,9 +102,6 @@ const ISARDashboardAFC = () => {
         <Typography variant="h6" fontWeight="bold">
           {"ISAR Dashboard"}
         </Typography>
-        {/* <Button variant="outlined" size="small">
-          {t("Instruction for Institutional Self-Assessment Report (ISAR)")}
-        </Button> */}
       </Grid>
 
       {/* Section list */}
@@ -138,7 +139,7 @@ const ISARDashboardAFC = () => {
       <Dialog
         open={openDialog}
         // onClose={handleCloseDialog}
-        maxWidth="lg" // Makes the dialog width responsive
+        maxWidth="xl" // Makes the dialog width responsive
         fullWidth={true} // Takes full width on smaller screens
       >
         <DialogTitle

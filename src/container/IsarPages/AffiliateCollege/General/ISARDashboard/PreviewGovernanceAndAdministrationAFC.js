@@ -6,25 +6,15 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
-
 
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
 
 const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
-  
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   const renderSelectedOptions = (documents) => {
@@ -81,7 +71,7 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
             onClick={handlePreview}
             disabled={isPreviewing}
           >
-            {" View File"}
+            {"View File"}
           </Button>
         </>
       );
@@ -122,7 +112,7 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -209,7 +199,7 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
+                "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
               }
             </Typography>
             {renderSelectedOptions(
@@ -246,7 +236,7 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has effective welfare measures for teaching and non-teaching staff which include the following:"
+                "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -280,6 +270,11 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.5 Efforts for Employability"}
+            </Typography>
+            <Typography variant="body2" color="text.secondary" gutterBottom>
+              {
+                "7.5.1 The Institution has taken the following efforts for employability"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.effortsForEmployability?.supportingDocuments
@@ -315,7 +310,7 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has the following redressal cells to resolve grievances"
+                "7.6.1 The Institution has the following redressal cells to resolve grievances"
               }
             </Typography>
             {renderSelectedOptions(
@@ -352,7 +347,7 @@ const PreviewGovernanceAndAdministrationAFC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                "7.7.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
               }
             </Typography>
             {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}
