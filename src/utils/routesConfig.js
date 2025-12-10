@@ -56,6 +56,23 @@ const routesConfig = {
     ],
   },
 
+  // Not found Page
+  [routes?.NOT_FOUND_PAGE]: {
+    protected: false,
+    guestOnly: false,
+    allowedRoles: [
+      ROLES?.ADMIN,
+      ROLES?.DIRECTOR,
+      ROLES?.COORDINATOR,
+      ROLES?.HEI,
+      ROLES?.IRBAADMIN,
+      ROLES?.FINANCE,
+      // ROLES?.DEAN,
+      // ROLES?.TEAMLEAD,
+      ROLES?.PROCESSOWNER,
+    ],
+  },
+
   // Manage IRBAREG Routes (HEI)
   [routes?.PREVIEW]: {
     guestOnly: false,

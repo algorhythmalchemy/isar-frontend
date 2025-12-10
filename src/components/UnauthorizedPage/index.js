@@ -20,7 +20,7 @@ const UnauthorizedPage = () => {
     >
       <Box
         component="img"
-        src="/images/svg/404.svg"
+        src="/images/svg/403.svg"
         alt="Unauthorized"
         sx={{
           width: "80%",

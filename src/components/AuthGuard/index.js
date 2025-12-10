@@ -426,33 +426,12 @@ export default function AuthGuard({ children }) {
     );
   }
 
-  if (!routeConfig || !hasAccess) {
-    const isRoleIssue = routeConfig?.protected && authenticated && !hasAccess;
-    return (
-      <Box
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="100dvh"
-        gap={2}
-        p={4}
-      >
-        <Typography variant="h6" color="error">
-          Access Denied
-        </Typography>
-        <Typography variant="body2" color="text.secondary" textAlign="center">
-          {isRoleIssue
-            ? "You don't have the required permissions to view this page."
-            : "You do not have permission to view this page."}
-        </Typography>
-        {authenticated && (
-          <Button variant="outlined" onClick={() => router.push(routes.HOME)}>
-            Go to Home
-          </Button>
-        )}
-      </Box>
-    );
+  if (!routeConfig) {
+    return router.push("/notfound");
+  }
+
+  if (!hasAccess) {
+    return router.push("/unauthorized");
   }
 
   return children || null;

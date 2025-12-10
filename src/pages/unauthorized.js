@@ -1,10 +1,7 @@
 import Head from "next/head";
-import { useAuth } from "@/context/AuthContext";
 import UnauthorizedPage from "../components/UnauthorizedPage";
 
 export default function Unauthorized() {
-  const { instituteData } = useAuth();
-
   return (
     <div>
       <Head>

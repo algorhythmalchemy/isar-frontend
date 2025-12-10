@@ -5,6 +5,7 @@ const routes = {
   DASHBOARD: "/dashboard",
   REGISTER: "/registration",
   UNAUTHORIZED: "/unauthorized",
+  NOT_FOUND_PAGE: "/notfound",
   IRBAREG: "/irbareg",
   IRBAREGISTERATION: "/irbaregistration",
   COLLEGE: "/irbaregistration/college",
