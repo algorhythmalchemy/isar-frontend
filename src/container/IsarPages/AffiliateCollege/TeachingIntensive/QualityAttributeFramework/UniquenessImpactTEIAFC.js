@@ -9,13 +9,17 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+
 import { useField, useFormikContext } from "formik";
 
-import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+
 import { getUniquenessImpact } from "@/container/IsarPages/ISARAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
@@ -23,8 +27,9 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
-  const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);
+
+  const { values, setFieldValue } = useFormikContext();
 
   const [form11AttributeType, errorForm11AttributeType] = useField(
     "form11AttributeType"
@@ -91,7 +96,6 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
 
   const fetchUniquenessImpact = () => {
     setLoading(true);
-
     getUniquenessImpact(InstId, API_VARIANT_TYPE?.TEI_COLLEGE)
       .then((res) => {
         if (res) {
@@ -100,9 +104,9 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
           setFieldValue("form11AttributeType", res?.reportAttributeType);
 
           if (res?.reportAttributeType === "institutional") {
-            const A = res.entryA || {};
-            const B = res.entryB || {};
-            const C = res.entryC || {};
+            const A = res?.entryA || {};
+            const B = res?.entryB || {};
+            const C = res?.entryC || {};
             // Part A
             setFieldValue("form11IUPartA1", A?.title || "");
             setFieldValue("form11IUPartA2", A?.briefNote || "");
@@ -136,9 +140,9 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
           }
 
           if (res?.reportAttributeType === "situatedness") {
-            const A = res.entryA || {};
-            const B = res.entryB || {};
-            const C = res.entryC || {};
+            const A = res?.entryA || {};
+            const B = res?.entryB || {};
+            const C = res?.entryC || {};
             // Part A
             setFieldValue("form11SPartA1", A?.title || "");
             setFieldValue("form11SPartA2", A?.briefNote || "");
@@ -185,8 +189,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {("Part: A")} */}
-          {`${"Part"} ${"A"}`}
+          {"Part: A"}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -333,7 +336,11 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={"Upload supporting document"} />
+          <HelpTooltip
+            title={
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            }
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -364,8 +371,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {("Part: B")} */}
-          {`${"Part"} ${"B"}`}
+          {"Part: B"}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -504,7 +510,11 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={"Upload supporting document"} />
+          <HelpTooltip
+            title={
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            }
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -535,8 +545,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {("Part: C")} */}
-          {`${"Part"} ${"C"}`}
+          {"Part: C"}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -633,7 +642,11 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={"Upload supporting document"} />
+          <HelpTooltip
+            title={
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            }
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -665,8 +678,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {("Part: A")} */}
-          {`${"Part"} ${"A"}`}
+          {"Part: A"}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -725,7 +737,11 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={"Upload supporting document"} />
+          <HelpTooltip
+            title={
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            }
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -756,8 +772,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {("Part: B")} */}
-          {`${"Part"} ${"B"}`}
+          {"Part: B"}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -875,7 +890,11 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={"Upload supporting document"} />
+          <HelpTooltip
+            title={
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            }
+          />
         </Box>
         <FormControl
           component="fieldset"
@@ -906,8 +925,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {("Part: C")} */}
-          {`${"Part"} ${"C"}`}
+          {"Part: C"}
         </Typography>
       </Grid>
       <Grid size={{ xs: 12 }}>
@@ -1006,7 +1024,11 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={"Upload supporting document"} />
+          <HelpTooltip
+            title={
+              "Using the prescribed format along with the relevant documents substantiating the claims"
+            }
+          />
         </Box>
         <FormControl
           component="fieldset"

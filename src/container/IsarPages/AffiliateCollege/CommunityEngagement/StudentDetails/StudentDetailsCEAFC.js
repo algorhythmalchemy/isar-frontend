@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -183,7 +183,7 @@ const StudentDetailsCEAFC = () => {
         },
       }));
 
-      // Just update Formik state, don' upload immediately
+      // Just update Formik state, don't upload immediately
       formik.setFieldValue(`uploads.${index}.file`, file);
       formik.setFieldTouched(`uploads.${index}.file`, true);
     }
@@ -338,7 +338,7 @@ const StudentDetailsCEAFC = () => {
               type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
               size: 0, // Unknown size for existing files
               lastModified: Date.now(),
-              // Mark this as an existing file so we don' try to upload it again
+              // Mark this as an existing file so we don't try to upload it again
               isExisting: true,
               mediaId: item.fileId,
             };
@@ -647,7 +647,7 @@ const StudentDetailsCEAFC = () => {
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {"clear"}
+                              {"Clear"}
                             </Button>
                           </Box>
                         </Grid>
