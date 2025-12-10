@@ -9,7 +9,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import * as Yup from "yup";
 import { useFormik } from "formik";
-import { useTranslation } from "react-i18next";
 import { useRouter } from "next/router";
 
 import GlobalEditor from "@/components/GlobalEditor";
@@ -30,7 +29,6 @@ import { countWords } from "@/utils/helper";
 import routes from "@/utils/routes";
 
 const ExecutiveSummaryTEIAFC = () => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
   const maxWords = 600;

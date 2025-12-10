@@ -11,7 +11,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -23,7 +23,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FacultyResourcesTEIAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -245,7 +244,7 @@ const FacultyResourcesTEIAFC = ({ setCountValue }) => {
             </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -408,7 +407,7 @@ const FacultyResourcesTEIAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {("2.2.2 Average Experience")}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
                   {

@@ -10,7 +10,7 @@ import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
@@ -20,7 +20,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 
 const UniquenessImpactTEIAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -186,7 +185,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: A")} */}
+          {/* {("Part: A")} */}
           {`${"Part"} ${"A"}`}
         </Typography>
       </Grid>
@@ -302,7 +301,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
                     justifyContent: "center",
                   }}
                 >
-                  <Typography variant="h6">{t("to")}</Typography>
+                  <Typography variant="h6">{"to"}</Typography>
                 </Box>
               </Grid>
 
@@ -334,7 +333,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip title={"Upload supporting document"} />
         </Box>
         <FormControl
           component="fieldset"
@@ -365,7 +364,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: B")} */}
+          {/* {("Part: B")} */}
           {`${"Part"} ${"B"}`}
         </Typography>
       </Grid>
@@ -536,7 +535,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: C")} */}
+          {/* {("Part: C")} */}
           {`${"Part"} ${"C"}`}
         </Typography>
       </Grid>
@@ -666,7 +665,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: A")} */}
+          {/* {("Part: A")} */}
           {`${"Part"} ${"A"}`}
         </Typography>
       </Grid>
@@ -726,7 +725,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
           <Typography>{"Supporting Document"}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <HelpTooltip title={"Upload supporting document"} />
         </Box>
         <FormControl
           component="fieldset"
@@ -757,7 +756,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: B")} */}
+          {/* {("Part: B")} */}
           {`${"Part"} ${"B"}`}
         </Typography>
       </Grid>
@@ -907,7 +906,7 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
         <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-          {/* {t("Part: C")} */}
+          {/* {("Part: C")} */}
           {`${"Part"} ${"C"}`}
         </Typography>
       </Grid>
@@ -1006,8 +1005,8 @@ const UniquenessImpactTEIAFC = ({ setCountValue }) => {
       </Grid>
       <Grid size={{ xs: 12 }}>
         <Box sx={{ display: "flex", mt: 2 }}>
-          <Typography>{t("Supporting Document")}</Typography>
-          <HelpTooltip title={t("Upload supporting document")} />
+          <Typography>{"Supporting Document"}</Typography>
+          <HelpTooltip title={"Upload supporting document"} />
         </Box>
         <FormControl
           component="fieldset"

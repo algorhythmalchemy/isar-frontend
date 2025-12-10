@@ -13,7 +13,6 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -68,7 +67,6 @@ const SustainabilityOutcomesTEIAFC = lazy(() =>
 const UniquenessImpactTEIAFC = lazy(() => import("./UniquenessImpactTEIAFC"));
 
 const QAFTEIAFC = () => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -97,11 +95,11 @@ const QAFTEIAFC = () => {
   // Group sections under headings
   const sectionGroups = [
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 3,
           form: CurriculumTEIAFC,
           total: curriculumFormCount,
@@ -109,7 +107,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesTEIAFC,
           total: facultyFormCount,
@@ -117,7 +115,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 4,
           form: InfrastructureTEIAFC,
           total: infrastructureFormCount,
@@ -125,7 +123,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesTEIAFC,
           total: financialFormCount,
@@ -134,11 +132,11 @@ const QAFTEIAFC = () => {
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 4,
           form: LearningAndTeachingTEIAFC,
           total: learningTeachingFormCount,
@@ -146,7 +144,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularTEIAFC,
           total: extendedFormCount,
@@ -154,7 +152,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 7,
           form: GovernanceAndAdministrationTEIAFC,
           total: governanceFormCount,
@@ -163,11 +161,11 @@ const QAFTEIAFC = () => {
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 5,
           form: StudentOutcomesTEIAFC,
           total: studentOutcomesFormCount,
@@ -175,7 +173,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 2,
           form: ResearchAndInnovationTEIAFC,
           total: researchInnovationFormCount,
@@ -183,7 +181,7 @@ const QAFTEIAFC = () => {
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesTEIAFC,
           total: sustainabilityFormCount,
@@ -192,11 +190,11 @@ const QAFTEIAFC = () => {
       ],
     },
     {
-      header: t("D. Extended Attribute"),
+      header: "D. Extended Attribute",
       sections: [
         {
           key: "uniqueness",
-          title: t("11. Uniqueness‑Impact/Situatedness"),
+          title: "11. Uniqueness‑Impact/Situatedness",
           questions: 1,
           form: UniquenessImpactTEIAFC,
           total: uniquenessFormCount,

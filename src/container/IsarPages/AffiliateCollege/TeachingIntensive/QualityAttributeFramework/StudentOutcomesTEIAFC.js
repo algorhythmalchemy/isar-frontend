@@ -11,7 +11,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -24,7 +24,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 function StudentOutcomesTEIAFC({ setCountValue }) {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -285,7 +284,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -813,7 +812,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t(
+                  {(
                     "8.5 Learning Experience (Student and Alumni Feedback survey)"
                   )}
                 </Typography>
@@ -829,7 +828,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               <Grid>
                 <Typography>
                   (
-                  {t(
+                  {(
                     "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAFC along with the online submission of QAF"
                   )}
                   )
@@ -838,7 +837,7 @@ function StudentOutcomesTEIAFC({ setCountValue }) {
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{("Supporting Document")}</Typography>
                   </Box>
 
                   {form8Student16Doc.value.map((item, idx) => (

@@ -22,7 +22,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { FieldArray, FormikProvider, useFormik } from "formik";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
+
 import * as Yup from "yup";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
@@ -50,7 +50,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const StudentDetailsTEIAFC = () => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -72,7 +71,7 @@ const StudentDetailsTEIAFC = () => {
     uploads: Yup.array().of(
       Yup.object().shape({
         file: Yup.mixed()
-          .required(t("File is required"))
+          .required("File is required")
           .test("fileFormat", "Only .xls or .xlsx allowed", (value) =>
             value ? /\.(xls|xlsx)$/i.test(value.name) : false
           ),
@@ -497,7 +496,7 @@ const StudentDetailsTEIAFC = () => {
                           <TextField
                             autoComplete="off"
                             fullWidth
-                            placeholder={t("Choose a file")}
+                            placeholder={"Choose a file"}
                             name={`uploads.${index}.file`}
                             value={upload.file ? upload.file.name : ""}
                             onClick={() => {
@@ -543,7 +542,7 @@ const StudentDetailsTEIAFC = () => {
                               !uploadStatus[index]?.success &&
                               !uploadStatus[index]?.errorMessages?.length &&
                               upload.file
-                                ? t("Click the upload icon to upload the file")
+                                ? "Click the upload icon to upload the file"
                                 : formik.touched.uploads?.[index]?.file &&
                                   formik.errors.uploads?.[index]?.file
                             }

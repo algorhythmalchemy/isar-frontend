@@ -11,7 +11,6 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useFormik, FormikProvider } from "formik";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -40,7 +39,6 @@ import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
 import routes from "@/utils/routes";
 
 const ExtendedProfileTEIAFC = () => {
-  const { t } = useTranslation();
   const router = useRouter();
   const { notify } = useNotifier();
   const { userInfo, instituteData } = useAuth();
@@ -115,7 +113,7 @@ const ExtendedProfileTEIAFC = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.TEI_COLLEGE)
       .then((res) => {
         notify({
-          message: res?.message || `${t("Submitted Successfully")}`,
+          message: res?.message || `${"Submitted Successfully"}`,
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -128,7 +126,7 @@ const ExtendedProfileTEIAFC = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || `${t("Something went wrong")}`,
+          message: err?.message || `${"Something went wrong"}`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",

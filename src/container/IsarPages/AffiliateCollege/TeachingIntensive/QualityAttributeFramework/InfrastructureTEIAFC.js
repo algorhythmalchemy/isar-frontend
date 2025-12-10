@@ -12,7 +12,7 @@ import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
@@ -47,7 +47,6 @@ const table2 = [
 ];
 
 const InfrastructureTEIAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -267,7 +266,7 @@ const InfrastructureTEIAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Essential");
                   }}
                 >
-                  {t("Essential")}
+                  {("Essential")}
                 </Button>
                 {getIn(touched, "form3Infrastructure1") &&
                   typeof getIn(errors, "form3Infrastructure1") === "string" && (
@@ -288,7 +287,7 @@ const InfrastructureTEIAFC = ({ setCountValue }) => {
                     setFieldValue("form3InfrastructureType", "Auxilliary");
                   }}
                 >
-                  {t("Auxilliary")}
+                  {("Auxilliary")}
                 </Button>
                 {getIn(touched, "form3InfrastructureAuxilliary2") &&
                   typeof getIn(errors, "form3InfrastructureAuxilliary2") ===

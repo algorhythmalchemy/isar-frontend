@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
+
 import NaaCLoader from "@/components/NaaCLoader";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -22,7 +22,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import { useDispatch } from "react-redux";
 
 const LearningAndTeachingTEIAFC = ({ setCountValue }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
