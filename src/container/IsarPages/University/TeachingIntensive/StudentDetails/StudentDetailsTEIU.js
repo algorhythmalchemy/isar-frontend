@@ -22,7 +22,6 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { FieldArray, FormikProvider, useFormik } from "formik";
 import { useRouter } from "next/router";
-
 import * as Yup from "yup";
 
 import GlobalNotesCard from "@/components/GlobalNotesCard";

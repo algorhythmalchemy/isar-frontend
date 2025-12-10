@@ -128,7 +128,7 @@ const ExtendedProfileSKU = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.SK_UNIVERSITY)
       .then((res) => {
         notify({
-          message: res?.message || `${"Submitted Successfully"}`,
+          message: res?.message || "Submitted Successfully",
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -141,7 +141,7 @@ const ExtendedProfileSKU = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || `${"Something went wrong"}`,
+          message: err?.message || "Something went wrong",
           variant: "error",
           anchorOrigin: {
             vertical: "top",

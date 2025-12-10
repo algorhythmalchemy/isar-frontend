@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
@@ -13,30 +14,37 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ClearIcon from "@mui/icons-material/Clear";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VisibilityIcon from "@mui/icons-material/Visibility";
+
 import { FieldArray, FormikProvider, useFormik } from "formik";
 import { useRouter } from "next/router";
 import * as Yup from "yup";
+
 import GlobalNotesCard from "@/components/GlobalNotesCard";
 import GlobalSectionHeader from "@/components/GlobalSectionHeader";
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 import {
   getStudentDetails,
   PreviewFilePdf,
   submitStudentDetails,
   uploadSurveyFile,
 } from "@/container/IsarPages/ISARAPIServices";
+
 import { useAuth } from "@/context/AuthContext";
+
 import {
   SAMPLE_SURVEY_FILE_ALUMNI_XLS,
   SAMPLE_SURVEY_FILE_ALUMNI_XLSX,
   SAMPLE_SURVEY_FILE_STUDENT_XLS,
   SAMPLE_SURVEY_FILE_STUDENT_XLSX,
 } from "@/lib/apiConstant";
+
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 
@@ -45,6 +53,7 @@ const StudentDetailsHSAFC = () => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+
   const [loading, setLoading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState({});
   const inputRefs = useRef([]);
@@ -638,7 +647,7 @@ const StudentDetailsHSAFC = () => {
                               color="error"
                               onClick={() => handleRemoveFile(index)}
                             >
-                              {"clear"}
+                              {"Clear"}
                             </Button>
                           </Box>
                         </Grid>

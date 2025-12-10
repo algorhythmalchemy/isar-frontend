@@ -106,7 +106,7 @@ const ExtendedProfileRRLAFC = () => {
     submitExtendedProfile(payload, InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         notify({
-          message: res?.message || `${"Submitted Successfully"}`,
+          message: res?.message || "Submitted Successfully",
           variant: "success",
           anchorOrigin: {
             vertical: "top",
@@ -119,7 +119,7 @@ const ExtendedProfileRRLAFC = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || `${"Something went wrong"}`,
+          message: err?.message || "Something went wrong",
           variant: "error",
           anchorOrigin: {
             vertical: "top",
