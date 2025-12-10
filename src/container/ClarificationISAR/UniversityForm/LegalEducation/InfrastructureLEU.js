@@ -606,6 +606,27 @@ const InfrastructureLEU = ({
                 ))}
               </Grid>
             </Grid>
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`3.questions[3.2]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["3.2"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="3"
+                  questionId="3.2"
+                />
+              )}
+
+            {QuestionData?.["3.2"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["3.2"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["3.2"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
