@@ -19,10 +19,15 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewFinancialResourcesTEIATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const formatDisplayValue = (value, fieldType) => {
     if (value === null || value === undefined || value === "") return "N/A";
     if (fieldType === "file") {
@@ -96,7 +101,7 @@ const PreviewFinancialResourcesTEIATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"4.1 Ratio of Revenue Income Vs Revenue Expenditure"}
+              {"4.1.1 Ratio of Revenue Income Vs Revenue Expenditure"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -110,7 +115,7 @@ const PreviewFinancialResourcesTEIATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                      "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -130,9 +135,11 @@ const PreviewFinancialResourcesTEIATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -177,7 +184,7 @@ const PreviewFinancialResourcesTEIATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                      "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -197,9 +204,11 @@ const PreviewFinancialResourcesTEIATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>

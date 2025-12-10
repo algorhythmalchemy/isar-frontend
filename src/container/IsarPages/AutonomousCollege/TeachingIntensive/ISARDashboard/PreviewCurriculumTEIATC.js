@@ -116,25 +116,75 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {"1.1 Outcome-based curriculum"}
             </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              {
-                "Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              }
-            </Typography>
-            <Typography variant="body1" sx={{ fontWeight: 600 }}>
-              {"Answer"}:{" "}
-              {renderYesNo(formData?.outcomeBasedCurriculum?.isObeAligned)}
-            </Typography>
-            {formData?.outcomeBasedCurriculum?.isObeAligned && (
-              <Box sx={{ mt: 1 }}>
-                <Typography variant="subtitle2" gutterBottom>
-                  {"Supporting Documents"}:
-                </Typography>
-                {renderDocuments(
-                  formData?.outcomeBasedCurriculum?.supportingDocuments
-                )}
-              </Box>
-            )}
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.1.1 Curriculum framework is in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+                    }
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.outcomeBasedCurriculum?.isObeAligned
+                    )}
+                  </Typography>
+                  {formData?.outcomeBasedCurriculum?.isObeAligned && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {"Supporting Documents"}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.outcomeBasedCurriculum?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "1.1.2 The Curriculum framework have provision for Assessment mapping with learning outcomes?"
+                    }
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.outcomeBasedCurriculum?.assessmentMapping
+                        ?.hasProvisionForAssessmentMapping
+                    )}
+                  </Typography>
+                  {formData?.outcomeBasedCurriculum?.assessmentMapping
+                    ?.hasProvisionForAssessmentMapping && (
+                    <Box sx={{ mt: 1 }}>
+                      <Typography variant="subtitle2" gutterBottom>
+                        {"Supporting Documents"}:
+                      </Typography>
+                      {renderDocuments(
+                        formData?.outcomeBasedCurriculum?.assessmentMapping
+                          ?.supportingDocuments
+                      )}
+                    </Box>
+                  )}
+                </Box>
+              </Grid>
+            </Grid>
           </CardContent>
         </Card>
       </Grid>
@@ -157,7 +207,7 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -193,7 +243,9 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
               {"1.3 Curriculum Flexibility"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Curriculum flexibility is reflected through the following:"}
+              {
+                "1.3.1 Curriculum flexibility is reflected through the following"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.curriculumFlexibility?.flexibilityOptions?.[0]
@@ -386,7 +438,7 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
+                "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
               }
             </Typography>
             {renderSelectedOptions(
@@ -422,7 +474,9 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
               {"1.6 Indian Knowledge System"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"The promotion of Indian Knowledge System (IKS) is done through"}
+              {
+                "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.indianKnowledgeSystem?.promotionMethodDocuments?.[0]
@@ -470,7 +524,7 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                      "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -498,7 +552,7 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "1.7.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                      "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
                     }
                   </Typography>
                   <Typography
@@ -551,7 +605,7 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of courses introduced or revised across all programmes during the last three years"
+                      "1.8.1 Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -579,7 +633,7 @@ const PreviewCurriculumTEIATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                      "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
                     }
                   </Typography>
                   <Typography

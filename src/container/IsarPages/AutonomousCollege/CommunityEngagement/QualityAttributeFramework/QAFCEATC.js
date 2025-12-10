@@ -14,7 +14,6 @@ import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -62,7 +61,6 @@ const SustainabilityOutcomesATC = lazy(() =>
 const UniquenessImpactATC = lazy(() => import("./UniquenessImpactCEATC"));
 
 const QAFCEATC = () => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -792,8 +790,8 @@ const QAFCEATC = () => {
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
-          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          expenditureOnBooks: stepValues?.form3Infrastructure21[0],
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure22[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
