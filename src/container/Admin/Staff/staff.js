@@ -138,7 +138,6 @@ const Staff = () => {
   };
 
   const handleSelect = (user) => {
-    // setSelectedUserId(user.lastName);
     setSelectedUserId(user.userName);
     setSelectedUserEmail(user.email);
     setSelectedUserName(user.firstName);
@@ -150,7 +149,7 @@ const Staff = () => {
     setOpenSelectDialog(false);
     setOpenViewDialog(true);
     setSelectedUser(null);
-    setSelectedUserId(user.lastName);
+    setSelectedUserId(user.userName);
   };
 
   const handleClose = () => {
@@ -192,8 +191,13 @@ const Staff = () => {
         });
         handleClose();
       } catch (error) {
+        const apiMessage =
+          error?.response?.data?.message ||
+          error?.message ||
+          t("Failed to assign staff");
+
         notify({
-          message: t("Failed to assign staff"),
+          message: apiMessage,
           severity: "error",
           variant: "error",
           anchorOrigin: { vertical: "top", horizontal: "center" },
