@@ -22,6 +22,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import NaaCLoader from "@/components/NaaCLoader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -35,6 +36,7 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const [loading, setLoading] = useState(false);
 
@@ -223,7 +225,18 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
         );
       }
     } catch (err) {
-      console.error(err);
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } finally {
       setLoading(false);
     }

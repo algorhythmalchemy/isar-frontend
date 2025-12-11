@@ -147,7 +147,11 @@ const StudentDetailsU = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -243,8 +247,8 @@ const StudentDetailsU = () => {
           errorMessages: [],
         },
       }));
-    } catch (error) {
-      const apiResponse = error.response?.data;
+    } catch (err) {
+      const apiResponse = err.response?.data;
       const rawErrors = apiResponse?.errors || {};
       const errorMessages = Object.values(rawErrors).length
         ? Object.values(rawErrors)
@@ -278,8 +282,8 @@ const StudentDetailsU = () => {
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error downloading file", error);
+    } catch (err) {
+      console.error("Error downloading file", err);
     }
   };
 

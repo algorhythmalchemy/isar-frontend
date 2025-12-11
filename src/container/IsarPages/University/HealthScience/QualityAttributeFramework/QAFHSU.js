@@ -269,11 +269,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -308,11 +308,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, faculty_resources: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -347,11 +347,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, infrastructure: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -386,11 +386,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, financial_resources: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -425,11 +425,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, learning_teaching: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -464,11 +464,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, extended_curricular: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -506,11 +506,11 @@ const QAFHSU = () => {
           governance_administration: true,
         }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -545,11 +545,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, student_outcomes: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -584,11 +584,11 @@ const QAFHSU = () => {
         });
         setCheckQAFStatus((prev) => ({ ...prev, research_innovation: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -626,11 +626,11 @@ const QAFHSU = () => {
           sustainability_outcomes: true,
         }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -666,11 +666,11 @@ const QAFHSU = () => {
         setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
         router.push(routes?.ISAR_HS_UNIVERSITY_STUDENT_DETAILS);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
