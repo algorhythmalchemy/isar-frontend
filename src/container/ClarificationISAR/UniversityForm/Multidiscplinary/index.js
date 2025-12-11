@@ -73,6 +73,7 @@ export default function MultiDiscplinaryU({
   const { notify } = useNotifier();
   const router = useRouter();
   const { currentStep } = useSelector((s) => s.isarqualityform);
+  const [loading, setLoading] = useState(false);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -304,7 +305,6 @@ export default function MultiDiscplinaryU({
   };
 
   const submitCurriculumForm1 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -330,12 +330,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -359,12 +357,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -388,12 +384,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -417,12 +411,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -446,12 +438,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -475,12 +465,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -504,12 +492,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -533,12 +519,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -562,12 +546,10 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
-    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -591,7 +573,6 @@ export default function MultiDiscplinaryU({
         },
       });
     } finally {
-      setLoading(false);
     }
   };
 

@@ -91,8 +91,6 @@ const StudentOutcomesMLTU = ({
       if (res) {
         setCountValue(3);
 
-        onFormLoadComplete();
-
         // setFieldValue(
         //   "form8Student1",
         //   res?.studentEnrollment?.studentsEnrollmentPercentage
