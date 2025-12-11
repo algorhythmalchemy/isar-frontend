@@ -19,6 +19,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import NaaCLoader from "@/components/NaaCLoader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -31,6 +32,7 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const [loading, setLoading] = useState(false);
 
@@ -217,7 +219,18 @@ const ResearchAndInnovationSKU = ({ setCountValue, onFormLoadComplete }) => {
         );
       }
     } catch (err) {
-      console.error(err);
+      notify({
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
+        variant: "error",
+        anchorOrigin: {
+          vertical: "top",
+          horizontal: "right",
+        },
+      });
     } finally {
       setLoading(false);
     }
