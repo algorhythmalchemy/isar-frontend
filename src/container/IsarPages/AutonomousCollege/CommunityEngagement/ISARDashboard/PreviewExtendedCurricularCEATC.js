@@ -118,7 +118,7 @@ const PreviewExtendedCurricularCEATC = ({ formData }) => {
               {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established domain-related clubs"}
+              {"6.1.1 Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
@@ -153,7 +153,7 @@ const PreviewExtendedCurricularCEATC = ({ formData }) => {
               {"6.2 Cultural Clubs, Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established cultural clubs"}
+              {"6.2.1 Institution has established cultural clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
@@ -189,7 +189,7 @@ const PreviewExtendedCurricularCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
               }
             </Typography>
             {renderSelectedOptions(
@@ -361,15 +361,9 @@ const PreviewExtendedCurricularCEATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Level"}</TableCell>
-                          <TableCell align="right">
-                            {"State W1 (0.4)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"Regional W2 (0.3)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"National W3 (0.3)"}
-                          </TableCell>
+                          <TableCell align="right">{"State"}</TableCell>
+                          <TableCell align="right">{"Regional"}</TableCell>
+                          <TableCell align="right">{"National"}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -541,7 +535,7 @@ const PreviewExtendedCurricularCEATC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.3"}
+                    {"6.6.3 Adoption of villages (such as UBA)"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.villageAdopted

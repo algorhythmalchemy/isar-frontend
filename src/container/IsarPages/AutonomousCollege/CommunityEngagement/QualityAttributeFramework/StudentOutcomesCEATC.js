@@ -10,7 +10,6 @@ import Typography from "@mui/material/Typography";
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -25,7 +24,6 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const StudentOutcomesCEATC = ({ setCountValue }) => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -170,7 +168,7 @@ const StudentOutcomesCEATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form8Student32",
-            res?.awardsAndRecognitions?.curricularAndSportsAwardsCount
+            res?.awardsAndRecognitions?.communalHarmonyAwardsCount
           );
 
           setFieldValue(

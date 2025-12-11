@@ -20,10 +20,21 @@ import NaaCLoader from "@/components/NaaCLoader";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
+  };
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -115,7 +126,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"10.1 Community Activities"}
+              {"10.1 Community Activities / Promotion of SDGs"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -129,7 +140,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                      "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -141,7 +152,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                            "10.1.1.1 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -161,9 +172,11 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -228,9 +241,11 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -282,7 +297,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
+                      "10.1.2 Percentage of community activities conducted by NSS/NCC and/or other in collaboration with industry/NGOs/ professional bodies during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -294,7 +309,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                            "10.1.2.1 Total number of community engagement activities conducted by NSS/NCC and/or other year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -314,9 +329,11 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -381,9 +398,11 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -434,6 +453,131 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
             </Box>
           </CardContent>
         </Card>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.3 Initiatives taken by the HEI to improve community environmental quality"
+              }
+            </Typography>
+            {renderSelectedOptions(
+              formData?.communityActivities?.communityEnvironmentalQuality
+                ?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.communityActivities?.communityEnvironmentalQuality
+                  ?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.4 HEI’s intervention led to green livelihood opportunities in the community"
+              }
+            </Typography>
+            {renderSelectedOptions(
+              formData?.communityActivities?.livelihoodOppurtunities
+                ?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.communityActivities?.livelihoodOppurtunities
+                  ?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.5 Economic benefits to community members as a result of sustainability programs"
+              }
+            </Typography>
+            {renderSelectedOptions(
+              formData?.communityActivities?.economicBenefits
+                ?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.communityActivities?.economicBenefits
+                  ?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.6 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning?"
+              }
+            </Typography>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
+              {"Answer"}:{" "}
+              {renderYesNo(
+                formData?.communityActivities?.localPolicyInfluence
+                  ?.hasInfluenced
+              )}
+            </Typography>
+            {formData?.communityActivities?.localPolicyInfluence
+              ?.hasInfluenced && (
+              <Box sx={{ mt: 1 }}>
+                <Typography variant="subtitle2" gutterBottom>
+                  {"Supporting Documents"}:
+                </Typography>
+                {renderDocuments(
+                  formData?.communityActivities?.localPolicyInfluence
+                    ?.supportingDocuments
+                )}
+              </Box>
+            )}
+          </Box>
+        </Grid>
       </Grid>
 
       {/* 10.2 Water Conservation and Waste Management */}
@@ -454,7 +598,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution effectively implements measures to conserve resources and manage waste through:"
+                "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
               }
             </Typography>
             {renderSelectedOptions(
@@ -492,7 +636,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
               }
             </Typography>
             {renderSelectedOptions(
@@ -530,7 +674,7 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
               }
             </Typography>
             {renderSelectedOptions(
@@ -548,6 +692,39 @@ const PreviewSustainabilityOutcomesCEATC = ({ formData }) => {
             </Box>
           </CardContent>
         </Card>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.4.2 Number of local schools, local firm, or households replicated any green models demonstrated by the HEI?"
+              }
+            </Typography>
+            <Typography
+              variant="h5"
+              sx={{ fontWeight: 600, color: "text.secondary" }}
+            >
+              {formData?.greenAudits?.replicatedGreenModels?.noOfReplications ||
+                "0"}
+            </Typography>
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.greenAudits?.replicatedGreenModels
+                  ?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </Box>
+        </Grid>
       </Grid>
     </Grid>
   );

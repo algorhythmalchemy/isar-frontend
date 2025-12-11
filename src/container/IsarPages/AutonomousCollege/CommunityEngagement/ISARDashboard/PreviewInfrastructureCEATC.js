@@ -14,16 +14,19 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-
 import NaaCLoader from "@/components/NaaCLoader";
-
 import { PreviewFile } from "@/lib/axiosApiServices";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 
 const PreviewInfrastructureCEATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -111,6 +114,8 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
   const essentialFacilitiesLabels = [
     "Teaching Laboratories",
     "Research labs",
+    "Facilities/Resources sharing with community",
+    "Infrastructure/facilities for social wellbeing training",
     "Smart classrooms",
     "Hostel",
     "Canteen",
@@ -155,7 +160,7 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
         </TableHead>
         <TableBody>
           {data?.map((facility, index) => {
-            const isSrNo9 = index === 8; // zero-based index 8 means Sr. No. 9
+            const isSrNo9 = index === 12; // zero-based index 8 means Sr. No. 9
             return (
               <TableRow key={facility?.facilityId}>
                 <TableCell>{index + 1}</TableCell>
@@ -242,7 +247,7 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               }
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
@@ -285,7 +290,7 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                      "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -333,9 +338,11 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -400,9 +407,11 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -467,7 +476,7 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -610,7 +619,7 @@ const PreviewInfrastructureCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
+                "3.5.1 The institution has Divyangjan-friendly, barrier- free environment facilities like"
               }
             </Typography>
             {renderSelectedOptions(

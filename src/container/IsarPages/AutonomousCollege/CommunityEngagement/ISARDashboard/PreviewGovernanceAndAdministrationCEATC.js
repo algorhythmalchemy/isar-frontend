@@ -117,6 +117,11 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {"7.1 Institutional Development Plan"}
             </Typography>
+            <Typography variant="subtitle1" gutterBottom>
+              {
+                "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
+              }
+            </Typography>
             {renderSelectedOptions(
               formData?.institutionalDevelopmentPlan?.supportingDocuments
             )}
@@ -148,6 +153,11 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.2 Effective Leadership"}
+            </Typography>
+            <Typography variant="subtitle1" gutterBottom>
+              {
+                "7.2.1 Effective leadership is reflected in various Institutional practices through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.effectiveLeadership?.supportingDocuments
@@ -183,7 +193,7 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are:"
+                "7.3.1 The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
               }
             </Typography>
             {renderSelectedOptions(
@@ -220,7 +230,7 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has effective welfare measures for teaching and nonteaching staff which include the following:"
+                "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -289,7 +299,7 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has the following redressal cells to resolve grievances"
+                "7.6.1 The Institution has the following redressal cells to resolve grievances"
               }
             </Typography>
             {renderSelectedOptions(
@@ -326,7 +336,7 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through:"
+                "7.7.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
               }
             </Typography>
             {renderSelectedOptions(formData?.egovernance?.supportingDocuments)}
@@ -361,7 +371,7 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The University promotes national and/or international Collaborations through"
+                "7.8.1 The University promotes national and/or international Collaborations through"
               }
             </Typography>
             <TableContainer
@@ -397,6 +407,9 @@ const PreviewGovernanceAndAdministrationCEATC = ({ formData }) => {
                         "Mentorship programmes",
                         "Research Collaboration",
                         "Industry/Community collaboration",
+                        "Community & Services collaboration programs with NGO",
+                        "Collaborative programs for community service",
+                        "	None of the above",
                       ];
 
                       return (

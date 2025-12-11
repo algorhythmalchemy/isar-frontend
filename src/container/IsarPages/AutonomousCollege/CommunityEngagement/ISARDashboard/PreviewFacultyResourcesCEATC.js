@@ -89,7 +89,7 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"2.1 Faculty-Student Ratio"}
+              {"2.1.1 Faculty-Student Ratio (Auto Calculated)"}
             </Typography>
             <Typography variant="subtitle2" gutterBottom>
               (Auto-calculated value based on the formula)
@@ -130,14 +130,19 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
+                    }
+                  </Typography> */}
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
                       "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
                     }
                   </Typography>
-                  <Typography variant="subtitle2">
+                  <Typography variant="subtitle1" gutterBottom>
                     {
-                      "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.BSuperspeciality/LL.D/D.Sc./D.Litt. during the last three years"
+                      "Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -194,12 +199,12 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
                     border: "1px solid #BDBDBD",
                   }}
                 >
-                  <Typography variant="subtitle1" gutterBottom color="primary">
+                  {/* <Typography variant="subtitle1" gutterBottom color="primary">
                     {"2.2.2 Average Experience"}
-                  </Typography>
-                  <Typography variant="subtitle2">
+                  </Typography> */}
+                  <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
+                      "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -247,6 +252,66 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
                   </Box>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.3 Percentage of teachers having Experience in community engagement"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityCommunityEngagementDto?.averageCommunityEngagementExperiencePercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.2.3.1 Number of full-time teachers having Experience in community engagement"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityCommunityEngagementDto
+                      ?.noOfCommunityEngagementExperienceTeachers || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.facultyQualityCommunityEngagementDto
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -280,7 +345,7 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                      "Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -342,6 +407,43 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
                       "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
                     }
                   </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyDevelopmentTrainingDto?.facultySponsoredForTrainingPercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                  {/* <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.facultyDevelopmentTrainingDto
+                        ?.supportingDocuments
+                    )}
+                  </Box> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.3.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                    }
+                  </Typography>
                   <Typography
                     variant="h5"
                     sx={{ fontWeight: 600, color: "text.secondary" }}
@@ -355,6 +457,66 @@ const PreviewFacultyResourcesCEATC = ({ formData }) => {
                     </Typography>
                     {renderDocuments(
                       formData?.facultyDevelopmentTrainingDto
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.3.3 Percentage of faculty who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE)"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle2" gutterBottom>
+                    (Auto-calculated value based on the formula)
+                  </Typography>
+                  {/* <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyQualityCommunityEngagementDto?.averageCommunityEngagementExperiencePercentage?.toFixed(
+                      2
+                    ) || "0"}
+                    %
+                  </Typography> */}
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "2.3.3.1 Number of faculty members who attended FDPs related to Institutional Social Responsibility (ISR) and Community Engagement (CE)"
+                    }
+                  </Typography>
+                  <Typography
+                    variant="h5"
+                    sx={{ fontWeight: 600, color: "text.secondary" }}
+                  >
+                    {formData?.facultyDevelopmentCommunityEngagementDto
+                      ?.facultyAttendedCommunityEngagementCount || "0"}
+                  </Typography>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.facultyDevelopmentCommunityEngagementDto
                         ?.supportingDocuments
                     )}
                   </Box>

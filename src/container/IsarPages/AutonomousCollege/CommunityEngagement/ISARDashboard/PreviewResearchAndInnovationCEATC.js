@@ -19,9 +19,15 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewResearchAndInnovationCEATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
 
   const formatDisplayValue = (value, fieldType) => {
     if (value === null || value === undefined || value === "") return "N/A";
@@ -110,7 +116,7 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                      "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -130,9 +136,11 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -173,7 +181,7 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                      "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -193,18 +201,16 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>
-                            {
-                              "Number of sanctioned seats in the first year of various programmes"
-                            }
-                          </TableCell>
+                          <TableCell>{"Grants (INR in Lakhs)"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.externalResearchGrants?.grantsReceived
@@ -221,6 +227,75 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                             {
                               formData?.externalResearchGrants?.grantsReceived
                                 ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "3. Number of projects in collaboration with community-based participatory research."
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of projects in collaboration with community based participatory research"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants
+                                ?.communityProjectsCount?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants
+                                ?.communityProjectsCount?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants
+                                ?.communityProjectsCount?.year3
                             }
                           </TableCell>
                         </TableRow>
@@ -335,6 +410,39 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                   </Grid>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Grid container spacing={1}>
+                    <Grid size={{ xs: 12 }}>
+                      <Box p={1}>
+                        <Typography
+                          variant="subtitle1"
+                          gutterBottom
+                          color="primary"
+                        >
+                          {
+                            "9.2.3 No of publication focusing on social science research, water, health, climate change, crisis"
+                          }
+                        </Typography>
+                        <Typography
+                          variant="h5"
+                          sx={{ fontWeight: 600, color: "text.secondary" }}
+                        >
+                          {formData?.researchPublications?.publicationsCount ||
+                            "0"}
+                        </Typography>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Grid>
             </Grid>
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2" gutterBottom>
@@ -442,7 +550,7 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "9.4.1 Number of consultancy projects and their revenue during the last three years"
+                      "9.4.1 Number of community based consultancy projects and their revenue during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -454,7 +562,7 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "9.4.1.1 Number of consultancy projects year-wise during the last three years"
+                            "9.4.1.1 Number of community based consultancy projects year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -474,9 +582,11 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -536,16 +646,18 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
                                   {
-                                    "Number of sanctioned seats in the first year of various programmes"
+                                    "Revenue Generated through consultancy projects (INR in Lakhs)"
                                   }
                                 </TableCell>
                                 <TableCell align="right">
@@ -586,7 +698,7 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                      "9.4.2 Number of training and social welfare programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years."
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -598,7 +710,7 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "9.4.2.1 Number of training programmes year-wise during the last three years"
+                            "9.4.2.1 Number of training and social welfare programmes year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -618,15 +730,17 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {"Number of consultancy projects"}
+                                  {"Number of Training Programmes conducted"}
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -680,9 +794,11 @@ const PreviewResearchAndInnovationCEATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>

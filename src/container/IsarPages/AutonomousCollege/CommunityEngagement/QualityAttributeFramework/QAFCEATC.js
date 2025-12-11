@@ -1099,6 +1099,7 @@ const QAFCEATC = () => {
           id: "8.3",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          communalHarmonyAwardsCount: stepValues?.form8Student32,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
         // learningExperienceSurvey: {
