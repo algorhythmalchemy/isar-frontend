@@ -1411,14 +1411,14 @@ export const UploadImges = async (payload) => {
 
 export const getSupportData = async (pageno, size) => {
   const token = getAuthToken();
-  const path = `/api/auth/isar/university/getHelpRequests?pageno=${pageno}&size=${size}`;
+  const path = `/auth/isar/university/getHelpRequests?pageno=${pageno}&size=${size}`;
   const res = await axiosInstance(BASE_URL_STG, token).get(path);
   return res && res.data ? res.data : null;
 };
 
 export const UpadateSupportAnswer = async (payload) => {
   const token = getAuthToken();
-  const path = `/api/auth/isar/university/answerHelpQuestion`;
+  const path = `/auth/isar/university/answerHelpQuestion`;
   const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
   return res && res.data ? res.data : null;
 };
