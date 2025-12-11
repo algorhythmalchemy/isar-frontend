@@ -1,8 +1,24 @@
 import { useAuth } from "@/context/AuthContext";
-import { UNIVERSITY_SOB } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { useRouter } from "next/router";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  affiliatedVarientMap,
+  autonomousVarientMap,
+  UNIVERSITY_SOB,
+  universityVarientMap,
+} from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
+
+// Dialog Imports
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Typography,
+} from "@mui/material";
 
 // UNIVERSITY Components
 import ExtendedProfileHSU from "./University/HealthScience/ExtendedProfile/ExtendedProfileHSU";
@@ -33,80 +49,141 @@ import ExtendedProfileMLTATC from "./AutonomousCollege/MultidisciplinaryEducatio
 import ExtendedProfileRSATC from "./AutonomousCollege/ResearchIntensive/ExtendedProfile/ExtendedProfileRSATC";
 import ExtendedProfileRARATC from "./AutonomousCollege/RuralAndRemote/ExtendedProfile/ExtendedProfileRARATC";
 import ExtendedProfileTEIATC from "./AutonomousCollege/TeachingIntensive/ExtendedProfile/ExtendedProfileTEIATC";
+import { isarFormStatusChecked } from "./ISARAPIServices";
+
+const universityMap = {
+  university: ExtendedProfileU,
+  [UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE]: ExtendedProfileCEU,
+  [UNIVERSITY_SOB.HEALTH_SCIENCE]: ExtendedProfileHSU,
+  [UNIVERSITY_SOB.LEGAL_EDUCATION]: ExtendedProfileLEU,
+  [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
+    ExtendedProfileMLTU,
+  [UNIVERSITY_SOB.RESEARCH_INTENSIVE]: ExtendedProfileRSU,
+  [UNIVERSITY_SOB.RURAL_AND_REMOTE]: ExtendedProfileRARU,
+  [UNIVERSITY_SOB.SKILL_INTENSIVE]: ExtendedProfileSKU,
+  [UNIVERSITY_SOB.TEACHING_INTENSIVE]: ExtendedProfileTEIU,
+};
+
+const affiliatedMap = {
+  "community engagement and service": ExtendedProfileCEAFC,
+  general: ExtendedProfileAFC,
+  "health science": ExtendedProfileHSAFC,
+  "legal education": ExtendedProfileLEAFC,
+  "multi disciplinary education and research intensive": ExtendedProfileMDAFC,
+  "research intensive": ExtendedProfileRIAFC,
+  "rural and remote location": ExtendedProfileRRAFC,
+  "teacher education": ExtendedProfileTEAFC,
+  "teaching intensive": ExtendedProfileTEIAFC,
+};
+
+const autonomousMap = {
+  "community engagement and service": ExtendedProfileCEATC,
+  general: ExtendedProfileATC,
+  "multi disciplinary education and research intensive": ExtendedProfileMLTATC,
+  "research intensive": ExtendedProfileRSATC,
+  "rural and remote location": ExtendedProfileRARATC,
+  "teaching intensive": ExtendedProfileTEIATC,
+};
 
 function IsarExtendedProfile() {
   const router = useRouter();
   const { instituteData } = useAuth();
+  const [openDialog, setOpenDialog] = useState(false);
+  const [formStatus, setFormStatus] = useState(null);
+  const [loader, setLoader] = useState(false);
 
-  // ---------- UNIVERSITY MAP ----------
-  const universityMap = {
-    [UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE]: ExtendedProfileCEU,
-    [UNIVERSITY_SOB.HEALTH_SCIENCE]: ExtendedProfileHSU,
-    [UNIVERSITY_SOB.LEGAL_EDUCATION]: ExtendedProfileLEU,
-    [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
-      ExtendedProfileMLTU,
-    [UNIVERSITY_SOB.RESEARCH_INTENSIVE]: ExtendedProfileRSU,
-    [UNIVERSITY_SOB.RURAL_AND_REMOTE]: ExtendedProfileRARU,
-    [UNIVERSITY_SOB.SKILL_INTENSIVE]: ExtendedProfileSKU,
-    [UNIVERSITY_SOB.TEACHING_INTENSIVE]: ExtendedProfileTEIU,
-  };
-
-  // ---------- AFFILIATED COLLEGE MAP ----------
-  const affiliatedMap = {
-    "community engagement and service": ExtendedProfileCEAFC,
-    general: ExtendedProfileAFC,
-    "health science": ExtendedProfileHSAFC,
-    "legal education": ExtendedProfileLEAFC,
-    "multi disciplinary education and research intensive": ExtendedProfileMDAFC,
-    "research intensive": ExtendedProfileRIAFC,
-    "rural and remote location": ExtendedProfileRRAFC,
-    "teacher education": ExtendedProfileTEAFC,
-    "teaching intensive": ExtendedProfileTEIAFC,
-  };
-
-  // ---------- AUTONOMOUS MAP ----------
-  const autonomousMap = {
-    "community engagement and service": ExtendedProfileCEATC,
-    general: ExtendedProfileATC,
-    "multi disciplinary education and research intensive":
-      ExtendedProfileMLTATC,
-    "research intensive": ExtendedProfileRSATC,
-    "rural and remote location": ExtendedProfileRARATC,
-    "teaching intensive": ExtendedProfileTEIATC,
-  };
-
-  // Safe lowercase values
   const type = instituteData?.institutionType?.toLowerCase() ?? "";
   const discipline = instituteData?.instituteDiscipline?.toLowerCase() ?? "";
   const subCategory = instituteData?.subCategory?.toLowerCase() ?? "";
 
-  // Memoize selected component
+  // 🔹 Load Form Status
+  useEffect(() => {
+    if (!instituteData) return;
+    const loadStatus = async () => {
+      let status;
+      if (type === "university") {
+        status = await isarFormStatusChecked(
+          universityVarientMap[discipline],
+          instituteData?.instituteId
+        );
+      } else if (type === "college" && subCategory === "affiliated college") {
+        status = await isarFormStatusChecked(
+          affiliatedVarientMap[discipline],
+          instituteData?.instituteId
+        );
+      } else {
+        status = await isarFormStatusChecked(
+          autonomousVarientMap[discipline],
+          instituteData?.instituteId
+        );
+      }
+      setFormStatus(status);
+    };
+
+    loadStatus();
+  }, [instituteData]);
+
+  // 🔹 Show Dialog When Executive Summary / Extended Profile Missing
+  useEffect(() => {
+    if (!formStatus) return;
+    if (!formStatus.executiveSummary) {
+      setOpenDialog(true);
+      setLoader(true);
+    } else {
+      setOpenDialog(false);
+      setLoader(false);
+    }
+  }, [formStatus]);
+
+  // 🔹 Map Selection (PURE — NO SIDE EFFECTS)
   const SelectedComponent = useMemo(() => {
     if (!instituteData) return null;
+    setLoader(false);
 
     if (type === "university") {
-      return universityMap[discipline] || ExtendedProfileU;
+      setLoader(false);
+      return universityMap[discipline] || null;
     }
 
     if (type === "college") {
-      return subCategory === "affiliated college"
-        ? affiliatedMap[discipline]
-        : autonomousMap[discipline];
+      if (subCategory === "affiliated college") {
+        setLoader(false);
+        return affiliatedMap[discipline] || null;
+      } else {
+        setLoader(false);
+        return autonomousMap[discipline] || null;
+      }
     }
 
     return null;
-  }, [type, discipline, subCategory]);
+  }, [instituteData]);
 
-  // Redirect if invalid type
-  useEffect(() => {
-    if (!SelectedComponent) {
-      router.push(routes.UNAUTHORIZED);
-    }
-  }, [SelectedComponent, router]);
+  return (
+    <>
+      {loader && <NaaCLoader />}
+      {/* Dialog Box */}
+      <Dialog open={openDialog} onClose={() => {}} disableEscapeKeyDown>
+        <DialogTitle>Action Required</DialogTitle>
 
-  if (!SelectedComponent) return null;
+        <DialogContent>
+          <Typography>Please fill the Executive Summary.</Typography>
+        </DialogContent>
 
-  return <SelectedComponent />;
+        <DialogActions>
+          <Button
+            variant="contained"
+            onClick={() => {
+              router.push(routes.ISAR_EXECUTIVE_SUMMARY);
+              setLoader(false);
+            }}
+          >
+            OK
+          </Button>
+        </DialogActions>
+      </Dialog>
+      {!openDialog && <SelectedComponent />}
+    </>
+  );
 }
 
 export default IsarExtendedProfile;

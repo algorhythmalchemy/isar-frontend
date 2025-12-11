@@ -179,9 +179,9 @@ export const sidebarItems = [
         text: "isar_profile",
         path: routes?.ISAR_PROFILE,
       },
-      { text: "isar_executive_summary", path: routes?.ISAR },
-      { text: "isar_extended_profile", path: routes?.ISAR },
-      { text: "isar_qaf", path: routes?.ISAR },
+      { text: "isar_executive_summary", path: routes?.ISAR_EXECUTIVE_SUMMARY },
+      { text: "isar_extended_profile", path: routes?.ISAR_EXTENDED_PROFILE },
+      { text: "isar_qaf", path: routes?.ISAR_QAF_FORM },
       {
         text: "isar_sss",
         path: routes?.ISAR_STUDENT_DETAILS,

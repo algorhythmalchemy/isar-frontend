@@ -1,8 +1,23 @@
 import { useAuth } from "@/context/AuthContext";
-import { UNIVERSITY_SOB } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { useRouter } from "next/router";
 import { useEffect, useMemo } from "react";
+import {
+  affiliatedVarientMap,
+  autonomousVarientMap,
+  UNIVERSITY_SOB,
+  universityVarientMap,
+} from "@/utils/constant";
+
+// Dialog Imports
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  Typography,
+} from "@mui/material";
 
 // UNIVERSITY Components
 import PreviewQAFCEU from "./University/CommunityEngagement/ISARDashboard/ISARDashboardCEU";
@@ -33,10 +48,26 @@ import PreviewQAFMLTATC from "./AutonomousCollege/MultidisciplinaryEducation/ISA
 import PreviewQAFRSATC from "./AutonomousCollege/ResearchIntensive/ISARDashboard/ISARDashboardRSATC";
 import PreviewQAFRARATC from "./AutonomousCollege/RuralAndRemote/ISARDashboard/ISARDashboardRARATC";
 import PreviewQAFTEIATC from "./AutonomousCollege/TeachingIntensive/ISARDashboard/ISARDashboardTEIATC";
+import { isarFormStatusChecked } from "./ISARAPIServices";
 
 function IsarDashboardPage() {
   const router = useRouter();
   const { instituteData } = useAuth();
+
+  const [openDialog, setOpenDialog] = useState(false);
+  const [formStatus, setFormStatus] = useState(null);
+
+  const getStatus = async (varient) => {
+    try {
+      const res = await isarFormStatusChecked(
+        varient,
+        instituteData?.instituteId
+      );
+      return res;
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   // ---------- UNIVERSITY MAP ----------
   const universityMap = {
@@ -79,23 +110,58 @@ function IsarDashboardPage() {
   const discipline = instituteData?.instituteDiscipline?.toLowerCase() ?? "";
   const subCategory = instituteData?.subCategory?.toLowerCase() ?? "";
 
-  // Memoize selected component
+  // Load form status asynchronously
+  useEffect(() => {
+    const load = async () => {
+      let status;
+
+      if (type === "university") {
+        status = await getStatus(universityVarientMap[discipline]);
+      } else if (type === "college" && subCategory === "affiliated college") {
+        status = await getStatus(affiliatedVarientMap[discipline]);
+      } else {
+        status = await getStatus(autonomousVarientMap[discipline]);
+      }
+
+      setFormStatus(status);
+    };
+
+    if (instituteData) {
+      load();
+    }
+  }, [type, discipline, subCategory]);
+
   const SelectedComponent = useMemo(() => {
     if (!instituteData) return null;
 
+    // UNIVERSITY
     if (type === "university") {
-      return universityMap[discipline] || PreviewQAFU;
+      if (formStatus && !formStatus.executiveSummary) {
+        setOpenDialog(true);
+        return null;
+      }
+      return universityMap[discipline] || ExtendedProfileU;
     }
 
+    // AFFILIATED COLLEGE
     if (type === "college") {
-      return subCategory === "affiliated college"
-        ? affiliatedMap[discipline]
-        : autonomousMap[discipline];
+      if (subCategory === "affiliated college") {
+        if (formStatus && !formStatus.executiveSummary) {
+          setOpenDialog(true);
+          return null;
+        }
+        return affiliatedMap[discipline];
+      } else {
+        if (formStatus && !formStatus.executiveSummary) {
+          setOpenDialog(true);
+          return null;
+        }
+        return autonomousMap[discipline];
+      }
     }
 
     return null;
-  }, [type, discipline, subCategory]);
-
+  }, [formStatus, type, discipline, subCategory]);
   // Redirect if invalid type
   useEffect(() => {
     if (!SelectedComponent) {
@@ -105,7 +171,31 @@ function IsarDashboardPage() {
 
   if (!SelectedComponent) return null;
 
-  return <SelectedComponent />;
+  return (
+    <>
+      {/* Dialog Box */}
+      <Dialog open={openDialog} onClose={() => {}} disableEscapeKeyDown>
+        <DialogTitle>Action Required</DialogTitle>
+
+        <DialogContent>
+          <Typography>Please fill the Executive Summary.</Typography>
+        </DialogContent>
+
+        <DialogActions>
+          <Button
+            variant="contained"
+            onClick={() => {
+              router.push(routes.ISAR_EXECUTIVE_SUMMARY);
+            }}
+          >
+            OK
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <SelectedComponent />
+    </>
+  );
 }
 
 export default IsarDashboardPage;

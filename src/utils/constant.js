@@ -68,3 +68,39 @@ export const API_VARIANT_TYPE = {
 };
 
 export const LOCAL_YEAR_DATA = ["Year-1", "Year-2", "Year-3"];
+
+export const universityVarientMap = {
+  general: "university",
+  "health science": "health-science-university",
+  "skill intensive": "skill-intensive-university",
+  "legal education": "legal-education-university",
+  "research intensive": "research-intensive-university",
+  "community engagement and service": "community-engagement-university",
+  "teaching intensive": "teaching-intensive-university",
+  "multi disciplinary education and research intensive":
+    "multidisciplinary-education-university",
+  "rural and remote location": "ruralandremote-university",
+};
+
+export const affiliatedVarientMap = {
+  "community engagement and service": "community-engagement-affiliated-college",
+  general: "affiliated-college",
+  "health science": "health-science-affiliated-college",
+  "legal education": "legal-education-affiliated-college",
+  "multi disciplinary education and research intensive":
+    "multidisciplinary-education-affiliated-college",
+  "research intensive": "research-intensive-affiliated-college",
+  "rural and remote location": "ruralandremote-affiliated-college",
+  "teacher education": "teacher-education-affiliated-college",
+  "teaching intensive": "teaching-intensive-affiliated-college",
+};
+
+export const autonomousVarientMap = {
+  "community engagement and service": "community-engagement-autonomouscollege",
+  general: "autonomous-college",
+  "multi disciplinary education and research intensive":
+    "multidisciplinary-education-autonomouscollege",
+  "research intensive": "research-intensive-autonomouscollege",
+  "rural and remote location": "ruralandremote-autonomouscollege",
+  "teaching intensive": "teaching-intensive-autonomouscollege",
+};
