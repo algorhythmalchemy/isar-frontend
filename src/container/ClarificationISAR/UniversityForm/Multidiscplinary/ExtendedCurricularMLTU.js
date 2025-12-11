@@ -111,8 +111,6 @@ const ExtendedCurricularMLTU = ({
       if (res) {
         setCountValue(6);
 
-        onFormLoadComplete();
-
         // setFieldValue(
         //   "form6Field7",
         //   res?.sportsParticipation?.percentageOfStudentParticipated

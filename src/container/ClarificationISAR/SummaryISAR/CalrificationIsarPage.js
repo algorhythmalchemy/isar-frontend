@@ -71,7 +71,7 @@ function ClarificationIsarPage() {
     [UNIVERSITY_SOB.TEACHING_INTENSIVE]: TeachingIntensiveU,
     [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
       MultidiscplinaryU,
-    [UNIVERSITY_SOB.RURAL_AND_REMOTE]: RuralAndRemoteU,
+    [UNIVERSITY_SOB.RURAL_AND_REMOTE_LOCATION]: RuralAndRemoteU,
   };
 
   const AffiliatedCollegeComponents = {

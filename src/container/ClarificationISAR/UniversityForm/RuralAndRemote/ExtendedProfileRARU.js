@@ -534,7 +534,7 @@ function ExtendedProfileRARU({
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
-                {form0Field4Doc.value.map((item, idx) => (
+                {form0Field4Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
