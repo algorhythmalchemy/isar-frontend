@@ -20,10 +20,20 @@ import NaaCLoader from "@/components/NaaCLoader";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
+  };
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -115,7 +125,7 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"10.1 Community Activities"}
+              {"10.1 Community Activities/Promotion of SDGs"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -161,9 +171,11 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -228,9 +240,11 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -314,9 +328,11 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -381,9 +397,11 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -434,6 +452,124 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
             </Box>
           </CardContent>
         </Card>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.3 HEI’s intervention led to green livelihood opportunities in the rural/remote location"
+              }
+            </Typography>
+            {renderSelectedOptions(
+              formData?.communityActivities?.livelihoodOppurtunities
+                ?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.communityActivities?.livelihoodOppurtunities
+                  ?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
+              }
+            </Typography>
+            {renderSelectedOptions(
+              formData?.communityActivities?.economicBenefits
+                ?.supportingDocuments
+            )}
+            <Box sx={{ mt: 1 }}>
+              <Typography variant="subtitle2" gutterBottom>
+                {"Supporting Documents"}:
+              </Typography>
+              {renderDocuments(
+                formData?.communityActivities?.economicBenefits
+                  ?.supportingDocuments,
+                true
+              )}
+            </Box>
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.5 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning?"
+              }
+            </Typography>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
+              {"Answer"}:{" "}
+              {renderYesNo(
+                formData?.communityActivities?.localPolicyInfluence
+                  ?.hasInfluenced
+              )}
+            </Typography>
+            {formData?.communityActivities?.localPolicyInfluence
+              ?.hasInfluenced && (
+              <Box sx={{ mt: 1 }}>
+                <Typography variant="subtitle2" gutterBottom>
+                  {"Supporting Documents"}:
+                </Typography>
+                {renderDocuments(
+                  formData?.communityActivities?.localPolicyInfluence
+                    ?.supportingDocuments
+                )}
+              </Box>
+            )}
+          </Box>
+        </Grid>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.1.6 Number of Sustainable Development Goals (SDGs) addressed by HEI through rural/remote location community initiatives?"
+              }
+            </Typography>
+            <Typography
+              variant="h5"
+              sx={{ fontWeight: 600, color: "text.secondary" }}
+            >
+              {formData?.communityActivities?.sustainableDevelopmentGoals
+                ?.addressedGoals || "0"}
+            </Typography>
+          </Box>
+        </Grid>
       </Grid>
 
       {/* 10.2 Water Conservation and Waste Management */}
@@ -530,7 +666,7 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
               }
             </Typography>
             {renderSelectedOptions(
@@ -548,6 +684,39 @@ const PreviewSustainabilityOutcomesRARATC = ({ formData }) => {
             </Box>
           </CardContent>
         </Card>
+        <Grid size={{ xs: 12 }} my={2}>
+          <Box
+            sx={{
+              p: 2,
+              backgroundColor: "#fff",
+              borderRadius: 3,
+              border: "1px solid #BDBDBD",
+            }}
+          >
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "10.4.2 Does HEI publish a Newsletter covering rural and remote areas activities?"
+              }
+            </Typography>
+            <Typography variant="body1" sx={{ fontWeight: 600 }}>
+              {"Answer"}:{" "}
+              {renderYesNo(
+                formData?.greenAudits?.newsletterPublication?.isPublished
+              )}
+            </Typography>
+            {formData?.greenAudits?.newsletterPublication?.isPublished && (
+              <Box sx={{ mt: 1 }}>
+                <Typography variant="subtitle2" gutterBottom>
+                  {"Supporting Documents"}:
+                </Typography>
+                {renderDocuments(
+                  formData?.greenAudits?.newsletterPublication
+                    ?.supportingDocuments
+                )}
+              </Box>
+            )}
+          </Box>
+        </Grid>
       </Grid>
     </Grid>
   );

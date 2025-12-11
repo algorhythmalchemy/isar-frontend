@@ -14,7 +14,6 @@ import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -62,7 +61,6 @@ const SustainabilityOutcomesATC = lazy(() =>
 const UniquenessImpactATC = lazy(() => import("./UniquenessImpactRARATC"));
 
 const QAFRARATC = () => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -1056,6 +1054,7 @@ const QAFRARATC = () => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          studentAdmittedInRuralAndRemoteProgram: stepValues?.form8Student18[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {

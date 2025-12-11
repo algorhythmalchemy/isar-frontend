@@ -313,7 +313,7 @@ const PreviewExtendedCurricularRARATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
+                      "6.5.1 Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -341,7 +341,7 @@ const PreviewExtendedCurricularRARATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
+                      "6.5.1.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -361,15 +361,9 @@ const PreviewExtendedCurricularRARATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Level"}</TableCell>
-                          <TableCell align="right">
-                            {"State W1 (0.4)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"Regional W2 (0.3)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"National W3 (0.3)"}
-                          </TableCell>
+                          <TableCell align="right">{"State"}</TableCell>
+                          <TableCell align="right">{"Regional"}</TableCell>
+                          <TableCell align="right">{"National "}</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -541,7 +535,7 @@ const PreviewExtendedCurricularRARATC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.3"}
+                    {"6.6.3 Adoption of villages (such as UBA)"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.villageAdopted

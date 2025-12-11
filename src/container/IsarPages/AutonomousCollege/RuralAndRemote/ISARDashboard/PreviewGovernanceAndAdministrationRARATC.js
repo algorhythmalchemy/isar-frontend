@@ -117,6 +117,11 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
             <Typography variant="h6" gutterBottom color="primary">
               {"7.1 Institutional Development Plan"}
             </Typography>
+            <Typography variant="subtitle1" gutterBottom color="primary">
+              {
+                "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+              }
+            </Typography>
             {renderSelectedOptions(
               formData?.institutionalDevelopmentPlan?.supportingDocuments
             )}
@@ -148,6 +153,11 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
               {"7.2 Effective Leadership"}
+            </Typography>
+            <Typography variant="h6" gutterBottom color="primary">
+              {
+                "7.2 Effective leadership is reflected in various Institutional practices through"
+              }
             </Typography>
             {renderSelectedOptions(
               formData?.effectiveLeadership?.supportingDocuments
@@ -220,7 +230,7 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The Institution has effective welfare measures for teaching and nonteaching staff which include the following:"
+                "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
               }
             </Typography>
             {renderSelectedOptions(
@@ -397,6 +407,8 @@ const PreviewGovernanceAndAdministrationRARATC = ({ formData }) => {
                         "Mentorship programmes",
                         "Research Collaboration",
                         "Industry/Community collaboration",
+                        "Community & Services collaboration programs with NGO",
+                        "Collaborative programs for community service",
                       ];
 
                       return (

@@ -20,10 +20,16 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 
 const PreviewInfrastructureRARATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -123,14 +129,10 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
 
   const auxiliaryFacilitiesLabels = [
     "Language lab",
-    "Auditoriums",
-    "Gymnasium",
     "Seminar halls",
     "Health and wellness center",
     "Guest House",
     "Transportation facilities",
-    "Museum",
-    "Artifacts (classification in terms of academic/non‑curriculum/Area)",
   ];
 
   const renderEssentialTable = (data) => (
@@ -242,7 +244,7 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
               }
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
@@ -285,7 +287,7 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                      "Percentage expenditure for purchase/subscription of books, e-books and digital resources/offline digital books during last three years (INR in lakhs)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -313,7 +315,7 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                      "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books year-wise during last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -333,16 +335,19 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)"
+                              "Expenditure on purchase/subscription of books, e-books and digital resources/offline digital books added (INR in Lakhs)"
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -380,7 +385,7 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                      "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -400,9 +405,12 @@ const PreviewInfrastructureRARATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
