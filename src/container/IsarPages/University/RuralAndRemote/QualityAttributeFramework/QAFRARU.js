@@ -665,7 +665,7 @@ const QAFRARU = () => {
           },
         });
         setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
-        router.push(routes?.ISAR_RAR_UNIVERSITY_STUDENT_DETAILS);
+        router.push(routes?.ISAR_STUDENT_DETAILS);
       }
     } catch (err) {
       notify({
