@@ -163,10 +163,19 @@ function IsarExtendedProfile() {
       {loader && <NaaCLoader />}
       {/* Dialog Box */}
       <Dialog open={openDialog} onClose={() => {}} disableEscapeKeyDown>
-        <DialogTitle>Action Required</DialogTitle>
+        <DialogTitle
+          sx={{
+            color: "red",
+          }}
+        >
+          Action Required
+        </DialogTitle>
 
         <DialogContent>
-          <Typography>Please fill the Executive Summary.</Typography>
+          <Typography>
+            Please fill out the Executive Summary before proceeding to the
+            Extended Profile.
+          </Typography>
         </DialogContent>
 
         <DialogActions>

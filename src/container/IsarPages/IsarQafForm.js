@@ -184,7 +184,7 @@ function IsarQafForm() {
         <DialogContent>
           <Typography>
             Please fill out the {formName} before proceeding to the Quality
-            Attribute Framework (QAF). Click OK to go to {formName}.
+            Attribute Framework (QAF).
           </Typography>
         </DialogContent>
 
