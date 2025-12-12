@@ -16,7 +16,12 @@ import {
   DialogContent,
   DialogActions,
   TextField,
+  Container,
 } from "@mui/material";
+import DashboardMeetings from "./DashboardMeeting";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import { BiSolidEdit } from "react-icons/bi";
+import { MdOutlineRemoveRedEye } from "react-icons/md";
 
 const ViewInstitutesDates = () => {
   // Dummy data
@@ -66,14 +71,11 @@ const ViewInstitutesDates = () => {
     if (isEditing) {
       // Save (update) logic
       setRows((prev) =>
-        prev.map((r) =>
-          r.ashiedId === selectedRow.ashiedId ? selectedRow : r
-        )
+        prev.map((r) => (r.ashiedId === selectedRow.ashiedId ? selectedRow : r))
       );
-       setOpen(false)
+      setOpen(false);
     }
     setIsEditing(!isEditing);
-   
   };
 
   const handleChange = (e) => {
@@ -85,28 +87,29 @@ const ViewInstitutesDates = () => {
   };
 
   return (
-    <Box sx={{ p: 3 }}>
+    <Container maxWidth="xl">
       <Typography variant="h5" fontWeight={600} mb={3}>
         Institute Meeting Dates
       </Typography>
-
       <TableContainer component={Paper} elevation={3}>
         <Table>
           <TableHead>
-            <TableRow sx={{ backgroundColor: "#f5f5f5" }}>
-              <TableCell sx={{ fontWeight: 600 }}>Institute</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>ASHIED ID</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>Final Meeting Date</TableCell>
-              {/* <TableCell sx={{ fontWeight: 600 }}>ORT1</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>ORT2</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>ORT3</TableCell> */}
-              <TableCell sx={{ fontWeight: 600}} >Action</TableCell>
+            <TableRow
+              sx={{ backgroundColor: "#f5f5f5", "& th": { fontWeight: 700 } }}
+            >
+              <TableCell>Institute</TableCell>
+              <TableCell>ASHIED ID</TableCell>
+              <TableCell>Final Meeting Date</TableCell>
+              {/* <TableCell>ORT1</TableCell>
+              <TableCell>ORT2</TableCell>
+              <TableCell>ORT3</TableCell> */}
+              <TableCell>Action</TableCell>
             </TableRow>
           </TableHead>
 
           <TableBody>
             {rows.map((row, index) => (
-              <TableRow key={index} hover>
+              <TableRow key={index} sx={{ "& td": { fontWeight: 600 } }}>
                 <TableCell>{row.institute}</TableCell>
                 <TableCell>{row.ashiedId}</TableCell>
                 <TableCell>{row.finalmeetingdate}</TableCell>
@@ -114,20 +117,56 @@ const ViewInstitutesDates = () => {
                 <TableCell>{row.ort2}</TableCell>
                 <TableCell>{row.ort3}</TableCell>*/}
                 <TableCell>
-                  <Box display={"flex"} gap={2}>
-                  <Button
-                    size="small"
-                    variant="contained"
-                    onClick={() => handleOpen(row)}
-                  >
-                    View / Edit
-                  </Button>
-                   <Button
-                    size="small"
-                    variant="outlined"
-                  >
-                   Join Meeting
-                  </Button>
+                  <Box display="flex" alignItems="center" gap={2}>
+                    {/* Eye + Divider + Edit */}
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1.2,
+                        color: "#0A1D4D",
+                        fontSize: 22,
+                      }}
+                    >
+                      <MdOutlineRemoveRedEye
+                        size={22}
+                        cursor="pointer"
+                        onClick={() => handleOpen(row)}
+                      />
+
+                      {/* Vertical Divider */}
+                      <Box
+                        sx={{
+                          width: "1px",
+                          height: "18px",
+                          backgroundColor: "#0A1D4D",
+                          opacity: 0.5,
+                        }}
+                      />
+
+                      <BiSolidEdit
+                        size={22}
+                        cursor="pointer"
+                        onClick={() => handleOpen(row)}
+                      />
+                    </Box>
+
+                    {/* Join Meeting Button */}
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      disabled
+                      sx={{
+                        borderColor: "#0A1D4D",
+                        color: "#0A1D4D",
+                        textTransform: "none",
+                        fontWeight: 600,
+                        borderRadius: "6px",
+                        px: 2,
+                      }}
+                    >
+                      Join Meeting
+                    </Button>
                   </Box>
                 </TableCell>
               </TableRow>
@@ -144,7 +183,9 @@ const ViewInstitutesDates = () => {
 
         <DialogContent dividers>
           {selectedRow && (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 1 }}>
+            <Box
+              sx={{ display: "flex", flexDirection: "column", gap: 2, mt: 1 }}
+            >
               <TextField
                 label="ASHIED ID"
                 value={selectedRow.ashiedId}
@@ -204,7 +245,7 @@ const ViewInstitutesDates = () => {
           </Button>
         </DialogActions>
       </Dialog>
-    </Box>
+    </Container>
   );
 };
 
