@@ -665,7 +665,7 @@ const QAFSKU = () => {
           },
         });
         setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
-        router.push(routes?.ISAR_SK_UNIVERSITY_STUDENT_DETAILS);
+        router.push(routes?.ISAR_PROFILE);
       }
     } catch (err) {
       notify({
