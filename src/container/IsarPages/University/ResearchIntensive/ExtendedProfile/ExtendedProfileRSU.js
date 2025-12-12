@@ -136,7 +136,7 @@ const ExtendedProfileRSU = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_RS_UNIVERSITY_QAF);
+          router.push(routes?.ISAR_QAF_FORM);
         }
       })
       .catch((err) => {
@@ -264,7 +264,7 @@ const ExtendedProfileRSU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_RS_UNIVERSITY_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [
