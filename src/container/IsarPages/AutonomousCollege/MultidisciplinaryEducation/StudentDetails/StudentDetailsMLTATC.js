@@ -387,7 +387,7 @@ const StudentDetailsMLTATC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_MLT_AUTO_COLLEGE_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [
