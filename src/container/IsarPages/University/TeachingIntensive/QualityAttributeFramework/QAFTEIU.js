@@ -665,7 +665,7 @@ const QAFTEIU = () => {
           },
         });
         setCheckQAFStatus((prev) => ({ ...prev, uniqueness: true }));
-        router.push(routes?.ISAR_TEI_UNIVERSITY_STUDENT_DETAILS);
+        router.push(routes?.ISAR_STUDENT_DETAILS);
       }
     } catch (err) {
       notify({
