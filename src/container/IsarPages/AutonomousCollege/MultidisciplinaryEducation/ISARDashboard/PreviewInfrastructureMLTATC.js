@@ -20,10 +20,20 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewInfrastructureMLTATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
+  const renderYesNo = (value) => {
+    if (value === true || value === "true") return "Yes";
+    if (value === false || value === "false") return "No";
+    return "Not Specified";
+  };
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -111,6 +121,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
   const essentialFacilitiesLabels = [
     "Teaching Laboratories",
     "Research labs",
+    "Flexible Learning Spaces for multidisciplinary and Interdisciplinary studies and Collaboration Hubs",
     "Smart classrooms",
     "Hostel",
     "Canteen",
@@ -155,7 +166,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
         </TableHead>
         <TableBody>
           {data?.map((facility, index) => {
-            const isSrNo9 = index === 8; // zero-based index 8 means Sr. No. 9
+            const isSrNo9 = index === 9; // zero-based index 8 means Sr. No. 9
             return (
               <TableRow key={facility?.facilityId}>
                 <TableCell>{index + 1}</TableCell>
@@ -242,7 +253,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
             </Typography>
             <Typography variant="subtitle1" color="text.secondary" gutterBottom>
               {
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               }
             </Typography>
             <Typography variant="h6" sx={{ mb: 1 }}>
@@ -285,7 +296,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                      "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -313,7 +324,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                      "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -333,9 +344,11 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -380,7 +393,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                      "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -400,9 +413,11 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -436,6 +451,29 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                   </TableContainer>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "3.2.2 Whether upgrade Libraries with specific resources are there to promote Multidisciplinary learning ?"
+                    }
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {"Answer"}:{" "}
+                    {renderYesNo(
+                      formData?.learningResources
+                        ?.upgradedLibraryForMultidisciplinaryLearning
+                    )}
+                  </Typography>
+                </Box>
+              </Grid>
             </Grid>
             <Box sx={{ mt: 1 }}>
               <Typography variant="subtitle2" gutterBottom>
@@ -467,7 +505,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Research resources available at the institution during the last three years"
+                "3.3.1 Research resources available at the institution during the last three years"
               }
             </Typography>
             {renderSelectedOptions(
@@ -569,7 +607,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "3.4.3 Number of desktops/laptops available for student’s usage"
+                      "3.4.2.1 Number of desktops/laptops available for student’s usage"
                     }
                   </Typography>
                   <Typography
@@ -610,7 +648,7 @@ const PreviewInfrastructureMLTATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution has Divyangjan-friendly, barrier- free environment facilities like:"
+                "3.5.1 The institution has Divyangjan-friendly, barrier- free environment facilities like:"
               }
             </Typography>
             {renderSelectedOptions(
