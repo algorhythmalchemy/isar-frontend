@@ -387,7 +387,7 @@ const StudentDetailsCEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_CE_COLLEGE_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [

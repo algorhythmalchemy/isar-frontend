@@ -387,7 +387,7 @@ const StudentDetailsLEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_LE_COLLEGE_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [

@@ -111,7 +111,7 @@ const ExecutiveSummaryTEAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_TE_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -168,7 +168,7 @@ const ExecutiveSummaryTEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_TE_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_PROFILE);
   };
 
   const noteItems = [

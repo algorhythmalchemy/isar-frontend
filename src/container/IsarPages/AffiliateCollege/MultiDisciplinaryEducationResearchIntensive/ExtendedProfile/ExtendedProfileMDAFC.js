@@ -121,7 +121,7 @@ const ExtendedProfileMDAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_MLT_COLLEGE_QAF);
+          router.push(routes?.ISAR_QAF_FORM);
         }
       })
       .catch((err) => {
@@ -213,7 +213,7 @@ const ExtendedProfileMDAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_MLT_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [

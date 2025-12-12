@@ -387,7 +387,7 @@ const StudentDetailsRARAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_RAR_COLLEGE_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [

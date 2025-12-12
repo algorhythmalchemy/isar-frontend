@@ -114,7 +114,7 @@ const ExtendedProfileHSAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_HS_COLLEGE_QAF);
+          router.push(routes?.ISAR_QAF_FORM);
         }
       })
       .catch((err) => {
@@ -206,7 +206,7 @@ const ExtendedProfileHSAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_HS_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [

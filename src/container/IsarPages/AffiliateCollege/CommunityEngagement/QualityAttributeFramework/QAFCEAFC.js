@@ -551,7 +551,7 @@ const QAFCEAFC = () => {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_CE_COLLEGE_STUDENT_DETAILS);
+        router.push(routes?.ISAR_STUDENT_DETAILS);
       }
     } catch (error) {
       console.error("Error submitting form:", err);

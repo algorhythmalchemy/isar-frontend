@@ -121,7 +121,7 @@ const ExtendedProfileRIAFC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_RS_COLLEGE_QAF);
+          router.push(routes?.ISAR_QAF_FORM);
         }
       })
       .catch((err) => {
@@ -213,7 +213,7 @@ const ExtendedProfileRIAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_RS_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [

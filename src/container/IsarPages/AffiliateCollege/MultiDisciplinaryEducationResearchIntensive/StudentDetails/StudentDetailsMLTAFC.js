@@ -387,7 +387,7 @@ const StudentDetailsMLTAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_MLT_COLLEGE_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [

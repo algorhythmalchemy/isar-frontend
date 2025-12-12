@@ -14,7 +14,6 @@ import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 
-
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
@@ -65,7 +64,6 @@ const SustainabilityOutcomesLEAFC = lazy(() =>
 const UniquenessImpactLEAFC = lazy(() => import("./UniquenessImpactLEAFC"));
 
 const QAFLEAFC = () => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -556,7 +554,7 @@ const QAFLEAFC = () => {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_LE_COLLEGE_STUDENT_DETAILS);
+        router.push(routes?.ISAR_STUDENT_DETAILS);
       }
     } catch (error) {
       console.error("Error submitting form:", err);

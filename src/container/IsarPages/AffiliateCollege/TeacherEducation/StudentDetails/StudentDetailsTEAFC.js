@@ -387,7 +387,7 @@ const StudentDetailsTEAFC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_TE_COLLEGE_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [
