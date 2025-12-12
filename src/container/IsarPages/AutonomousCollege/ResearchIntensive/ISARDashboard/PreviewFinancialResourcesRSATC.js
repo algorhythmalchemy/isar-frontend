@@ -19,10 +19,15 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewFinancialResourcesRSATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const formatDisplayValue = (value, fieldType) => {
     if (value === null || value === undefined || value === "") return "N/A";
     if (fieldType === "file") {
@@ -96,7 +101,7 @@ const PreviewFinancialResourcesRSATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"4.1 Ratio of Revenue Income Vs Revenue Expenditure"}
+              {"4.1.1 Ratio of Revenue Income Vs Revenue Expenditure"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -110,7 +115,7 @@ const PreviewFinancialResourcesRSATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
+                      "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -130,9 +135,11 @@ const PreviewFinancialResourcesRSATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -177,7 +184,7 @@ const PreviewFinancialResourcesRSATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
+                      "4.1.1.2 The revenue expenditure on various heads like research funds, seed money , salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                     }
                   </Typography>
                   <TableContainer
@@ -197,16 +204,18 @@ const PreviewFinancialResourcesRSATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
                           <TableCell>
                             {
-                              "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc."
+                              "Total revenue expenditure on various heads like research funds, seed money, Support for attending research conferences, salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc."
                             }
                           </TableCell>
                           <TableCell align="right">
@@ -237,6 +246,162 @@ const PreviewFinancialResourcesRSATC = ({ formData }) => {
                     </Typography>
                     {renderDocuments(
                       formData?.revenueData?.revenueExpenditure
+                        ?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="h6" gutterBottom color="primary">
+                    {
+                      "4.1.2 Percentage of fund generated for research and seed money out of the total income"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.1.2.1 The revenue income from multiple sources like research funds, seed money, Support for attending research conferences"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total revenue income from multiple sources like research funds, seed money, Support for attending research conferences"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.revenueData?.fundGeneration?.data?.year1}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.revenueData?.fundGeneration?.data?.year2}
+                          </TableCell>
+                          <TableCell align="right">
+                            {formData?.revenueData?.fundGeneration?.data?.year3}
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.revenueData?.fundGeneration?.supportingDocuments
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="h6" gutterBottom color="primary">
+                    {
+                      "4.1.3. Percentage of Expenditure towards research and seed money out of the total expenditure"
+                    }
+                  </Typography>
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "4.1.3.1 Total Expenditure towards like research funds, seed money, Support for attending research conferences"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#f6f6f6",
+                      marginBottom: 4,
+                      p: 2,
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Total Expenditure towards like research funds, seed money, Support for attending research conferences"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.revenueData?.researchFundExpenditure
+                                ?.data?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.revenueData?.researchFundExpenditure
+                                ?.data?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.revenueData?.researchFundExpenditure
+                                ?.data?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.revenueData?.researchFundExpenditure
                         ?.supportingDocuments
                     )}
                   </Box>

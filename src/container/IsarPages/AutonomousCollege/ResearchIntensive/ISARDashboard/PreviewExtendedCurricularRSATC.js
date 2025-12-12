@@ -20,10 +20,15 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewExtendedCurricularRSATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -118,7 +123,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
               {"6.1 Domain-related Clubs and Activities"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established domain-related clubs"}
+              {"6.1.1 Institution has established domain-related clubs"}
             </Typography>
             {renderSelectedOptions(
               formData?.domainRelatedEngagements?.supportingDocuments
@@ -153,7 +158,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
               {"6.2 Cultural Clubs, Activities and Festivals"}
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
-              {"Institution has established cultural clubs,"}
+              {"6.2.1 Institution has established cultural clubs,"}
             </Typography>
             {renderSelectedOptions(
               formData?.culturalEngagements?.supportingDocuments
@@ -189,7 +194,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Clubs and activities involved in promoting mental well-being of students/faculty/staff"
+                "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
               }
             </Typography>
             {renderSelectedOptions(
@@ -313,7 +318,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
+                      "6.5.1 Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
                     }
                   </Typography>
                   <Typography variant="subtitle2" gutterBottom>
@@ -341,7 +346,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
+                      "6.5.1.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -361,15 +366,11 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Level"}</TableCell>
-                          <TableCell align="right">
-                            {"State W1 (0.4)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"Regional W2 (0.3)"}
-                          </TableCell>
-                          <TableCell align="right">
-                            {"National W3 (0.3)"}
-                          </TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -541,7 +542,7 @@ const PreviewExtendedCurricularRSATC = ({ formData }) => {
                   }}
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
-                    {"6.6.3"}
+                    {"6.6.3 Adoption of villages (such as UBA)"}
                   </Typography>
                   {renderSelectedOptions(
                     formData?.communityAndHealth?.villageAdopted

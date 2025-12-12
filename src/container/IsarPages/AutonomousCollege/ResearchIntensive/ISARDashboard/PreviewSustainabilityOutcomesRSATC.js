@@ -20,10 +20,15 @@ import NaaCLoader from "@/components/NaaCLoader";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const renderSelectedOptions = (documents) => {
     if (!documents || documents.length === 0) return "None selected";
     const selectedOptions = documents.map((doc) => doc.purpose);
@@ -115,7 +120,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"10.1 Community Activities"}
+              {"10.1 Community Activities/Promotion of SDGs"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -129,7 +134,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "10.1.1 Percentage of student’s participation in community activities during the last three years"
+                      "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -141,7 +146,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
+                            "10.1.1.1 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -161,9 +166,11 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -228,9 +235,11 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -282,7 +291,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
+                      "10.1.2 Percentage of community activities conducted by NCC/NSS and others in collaboration with industry/NGOs/ professional bodies during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
@@ -294,7 +303,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
+                            "10.1.2.1 Number of activities conducted by NSS/NCC and/or others in collaboration with industry/NGOs/professional bodies for community engagement yearwise during last 3 years"
                           }
                         </Typography>
                         <TableContainer
@@ -314,9 +323,11 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -361,7 +372,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
+                            "10.1.2.2 Total number of community engagement activities conducted by NSS/NCC and/or others year wise during last 3 years"
                           }
                         </Typography>
                         <TableContainer
@@ -381,16 +392,18 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Academic Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
                                   {
-                                    "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement"
+                                    "number of activities conducted by NSS/NCC and/or other for community engagement year wise during last 3 years"
                                   }
                                 </TableCell>
                                 <TableCell align="right">
@@ -418,20 +431,50 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
                             </TableBody>
                           </Table>
                         </TableContainer>
+                        <Box sx={{ mt: 1 }}>
+                          <Typography variant="subtitle2" gutterBottom>
+                            {"Supporting Documents"}:
+                          </Typography>
+                          {renderDocuments(
+                            formData?.communityActivities?.supportingDocuments
+                          )}
+                        </Box>
                       </Box>
                     </Grid>
                   </Grid>
                 </Box>
               </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="subtitle1" gutterBottom color="primary">
+                    {
+                      "10.1.3 How many sustainability research projects have been done so far"
+                    }
+                  </Typography>
+                  {renderSelectedOptions(
+                    formData?.communityActivities?.sustainabilityCenter
+                      ?.supportingDocuments?.[0]?.documents
+                  )}
+                  <Box sx={{ mt: 1 }}>
+                    <Typography variant="subtitle2" gutterBottom>
+                      {"Supporting Documents"}:
+                    </Typography>
+                    {renderDocuments(
+                      formData?.communityActivities?.sustainabilityCenter
+                        ?.supportingDocuments?.[0]?.documents,
+                      true
+                    )}
+                  </Box>
+                </Box>
+              </Grid>
             </Grid>
-            <Box sx={{ mt: 1 }}>
-              <Typography variant="subtitle2" gutterBottom>
-                {"Supporting Documents"}:
-              </Typography>
-              {renderDocuments(
-                formData?.communityActivities?.supportingDocuments
-              )}
-            </Box>
           </CardContent>
         </Card>
       </Grid>
@@ -454,7 +497,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The institution effectively implements measures to conserve resources and manage waste through:"
+                "10.2.1 The institution effectively implements measures to conserve resources and manage waste through:"
               }
             </Typography>
             {renderSelectedOptions(
@@ -492,7 +535,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
+                "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes:"
               }
             </Typography>
             {renderSelectedOptions(
@@ -530,7 +573,7 @@ const PreviewSustainabilityOutcomesRSATC = ({ formData }) => {
             </Typography>
             <Typography variant="body2" color="text.secondary" gutterBottom>
               {
-                "Environmental Quality of the institution and its surrounding is regularly monitored by:"
+                "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by:"
               }
             </Typography>
             {renderSelectedOptions(

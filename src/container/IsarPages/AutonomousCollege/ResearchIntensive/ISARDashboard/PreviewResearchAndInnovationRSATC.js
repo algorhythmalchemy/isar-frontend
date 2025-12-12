@@ -19,10 +19,15 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-
+import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { useAuth } from "@/context/AuthContext";
 const PreviewResearchAndInnovationRSATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-
+  const { userInfo, instituteData } = useAuth();
+  const yearsData =
+    instituteData?.eligibleAcademicYears?.length > 0
+      ? instituteData?.eligibleAcademicYears
+      : LOCAL_YEAR_DATA;
   const formatDisplayValue = (value, fieldType) => {
     if (value === null || value === undefined || value === "") return "N/A";
     if (fieldType === "file") {
@@ -110,7 +115,7 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
+                      "9.1.1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -130,9 +135,11 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -173,7 +180,7 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                 >
                   <Typography variant="body1" gutterBottom color="primary">
                     {
-                      "2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
+                      "9.1.2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
                     }
                   </Typography>
                   <TableContainer
@@ -193,18 +200,16 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                       <TableHead>
                         <TableRow>
                           <TableCell>{"Financial Year"}</TableCell>
-                          <TableCell align="right">{"Year-1"}</TableCell>
-                          <TableCell align="right">{"Year-2"}</TableCell>
-                          <TableCell align="right">{"Year-3"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         <TableRow>
-                          <TableCell>
-                            {
-                              "Number of sanctioned seats in the first year of various programmes"
-                            }
-                          </TableCell>
+                          <TableCell>{"Grants (INR in Lakhs)"}</TableCell>
                           <TableCell align="right">
                             {
                               formData?.externalResearchGrants?.grantsReceived
@@ -220,6 +225,136 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                           <TableCell align="right">
                             {
                               formData?.externalResearchGrants?.grantsReceived
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "9.1.3 Number of department and labs recognized for external funding DST-FIST, DRDO, CoE, UGC-SAP etc., during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of department and labs recognized for external funding DSTFIST, DRDO, CoE, UGCSAP etc"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants
+                                ?.deptRecognizedForFundingCount?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants
+                                ?.deptRecognizedForFundingCount?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants
+                                ?.deptRecognizedForFundingCount?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "9.1.4 Number of JRFs and SRFs in the institution during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>{"Number of JRFs and SRFs"}</TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.countOfJrfAndSrf
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.countOfJrfAndSrf
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.externalResearchGrants?.countOfJrfAndSrf
                                 ?.year3
                             }
                           </TableCell>
@@ -256,7 +391,7 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
         >
           <CardContent>
             <Typography variant="h6" gutterBottom color="primary">
-              {"9.2 Research Publications"}
+              {"9.2 Research Publications and IPR"}
             </Typography>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
@@ -333,6 +468,125 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                       </Box>
                     </Grid>
                   </Grid>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box
+                  sx={{
+                    p: 2,
+                    backgroundColor: "#fff",
+                    borderRadius: 3,
+                    border: "1px solid #BDBDBD",
+                  }}
+                >
+                  <Typography variant="body1" gutterBottom color="primary">
+                    {
+                      "9.2.3 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
+                    }
+                  </Typography>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.researchPublications?.iprGrantedCount
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.researchPublications?.iprGrantedCount
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.researchPublications?.iprGrantedCount
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
+                  <TableContainer
+                    sx={{
+                      border: "1px dashed #BDBDBD",
+                      borderRadius: 3,
+                      backgroundColor: "#F6F6F6",
+                      my: 2,
+                    }}
+                  >
+                    <Table
+                      sx={{ minWidth: 650 }}
+                      size="small"
+                      aria-label="a dense table"
+                    >
+                      <TableHead>
+                        <TableRow>
+                          <TableCell>{"Financial Year"}</TableCell>
+                          {yearsData?.map((label, index) => (
+                            <TableCell key={index} align="right">
+                              {label}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.researchPublications?.iprPublishedCount
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.researchPublications?.iprPublishedCount
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.researchPublications?.iprPublishedCount
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                      </TableBody>
+                    </Table>
+                  </TableContainer>
                 </Box>
               </Grid>
             </Grid>
@@ -474,9 +728,11 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
@@ -516,7 +772,7 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
+                            "9.4.2 Revenue generated through consultancy projects year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -536,16 +792,18 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
                                   {
-                                    "Number of sanctioned seats in the first year of various programmes"
+                                    "Revenue Generated through consultancy projects (INR in Lakhs)"
                                   }
                                 </TableCell>
                                 <TableCell align="right">
@@ -586,13 +844,13 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                 >
                   <Typography variant="subtitle1" gutterBottom color="primary">
                     {
-                      "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
+                      "9.4.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted during the last three years"
                     }
                   </Typography>
                   <Grid container spacing={1}>
                     <Grid size={{ xs: 12 }}>
                       <Box p={1}>
-                        <Typography
+                        {/* <Typography
                           variant="body1"
                           gutterBottom
                           color="text.secondary"
@@ -600,7 +858,7 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                           {
                             "9.4.2.1 Number of training programmes year-wise during the last three years"
                           }
-                        </Typography>
+                        </Typography> */}
                         <TableContainer
                           sx={{
                             border: "1px dashed #BDBDBD",
@@ -618,15 +876,17 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
                               <TableRow>
                                 <TableCell>
-                                  {"Number of consultancy projects"}
+                                  {"Number of Training Programmes conducted"}
                                 </TableCell>
                                 <TableCell align="right">
                                   {
@@ -660,7 +920,7 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                           color="text.secondary"
                         >
                           {
-                            "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
+                            "9.4.4 Revenue generated through training programmes year-wise during the last three years"
                           }
                         </Typography>
                         <TableContainer
@@ -680,9 +940,11 @@ const PreviewResearchAndInnovationRSATC = ({ formData }) => {
                             <TableHead>
                               <TableRow>
                                 <TableCell>{"Financial Year"}</TableCell>
-                                <TableCell align="right">{"Year-1"}</TableCell>
-                                <TableCell align="right">{"Year-2"}</TableCell>
-                                <TableCell align="right">{"Year-3"}</TableCell>
+                                {yearsData?.map((label, index) => (
+                                  <TableCell key={index} align="right">
+                                    {label}
+                                  </TableCell>
+                                ))}
                               </TableRow>
                             </TableHead>
                             <TableBody>
