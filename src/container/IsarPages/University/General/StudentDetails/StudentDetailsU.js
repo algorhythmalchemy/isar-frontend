@@ -392,7 +392,7 @@ const StudentDetailsU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_UNIVERSITY_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [
