@@ -136,7 +136,7 @@ const ExtendedProfileCEATC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_CE_AUTO_COLLEGE_QAF);
+          router.push(routes?.ISAR_QAF_FORM);
         }
       })
       .catch((err) => {
@@ -249,7 +249,7 @@ const ExtendedProfileCEATC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_CE_AUTO_COLLEGE_EXECUTIVE_SUMMARY);
+    router.push(routes?.ISAR_EXECUTIVE_SUMMARY);
   };
 
   const noteItems = [

@@ -111,7 +111,7 @@ const ExecutiveSummaryRARATC = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_RAR_AUTO_COLLEGE_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -168,7 +168,7 @@ const ExecutiveSummaryRARATC = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_RAR_AUTO_COLLEGE_PROFILE_OF_COLLEGE);
+    router.push(routes?.ISAR_PROFILE);
   };
 
   const noteItems = [

@@ -553,7 +553,7 @@ const QAFCEATC = () => {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_CE_AUTO_COLLEGE_STUDENT_DETAILS);
+        router.push(routes?.ISAR_STUDENT_DETAILS);
       }
     } catch (err) {
       console.error("Error submitting form:", err);

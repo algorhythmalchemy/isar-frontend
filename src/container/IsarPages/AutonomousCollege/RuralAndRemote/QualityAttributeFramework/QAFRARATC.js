@@ -551,7 +551,7 @@ const QAFRARATC = () => {
             horizontal: "right",
           },
         });
-        router.push(routes?.ISAR_RAR_AUTO_COLLEGE_STUDENT_DETAILS);
+        router.push(routes?.ISAR_STUDENT_DETAILS);
       }
     } catch (err) {
       console.error("Error submitting form:", err);
