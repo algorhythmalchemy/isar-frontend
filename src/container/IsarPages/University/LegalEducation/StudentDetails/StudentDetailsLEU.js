@@ -391,7 +391,7 @@ const StudentDetailsLEU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_LE_UNIVERSITY_QAF);
+    router.push(routes?.ISAR_QAF_FORM);
   };
 
   const noteItems = [

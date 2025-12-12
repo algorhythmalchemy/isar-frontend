@@ -111,7 +111,7 @@ const ExecutiveSummaryLEU = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_LE_UNIVERSITY_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -182,7 +182,7 @@ const ExecutiveSummaryLEU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_LE_UNIVERSITY_PROFILE_OF_UNIVERSITY);
+    router.push(routes?.ISAR_PROFILE);
   };
 
   const noteItems = [
