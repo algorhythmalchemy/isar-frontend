@@ -111,7 +111,7 @@ const ExecutiveSummaryMLTU = () => {
           },
         });
         if (res) {
-          router.push(routes?.ISAR_MLT_UNIVERSITY_EXTENDED_PROFILE);
+          router.push(routes?.ISAR_EXTENDED_PROFILE);
         }
       })
       .catch((err) => {
@@ -182,7 +182,7 @@ const ExecutiveSummaryMLTU = () => {
   };
 
   const handleBack = () => {
-    router.push(routes?.ISAR_MLT_UNIVERSITY_PROFILE_OF_UNIVERSITY);
+    router.push(routes?.ISAR_PROFILE);
   };
 
   const noteItems = [
