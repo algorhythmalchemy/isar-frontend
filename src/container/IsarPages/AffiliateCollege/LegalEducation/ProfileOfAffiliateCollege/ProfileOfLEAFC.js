@@ -9,8 +9,6 @@ import Typography from "@mui/material/Typography";
 
 import VisibilityIcon from "@mui/icons-material/Visibility";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -28,7 +26,6 @@ const profileSections = [
 ];
 
 const ProfileOfLEAFC = () => {
-  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;

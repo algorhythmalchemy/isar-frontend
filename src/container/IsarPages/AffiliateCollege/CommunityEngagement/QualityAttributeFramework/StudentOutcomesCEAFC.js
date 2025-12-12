@@ -21,11 +21,13 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 function StudentOutcomesCEAFC({ setCountValue }) {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);
@@ -221,7 +223,18 @@ function StudentOutcomesCEAFC({ setCountValue }) {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);

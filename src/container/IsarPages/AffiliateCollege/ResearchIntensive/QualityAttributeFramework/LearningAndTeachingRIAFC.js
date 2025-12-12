@@ -20,11 +20,13 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import { useDispatch } from "react-redux";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const LearningAndTeachingRIAFC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);
@@ -129,7 +131,18 @@ const LearningAndTeachingRIAFC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);

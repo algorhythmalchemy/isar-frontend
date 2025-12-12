@@ -21,14 +21,16 @@ import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import YesNoField from "@/components/InputFields/YesNoField";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const CurriculumCEAFC = ({ setCountValue }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-  const [loading, setLoading] = useState(false);
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
 
   const [form1CurriculumAcademic, errorForm1CurriculumAcademic] = useField(
     "form1CurriculumAcademic"
@@ -139,7 +141,18 @@ const CurriculumCEAFC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);

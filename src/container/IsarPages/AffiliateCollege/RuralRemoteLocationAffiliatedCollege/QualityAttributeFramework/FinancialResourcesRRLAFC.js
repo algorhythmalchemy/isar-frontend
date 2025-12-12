@@ -16,10 +16,13 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
+
 const FinancialResourcesRRLAFC = ({ setCountValue }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);
@@ -144,7 +147,18 @@ const FinancialResourcesRRLAFC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);

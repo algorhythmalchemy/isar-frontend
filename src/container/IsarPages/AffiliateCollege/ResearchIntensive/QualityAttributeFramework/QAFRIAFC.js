@@ -233,10 +233,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -265,10 +268,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -297,10 +303,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -329,10 +338,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -361,10 +373,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -393,10 +408,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -425,10 +443,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -457,10 +478,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -489,10 +513,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -521,10 +548,13 @@ const QAFRIAFC = () => {
           },
         });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -554,10 +584,13 @@ const QAFRIAFC = () => {
         });
         router.push(routes?.ISAR_STUDENT_DETAILS);
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",

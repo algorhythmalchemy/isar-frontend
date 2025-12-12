@@ -12,6 +12,7 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import NaaCLoader from "@/components/NaaCLoader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -28,6 +29,8 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
+
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);
   const [form6Field1, errorForm6Field1] = useField("form6Field1");
@@ -210,7 +213,18 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);

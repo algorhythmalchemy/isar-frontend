@@ -23,11 +23,13 @@ import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIS
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const ExtendedCurricularMDAFC = ({ setCountValue }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
   const [loading, setLoading] = useState(false);
@@ -211,7 +213,18 @@ const ExtendedCurricularMDAFC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);
