@@ -75,12 +75,12 @@ export const getIsarSidebarItem = (instituteData) => {
   // Default routes if no institute data
   const defaultRoutes = {
     profile: routes.ISAR_PROFILE,
-    dashboard: routes.ISAR_UNIVERSITY_DASHBOARD,
-    profileOfInstitution: routes.ISAR_UNIVERSITY_PROFILE_OF_UNIVERSITY,
-    executiveSummary: routes.ISAR_UNIVERSITY_EXECUTIVE_SUMMARY,
-    extendedProfile: routes.ISAR_UNIVERSITY_EXTENDED_PROFILE,
-    qaf: routes.ISAR_UNIVERSITY_QAF,
-    studentDetails: routes.ISAR_UNIVERSITY_STUDENT_DETAILS,
+    dashboard: routes.ISAR_DASHBOARD,
+    profileOfInstitution: routes.ISAR_PROFILE,
+    executiveSummary: routes.ISAR_EXECUTIVE_SUMMARY,
+    extendedProfile: routes.ISAR_EXTENDED_PROFILE,
+    qaf: routes.ISAR_QAF_FORM,
+    studentDetails: routes.ISAR_STUDENT_DETAILS,
   };
 
   // Generate dynamic routes based on institute data

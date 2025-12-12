@@ -93,37 +93,6 @@ const canAccessIsarPath = (rawPath = "", instituteData = {}) => {
   if (isCertificate && status === "accepted") {
     return true;
   }
-
-  // if trying top-level /isar, let upstream logic handle (fallthrough)
-  if (isIsarRoot) return true;
-
-  // institution-type based prefix matching
-  const norm = (s = "") =>
-    s
-      .toLowerCase()
-      .replace(/\s+/g, " ")
-      .trim()
-      .replace(/stand[ -]?alone/g, "stand-alone");
-
-  const institutionType = norm(instituteData?.institutionType);
-  const subCategory = norm(instituteData?.subCategory);
-
-  const isarAccessMap = {
-    university: "/isar/university",
-    "affiliated college": "/isar/affiliatecollege",
-    "autonomous college": "/isar/autonomouscollege",
-    "stand-alone institution": "/isar/autonomouscollege",
-  };
-
-  const typeKey = institutionType === "college" ? subCategory : institutionType;
-  const allowedPrefix = isarAccessMap[typeKey];
-
-  // block if there's no matching prefix or path doesn't start with allowed prefix
-  if (!allowedPrefix || !path.startsWith(allowedPrefix)) {
-    return false;
-  }
-
-  return true;
 };
 
 export default function AuthGuard({ children }) {
