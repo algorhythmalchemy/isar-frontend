@@ -18,11 +18,12 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 import { useAuth } from "@/context/AuthContext";
+
 const PreviewFinancialResourcesCEATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-  const { userInfo, instituteData } = useAuth();
+  const { instituteData } = useAuth();
   const yearsData =
     instituteData?.eligibleAcademicYears?.length > 0
       ? instituteData?.eligibleAcademicYears

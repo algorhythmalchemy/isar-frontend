@@ -21,6 +21,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -35,6 +36,7 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -231,7 +233,18 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {});
   };

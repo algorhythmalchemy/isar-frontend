@@ -13,9 +13,9 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
-
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
@@ -25,10 +25,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FinancialResourcesCEATC = ({ setCountValue }) => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -134,7 +134,18 @@ const FinancialResourcesCEATC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {});
   };

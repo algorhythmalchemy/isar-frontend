@@ -14,11 +14,11 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
-
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -29,10 +29,10 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import FinancialResourcesATC from "../../General/QualityAttributeFramework/FinancialResourcesATC";
 
 const ResearchAndInnovationRSATC = ({ setCountValue }) => {
-  
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -201,7 +201,18 @@ const ResearchAndInnovationRSATC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {});
   };

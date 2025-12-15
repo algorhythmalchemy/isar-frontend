@@ -141,7 +141,11 @@ const ExtendedProfileRSATC = () => {
       })
       .catch((err) => {
         notify({
-          message: err?.message || "Something went wrong",
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
           variant: "error",
           anchorOrigin: {
             vertical: "top",
@@ -241,7 +245,18 @@ const ExtendedProfileRSATC = () => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);

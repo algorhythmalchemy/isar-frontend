@@ -14,6 +14,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 
@@ -24,6 +25,7 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 const LearningAndTeachingATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -177,7 +179,18 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {});
   };

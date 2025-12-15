@@ -3,8 +3,6 @@ import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
-
-
 import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -15,7 +13,6 @@ import { useAuth } from "@/context/AuthContext";
 import { getInstituteDetails } from "@/lib/axiosApiServices";
 
 const PreviewProfileOfRSATC = () => {
-  
   const { notify } = useNotifier();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;

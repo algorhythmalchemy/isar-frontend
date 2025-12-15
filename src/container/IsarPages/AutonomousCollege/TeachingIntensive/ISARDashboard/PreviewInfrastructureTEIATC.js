@@ -6,7 +6,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -20,11 +19,12 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { PreviewFile } from "@/lib/axiosApiServices";
-import { API_VARIANT_TYPE, LOCAL_YEAR_DATA } from "@/utils/constant";
+import { LOCAL_YEAR_DATA } from "@/utils/constant";
 import { useAuth } from "@/context/AuthContext";
+
 const PreviewInfrastructureTEIATC = ({ formData }) => {
   const [isPreviewing, setIsPreviewing] = useState(false);
-  const { userInfo, instituteData } = useAuth();
+  const { instituteData } = useAuth();
   const yearsData =
     instituteData?.eligibleAcademicYears?.length > 0
       ? instituteData?.eligibleAcademicYears

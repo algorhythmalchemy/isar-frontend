@@ -14,6 +14,7 @@ import { useField, useFormikContext } from "formik";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import NaaCLoader from "@/components/NaaCLoader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getUniquenessImpact } from "@/container/IsarPages/ISARAPIServices";
@@ -26,6 +27,7 @@ import { formatToDDMMYYYY, formatToInputDate } from "@/utils/helper";
 const UniquenessImpactTEIATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const [loading, setLoading] = useState(false);
 
@@ -177,7 +179,18 @@ const UniquenessImpactTEIATC = ({ setCountValue }) => {
         }
       })
       .catch((err) => {
-        console.error(err);
+        notify({
+          message: `${
+            err?.response?.data?.message ||
+            err?.message ||
+            "An unexpected server error occurred."
+          }`,
+          variant: "error",
+          anchorOrigin: {
+            vertical: "top",
+            horizontal: "right",
+          },
+        });
       })
       .finally(() => {
         setLoading(false);
