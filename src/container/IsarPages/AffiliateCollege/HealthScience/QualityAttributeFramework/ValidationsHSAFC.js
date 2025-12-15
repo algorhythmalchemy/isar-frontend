@@ -654,6 +654,26 @@ export const stepSchemas = [
         })
       ),
 
+    form6Field8: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+          year2: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+          year3: Yup.number()
+            .typeError("Must be a number")
+            .required("Required")
+            .min(0, "Cannot be negative"),
+        })
+      )
+      .min(1, "At least one row is required")
+      .required("Table data is required"),
+
     form6Field4: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),

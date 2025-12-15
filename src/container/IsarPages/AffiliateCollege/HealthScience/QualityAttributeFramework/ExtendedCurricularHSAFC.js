@@ -206,7 +206,9 @@ const ExtendedCurricularHSAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form6Field12Doc",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+              null &&
+              res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
           );
         } else {
           console.error("No data found");

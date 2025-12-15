@@ -159,7 +159,7 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form7Field7OtherDetails",
-            res?.grievanceHandling?.otherEgovDetails
+            res?.grievanceHandling?.otherCellDetails
           );
           setFieldValue(
             "form7Field8",
