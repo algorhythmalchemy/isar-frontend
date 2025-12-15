@@ -306,6 +306,12 @@ export const sidebarItems = [
     path: routes?.MANAGE_MEETINGS_PO,
   },
   {
+    text: "Create Meeting",
+    type: "text",
+    roles: [ROLES?.PROCESSOWNER],
+    path: routes?.CREATE_MEETING,
+  },
+  {
     text: "Media Management",
     type: "text",
     roles: [ROLES?.ADMIN],

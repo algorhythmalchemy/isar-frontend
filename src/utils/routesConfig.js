@@ -300,6 +300,11 @@ const routesConfig = {
     protected: true,
     allowedRoles: [ROLES?.PROCESSOWNER],
   },
+  [routes?.CREATE_MEETING]: {
+    guestOnly: false,
+    protected: true,
+    allowedRoles: [ROLES?.PROCESSOWNER],
+  },
   [routes?.FILE_LISTING]: {
     guestOnly: false,
     protected: true,

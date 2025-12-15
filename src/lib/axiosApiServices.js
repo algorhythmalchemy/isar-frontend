@@ -1908,3 +1908,10 @@ export const rejectedCommittee = async (uid) => {
   const res = await axiosInstance(BASE_URL_COMMITTEE, token).post(path);
   return res?.data ?? null;
 };
+
+export const CreateMeetingProcessOwner = async (payload) => {
+  const token = getAuthToken();
+  const path = "/meeting/meetings/create";
+  const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
+  return res?.data ?? null;
+};

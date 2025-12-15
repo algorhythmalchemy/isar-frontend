@@ -95,6 +95,7 @@ const routes = {
   //manage meeting processowner
   MANAGE_MEETINGS_PO: "/meeting/manage-meeting-po",
   FILE_LISTING: "/filelist",
+  CREATE_MEETING: "/meeting/create-meeting",
 };
 
 export default routes;
