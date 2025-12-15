@@ -8,7 +8,6 @@ import AdminDashboard from "@/container/Dashboard/DashboardAdmin";
 import CoordinatorDashboard from "@/container/Dashboard/DashboardCoordinator";
 import HEIDashboard from "@/container/Dashboard/DashboardHEI";
 import { useTranslation } from "react-i18next";
-import ViewInstitutesDates from "../container/Meeting/ViewInstitutesDates";
 import DashboardMeeting from "@/container/Meeting/DashboardMeeting";
 
 export default function Home() {
