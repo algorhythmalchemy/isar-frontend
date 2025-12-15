@@ -1,127 +1,111 @@
-import React, { useEffect, useState } from "react";
-
-import Box from "@mui/material/Box";
-import Checkbox from "@mui/material/Checkbox";
-import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
-import Paper from "@mui/material/Paper";
-import Typography from "@mui/material/Typography";
-
-import VisibilityIcon from "@mui/icons-material/Visibility";
-
-import { useTranslation } from "react-i18next";
-
-import NaaCLoader from "@/components/NaaCLoader";
-import useNotifier from "@/components/NotifierProvider/useNotifier";
-
-import DynamicStepsUI from "@/container/ClarificationIRBA/DynamicStepsUI";
-
 import { useAuth } from "@/context/AuthContext";
+import { UNIVERSITY_SOB } from "@/utils/constant";
+import routes from "@/utils/routes";
+import { useRouter } from "next/router";
+import { useEffect, useMemo } from "react";
 
-import { getInstituteDetails } from "@/lib/axiosApiServices";
+// UNIVERSITY Components
+import PreviewQAFCEU from "../University/CommunityEngagement/ProfileOfUniversity/ProfileOfCEU";
+import PreviewQAFU from "../University/General/ProfileOfUniversity/ProfileOfU";
+import PreviewProfileOfHSU from "../University/HealthScience/ProfileOfUniversity/ProfileOfHSU";
+import PreviewQAFLEU from "../University/LegalEducation/ProfileOfUniversity/ProfileOfLEU";
+import PreviewQAFMLTU from "../University/Multidiscplinary/ProfileOfUniversity/ProfileOfMLTU";
+import PreviewQAFRSU from "../University/ResearchIntensive/ProfileOfUniversity/ProfileOfRSU";
+import PreviewQAFRARU from "../University/RuralAndRemote/ProfileOfUniversity/ProfileOfRARU";
+import PreviewQAFSKU from "../University/SkillIntensive/ProfileOfUniversity/ProfileOfSKU";
+import PreviewQAFTEIU from "../University/TeachingIntensive/ProfileOfUniversity/ProfileOfTEIU";
 
-const profileSections = [
-  { title: "Basic Eligibility", answered: 0, total: 1 },
-  { title: "General Details", answered: 0, total: 2 },
-  { title: "Academic Details", answered: 0, total: 8 },
-  { title: "Declaration & Payment", answered: 0, total: 8 },
-];
+// AFFILIATED COLLEGE Components
+import PreviewQAFCEAFC from "../AffiliateCollege/CommunityEngagement/ProfileOfAffiliateCollege/ProfileOfCEAFC";
+import PreviewQAFAFC from "../AffiliateCollege/General/ProfileOfAffiliateCollege/ProfileOfAFC";
+import PreviewQAFHSAFC from "../AffiliateCollege/HealthScience/ProfileOfAffiliateCollege/ProfileOfHSAFC";
+import PreviewQAFLEAFC from "../AffiliateCollege/LegalEducation/ProfileOfAffiliateCollege/ProfileOfLEAFC";
+import PreviewQAFMDAFC from "../AffiliateCollege/MultiDisciplinaryEducationResearchIntensive/ProfileOfAffiliateCollege/ProfileOfAFC";
+import PreviewQAFRIAFC from "../AffiliateCollege/ResearchIntensive/ProfileOfAffiliateCollege/ProfileOfAFC";
+import PreviewQAFRRAFC from "../AffiliateCollege/RuralRemoteLocationAffiliatedCollege/ProfileOfAffiliateCollege/ProfileOfAFC";
+import PreviewQAFTEAFC from "../AffiliateCollege/TeacherEducation/ProfileOfAffiliateCollege/ProfileOfTEAFC";
+import PreviewQAFTEIAFC from "../AffiliateCollege/TeachingIntensive/ProfileOfAffiliateCollege/ProfileOfTEIAFC";
 
-const ProfileOfInstitutionCommonPage = () => {
-  const { t } = useTranslation();
-  const { notify } = useNotifier();
-  const { userInfo } = useAuth();
-  const InstId = userInfo?.instituteId;
+// AUTONOMOUS Components
+import PreviewQAFCEATC from "../AutonomousCollege/CommunityEngagement/ProfileOfAutonomousCollege/ProfileOfCEATC";
+import PreviewQAFATC from "../AutonomousCollege/General/ProfileOfAutonomousCollege/ProfileOfATC";
+import PreviewQAFMLTATC from "../AutonomousCollege/MultidisciplinaryEducation/ProfileOfAutonomousCollege/ProfileOfMLTATC";
+import PreviewQAFRSATC from "../AutonomousCollege/ResearchIntensive/ProfileOfAutonomousCollege/ProfileOfRSATC";
+import PreviewQAFRARATC from "../AutonomousCollege/RuralAndRemote/ProfileOfAutonomousCollege/ProfileOfRARATC";
+import PreviewQAFTEIATC from "../AutonomousCollege/TeachingIntensive/ProfileOfAutonomousCollege/ProfileOfTEIATC";
 
-  const [previewData, setPreviewData] = useState(null);
-  const [loading, setLoading] = useState(false);
+function ProfileOfInstitutionCommonPage() {
+  const router = useRouter();
+  const { instituteData } = useAuth();
 
-  useEffect(() => {
-    const isValidInstId =
-      InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
-    if (isValidInstId) {
-      fetchProfileForU();
-    }
-  }, [InstId]);
-
-  const fetchProfileForU = () => {
-    setLoading(true);
-    getInstituteDetails(InstId)
-      .then((res) => {
-        if (res) {
-          setPreviewData(res);
-        }
-      })
-      .catch((err) => {
-        notify({
-          message: `${
-            err?.response?.data?.message ||
-            err?.message ||
-            "An unexpected server error occurred."
-          }`,
-          variant: "error",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+  // ---------- UNIVERSITY MAP ----------
+  const universityMap = {
+    [UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE]: PreviewQAFCEU,
+    [UNIVERSITY_SOB.HEALTH_SCIENCE]: PreviewProfileOfHSU,
+    [UNIVERSITY_SOB.LEGAL_EDUCATION]: PreviewQAFLEU,
+    [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
+      PreviewQAFMLTU,
+    [UNIVERSITY_SOB.RESEARCH_INTENSIVE]: PreviewQAFRSU,
+    [UNIVERSITY_SOB.RURAL_AND_REMOTE]: PreviewQAFRARU,
+    [UNIVERSITY_SOB.SKILL_INTENSIVE]: PreviewQAFSKU,
+    [UNIVERSITY_SOB.TEACHING_INTENSIVE]: PreviewQAFTEIU,
   };
 
-  return (
-    <Box p={2}>
-      {loading && <NaaCLoader />}
-      {/* Section Header */}
-      <Typography variant="h6" fontWeight="bold" color="text.secondary" mb={2}>
-        {t("isar_profile")}
-      </Typography>
+  // ---------- AFFILIATED COLLEGE MAP ----------
+  const affiliatedMap = {
+    "community engagement and service": PreviewQAFCEAFC,
+    general: PreviewQAFAFC,
+    "health science": PreviewQAFHSAFC,
+    "legal education": PreviewQAFLEAFC,
+    "multi disciplinary education and research intensive": PreviewQAFMDAFC,
+    "research intensive": PreviewQAFRIAFC,
+    "rural and remote location": PreviewQAFRRAFC,
+    "teacher education": PreviewQAFTEAFC,
+    "teaching intensive": PreviewQAFTEIAFC,
+  };
 
-      {previewData ? (
-        <DynamicStepsUI
-          previewData={previewData}
-          type={previewData?.basicDetails?.institutionType}
-        />
-      ) : (
-        <React.Fragment>
-          {/* Section List */}
-          {profileSections.map((section, index) => (
-            <Paper
-              key={index}
-              elevation={1}
-              sx={{
-                mb: 2,
-                // p: 1.5,
-                backgroundColor: "#e3e9f4",
-                borderRadius: "8px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <Box display="flex" alignItems="center">
-                <Checkbox disabled />
-                <Typography variant="body1" fontWeight="bold" color="primary">
-                  {index + 1}. {section.title}
-                </Typography>
-              </Box>
+  // ---------- AUTONOMOUS MAP ----------
+  const autonomousMap = {
+    "community engagement and service": PreviewQAFCEATC,
+    general: PreviewQAFATC,
+    "multi disciplinary education and research intensive": PreviewQAFMLTATC,
+    "research intensive": PreviewQAFRSATC,
+    "rural and remote location": PreviewQAFRARATC,
+    "teaching intensive": PreviewQAFTEIATC,
+  };
 
-              <Grid container alignItems="center" justifyContent="flex-end">
-                <Typography variant="body2" color="text.secondary" mr={1}>
-                  No.of question Answered: {section.answered}/{section.total}
-                </Typography>
-                <IconButton disabled>
-                  <VisibilityIcon />
-                </IconButton>
-              </Grid>
-            </Paper>
-          ))}
-        </React.Fragment>
-      )}
-    </Box>
-  );
-};
+  // Safe lowercase values
+  const type = instituteData?.institutionType?.toLowerCase() ?? "";
+  const discipline = instituteData?.instituteDiscipline?.toLowerCase() ?? "";
+  const subCategory = instituteData?.subCategory?.toLowerCase() ?? "";
+
+  // Memoize selected component
+  const SelectedComponent = useMemo(() => {
+    if (!instituteData) return null;
+
+    if (type === "university") {
+      return universityMap[discipline] || PreviewQAFU;
+    }
+
+    if (type === "college") {
+      return subCategory === "affiliated college"
+        ? affiliatedMap[discipline]
+        : autonomousMap[discipline];
+    }
+
+    return null;
+  }, [type, discipline, subCategory]);
+
+  // Redirect if invalid type
+  useEffect(() => {
+    if (!SelectedComponent) {
+      router.push(routes.UNAUTHORIZED);
+    }
+  }, [SelectedComponent, router]);
+
+  if (!SelectedComponent) return null;
+
+  return <SelectedComponent />;
+}
 
 export default ProfileOfInstitutionCommonPage;
