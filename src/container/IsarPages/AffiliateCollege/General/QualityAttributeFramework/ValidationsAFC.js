@@ -128,6 +128,9 @@ export const stepSchemas = [
   }),
   // Form 3 Validations
   Yup.object().shape({
+    form3Infrastructure4: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure1: Yup.array()
       .length(9, "You must add exactly 9 items Essential form.")
       .of(
