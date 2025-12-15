@@ -948,6 +948,7 @@ const QAFLEAFC = () => {
             year1: stepValues?.form8Student10[0],
             year2: stepValues?.form8Student10[1],
             year3: stepValues?.form8Student10[2],
+            ctetRCI: stepValues?.form8Student101[0],
           },
           studentsGraduated: stepValues?.form8Student11[0],
           supportingDocuments: stepValues?.form8Student12Doc,

@@ -250,10 +250,11 @@ const intialValueLEAFC = {
   ],
   form8Student9Auto: "",
   form8Student10: [
-    { higherEducation: "", placed: "", entrepreneur: "" },
-    { higherEducation: "", placed: "", entrepreneur: "" },
-    { higherEducation: "", placed: "", entrepreneur: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
   ],
+  form8Student101: [{ year1: "", year2: "", year3: "" }],
   form8Student11: [{ year1: "", year2: "", year3: "" }],
   form8Student12Doc: [
     {

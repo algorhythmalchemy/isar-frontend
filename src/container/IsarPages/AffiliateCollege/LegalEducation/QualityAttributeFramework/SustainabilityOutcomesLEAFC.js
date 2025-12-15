@@ -430,7 +430,6 @@ const SustainabilityOutcomesLEAFC = ({ setCountValue }) => {
                     "e-Waste Management",
                     // t("Bio-Medical Waste management"),
                     "Paper waste recycling",
-                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />

@@ -219,6 +219,10 @@ const InfrastructureLEAFC = ({ setCountValue }) => {
                   },
                 ]
           );
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
         } else {
           console.error("No data found");
         }

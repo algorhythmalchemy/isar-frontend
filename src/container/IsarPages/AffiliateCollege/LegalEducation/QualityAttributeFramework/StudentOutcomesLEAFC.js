@@ -49,6 +49,8 @@ const StudentOutcomesLEAFC = ({ setCountValue }) => {
   const [form8Student9Auto, errorForm8Student9Auto] =
     useField("form8Student9Auto");
   const [form8Student10, errorForm8Student10] = useField("form8Student10");
+  const [form8Student101, errorform8Student101] = useField("form8Student101");
+
   const [form8Student11, errorForm8Student11] = useField("form8Student11");
   const [form8Student12Doc, errorForm8Student12Doc] =
     useField("form8Student12Doc");
@@ -138,20 +140,22 @@ const StudentOutcomesLEAFC = ({ setCountValue }) => {
               : [{ purpose: "", fileId: "", questionId: "8.1", previewUrl: "" }]
           );
 
-          setFieldValue(
-            "form8Student10",
-            res?.graduateProgression?.progressionData != null
-              ? [
-                  res?.graduateProgression?.progressionData?.year1,
-                  res?.graduateProgression?.progressionData?.year2,
-                  res?.graduateProgression?.progressionData?.year3,
-                ]
-              : [
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                  { higherEducation: "", placed: "", entrepreneur: "" },
-                ]
-          );
+          setFieldValue("form8Student10", [
+            res?.graduateProgression?.progressionData?.year1 !== null
+              ? res?.graduateProgression?.progressionData?.year1
+              : { higherEducation: "", placed: "", entrepreneur: "" },
+            res?.graduateProgression?.progressionData?.year2 !== null
+              ? res?.graduateProgression?.progressionData?.year2
+              : { higherEducation: "", placed: "", entrepreneur: "" },
+            res?.graduateProgression?.progressionData?.year3 !== null
+              ? res?.graduateProgression?.progressionData?.year3
+              : { higherEducation: "", placed: "", entrepreneur: "" },
+          ]);
+          setFieldValue("form8Student101", [
+            res?.graduateProgression?.progressionData?.ctetRCI !== null
+              ? res?.graduateProgression?.progressionData?.ctetRCI
+              : { year1: "", year2: "", year3: "" },
+          ]);
 
           setFieldValue(
             "form8Student11",
@@ -570,6 +574,13 @@ const StudentOutcomesLEAFC = ({ setCountValue }) => {
                   "Number of graduates who Progressed to higher education and research",
                   "Placed through campus interviews or otherwise",
                   "Entrepreneurs/self-employed / Social workers",
+                ]}
+              />
+              <FinancialYearField
+                name={form8Student101.name}
+                value={form8Student101.value}
+                option={[
+                  "No. of students registered as independent Law practitioners",
                 ]}
               />
             </Box>
