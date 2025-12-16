@@ -124,7 +124,18 @@ const CurriculumATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form1Curriculum1Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+              res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+              ? res?.outcomeBasedCurriculum?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 1.2 Stakeholder Participation
@@ -289,29 +300,31 @@ const CurriculumATC = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value?.toString() == "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{"Supporting Document"}</Typography>
-                  <HelpTooltip
-                    title={
-                      "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                    }
+
+            {values.form1Curriculum1?.toString() === "true" &&
+              form1Curriculum1Doc.value.map((item, idx) => (
+                <Box key={idx}>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{"Supporting Document"}</Typography>
+                    <HelpTooltip
+                      title={
+                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
+                      }
+                    />
+                  </Box>
+                  <SupportingDocument
+                    QuestionId={"6.6.3"}
+                    nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                    namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                    namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                    value={item.fileId}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="upload supporting document"
                   />
                 </Box>
-                <SupportingDocument
-                  QuestionId={"1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
+              ))}
           </CardContent>
         </Card>
       </Grid>
@@ -592,40 +605,6 @@ const CurriculumATC = ({ setCountValue }) => {
         </Card>
       </Grid>
 
-      {/* 1.5 Skill Orientation */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
-            </Box>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
-                    name="form1Curriculum5"
-                    value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
-                </FormControl>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -655,32 +634,6 @@ const CurriculumATC = ({ setCountValue }) => {
                     "Provide relevant documents for the selected option."
                   }
                 />
-                {/* {form1Curriculum5.value &&
-                  form1Curriculum5.value[0]?.optionId && (
-                    <Box sx={{ mt: 2 }}>
-                      <Box
-                        sx={{ display: "flex", alignItems: "center", mb: 1 }}
-                      >
-                        <Typography>{t("Supporting Document")}</Typography>
-                        <HelpTooltip
-                          title={t(
-                            "Provide relevant documents for the selected option."
-                          )}
-                        />
-                      </Box>
-                      <SupportingDocument
-                        QuestionId={"1.5"}
-                        nameFile={`form1Curriculum5[0].documents.fileId`}
-                        namepreviewUrl={`form1Curriculum5[0].documents.previewUrl`}
-                        namePurpose={`form1Curriculum5[0].documents.purpose`}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        fullWidth
-                        title="Choose a file"
-                        placeholder="Choose a file"
-                      />
-                    </Box>
-                  )} */}
               </Grid>
             </Grid>
           </CardContent>
