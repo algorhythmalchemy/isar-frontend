@@ -426,7 +426,6 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                     "Bio-Waste Management",
                     "e-Waste Management",
                     "Paper waste recycling",
-                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />

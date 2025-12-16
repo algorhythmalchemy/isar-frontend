@@ -575,13 +575,13 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                8.3.1.2 Percentage of students qualifying in CTET /TET and RCI
+                8.3.2 Percentage of students qualifying in CTET /TET and RCI
                 registration during the last three years
               </Typography>
-              {/* <Typography variant="body1" gutterBottom>
-                8.3.2.2 Number of students qualifying in CTET /TET and RCI
+              <Typography variant="body1" gutterBottom>
+                8.3.2.1 Number of students qualifying in CTET /TET and RCI
                 registration during the last three years
-              </Typography> */}
+              </Typography>
               <FinancialYearField
                 name={form8Student11.name}
                 value={form8Student11.value}

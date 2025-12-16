@@ -474,6 +474,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                 <MultiSelectCheckboxField
                   name="form6Field10"
                   value={form6Field10.value}
+                  otherDetailsName="form6OtherCommunityDetails"
                   options={[
                     "Improved gender ratio",
                     "Improved GER",

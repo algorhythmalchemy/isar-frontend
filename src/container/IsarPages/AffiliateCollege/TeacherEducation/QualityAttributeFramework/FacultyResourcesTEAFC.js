@@ -617,10 +617,20 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
             </Box>
 
             <Grid container direction="column" spacing={2}>
+              <Grid>
+                <Typography>
+                  2.3.1 Faculty who attended orientation programme/ faculty
+                  development programmes and/or refresher courses (Govt. of
+                  India programmes organized by MMTTC, AICTE, UGC, ARPIT and
+                  similar organisations), faculty sponsored for industrial
+                  training, social sector projects, fellowships, etc. during the
+                  last three years.
+                </Typography>
+              </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC,ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
+                    "2.3.1.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC,ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
                   }
                 </Typography>
 
@@ -638,7 +648,7 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
+                    "2.3.1.2 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">

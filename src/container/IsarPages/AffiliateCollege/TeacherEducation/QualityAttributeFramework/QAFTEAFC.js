@@ -826,10 +826,10 @@ const QAFTEAFC = () => {
         },
         capacityBuildingAndSkillEnhancementDto: {
           id: "5.6",
-          selectedOptions: stepValues?.form5FieldEngagement5?.map(
+          selectedOptionIds: stepValues?.form5FieldEngagement5?.map(
             (item) => item?.optionId
           ),
-          supportingDocuments: stepValues?.form5FieldEngagement5?.map(
+          supportingDocumentDtos: stepValues?.form5FieldEngagement5?.map(
             (item) => item?.documents
           ),
         },

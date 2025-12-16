@@ -120,7 +120,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form5InternalAssessment",
-            res?.internalAssessmentDto?.supportingDocuments.map((item) => ({
+            res?.internalAssessmentDto?.supportingDocumentDtos.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
@@ -172,7 +172,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5FieldEngagement5",
-            res?.capacityBuildingAndSkillEnhancementDto?.supportingDocuments.map(
+            res?.capacityBuildingAndSkillEnhancementDto?.supportingDocumentDtos.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -231,7 +231,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
                     "Peer teaching",
                     "Problem solving/ Experiential learning",
                     "Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities",
-                    "Any other please specify",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>

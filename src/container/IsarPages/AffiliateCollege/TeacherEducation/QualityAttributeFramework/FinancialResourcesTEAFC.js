@@ -159,7 +159,7 @@ const FinancialResourcesTEAFC = ({ setCountValue }) => {
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  The revenue income from multiple sources like Fees, R&D
+                  4.1.1 The revenue income from multiple sources like Fees, R&D
                   grants, Salary grants, Alumni contribution, Consultancy,
                   Endowments, Donation, Scholarships, etc. (INR in lakhs)
                 </Typography>
