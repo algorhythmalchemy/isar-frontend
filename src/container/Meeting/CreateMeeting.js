@@ -130,7 +130,7 @@ export default function CreateMeeting() {
   };
 
   return (
-    <Container maxWidth="lg">
+    <Container maxWidth="xl">
       <Card
         sx={{
           boxShadow: 4,
@@ -392,7 +392,6 @@ export default function CreateMeeting() {
             />
 
             <FormControlLabel
-              sx={{ ml: 3 }}
               control={
                 <Checkbox
                   checked={form.enabledAutoRecordMeeting}
