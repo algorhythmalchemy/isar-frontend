@@ -432,7 +432,7 @@ function SustainabilityOutcomesTEIAFC({ setCountValue }) {
                     "e-Waste Management",
                     // t("Bio-Medical Waste management"),
                     "Paper waste recycling",
-                    "Any other ,please specify",
+                    "Any other to be specified",
                     "None of the above",
                   ]}
                 />

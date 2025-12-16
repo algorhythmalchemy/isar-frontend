@@ -195,6 +195,9 @@ export const stepSchemas = [
           }),
         })
       ),
+    form3Infrastructure4: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form3Infrastructure8: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -916,6 +919,14 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one financial year row is required"),
+    form9External5Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form9External2Doc: Yup.array()
       .of(
         Yup.object().shape({

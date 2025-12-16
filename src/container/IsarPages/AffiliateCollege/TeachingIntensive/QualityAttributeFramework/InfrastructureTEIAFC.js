@@ -174,6 +174,11 @@ const InfrastructureTEIAFC = ({ setCountValue }) => {
             res?.learningResources?.percentageOfExpenditure
           );
 
+          setFieldValue(
+            "form3Infrastructure4",
+            res?.learningResources?.expenditureYearWise || 0
+          );
+
           setFieldValue("form3Infrastructure5", [
             res?.learningResources?.expenditureOnBooks,
             res?.learningResources?.totalExpenditureExcludingSalary,
