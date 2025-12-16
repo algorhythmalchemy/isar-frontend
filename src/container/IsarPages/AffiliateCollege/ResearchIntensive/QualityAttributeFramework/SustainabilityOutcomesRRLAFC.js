@@ -416,7 +416,6 @@ function SustainabilityOutcomesRIAFC({ setCountValue }) {
                     "e-Waste Management",
                     // ("Bio-Medical Waste management"),
                     "Paper waste recycling",
-                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />

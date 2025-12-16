@@ -871,7 +871,7 @@ const QAFRIAFC = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
+                ? stepValues?.form6Field12Doc
                 : null,
             isAdopted: stepValues?.form6Field12,
           },
