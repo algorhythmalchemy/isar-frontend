@@ -676,25 +676,10 @@ const FacultyResourcesMDAFC = ({ setCountValue }) => {
                   </Box>
                 ))}
               </Grid>
-
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
                   {
-                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                  }
-                </Typography>
-
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2FacultySponsoredForTrainingPercentage.name}
-                    value={form2FacultySponsoredForTrainingPercentage.value}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
-                  {
-                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
+                    "2.3.2 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -702,6 +687,20 @@ const FacultyResourcesMDAFC = ({ setCountValue }) => {
                     name={form2FacultySponsoredForTrainingCount.name}
                     value={form2FacultySponsoredForTrainingCount.value}
                     label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  {
+                    "2.3.2.1 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
+                  }
+                </Typography>
+
+                <FormControl component="fieldset">
+                  <AutoFieldText
+                    name={form2FacultySponsoredForTrainingPercentage.name}
+                    value={form2FacultySponsoredForTrainingPercentage.value}
                   />
                 </FormControl>
               </Grid>

@@ -702,9 +702,8 @@ const QAFMDAFC = () => {
           expenditureOnBooks: stepValues?.form3Infrastructure5[0],
           totalExpenditureExcludingSalary: stepValues?.form3Infrastructure5[1],
           expenditureYearWise: stepValues?.form3Infrastructure4,
-          upgradedLibraryForMultidisciplinaryLearning: Boolean(
-            stepValues?.form3Infrastructure12
-          ),
+          upgradedLibraryForMultidisciplinaryLearning:
+            stepValues?.form3Infrastructure12,
 
           supportingDocuments: stepValues?.form3Infrastructure6Doc,
         },
@@ -861,8 +860,8 @@ const QAFMDAFC = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
