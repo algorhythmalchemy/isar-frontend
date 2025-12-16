@@ -212,14 +212,16 @@ export const intialValuesRRL = {
   // form6OtherCommunityOptions: [],
   // form6OtherCommunityFile: [],
   form6Field11: [],
-  form6Field12: [],
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12: "",
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
 
   // Form 7 - Governance & Administration
   form7Field1: [],

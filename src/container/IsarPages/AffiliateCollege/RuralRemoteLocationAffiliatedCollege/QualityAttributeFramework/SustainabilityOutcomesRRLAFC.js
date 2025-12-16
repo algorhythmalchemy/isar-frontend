@@ -187,8 +187,6 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                   },
                 ]
           );
-
-          newsletterPublication;
         } else {
           console.error("No data found");
         }
@@ -681,18 +679,6 @@ function SustainabilityOutcomesRRLAFC({ setCountValue }) {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form10Field17Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                          dispatch(saveStep({ form10Field17Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form10Field17Doc.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                          dispatch(saveStep({ form10Field17Doc: updated }));
-                        }}
                       />
                     </Box>
                   ))}

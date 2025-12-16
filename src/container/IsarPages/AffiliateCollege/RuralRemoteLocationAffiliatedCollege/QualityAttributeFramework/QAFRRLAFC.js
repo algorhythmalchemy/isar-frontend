@@ -847,8 +847,8 @@ const QAFRRLAFC = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1045,7 +1045,7 @@ const QAFRRLAFC = () => {
 
           newsletterPublication: {
             id: "10.4.2",
-            isPublished: Boolean(stepValues?.form10Field17),
+            isPublished: stepValues?.form10Field17,
             supportingDocuments: stepValues?.form10Field17Doc,
           },
         },
