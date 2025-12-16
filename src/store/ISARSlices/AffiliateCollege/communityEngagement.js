@@ -24,6 +24,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form1CommunityProjects: "",
     form1CommunityProjectsDoc: [
       {
         purpose: "",
@@ -206,7 +207,16 @@ const initialState = {
     // form6OtherCommunityOptions: [],
     // form6OtherCommunityFile: [],
     form6Field11: [],
-    form6Field12: [],
+    form6Field12: "",
+    form6Field12Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "6.6.3",
+        previewUrl: "",
+      },
+    ],
 
     // Form 7 - Governance & Administration
     form7Field1: [],
@@ -308,6 +318,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form9External5: "",
 
     // Form 10 - Sustainability Outcomes
     form10Field1: "",
@@ -347,6 +358,8 @@ const initialState = {
         previewUrl: "",
       },
     ],
+    form10otherSpecify1: "",
+    form10otherSpecify2: "",
 
     // Form 11 - Uniqueness & Impact - Institutional Uniqueness
     form11AttributeType: "institutional",

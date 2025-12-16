@@ -634,9 +634,8 @@ const QAFCEAFC = () => {
             hasNonCreditCommunityProjects:
               stepValues?.form1CommunityProjects === "true",
             supportingDocuments:
-              stepValues?.form1CommunityProjects === "true" &&
-              stepValues?.form1CommunityProjectsDoc?.fileId
-                ? [stepValues?.form1CommunityProjectsDoc]
+              stepValues?.form1CommunityProjects === "true"
+                ? stepValues?.form1CommunityProjectsDoc
                 : [],
           },
         },
@@ -904,8 +903,8 @@ const QAFCEAFC = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1067,7 +1066,7 @@ const QAFCEAFC = () => {
             id: "10.1.4",
             selectedLivelihoodOptions:
               stepValues?.form10Field14?.map((item) => item.optionId) || [],
-            // otherLivelihoodDetails: stepValues?.form10otherSpecify1 || "",
+            otherLivelihoodDetails: stepValues?.form10otherSpecify1,
             supportingDocuments:
               stepValues?.form10Field14?.map((item) => item.documents) || [],
           },
@@ -1075,7 +1074,7 @@ const QAFCEAFC = () => {
             id: "10.1.5",
             selectedBenefits:
               stepValues?.form10Field15?.map((item) => item.optionId) || [],
-            // otherEconomicBenefitsDetails: stepValues?.form10otherSpecify2 || "",
+            otherEconomicBenefitsDetails: stepValues?.form10otherSpecify2,
             supportingDocuments:
               stepValues?.form10Field15?.map((item) => item.documents) || [],
           },

@@ -114,7 +114,22 @@ const CurriculumCEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form1CommunityProjectsDoc",
-            res?.academicEnrichment?.nonCreditedProjects?.supportingDocuments[0]
+
+            res?.academicEnrichment?.nonCreditedProjects
+              ?.supportingDocuments !== null &&
+              res?.academicEnrichment?.nonCreditedProjects?.supportingDocuments
+                .length > 0
+              ? res?.academicEnrichment?.nonCreditedProjects
+                  ?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1.3",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -202,12 +217,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
-                  {errorForm1CurriculumAcademic.touched &&
-                    errorForm1CurriculumAcademic.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -305,7 +314,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  fullWidth
                   error={Boolean(
                     errorForm1CertificateCourses.touched &&
                       errorForm1CertificateCourses.error
@@ -315,12 +323,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                     name={form1CertificateCourses.name}
                     value={form1CertificateCourses.value}
                   />
-                  {errorForm1CertificateCourses.touched &&
-                    errorForm1CertificateCourses.error && (
-                      <FormHelperText>
-                        {errorForm1CertificateCourses.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -438,24 +440,30 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                       </FormHelperText>
                     )}
                 </FormControl>
-                {values.form1CommunityProjects?.toString() === "true" && (
-                  <Box sx={{ mt: 2 }}>
-                    <Box sx={{ display: "flex" }}>
-                      <Typography>{"Supporting Document"}</Typography>
+
+                {values.form1CommunityProjects?.toString() === "true" &&
+                  form1CommunityProjectsDoc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        nameFile={`form1CommunityProjectsDoc[${idx}].fileId`}
+                        namepreviewUrl={`form1CommunityProjectsDoc[${idx}].previewUrl`}
+                        namePurpose={`form1CommunityProjectsDoc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="upload supporting document"
+                      />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1.3"}
-                      namePurpose={`${form1CommunityProjectsDoc.name}.purpose`}
-                      nameFile={`${form1CommunityProjectsDoc.name}.fileId`}
-                      namepreviewUrl={`${form1CommunityProjectsDoc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload relevant documents"
-                    />
-                  </Box>
-                )}
+                  ))}
               </Grid>
             </Grid>
           </CardContent>
@@ -512,12 +520,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                       "None of the above",
                     ]}
                   />
-                  {errorForm1CurriculumIndian.touched &&
-                    errorForm1CurriculumIndian.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumIndian.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -567,12 +569,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                   "None of the above",
                 ]}
               />
-              {errorForm1CurriculumFeedback.touched &&
-                errorForm1CurriculumFeedback.error && (
-                  <FormHelperText>
-                    {errorForm1CurriculumFeedback.error}
-                  </FormHelperText>
-                )}
             </FormControl>
           </CardContent>
         </Card>

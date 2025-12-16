@@ -176,7 +176,7 @@ const InfrastructureCEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form3Infrastructure4",
-            res?.learningResources?.expenditureYearWise
+            res?.learningResources?.expenditureYearWise || 0
           );
 
           setFieldValue("form3Infrastructure5", [
