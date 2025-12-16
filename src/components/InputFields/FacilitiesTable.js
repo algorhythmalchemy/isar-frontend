@@ -269,7 +269,7 @@ export default function FacilitiesTable({
                       size="small"
                       fullWidth
                       required
-                      type="number"
+                      type="text"
                       inputProps={{ maxLength: 2 }}
                       name={`${name}[${idx}].number`}
                       value={facilitiesArr[idx].number}

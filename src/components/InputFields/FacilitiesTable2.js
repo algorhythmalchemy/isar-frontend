@@ -231,7 +231,7 @@ export default function FacilitiesTable2({
                     disabled={disabled}
                     size="small"
                     fullWidth
-                    type="number"
+                    type="text"
                     inputProps={{ maxLength: fac.maxDigits }}
                     name={`${name}[${idx}].number`}
                     value={facilitiesArr[idx].number}
