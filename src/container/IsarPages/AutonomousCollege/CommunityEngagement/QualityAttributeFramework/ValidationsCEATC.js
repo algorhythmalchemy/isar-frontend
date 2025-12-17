@@ -762,20 +762,28 @@ export const stepSchemas = [
         })
       ),
     form6Field12: Yup.boolean().required("Please select Yes or No"),
-    form6Field12Doc: Yup.object().shape({
-      purpose: Yup.string().when("form6Field12", {
-        is: true,
-        then: (schema) =>
-          schema.required("Purpose is required when it is selected"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      fileId: Yup.string().when("form6Field12", {
-        is: true,
-        then: (schema) => schema.required("Please upload a file"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      questionId: Yup.string(), // keep as is, since static
-      previewUrl: Yup.string(), // optional preview URL
+    form6Field12Doc: Yup.array().when("form6Field12", {
+      is: true,
+      then: () =>
+        Yup.array()
+          .of(
+            Yup.object().shape({
+              purpose: Yup.string().required(
+                "Purpose is required when selected"
+              ),
+
+              fileId: Yup.string().required("Please upload a file"),
+            })
+          )
+          .min(1, "At least one document is required"),
+
+      otherwise: () =>
+        Yup.array().of(
+          Yup.object().shape({
+            purpose: Yup.string().notRequired(),
+            fileId: Yup.string().notRequired(),
+          })
+        ),
     }),
 
     form6Field4: Yup.string()
