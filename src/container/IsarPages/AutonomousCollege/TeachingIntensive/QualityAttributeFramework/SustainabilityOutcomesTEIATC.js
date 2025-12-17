@@ -113,7 +113,10 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
               documents: item,
             }))
           );
-
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
+          );
           setFieldValue(
             "form10Field12",
             res?.netZeroProgression?.supportingDocuments.map((item) => ({
@@ -405,6 +408,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
+                  otherDetailsName="form10Field11Other"
                   value={form10Field11.value}
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
@@ -413,7 +417,7 @@ const SustainabilityOutcomesTEIATC = ({ setCountValue }) => {
                     "Bio-Waste Management",
                     "e-Waste Management",
                     "Paper waste recycling",
-                    "Any other , please specify",
+                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />
