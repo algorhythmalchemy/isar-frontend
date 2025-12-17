@@ -605,7 +605,10 @@ const QAFATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -880,7 +883,7 @@ const QAFATC = () => {
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),

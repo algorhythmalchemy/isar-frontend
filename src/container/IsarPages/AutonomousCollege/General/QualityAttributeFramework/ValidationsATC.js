@@ -66,6 +66,35 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+
+    form1Curriculum5: Yup.array()
+      .min(1, "You must select one option.")
+      .of(
+        Yup.object().shape({
+          optionId: Yup.number().required(),
+          documents: Yup.object().shape({
+            purpose: Yup.string().required(),
+            fileId: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
+                then: (schema) => schema.required("please Upload Document"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+            previewUrl: Yup.string()
+              .nullable()
+              .when("purpose", {
+                is: (purpose) =>
+                  purpose !== "None of the above" &&
+                  purpose !== "No LMS Facility",
+                then: (schema) => schema.required("Preview URL is required"),
+                otherwise: (schema) => schema.nullable(),
+              }),
+          }),
+        })
+      ),
     form1Curriculum6: Yup.array()
       .min(1, "Please select at least one option.")
       .of(

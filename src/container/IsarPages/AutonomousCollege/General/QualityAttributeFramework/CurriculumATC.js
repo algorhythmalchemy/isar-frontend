@@ -120,7 +120,7 @@ const CurriculumATC = ({ setCountValue }) => {
           // 1.1 Outcome-based curriculum
           setFieldValue(
             "form1Curriculum1",
-            res?.outcomeBasedCurriculum?.isObeAligned
+            res?.outcomeBasedCurriculum?.isObeAligned.toString()
           );
           setFieldValue(
             "form1Curriculum1Doc",

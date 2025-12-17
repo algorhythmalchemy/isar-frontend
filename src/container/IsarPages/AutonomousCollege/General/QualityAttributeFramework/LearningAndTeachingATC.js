@@ -33,23 +33,6 @@ const LearningAndTeachingATC = ({ setCountValue }) => {
   const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
     "OtherStrategyDetails"
   );
-  // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
-  //   "form5OtherComponentDetails"
-  // );
-  // const [form5OtherComponentFile, errorOtherComponentFile] = useField(
-  //   "form5OtherComponentFile"
-  // );
-
-  // const [form5OtherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
-  //   useField("form5OtherComponentDetailsOptions");
 
   const [form5EffectiveUses, errorForm5EffectiveUses] =
     useField("form5EffectiveUses");

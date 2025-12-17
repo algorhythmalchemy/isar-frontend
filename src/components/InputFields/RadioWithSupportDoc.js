@@ -3,12 +3,12 @@ import React from "react";
 import {
   Box,
   FormControl,
-  FormControlLabel,
+  FormHelperText,
   Radio,
   RadioGroup,
   Typography,
 } from "@mui/material";
-import { useField, useFormikContext } from "formik";
+import { useField, useFormikContext, getIn } from "formik";
 import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -56,21 +56,25 @@ const RadioWithSupportDoc = ({
     ]);
   };
 
+  // Show supporting doc unless the choice explicitly doesn't require it.
   const showSupportingDoc =
-    selected && labels[Number(selected)] !== "None of the above";
+    selected &&
+    labels[Number(selected)] !== "None of the above" &&
+    labels[Number(selected)] !== "No LMS Facility";
+
+  // --- SAFE error extraction: meta.error may be string OR object/array from Yup ---
+  const getErrorMessage = () => {
+    if (!meta.touched || !meta.error) return "";
+    // if Yup returned a string
+    if (typeof meta.error === "string") return meta.error;
+  };
+
+  const errorMessage = getErrorMessage();
   return (
     <>
-      <FormControl component="fieldset">
-        {/* <RadioGroup value={selected} onChange={handleChange}>
-          {labels.map((label, idx) => (
-            <FormControlLabel
-              key={idx}
-              value={String(idx)}
-              control={<Radio />}
-              label={`${String.fromCharCode(65 + idx)}. ${label}`}
-            />
-          ))}
-        </RadioGroup> */}
+      <FormControl component="fieldset" error={Boolean(errorMessage)}>
+        {errorMessage && <FormHelperText>{errorMessage}</FormHelperText>}
+
         <RadioGroup value={selected} onChange={handleChange}>
           {labels.map((label, idx) => (
             <Box
