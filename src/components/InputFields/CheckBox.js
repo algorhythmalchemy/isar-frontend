@@ -34,8 +34,15 @@ function MultiSelectCheckboxField({
   const { values, setFieldValue, touched, errors } = useFormikContext();
   const { t } = useTranslation();
 
-  const isExclusiveOption = (p) =>
-    p === "None of the above" || p === "No LMS Facility";
+  const exclusiveOptions = [
+    "None of the above",
+    "No LMS Facility",
+    "No Feedback",
+  ];
+  const isExclusiveOption = (p) => {
+    p = p.trim();
+    return exclusiveOptions.includes(p);
+  };
 
   const raw = Array.isArray(getIn(values, name)) ? getIn(values, name) : [];
   const selected = raw

@@ -40,6 +40,8 @@ const CurriculumTEAFC = ({ setCountValue }) => {
   const [form1CurriculumFeedback, errorForm1CurriculumFeedback] = useField(
     "form1CurriculumFeedback"
   );
+  const [form1ComprehensiveFeedback, errorForm1ComprehensiveFeedback] =
+    useField("form1ComprehensiveFeedback");
 
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
@@ -93,10 +95,24 @@ const CurriculumTEAFC = ({ setCountValue }) => {
               })
             )
           );
+          setFieldValue(
+            "form1CurriculumIndianOther",
+            res?.indianKnowledgeSystem?.otherDetails
+          );
 
           setFieldValue(
             "form1CurriculumFeedback",
             res?.feedbackToAffiliatingUniversity?.supportingDocuments?.map(
+              (item, index) => ({
+                optionId: item?.optionId,
+                documents: item,
+              })
+            )
+          );
+
+          setFieldValue(
+            "form1ComprehensiveFeedback",
+            res?.feedbackToAffiliatingUniversity?.comprehensiveFeebackSupportingDocuments?.map(
               (item, index) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -306,9 +322,12 @@ const CurriculumTEAFC = ({ setCountValue }) => {
                     QuestionId={"1.2"}
                     name={form1CurriculumIndian.name}
                     value={form1CurriculumIndian.value}
+                    otherDetailsName="form1CurriculumIndianOther"
                     options={[
                       "Guest lectures on IKS",
+                      "Seminars/ Workshops on KS",
                       "Seminars/ Workshops on IKS",
+                      "Any other, please specify",
                       "None of the above",
                     ]}
                   />
@@ -336,7 +355,7 @@ const CurriculumTEAFC = ({ setCountValue }) => {
                 }
               />
             </Box>
-            <Typography sx={{ mb: 1 }}>
+            <Typography variant="h6" sx={{ mb: 1 }}>
               {
                 "1.3.1 Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
               }
@@ -350,7 +369,7 @@ const CurriculumTEAFC = ({ setCountValue }) => {
               )}
             >
               <MultiSelectCheckboxField
-                QuestionId={"1.3"}
+                QuestionId={"1.3.1"}
                 name={form1CurriculumFeedback.name}
                 value={form1CurriculumFeedback.value}
                 options={[
@@ -359,7 +378,32 @@ const CurriculumTEAFC = ({ setCountValue }) => {
                   "Employers / Industry",
                   "Alumni",
                   "Teachers / Principal of the practice teaching schools",
-                  "None of the above",
+                  "Feedback not collected from any stakeholder",
+                ]}
+              />
+            </FormControl>
+
+            <Typography variant="h6" sx={{ mb: 1 }}>
+              1.3.2 Comprehensive feedback is submitted to the University and
+              SRA
+            </Typography>
+
+            <FormControl
+              component="fieldset"
+              error={Boolean(
+                errorForm1ComprehensiveFeedback.touched &&
+                  errorForm1ComprehensiveFeedback.error
+              )}
+            >
+              <MultiSelectCheckboxField
+                QuestionId={"1.3.2"}
+                name={form1ComprehensiveFeedback.name}
+                value={form1ComprehensiveFeedback.value}
+                options={[
+                  "University",
+                  "SRA",
+                  "University / SRA",
+                  "No Feedback",
                 ]}
               />
             </FormControl>

@@ -308,9 +308,9 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
                   }
                 </Typography>
                 <Typography sx={{ mb: 1 }}>
-                  {
-                    "Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  }
+                  Percentage of full-time teachers with two Master degrees /
+                  M.Phil / Ph.D./D.Sc./D.Litt./NET/SET during the last three
+                  years
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -326,9 +326,9 @@ const FacultyResourcesTEAFC = ({ setCountValue }) => {
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {
-                    "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  }
+                  2.2.1.1 Number of full-time teachers with two Master degrees /
+                  M.Phil / Ph.D./ D.Sc./D.Litt. /NET/SET during the last three
+                  years
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
