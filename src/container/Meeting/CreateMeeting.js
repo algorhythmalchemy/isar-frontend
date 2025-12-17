@@ -135,7 +135,7 @@ export default function CreateMeeting() {
         sx={{
           boxShadow: 4,
           borderRadius: 3,
-          p: 3,
+          p: 1,
           bgcolor: "#fafafa",
         }}
       >
