@@ -213,9 +213,21 @@ const ExtendedCurricularLEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form6Field12Doc",
+
             res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
               null &&
-              res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+              res?.communityAndHealth?.villageAdopted?.supportingDocuments
+                .length > 0
+              ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "6.6.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -703,35 +715,37 @@ const ExtendedCurricularLEAFC = ({ setCountValue }) => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm6Field5.touched && errorForm6Field5.error
+                    errorForm6Field12.touched && errorForm6Field12.error
                   )}
                 >
                   <YesNoField
                     name={form6Field12.name}
                     value={form6Field12.value}
                   />
-                  {errorForm6Field5.touched && errorForm6Field5.error && (
-                    <FormHelperText>{errorForm6Field5.error}</FormHelperText>
+                  {errorForm6Field12.touched && errorForm6Field12.error && (
+                    <FormHelperText>{errorForm6Field12.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form6Field12?.value?.toString() == "true" && (
-                  <Box>
-                    <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{"Supporting Document"}</Typography>
+
+                {values.form6Field12?.toString() === "true" &&
+                  form6Field12Doc.value.map((item, idx) => (
+                    <Box key={idx}>
+                      <Box sx={{ display: "flex", mt: 2 }}>
+                        <Typography>{"Supporting Document"}</Typography>
+                      </Box>
+                      <SupportingDocument
+                        QuestionId={"6.6.3"}
+                        nameFile={`form6Field12Doc[${idx}].fileId`}
+                        namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                        namePurpose={`form6Field12Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="upload supporting document"
+                      />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
-                  </Box>
-                )}
+                  ))}
               </Grid>
             </Grid>
           </CardContent>
