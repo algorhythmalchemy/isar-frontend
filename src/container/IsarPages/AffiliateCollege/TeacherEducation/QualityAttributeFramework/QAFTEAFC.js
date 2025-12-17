@@ -733,7 +733,7 @@ const QAFTEAFC = () => {
     } else if (collegeAFCCurrentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
-        pedagogicalApproachesDto: {
+        pedagogicalApproaches: {
           id: "5.1",
           selectedStrategyIds: stepValues?.form5Strategy.map(
             (item) => item.optionId
@@ -743,7 +743,7 @@ const QAFTEAFC = () => {
             (item) => item.documents
           ),
         },
-        learningManagementSystemDto: {
+        learningManagementSystem: {
           id: "5.2",
           effectiveUses: [
             {
@@ -758,7 +758,7 @@ const QAFTEAFC = () => {
             (item) => item?.optionId
           ),
         },
-        learningDiversitySupportDto: {
+        learningDiversitySupport: {
           id: "5.4",
           selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
             (item) => item?.optionId
@@ -767,16 +767,16 @@ const QAFTEAFC = () => {
             (item) => item?.documents
           ),
         },
-        internalAssessmentDto: {
+        internalAssessment: {
           id: "5.4",
           selectedOptionIds: stepValues?.form5InternalAssessment?.map(
             (item) => item?.optionId
           ),
-          supportingDocumentDtos: stepValues?.form5InternalAssessment?.map(
+          supportingDocuments: stepValues?.form5InternalAssessment?.map(
             (item) => item?.documents
           ),
         },
-        fieldEngagementDto: {
+        fieldEngagement: {
           id: "5.5",
           preInternshipActivities: {
             id: "5.5.1",
@@ -824,12 +824,12 @@ const QAFTEAFC = () => {
             ),
           },
         },
-        capacityBuildingAndSkillEnhancementDto: {
+        capacityBuildingAndSkillEnhancement: {
           id: "5.6",
           selectedOptionIds: stepValues?.form5FieldEngagement5?.map(
             (item) => item?.optionId
           ),
-          supportingDocumentDtos: stepValues?.form5FieldEngagement5?.map(
+          supportingDocuments: stepValues?.form5FieldEngagement5?.map(
             (item) => item?.documents
           ),
         },

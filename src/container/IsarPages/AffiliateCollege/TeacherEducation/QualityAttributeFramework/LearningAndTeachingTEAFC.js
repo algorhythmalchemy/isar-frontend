@@ -89,45 +89,45 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form5OtherStrategyDetails",
-            res?.pedagogicalApproachesDto?.otherStrategyDetails
+            res?.pedagogicalApproaches?.otherStrategyDetails
           );
           setFieldValue(
             "form5Strategy",
-            res?.pedagogicalApproachesDto?.supportingDocuments.map((item) => ({
+            res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
           setFieldValue(
             "form5EffectiveUses",
-            res?.learningManagementSystemDto?.supportingDocuments.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          setFieldValue(
-            "form5LearningDiversitySupport",
-            res?.learningDiversitySupportDto?.supportingDocuments.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          setFieldValue(
-            "form5InternalAssessment",
-            res?.internalAssessmentDto?.supportingDocumentDtos.map((item) => ({
+            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form5LearningDiversitySupport",
+            res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form5InternalAssessment",
+
+            res?.internalAssessment?.supportingDocuments !== null &&
+              res?.internalAssessment?.supportingDocuments?.length > 0
+              ? res?.internalAssessment?.supportingDocuments.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+              : []
+          );
           setFieldValue(
             "form5FieldEngagement",
-            res?.fieldEngagementDto?.preInternshipActivities?.supportingDocuments.map(
+            res?.fieldEngagement?.preInternshipActivities?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -136,7 +136,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5FieldEngagement1",
-            res?.fieldEngagementDto?.internshipPlanning?.supportingDocuments.map(
+            res?.fieldEngagement?.internshipPlanning?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -145,7 +145,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5FieldEngagement2",
-            res?.fieldEngagementDto?.interneeEngagement?.supportingDocuments.map(
+            res?.fieldEngagement?.interneeEngagement?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -154,7 +154,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5FieldEngagement3",
-            res?.fieldEngagementDto?.internshipPerformanceAssessment?.supportingDocuments.map(
+            res?.fieldEngagement?.internshipPerformanceAssessment?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -163,7 +163,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5FieldEngagement4",
-            res?.fieldEngagementDto?.comprehensiveInternAppraisal?.supportingDocuments.map(
+            res?.fieldEngagement?.comprehensiveInternAppraisal?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -172,7 +172,7 @@ const LearningAndTeachingTEAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5FieldEngagement5",
-            res?.capacityBuildingAndSkillEnhancementDto?.supportingDocumentDtos.map(
+            res?.capacityBuildingAndSkillEnhancement?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
