@@ -1045,7 +1045,7 @@ const QAFTEAFC = () => {
           },
           collaborationActivities: {
             totalCommunityActivities: stepValues?.form10Field7[0],
-            collaborationActivitiesConducted: stepValues?.form10Field9[0],
+            collaborationActivitiesConducted: stepValues?.form10Field7[1],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },

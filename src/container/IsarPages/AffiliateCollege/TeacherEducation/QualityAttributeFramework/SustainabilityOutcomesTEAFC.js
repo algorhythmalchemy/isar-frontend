@@ -80,7 +80,15 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
 
           setFieldValue("form10Field7", [
             res?.communityActivities?.collaborationActivities
-              ?.totalCommunityActivities,
+              ?.totalCommunityActivities !== null
+              ? res?.communityActivities?.collaborationActivities
+                  ?.totalCommunityActivities
+              : { year1: "", year2: "", year3: "" },
+            res?.communityActivities?.collaborationActivities
+              ?.collaborationActivitiesConducted !== null
+              ? res?.communityActivities?.collaborationActivities
+                  ?.collaborationActivitiesConducted
+              : { year1: "", year2: "", year3: "" },
           ]);
 
           setFieldValue(
@@ -221,7 +229,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                 <Typography variant="body1" gutterBottom>
                   10.1.1 Number of activities conducted by clubs /NSS/NCC and/or
                   other recognized bodies for community engagement year-wise
-                  during the last three years
+                  during the last three years.
                 </Typography>
               </Grid>
 
@@ -251,8 +259,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
-                    "Number of activities conducted by clubs /NSS/NCC and/or other recognized bodies for community engagement ",
-                    "Number of activities conducted by clubs /NSS/NCC and/or other recognized bodies for community engagement ",
+                    "Number of activities conducted by clubs / NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
                   label={"Academic Year"}
                 />
@@ -261,12 +268,16 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2 Percentage of students’ participation in community
-                  activities during the last three years
+                  10.1.2 Percentage of community sustainability activities
+                  conducted by NSS/NCC and/or in collaboration with
+                  Industry/NGO/ professional bodies for year wise during last
+                  three years.
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  10.1.2.1 Number of students participated in such activities
-                  year-wise during the last three years
+                  10.1.2.1 Number of community sustainability activities
+                  conducted by NSS/NCC and/or in collaboration with
+                  Industry/NGO/ professional bodies for year-wise during the
+                  last three years.
                 </Typography>
               </Grid>
 
@@ -276,7 +287,8 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
-                    "Number of activities conducted by clubs / NSS/NCC and/or other recognized bodies for community engagement",
+                    "Number of Students who participated in community sustainability activities conducted by NSS/NCC and/or other recognized bodies year wise during the last three years.",
+
                     "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
                   label={"Academic Year"}
