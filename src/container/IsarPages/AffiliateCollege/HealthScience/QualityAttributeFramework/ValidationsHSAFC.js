@@ -698,6 +698,29 @@ export const stepSchemas = [
       )
       .min(1, "At least one supporting document is required"),
     form6Field12: Yup.boolean().required("Please select Yes or No"),
+    form6Field12Doc: Yup.array().when("form6Field12", {
+      is: true,
+      then: () =>
+        Yup.array()
+          .of(
+            Yup.object().shape({
+              purpose: Yup.string().required(
+                "Purpose is required when selected"
+              ),
+
+              fileId: Yup.string().required("Please upload a file"),
+            })
+          )
+          .min(1, "At least one document is required"),
+
+      otherwise: () =>
+        Yup.array().of(
+          Yup.object().shape({
+            purpose: Yup.string().notRequired(),
+            fileId: Yup.string().notRequired(),
+          })
+        ),
+    }),
   }),
   // Form 7 Validations
   Yup.object().shape({
