@@ -109,8 +109,9 @@ const InstitutionActionButtons = ({
         <Grid container spacing={1}>
           <Grid size="auto">
             <Button
+              sx={{ borderRadius: 2 }}
               variant="contained"
-              size="small"
+              size="medium"
               color="success"
               onClick={() => setDialogType("accept")}
             >
@@ -120,8 +121,9 @@ const InstitutionActionButtons = ({
           {clarificationVer === 3 && (
             <Grid size="auto">
               <Button
+                sx={{ borderRadius: 2 }}
                 variant="contained"
-                size="small"
+                size="medium"
                 color="error"
                 onClick={() => setDialogType("reject")}
               >

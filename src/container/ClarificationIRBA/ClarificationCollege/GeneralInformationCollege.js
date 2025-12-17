@@ -386,7 +386,9 @@ export default function GeneralInformationCollege({
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
         targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#fff9c4";
+        targetElement.style.backgroundColor = "#E8EAFC";
+        targetElement.style.borderRadius = "12px";
+        targetElement.style.padding = "12px";
       }
     }
   }, [targetField]);

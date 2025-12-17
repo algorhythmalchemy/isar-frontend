@@ -137,15 +137,42 @@ const ClarificationTableHei = () => {
 
       {clarificationHistData.length !== 0 ? (
         <Grid item>
-          <TableContainer component={Paper} sx={{ mt: 2 }}>
-            <Table>
+          <TableContainer
+            sx={{
+              mt: 2,
+              borderRadius: 2,
+              overflow: "hidden",
+            }}
+          >
+            <Table stickyHeader>
               <TableHead>
                 <TableRow>
-                  <TableCell>{t("Status")}</TableCell>
-                  <TableCell>{t("Created_At")}</TableCell>
-                  <TableCell>{t("Updated_At")}</TableCell>
-                  <TableCell>{t("Due Date")}</TableCell>
-                  <TableCell align="center">{t("Actions")}</TableCell>
+                  <TableCell
+                    sx={{ backgroundColor: "#EBEAEA", color: "#606060" }}
+                  >
+                    {t("Status")}
+                  </TableCell>
+                  <TableCell
+                    sx={{ backgroundColor: "#EBEAEA", color: "#606060" }}
+                  >
+                    {t("Created_At")}
+                  </TableCell>
+                  <TableCell
+                    sx={{ backgroundColor: "#EBEAEA", color: "#606060" }}
+                  >
+                    {t("Updated_At")}
+                  </TableCell>
+                  <TableCell
+                    sx={{ backgroundColor: "#EBEAEA", color: "#606060" }}
+                  >
+                    {t("Due Date")}
+                  </TableCell>
+                  <TableCell
+                    sx={{ backgroundColor: "#EBEAEA", color: "#606060" }}
+                    align="center"
+                  >
+                    {t("Actions")}
+                  </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -160,7 +187,7 @@ const ClarificationTableHei = () => {
 
                   if (filtered.length > 0) {
                     return filtered.map((row, idx) => (
-                      <TableRow key={idx} hover>
+                      <TableRow sx={{ bgcolor: "#fff" }} key={idx} hover>
                         <TableCell>
                           {row?.status === STATUS_CLARIFICATIONS?.REQUIRED
                             ? "Clarification Requested"
@@ -183,7 +210,8 @@ const ClarificationTableHei = () => {
                             <Button
                               variant="outlined"
                               color="secondary"
-                              size="small"
+                              size="medium"
+                              sx={{ borderRadius: 2 }}
                               onClick={() => {
                                 getClarificationStepAllData(row.id);
                                 setEditPagesEnable(false);
@@ -199,7 +227,8 @@ const ClarificationTableHei = () => {
                                 <Button
                                   variant="outlined"
                                   color="secondary"
-                                  size="small"
+                                  size="medium"
+                                  sx={{ borderRadius: 2 }}
                                   onClick={() => {
                                     setSelectedClarificationId(row.id);
                                     setIsExtendModalOpen(true);
@@ -324,7 +353,7 @@ const ClarificationTableHei = () => {
       </Dialog>
 
       {summaryData && Object.keys(summaryData).length > 0 && (
-        <Grid item>
+        <Grid item xs={12} mt={5}>
           <SummaryTableHEI
             status={statusHei}
             summaryData={summaryData}

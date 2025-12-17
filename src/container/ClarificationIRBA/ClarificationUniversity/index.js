@@ -647,19 +647,26 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
       {loading && <NaaCLoader />}
       <Grid container spacing={2}>
         <Grid size={12}>
-          <Paper sx={{ p: 1 }} elevation={3}>
+          <Box display="flex" alignItems="center" gap={1}>
             <Typography variant="h5" color="textPrimary">
-              {institutionData?.firstName}{" "}
-              <Chip
-                label={institutionData?.orgType}
-                size="small"
-                color="info"
-                variant="filled"
-                clickable={false}
-                onClick={() => {}}
-              />
+              {institutionData?.firstName}
             </Typography>
-          </Paper>
+
+            {/* Dot */}
+            <Box
+              sx={{
+                width: 10,
+                height: 10,
+                borderRadius: "50%",
+                backgroundColor: "info.main",
+              }}
+            />
+
+            {/* Optional text */}
+            <Typography variant="h6" color="info.main">
+              {institutionData?.orgType}
+            </Typography>
+          </Box>
         </Grid>
         <Grid size={12}>
           {clarificationHistData?.additionalData?.institutionStatus &&
@@ -698,8 +705,14 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
             />
           ) : (
             <Paper
-              sx={{ display: "flex", justifyContent: "space-between", p: 1 }}
-              elevation={3}
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                p: 1.5,
+                borderRadius: 2,
+                // bgcolor: "#F2F5FB",
+              }}
+              elevation={0}
             >
               <Typography variant="h6" color="info">
                 {t("No Clarification Found")}
@@ -712,11 +725,11 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                 {clarificationHistData?.additionalData?.institutionStatus !==
                   STATUS_INSTITUTE?.ACCEPT && (
                   <Button
-                    size="small"
+                    size="medium"
                     variant="contained"
                     onClick={handleCreateClarification}
                     color="warning"
-                    sx={{ textTransform: "capitalize" }}
+                    sx={{ textTransform: "capitalize", borderRadius: 2 }}
                   >
                     {t("Start Clarification")}
                   </Button>
@@ -806,21 +819,28 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                         prev === index ? null : index
                       )
                     }
+                    // sx={{
+                    //   backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
+                    //   color: (theme) => ` ${theme.palette.common.black}`,
+                    //   border: 0.2,
+                    //   borderColor: (theme) =>
+                    //     `${
+                    //       clarificationVer
+                    //         ? theme.palette.warning.light
+                    //         : theme.palette.info.light
+                    //     }`,
+                    //   "&:before": { display: "none" },
+                    //   borderRadius: "12px",
+                    //   my: 1,
+                    // }}
+                    // elevation={4}
                     sx={{
-                      backgroundColor: (theme) => ` ${theme.palette.grey.A100}`,
-                      color: (theme) => ` ${theme.palette.common.black}`,
-                      border: 0.2,
-                      borderColor: (theme) =>
-                        `${
-                          clarificationVer
-                            ? theme.palette.warning.light
-                            : theme.palette.info.light
-                        }`,
                       "&:before": { display: "none" },
-                      borderRadius: "12px",
-                      my: 1,
+                      boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+                      borderRadius: 2,
+                      mb: 1,
+                      p: 0.3,
                     }}
-                    elevation={4}
                   >
                     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                       <Box
@@ -833,7 +853,14 @@ const ClarificationUniversity = ({ useGeneralDetailsLabel }) => {
                       </Box>
                     </AccordionSummary>
                     {clarificationId && (
-                      <AccordionDetails>
+                      <AccordionDetails
+                        sx={{
+                          border: "2px solid #162F6A",
+                          borderRadius: "12px",
+                          p: 3,
+                          backgroundColor: "#fff",
+                        }}
+                      >
                         {renderEditComponent(stepName)}
                       </AccordionDetails>
                     )}

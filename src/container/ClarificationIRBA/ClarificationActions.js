@@ -51,9 +51,16 @@ const ClarificationActions = ({
           {status === STATUS_CLARIFICATIONS?.REVIEW && (
             <Button
               variant="contained"
-              color="warning"
+              // color="warning"
               size="large"
-              sx={{ textTransform: "none" }}
+              sx={{
+                textTransform: "none",
+                borderRadius: 2,
+                backgroundColor: "#162F6A",
+                "&:hover": {
+                  backgroundColor: "#0f224f",
+                },
+              }}
               onClick={() => handleOpenDialog("CLOSED")}
             >
               Close Clarification

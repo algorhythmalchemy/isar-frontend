@@ -30,19 +30,22 @@ import HistoryIcon from "@mui/icons-material/History";
 import MoreTimeIcon from "@mui/icons-material/MoreTime";
 import { useTranslation } from "react-i18next";
 import ExtensionDailog from "./ExtensionDailog";
+import { borderRadius } from "@mui/system/borders";
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
-    backgroundColor: theme.palette.primary.main,
-    color: theme.palette.common.white,
+    backgroundColor: "#EBEAEA",
+    color: "#606060",
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
+    color: "#000",
+    fontWeight: "600",
   },
 }));
 
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
   "&:nth-of-type(odd)": {
-    backgroundColor: theme.palette.action.hover,
+    backgroundColor: "#fff",
   },
   // hide last border
   "&:last-child td, &:last-child th": {
@@ -193,9 +196,10 @@ const ClarificationTable = ({
       case STATUS_CLARIFICATIONS?.CREATE:
         primaryButton = (
           <Button
+            sx={{ borderRadius: 2 }}
             variant="contained"
             color="primary"
-            size="small"
+            size="medium"
             onClick={() => onClarify(row)}
             loading={loading}
           >
@@ -210,9 +214,10 @@ const ClarificationTable = ({
       case STATUS_CLARIFICATIONS?.SUBMITTED:
         primaryButton = (
           <Button
+            sx={{ borderRadius: 2 }}
             variant="contained"
             color="info"
-            size="small"
+            size="medium"
             onClick={() => onReview(row)}
             loading={loading}
           >
@@ -259,9 +264,10 @@ const ClarificationTable = ({
         {/* Show summary button for all statuses except a new one */}
         {row.status !== STATUS_CLARIFICATIONS?.CREATE && (
           <Button
+            sx={{ borderRadius: 2 }}
             variant="outlined"
             color="secondary"
-            size="small"
+            size="medium"
             onClick={() => onViewSummary(row)}
             loading={loading}
           >
@@ -361,118 +367,122 @@ const ClarificationTable = ({
 
   return (
     <>
-      <TableContainer component={Paper} sx={{ mt: 2 }}>
-        <Table size="small" stickyHeader>
-          <TableHead>
-            <TableRow>
-              <StyledTableCell>
-                <strong>{t("Number")}</strong>
-              </StyledTableCell>
-              <StyledTableCell>
-                <strong>{t("Status")}</strong>
-              </StyledTableCell>
-              <StyledTableCell>
-                <strong>{t("Created_At")}</strong>
-              </StyledTableCell>
-              <StyledTableCell>
-                <strong>{t("Updated_At")}</strong>
-              </StyledTableCell>
-              <StyledTableCell align="center">
-                <strong>{t("Actions")}</strong>
-              </StyledTableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {data?.length > 0 &&
-              data.map((row, index) => (
-                <StyledTableRow key={row.id}>
-                  <StyledTableCell>{row.number}</StyledTableCell>
-                  <StyledTableCell>
-                    {t(`${getClarificationStatusLabel(row.status)}`)}
-                  </StyledTableCell>
-                  <StyledTableCell>{row.createdAt}</StyledTableCell>
-                  <StyledTableCell>{row.updatedAt}</StyledTableCell>
-                  <StyledTableCell align="center">
-                    <Grid
-                      container
-                      spacing={2}
-                      alignItems={"center"}
-                      justifyContent={"center"}
-                    >
-                      <Grid size="auto"> {renderActionButton(row)}</Grid>
-                      <Grid size="auto">
-                        {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
-                          row?.status === STATUS_CLARIFICATIONS?.REQUIRED ||
-                          row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
-                          row?.status === STATUS_CLARIFICATIONS?.CLOSED) &&
+      <TableContainer sx={{ borderRadius: 2 }}>
+        <Paper sx={{ borderRadius: 2, mt: 2 }}>
+          <Table stickyHeader>
+            <TableHead>
+              <TableRow>
+                <StyledTableCell>
+                  <strong>{t("Number")}</strong>
+                </StyledTableCell>
+                <StyledTableCell>
+                  <strong>{t("Status")}</strong>
+                </StyledTableCell>
+                <StyledTableCell>
+                  <strong>{t("Created_At")}</strong>
+                </StyledTableCell>
+                <StyledTableCell>
+                  <strong>{t("Updated_At")}</strong>
+                </StyledTableCell>
+                <StyledTableCell align="center">
+                  <strong>{t("Actions")}</strong>
+                </StyledTableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {data?.length > 0 &&
+                data.map((row, index) => (
+                  <StyledTableRow key={row.id}>
+                    <StyledTableCell>{row.number}</StyledTableCell>
+                    <StyledTableCell>
+                      {t(`${getClarificationStatusLabel(row.status)}`)}
+                    </StyledTableCell>
+                    <StyledTableCell>{row.createdAt}</StyledTableCell>
+                    <StyledTableCell>{row.updatedAt}</StyledTableCell>
+                    <StyledTableCell align="center">
+                      <Grid
+                        container
+                        spacing={2}
+                        alignItems={"center"}
+                        justifyContent={"center"}
+                      >
+                        <Grid size="auto"> {renderActionButton(row)}</Grid>
+                        <Grid size="auto">
+                          {(row?.status === STATUS_CLARIFICATIONS?.SUBMITTED ||
+                            row?.status === STATUS_CLARIFICATIONS?.REQUIRED ||
+                            row?.status === STATUS_CLARIFICATIONS?.REVIEW ||
+                            row?.status === STATUS_CLARIFICATIONS?.CLOSED) &&
+                            index === data.length - 1 && (
+                              <Button
+                                sx={{ borderRadius: 2 }}
+                                variant="outlined"
+                                color="primary"
+                                size="medium"
+                                onClick={() => onCheckHistory(row)}
+                                startIcon={<HistoryIcon />}
+                                loading={loading}
+                              >
+                                {t("Change_Log")}
+                              </Button>
+                            )}
+                        </Grid>
+                        {row?.status === STATUS_CLARIFICATIONS?.REQUIRED &&
+                          row?.pendingExtentionRequestData && (
+                            <Grid size="auto">
+                              <Button
+                                sx={{ borderRadius: 2 }}
+                                variant="contained"
+                                color="warning"
+                                size="medium"
+                                onClick={() => handleExtend(row)}
+                                startIcon={<MoreTimeIcon />}
+                                loading={loading}
+                              >
+                                {t("Extend")}
+                              </Button>
+                            </Grid>
+                          )}
+
+                        {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
                           index === data.length - 1 && (
-                            <Button
-                              variant="outlined"
-                              color="primary"
-                              size="small"
-                              onClick={() => onCheckHistory(row)}
-                              startIcon={<HistoryIcon />}
-                              loading={loading}
-                            >
-                              {t("Change_Log")}
-                            </Button>
+                            <Grid size="auto">
+                              <InstitutionActionButtons
+                                institution={institutionData}
+                                getInitData={getInitData}
+                                clarificationVer={row?.number}
+                              />
+                            </Grid>
                           )}
                       </Grid>
-                      {row?.status === STATUS_CLARIFICATIONS?.REQUIRED &&
-                        row?.pendingExtentionRequestData && (
-                          <Grid size="auto">
-                            <Button
-                              variant="contained"
-                              color="warning"
-                              size="small"
-                              onClick={() => handleExtend(row)}
-                              startIcon={<MoreTimeIcon />}
-                              loading={loading}
-                            >
-                              {t("Extend")}
-                            </Button>
-                          </Grid>
-                        )}
-
-                      {row?.status === STATUS_CLARIFICATIONS?.CLOSED &&
-                        index === data.length - 1 && (
-                          <Grid size="auto">
-                            <InstitutionActionButtons
-                              institution={institutionData}
-                              getInitData={getInitData}
-                              clarificationVer={row?.number}
-                            />
-                          </Grid>
-                        )}
-                    </Grid>
-                  </StyledTableCell>
-                </StyledTableRow>
-              ))}
-          </TableBody>
-        </Table>
-        {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS &&
-          isCreatedRequired && (
-            <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
-              {data?.length < 3 && (
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={handleCreateClarification}
-                  color="warning"
-                  sx={{ textTransform: "capitalize", mx: 2 }}
-                >
-                  {t("Start_Clarification")}
-                </Button>
-              )}
-            </Box>
-          )}
-        {/* {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
+                    </StyledTableCell>
+                  </StyledTableRow>
+                ))}
+            </TableBody>
+          </Table>
+          {institutionData?.status === STATUS_INSTITUTE?.INPROGRESS &&
+            isCreatedRequired && (
+              <Box display={"flex"} justifyContent={"center"} my={2} gap={1}>
+                {data?.length < 3 && (
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={handleCreateClarification}
+                    color="warning"
+                    sx={{ textTransform: "capitalize", mx: 2 }}
+                  >
+                    {t("Start_Clarification")}
+                  </Button>
+                )}
+              </Box>
+            )}
+          {/* {institutionData?.status === STATUS_INSTITUTE?.COMPLETED && (
         <Box display={"flex"} justifyContent={"center"} my={2}>
           <Typography color="success">
             Clarification is &quot;{institutionData?.status}&quot;
           </Typography>
         </Box>
       )} */}
+        </Paper>
       </TableContainer>
       {openExtention && extentionData && (
         <ExtensionDailog

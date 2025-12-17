@@ -233,8 +233,8 @@ function CollegeEditPage({
   };
   return (
     <>
-      <Grid size={12} mt={2}>
-        <Divider variant="middle">
+      <Grid size={12}>
+        <Divider variant="middle" sx={{ my: 1 }}>
           <Typography variant="h6" color="info">
             {t("IRBA")}{" "}
             {status == STATUS_CLARIFICATIONS?.CREATE ||
@@ -252,19 +252,32 @@ function CollegeEditPage({
             }
             sx={{
               "&:before": { display: "none" },
+              boxShadow: "0px 2px 10px rgba(0, 0, 0, 0.1)",
+              borderRadius: 2,
               mb: 1,
+              p: 0.3,
             }}
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
               <Typography variant="h6">{t(stepName)}</Typography>
             </AccordionSummary>
-            <AccordionDetails>{renderEditComponent(stepName)}</AccordionDetails>
+            <AccordionDetails
+              sx={{
+                border: "2px solid #162F6A",
+                borderRadius: "12px",
+                p: 3,
+                backgroundColor: "#fff",
+              }}
+            >
+              {renderEditComponent(stepName)}
+            </AccordionDetails>
           </Accordion>
         ))}
       </Grid>
       <Grid container justifyContent="center" sx={{ mt: 2 }} size={{ xs: 12 }}>
         <Grid item>
           <Button
+            sx={{ borderRadius: 2 }}
             disabled={
               status == STATUS_CLARIFICATIONS?.SUBMITTED ||
               status == STATUS_CLARIFICATIONS?.CLOSED ||

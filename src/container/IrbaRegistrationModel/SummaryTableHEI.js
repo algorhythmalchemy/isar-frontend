@@ -39,7 +39,8 @@ const SummaryTableHEI = ({
   const router = useRouter();
   const { t } = useTranslation();
   const institutionType = previewData?.basicDetails?.institutionType;
-
+  const STRIPE_COLOR = "#F2F5FB"; // light stripe
+  const NORMAL_COLOR = "#fff";
   console.log(status, "status");
 
   // 1. MODIFICATION: Change the data structure to be grouped by section
@@ -90,26 +91,56 @@ const SummaryTableHEI = ({
         <Grid size={12}>
           {" "}
           {/* Use item and xs for proper Grid layout */}
-          <Typography variant="h6" gutterBottom>
+          <Typography variant="h6" gutterBottom color="#606060">
             {t("Clarification_Summary")}
           </Typography>
-          <TableContainer component={Paper} sx={{ mt: 2 }}>
-            <Table size="small" stickyHeader>
+          <TableContainer sx={{ mt: 2, borderRadius: 2, overflow: "hidden" }}>
+            <Table stickyHeader>
               <TableHead>
                 <TableRow>
-                  <TableCell style={{ width: "5%" }}>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#162F6A",
+                      color: "#fff",
+                      width: "5%",
+                    }}
+                  >
                     <strong>{t("Number")}</strong>
                   </TableCell>
-                  <TableCell style={{ width: "20%" }}>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#162F6A",
+                      color: "#fff",
+                      width: "20%",
+                    }}
+                  >
                     <strong>{t("Field")}</strong>
                   </TableCell>
-                  <TableCell style={{ width: "35%" }}>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#162F6A",
+                      color: "#fff",
+                      width: "35%",
+                    }}
+                  >
                     <strong>{t("Clarification_Message")}</strong>
                   </TableCell>
-                  <TableCell style={{ width: "25%" }}>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#162F6A",
+                      color: "#fff",
+                      width: "25%",
+                    }}
+                  >
                     <strong>{t("HEI_Response")}</strong>
                   </TableCell>
-                  <TableCell style={{ width: "15%" }}>
+                  <TableCell
+                    style={{
+                      backgroundColor: "#162F6A",
+                      color: "#fff",
+                      width: "15%",
+                    }}
+                  >
                     <strong>{t("Actions")}</strong>
                   </TableCell>
                 </TableRow>
@@ -121,7 +152,18 @@ const SummaryTableHEI = ({
                     // Use React.Fragment to group the section header and its rows
                     <React.Fragment key={sectionKey}>
                       {/* Section Header Row */}
-                      <TableRow sx={{ backgroundColor: "rgba(0, 0, 0, 0.04)" }}>
+                      <TableRow
+                        sx={{
+                          backgroundColor: "#DADFFF",
+                          borderRadius: 2,
+                          overflow: "hidden",
+
+                          "& td": {
+                            borderBottom: "none",
+                            fontWeight: "bold",
+                          },
+                        }}
+                      >
                         <TableCell colSpan={5}>
                           <Typography
                             variant="subtitle2"
@@ -133,10 +175,16 @@ const SummaryTableHEI = ({
                       </TableRow>
 
                       {/* Data Rows for this section */}
-                      {groupedTableData[sectionKey].map((row) => {
+                      {groupedTableData[sectionKey].map((row, index) => {
                         serialNumber++; // Increment the global serial number
                         return (
-                          <TableRow key={row.id}>
+                          <TableRow
+                            key={row.id}
+                            sx={{
+                              backgroundColor:
+                                index % 2 === 0 ? NORMAL_COLOR : STRIPE_COLOR,
+                            }}
+                          >
                             <TableCell>{serialNumber}</TableCell>
                             <TableCell>{row.field}</TableCell>
                             <TableCell sx={cellWrapStyle}>
@@ -145,6 +193,7 @@ const SummaryTableHEI = ({
                             <TableCell>{row.heiResponse}</TableCell>
                             <TableCell>
                               <Button
+                                sx={{ borderRadius: 2, color: "#0049FF" }}
                                 onClick={() => {
                                   setEnableData(true);
                                   router.push({
@@ -153,7 +202,7 @@ const SummaryTableHEI = ({
                                   });
                                 }}
                                 variant="outlined"
-                                size="small"
+                                size="medium"
                               >
                                 {t("View")}
                               </Button>

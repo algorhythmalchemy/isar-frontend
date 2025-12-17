@@ -461,7 +461,7 @@ export default function AcademicInformation({
         lockParent: is34ChildActive,
         lockChild: is34ParentActive,
       },
-      section3_5_Programmes, 
+      section3_5_Programmes,
     };
   }, [formik.values.clarificationData, values]);
   // =============== END CLARIFICATION LOCK LOGIC ===============
@@ -492,7 +492,9 @@ export default function AcademicInformation({
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
       targetElement.style.transition = "background-color 0.5s ease-in-out";
-      targetElement.style.backgroundColor = "#fff9c4";
+      targetElement.style.backgroundColor = "#E8EAFC";
+      targetElement.style.borderRadius = "12px";
+      targetElement.style.padding = "12px";
     }
   }, [targetField, formik.values]);
 

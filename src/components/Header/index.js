@@ -265,7 +265,7 @@ const Header = () => {
   );
 
   return (
-    <Box sx={{ display: "flex" }}>
+    <Box sx={{ display: "flex" }} shadow={1}>
       {/* AppBar - Common for both mobile and desktop */}
       <AppBar
         position="fixed"
@@ -273,7 +273,8 @@ const Header = () => {
           zIndex: (theme) => theme.zIndex.drawer + 1,
           backgroundColor: "white",
           color: "black",
-          boxShadow: "0 1px 2px 0 rgba(0,0,0,0.05)",
+          borderBottom: "1px solid #E0E0E0",
+          boxShadow: "0 2px 2px rgba(0,0,0,0.4)",
         }}
       >
         <Toolbar sx={{ justifyContent: "space-between" }}>

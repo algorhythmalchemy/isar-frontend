@@ -1,5 +1,12 @@
 import React from "react";
-import { Box, IconButton, Tooltip, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Divider,
+  IconButton,
+  Tooltip,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import AddCommentIcon from "@mui/icons-material/AddComment";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import EditNoteIcon from "@mui/icons-material/EditNote";
@@ -88,6 +95,36 @@ const ClarifiableField = ({
               <CheckCircleIcon color="success" fontSize="medium" />
             </Box>
           )}
+          {(clarificationVersion <= 1
+            ? status === STATUS_CLARIFICATIONS?.REVIEW ||
+              status === STATUS_CLARIFICATIONS?.CLOSED
+            : true) && (
+            <>
+              <Divider
+                orientation="vertical"
+                sx={{
+                  height: 20,
+                  alignSelf: "center",
+                  mx: 0.1,
+                }}
+                flexItem
+              />
+
+              <Tooltip title="View Version History" arrow>
+                <span>
+                  <IconButton
+                    color="secondary"
+                    size="medium"
+                    onClick={() => setVersionDialogOpen(true)}
+                    sx={{ p: 0.5 }}
+                    disabled={disabled && !hasClarification}
+                  >
+                    <HistoryIcon fontSize="medium" />
+                  </IconButton>
+                </span>
+              </Tooltip>
+            </>
+          )}
         </Box>
       )}
 
@@ -105,6 +142,7 @@ const ClarifiableField = ({
             color={theme?.palette.success.light}
             sx={{ wordBreak: "break-word", whiteSpace: "pre-line", flex: 1 }}
           >
+            <strong>clarification : </strong>
             {clarification?.clarificationMessage}
           </Typography>
           {viewOnly === false && (
@@ -134,9 +172,7 @@ const ClarifiableField = ({
             color={theme?.palette.error.light}
             sx={{ wordBreak: "break-word", whiteSpace: "pre-line", flex: 1 }}
           >
-            <strong>
-              <i>HEI Reply: </i>
-            </strong>
+            <strong>HEI Reply: </strong>
             {clarification?.clarificationResponse}
           </Typography>
         </Box>
@@ -146,7 +182,7 @@ const ClarifiableField = ({
           status === STATUS_CLARIFICATIONS?.CLOSED
         : true) && (
         <>
-          <IconButton
+          {/* <IconButton
             color="secondary"
             size="medium"
             onClick={() => setVersionDialogOpen(true)}
@@ -156,7 +192,7 @@ const ClarifiableField = ({
             <Tooltip title="View Version History" arrow>
               <HistoryIcon fontSize="medium" />
             </Tooltip>
-          </IconButton>
+          </IconButton> */}
           {versionDialogOpen && (
             <VersionDialogTable
               open={versionDialogOpen}
