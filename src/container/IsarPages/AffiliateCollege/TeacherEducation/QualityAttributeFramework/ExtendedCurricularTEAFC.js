@@ -396,7 +396,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                     "Yoga",
                     "Counselling",
                     "Meditation",
-                    "Mentoring",
                     "Availability of trained counsellors",
                     "None of the above",
                   ]}
@@ -429,7 +428,7 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   options={[
                     "Courses on Value Education (credit)",
                     "Lectures/seminars on Value Education",
-                    "MeditatBrainstorming and other regular practices related to lecture/seminars Value Educationion",
+                    "Brainstorming and other regular practices related to lecture/seminars Value Educationion",
                     "None of the above",
                   ]}
                 />

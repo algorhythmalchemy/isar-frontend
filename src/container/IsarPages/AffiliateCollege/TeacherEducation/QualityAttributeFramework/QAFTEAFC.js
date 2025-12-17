@@ -606,6 +606,7 @@ const QAFTEAFC = () => {
         },
         indianKnowledgeSystem: {
           id: "1.2",
+          otherDetails: stepValues?.form1CurriculumIndianOther,
           selectedOptionIds: stepValues?.form1CurriculumIndian?.map((item) =>
             item?.optionId.toString()
           ),
@@ -621,6 +622,14 @@ const QAFTEAFC = () => {
           supportingDocuments: stepValues?.form1CurriculumFeedback?.map(
             (item) => item?.documents
           ),
+          comprehensiveFeedbackSelectedIds:
+            stepValues?.form1ComprehensiveFeedback?.map((item) =>
+              item?.optionId.toString()
+            ),
+          comprehensiveFeebackSupportingDocuments:
+            stepValues?.form1ComprehensiveFeedback?.map(
+              (item) => item?.documents
+            ),
         },
       };
       submitCurriculumForm1(form1PayLoad);
@@ -954,33 +963,23 @@ const QAFTEAFC = () => {
             (item) => item?.documents
           ),
         },
-        effortsForEmployability: {
+        grievanceHandling: {
           id: "7.5",
-          selectedEmployabilityIds: stepValues?.form7Field5.map(
+          selectedRedressalCellIds: stepValues?.form7Field5.map(
             (item) => item?.optionId
           ),
-          otherEmployabilityDetails: stepValues?.form7Field5OtherDetails,
+          otherCellDetails: stepValues?.form7Field5OtherDetails,
           supportingDocuments: stepValues?.form7Field5.map(
             (item) => item?.documents
           ),
         },
-        grievanceHandling: {
-          id: "7.6",
-          selectedRedressalCellIds: stepValues?.form7Field6.map(
-            (item) => item?.optionId
-          ),
-          otherCellDetails: stepValues?.form7Field6OtherDetails,
-          supportingDocuments: stepValues?.form7Field6.map(
-            (item) => item?.documents
-          ),
-        },
         egovernance: {
-          id: "7.7",
-          selectedEgovIds: stepValues?.form7Field7.map(
+          id: "7.6",
+          selectedEgovIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
-          otherEgovDetails: stepValues?.form7Field7OtherDetails,
-          supportingDocuments: stepValues?.form7Field7.map(
+          otherEgovDetails: stepValues?.form7Field6OtherDetails,
+          supportingDocuments: stepValues?.form7Field6.map(
             (item) => item?.documents
           ),
         },
@@ -1061,7 +1060,7 @@ const QAFTEAFC = () => {
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,

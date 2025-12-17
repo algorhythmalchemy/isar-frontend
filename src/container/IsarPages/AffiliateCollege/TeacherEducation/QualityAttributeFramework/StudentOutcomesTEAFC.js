@@ -578,6 +578,12 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
                 8.3.2 Percentage of students qualifying in CTET /TET and RCI
                 registration during the last three years
               </Typography>
+              <FormControl fullWidth sx={{ mb: 3 }}>
+                <AutoFieldText
+                  name={form8Student9Auto.name}
+                  value={form8Student9Auto.value}
+                />
+              </FormControl>
               <Typography variant="body1" gutterBottom>
                 8.3.2.1 Number of students qualifying in CTET /TET and RCI
                 registration during the last three years

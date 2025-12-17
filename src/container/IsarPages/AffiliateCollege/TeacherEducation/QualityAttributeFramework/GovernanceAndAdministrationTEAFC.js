@@ -85,19 +85,6 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form7Field5",
-            res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-          );
-
-          setFieldValue(
-            "form7Field5OtherDetails",
-            res?.effortsForEmployability?.otherEmployabilityDetails
-          );
-
-          setFieldValue(
-            "form7Field6",
             res?.grievanceHandling?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -105,12 +92,20 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
           );
 
           setFieldValue(
-            "form7Field6OtherDetails",
+            "form7Field5OtherDetails",
             res?.grievanceHandling?.otherCellDetails
           );
 
           setFieldValue(
-            "form7Field7OtherDetails",
+            "form7Field6",
+            res?.egovernance?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form7Field6OtherDetails",
             res?.egovernance?.otherEgovDetails
           );
         } else {
@@ -197,7 +192,8 @@ const GovernanceAndAdministrationTEAFC = ({ setCountValue }) => {
                     "Delegation of administrative and financial powers",
                     "Delegation of academic powers",
                     "Adaptive/ distributed Leadership",
-                    "Effective feedback system Inclusion and diversity in leadership (e.g.gender/cadre)",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g.gender/cadre)",
                     "None of the above",
                   ]}
                 />

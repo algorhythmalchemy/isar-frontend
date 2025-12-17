@@ -11,7 +11,9 @@ const TECIntialValues = {
     },
   ],
   form1CurriculumIndian: [],
+  form1CurriculumIndianOther: "",
   form1CurriculumFeedback: [],
+  form1ComprehensiveFeedback: [],
 
   // Form 2 - Faculty Resources
   form2FacultyRatio: "",
