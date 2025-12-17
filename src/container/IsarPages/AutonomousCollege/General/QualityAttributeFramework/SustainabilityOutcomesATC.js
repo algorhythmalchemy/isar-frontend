@@ -82,14 +82,12 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
           setCountValue(4);
 
           // setFieldValue("form10Field1",res?.)
-
           setFieldValue("form10Field3", [
             res?.communityActivities?.nssNccActivities?.activitiesConducted,
           ]);
           setFieldValue("form10Field5", [
             res?.communityActivities?.nssNccActivities?.studentsParticipated,
           ]);
-
           setFieldValue("form10Field7", [
             res?.communityActivities?.collaborationActivities
               ?.totalCommunityActivities,
@@ -98,23 +96,23 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
             res?.communityActivities?.collaborationActivities
               ?.collaborationActivitiesConducted,
           ]);
-
           setFieldValue(
             "form10Field10Doc",
             res?.communityActivities?.supportingDocuments || [
               { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
             ]
           );
-
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
-
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
+          );
           setFieldValue(
             "form10Field12",
             res?.netZeroProgression?.supportingDocuments.map((item) => ({
@@ -122,12 +120,10 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
               documents: item,
             }))
           );
-
           setFieldValue(
             "form10OtherMeasureDetails",
             res?.netZeroProgression?.otherMeasureDetails
           );
-
           setFieldValue(
             "form10Field13",
             res?.greenAudits?.supportingDocuments.map((item) => ({
@@ -384,6 +380,7 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
+                  otherDetailsName="form10Field11Other"
                   value={form10Field11.value}
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",

@@ -223,10 +223,10 @@ const InfrastructureATC = ({ setCountValue }) => {
           // ]);
 
           setFieldValue("form3Infrastructure21", [
-            res?.learningResources?.expenditureOnBooks,
+            res?.learningResources?.totalExpenditureExcludingSalary,
           ]);
           setFieldValue("form3Infrastructure22", [
-            res?.learningResources?.totalExpenditureExcludingSalary,
+            res?.learningResources?.expenditureOnBooks,
           ]);
           setFieldValue(
             "form3Infrastructure2Doc",
