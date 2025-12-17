@@ -21,14 +21,14 @@ export default function ClarificationIRBA() {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Typography variant="h5">
+            <Typography variant="h5" color="#8E8E8E">
               {t("List of assigned institutes (IRBA)")}
             </Typography>
             {showCompleted === false && (
               <Button
-                size="small"
-                sx={{ textTransform: "none" }}
-                variant="contained"
+                size="large"
+                sx={{ textTransform: "none", borderRadius: 2 }}
+                variant="outlined"
                 color="primary"
                 onClick={() => setShowCompleted((prev) => !prev)}
               >
@@ -49,15 +49,15 @@ export default function ClarificationIRBA() {
               alignItems="center"
               mt={2}
             >
-              <Typography variant="h5">
+              <Typography variant="h5" color="#8E8E8E">
                 {" "}
                 {t("List of completed institutes (IRBA)")}
               </Typography>
               {showCompleted === true && (
                 <Button
-                  size="small"
-                  sx={{ textTransform: "none" }}
-                  variant="contained"
+                  size="large"
+                  sx={{ textTransform: "none", borderRadius: 2 }}
+                  variant="outlined"
                   color="primary"
                   onClick={() => setShowCompleted((prev) => !prev)}
                 >

@@ -3066,7 +3066,7 @@ export default function AcademicInformation({
                           disabled={
                             !formik?.values?.ugcRecognitionDetails?.[
                               section.label
-                            ]?.recognitionStatus.isClarificationRequired ||
+                            ]?.recognitionStatus?.isClarificationRequired ||
                             status
                           }
                           label={t(option)}

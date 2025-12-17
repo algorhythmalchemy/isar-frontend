@@ -12,6 +12,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import { borderRadius } from "@mui/system/borders";
 
 const cellWrapStyle = {
   maxWidth: "200px",
@@ -28,6 +29,8 @@ const formatSectionTitle = (key) => {
 
 const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
   const { t } = useTranslation();
+  const STRIPE_COLOR = "#F2F5FB"; // light stripe
+  const NORMAL_COLOR = "#fff";
   // 1. MODIFICATION: Change the data structure to be grouped by section
   const groupedTableData = useMemo(() => {
     if (!summaryData) {
@@ -75,26 +78,56 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
       <Grid size={12}>
         {" "}
         {/* Use item and xs for proper Grid layout */}
-        <Typography variant="h6" gutterBottom>
+        <Typography color="#606060" variant="h6" gutterBottom>
           {t("Clarification_Summary")}
         </Typography>
-        <TableContainer component={Paper} sx={{ mt: 2 }}>
-          <Table size="small" stickyHeader>
+        <TableContainer sx={{ mt: 2, borderRadius: 2, overflow: "hidden" }}>
+          <Table stickyHeader>
             <TableHead>
               <TableRow>
-                <TableCell style={{ width: "5%" }}>
+                <TableCell
+                  style={{
+                    backgroundColor: "#162F6A",
+                    color: "#fff",
+                    width: "5%",
+                  }}
+                >
                   <strong>{t("Number")}</strong>
                 </TableCell>
-                <TableCell style={{ width: "20%" }}>
+                <TableCell
+                  style={{
+                    backgroundColor: "#162F6A",
+                    color: "#fff",
+                    width: "20%",
+                  }}
+                >
                   <strong>{t("Field")}</strong>
                 </TableCell>
-                <TableCell style={{ width: "35%" }}>
+                <TableCell
+                  style={{
+                    backgroundColor: "#162F6A",
+                    color: "#fff",
+                    width: "35%",
+                  }}
+                >
                   <strong>{t("Clarification_Message")}</strong>
                 </TableCell>
-                <TableCell style={{ width: "25%" }}>
+                <TableCell
+                  style={{
+                    backgroundColor: "#162F6A",
+                    color: "#fff",
+                    width: "25%",
+                  }}
+                >
                   <strong>{t("HEI_Response")}</strong>
                 </TableCell>
-                <TableCell style={{ width: "15%" }}>
+                <TableCell
+                  style={{
+                    backgroundColor: "#162F6A",
+                    color: "#fff",
+                    width: "15%",
+                  }}
+                >
                   <strong>{t("Actions")}</strong>
                 </TableCell>
               </TableRow>
@@ -106,7 +139,18 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
                   // Use React.Fragment to group the section header and its rows
                   <React.Fragment key={sectionKey}>
                     {/* Section Header Row */}
-                    <TableRow sx={{ backgroundColor: "rgba(0, 0, 0, 0.04)" }}>
+                    <TableRow
+                      sx={{
+                        backgroundColor: "#DADFFF",
+                        borderRadius: 2,
+                        overflow: "hidden",
+
+                        "& td": {
+                          borderBottom: "none",
+                          fontWeight: "bold",
+                        },
+                      }}
+                    >
                       <TableCell colSpan={5}>
                         <Typography
                           variant="subtitle2"
@@ -118,10 +162,16 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
                     </TableRow>
 
                     {/* Data Rows for this section */}
-                    {groupedTableData[sectionKey].map((row) => {
+                    {groupedTableData[sectionKey].map((row, index) => {
                       serialNumber++; // Increment the global serial number
                       return (
-                        <TableRow key={row.id}>
+                        <TableRow
+                          key={row.id}
+                          sx={{
+                            backgroundColor:
+                              index % 2 === 0 ? NORMAL_COLOR : STRIPE_COLOR,
+                          }}
+                        >
                           <TableCell>{serialNumber}</TableCell>
                           <TableCell>{row.field}</TableCell>
                           <TableCell sx={cellWrapStyle}>
@@ -130,9 +180,10 @@ const SummaryTable = ({ summaryData = null, onViewDetails = () => {} }) => {
                           <TableCell>{row.heiResponse}</TableCell>
                           <TableCell>
                             <Button
+                              sx={{ borderRadius: 2, color: "#0049FF" }}
                               onClick={() => onViewDetails(row)}
                               variant="outlined"
-                              size="small"
+                              size="medium"
                             >
                               {t("View")}
                             </Button>
