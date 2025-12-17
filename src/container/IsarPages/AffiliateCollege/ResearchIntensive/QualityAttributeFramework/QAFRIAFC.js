@@ -872,7 +872,7 @@ const QAFRIAFC = () => {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
                 ? stepValues?.form6Field12Doc
-                : null,
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
