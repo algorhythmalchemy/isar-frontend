@@ -300,7 +300,7 @@ export const sidebarItems = [
     path: routes?.ADMIN_24_7,
   },
   {
-    text: "View Institutes",
+    text: "View Meeting",
     type: "text",
     roles: [ROLES?.PROCESSOWNER],
     path: routes?.MANAGE_MEETINGS_PO,
