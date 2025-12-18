@@ -486,7 +486,6 @@ const SustainabilityOutcomesLEAFC = ({ setCountValue }) => {
                   options={[
                     "Solar energy",
                     "Biogas plant",
-                    "Wheeling to the Grid",
                     "Sensor-based energy conservation",
                     "Use of LED bulbs/ power efficient equipment",
                     "Any other, please specify",

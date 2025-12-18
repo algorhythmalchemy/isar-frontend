@@ -281,7 +281,7 @@ const ExtendedCurricularLEAFC = ({ setCountValue }) => {
                     "Domain Clubs",
                     "Moot court, Workshops, Seminars, any other activities conducted by the clubs",
                     "Participation of other institutions in such activities conducted by the clubs ",
-                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "Involvement of Legal Firms/Sr. Councils/Judges",
                     "None of the above",
                   ]}
                 />

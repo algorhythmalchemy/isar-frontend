@@ -256,9 +256,8 @@ const GovernanceAndAdministrationLEAFC = ({ setCountValue }) => {
                   value={form7Field3.value}
                   options={[
                     "IQAS/IQAC involves all relevant stakeholders.",
-                    " IQAC/IQAS intertwines its activities through various committees of the institution ",
-                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
-                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
+                    "IQAC/IQAS intertwines its activities through various committees of the institution",
+                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
                     "Practice of Quality Circles",
                     "None of the above",
                   ]}
@@ -361,7 +360,7 @@ const GovernanceAndAdministrationLEAFC = ({ setCountValue }) => {
                     "Organizing pooled campus interviews / Job Fair/Placement Drives",
                     "Mentoring/Career counseling for Employability",
                     "Job-Ready Courses",
-                    "Any other, please specify",
+                    "Any other employability-related initiatives",
                     "None of the above",
                   ]}
                 />
@@ -409,7 +408,6 @@ const GovernanceAndAdministrationLEAFC = ({ setCountValue }) => {
                     "Complaints committee",
                     "Anti-Ragging Cell",
                     "Grievance redressal Cell",
-                    "Ombudsperson",
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
                     "Any other, please specify",
