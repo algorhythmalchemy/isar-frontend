@@ -1915,3 +1915,18 @@ export const CreateMeetingProcessOwner = async (payload) => {
   const res = await axiosInstance(BASE_URL_STG, token).post(path, payload);
   return res?.data ?? null;
 };
+
+export const getHelpRequestsCount = async () => {
+  const token = getAuthToken();
+  const path = `auth/isar/university/getHelpRequestsCount`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
+
+export const getSupportDataStatus = async (pageno, size, status) => {
+  const token = getAuthToken();
+  // Ensure status is passed correctly in the URL
+  const path = `auth/isar/university/getHelpRequests?pageno=${pageno}&size=${size}&status=${status}`;
+  const res = await axiosInstance(BASE_URL_STG, token).get(path);
+  return res && res.data ? res.data : null;
+};
