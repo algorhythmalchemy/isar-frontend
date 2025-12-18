@@ -33,8 +33,9 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
     { id: "d", label: "Mentorship programmes" },
     { id: "e", label: "Research Collaboration" },
     { id: "f", label: "Industry/Community collaboration" },
-    { id: "i", label: "Community & Services collaboration programs with NGO " },
-    { id: "j", label: "Collaborative programs for community service " },
+    { id: "g", label: "Community & Services collaboration programs with NGO " },
+    { id: "h", label: "Collaborative programs for community service " },
+    { id: "i", label: "None of the above" },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -111,10 +112,6 @@ const GovernanceAndAdministrationRARATC = ({ setCountValue }) => {
             res?.effortsForEmployability?.otherEmployabilityDetails
           );
 
-          setFieldValue(
-            "form7Field8OtherDetails",
-            res?.employeeWelfare?.otherWelfareDetails
-          );
           setFieldValue(
             "form7Field9",
             res?.grievanceHandling?.supportingDocuments.map((item) => ({

@@ -120,11 +120,22 @@ const CurriculumRARATC = ({ setCountValue }) => {
           // 1.1 Outcome-based curriculum
           setFieldValue(
             "form1Curriculum1",
-            res?.outcomeBasedCurriculum?.isObeAligned
+            res?.outcomeBasedCurriculum?.isObeAligned?.toString()
           );
           setFieldValue(
             "form1Curriculum1Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+              res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+              ? res?.outcomeBasedCurriculum?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 1.2 Stakeholder Participation
@@ -289,29 +300,31 @@ const CurriculumRARATC = ({ setCountValue }) => {
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value?.toString() == "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{"Supporting Document"}</Typography>
-                  <HelpTooltip
-                    title={
-                      "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                    }
+
+            {values.form1Curriculum1?.toString() === "true" &&
+              form1Curriculum1Doc.value.map((item, idx) => (
+                <Box key={idx}>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{"Supporting Document"}</Typography>
+                    <HelpTooltip
+                      title={
+                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
+                      }
+                    />
+                  </Box>
+                  <SupportingDocument
+                    QuestionId={"6.6.3"}
+                    nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                    namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                    namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                    value={item.fileId}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="upload supporting document"
                   />
                 </Box>
-                <SupportingDocument
-                  QuestionId={"1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
+              ))}
           </CardContent>
         </Card>
       </Grid>

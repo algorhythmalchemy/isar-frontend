@@ -30,6 +30,8 @@ import {
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
+import { stepSchemas } from "./ValidationsRARATC";
+
 import { useAuth } from "@/context/AuthContext";
 
 import { setRARATCStep } from "@/store/ISARSlices/AutonomousCollege/ruralandremote";
@@ -604,7 +606,10 @@ const QAFRARATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -887,7 +892,7 @@ const QAFRARATC = () => {
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -994,8 +999,8 @@ const QAFRARATC = () => {
             id: "6.6.3",
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1164,7 +1169,7 @@ const QAFRARATC = () => {
             selectedLivelihoodOptions: stepValues?.form10Field12?.map(
               (item) => item?.optionId
             ),
-            otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+            otherLivelihoodDetails: stepValues?.form10OtherMeasureDetails,
             supportingDocuments: stepValues?.form10Field12?.map(
               (item) => item?.documents
             ),
@@ -1186,7 +1191,7 @@ const QAFRARATC = () => {
             id: "10.1.5",
             supportingDocuments:
               stepValues?.form10Field29 === "true"
-                ? [stepValues?.form10Field29Doc]
+                ? stepValues?.form10Field29Doc
                 : null,
             hasInfluenced: stepValues?.form10Field29,
           },
@@ -1231,8 +1236,8 @@ const QAFRARATC = () => {
             id: "10.4.2",
             supportingDocuments:
               stepValues?.form10Field18 === "true"
-                ? [stepValues?.form10Field18Doc]
-                : null,
+                ? stepValues?.form10Field18Doc
+                : [],
             isPublished: stepValues?.form10Field18,
           },
         },
@@ -1287,7 +1292,7 @@ const QAFRARATC = () => {
       </Typography>
       <Formik
         initialValues={{ ...valuesA }}
-        // validationSchema={stepSchemas[RARATCCurrentStep]}
+        validationSchema={stepSchemas[RARATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

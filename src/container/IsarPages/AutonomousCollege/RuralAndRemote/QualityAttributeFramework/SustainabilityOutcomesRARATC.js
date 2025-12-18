@@ -123,9 +123,17 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form10Field10Doc",
-            res?.communityActivities?.supportingDocuments || [
-              { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
-            ]
+            res?.communityActivities?.supportingDocuments !== null &&
+              res?.communityActivities?.supportingDocuments?.length > 0
+              ? res?.communityActivities?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -162,7 +170,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form10Field29",
-            res?.communityActivities?.localPolicyInfluence?.hasInfluenced
+            res?.communityActivities?.localPolicyInfluence?.hasInfluenced?.toString()
           );
           setFieldValue(
             "form10NetOtherMeasureDetails",
@@ -198,7 +206,7 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           setFieldValue(
             "form10OtherMeasureDetails",
             res?.communityActivities?.livelihoodOppurtunities
-              ?.selectedLivelihoodOptions
+              ?.otherLivelihoodDetails
           );
 
           setFieldValue(
@@ -211,25 +219,42 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
           setFieldValue(
             "form10Field29Doc",
             res?.communityActivities?.localPolicyInfluence
-              ?.supportingDocuments?.[0] || [
-              { purpose: "", fileId: "", questionId: "10.1.5", previewUrl: "" },
-            ]
+              ?.supportingDocuments !== null &&
+              res?.communityActivities?.localPolicyInfluence
+                ?.supportingDocuments?.length > 0
+              ? res?.communityActivities?.localPolicyInfluence
+                  ?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.1.5",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
             "form10Field18",
-            res?.greenAudits?.newsletterPublication?.isPublished
+            res?.greenAudits?.newsletterPublication?.isPublished?.toString()
           );
 
           setFieldValue(
             "form10Field18Doc",
-            res?.greenAudits?.newsletterPublication
-              ?.supportingDocuments?.[0] || {
-              purpose: "",
-              fileId: "",
-              questionId: "10.4.2",
-              previewUrl: "",
-            }
+
+            res?.greenAudits?.newsletterPublication?.supportingDocuments !==
+              null &&
+              res?.greenAudits?.newsletterPublication?.supportingDocuments
+                ?.length > 0
+              ? res?.greenAudits?.newsletterPublication?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "10.4.2",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -547,17 +572,30 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                         }
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"10.1.5"}
-                      namePurpose={`${form10Field29Doc.name}.purpose`}
-                      nameFile={`${form10Field29Doc.name}.fileId`}
-                      namepreviewUrl={`${form10Field29Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                    />
+
+                    {form10Field29Doc?.value?.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"10.1.5"}
+                          nameFile={`form10Field29Doc[${idx}].fileId`}
+                          namepreviewUrl={`form10Field29Doc[${idx}].previewUrl`}
+                          namePurpose={`form10Field29Doc[${idx}].purpose`}
+                          value={item.fileId}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="upload supporting document"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -568,15 +606,15 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                     "10.1.6 Number of Sustainable Development Goals (SDGs) addressed by HEI through rural/remote location community initiatives?"
                   }
                 </Typography>
-              </Grid>
 
-              <FormControl sx={{ mb: 3 }}>
-                <InputTextField
-                  name={form10Field96.name}
-                  value={form10Field96.value}
-                  label={"Please Enter Number"}
-                />
-              </FormControl>
+                <FormControl sx={{ mb: 3 }}>
+                  <InputTextField
+                    name={form10Field96.name}
+                    value={form10Field96.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
             </Grid>
           </CardContent>
         </Card>
@@ -731,17 +769,30 @@ const SustainabilityOutcomesRARATC = ({ setCountValue }) => {
                   <Box sx={{ display: "flex", mt: 2 }}>
                     <Typography>{"Supporting Document"}</Typography>
                   </Box>
-                  <SupportingDocument
-                    QuestionId={"10.4.2"}
-                    namePurpose={`${form10Field18Doc.name}.purpose`}
-                    nameFile={`${form10Field18Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field18Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
+
+                  {form10Field18Doc?.value?.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        QuestionId={"10.4.2"}
+                        nameFile={`form10Field18Doc[${idx}].fileId`}
+                        namepreviewUrl={`form10Field18Doc[${idx}].previewUrl`}
+                        namePurpose={`form10Field18Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="upload supporting document"
+                      />
+                    </Box>
+                  ))}
                 </Box>
               )}
             </Grid>
