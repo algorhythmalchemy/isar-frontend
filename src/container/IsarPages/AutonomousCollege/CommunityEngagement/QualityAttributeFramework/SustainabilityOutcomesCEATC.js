@@ -144,6 +144,11 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
               })
             ) || []
           );
+          setFieldValue(
+            "form10OtherSpecify15",
+            res?.communityActivities?.livelihoodOppurtunities
+              ?.otherLivelihoodDetails || ""
+          );
 
           // 10.1.5 Economic Benefits
           setFieldValue(
@@ -155,18 +160,16 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
               })
             ) || []
           );
-          setFieldValue(
-            "form10OtherSpecify15",
-            res?.communityActivities?.greenLivelihoodOtherDetails || ""
-          );
 
           setFieldValue(
             "form10OtherSpecify16",
-            res?.communityActivities?.economicBenefitsOtherDetails || ""
+            res?.communityActivities?.economicBenefits
+              ?.otherEconomicBenefitsDetails || ""
           );
           setFieldValue(
             "form10Field17",
-            res?.communityActivities?.localPolicyInfluence?.hasInfluenced || ""
+            res?.communityActivities?.localPolicyInfluence?.hasInfluenced?.toString() ||
+              ""
           );
           setFieldValue(
             "form10Field10Doc",
@@ -174,25 +177,24 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
               { purpose: "", fileId: "", questionId: "10.1", previewUrl: "" },
             ]
           );
-          // setFieldValue(
-          //   "form10Field17Doc",
-          //   res?.communityActivities?.localPolicyInfluence
-          //     ?.supportingDocuments || [
-          //     { purpose: "", fileId: "", questionId: "10.1.6", previewUrl: "" },
-          //   ]
-          // );
-          const supportingDoc =
-            res?.communityActivities?.localPolicyInfluence?.supportingDocuments;
+
           setFieldValue(
             "form10Field17Doc",
-            (Array.isArray(supportingDoc)
-              ? supportingDoc[0]
-              : supportingDoc) || {
-              purpose: "",
-              fileId: "",
-              questionId: "10.1.6",
-              previewUrl: "",
-            }
+            res?.communityActivities?.localPolicyInfluence
+              ?.supportingDocuments !== null &&
+              res?.communityActivities?.localPolicyInfluence
+                ?.supportingDocuments?.length > 0
+              ? res?.communityActivities?.localPolicyInfluence
+                  ?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "10.1.6",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -230,12 +232,17 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form10Field18Doc",
-            res?.greenAudits?.replicatedGreenModels?.supportingDocuments[0] || {
-              purpose: "",
-              fileId: "",
-              questionId: "10.4.2",
-              previewUrl: "",
-            }
+            res?.greenAudits?.replicatedGreenModels?.supportingDocuments !==
+              null &&
+              res?.greenAudits?.replicatedGreenModels?.supportingDocuments
+                ?.length > 0
+              ? res?.greenAudits?.replicatedGreenModels?.supportingDocuments
+              : {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "10.4.2",
+                  previewUrl: "",
+                }
           );
         } else {
           console.error("No data found");
@@ -557,29 +564,32 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
                     <FormHelperText>{errorForm10Field17.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form10Field17?.value?.toString() === "true" && (
-                  <Box>
-                    <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{"Supporting Document"}</Typography>
-                      <HelpTooltip
-                        title={
-                          "Approved Minutes of meetings or evidence of collaboration with panchayats/municipalities regarding sustainability initiatives"
-                        }
+
+                {values.form10Field17?.toString() === "true" &&
+                  form10Field17Doc.value.map((item, idx) => (
+                    <Box key={idx}>
+                      <Box sx={{ display: "flex", mt: 2 }}>
+                        <Typography>{"Supporting Document"}</Typography>
+                        <HelpTooltip
+                          title={
+                            "Approved Minutes of meetings or evidence of collaboration with panchayats/municipalities regarding sustainability initiatives"
+                          }
+                        />
+                      </Box>
+
+                      <SupportingDocument
+                        QuestionId={"10.1.6"}
+                        nameFile={`form10Field17Doc[${idx}].fileId`}
+                        namepreviewUrl={`form10Field17Doc[${idx}].previewUrl`}
+                        namePurpose={`form10Field17Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="upload supporting document"
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"10.1.6"}
-                      namePurpose={`${form10Field17Doc.name}.purpose`}
-                      nameFile={`${form10Field17Doc.name}.fileId`}
-                      namepreviewUrl={`${form10Field17Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                    />
-                  </Box>
-                )}
+                  ))}
               </Grid>
             </Grid>
           </CardContent>
@@ -715,7 +725,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
                     "10.4.2 Number of local schools, local firm, or households replicated any green models demonstrated by the HEI?"
                   }
                 </Typography>
-                <FormControl component="fieldset" fullWidth>
+                <FormControl component="fieldset">
                   <InputTextField
                     name={form10Field18.name}
                     value={form10Field18.value}
@@ -724,25 +734,40 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
                 </FormControl>
 
                 <Box sx={{ mt: 2 }}>
-                  <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                    <Typography>{"Supporting Document"}</Typography>
-                    <HelpTooltip
-                      title={
-                        "Provide evidence or reports of the replicated green models by local entities."
-                      }
-                    />
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{"Supporting Document"}</Typography>
+                      <HelpTooltip
+                        title={
+                          "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
+                        }
+                      />
+                    </Box>
+
+                    {form10Field18Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId="10.4.2"
+                          nameFile={`form10Field18Doc[${idx}].fileId`}
+                          namepreviewUrl={`form10Field18Doc[${idx}].previewUrl`}
+                          namePurpose={`form10Field18Doc[${idx}].purpose`}
+                          value={item.fileId}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
-                  <SupportingDocument
-                    QuestionId={"10.4.2"}
-                    namePurpose={`${form10Field18Doc.name}.purpose`}
-                    nameFile={`${form10Field18Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field18Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx,.doc,.docx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
                 </Box>
               </Grid>
             </Grid>

@@ -127,7 +127,7 @@ const LearningAndTeachingCEATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form5AssessmentOtherDetails",
-            res?.assessmentComponents?.otherComponentDetails
+            res?.assessmentComponents?.otherComponentDetails || ""
           );
 
           // 5.5 Catering to Learning Diversity

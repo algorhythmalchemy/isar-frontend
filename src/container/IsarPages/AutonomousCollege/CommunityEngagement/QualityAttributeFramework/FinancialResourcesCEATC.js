@@ -120,14 +120,17 @@ const FinancialResourcesCEATC = ({ setCountValue }) => {
           ]);
           setFieldValue(
             "form4FinancialCsrDoc",
-            res?.csrData?.csrIncome?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "4.1.2.1",
-                previewUrl: "",
-              },
-            ]
+            res?.revenueData?.fundGeneration?.supportingDocuments !== null &&
+              res?.revenueData?.fundGeneration?.supportingDocuments?.length > 0
+              ? res?.revenueData?.fundGeneration?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");

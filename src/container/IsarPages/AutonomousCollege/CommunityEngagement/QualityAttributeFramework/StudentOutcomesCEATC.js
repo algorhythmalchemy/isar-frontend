@@ -555,7 +555,7 @@ const StudentOutcomesCEATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form8Student32.name}
                     value={form8Student32.value}
-                    // label={"Please Enter Number"}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>

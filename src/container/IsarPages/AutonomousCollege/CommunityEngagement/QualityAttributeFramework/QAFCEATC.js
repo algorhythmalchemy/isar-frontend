@@ -608,16 +608,25 @@ const QAFCEATC = () => {
         outcomeBasedCurriculum: {
           id: "1.1",
           isObeAligned: stepValues?.form1Curriculum1,
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           courseComponents: {
             id: "1.1.2",
             hasCourseComponents: stepValues?.form1Curriculum1_2,
-            supportingDocuments: [stepValues?.form1Curriculum1_2Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum1_2 == "true"
+                ? stepValues?.form1Curriculum1_2Doc
+                : [],
           },
           fieldProject: {
             id: "1.1.3",
             hasProvisionForFieldProject: stepValues?.form1Curriculum1_3,
-            supportingDocuments: [stepValues?.form1Curriculum1_3Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum1_3 == "true"
+                ? stepValues?.form1Curriculum1_3Doc
+                : [],
           },
         },
         stakeholderParticipation: {
@@ -913,7 +922,7 @@ const QAFCEATC = () => {
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -1200,6 +1209,7 @@ const QAFCEATC = () => {
           },
           livelihoodOppurtunities: {
             id: "10.1.4",
+            otherLivelihoodDetails: stepValues.form10OtherSpecify15,
             selectedLivelihoodOptions: stepValues?.form10Field15?.map(
               (item) => item?.optionId
             ),
@@ -1209,6 +1219,7 @@ const QAFCEATC = () => {
           },
           economicBenefits: {
             id: "10.1.5",
+            otherEconomicBenefitsDetails: stepValues?.form10OtherSpecify16,
             selectedBenefits: stepValues?.form10Field16?.map(
               (item) => item?.optionId
             ),
@@ -1221,9 +1232,8 @@ const QAFCEATC = () => {
             id: "10.1.6",
             hasInfluenced: stepValues?.form10Field17,
             supportingDocuments:
-              stepValues?.form10Field17 === "true" &&
-              stepValues?.form10Field17Doc?.fileId
-                ? [stepValues.form10Field17Doc]
+              stepValues?.form10Field17 === "true"
+                ? stepValues.form10Field17Doc
                 : null,
           },
           supportingDocuments: stepValues?.form10Field10Doc,
@@ -1259,9 +1269,7 @@ const QAFCEATC = () => {
           replicatedGreenModels: {
             id: "10.4.2",
             noOfReplications: stepValues?.form10Field18,
-            supportingDocuments: stepValues?.form10Field18Doc?.fileId
-              ? [stepValues.form10Field18Doc]
-              : [],
+            supportingDocuments: stepValues.form10Field18Doc,
           },
         },
       };

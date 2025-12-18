@@ -474,7 +474,7 @@ const FacultyResourcesCEATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form2Faculty15.name}
                     value={form2Faculty15.value}
-                    // label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
