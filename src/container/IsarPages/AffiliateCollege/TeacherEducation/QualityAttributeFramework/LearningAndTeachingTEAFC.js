@@ -463,7 +463,6 @@ post */}
                     "Peers(fellow interns)",
                     "Teachers / School* Teachers",
                     "Principal / School* Principal",
-                    "PTA meetings",
                     "B.Ed Students / School*Students(* ‘Schools’ to be read as “TEIs” for PG programmes)",
                   ]}
                 />
