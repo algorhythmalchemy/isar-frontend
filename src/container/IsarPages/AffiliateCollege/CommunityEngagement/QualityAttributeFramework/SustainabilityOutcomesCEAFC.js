@@ -110,11 +110,15 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
 
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
           );
 
           setFieldValue(
@@ -557,6 +561,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
+                  otherDetailsName="form10Field11Other"
                   value={form10Field11.value}
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
@@ -566,6 +571,7 @@ function SustainabilityOutcomesCEAFC({ setCountValue }) {
                     "e-Waste Management",
                     // ("Bio-Medical Waste management"),
                     "Paper waste recycling",
+                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />
