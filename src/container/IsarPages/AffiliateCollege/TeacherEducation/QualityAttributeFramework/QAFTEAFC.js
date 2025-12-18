@@ -1041,16 +1041,17 @@ const QAFTEAFC = () => {
         communityActivities: {
           id: "10.1",
           nssNccActivities: {
-            studentsParticipated: stepValues?.form10Field5[0],
+            activitiesConducted: stepValues?.form10Field5[0],
+            studentsParticipated: stepValues?.form10Field7[0],
           },
           collaborationActivities: {
-            totalCommunityActivities: stepValues?.form10Field7[0],
-            collaborationActivitiesConducted: stepValues?.form10Field7[1],
+            totalCommunityActivities: stepValues?.form10Field7[1],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),

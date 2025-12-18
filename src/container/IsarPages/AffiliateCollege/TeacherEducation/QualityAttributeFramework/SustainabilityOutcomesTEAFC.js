@@ -75,19 +75,21 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
         if (res) {
           setCountValue(4);
           setFieldValue("form10Field5", [
-            res?.communityActivities?.nssNccActivities?.studentsParticipated,
+            res?.communityActivities?.nssNccActivities?.activitiesConducted !==
+            null
+              ? res?.communityActivities?.nssNccActivities?.activitiesConducted
+              : { year1: "", year2: "", year3: "" },
           ]);
 
           setFieldValue("form10Field7", [
+            res?.communityActivities?.nssNccActivities?.studentsParticipated !==
+            null
+              ? res?.communityActivities?.nssNccActivities?.studentsParticipated
+              : { year1: "", year2: "", year3: "" },
             res?.communityActivities?.collaborationActivities
               ?.totalCommunityActivities !== null
               ? res?.communityActivities?.collaborationActivities
                   ?.totalCommunityActivities
-              : { year1: "", year2: "", year3: "" },
-            res?.communityActivities?.collaborationActivities
-              ?.collaborationActivitiesConducted !== null
-              ? res?.communityActivities?.collaborationActivities
-                  ?.collaborationActivitiesConducted
               : { year1: "", year2: "", year3: "" },
           ]);
 
@@ -105,6 +107,10 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
           );
 
           setFieldValue(
@@ -160,22 +166,6 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">10.1 Community Activities</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">10.1 Community Activities</Typography>
@@ -203,26 +193,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
 
             <Grid container direction="column" spacing={2}>
               {/* 10.1.1 */}
-              <Grid size={{ xs: 12 }}>
-                {/* <Typography variant="body1" gutterBottom>
-                  10.1.1 Percentage of student’s participation in community
-                  activities during the last three years
-                </Typography> */}
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(
-                    errorForm10Field1.touched && errorForm10Field1.error
-                  )}
-                >
-                  <AutoFieldText
-                    name={form10Field1.name}
-                    value={form10Field1.value}
-                  />
-                  {errorForm10Field1.touched && errorForm10Field1.error && (
-                    <FormHelperText>{errorForm10Field1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
-              </Grid>
+              <Grid size={{ xs: 12 }}></Grid>
 
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
@@ -232,26 +203,6 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   during the last three years.
                 </Typography>
               </Grid>
-
-              {/* fiscal-year picker for field3 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <FinancialYearField
-                  name={form10Field3.name}
-                  value={form10Field3.value}
-                  option={[
-                    "Number of activities conducted by clubs/NSS/NCC and/or other recognized bodies for community engagement",
-                  ]}
-                  label={"Academic Year"}
-                />
-              </Grid> */}
-
-              {/* 10.1.1.2 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  10.1.1.2 Percentage of students’ participation in agency (Max.
-                  community activities during the last three years
-                </Typography>
-              </Grid> */}
 
               {/* fiscal-year picker for field5 */}
               <Grid size={{ xs: 12 }}>
@@ -294,36 +245,6 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   label={"Academic Year"}
                 />
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <FinancialYearField
-                  name={form10Field7.name}
-                  value={form10Field7.value}
-                  option={[
-                    "Total number of community engagement activities conducted",
-                  ]}
-                  label={"Academic Year"}
-                />
-              </Grid> */}
-
-              {/* 10.1.2.2 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  10.1.2.2 Number of activities conducted in collaboration with
-                  industry/NGOs/ professional bodies for community engagement
-                  year-wise during the last three years
-                </Typography>
-              </Grid> */}
-
-              {/* fiscal-year picker for field9 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <FinancialYearField
-                  name={form10Field9.name}
-                  value={form10Field9.value}
-                  option={[
-                    "Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement",
-                  ]}
-                />
-              </Grid> */}
 
               {/* Supporting Docs */}
 
@@ -431,6 +352,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
+                  otherDetailsName="form10Field11Other"
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
                     "Waste water recycling and management",
@@ -438,6 +360,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                     "Bio-Waste Management",
                     "e-Waste Management",
                     "Paper waste recycling",
+                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />
