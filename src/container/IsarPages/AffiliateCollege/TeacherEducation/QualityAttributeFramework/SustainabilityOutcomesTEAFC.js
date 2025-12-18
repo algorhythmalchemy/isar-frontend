@@ -240,7 +240,7 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
                   option={[
                     "Number of Students who participated in community sustainability activities conducted by NSS/NCC and/or other recognized bodies year wise during the last three years.",
 
-                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
+                    "Total number of community engagement activities conducted year wise during last three years.",
                   ]}
                   label={"Academic Year"}
                 />
