@@ -331,6 +331,7 @@ const intialValueLEAFC = {
     },
   ],
   form10Field11: [],
+  form10Field11Other: "",
   form10Field12: [],
   form10OtherMeasureDetails: "",
   form10OtherMeasureFile: null,

@@ -103,11 +103,15 @@ const SustainabilityOutcomesLEAFC = ({ setCountValue }) => {
 
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
           );
 
           setFieldValue(
@@ -422,6 +426,7 @@ const SustainabilityOutcomesLEAFC = ({ setCountValue }) => {
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
+                  otherDetailsName="form10Field11Other"
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
                     "Waste water recycling and management",
@@ -430,6 +435,7 @@ const SustainabilityOutcomesLEAFC = ({ setCountValue }) => {
                     "e-Waste Management",
                     // t("Bio-Medical Waste management"),
                     "Paper waste recycling",
+                    "Any other, please specify",
                     "None of the above",
                   ]}
                 />
