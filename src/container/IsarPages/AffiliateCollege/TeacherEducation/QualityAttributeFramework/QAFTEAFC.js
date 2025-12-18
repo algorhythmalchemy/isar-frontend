@@ -1043,9 +1043,7 @@ const QAFTEAFC = () => {
           nssNccActivities: {
             activitiesConducted: stepValues?.form10Field5[0],
             studentsParticipated: stepValues?.form10Field7[0],
-          },
-          collaborationActivities: {
-            totalCommunityActivities: stepValues?.form10Field7[1],
+            totalActivititesConducted: stepValues?.form10Field7[1],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },

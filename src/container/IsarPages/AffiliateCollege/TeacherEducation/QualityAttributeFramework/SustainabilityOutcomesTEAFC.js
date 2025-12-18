@@ -86,10 +86,10 @@ const SustainabilityOutcomesTEAFC = ({ setCountValue }) => {
             null
               ? res?.communityActivities?.nssNccActivities?.studentsParticipated
               : { year1: "", year2: "", year3: "" },
-            res?.communityActivities?.collaborationActivities
-              ?.totalCommunityActivities !== null
-              ? res?.communityActivities?.collaborationActivities
-                  ?.totalCommunityActivities
+            res?.communityActivities?.nssNccActivities
+              ?.totalActivititesConducted !== null
+              ? res?.communityActivities?.nssNccActivities
+                  ?.totalActivititesConducted
               : { year1: "", year2: "", year3: "" },
           ]);
 
