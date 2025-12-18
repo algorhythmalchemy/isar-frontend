@@ -33,23 +33,6 @@ const LearningAndTeachingTEIATC = ({ setCountValue }) => {
   const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
     "OtherStrategyDetails"
   );
-  // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
-  //   "form5OtherComponentDetails"
-  // );
-  // const [form5OtherComponentFile, errorOtherComponentFile] = useField(
-  //   "form5OtherComponentFile"
-  // );
-
-  // const [form5OtherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
-  //   useField("form5OtherComponentDetailsOptions");
 
   const [form5EffectiveUses, errorForm5EffectiveUses] =
     useField("form5EffectiveUses");
@@ -164,16 +147,6 @@ const LearningAndTeachingTEIATC = ({ setCountValue }) => {
               ? res.academicCalendarAdherence.examToResultDays
               : { year1: "", year2: "", year3: "" },
           ]);
-
-          //  5.7.1
-          // setFieldValue(
-          //   "form5Learning7",
-          //   res?.academicCalendarAdherence?.averageTeachingDays
-          // );
-          // setFieldValue(
-          //   "form5Learning72",
-          //   res?.academicCalendarAdherence?.examToResultAvg
-          // );
         } else {
           console.error("No data found");
         }
@@ -451,16 +424,6 @@ const LearningAndTeachingTEIATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("5.7 Adherence to Academic Calendar")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Relevant proof showing timely handing over of degree certificates"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

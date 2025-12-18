@@ -75,10 +75,6 @@ const FinancialResourcesTEIATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(1);
-
-          // 4.1 Ratio of Capital Income Vs Capital Expenditure
-
-          // 4.2 Ratio of Revenue Income Vs Revenue Expenditure
           // 4.2.1 Revenue Income
           setFieldValue("form4Financial22", [
             res?.revenueData?.revenueIncome?.data,

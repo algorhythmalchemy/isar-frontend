@@ -90,11 +90,6 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
         if (res) {
           setCountValue(6);
 
-          // setFieldValue(
-          //   "form6Field7",
-          //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
-
           setFieldValue(
             "form6Field1",
             res?.domainRelatedEngagements?.supportingDocuments === null
@@ -140,12 +135,6 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
               { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
             ]
           );
-
-          // setFieldValue("form6Field8", [
-          //   res?.sportsParticipation?.participationData?.state,
-          //   res?.sportsParticipation?.participationData?.regional,
-          //   res?.sportsParticipation?.participationData?.national,
-          // ]);
 
           setFieldValue("form6Field8", [
             res?.sportsParticipation?.participationData?.interCollegiate || {
@@ -206,19 +195,6 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
                   })
                 )
           );
-
-          // setFieldValue(
-          //   "form6Field12",
-          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-          //     null
-          //     ? []
-          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
           setFieldValue(
             "form6Field12",
             res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
@@ -516,16 +492,6 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("6.5 Sports Clubs/Teams and Activities")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -569,18 +535,6 @@ const ExtendedCurricularTEIATC = ({ setCountValue }) => {
                   name="form6Field8"
                   value={values.form6Field8}
                 />
-                {/* <LevelTableField
-                  name="form6Field8"
-                  value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
-                  ]}
-                  rowHeader={t("Number of students who participated")}
-                /> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>

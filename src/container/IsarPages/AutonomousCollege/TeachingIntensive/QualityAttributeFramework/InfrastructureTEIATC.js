@@ -251,12 +251,6 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
             "form3Infrastructure3Other",
             res?.researchResources?.otherResourceDetails
           );
-
-          // setFieldValue(
-          //   "form3Infrastructure41",
-          //   res?.itInfrastructure?.studentComputerRatio
-          // );
-
           setFieldValue(
             "form3Infrastructure4",
             res?.itInfrastructure?.totalBandwidthMbps
@@ -308,90 +302,6 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* 3.1 Physical Infrastructure */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
-              </Typography>
-            </Box>
-            <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
-              )}
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
-          </CardContent>
-        </Card>
-      </Grid> */}
-
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -817,24 +727,6 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 3.6 Innovation Resources */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.6 Innovation Resources</Typography>
-              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
-            </Box>
-
-            <MultiSelectCheckboxField
-              name="form3Infrastructures6"
-              value={form3Infrastructures6.value}
-              options={["Innovation/tinkering labs", "Any other"]}
-            />
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

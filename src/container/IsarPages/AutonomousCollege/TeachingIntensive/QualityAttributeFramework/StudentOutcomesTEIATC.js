@@ -6,10 +6,8 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -17,11 +15,8 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const StudentOutcomesTEIATC = ({ setCountValue }) => {
@@ -65,16 +60,6 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
       .then((res) => {
         if (res) {
           setCountValue(4);
-
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
-
           setFieldValue(
             "form8Student12",
             res?.studentEnrollment?.studentsAdmitted != null
@@ -161,12 +146,6 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
                 questionId: "8.4",
                 previewUrl: "",
               },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
             ]
           );
         } else {
@@ -317,16 +296,6 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.2 Graduate Progression")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -547,85 +516,6 @@ const StudentOutcomesTEIATC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 8.4 Learning Experience */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t(
-                    "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
-                </Typography>
-                <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.4"}
-                  attributeType={"autonomous"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
-                  )}
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                  </Box>
-                  {form8Student4Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"1.8"}
-                        nameFile={`form8Student4Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student4Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveCollegeTEIATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveCollegeTEIATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

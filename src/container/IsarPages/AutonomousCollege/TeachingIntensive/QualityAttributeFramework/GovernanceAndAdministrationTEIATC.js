@@ -116,7 +116,7 @@ const GovernanceAndAdministrationTEIATC = ({ setCountValue }) => {
           );
 
           setFieldValue(
-            "form7Field8OtherDetails",
+            "form7Field7OtherDetails",
             res?.employeeWelfare?.otherWelfareDetails
           );
           setFieldValue(

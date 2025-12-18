@@ -612,11 +612,17 @@ const QAFTEIATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           assessmentMapping: {
             id: "1.1.2",
-            supportingDocuments: [stepValues?.form1Curriculum12Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum12 == "true"
+                ? stepValues?.form1Curriculum12Doc
+                : [],
             hasProvisionForAssessmentMapping: stepValues?.form1Curriculum12,
           },
         },
@@ -1053,6 +1059,7 @@ const QAFTEIATC = () => {
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
+
           otherEmployabilityDetails: stepValues?.form7Field8OtherDetails,
           supportingDocuments: stepValues?.form7Field8.map(
             (item) => item?.documents

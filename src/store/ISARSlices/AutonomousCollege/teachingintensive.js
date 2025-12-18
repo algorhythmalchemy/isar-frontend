@@ -5,21 +5,25 @@ const initialState = {
   valuesA: {
     // Form 1 - Curriculum
     form1Curriculum1: "",
-    form1Curriculum1Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "1.1",
-      previewUrl: "",
-    },
+    form1Curriculum1Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.1.1",
+        previewUrl: "",
+      },
+    ],
     form1Curriculum12: "",
-    form1Curriculum12Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "1.1",
-      previewUrl: "",
-    },
+    form1Curriculum12Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.1.2",
+        previewUrl: "",
+      },
+    ],
     form1Curriculum2: [],
     form1Curriculum3: [],
     form1Curriculum41: "",
