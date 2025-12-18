@@ -103,11 +103,15 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
 
           setFieldValue(
             "form10Field11",
-
             res?.waterAndWasteManagement?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
           );
 
           setFieldValue(
@@ -419,6 +423,7 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
+                  otherDetailsName="form10Field11Other"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
