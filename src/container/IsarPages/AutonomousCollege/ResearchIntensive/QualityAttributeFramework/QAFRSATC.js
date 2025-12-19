@@ -912,7 +912,7 @@ const QAFRSATC = () => {
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),

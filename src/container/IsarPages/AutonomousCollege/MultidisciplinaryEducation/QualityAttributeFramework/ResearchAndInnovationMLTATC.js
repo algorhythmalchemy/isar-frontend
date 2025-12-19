@@ -426,7 +426,7 @@ const ResearchAndInnovationMLTATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form9External2.name}
                     value={form9External2.value}
-                    placeholder="Enter total publications"
+                    label="Enter total publications"
                   />
                 </FormControl>
               </Grid>
@@ -446,7 +446,7 @@ const ResearchAndInnovationMLTATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="Enter total books/publications"
+                    label="Enter total books/publications"
                   />
                 </FormControl>
               </Grid>
@@ -466,7 +466,7 @@ const ResearchAndInnovationMLTATC = ({ setCountValue }) => {
                   <InputTextField
                     name={form9External221.name}
                     value={form9External221.value}
-                    placeholder="Enter total books/publications"
+                    label="Enter total books/publications"
                   />
                 </FormControl>
               </Grid>

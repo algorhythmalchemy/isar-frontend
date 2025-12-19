@@ -46,9 +46,6 @@ const CurriculumMLTATC = ({ setCountValue }) => {
   );
   const [form1Curriculum16, errorForm1Curriculum16] =
     useField("form1Curriculum16");
-  const [form1Curriculum16Doc, errorForm1Curriculum16Doc] = useField(
-    "form1Curriculum16Doc"
-  );
   const [form1Curriculum2, errorForm1Curriculum2] =
     useField("form1Curriculum2");
   const [form1Curriculum3, errorForm1Curriculum3] =
@@ -130,22 +127,28 @@ const CurriculumMLTATC = ({ setCountValue }) => {
           // 1.1 Outcome-based curriculum
           setFieldValue(
             "form1Curriculum1",
-            res?.outcomeBasedCurriculum?.isObeAligned
+            res?.outcomeBasedCurriculum?.isObeAligned?.toString()
           );
           setFieldValue(
             "form1Curriculum1Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+              res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+              ? res?.outcomeBasedCurriculum?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
             "form1Curriculum16",
-            res?.curriculumRevision?.isFocusingOnMultiDisciplinaryLearning
+            res?.curriculumRevision?.isFocusingOnMultiDisciplinaryLearning?.toString()
           );
-          // setFieldValue(
-          //   "form1Curriculum16Doc",
-          //   res?.reviewingCurriculum?.supportingDocuments[0]
-          // );
-
           // 1.2 Stakeholder Participation
           setFieldValue(
             "form1Curriculum2",
@@ -327,34 +330,32 @@ const CurriculumMLTATC = ({ setCountValue }) => {
                     }
                   />
                 </Box>
-                <SupportingDocument
-                  QuestionId={"1.1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
+
+                {form1Curriculum1Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      QuestionId={"1.7"}
+                      nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                    />
+                  </Box>
+                ))}
               </Box>
             )}
-
-            {/* <Grid size={{ xs: 12 }} sx={{ mt: 2 }}>
-              <Typography gutterBottom>
-                {t(
-                  "1.1.2 Percentage of programs with Multidisciplinary focus_"
-                )}
-              </Typography>
-              <FormControl component="fieldset">
-                <InputTextField
-                  name={form1Curriculum49.name}
-                  value={form1Curriculum49.value}
-                  label={"Please Enter Number"}
-                />
-              </FormControl>
-            </Grid> */}
           </CardContent>
         </Card>
       </Grid>
@@ -1126,29 +1127,6 @@ const CurriculumMLTATC = ({ setCountValue }) => {
                   </FormHelperText>
                 )}
             </FormControl>
-            {form1Curriculum16?.value == "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{"Supporting Document"}</Typography>
-                  <HelpTooltip
-                    title={
-                      "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                    }
-                  />
-                </Box>
-                <SupportingDocument
-                  QuestionId={"1.8.2"}
-                  namePurpose={`${form1Curriculum16Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum16Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum16Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
           </CardContent>
         </Card>
       </Grid>

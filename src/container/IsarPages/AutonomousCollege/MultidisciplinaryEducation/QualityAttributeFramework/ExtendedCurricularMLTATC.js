@@ -742,25 +742,36 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                   )}
                 </FormControl>
 
-                {values.form6Field12?.toString() === "true" &&
-                  form6Field12Doc.value.map((item, idx) => (
-                    <Box key={idx}>
-                      <Box sx={{ display: "flex", mt: 2 }}>
-                        <Typography>{"Supporting Document"}</Typography>
-                      </Box>
-                      <SupportingDocument
-                        QuestionId={"6.6.3"}
-                        nameFile={`form6Field12Doc[${idx}].fileId`}
-                        namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
-                        namePurpose={`form6Field12Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="upload supporting document"
-                      />
+                {values.form6Field12?.toString() === "true" && (
+                  <Box>
+                    <Box sx={{ display: "flex", mt: 2 }}>
+                      <Typography>{"Supporting Document"}</Typography>
                     </Box>
-                  ))}
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
+                  </Box>
+                )}
               </Grid>
             </Grid>
           </CardContent>

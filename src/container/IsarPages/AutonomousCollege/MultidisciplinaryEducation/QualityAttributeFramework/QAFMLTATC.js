@@ -605,7 +605,10 @@ const QAFMLTATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           // programCount: stepValues?.form1Curriculum49,
         },
@@ -674,11 +677,6 @@ const QAFMLTATC = () => {
           supportingDocuments: stepValues?.form1Curriculum84,
           isFocusingOnMultiDisciplinaryLearning: stepValues?.form1Curriculum16,
         },
-        // reviewingCurriculum: {
-        //   id: "1.8.2",
-        //   supportingDocuments: [stepValues?.form1Curriculum16Doc],
-        //   count: stepValues?.form1Curriculum16,
-        // },
       };
       submitCurriculumForm1(form1PayLoad);
     } else if (MLTATCCurrentStep == 1) {
@@ -911,7 +909,7 @@ const QAFMLTATC = () => {
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -1273,7 +1271,7 @@ const QAFMLTATC = () => {
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[MLTATCCurrentStep]}
+        validationSchema={stepSchemas[MLTATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

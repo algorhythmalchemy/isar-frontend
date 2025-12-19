@@ -99,11 +99,6 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
             "form7Field8OtherDetails",
             res?.effortsForEmployability?.otherEmployabilityDetails
           );
-
-          setFieldValue(
-            "form7Field8OtherDetails",
-            res?.employeeWelfare?.otherWelfareDetails
-          );
           setFieldValue(
             "form7Field9",
             res?.grievanceHandling?.supportingDocuments.map((item) => ({

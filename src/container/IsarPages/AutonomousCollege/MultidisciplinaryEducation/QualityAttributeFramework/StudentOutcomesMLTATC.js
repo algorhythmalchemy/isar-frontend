@@ -39,7 +39,7 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
   const [form8Student122, errorForm8Student122] = useField("form8Student122");
 
   const [form8Student13, errorForm8Student13] = useField("form8Student13");
-  const [form8Student133, errorForm8Student133] = useField("form8Student13");
+  const [form8Student133, errorForm8Student133] = useField("form8Student133");
 
   const [form8Student1Doc, errorForm8Student1Doc] =
     useField("form8Student1Doc");
