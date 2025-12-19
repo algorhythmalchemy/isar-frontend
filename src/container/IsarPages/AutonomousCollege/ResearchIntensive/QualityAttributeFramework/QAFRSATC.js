@@ -605,12 +605,18 @@ const QAFRSATC = () => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           researchFocus: {
             id: "1.1.2",
             isResearchFocus: stepValues?.form1Curriculum14,
-            supportingDocuments: [stepValues?.form1Curriculum14Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum14 == "true"
+                ? stepValues?.form1Curriculum14Doc
+                : [],
           },
         },
 
@@ -1019,8 +1025,8 @@ const QAFRSATC = () => {
             id: "6.6.3",
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1110,6 +1116,7 @@ const QAFRSATC = () => {
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
+          phdStudentsAdmittedCount: stepValues?.form8Student18,
           studentsAdmittedInResearchIntensivePrograms:
             stepValues?.form8Student22[0],
           sanctionedSeats: stepValues?.form8Student13[0],
@@ -1191,16 +1198,21 @@ const QAFRSATC = () => {
           },
           projectCount: {
             id: "10.1.3",
-            projectsCount: stepValues?.form10Field12[0]?.optionId,
-            supportingDocuments: stepValues?.form10Field12?.map(
-              (item) => item?.documents
-            ),
+            projectsCount: stepValues?.form10Field12?.[0]?.optionId,
+            supportingDocuments: stepValues?.form10Field12?.map((item) => {
+              let documents = {
+                ...item?.documents,
+                optionId: stepValues?.form10Field12?.[0]?.optionId,
+              };
+              return documents;
+            }),
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
 
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1280,7 +1292,7 @@ const QAFRSATC = () => {
         initialValues={{
           ...valuesA,
         }}
-        // validationSchema={stepSchemas[RSATCCurrentStep]}
+        validationSchema={stepSchemas[RSATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >

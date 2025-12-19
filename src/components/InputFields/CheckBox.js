@@ -38,6 +38,7 @@ function MultiSelectCheckboxField({
     "None of the above",
     "No LMS Facility",
     "No Feedback",
+    "None",
   ];
   const isExclusiveOption = (p) => {
     p = p.trim();

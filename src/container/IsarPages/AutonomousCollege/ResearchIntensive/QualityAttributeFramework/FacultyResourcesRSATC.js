@@ -161,13 +161,6 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
             ]
           );
 
-          // 2.3 Faculty Development
-          // 2.3.1 Teachers in development programs
-          // setFieldValue(
-          //   "form2Faculty8",
-          //   res?.facultyDevelopmentDto
-          //     ?.teachersInDevelopmentProgramsPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty9",
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -922,6 +915,9 @@ const FacultyResourcesRSATC = ({ setCountValue }) => {
               </Grid>
 
               <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{"Supporting Document"}</Typography>
+                </Box>
                 {form2Faculty23Doc.value?.map((item, idx) => (
                   <Box
                     key={idx}

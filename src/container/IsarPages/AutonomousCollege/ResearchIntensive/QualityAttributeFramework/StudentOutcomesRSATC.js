@@ -105,9 +105,7 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form8Student18",
-            res?.studentEnrollment?.studentsAdmitted != null
-              ? [res?.studentEnrollment?.studentsAdmitted]
-              : [{ year1: "", year2: "", year3: "" }]
+            res?.studentEnrollment?.phdStudentsAdmittedCount || ""
           );
 
           setFieldValue(
@@ -182,12 +180,6 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
                 questionId: "8.4",
                 previewUrl: "",
               },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
             ]
           );
         } else {
@@ -299,17 +291,16 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
                 {
-                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during thelast three years"
+                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during thelast three years Count"
                 }
               </Typography>
-              <FinancialYearField
-                name={form8Student18.name}
-                value={form8Student18.value}
-                option={[
-                  "Number of students (first generation learners, girls,marginalised community in) admitted in the first year of various programmes",
-                ]}
-                label={"Academic Year"}
-              />
+              <FormControl sx={{ mb: 3 }}>
+                <InputTextField
+                  name={form8Student18.name}
+                  value={form8Student18.value}
+                  label={"Please Enter Number"}
+                />
+              </FormControl>
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
@@ -371,16 +362,6 @@ const StudentOutcomesRSATC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.2 Graduate Progression")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

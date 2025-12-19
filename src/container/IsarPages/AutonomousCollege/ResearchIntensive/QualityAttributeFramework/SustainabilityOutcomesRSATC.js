@@ -21,6 +21,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import RadioWithSupportDoc from "@/components/InputFields/RadioWithSupportDoc";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -128,6 +129,10 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
               documents: item,
             }))
           );
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
+          );
 
           setFieldValue(
             "form10Field19",
@@ -184,23 +189,18 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
 
           setFieldValue(
             "form10Field12",
-            res?.communityActivities?.projectCount?.projectsCount
+            res?.communityActivities?.projectCount?.supportingDocuments !==
+              null &&
+              res?.communityActivities?.projectCount?.supportingDocuments
+                ?.length > 0
+              ? res?.communityActivities?.projectCount?.supportingDocuments.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+              : []
           );
-
-          //  setFieldValue(
-          //   "form10Field12",
-          //   res?.communityActivities?.projectCount?.projectsCount
-          //     ? [
-          //         {
-          //           optionId:
-          //             res?.communityActivities?.projectCount?.projectsCount,
-          //           documents:
-          //             res?.communityActivities?.projectCount
-          //               ?.supportingDocuments || [],
-          //         },
-          //       ]
-          //     : []
-          // );
         } else {
           console.error("No data found");
         }
@@ -231,24 +231,6 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.1 Community Activities")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -448,99 +430,12 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 </Typography>
               </Grid>
 
-              <MultiSelectCheckboxField
-                QuestionId="10.1.3"
+              <RadioWithSupportDoc
                 name="form10Field12"
-                value={form10Field12.value}
-                otherDetailsName={"form12OtherMeasureDetails"}
-                options={["None", "1-2", "3-5", "More than 5"]}
+                questionId="10.1.3"
+                labels={["1-2", "3-5", "More than 5", "None"]}
+                helpText={"Provide relevant documents for the selected option."}
               />
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
-                  {t(
-                    "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
-                  )}
-                </Typography>
-              </Grid>
-
-              <MultiSelectCheckboxField
-                QuestionId="10.1.4"
-                name="form10Field22"
-                value={form10Field22.value}
-                otherDetailsName={"form10EconimicbenfitsDetails"}
-                options={[
-                  t(" reduced energy bills"),
-                  t("increased income from ecofriendly enterprises"),
-                  t("Agricultural productivity"),
-                  t(" Cost Savings for Households"),
-                  t(" Funding and Market Linkages"),
-                  t(" Entrepreneurship Development"),
-                ]}
-              />
-
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
-                  {t(
-                    "10.1.5 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning ?"
-                  )}
-                </Typography>
-              </Grid>
-
-              <FormControl
-                component="fieldset"
-                error={Boolean(
-                  errorForm10Field29.touched && errorForm10Field29.error
-                )}
-              >
-                <YesNoField
-                  name={form10Field29.name}
-                  value={form10Field29.value}
-                />
-                {errorForm10Field29.touched && errorForm10Field29.error && (
-                  <FormHelperText>{errorForm10Field29.error}</FormHelperText>
-                )}
-              </FormControl>
-
-              {form10Field29?.value === true && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{"Supporting Document"}</Typography>
-                    <HelpTooltip
-                      title={t(
-                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                      )}
-                    />
-                  </Box>
-                  <SupportingDocument
-                    QuestionId={"10.1.5"}
-                    namePurpose={`${form10Field29Doc.name}.purpose`}
-                    nameFile={`${form10Field29Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field29Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
-                </Box>
-              )}
-
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
-                  {t(
-                    "10.1.6 Number of Sustainable Development Goals (SDGs) addressed by HEI through rural/remote location community initiatives?"
-                  )}
-                </Typography>
-              </Grid>
-
-              <FormControl component="fieldset">
-                <InputTextField
-                  name={form6Field44.name}
-                  value={form6Field44.value}
-                  label={t("Please Enter Number")}
-                />
-              </FormControl> */}
             </Grid>
           </CardContent>
         </Card>
@@ -569,6 +464,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
+                  otherDetailsName="form10Field11Other"
                   value={form10Field11.value}
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",

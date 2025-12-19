@@ -60,7 +60,8 @@ const RadioWithSupportDoc = ({
   const showSupportingDoc =
     selected &&
     labels[Number(selected)] !== "None of the above" &&
-    labels[Number(selected)] !== "No LMS Facility";
+    labels[Number(selected)] !== "No LMS Facility" &&
+    labels[Number(selected)] !== "None";
 
   // --- SAFE error extraction: meta.error may be string OR object/array from Yup ---
   const getErrorMessage = () => {

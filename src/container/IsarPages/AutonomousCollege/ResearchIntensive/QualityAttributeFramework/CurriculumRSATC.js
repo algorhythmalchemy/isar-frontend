@@ -127,20 +127,44 @@ const CurriculumRSATC = ({ setCountValue }) => {
           // 1.1 Outcome-based curriculum
           setFieldValue(
             "form1Curriculum1",
-            res?.outcomeBasedCurriculum?.isObeAligned
+            res?.outcomeBasedCurriculum?.isObeAligned?.toString()
           );
           setFieldValue(
             "form1Curriculum1Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+              res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+              ? res?.outcomeBasedCurriculum?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
             "form1Curriculum14",
-            res?.outcomeBasedCurriculum?.researchFocus?.isResearchFocus
+            res?.outcomeBasedCurriculum?.researchFocus?.isResearchFocus?.toString()
           );
           setFieldValue(
             "form1Curriculum14Doc",
-            res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments !==
+              null &&
+              res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments
+                ?.length > 0
+              ? res?.outcomeBasedCurriculum?.researchFocus?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1.2",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 1.2 Stakeholder Participation
@@ -316,17 +340,30 @@ const CurriculumRSATC = ({ setCountValue }) => {
                     }
                   />
                 </Box>
-                <SupportingDocument
-                  QuestionId={"1.1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
+
+                {form1Curriculum1Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      QuestionId={"1.1.1"}
+                      nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                    />
+                  </Box>
+                ))}
               </Box>
             )}
             <Box sx={{ display: "flex" }} mt={2}>
@@ -364,17 +401,30 @@ const CurriculumRSATC = ({ setCountValue }) => {
                     }
                   />
                 </Box>
-                <SupportingDocument
-                  QuestionId={"1.1.2"}
-                  namePurpose={`${form1Curriculum14Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum14Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum14Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
+
+                {form1Curriculum14Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      QuestionId={"1.1.2"}
+                      nameFile={`form1Curriculum14Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum14Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum14Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                    />
+                  </Box>
+                ))}
               </Box>
             )}
           </CardContent>
@@ -663,39 +713,7 @@ const CurriculumRSATC = ({ setCountValue }) => {
       </Grid>
 
       {/* 1.5 Skill Orientation */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
-            </Box>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
-                    name="form1Curriculum5"
-                    value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
-                </FormControl>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"

@@ -29,7 +29,7 @@ export const stepSchemas = [
     }),
 
     form1Curriculum12: Yup.boolean().required("Please select Yes or No"),
-    form1Curriculum12Doc: Yup.array().when("form1Curriculum1", {
+    form1Curriculum12Doc: Yup.array().when("form1Curriculum12", {
       is: true,
       then: () =>
         Yup.array()

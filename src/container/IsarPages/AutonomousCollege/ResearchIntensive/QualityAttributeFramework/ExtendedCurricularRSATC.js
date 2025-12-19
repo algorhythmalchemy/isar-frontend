@@ -202,7 +202,20 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form6Field12Doc",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+              null &&
+              res?.communityAndHealth?.villageAdopted?.supportingDocuments
+                ?.length > 0
+              ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "6.6.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -698,23 +711,36 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
                     <FormHelperText>{errorForm6Field12.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form6Field12?.value?.toString() == "true" && (
+
+                {values.form6Field12?.toString() === "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
                       <Typography>{"Supporting Document"}</Typography>
-                      {/* <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" /> */}
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
