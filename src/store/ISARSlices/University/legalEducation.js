@@ -421,7 +421,6 @@ const initialState = {
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
       { year1: "", year2: "", year3: "" },
-      { year1: "", year2: "", year3: "" },
     ],
     // form9External63: "",
     form9External64: [{ year1: "", year2: "", year3: "" }],

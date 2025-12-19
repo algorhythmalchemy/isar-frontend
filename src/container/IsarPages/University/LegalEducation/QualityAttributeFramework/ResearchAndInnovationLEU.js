@@ -178,6 +178,8 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
         setFieldValue("form9External61", [
           res?.intellectualProperty?.iprGranted,
           res?.intellectualProperty?.iprPublished,
+          res?.intellectualProperty?.patentsObtained,
+          res?.intellectualProperty?.programsOrganized,
         ]);
         setFieldValue("form9External64", [
           res?.intellectualProperty?.oerContributed,
@@ -912,8 +914,7 @@ const ResearchAndInnovationLEU = ({ setCountValue, onFormLoadComplete }) => {
                   option={[
                     "Number of IPR related courses offered",
                     "Number of LL.M dissertations",
-                    "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
-                    "Number of Ph.D theses on IPR programs organised to sensitize people about patents, copyrights, trademarks, Geographical",
+                    "Number of programs organised to sensitize people about patents, copyrights, trademarks, Geographical",
                     "Number of patents, copyrights, trademarks, Geographical Indication (GI), Design Registrations obtained or",
                   ]}
                   label="Year"

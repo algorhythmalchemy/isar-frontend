@@ -662,6 +662,56 @@ const PreviewResearchAndInnovationLEU = ({ formData }) => {
                             }
                           </TableCell>
                         </TableRow>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of programs organised to sensitize people about patents, copyrights, trademarks, Geographical"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.intellectualProperty?.patentsObtained
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.intellectualProperty?.patentsObtained
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.intellectualProperty?.patentsObtained
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
+                        <TableRow>
+                          <TableCell>
+                            {
+                              "Number of patents, copyrights, trademarks, Geographical Indication (GI), Design Registrations obtained or"
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.intellectualProperty?.programsOrganized
+                                ?.year1
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.intellectualProperty?.programsOrganized
+                                ?.year2
+                            }
+                          </TableCell>
+                          <TableCell align="right">
+                            {
+                              formData?.intellectualProperty?.programsOrganized
+                                ?.year3
+                            }
+                          </TableCell>
+                        </TableRow>
                       </TableBody>
                     </Table>
                   </TableContainer>

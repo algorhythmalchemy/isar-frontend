@@ -1286,6 +1286,8 @@ const QAFLEU = () => {
           id: "9.6",
           iprGranted: stepValues?.form9External61[0],
           iprPublished: stepValues?.form9External61[1],
+          patentsObtained: stepValues?.form9External61[2],
+          programsOrganized: stepValues?.form9External61[3],
           oerContributed: stepValues?.form9External64[0],
           supportingDocuments: stepValues?.form9External6Doc,
         },
