@@ -59,6 +59,17 @@ export const intialValuesHsc = {
   ],
   form2FacultyAverageExperienceYears: "",
   form2FacultyTotalFacultyTeachingExperienceYears: "",
+  form2facultyInRegulatoryBodiesCount: "",
+  form2facultyInRegulatoryBodiesDoc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "2.2.3.1",
+      previewUrl: "",
+    },
+  ],
+
   form2FacultyQualityExperienceDoc2: [
     {
       purpose: "",

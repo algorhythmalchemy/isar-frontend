@@ -75,6 +75,18 @@ export const stepSchemas = [
   }),
   // Form 2 Validations
   Yup.object().shape({
+    form2facultyInRegulatoryBodiesCount: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form2facultyInRegulatoryBodiesDoc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+
     form2FacultyTeachersWithDoctoralOrEquivalentCount: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),

@@ -79,6 +79,14 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
     form2FacultyDevelopmentTrainingDoc2,
     errorForm2FacultyDevelopmentTrainingDoc2,
   ] = useField("form2FacultyDevelopmentTrainingDoc2");
+  const [
+    form2facultyInRegulatoryBodiesCount,
+    errorForm2facultyInRegulatoryBodiesCount,
+  ] = useField("form2facultyInRegulatoryBodiesCount");
+  const [
+    form2facultyInRegulatoryBodiesDoc,
+    errorForm2facultyInRegulatoryBodiesDoc,
+  ] = useField("form2facultyInRegulatoryBodiesDoc");
 
   const handleAdd = (fieldName, questionId) => {
     const currentData = values[fieldName] || [];
@@ -194,6 +202,26 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                     fileId: "",
                     optionId: "",
                     questionId: "2.2.2.1",
+                    previewUrl: "",
+                  },
+                ]
+          );
+
+          setFieldValue(
+            "form2facultyInRegulatoryBodiesCount",
+            res?.facultyRepresentationDto?.facultyInRegulatoryBodiesCount || 0
+          );
+          setFieldValue(
+            "form2facultyInRegulatoryBodiesDoc",
+            res?.facultyRepresentationDto?.supportingDocuments !== null &&
+              res?.facultyRepresentationDto?.supportingDocuments?.length > 0
+              ? res?.facultyRepresentationDto?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "2.2.3.1",
                     previewUrl: "",
                   },
                 ]
@@ -554,6 +582,98 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                             handleAdd(
                               "form2FacultyQualityExperienceDoc2",
                               "2.2.2.1"
+                            )
+                          }
+                          sx={{ color: "#162F6A", ml: 1 }}
+                          aria-label="Add another document"
+                        >
+                          <AddIcon fontSize="small" />
+                        </IconButton>
+                      )}
+                  </Box>
+                ))}
+              </Grid>
+
+              <Grid size={{ xs: 12 }}>
+                <Typography sx={{ mb: 1 }}>
+                  2.2.3 Faculty representation in National / International
+                  regulatory bodies
+                </Typography>
+                <Typography sx={{ mb: 1 }}>
+                  2.2.3.1 Number of faculty in National /International
+                  Apex/Regulatory bodies or societies in last three years
+                </Typography>
+
+                <FormControl component="fieldset">
+                  <InputTextField
+                    name={form2facultyInRegulatoryBodiesCount.name}
+                    value={form2facultyInRegulatoryBodiesCount.value}
+                    label={"Please Enter Number"}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid size={{ xs: 12 }}>
+                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
+                  <Typography>{"Supporting Document"}</Typography>
+                  <HelpTooltip
+                    title={
+                      <ul>
+                        {[
+                          "List of teachers with qualifications and their total experience, certified by the competent authority",
+                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
+                        ].map((item, index) => (
+                          <li key={index}>{item}</li>
+                        ))}
+                      </ul>
+                    }
+                  />
+                </Box>
+
+                {form2facultyInRegulatoryBodiesDoc.value?.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      nameFile={`form2facultyInRegulatoryBodiesDoc[${idx}].fileId`}
+                      namepreviewUrl={`form2facultyInRegulatoryBodiesDoc[${idx}].previewUrl`}
+                      namePurpose={`form2facultyInRegulatoryBodiesDoc[${idx}].purpose`}
+                      value={item.fileId}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="upload supporting document"
+                    />
+
+                    {/* 2. Always show a remove button for every item */}
+                    {form2facultyInRegulatoryBodiesDoc.value.length > 1 && (
+                      <IconButton
+                        size="small"
+                        onClick={() =>
+                          handleRemove("form2facultyInRegulatoryBodiesDoc", idx)
+                        }
+                        sx={{ ml: 1, color: "error.main" }}
+                        aria-label="Remove this document"
+                      >
+                        <DeleteOutlineOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    )}
+
+                    {/* 3. Only show the Add button on the last item up to a max of 5 */}
+                    {idx ===
+                      form2facultyInRegulatoryBodiesDoc.value.length - 1 &&
+                      form2facultyInRegulatoryBodiesDoc.value.length < 5 && (
+                        <IconButton
+                          size="small"
+                          onClick={() =>
+                            handleAdd(
+                              "form2facultyInRegulatoryBodiesDoc",
+                              "2.2.3.1"
                             )
                           }
                           sx={{ color: "#162F6A", ml: 1 }}

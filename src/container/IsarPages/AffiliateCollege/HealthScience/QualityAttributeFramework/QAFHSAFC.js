@@ -637,6 +637,12 @@ const QAFHSAFC = () => {
             stepValues?.form2FacultyTotalFacultyTeachingExperienceYears,
           supportingDocuments: stepValues?.form2FacultyQualityExperienceDoc2,
         },
+        facultyRepresentationDto: {
+          id: "2.2.3.1",
+          facultyInRegulatoryBodiesCount:
+            stepValues?.form2facultyInRegulatoryBodiesCount,
+          supportingDocuments: stepValues?.form2facultyInRegulatoryBodiesDoc,
+        },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
           teachersInDevelopmentProgramsCount:
