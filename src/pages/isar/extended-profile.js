@@ -10,8 +10,10 @@ export default function ExtendedProfile() {
     <Box>
       <Head>
         <title>
-          {instituteData?.subCategory || `ISAR MODULE`} |{" "}
-          {instituteData?.instituteDiscipline || `NAAC`}
+          {instituteData?.subCategory !== "-"
+            ? instituteData?.subCategory
+            : instituteData?.institutionType || `ISAR MODULE`}{" "}
+          | {instituteData?.instituteDiscipline || `NAAC`}
         </title>
         <meta name="description" content="NAAC ISAR MODULE" />
         <meta property="og:title" content="ISAR MODULE" />
