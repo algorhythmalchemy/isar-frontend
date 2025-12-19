@@ -53,7 +53,7 @@ import StudentDetailsRARATC from "./AutonomousCollege/RuralAndRemote/StudentDeta
 import StudentDetailsTEIATC from "./AutonomousCollege/TeachingIntensive/StudentDetails/StudentDetailsTEIATC";
 
 const universityMap = {
-  university: StudentDetailsU,
+  general: StudentDetailsU,
   [UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE]: StudentDetailsCEU,
   [UNIVERSITY_SOB.HEALTH_SCIENCE]: StudentDetailsHSU,
   [UNIVERSITY_SOB.LEGAL_EDUCATION]: StudentDetailsLEU,

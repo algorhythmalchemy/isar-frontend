@@ -52,7 +52,7 @@ import ExtendedProfileTEIATC from "./AutonomousCollege/TeachingIntensive/Extende
 import { isarFormStatusChecked } from "./ISARAPIServices";
 
 const universityMap = {
-  university: ExtendedProfileU,
+  general: ExtendedProfileU,
   [UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE]: ExtendedProfileCEU,
   [UNIVERSITY_SOB.HEALTH_SCIENCE]: ExtendedProfileHSU,
   [UNIVERSITY_SOB.LEGAL_EDUCATION]: ExtendedProfileLEU,

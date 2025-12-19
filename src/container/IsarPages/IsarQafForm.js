@@ -54,7 +54,7 @@ import QAFTEIATC from "./AutonomousCollege/TeachingIntensive/QualityAttributeFra
 import { isarFormStatusChecked } from "./ISARAPIServices";
 
 const universityMap = {
-  university: QAFU,
+  general: QAFU,
   [UNIVERSITY_SOB.COMMUNITY_ENGAGEMENT_AND_SERVICE]: QAFCEU,
   [UNIVERSITY_SOB.HEALTH_SCIENCE]: QAFHSU,
   [UNIVERSITY_SOB.LEGAL_EDUCATION]: QAFLEU,
