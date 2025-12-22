@@ -285,22 +285,6 @@ const FinancialResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -401,22 +385,6 @@ const FinancialResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -535,22 +503,6 @@ const FinancialResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
@@ -651,22 +603,6 @@ const FinancialResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (

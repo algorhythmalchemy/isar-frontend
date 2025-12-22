@@ -635,25 +635,7 @@ const GovernanceAndAdministrationSKU = ({
                     <Typography variant="h6">
                       {"7.10 Faculty Retention"}
                     </Typography>
-                    {/* <HelpTooltip
-                      title={
-                        <ul>
-                          {[
-                            "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                            "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                          ].map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))}
-                        </ul>
-                      }
-                    /> */}
                   </Box>
-                  {/* <Box mb={2}>
-                    <GlobalTemplateDownload
-                      questionId={"7.10"}
-                      attributeType={"university"}
-                    />
-                  </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {

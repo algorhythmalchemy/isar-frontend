@@ -693,7 +693,7 @@ const QAFSKU = () => {
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
+              ? stepValues?.form1Curriculum1Doc
               : null,
           isObeAligned: stepValues?.form1Curriculum1,
         },
@@ -1118,7 +1118,7 @@ const QAFSKU = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
+                ? stepValues?.form6Field12Doc
                 : null,
             isAdopted: stepValues?.form6Field12,
           },
@@ -1323,6 +1323,7 @@ const QAFSKU = () => {
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),

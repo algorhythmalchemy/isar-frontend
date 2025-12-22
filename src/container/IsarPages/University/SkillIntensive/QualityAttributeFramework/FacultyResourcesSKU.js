@@ -335,22 +335,6 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty4Doc.value.length > 1 && (
@@ -446,22 +430,6 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty7Doc.value.length > 1 && (
@@ -557,22 +525,6 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty16Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty16Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty16Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty16Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty16Doc.value.length > 1 && (
@@ -706,22 +658,6 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty10Doc.value.length > 1 && (
@@ -817,22 +753,6 @@ const FacultyResourcesSKU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty13Doc.value.length > 1 && (
