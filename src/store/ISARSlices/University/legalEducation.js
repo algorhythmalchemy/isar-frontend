@@ -5,13 +5,15 @@ const initialState = {
   valuesA: {
     // Form 1 - Curriculum
     form1Curriculum1: "",
-    form1Curriculum1Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "1.1",
-      previewUrl: "",
-    },
+    form1Curriculum1Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.1",
+        previewUrl: "",
+      },
+    ],
     form1Curriculum2: [],
     form1Curriculum3: [],
     form1Curriculum41: "", // Auto calc
@@ -270,13 +272,15 @@ const initialState = {
     // form6OtherCommunityFile: [],
     form6Field11: [],
     form6Field12: "",
-    form6Field12Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "6.6.3",
-      previewUrl: "",
-    },
+    form6Field12Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "6.6.3",
+        previewUrl: "",
+      },
+    ],
     form6Field13: [],
 
     // Form 7 - Governance & Administration

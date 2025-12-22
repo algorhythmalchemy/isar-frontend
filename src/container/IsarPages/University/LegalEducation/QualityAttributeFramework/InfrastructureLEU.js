@@ -498,27 +498,6 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveLEUniversityStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveLEUniversityStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure2Doc.value.length > 1 && (
@@ -688,27 +667,6 @@ const InfrastructureLEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveLEUniversityStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveLEUniversityStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure4Doc.value.length > 1 && (
