@@ -617,27 +617,6 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveHSUniversityStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure2Doc.value.length > 1 && (
@@ -909,27 +888,6 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveHSUniversityStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure4Doc.value.length > 1 && (
@@ -984,29 +942,6 @@ const InfrastructureHSU = ({ setCountValue, onFormLoadComplete }) => {
                       </FormHelperText>
                     )}
                 </FormControl>
-                {/* {form3Infrastructure43?.value?.toString() == "true" && (
-                  <Box>
-                    <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{"Supporting Document"}</Typography>
-                      <HelpTooltip
-                        title={
-                          "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs"
-                        }
-                      />
-                    </Box>
-                    <SupportingDocument
-                      QuestionId={"3.4.3"}
-                      namePurpose={`${form3Infrastructure43Doc.name}.purpose`}
-                      nameFile={`${form3Infrastructure43Doc.name}.fileId`}
-                      namepreviewUrl={`${form3Infrastructure43Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Choose a file"
-                    />
-                  </Box>
-                )} */}
               </Grid>
             </Grid>
           </CardContent>

@@ -692,8 +692,8 @@ const QAFHSU = () => {
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -1184,8 +1184,8 @@ const QAFHSU = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
           legalAidCamps: {
@@ -1422,6 +1422,7 @@ const QAFHSU = () => {
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),

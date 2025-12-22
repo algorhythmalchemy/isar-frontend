@@ -5,13 +5,15 @@ const initialState = {
   valuesA: {
     // Form 1 - Curriculum
     form1Curriculum1: "",
-    form1Curriculum1Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "1.1",
-      previewUrl: "",
-    },
+    form1Curriculum1Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "1.1",
+        previewUrl: "",
+      },
+    ],
     form1Curriculum2: [],
     form1Curriculum3: [],
     form1Curriculum4: [],
@@ -52,7 +54,7 @@ const initialState = {
         previewUrl: "",
       },
     ],
-    form1Curriculum8: "",
+    form1Curriculum8: [],
     // form1Curriculum81: "",
     // form1Curriculum82: "",
     // form1Curriculum83: "",
@@ -387,13 +389,15 @@ const initialState = {
     // form6OtherCommunityFile: [],
     form6Field11: [],
     form6Field12: "",
-    form6Field12Doc: {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "6.6.3",
-      previewUrl: "",
-    },
+    form6Field12Doc: [
+      {
+        purpose: "",
+        fileId: "",
+        optionId: "",
+        questionId: "6.6.3",
+        previewUrl: "",
+      },
+    ],
     form6Field13: [],
 
     // Form 7 - Governance & Administration
@@ -401,7 +405,7 @@ const initialState = {
     form7Field2: [],
     form7Field3: "",
     form7Field4: "",
-    form7Field41: [],
+    form7Field41: "",
     form7Field41Doc: [
       {
         purpose: "",
@@ -587,6 +591,7 @@ const initialState = {
       },
     ],
     form10Field11: [],
+    form10Field11Other: "",
     form10Field12: [],
     form10OtherMeasureDetails: "", // optional
     // form10OtherMeasureFile: null,

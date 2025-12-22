@@ -429,22 +429,6 @@ const GovernanceAndAdministrationHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form7Field41Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form7Field41Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form7Field41Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form7Field41Doc: updated })
-                        );
-                      }}
                     />
 
                     {form7Field41Doc.value.length > 1 && (

@@ -124,6 +124,11 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
         );
 
         setFieldValue(
+          "form10Field11Other",
+          res?.waterAndWasteManagement?.otherDetails || ""
+        );
+
+        setFieldValue(
           "form10Field12",
           res?.netZeroProgression?.supportingDocuments.map((item) => ({
             optionId: item?.optionId,
@@ -337,22 +342,6 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -405,6 +394,7 @@ const SustainabilityOutcomesHSU = ({ setCountValue, onFormLoadComplete }) => {
                   }
                 </Typography>
                 <MultiSelectCheckboxField
+                  otherDetailsName="form10Field11Other"
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}

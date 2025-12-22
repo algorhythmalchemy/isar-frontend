@@ -35,12 +35,8 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
   const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
-
-  // const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
-  // const [form4Financial13, errorForm4Financial13] =
-  //   useField("form4Financial13");
   const [form4Financial14, errorForm4Financial14] =
     useField("form4Financial14");
   const [form4Financial12Doc, errorForm4Financial12Doc] = useField(
@@ -49,12 +45,8 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial14Doc, errorForm4Financial14Doc] = useField(
     "form4Financial14Doc"
   );
-
-  // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
-  // const [form4Financial23, errorForm4Financial23] =
-  //   useField("form4Financial23");
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
   const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
@@ -272,22 +264,6 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -375,22 +351,6 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -496,22 +456,6 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
@@ -599,22 +543,6 @@ const FinancialResourcesHSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (
