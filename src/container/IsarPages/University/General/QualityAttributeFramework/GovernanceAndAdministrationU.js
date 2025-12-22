@@ -48,7 +48,6 @@ const GovernanceAndAdministrationU = ({
   const [form7Field9, errorForm7Field9] = useField("form7Field9");
   const [form7Field10, errorForm7Field10] = useField("form7Field10");
   const [form7Field11, errorForm7Field11] = useField("form7Field11");
-  // const [form7Field11Doc, errorForm7Field11Doc] = useField("form7Field11Doc");
   const [form7Field12, errorForm7Field12] = useField("form7Field12");
 
   useEffect(() => {
@@ -165,8 +164,6 @@ const GovernanceAndAdministrationU = ({
         );
 
         setFieldValue("form7Field11", res?.collaborations?.collaborationItems);
-
-        // setFieldValue("form7Field12", res?.facultyRetention?.retentionPercentage);
       }
     } catch (err) {
       notify({
@@ -634,25 +631,7 @@ const GovernanceAndAdministrationU = ({
                     <Typography variant="h6">
                       {"7.10 Faculty Retention"}
                     </Typography>
-                    {/* <HelpTooltip
-                      title={
-                        <ul>
-                          {[
-                            "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                            "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                          ].map((item, index) => (
-                            <li key={index}>{item}</li>
-                          ))}
-                        </ul>
-                      }
-                    /> */}
                   </Box>
-                  {/* <Box mb={2}>
-                    <GlobalTemplateDownload
-                      questionId={"7.10"}
-                      attributeType={"university"}
-                    />
-                  </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {

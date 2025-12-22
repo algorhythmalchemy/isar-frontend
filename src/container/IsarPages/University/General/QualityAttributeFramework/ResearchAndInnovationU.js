@@ -38,9 +38,7 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  // const [form9External1, errorForm9External1] = useField("form9External1");
   const [form9External12, errorForm9External12] = useField("form9External12");
-  // const [form9External13, errorForm9External13] = useField("form9External13");
   const [form9External14, errorForm9External14] = useField("form9External14");
   const [form9External1Doc, errorForm9External1Doc] =
     useField("form9External1Doc");
@@ -63,20 +61,14 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
   const [form9External5Doc, errorForm9External5Doc] =
     useField("form9External5Doc");
 
-  // const [form9External6, errorForm9External6] = useField("form9External6");
   const [form9External61, errorForm9External61] = useField("form9External61");
-  // const [form9External63, errorForm9External63] = useField("form9External63");
   const [form9External64, errorForm9External64] = useField("form9External64");
   const [form9External6Doc, errorForm9External6Doc] =
     useField("form9External6Doc");
 
-  // const [form9External7, errorForm9External7] = useField("form9External7");
   const [form9External71, errorForm9External71] = useField("form9External71");
-  // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
-  // const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
-  // const [form9External76, errorForm9External76] = useField("form9External76");
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
@@ -349,18 +341,6 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External1Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External1Doc: updated }));
-                      }}
                     />
 
                     {form9External1Doc.value.length > 1 && (
@@ -494,18 +474,6 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
                     />
 
                     {form9External2Doc.value.length > 1 && (
@@ -686,18 +654,6 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External4Doc: updated }));
-                      }}
                     />
 
                     {form9External4Doc.value.length > 1 && (
@@ -826,18 +782,6 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
                     />
 
                     {form9External5Doc.value.length > 1 && (
@@ -956,18 +900,6 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form9External6Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form9External6Doc: updated }));
-                        }}
                       />
                     </Box>
                   ))}
@@ -1129,18 +1061,6 @@ const ResearchAndInnovationU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External7Doc: updated }));
-                      }}
                     />
 
                     {form9External7Doc.value.length > 1 && (

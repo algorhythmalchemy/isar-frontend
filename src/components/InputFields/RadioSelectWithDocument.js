@@ -24,6 +24,7 @@ import {
   uploadFile,
   uploadExcelFile,
 } from "@/container/IsarPages/ISARAPIServices";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const RadioSelectWithDocument = ({
   QuestionId,
@@ -40,8 +41,9 @@ const RadioSelectWithDocument = ({
   const selectedData = getIn(values, name) || null;
   const selectedOptionId = selectedData?.optionId ?? null;
 
-  const fieldTouched = getIn(touched, name);
-  const fieldError = getIn(errors, name);
+  // ✅ READ optionId-level touched & error
+  const optionTouched = getIn(touched, `${name}.optionId`);
+  const optionError = getIn(errors, `${name}.optionId`);
 
   const inputRef = useRef(null);
   const [fileObj, setFileObj] = useState(null);
@@ -148,6 +150,7 @@ const RadioSelectWithDocument = ({
 
     try {
       let res;
+      setDisabledUpload(true);
       if (fileType === "excel") {
         res = await uploadExcelFile(formData);
       } else {
@@ -175,6 +178,7 @@ const RadioSelectWithDocument = ({
     } catch (err) {
       console.error(err);
       setMessage("Upload failed. Please try again.");
+      setDisabledUpload(false);
     }
   };
 
@@ -234,11 +238,11 @@ const RadioSelectWithDocument = ({
   return (
     <FormControl
       component="fieldset"
-      error={Boolean(fieldTouched && typeof fieldError === "string")}
+      error={Boolean(optionTouched && optionError)} // ✅ FIXED
       sx={{ color: "#7A7A7A", width: "100%" }}
     >
-      {fieldTouched && typeof fieldError === "string" && (
-        <FormHelperText sx={{ mb: 1 }}>{fieldError}</FormHelperText>
+      {optionTouched && optionError && (
+        <FormHelperText sx={{ mb: 1 }}>{optionError}</FormHelperText>
       )}
 
       <RadioGroup
@@ -314,7 +318,11 @@ const RadioSelectWithDocument = ({
                                     disabled={disabledUpload}
                                     sx={{ color: "#162F6A" }}
                                   >
-                                    <CloudUploadIcon />
+                                    {disabledUpload ? (
+                                      <CircularProgress size={20} />
+                                    ) : (
+                                      <CloudUploadIcon />
+                                    )}
                                   </IconButton>
                                 </InputAdornment>
                               ),

@@ -164,7 +164,7 @@ const SupportingDocument = ({
   return (
     <Box display="flex" flexDirection="column" gap={1}>
       {/* show a thin progress bar on top when uploading */}
-      {isUploading && <LinearProgress />}
+      {/* {isUploading && <LinearProgress />} */}
 
       {hasPreview ? (
         <Box display="flex" gap={2}>

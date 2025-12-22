@@ -43,24 +43,6 @@ const LearningAndTeachingU = ({ setCountValue, onFormLoadComplete }) => {
   const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
     "form5OtherStrategyDetails"
   );
-  // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
-  //   "form5OtherComponentDetails"
-  // );
-  // const [form5OtherComponentFile, errorOtherComponentFile] = useField(
-  //   "form5OtherComponentFile"
-  // );
-
-  // const [form5OtherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
-  //   useField("form5OtherComponentDetailsOptions");
-
   const [form5EffectiveUses, errorForm5EffectiveUses] =
     useField("form5EffectiveUses");
   const [form5IndustryAcademiaLinkage, errorForm5IndustryAcademiaLinkage] =
@@ -194,19 +176,6 @@ const LearningAndTeachingU = ({ setCountValue, onFormLoadComplete }) => {
             ? res?.academicCalendarAdherence.resultToDegreeDays
             : { year1: "", year2: "", year3: "" },
         ]);
-
-        // setFieldValue(
-        //   "form5Learning7",
-        //   res?.academicCalendarAdherence?.averageTeachingDays
-        // );
-        // setFieldValue(
-        //   "form5Learning72",
-        //   res?.academicCalendarAdherence?.examToResultAvg
-        // );
-        // setFieldValue(
-        //   "form5Learning74",
-        //   res?.academicCalendarAdherence?.resultToDegreeAvg
-        // );
 
         setFieldValue(
           "form5Learning7Doc",
@@ -630,18 +599,6 @@ const LearningAndTeachingU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form5Learning7Doc: updated }));
-                      }}
                     />
 
                     {form5Learning7Doc.value.length > 1 && (

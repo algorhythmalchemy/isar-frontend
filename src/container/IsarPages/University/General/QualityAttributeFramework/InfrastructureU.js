@@ -102,10 +102,6 @@ const InfrastructureU = ({ setCountValue, onFormLoadComplete }) => {
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
-  // const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-  //   "form3InfrastructureType"
-  // );
-
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
   );
@@ -496,23 +492,6 @@ const InfrastructureU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure2Doc.value.length > 1 && (
@@ -682,23 +661,6 @@ const InfrastructureU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure4Doc.value.length > 1 && (

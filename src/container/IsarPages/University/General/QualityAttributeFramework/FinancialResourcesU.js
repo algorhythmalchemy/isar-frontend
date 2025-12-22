@@ -31,16 +31,11 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
-
   const [loading, setLoading] = useState(false);
-
   const { values, setFieldValue } = useFormikContext();
 
-  // const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
-  // const [form4Financial13, errorForm4Financial13] =
-  //   useField("form4Financial13");
   const [form4Financial14, errorForm4Financial14] =
     useField("form4Financial14");
   const [form4Financial12Doc, errorForm4Financial12Doc] = useField(
@@ -49,12 +44,9 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial14Doc, errorForm4Financial14Doc] = useField(
     "form4Financial14Doc"
   );
-
-  // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
-  // const [form4Financial23, errorForm4Financial23] =
-  //   useField("form4Financial23");
+
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
   const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
@@ -63,7 +55,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
   const [form4Financial22Doc, errorForm4Financial22Doc] = useField(
     "form4Financial22Doc"
   );
-
   const [form4Financial3, errorForm4Financial3] = useField("form4Financial3");
 
   const handleAdd = (fieldName, Id) => {
@@ -102,71 +93,99 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
       );
       if (res) {
         setCountValue(3);
-
         onFormLoadComplete();
-
         setFieldValue("form4Financial12", [
-          res?.capitalData?.capitalIncome?.data,
+          res?.capitalData?.capitalIncome?.data || {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
         ]);
 
         setFieldValue(
           "form4Financial12Doc",
-          res?.capitalData?.capitalIncome?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "4.1.1",
-              previewUrl: "",
-            },
-          ]
+          res?.capitalData?.capitalIncome?.supportingDocuments !== null &&
+            res?.capitalData?.capitalIncome?.supportingDocuments?.length > 0
+            ? res?.capitalData?.capitalIncome?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         setFieldValue("form4Financial14", [
-          res?.capitalData?.capitalExpenditure?.data,
+          res?.capitalData?.capitalExpenditure?.data || {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
         ]);
 
         setFieldValue(
           "form4Financial14Doc",
-          res?.capitalData?.capitalExpenditure?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "4.1.2",
-              previewUrl: "",
-            },
-          ]
+          res?.capitalData?.capitalExpenditure?.supportingDocuments !== null &&
+            res?.capitalData?.capitalExpenditure?.supportingDocuments?.length >
+              0
+            ? res?.capitalData?.capitalExpenditure?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.1.2",
+                  previewUrl: "",
+                },
+              ]
         );
 
         setFieldValue("form4Financial22", [
-          res?.revenueData?.revenueIncome?.data,
+          res?.revenueData?.revenueIncome?.data || {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
         ]);
 
         setFieldValue(
           "form4Financial21Doc",
-          res?.revenueData?.revenueIncome?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "4.2.1",
-              previewUrl: "",
-            },
-          ]
+          res?.revenueData?.revenueIncome?.supportingDocuments !== null &&
+            res?.revenueData?.revenueIncome?.supportingDocuments?.length > 0
+            ? res?.revenueData?.revenueIncome?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.2.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         setFieldValue("form4Financial24", [
-          res?.revenueData?.revenueExpenditure?.data,
+          res?.revenueData?.revenueExpenditure?.data || {
+            year1: "",
+            year2: "",
+            year3: "",
+          },
         ]);
 
         setFieldValue(
           "form4Financial22Doc",
-          res?.revenueData?.revenueExpenditure?.supportingDocuments || [
-            {
-              purpose: "",
-              fileId: "",
-              questionId: "4.2.2",
-              previewUrl: "",
-            },
-          ]
+          res?.revenueData?.revenueExpenditure?.supportingDocuments !== null &&
+            res?.revenueData?.revenueExpenditure?.supportingDocuments?.length >
+              0
+            ? res?.revenueData?.revenueExpenditure?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  questionId: "4.2.2",
+                  previewUrl: "",
+                },
+              ]
         );
 
         setFieldValue(
@@ -222,19 +241,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                     "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -285,18 +291,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial12Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial12Doc: updated }));
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -397,18 +391,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial14Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial14Doc: updated }));
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -464,19 +446,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                     "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial2.touched && errorForm4Financial2.error)}
-                >
-                  <InputTextField
-                    name={form4Financial2.name}
-                    value={form4Financial2.value}
-                    label=""
-                  />
-                  {errorForm4Financial2.touched && errorForm4Financial2.error && (
-                    <FormHelperText>{errorForm4Financial2.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -527,18 +496,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
-                      }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
@@ -576,19 +533,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                     "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial2.touched && errorForm4Financial2.error)}
-                >
-                  <InputTextField
-                    name={form4Financial2.name}
-                    value={form4Financial2.value}
-                    label=""
-                  />
-                  {errorForm4Financial2.touched && errorForm4Financial2.error && (
-                    <FormHelperText>{errorForm4Financial2.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -639,18 +583,6 @@ const FinancialResourcesU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (

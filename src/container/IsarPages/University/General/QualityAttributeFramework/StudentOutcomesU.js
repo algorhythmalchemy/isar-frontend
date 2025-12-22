@@ -54,10 +54,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
   const [form8Student3Doc, errorForm8Student3Doc] =
     useField("form8Student3Doc");
 
-  // Final database section
-  // const [form8Student4Doc, errorForm8Student4Doc] =
-  //   useField("form8Student4Doc");
-
   useEffect(() => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
@@ -77,15 +73,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
         setCountValue(3);
 
         onFormLoadComplete();
-
-        // setFieldValue(
-        //   "form8Student1",
-        //   res?.studentEnrollment?.studentsEnrollmentPercentage
-        // );
-        // setFieldValue(
-        //   "form8Student2",
-        //   res?.graduateProgression?.graduateProgressionPercentage
-        // );
 
         setFieldValue(
           "form8Student12",
@@ -163,24 +150,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
             },
           ]
         );
-
-        // setFieldValue(
-        //   "form8Student4Doc",
-        //   res?.learningExperienceSurvey?.supportingDocuments || [
-        //     {
-        //       purpose: "",
-        //       fileId: "",
-        //       questionId: "8.4",
-        //       previewUrl: "",
-        //     },
-        //     // {
-        //     //   purpose: "",
-        //     //   fileId: "",
-        //     //   questionId: "8.5",
-        //     //   previewUrl: "",
-        //     // },
-        //   ]
-        // );
       }
     } catch (err) {
       notify({
@@ -301,18 +270,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -420,18 +377,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -512,18 +457,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
-                        }}
                       />
                     </Box>
                   ))}
@@ -533,80 +466,6 @@ const StudentOutcomesU = ({ setCountValue, onFormLoadComplete }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {
-                    "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                  }
-                </Typography>
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.4"}
-                  attributeType={"university"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  {
-                    "8.4.1 Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
-                  }
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{"Supporting Document"}</Typography>
-                  </Box>
-
-                  {form8Student4Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"8.4"}
-                        nameFile={`form8Student4Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student4Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };
