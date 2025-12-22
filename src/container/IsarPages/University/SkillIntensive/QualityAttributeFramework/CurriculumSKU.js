@@ -200,34 +200,21 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
         );
 
         // 1.5 Skill Orientation
+        const defaultDocuments = {
+          purpose: "",
+          fileId: "",
+          optionId: "",
+          questionId: "1.5",
+          previewUrl: "",
+        };
         const skillOrientationData =
-          res?.skillUniversitySkillOrientation?.frameworkDocuments?.[0];
-        if (skillOrientationData) {
-          const optionId = skillOrientationData.optionId?.[0]; // Extract from array
-          const document = skillOrientationData.documents?.[0]; // Extract from array
-
-          setFieldValue("form1Curriculum5", {
-            optionId: optionId ? parseInt(optionId) : null,
-            documents: document || {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "1.5.1",
-              previewUrl: "",
-            },
-          });
-        } else {
-          setFieldValue("form1Curriculum5", {
-            optionId: null,
-            documents: {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "1.5",
-              previewUrl: "",
-            },
-          });
-        }
+          res?.skillOrientation?.frameworkDocuments?.[0];
+        const optionId = skillOrientationData?.optionId?.[0];
+        const document = skillOrientationData?.documents?.[0];
+        setFieldValue("form1Curriculum5", {
+          optionId: optionId ? Number(optionId) : null,
+          documents: document ?? defaultDocuments,
+        });
 
         setFieldValue(
           "form1Curriculum52",
