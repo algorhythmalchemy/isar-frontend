@@ -290,7 +290,7 @@ export default function GeneralInformationCollege({
       values?.previouslyAccredited === "yes" &&
       values?.previouslyAccreditedYes.length === 0
     ) {
-      setFieldValue("previouslyAccreditedYes", [
+      formik.setFieldValue("previouslyAccreditedYes", [
         {
           cycle: "",
           grade: "",
@@ -301,7 +301,7 @@ export default function GeneralInformationCollege({
     }
 
     if (formik.values?.previouslyAccredited === "no") {
-      setFieldValue("previouslyAccreditedYes", []);
+      formik.setFieldValue("previouslyAccreditedYes", []);
     }
   }, [formik.values?.previouslyAccredited]);
 
@@ -348,50 +348,166 @@ export default function GeneralInformationCollege({
 
     return {
       minorityStatus: {
-        lockParent: isMinorityChildActive,
-        lockChild: isMinorityParentActive,
+        lockParent: isLocked("minorityStatusYes"),
+        lockChild: isLocked("minorityStatus"),
       },
       genderStats: {
-        lockParent: isGenderChildActive, // Lock Gender Dropdown if student counts have clarification
-        lockChild: isGenderParentActive, // Lock Student inputs if Gender Dropdown has clarification
+        lockParent:
+          isLocked("maleStudents") ||
+          isLocked("femaleStudents") ||
+          isLocked("transgenderStudents"),
+        lockChild: isLocked("genderSpecific"),
       },
       natureByManagement: {
-        lockParent: isNatureChildActive, // Disable Parent (Radio) if Child (Dropdown) has clarification
-        lockChild: isNatureParentActive, // Disable Child (Dropdown) if Parent (Radio) has clarification
+        lockParent: isLocked("natureOfFunding"),
+        lockChild: isLocked("natureByManagement"),
       },
     };
   }, [formik.values.clarificationData]);
-  // =============== END CLARIFICATION LOCK LOGIC ===============
 
   const fieldRefs = useRef({});
 
   useEffect(() => {
     if (
-      targetField &&
-      targetField.sectionKey === "generalInformation" &&
-      targetField.fieldId
+      !targetField ||
+      targetField.sectionKey !== "generalInformation" ||
+      !targetField.fieldId
     ) {
-      let refKey;
-      if (
-        targetField.fieldIndex !== undefined &&
-        targetField.fieldIndex !== null
-      ) {
-        refKey = `${targetField.fieldId}-${targetField.fieldIndex}`;
-      } else {
-        refKey = targetField.fieldId;
-      }
-
-      const targetElement = fieldRefs.current[refKey];
-
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-        targetElement.style.transition = "background-color 0.5s ease-in-out";
-        targetElement.style.backgroundColor = "#E8EAFC";
-        targetElement.style.borderRadius = "12px";
-        targetElement.style.padding = "12px";
-      }
+      return;
     }
-  }, [targetField]);
+
+    // MAP API Path -> JSX Ref Name
+    const getRefKey = (id) => {
+      // 1. Basic Fields
+      if (id.endsWith("institutionDetails.name")) return "name";
+      if (id.endsWith("aisheCertificateDocument"))
+        return "aisheCertificateDocument";
+      if (id.endsWith("addressLine1")) return "addressLine1";
+      if (id.endsWith("addressLine2")) return "addressLine2";
+      if (id.endsWith("state")) return "state";
+      if (id.endsWith("district")) return "district";
+      if (id.endsWith("townOrCity")) return "townOrCity";
+      if (id.endsWith("pincode")) return "pincode";
+      if (id.endsWith("locationType")) return "locationType";
+      if (id.endsWith("websiteUrl")) return "websiteUrl";
+
+      // 2. Communication Details
+      if (id.includes("headOfInstitution")) return "headOfInstitution";
+      if (id.includes("headDesignation")) return "headDesignation";
+      // Handle Duplicates via Path
+      if (
+        id.includes("communicationDetails") &&
+        id.includes("alternateMobileNumber")
+      )
+        return "instiAlternateMobile";
+      if (
+        id.includes("communicationDetails") &&
+        id.includes("alternateEmailId")
+      )
+        return "instiAlternateEmail";
+
+      // 3. IQAC
+      if (id.includes("iqacDirectorName")) return "iqacDirectorName";
+      if (id.includes("directorDesignation")) return "directorDesignation";
+      if (id.includes("primaryMobileNumber")) return "primaryMobileNumber";
+      if (id.includes("officialEmailId")) return "officialEmailId";
+      // Handle Duplicates via Path
+      if (
+        id.includes("qualityAssuranceDetails") &&
+        id.includes("alternateMobileNumber")
+      )
+        return "iqacAlternateMobile";
+      if (
+        id.includes("qualityAssuranceDetails") &&
+        id.includes("alternateEmailId")
+      )
+        return "iqacAlternateEmail";
+
+      // 4. Classification / Nature / Gender
+      if (id.includes("ownership")) return "ownership";
+      if (id.includes("privateCategory")) return "privateCategory";
+      if (id.includes("genderClassification")) return "genderClassification";
+
+      // 5. Students
+      if (id.endsWith("studentEnrollment.male")) return "male";
+      if (id.endsWith("studentEnrollment.female")) return "female";
+      if (id.endsWith("studentEnrollment.transgender")) return "transgender";
+
+      // 6. Minority (Radio & File)
+      if (id.endsWith("minorityInstitution")) return "minorityStatusWrapper"; // Wrapper Ref
+      if (id.endsWith("minorityCertificateDocument"))
+        return "minorityStatusYes"; // File Ref
+
+      // 7. Accreditation
+      if (id.endsWith("isPreviouslyAccredited")) return "previouslyAccredited";
+      if (id.includes("cycle")) return "cycle";
+      if (id.includes("grade")) return "grade";
+      if (id.includes("cgpa")) return "cgpa";
+      if (id.includes("declarationDate")) return "declarationDate";
+
+      return id; // Fallback
+    };
+
+    let baseKey = getRefKey(targetField.fieldId);
+    let finalRefKey = baseKey;
+
+    if (
+      targetField.fieldIndex !== undefined &&
+      targetField.fieldIndex !== null
+    ) {
+      finalRefKey = `${baseKey}-${targetField.fieldIndex}`;
+    }
+
+    // Logic to Open Hidden Sections
+    let needsReRender = false;
+
+    // A. Private Category
+    if (
+      baseKey === "privateCategory" &&
+      formik.values.natureByManagement !== "Private"
+    ) {
+      formik.setFieldValue("natureByManagement", "Private");
+      needsReRender = true;
+    }
+
+    // B. Minority Status File
+    if (
+      baseKey === "minorityStatusYes" &&
+      formik.values.minorityStatus !== "yes"
+    ) {
+      formik.setFieldValue("minorityStatus", "yes");
+      needsReRender = true;
+    }
+
+    // C. Accreditation Arrays
+    const accFields = ["cycle", "grade", "cgpa", "declarationDate"];
+    if (
+      accFields.includes(baseKey) &&
+      formik.values.previouslyAccredited !== "yes"
+    ) {
+      formik.setFieldValue("previouslyAccredited", "yes");
+      if (!formik.values.previouslyAccreditedYes?.length) {
+        formik.setFieldValue("previouslyAccreditedYes", [
+          { cycle: "", grade: "", cgpa: "", declarationDate: null },
+        ]);
+      }
+      needsReRender = true;
+    }
+
+    if (needsReRender) return;
+
+    // Scroll & Highlight
+    setTimeout(() => {
+      const el = fieldRefs.current[finalRefKey];
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.style.transition = "background-color 0.5s ease-in-out";
+        el.style.backgroundColor = "#E8EAFC";
+        el.style.borderRadius = "12px";
+        el.style.padding = "12px";
+      }
+    }, 200);
+  }, [targetField, formik.values]);
 
   return (
     <Box>
@@ -821,7 +937,7 @@ export default function GeneralInformationCollege({
                   </Typography>
                   <Box
                     ref={(el) =>
-                      (fieldRefs.current["alternateMobileNumber"] = el)
+                      (fieldRefs.current["instiAlternateMobile"] = el)
                     }
                   >
                     <ClarifiableField
@@ -901,7 +1017,9 @@ export default function GeneralInformationCollege({
                     {t("Alternate_mail")} ({t("Optional")})
                   </Typography>
                   <Box
-                    ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
+                    ref={(el) =>
+                      (fieldRefs.current["instiAlternateEmail"] = el)
+                    }
                   >
                     {" "}
                     <ClarifiableField
@@ -1060,7 +1178,7 @@ export default function GeneralInformationCollege({
                   </Typography>
                   <Box
                     ref={(el) =>
-                      (fieldRefs.current["alternateMobileNumber"] = el)
+                      (fieldRefs.current["iqacAlternateMobile"] = el)
                     }
                   >
                     <ClarifiableField
@@ -1148,7 +1266,7 @@ export default function GeneralInformationCollege({
                     {t("Alternate_mail")} ({t("Optional")})
                   </Typography>
                   <Box
-                    ref={(el) => (fieldRefs.current["alternateEmailId"] = el)}
+                    ref={(el) => (fieldRefs.current["iqacAlternateEmail"] = el)}
                   >
                     <ClarifiableField
                       dataQuery="generalInformation.qualityAssuranceDetails.alternateEmailId"
@@ -1176,9 +1294,7 @@ export default function GeneralInformationCollege({
           {/* Minority Status of the College */}
           <Grid size={{ xs: 12, md: 6 }}>
             <Box
-              ref={(el) =>
-                (fieldRefs.current["minorityCertificateDocument"] = el)
-              }
+              ref={(el) => (fieldRefs.current["minorityStatusWrapper"] = el)}
             >
               {/* <ClarifiableField
 fieldId="dataVerClasr"
@@ -1195,7 +1311,7 @@ fieldId="dataVerClasr"
                 <ClarifiableField
                   dataQuery={`generalInformation.minorityStatus.minorityInstitution`}
                   clarificationQuery={`generalInformation.minorityStatus.minorityInstitution`}
-                  fieldName="minorityStatus" // ← FIXED
+                  fieldName="minorityStatus"
                   fieldLabel=" Minority Status of the collage"
                   values={values}
                   openClarificationDialog={openClarificationDialog}

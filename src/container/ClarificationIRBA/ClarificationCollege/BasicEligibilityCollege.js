@@ -247,27 +247,31 @@ export default function BasicEligibilityCollege({
       return;
     }
 
-    if (targetField.sectionKey === "basicEligibility") {
-      const refKey = fieldIdToRefKeyMap[targetField.fieldId];
-      if (!refKey) return;
+    if (targetField.sectionKey !== "basicEligibility") return;
 
-      const isConditional = ["startYear1", "startYear2"].includes(refKey);
+    const refKey = fieldIdToRefKeyMap[targetField.fieldId];
+    if (!refKey) return;
 
-      if (isConditional && formik.values.bostugrad !== "yes") {
-        formik.setFieldValue("bostugrad", "yes");
-        return;
-      }
+    const isConditional = ["startYear1", "startYear2"].includes(refKey);
 
+    if (isConditional && formik.values.bostugrad !== "yes") {
+      formik.setFieldValue("bostugrad", "yes");
+      return;
+    }
+
+    const timer = setTimeout(() => {
       const el = fieldRefs.current[refKey];
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
         el.style.transition = "background-color 0.5s";
-        el.style.backgroundColor = "#E8EAFC";
+        el.style.backgroundColor = "#E8EAFC"; 
         el.style.borderRadius = "12px";
         el.style.padding = "12px";
       }
-    }
-  }, [targetField]);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [targetField, formik.values.bostugrad]);
 
   return (
     <Box>
@@ -295,7 +299,6 @@ export default function BasicEligibilityCollege({
                   disabled={clarificationId}
                   fullWidth
                   views={["year", "month"]}
-                  // label="Select date (MM-YYYY)"
                   label={`${t("Select_Date")} (MM-YYYY)`}
                   name="doeotuDate"
                   value={values.doeotuDate ? dayjs(values.doeotuDate) : null}

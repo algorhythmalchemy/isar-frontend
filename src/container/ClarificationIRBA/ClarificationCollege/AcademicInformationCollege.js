@@ -355,12 +355,10 @@ export default function AcademicInformationCollege({
     };
 
     // --- 3.6 Programme Details Logic ---
-    // Iterate through programmes to build locks for each index
     const section3_6 = (values.programmes || []).map((prog, pIndex) => {
       const parentKey = `programmes[${pIndex}].numberOfProgrammes`;
       const isParentLocked = isLocked(parentKey);
 
-      // Check if ANY child field in ANY discipline row for this programme is locked
       const isAnyChildLocked = prog.disciplines?.some((disc, dIndex) => {
         const prefix = `programmes[${pIndex}].disciplines[${dIndex}]`;
         return (
@@ -374,8 +372,8 @@ export default function AcademicInformationCollege({
       });
 
       return {
-        lockParent: isAnyChildLocked, // Lock Level if any child has clarification
-        lockChildren: isParentLocked, // Lock Disciplines if Level has clarification
+        lockParent: isAnyChildLocked,
+        lockChildren: isParentLocked,
       };
     });
 
@@ -388,13 +386,14 @@ export default function AcademicInformationCollege({
         section2f: getUgcLocks("section2f"),
         section12B: getUgcLocks("section12B"),
       },
-      section3_6, // Array of lock objects
+      section3_6,
     };
   }, [formik.values.clarificationData, values]);
   // =============== END CLARIFICATION LOCK LOGIC ===============
 
   const fieldRefs = useRef({});
   useEffect(() => {
+    // 1. Basic Validation
     if (
       !targetField ||
       targetField.sectionKey !== "academicInformation" ||
@@ -403,40 +402,220 @@ export default function AcademicInformationCollege({
       return;
     }
 
-    let refKey;
-    const { fieldId, fieldIndex, levelId } = targetField;
+    const fieldId = targetField.fieldId;
+    const fieldIdLower = fieldId.toLowerCase();
 
-    if (fieldId.startsWith("section2f.")) {
-      if (fieldId.endsWith("recognitionDocument")) {
-        refKey = "recognitionDocument_0";
-      } else if (fieldId.endsWith("dateOfRecognition")) {
-        refKey = "dateOfRecognition_0";
+    // 2. Map API ID -> JSX Ref Name
+    const getRefKey = () => {
+      // --- A. UGC SECTION 2(f) [Index 0] ---
+      if (
+        fieldId === "section2f" ||
+        fieldId === "section2fFile" ||
+        fieldId === "section2fDate" ||
+        fieldIdLower.includes("section2f")
+      ) {
+        if (
+          fieldIdLower.includes("recognitiondocument") ||
+          fieldId.includes("File")
+        )
+          return "recognitionDocument_0";
+        if (
+          fieldIdLower.includes("dateofrecognition") ||
+          fieldId.includes("Date")
+        )
+          return "dateOfRecognition_0";
+        return "section2f";
       }
-    } else if (fieldId.startsWith("section12b.")) {
-      if (fieldId.endsWith("recognitionDocument")) {
-        refKey = "recognitionDocument_1";
-      } else if (fieldId.endsWith("dateOfRecognition")) {
-        refKey = "dateOfRecognition_1";
+
+      // --- B. UGC SECTION 12(B) [Index 1] ---
+      if (
+        fieldId === "section12B" ||
+        fieldId === "section12BFile" ||
+        fieldId === "section12BDate" ||
+        fieldIdLower.includes("section12b")
+      ) {
+        if (
+          fieldIdLower.includes("recognitiondocument") ||
+          fieldId.includes("File")
+        )
+          return "recognitionDocument_1";
+        if (
+          fieldIdLower.includes("dateofrecognition") ||
+          fieldId.includes("Date")
+        )
+          return "dateOfRecognition_1";
+        return "section12B";
       }
-    } else if (fieldId === "dateOfRecognition" && fieldIndex === undefined) {
-      refKey = "dateOfRecognition_0";
-    } else if (levelId !== undefined && fieldIndex !== undefined) {
-      refKey = `${fieldId}-${levelId}-${fieldIndex}`;
-    } else if (fieldIndex !== undefined) {
-      refKey = `${fieldId}-${fieldIndex}`;
-    } else {
-      refKey = fieldId;
+
+      // --- C. TYPE OF COLLEGE ---
+      if (fieldIdLower.includes("collegetype")) return "collegeType";
+      if (fieldIdLower.includes("universityaffiliationdocument"))
+        return "universityAffiliationDocument";
+
+      // --- D. SRA ---
+      if (fieldIdLower.includes("isoffersrecognizedprograms"))
+        return "selectedSra";
+      if (fieldIdLower.includes("selectedsra")) return "selectedSra";
+
+      // --- E. AFFILIATIONS ---
+      if (fieldIdLower.includes("affiliatinguniversities")) {
+        if (fieldIdLower.includes("state")) return "state";
+        if (fieldIdLower.includes("universityname")) return "universityName";
+        if (fieldIdLower.includes("affiliationletterdocument"))
+          return "affiliationLetterDocument";
+      }
+
+      // --- F. SPECIFIC TYPE ---
+      if (fieldIdLower.includes("collegediscipline"))
+        return "collegeDiscipline";
+
+      // --- G. PROGRAMMES ---
+      if (fieldIdLower.includes("totalprograms")) {
+        if (fieldIdLower.includes("level")) return "level";
+        if (fieldIdLower.includes("numberofprograms"))
+          return "numberOfPrograms";
+      }
+      if (fieldIdLower.includes("programdisciplines")) {
+        if (fieldIdLower.includes("degreename")) return "degreeName";
+        if (fieldIdLower.includes("specializationname"))
+          return "specializationName";
+        if (fieldIdLower.includes("departmentname")) return "departmentName";
+        if (fieldIdLower.includes("universityaffiliated"))
+          return "universityAffiliated";
+        if (fieldIdLower.includes("sra")) return "sraRecognitionStatus";
+        if (fieldIdLower.includes("affiliationstatus"))
+          return "affiliationStatus";
+      }
+
+      // --- 3.6 Programme Details ---
+      if (fieldIdLower.includes("totalprogramsbylevel")) {
+        if (fieldIdLower.includes("level")) return "level";
+        if (fieldIdLower.includes("numberofprograms"))
+          return "numberOfPrograms";
+      }
+      if (fieldIdLower.includes("programdisciplinesbylevel")) {
+        if (fieldIdLower.includes("degreename")) return "degreeName";
+        if (fieldIdLower.includes("specializationname"))
+          return "specializationName";
+        if (fieldIdLower.includes("departmentname")) return "departmentName";
+        if (fieldIdLower.includes("universityaffiliated"))
+          return "universityAffiliated";
+        if (fieldIdLower.includes("srarecognitionstatus"))
+          return "sraRecognitionStatus";
+        if (fieldIdLower.includes("affiliationstatus"))
+          return "affiliationStatus";
+      }
+
+      return fieldId;
+    };
+
+    let baseKey = getRefKey();
+    let finalRefKey = baseKey;
+
+    // 3. Handle Indices & Defaults
+
+    // CASE 1: Generic UGC Keys (Status, Doc, Date)
+    if (
+      baseKey === "recognitionStatus" ||
+      baseKey === "recognitionDocument" ||
+      baseKey === "dateOfRecognition"
+    ) {
+      // If index provided, map to correct section
+      if (targetField.fieldIndex !== undefined) {
+        if (baseKey === "recognitionStatus") {
+          finalRefKey =
+            targetField.fieldIndex === 1 ? "section12B" : "section2f";
+        } else {
+          // For Doc/Date, convert `dateOfRecognition` -> `dateOfRecognition_1`
+          finalRefKey = `${baseKey}_${targetField.fieldIndex}`;
+        }
+      }
+      // If NO Index provided, DEFAULT to Section 2(f) (Index 0)
+      else {
+        if (baseKey === "recognitionStatus") finalRefKey = "section2f";
+        else finalRefKey = `${baseKey}_0`;
+      }
+    }
+    // CASE 2: Programmes (Dash Index)
+    else if (baseKey === "level" || baseKey === "numberOfPrograms") {
+      if (targetField.fieldIndex !== undefined)
+        finalRefKey = `${baseKey}-${targetField.fieldIndex}`;
+    } else if (
+      targetField.levelId !== undefined &&
+      targetField.fieldIndex !== undefined
+    ) {
+      finalRefKey = `${baseKey}-${targetField.levelId}-${targetField.fieldIndex}`;
+    }
+    // CASE 3: SRA & Affiliations (Dash Index)
+    else if (targetField.fieldIndex !== undefined) {
+      if (
+        baseKey === "selectedSra" &&
+        fieldIdLower.includes("isoffersrecognizedprograms")
+      ) {
+        finalRefKey = "selectedSra";
+      } else if (
+        [
+          "selectedSra",
+          "state",
+          "universityName",
+          "affiliationLetterDocument",
+        ].includes(baseKey)
+      ) {
+        finalRefKey = `${baseKey}-${targetField.fieldIndex}`;
+      }
+      // Catch-all for SRA recognition document if it wasn't caught by UGC logic
+      else if (baseKey === "recognitionDocument") {
+        // SRA uses dash, not underscore
+        finalRefKey = `${baseKey}-${targetField.fieldIndex}`;
+      }
     }
 
-    const targetElement = fieldRefs.current[refKey];
+    // 4. Conditional Opening Logic
+    let needsReRender = false;
 
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-      targetElement.style.transition = "background-color 0.5s ease-in-out";
-      targetElement.style.backgroundColor = "#E8EAFC";
-      targetElement.style.borderRadius = "12px";
-      targetElement.style.padding = "12px";
+    // SRA (Radio Check)
+    if (
+      (finalRefKey.startsWith("selectedSra-") ||
+        finalRefKey.startsWith("recognitionDocument-")) &&
+      values.isSRA !== "yes"
+    ) {
+      formik.setFieldValue("isSRA", "yes");
+      needsReRender = true;
     }
+
+    // UGC 2(f) (Radio Check)
+    if (
+      (finalRefKey === "recognitionDocument_0" ||
+        finalRefKey === "dateOfRecognition_0") &&
+      values.section2f !== "Yes"
+    ) {
+      formik.setFieldValue("section2f", "Yes");
+      needsReRender = true;
+    }
+
+    // UGC 12(B) (Radio Check)
+    if (
+      (finalRefKey === "recognitionDocument_1" ||
+        finalRefKey === "dateOfRecognition_1") &&
+      values.section12B !== "Yes"
+    ) {
+      formik.setFieldValue("section12B", "Yes");
+      needsReRender = true;
+    }
+
+    if (needsReRender) return;
+
+    // 5. Scroll & Highlight
+    setTimeout(() => {
+      const el = fieldRefs.current[finalRefKey];
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.style.transition = "background-color 0.5s ease-in-out";
+        el.style.backgroundColor = "#E8EAFC";
+        el.style.borderRadius = "12px";
+        el.style.padding = "12px";
+      }
+    }, 200);
   }, [targetField, formik.values]);
 
   return (

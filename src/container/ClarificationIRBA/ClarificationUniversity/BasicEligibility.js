@@ -249,17 +249,17 @@ export default function BasicEligibility({
       return;
     }
 
-    if (targetField.sectionKey === "basicEligibility") {
-      const refKey = fieldIdToRefKeyMap[targetField.fieldId];
-      if (!refKey) return;
+    if (targetField.sectionKey !== "basicEligibility") return;
+    const refKey = fieldIdToRefKeyMap[targetField.fieldId];
+    if (!refKey) return;
 
-      const isConditional = ["startYear1", "startYear2"].includes(refKey);
+    const isConditional = ["startYear1", "startYear2"].includes(refKey);
 
-      if (isConditional && formik.values.bostugrad !== "yes") {
-        formik.setFieldValue("bostugrad", "yes");
-        return;
-      }
-
+    if (isConditional && formik.values.bostugrad !== "yes") {
+      formik.setFieldValue("bostugrad", "yes");
+      return;
+    }
+    const timer = setTimeout(() => {
       const el = fieldRefs.current[refKey];
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -268,8 +268,10 @@ export default function BasicEligibility({
         el.style.borderRadius = "12px";
         el.style.padding = "12px";
       }
-    }
-  }, [targetField]);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [targetField, formik.values.bostugrad]);
 
   return (
     <Box>

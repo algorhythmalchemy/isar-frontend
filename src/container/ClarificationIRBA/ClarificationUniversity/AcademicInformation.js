@@ -476,26 +476,173 @@ export default function AcademicInformation({
       return;
     }
 
-    let refKey;
-    const { fieldId, fieldIndex, levelId } = targetField;
+    const fieldId = targetField.fieldId;
+    const fieldIdLower = fieldId.toLowerCase();
 
-    if (levelId !== undefined && fieldIndex !== undefined) {
-      refKey = `${fieldId}-${levelId}-${fieldIndex}`;
-    } else if (fieldIndex !== undefined) {
-      refKey = `${fieldId}-${fieldIndex}`;
-    } else {
-      refKey = fieldId;
+    // 2. Map API ID -> JSX Ref Name
+    const getRefKey = () => {
+      // --- 3.1 SRA ---
+      if (fieldIdLower.includes("isoffersrecognizedprograms"))
+        return "selectedSra";
+      if (
+        fieldIdLower.includes("srarecongnitions") ||
+        fieldIdLower.includes("sracompliance.recognizedprograms")
+      ) {
+        if (fieldIdLower.includes("selectedsra")) return "selectedSra";
+        if (fieldIdLower.includes("recognitiondocument"))
+          return "recognitionDocument";
+      }
+
+      // --- 3.2 Regional Units ---
+      if (fieldIdLower.includes("recognizedregionalunits.isrecognized"))
+        return "isRecognized";
+      if (fieldIdLower.includes("recognizedregionalunitslist")) {
+        if (fieldIdLower.includes("campusname")) return "campusName";
+        if (fieldIdLower.includes("approvaldocument"))
+          return "approvalDocument";
+        if (fieldIdLower.includes("country")) return "country";
+        if (fieldIdLower.includes("state")) return "state";
+        if (fieldIdLower.includes("address")) return "address";
+      }
+
+      // --- 3.3 UGC Recognition ---
+      // Logic for 2(f)
+      if (fieldIdLower.includes("section2f")) {
+        if (fieldIdLower.includes("recognitionstatus"))
+          return "recognitionStatus";
+        if (fieldIdLower.includes("recognitiondocument"))
+          return "section2f.recognitionDocument";
+        if (fieldIdLower.includes("dateofrecognition"))
+          return "dateOfRecognition";
+      }
+      // Logic for 12B
+      if (fieldIdLower.includes("section12b")) {
+        if (fieldIdLower.includes("recognitionstatus"))
+          return "section12b.recognitionStatus";
+        if (fieldIdLower.includes("recognitiondocument"))
+          return "section12b.recognitionDocument";
+        if (fieldIdLower.includes("dateofrecognition"))
+          return "section12b.dateOfRecognition";
+      }
+      // Logic for Section 3
+      if (fieldIdLower.includes("section3")) {
+        if (fieldIdLower.includes("recognitionstatus"))
+          return "section3.recognitionStatus";
+        if (fieldIdLower.includes("recognitiondocument"))
+          return "section3.recognitionDocument";
+        if (fieldIdLower.includes("dateofrecognition"))
+          return "section3.dateOfRecognition";
+      }
+
+      // --- 3.4 Parent Ministry ---
+      if (fieldIdLower.includes("isunderjurisdiction"))
+        return "isUniversityministry";
+      if (fieldIdLower.includes("jurisdictiontype")) return "jurisdictionType";
+      if (fieldIdLower.includes("nameoftheministry"))
+        return "nameOfTheMinistry";
+      if (fieldIdLower.includes("jurisdictiondocument"))
+        return "jurisdictionDocument";
+
+      // --- 3.5 Academic Programmes ---
+      if (fieldIdLower.includes("totalprogramsbylevel")) {
+        if (fieldIdLower.includes("level")) return "level";
+        if (fieldIdLower.includes("numberofprograms"))
+          return "numberOfPrograms";
+      }
+      if (fieldIdLower.includes("programdisciplinesbylevel")) {
+        if (fieldIdLower.includes("degreename")) return "degreeName";
+        if (fieldIdLower.includes("specializationname"))
+          return "specializationName";
+        if (fieldIdLower.includes("departmentname")) return "departmentName";
+        if (fieldIdLower.includes("srarecognitionstatus"))
+          return "sraRecognitionStatus";
+      }
+
+      return fieldId;
+    };
+
+    let baseKey = getRefKey();
+    let finalRefKey = baseKey;
+
+    // 3. Handle Indices for Arrays
+    if (targetField.fieldIndex !== undefined) {
+      if (baseKey.includes("level") || baseKey.includes("numberOfPrograms")) {
+        finalRefKey = `${baseKey}-${targetField.fieldIndex}`;
+      } else if (targetField.levelId !== undefined) {
+        // This handles the Program Discipline nested structure
+        finalRefKey = `${baseKey}-${targetField.levelId}-${targetField.fieldIndex}`;
+      } else {
+        // General Dash Index for SRA and Campuses
+        finalRefKey = `${baseKey}-${targetField.fieldIndex}`;
+      }
     }
 
-    const targetElement = fieldRefs.current[refKey];
+    // 4. Conditional Opening Logic (Force UI to show fields if hidden)
+    let needsReRender = false;
 
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
-      targetElement.style.transition = "background-color 0.5s ease-in-out";
-      targetElement.style.backgroundColor = "#E8EAFC";
-      targetElement.style.borderRadius = "12px";
-      targetElement.style.padding = "12px";
+    // Open SRA sub-fields
+    if (
+      finalRefKey.includes("-") &&
+      (finalRefKey.startsWith("selectedSra") ||
+        finalRefKey.startsWith("recognitionDocument")) &&
+      values.isSRA !== "yes"
+    ) {
+      formik.setFieldValue("isSRA", "yes");
+      needsReRender = true;
     }
+
+    // Open Regional Unit sub-fields
+    if (
+      finalRefKey.includes("campusName") ||
+      finalRefKey.includes("country") ||
+      finalRefKey.includes("address")
+    ) {
+      if (values.hasRegionalCentre !== "yes") {
+        formik.setFieldValue("hasRegionalCentre", "yes");
+        needsReRender = true;
+      }
+    }
+
+    // Open Jurisdiction sub-fields
+    if (
+      [
+        "jurisdictionType",
+        "nameOfTheMinistry",
+        "jurisdictionDocument",
+      ].includes(finalRefKey) &&
+      values.isUniversityministry !== "yes"
+    ) {
+      formik.setFieldValue("isUniversityministry", "yes");
+      needsReRender = true;
+    }
+
+    // UGC Recognition Logic
+    if (
+      finalRefKey.includes("recognitionDocument") ||
+      finalRefKey.includes("dateOfRecognition")
+    ) {
+      const section =
+        finalRefKey.split(".")[0] ||
+        (finalRefKey.includes("section2f") ? "section2f" : "");
+      if (section && values[section] !== "Yes") {
+        formik.setFieldValue(section, "Yes");
+        needsReRender = true;
+      }
+    }
+
+    if (needsReRender) return;
+
+    // 5. Scroll & Highlight
+    setTimeout(() => {
+      const el = fieldRefs.current[finalRefKey];
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.style.transition = "background-color 0.5s ease-in-out";
+        el.style.backgroundColor = "#E8EAFC";
+        el.style.borderRadius = "12px";
+        el.style.padding = "12px";
+      }
+    }, 200);
   }, [targetField, formik.values]);
 
   return (
