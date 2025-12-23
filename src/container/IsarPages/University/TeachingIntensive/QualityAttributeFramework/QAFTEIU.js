@@ -742,6 +742,7 @@ const QAFTEIU = () => {
         },
         indianKnowledgeSystem: {
           id: "1.6",
+          otherDetails: stepValues?.form1Curriculum6Other,
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -1113,8 +1114,8 @@ const QAFTEIU = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1317,6 +1318,7 @@ const QAFTEIU = () => {
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),

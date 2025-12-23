@@ -132,35 +132,49 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.1.1
         setFieldValue(
           "form1Curriculum1",
-          res?.outcomeBasedCurriculum?.isObeAligned?.toString() || "false"
+          res?.outcomeBasedCurriculum?.isObeAligned?.toString() || ""
         );
+
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments?.[0] || {
-            purpose: "",
-            fileId: "",
-            optionId: "",
-            questionId: "1.1.1",
-            previewUrl: "",
-          }
+          res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+            res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+            ? res?.outcomeBasedCurriculum?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.1.2
         setFieldValue(
           "form1Curriculum112",
           res?.outcomeBasedCurriculum?.assessmentMapping?.hasProvisionForAssessmentMapping?.toString() ||
-            "false"
+            ""
         );
+
         setFieldValue(
           "form1Curriculum112Doc",
           res?.outcomeBasedCurriculum?.assessmentMapping
-            ?.supportingDocuments?.[0] || {
-            purpose: "",
-            fileId: "",
-            optionId: "",
-            questionId: "1.1.2",
-            previewUrl: "",
-          }
+            ?.supportingDocuments !== null &&
+            res?.outcomeBasedCurriculum?.assessmentMapping?.supportingDocuments
+              ?.length > 0
+            ? res?.outcomeBasedCurriculum?.assessmentMapping
+                ?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1.2",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.2 Stakeholder Participation
@@ -251,6 +265,10 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
               documents: item,
             })
           )
+        );
+        setFieldValue(
+          "form1Curriculum6Other",
+          res?.indianKnowledgeSystem?.otherDetails || ""
         );
 
         // 1.7 Online and Blended Learning
@@ -362,17 +380,30 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                         }
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1.1"}
-                      namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form1Curriculum1Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"1.1.1"}
+                          nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -417,17 +448,29 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                         }
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1.2"}
-                      namePurpose={`${form1Curriculum112Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum112Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum112Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+                    {form1Curriculum112Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"1.1.2"}
+                          nameFile={`form1Curriculum112Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum112Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum112Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -663,26 +706,6 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form1Curriculum4Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form1Curriculum4Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form1Curriculum4Doc.value.length > 1 && (
@@ -786,6 +809,7 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
+                    otherDetailsName="form1Curriculum6Other"
                     QuestionId={"1.6"}
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
@@ -891,26 +915,6 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form1Curriculum7Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({
-                            form1Curriculum7Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form1Curriculum7Doc.value.length > 1 && (
@@ -1043,22 +1047,6 @@ const CurriculumTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form1Curriculum84: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form1Curriculum84: updated })
-                        );
-                      }}
                     />
 
                     {form1Curriculum84.value.length > 1 && (

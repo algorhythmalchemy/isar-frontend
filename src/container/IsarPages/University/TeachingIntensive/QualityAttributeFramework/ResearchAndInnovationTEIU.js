@@ -349,22 +349,6 @@ const ResearchAndInnovationTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External1Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External1Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External1Doc.value.length > 1 && (
@@ -498,22 +482,6 @@ const ResearchAndInnovationTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External2Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External2Doc.value.length > 1 && (
@@ -694,22 +662,6 @@ const ResearchAndInnovationTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External4Doc.value.length > 1 && (
@@ -838,22 +790,6 @@ const ResearchAndInnovationTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External5Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External5Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External5Doc.value.length > 1 && (
@@ -972,26 +908,6 @@ const ResearchAndInnovationTEIU = ({ setCountValue, onFormLoadComplete }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveTEIUniversityStep({
-                              form9External6Doc: updated,
-                            })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveTEIUniversityStep({
-                              form9External6Doc: updated,
-                            })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
@@ -1153,22 +1069,6 @@ const ResearchAndInnovationTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form9External7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External7Doc.value.length > 1 && (

@@ -201,9 +201,24 @@ const ExtendedCurricularTEIU = ({ setCountValue, onFormLoadComplete }) => {
           "form6Field12",
           res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
         );
+
         setFieldValue(
           "form6Field12Doc",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+
+          res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+            null &&
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              .length > 0
+            ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "6.6.3",
+                  previewUrl: "",
+                },
+              ]
         );
       }
     } catch (err) {
@@ -416,22 +431,6 @@ const ExtendedCurricularTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form6Field6Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form6Field6Doc: updated })
-                        );
-                      }}
                     />
 
                     {form6Field6Doc.value.length > 1 && (
@@ -537,22 +536,6 @@ const ExtendedCurricularTEIU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form6Field9Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveTEIUniversityStep({ form6Field9Doc: updated })
-                        );
-                      }}
                     />
 
                     {form6Field9Doc.value.length > 1 && (
@@ -665,33 +648,46 @@ const ExtendedCurricularTEIU = ({ setCountValue, onFormLoadComplete }) => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm6Field5.touched && errorForm6Field5.error
+                    errorForm6Field12.touched && errorForm6Field12.error
                   )}
                 >
                   <YesNoField
                     name={form6Field12.name}
                     value={form6Field12.value}
                   />
-                  {errorForm6Field5.touched && errorForm6Field5.error && (
-                    <FormHelperText>{errorForm6Field5.error}</FormHelperText>
+                  {errorForm6Field12.touched && errorForm6Field12.error && (
+                    <FormHelperText>{errorForm6Field12.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form6Field12?.value?.toString() == "true" && (
+
+                {values.form6Field12?.toString() === "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
                       <Typography>{"Supporting Document"}</Typography>
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="upload supporting document"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
