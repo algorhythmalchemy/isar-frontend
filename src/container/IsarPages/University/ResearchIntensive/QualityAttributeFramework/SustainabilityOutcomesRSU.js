@@ -125,67 +125,44 @@ const SustainabilityOutcomesRSU = ({ setCountValue, onFormLoadComplete }) => {
             ?.supportingDocuments?.[0]
         );
 
+        const sustainabilityCentreDataDocuments = {
+          purpose: "",
+          fileId: "",
+          optionId: "",
+          questionId: "10.1.3",
+          previewUrl: "",
+        };
         const sustainabilityCentreData =
           res?.communityActivities?.sustainabilityCenter
             ?.supportingDocuments?.[0];
+        const optionId = sustainabilityCentreData?.optionId?.[0];
+        const document = sustainabilityCentreData?.documents?.[0];
+        setFieldValue("form10Field1013", {
+          optionId: optionId ? Number(optionId) : null,
+          documents: document ?? sustainabilityCentreDataDocuments,
+        });
 
-        if (sustainabilityCentreData) {
-          const optionId = sustainabilityCentreData.optionId?.[0]; // Extract from array
-          const document = sustainabilityCentreData.documents?.[0]; // Extract from array
-
-          setFieldValue("form10Field1013", {
-            optionId: optionId !== undefined ? parseInt(optionId) : null,
-            documents: document || {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "10.1.3",
-              previewUrl: "",
-            },
-          });
-        } else {
-          setFieldValue("form10Field1013", {
-            optionId: null,
-            documents: {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "10.1.3",
-              previewUrl: "",
-            },
-          });
-        }
-
+        const sustainabilityResearchProjectsDataDocuments = {
+          purpose: "",
+          fileId: "",
+          optionId: "",
+          questionId: "10.1.4",
+          previewUrl: "",
+        };
         const sustainabilityResearchProjectsData =
           res?.communityActivities?.sustainabilityResearchProjects
             ?.supportingDocuments?.[0];
+        const optionId1 = sustainabilityResearchProjectsData?.optionId?.[0];
+        const document1 = sustainabilityResearchProjectsData?.documents?.[0];
+        setFieldValue("form10Field1014", {
+          optionId: optionId1 ? Number(optionId1) : null,
+          documents: document1 ?? sustainabilityResearchProjectsDataDocuments,
+        });
 
-        if (sustainabilityResearchProjectsData) {
-          const optionId = sustainabilityResearchProjectsData.optionId?.[0]; // Extract from array
-          const document = sustainabilityResearchProjectsData.documents?.[0]; // Extract from array
-
-          setFieldValue("form10Field1014", {
-            optionId: optionId !== undefined ? parseInt(optionId) : null,
-            documents: document || {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "10.1.4",
-              previewUrl: "",
-            },
-          });
-        } else {
-          setFieldValue("form10Field1014", {
-            optionId: null,
-            documents: {
-              purpose: "",
-              fileId: "",
-              optionId: "",
-              questionId: "10.1.4",
-              previewUrl: "",
-            },
-          });
-        }
+        setFieldValue(
+          "form10Field11Other",
+          res?.waterAndWasteManagement?.otherDetails || ""
+        );
 
         setFieldValue(
           "form10Field11",
@@ -415,22 +392,6 @@ const SustainabilityOutcomesRSU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveRSUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveRSUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -520,6 +481,7 @@ const SustainabilityOutcomesRSU = ({ setCountValue, onFormLoadComplete }) => {
                 </Typography>
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
+                  otherDetailsName="form10Field11Other"
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
