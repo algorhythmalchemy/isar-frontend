@@ -48,7 +48,7 @@ function IsarExecutiveSummary() {
     [UNIVERSITY_SOB.TEACHING_INTENSIVE]: ExecutiveSummaryTEIU,
     [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
       ExecutiveSummaryMLTU,
-    [UNIVERSITY_SOB.RURAL_AND_REMOTE]: ExecutiveSummaryRARU,
+    "rural and remote location": ExecutiveSummaryRARU,
   };
 
   // ---------- AFFILIATED COLLEGE MAP ----------

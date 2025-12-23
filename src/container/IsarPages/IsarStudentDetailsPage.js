@@ -60,7 +60,7 @@ const universityMap = {
   [UNIVERSITY_SOB.MULTI_DISCIPLINARY_EDUCATION_AND_RESEARCH_INTENSIVE]:
     StudentDetailsMLTU,
   [UNIVERSITY_SOB.RESEARCH_INTENSIVE]: StudentDetailsRSU,
-  [UNIVERSITY_SOB.RURAL_AND_REMOTE]: StudentDetailsRARU,
+  "rural and remote location": StudentDetailsRARU,
   [UNIVERSITY_SOB.SKILL_INTENSIVE]: StudentDetailsSKU,
   [UNIVERSITY_SOB.TEACHING_INTENSIVE]: StudentDetailsTEIU,
 };
