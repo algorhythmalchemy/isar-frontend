@@ -208,8 +208,8 @@ const CurriculumSKU = ({ setCountValue, onFormLoadComplete }) => {
           previewUrl: "",
         };
         const skillOrientationData =
-          res?.skillOrientation?.frameworkDocuments?.[0];
-        const optionId = skillOrientationData?.optionId?.[0];
+          res?.skillUniversitySkillOrientation?.frameworkDocuments?.[0];
+        const optionId = skillOrientationData?.optionId;
         const document = skillOrientationData?.documents?.[0];
         setFieldValue("form1Curriculum5", {
           optionId: optionId ? Number(optionId) : null,
