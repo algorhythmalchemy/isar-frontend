@@ -177,11 +177,27 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
 
         setFieldValue(
           "form10Field17",
-          res?.communityActivities?.localPolicyInfluence?.hasInfluenced?.toString()
+          res?.communityActivities?.localPolicyInfluence?.hasInfluenced?.toString() ||
+            ""
         );
+
         setFieldValue(
           "form10Field17Doc",
-          res?.communityActivities?.localPolicyInfluence?.supportingDocuments[0]
+          res?.communityActivities?.localPolicyInfluence
+            ?.supportingDocuments !== null &&
+            res?.communityActivities?.localPolicyInfluence?.supportingDocuments
+              ?.length > 0
+            ? res?.communityActivities?.localPolicyInfluence
+                ?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "10.1.6",
+                  previewUrl: "",
+                },
+              ]
         );
 
         setFieldValue(
@@ -190,6 +206,10 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
             optionId: item?.optionId,
             documents: item,
           }))
+        );
+        setFieldValue(
+          "form10Field11Other",
+          res?.waterAndWasteManagement?.otherDetails || ""
         );
 
         setFieldValue(
@@ -413,22 +433,6 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -531,23 +535,36 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
                     <FormHelperText>{errorForm10Field17.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form10Field17?.value?.toString() == "true" && (
+                {form10Field17?.value == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
                       <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"10.1.6"}
-                      namePurpose={`${form10Field17Doc.name}.purpose`}
-                      nameFile={`${form10Field17Doc.name}.fileId`}
-                      namepreviewUrl={`${form10Field17Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form10Field17Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"10.1.6"}
+                          nameFile={`form10Field17Doc[${idx}].fileId`}
+                          namepreviewUrl={`form10Field17Doc[${idx}].previewUrl`}
+                          namePurpose={`form10Field17Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -579,6 +596,7 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
+                  otherDetailsName="form10Field11Other"
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
                     "Waste water recycling and management",
@@ -736,22 +754,6 @@ const SustainabilityOutcomesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field18Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form10Field18Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field18Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form10Field18Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field18Doc.value.length > 1 && (

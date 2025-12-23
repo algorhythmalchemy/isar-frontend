@@ -693,23 +693,23 @@ const QAFCEU = () => {
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           courseComponents: {
             id: "1.1.2",
             supportingDocuments:
               stepValues?.form1Curriculum112 === "true"
-                ? [stepValues?.form1Curriculum112Doc]
-                : null,
+                ? stepValues?.form1Curriculum112Doc
+                : [],
             hasCourseComponents: stepValues?.form1Curriculum112,
           },
           fieldProject: {
             id: "1.1.3",
             supportingDocuments:
               stepValues?.form1Curriculum113 === "true"
-                ? [stepValues?.form1Curriculum113Doc]
-                : null,
+                ? stepValues?.form1Curriculum113Doc
+                : [],
             hasProvisionForFieldProject: stepValues?.form1Curriculum113,
           },
         },
@@ -1150,8 +1150,8 @@ const QAFCEU = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1389,13 +1389,14 @@ const QAFCEU = () => {
             id: "10.1.6",
             supportingDocuments:
               stepValues?.form10Field17 === "true"
-                ? [stepValues?.form10Field17Doc]
-                : null,
+                ? stepValues?.form10Field17Doc
+                : [],
             hasInfluenced: stepValues?.form10Field17,
           },
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),

@@ -353,22 +353,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -406,19 +390,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                     "4.1.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals, etc (INR in lakhs)"
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
-                >
-                  <InputTextField
-                    name={form4Financial13.name}
-                    value={form4Financial13.value}
-                    label=""
-                  />
-                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
-                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -469,22 +440,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -591,22 +546,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial4Doc.value.length > 1 && (
@@ -693,22 +632,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial5Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial5Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial5Doc.value.length > 1 && (
@@ -827,22 +750,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
@@ -943,22 +850,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (
@@ -1055,22 +946,6 @@ const FinancialResourcesCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial26Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial26Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial26Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form4Financial26Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial26Doc.value.length > 1 && (

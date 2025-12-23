@@ -160,42 +160,72 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
         // 1.1 Outcome-based curriculum
         setFieldValue(
           "form1Curriculum1",
-          res?.outcomeBasedCurriculum?.isObeAligned?.toString() || "false"
+          res?.outcomeBasedCurriculum?.isObeAligned?.toString() || ""
         );
+
         setFieldValue(
           "form1Curriculum1Doc",
-          getFirstDocument(
-            res?.outcomeBasedCurriculum?.supportingDocuments,
-            "1.1"
-          )
+          res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+            res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+            ? res?.outcomeBasedCurriculum?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.1.2
         setFieldValue(
           "form1Curriculum112",
           res?.outcomeBasedCurriculum?.courseComponents?.hasCourseComponents?.toString() ||
-            "false"
+            ""
         );
+
         setFieldValue(
           "form1Curriculum112Doc",
-          getFirstDocument(
-            res?.outcomeBasedCurriculum?.courseComponents?.supportingDocuments,
-            "1.1.2"
-          )
+          res?.outcomeBasedCurriculum?.courseComponents?.supportingDocuments !==
+            null &&
+            res?.outcomeBasedCurriculum?.courseComponents?.supportingDocuments
+              ?.length > 0
+            ? res?.outcomeBasedCurriculum?.courseComponents?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1.2",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.1.3
         setFieldValue(
           "form1Curriculum113",
           res?.outcomeBasedCurriculum?.fieldProject?.hasProvisionForFieldProject?.toString() ||
-            "false"
+            ""
         );
         setFieldValue(
           "form1Curriculum113Doc",
-          getFirstDocument(
-            res?.outcomeBasedCurriculum?.fieldProject?.supportingDocuments,
-            "1.1.3"
-          )
+          res?.outcomeBasedCurriculum?.fieldProject?.supportingDocuments !==
+            null &&
+            res?.outcomeBasedCurriculum?.fieldProject?.supportingDocuments
+              ?.length > 0
+            ? res?.outcomeBasedCurriculum?.fieldProject?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1.3",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.2 Stakeholder Participation
@@ -382,17 +412,30 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
                       <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1"}
-                      namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form1Curriculum1Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"1.1"}
+                          nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -437,17 +480,30 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
                         }
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1.2"}
-                      namePurpose={`${form1Curriculum112Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum112Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum112Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form1Curriculum112Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"1.1.2"}
+                          nameFile={`form1Curriculum112Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum112Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum112Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -492,17 +548,29 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
                         }
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1.3"}
-                      namePurpose={`${form1Curriculum113Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum113Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum113Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+                    {form1Curriculum113Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"1.1.2"}
+                          nameFile={`form1Curriculum113Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum113Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum113Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -768,22 +836,6 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form1Curriculum4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form1Curriculum4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form1Curriculum4Doc.value.length > 1 && (
@@ -992,22 +1044,6 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form1Curriculum7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form1Curriculum7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form1Curriculum7Doc.value.length > 1 && (
@@ -1167,22 +1203,6 @@ const CurriculumCEU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form1Curriculum84: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form1Curriculum84: updated })
-                        );
-                      }}
                     />
 
                     {form1Curriculum84.value.length > 1 && (
