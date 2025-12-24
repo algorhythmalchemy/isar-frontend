@@ -143,9 +143,21 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
           "form1Curriculum1",
           res?.outcomeBasedCurriculum?.isObeAligned?.toString()
         );
+
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+            res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+            ? res?.outcomeBasedCurriculum?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.2 Stakeholder Participation
@@ -167,16 +179,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
             })
           )
         );
-
-        // 1.4 Practical and Industry Focus
-        // setFieldValue(
-        //   "form1Curriculum41",
-        //   res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
-        // );
-        // setFieldValue(
-        //   "form1Curriculum43",
-        //   res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-        // );
 
         setFieldValue(
           "form1Curriculum42",
@@ -254,10 +256,7 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
           "form1Curriculum71",
           res?.onlineAndBlendedLearning?.onlineCoursesCount
         );
-        // setFieldValue(
-        //   "form1Curriculum7",
-        //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-        // );
+
         setFieldValue(
           "form1Curriculum7Doc",
           res?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -265,11 +264,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
           ]
         );
 
-        // 1.8 Curriculum Revision
-        // setFieldValue(
-        //   "form1Curriculum8",
-        //   res?.curriculumRevision?.revisedCoursesPercentage
-        // );
         setFieldValue(
           "form1Curriculum81",
           res?.curriculumRevision?.revisedCoursesCount
@@ -351,17 +345,30 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"1.1"}
-                      namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form1Curriculum1Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"1.1"}
+                          nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -609,26 +616,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form1Curriculum4Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form1Curriculum4Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form1Curriculum4Doc.value.length > 1 && (
@@ -683,97 +670,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     )}
                 </FormControl>
               </Grid>
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{"Supporting Document"}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of courses with a focus on practical, industry, skillbased training, and/or field work certified by the competent authority",
-                          "List of programmes with focus on projects/internship, certified by the competent authority",
-                          "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
-                          "Copies of correspondence/MoUs may be sought during verification",
-                        ]?.map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form1Curriculum46Doc.value?.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      QuestionId={"1.4"}
-                      nameFile={`form1Curriculum46Doc[${idx}].fileId`}
-                      namepreviewUrl={`form1Curriculum46Doc[${idx}].previewUrl`}
-                      namePurpose={`form1Curriculum46Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum46Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form1Curriculum46Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum46Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form1Curriculum46Doc: updated,
-                          })
-                        );
-                      }}
-                    />
-
-                    {form1Curriculum46Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() =>
-                          handleRemove("form1Curriculum46Doc", idx)
-                        }
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form1Curriculum46Doc.value.length - 1 &&
-                      form1Curriculum46Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form1Curriculum46Doc", "1.4")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
           </CardContent>
         </Card>
@@ -952,26 +848,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form1Curriculum7Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form1Curriculum7Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form1Curriculum7Doc.value.length > 1 && (
@@ -1104,22 +980,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form1Curriculum84: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form1Curriculum84: updated })
-                        );
-                      }}
                     />
 
                     {form1Curriculum84.value.length > 1 && (
@@ -1171,25 +1031,6 @@ const CurriculumMLTU = ({ setCountValue, onFormLoadComplete }) => {
                     </FormHelperText>
                   )}
               </FormControl>
-              {/* {form1Curriculum182?.value?.toString() == "true" && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{"Supporting Document"}</Typography>
-                    <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
-                  </Box>
-                  <SupportingDocument
-                    QuestionId={"1.8.2"}
-                    namePurpose={`${form1Curriculum182Doc.name}.purpose`}
-                    nameFile={`${form1Curriculum182Doc.name}.fileId`}
-                    namepreviewUrl={`${form1Curriculum182Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="upload supporting document"
-                  />
-                </Box>
-              )} */}
             </Grid>
           </CardContent>
         </Card>

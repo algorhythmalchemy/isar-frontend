@@ -350,26 +350,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial12Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial12Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -457,26 +437,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial14Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial14Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -525,19 +485,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                         "4.1.3.1 Amount received towards capital expenditure of multi- discipline centre during last three years"
                       }
                     </Typography>
-                    {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
                   </Grid>
 
                   <Grid size={{ xs: 12 }}>
@@ -588,27 +535,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                           maxFileSizeMB={10}
                           title="Choose a file"
                           placeholder="upload supporting document"
-                          onChange={(file) => {
-                            const updated = form4Financial23Doc.value.map(
-                              (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial23Doc: updated,
-                              })
-                            );
-                          }}
-                          onDescriptionChange={(desc) => {
-                            const updated = form4Financial23Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, purpose: desc } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial23Doc: updated,
-                              })
-                            );
-                          }}
                         />
 
                         {form4Financial23Doc.value.length > 1 && (
@@ -698,27 +624,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                           maxFileSizeMB={10}
                           title="Choose a file"
                           placeholder="upload supporting document"
-                          onChange={(file) => {
-                            const updated = form4Financial25Doc.value.map(
-                              (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial25Doc: updated,
-                              })
-                            );
-                          }}
-                          onDescriptionChange={(desc) => {
-                            const updated = form4Financial25Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, purpose: desc } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form4Financial25Doc: updated,
-                              })
-                            );
-                          }}
                         />
 
                         {form4Financial25Doc.value.length > 1 && (
@@ -841,26 +746,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial21Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial21Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial21Doc.value?.length > 1 && (
@@ -961,26 +846,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial22Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial22Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial22Doc.value?.length > 1 && (
@@ -1076,26 +941,6 @@ const FinancialResourcesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial42Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial42Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial42Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form4Financial42Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form4Financial42Doc?.value?.length > 1 && (

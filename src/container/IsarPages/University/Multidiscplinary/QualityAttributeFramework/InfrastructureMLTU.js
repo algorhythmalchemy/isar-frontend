@@ -263,11 +263,6 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
           },
         ]);
 
-        // setFieldValue(
-        //   "form3Infrastructure2",
-        //   res?.learningResources?.percentageOfExpenditure
-        // );
-
         setFieldValue(
           "form3Infrastructure2Doc",
           res?.learningResources?.supportingDocuments || [
@@ -288,18 +283,7 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
           "form3Infrastructure23Doc",
           res?.learningResources?.supportingDocuments[0]
         );
-        // setFieldValue(
-        //   "form3Infrastructure23Doc",
-        //   res?.learningResources
-        //     ?.upgradedLibraryForMultidisciplinaryLearning || [
-        //     {
-        //       purpose: "",
-        //       fileId: "",
-        //       questionId: "3.2.3",
-        //       previewUrl: "",
-        //     },
-        //   ]
-        // );
+
         setFieldValue(
           "form3Infrastructure3",
           res?.researchResources?.supportingDocuments.map((item) => ({
@@ -311,11 +295,6 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
           "form3Infrastructure3Other",
           res?.researchResources?.otherResourceDetails
         );
-
-        // setFieldValue(
-        //   "form3Infrastructure41",
-        //   res?.itInfrastructure?.studentComputerRatio
-        // );
 
         setFieldValue(
           "form3Infrastructure4",
@@ -534,27 +513,6 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure2Doc.value.length > 1 && (
@@ -611,87 +569,6 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       </FormHelperText>
                     )}
                 </FormControl>
-                {/* {form3Infrastructure23?.value?.toString() === "true" && (
-                  <Box sx={{ mt: 2 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                      <Typography>{"Supporting Document"}</Typography>
-                      <HelpTooltip title="Documents supporting upgraded libraries for multidisciplinary learning (e.g., invoices for new resources, committee meeting minutes, photos)" />
-                    </Box>
-
-                    {form3Infrastructure23Doc.value?.map((item, idx) => (
-                      <Box
-                        key={idx}
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          mb: 2,
-                          position: "relative",
-                        }}
-                      >
-                        <SupportingDocument
-                          QuestionId={"3.2.3"}
-                          nameFile={`form3Infrastructure23Doc[${idx}].fileId`}
-                          namepreviewUrl={`form3Infrastructure23Doc[${idx}].previewUrl`}
-                          namePurpose={`form3Infrastructure23Doc[${idx}].purpose`}
-                          value={item.fileItem}
-                          acceptedFileTypes=".pdf,.xls,.xlsx,.jpg,.jpeg,.png"
-                          maxFileSizeMB={10}
-                          title="Choose a file"
-                          placeholder="Upload documents for 3.2.3"
-                          onChange={(file) => {
-                            const updated = form3Infrastructure23Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, fileItem: file } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form3Infrastructure23Doc: updated,
-                              })
-                            );
-                          }}
-                          onDescriptionChange={(desc) => {
-                            const updated = form3Infrastructure23Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, discription: desc } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form3Infrastructure23Doc: updated,
-                              })
-                            );
-                          }}
-                        />
-
-                        {form3Infrastructure23Doc.value.length > 1 && (
-                          <IconButton
-                            size="small"
-                            onClick={() =>
-                              handleRemove("form3Infrastructure23Doc", idx)
-                            }
-                            sx={{ ml: 1, color: "error.main" }}
-                            aria-label="Remove this document"
-                          >
-                            <DeleteOutlineOutlinedIcon fontSize="small" />
-                          </IconButton>
-                        )}
-
-                        {idx === form3Infrastructure23Doc.value.length - 1 &&
-                          form3Infrastructure23Doc.value.length < 5 && (
-                            <IconButton
-                              size="small"
-                              onClick={() =>
-                                handleAdd("form3Infrastructure23Doc", "3.2.3")
-                              }
-                              sx={{ color: "#162F6A", ml: 1 }}
-                              aria-label="Add another document"
-                            >
-                              <AddIcon fontSize="small" />
-                            </IconButton>
-                          )}
-                      </Box>
-                    ))}
-                  </Box>
-                )} */}
               </Grid>
               {/* End of New 3.2.3 Field */}
             </Grid>
@@ -833,27 +710,6 @@ const InfrastructureMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure4Doc.value.length > 1 && (

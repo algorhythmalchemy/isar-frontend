@@ -122,6 +122,10 @@ const SustainabilityOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
             documents: item,
           }))
         );
+        setFieldValue(
+          "form10Field11Other",
+          res?.waterAndWasteManagement?.otherDetails || ""
+        );
 
         setFieldValue(
           "form10Field12",
@@ -337,22 +341,6 @@ const SustainabilityOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -407,6 +395,7 @@ const SustainabilityOutcomesMLTU = ({ setCountValue, onFormLoadComplete }) => {
                 <MultiSelectCheckboxField
                   QuestionId="10.2"
                   name="form10Field11"
+                  otherDetailsName="form10Field11Other"
                   value={form10Field11.value}
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
