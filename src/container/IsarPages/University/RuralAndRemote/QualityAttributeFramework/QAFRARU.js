@@ -693,8 +693,8 @@ const QAFRARU = () => {
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -1108,8 +1108,8 @@ const QAFRARU = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1333,7 +1333,7 @@ const QAFRARU = () => {
             id: "10.1.5",
             supportingDocuments:
               stepValues?.form10Field16 === "true"
-                ? [stepValues?.form10Field16Doc]
+                ? stepValues?.form10Field16Doc
                 : null,
             hasInfluenced: stepValues?.form10Field16,
           },
@@ -1345,6 +1345,7 @@ const QAFRARU = () => {
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1374,8 +1375,8 @@ const QAFRARU = () => {
             id: "10.4.2",
             supportingDocuments:
               stepValues?.form10Field18 === "true"
-                ? [stepValues?.form10Field18Doc]
-                : null,
+                ? stepValues?.form10Field18Doc
+                : [],
             isPublished: stepValues?.form10Field18,
           },
         },

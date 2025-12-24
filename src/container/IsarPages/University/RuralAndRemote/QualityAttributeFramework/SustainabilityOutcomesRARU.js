@@ -162,7 +162,21 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
         );
         setFieldValue(
           "form10Field16Doc",
-          res?.communityActivities?.localPolicyInfluence?.supportingDocuments[0]
+          res?.communityActivities?.localPolicyInfluence
+            ?.supportingDocuments !== null &&
+            res?.communityActivities?.localPolicyInfluence?.supportingDocuments
+              ?.length > 0
+            ? res?.communityActivities?.localPolicyInfluence
+                ?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "10.1.5",
+                  previewUrl: "",
+                },
+              ]
         );
 
         setFieldValue(
@@ -177,6 +191,10 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
             optionId: item?.optionId,
             documents: item,
           }))
+        );
+        setFieldValue(
+          "form10Field11Other",
+          res?.waterAndWasteManagement?.otherDetails || ""
         );
 
         setFieldValue(
@@ -204,9 +222,23 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
           "form10Field18",
           res?.greenAudits?.newsletterPublication?.isPublished?.toString()
         );
+
         setFieldValue(
           "form10Field18Doc",
-          res?.greenAudits?.newsletterPublication?.supportingDocuments?.[0]
+          res?.greenAudits?.newsletterPublication?.supportingDocuments !==
+            null &&
+            res?.greenAudits?.newsletterPublication?.supportingDocuments
+              ?.length > 0
+            ? res?.greenAudits?.newsletterPublication?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "10.4.2",
+                  previewUrl: "",
+                },
+              ]
         );
       }
     } catch (err) {
@@ -402,22 +434,6 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveRARUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveRARUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -494,19 +510,16 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm10Field16Doc.touched && errorForm10Field16Doc.error
+                    errorForm10Field16.touched && errorForm10Field16.error
                   )}
                 >
                   <YesNoField
                     name={form10Field16.name}
                     value={form10Field16.value}
                   />
-                  {errorForm10Field16Doc.touched &&
-                    errorForm10Field16Doc.error && (
-                      <FormHelperText>
-                        {errorForm10Field16Doc.error}
-                      </FormHelperText>
-                    )}
+                  {errorForm10Field16.touched && errorForm10Field16.error && (
+                    <FormHelperText>{errorForm10Field16.error}</FormHelperText>
+                  )}
                 </FormControl>
                 {form10Field16?.value?.toString() == "true" && (
                   <Box>
@@ -514,17 +527,30 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
                       <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"10.1.5"}
-                      namePurpose={`${form10Field16Doc.name}.purpose`}
-                      nameFile={`${form10Field16Doc.name}.fileId`}
-                      namepreviewUrl={`${form10Field16Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form10Field16Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"10.1.5"}
+                          nameFile={`form10Field16Doc[${idx}].fileId`}
+                          namepreviewUrl={`form10Field16Doc[${idx}].previewUrl`}
+                          namePurpose={`form10Field16Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
@@ -570,6 +596,7 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
+                  otherDetailsName="form10Field11Other"
                   options={[
                     "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
                     "Waste water recycling and management",
@@ -681,19 +708,16 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm10Field18Doc.touched && errorForm10Field18Doc.error
+                    errorForm10Field18.touched && errorForm10Field18.error
                   )}
                 >
                   <YesNoField
                     name={form10Field18.name}
                     value={form10Field18.value}
                   />
-                  {errorForm10Field18Doc.touched &&
-                    errorForm10Field18Doc.error && (
-                      <FormHelperText>
-                        {errorForm10Field18Doc.error}
-                      </FormHelperText>
-                    )}
+                  {errorForm10Field18.touched && errorForm10Field18.error && (
+                    <FormHelperText>{errorForm10Field18.error}</FormHelperText>
+                  )}
                 </FormControl>
                 {form10Field18?.value?.toString() == "true" && (
                   <Box>
@@ -713,17 +737,30 @@ const SustainabilityOutcomesRARU = ({ setCountValue, onFormLoadComplete }) => {
                         }
                       />
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"10.4.2"}
-                      namePurpose={`${form10Field18Doc.name}.purpose`}
-                      nameFile={`${form10Field18Doc.name}.fileId`}
-                      namepreviewUrl={`${form10Field18Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form10Field18Doc?.value?.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          QuestionId={"10.4.2"}
+                          nameFile={`form10Field18Doc[${idx}].fileId`}
+                          namepreviewUrl={`form10Field18Doc[${idx}].previewUrl`}
+                          namePurpose={`form10Field18Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
