@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,13 +13,13 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
@@ -42,6 +42,8 @@ const LearningAndTeachingCEU = ({
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -122,6 +124,7 @@ const LearningAndTeachingCEU = ({
   }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = async () => {
+    setLoading(true);
     try {
       const res = await getLearningTeaching(
         InstId,
@@ -182,34 +185,21 @@ const LearningAndTeachingCEU = ({
         );
         setFieldValue("form5TeachingDays", [
           res?.academicCalendarAdherence?.teachingDays != null
-            ? res.academicCalendarAdherence.teachingDays
+            ? res?.academicCalendarAdherence.teachingDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
         setFieldValue("form5ExamToResultDays", [
           res?.academicCalendarAdherence?.examToResultDays != null
-            ? res.academicCalendarAdherence.examToResultDays
+            ? res?.academicCalendarAdherence.examToResultDays
             : { year1: "", year2: "", year3: "" },
         ]);
 
         setFieldValue("form5ResultToDegreeDays", [
           res?.academicCalendarAdherence?.resultToDegreeDays != null
-            ? res.academicCalendarAdherence.resultToDegreeDays
+            ? res?.academicCalendarAdherence.resultToDegreeDays
             : { year1: "", year2: "", year3: "" },
         ]);
-
-        // setFieldValue(
-        //   "form5Learning7",
-        //   res?.academicCalendarAdherence?.averageTeachingDays
-        // );
-        // setFieldValue(
-        //   "form5Learning72",
-        //   res?.academicCalendarAdherence?.examToResultAvg
-        // );
-        // setFieldValue(
-        //   "form5Learning74",
-        //   res?.academicCalendarAdherence?.resultToDegreeAvg
-        // );
 
         setFieldValue(
           "form5Learning7Doc",
@@ -225,11 +215,14 @@ const LearningAndTeachingCEU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -242,13 +235,13 @@ const LearningAndTeachingCEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.1 Pedagogical Approaches")}
+                {"5.1 Pedagogical Approaches"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.1.1 Teaching-learning strategies include")}
+                  {"5.1.1 Teaching-learning strategies include"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -261,14 +254,14 @@ const LearningAndTeachingCEU = ({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    t("Community Service Learning (CSL)"),
-                    t("Community-immersed Learning (CIL)"),
-                    t("Collaborative and Cooperative Learning"),
-                    t("Individual learning/self-study"),
-                    t("Technology-based learning"),
-                    t("Peer teaching"),
-                    t("Problem-based Learning"),
-                    t("Any other"),
+                    "Community Service Learning (CSL)",
+                    "Community-immersed Learning (CIL)",
+                    "Collaborative and Cooperative Learning",
+                    "Individual learning/self-study",
+                    "Technology-based learning",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other",
                   ]}
                 />
               </Grid>
@@ -310,7 +303,7 @@ const LearningAndTeachingCEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.2 Learning Management System")}
+                {"5.2 Learning Management System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -328,9 +321,9 @@ const LearningAndTeachingCEU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -342,12 +335,12 @@ const LearningAndTeachingCEU = ({
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    t("Sharing teaching materials"),
-                    t("Discussion forum and chat rooms"),
-                    t("Submission of Assignments"),
-                    t("Assessment of outcomes"),
-                    t("Blended learning support"),
-                    t("No LMS Facility"),
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "Blended learning support",
+                    "No LMS Facility",
                   ]}
                 />
               </Grid>
@@ -389,16 +382,16 @@ const LearningAndTeachingCEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.3 Industry -Academia Linkage")}
+                {"5.3 Industry -Academia Linkage"}
               </Typography>
               <HelpTooltip title="Sample evaluative report submitted by the students upon completion of field/industry visits may be" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.3.1 Nature of industry-academia collaborations and activities including the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -410,15 +403,11 @@ const LearningAndTeachingCEU = ({
                   name="form5IndustryAcademiaLinkage"
                   value={form5IndustryAcademiaLinkage.value}
                   options={[
-                    t("Lectures from Industry/micro business experts"),
-                    t(
-                      "Interfacing Gramodyog Vikas Yojana (KVIC) & Central Cottage Industries Corporation Limited"
-                    ),
-                    t(
-                      "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders"
-                    ),
-                    t("Field/Industry visit"),
-                    t("None of the above"),
+                    "Lectures from Industry/micro business experts",
+                    "Interfacing Gramodyog Vikas Yojana (KVIC) & Central Cottage Industries Corporation Limited",
+                    "Collaborative workshops/ seminars/conferences/Webinars with industry and other stakeholders",
+                    "Field/Industry visit",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -460,15 +449,15 @@ const LearningAndTeachingCEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.4 Assessment Components")}
+                {"5.4 Assessment Components"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.4.1 The Continuous Evaluation system involves the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -481,15 +470,13 @@ const LearningAndTeachingCEU = ({
                   value={form5AssessmentComponents.value}
                   otherDetailsName="form5AssessmentOtherDetails"
                   options={[
-                    t("Quiz with MCQ"),
-                    t("Case Study"),
-                    t("Projects"),
-                    t("Assignments"),
-                    t("Seminar Presentations"),
-                    t(
-                      "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)"
-                    ),
-                    t("None of the above"),
+                    "Quiz with MCQ",
+                    "Case Study",
+                    "Projects",
+                    "Assignments",
+                    "Seminar Presentations",
+                    "Any other, please specify (For eg: Self-assessment, Peer Assessment, Assessment of Vocational Skills)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -531,13 +518,13 @@ const LearningAndTeachingCEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.5 Catering to Learning Diversity")}
+                {"5.5 Catering to Learning Diversity"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.5.1 Support for Differential Learning includes")}
+                  {"5.5.1 Support for Differential Learning includes"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -549,13 +536,13 @@ const LearningAndTeachingCEU = ({
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    t("Remedial Teaching"),
-                    t("Bridge Courses"),
-                    t("Advanced Courses"),
-                    t("Language Proficiency Courses"),
-                    t("Teaching and writing examinations in Bharatiya Bhashas"),
-                    t("Providing textbooks in Bharatiya Bhashas"),
-                    t("None of the above"),
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Advanced Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -597,14 +584,14 @@ const LearningAndTeachingCEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.6 Academic Grievances Redressal")}
+                {"5.6 Academic Grievances Redressal"}
               </Typography>
               <HelpTooltip title="Sample documents for each option may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.6.1 Academic-related grievance redressal includes")}
+                  {"5.6.1 Academic-related grievance redressal includes"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -616,11 +603,11 @@ const LearningAndTeachingCEU = ({
                   name="form5AcademicGrievanceRedressal"
                   value={form5AcademicGrievanceRedressal.value}
                   options={[
-                    t("Sharing copies of answer-scripts"),
-                    t("Re-totaling"),
-                    t("Re-evaluation"),
-                    t("Condonation of Shortage of attendance"),
-                    t("None of the above"),
+                    "Sharing copies of answer-scripts",
+                    "Re-totaling",
+                    "Re-evaluation",
+                    "Condonation of Shortage of attendance",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -663,7 +650,7 @@ const LearningAndTeachingCEU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("5.7 Adherence to Academic Calendar")}
+                  {"5.7 Adherence to Academic Calendar"}
                 </Typography>
                 <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
               </Box>
@@ -678,9 +665,9 @@ const LearningAndTeachingCEU = ({
               {/* 5.7.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.1 Average number of teaching days during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -693,9 +680,9 @@ const LearningAndTeachingCEU = ({
               {/* 5.7.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.1.1 Number of teaching days year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -713,9 +700,9 @@ const LearningAndTeachingCEU = ({
               {/* 5.7.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.2 Average number of days from the date of last semester-end/ year-end examination till the last date of declaration of results during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -728,9 +715,9 @@ const LearningAndTeachingCEU = ({
               {/* 5.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.2.1 Number of days from the date of last semester-end/ year-end examination till the last date declaration of results year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -748,9 +735,9 @@ const LearningAndTeachingCEU = ({
               {/* 5.7.3 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.7.3 Average number of days taken from declaration of results to handing over the degree certificate to the student during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl>
                   <AutoFieldText
@@ -763,9 +750,9 @@ const LearningAndTeachingCEU = ({
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "5.7.3.1 . Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
-                  )}
+                  {
+                    "5.7.3.1 Number of days taken from declaration of results to handing over the degree certificate to the student's year-wise during the last three years"
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -782,7 +769,7 @@ const LearningAndTeachingCEU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -825,22 +812,6 @@ const LearningAndTeachingCEU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form5Learning7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCEUniversityStep({ form5Learning7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form5Learning7Doc.value.length > 1 && (

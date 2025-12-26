@@ -12,9 +12,8 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-import * as Yup from "yup";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -38,7 +37,6 @@ import initialValues from "./intialValues";
 import { stepSchemas } from "./ValidationCEU";
 
 const ExtendedProfileCEU = lazy(() => import("./ExtendedProfileCEU"));
-
 // Section A Forms
 const CurriculumCEU = lazy(() => import("./CurriculumCEU"));
 const FacultyResourcesCEU = lazy(() => import("./FacultyResourcesCEU"));
@@ -66,16 +64,15 @@ export default function CommunityEngagementU({
   SectinKey,
   FieldId,
 }) {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
   const { currentStep } = useSelector((s) => s.isarqualityform);
+  const [loading, setLoading] = useState(false);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
-
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -223,7 +220,7 @@ export default function CommunityEngagementU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 4,
+          questions: 3,
           total: studentOutcomesFormCount,
           form: StudentOutcomesCEU,
           setCount: setStudentOutcomesFormCount,
@@ -287,6 +284,7 @@ export default function CommunityEngagementU({
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -296,23 +294,26 @@ export default function CommunityEngagementU({
       if (res) {
         setCurriculumFormCount(8);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -322,23 +323,26 @@ export default function CommunityEngagementU({
       if (res) {
         setFacultyFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -348,23 +352,26 @@ export default function CommunityEngagementU({
       if (res) {
         setInfrastructureFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -374,23 +381,26 @@ export default function CommunityEngagementU({
       if (res) {
         setFinancialFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -400,11 +410,11 @@ export default function CommunityEngagementU({
       if (res) {
         setLearningTeachingFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -413,10 +423,13 @@ export default function CommunityEngagementU({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -426,23 +439,26 @@ export default function CommunityEngagementU({
       if (res) {
         setExtendedFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -452,23 +468,26 @@ export default function CommunityEngagementU({
       if (res) {
         setGovernanceFormCount(10);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -476,25 +495,28 @@ export default function CommunityEngagementU({
         API_VARIANT_TYPE?.CE_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -504,23 +526,26 @@ export default function CommunityEngagementU({
       if (res) {
         setResearchInnovationFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -530,19 +555,21 @@ export default function CommunityEngagementU({
       if (res) {
         setSustainabilityFormCount(4);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -586,23 +613,23 @@ export default function CommunityEngagementU({
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           courseComponents: {
             id: "1.1.2",
             supportingDocuments:
               stepValues?.form1Curriculum112 === "true"
-                ? [stepValues?.form1Curriculum112Doc]
-                : null,
+                ? stepValues?.form1Curriculum112Doc
+                : [],
             hasCourseComponents: stepValues?.form1Curriculum112,
           },
           fieldProject: {
             id: "1.1.3",
             supportingDocuments:
               stepValues?.form1Curriculum113 === "true"
-                ? [stepValues?.form1Curriculum113Doc]
-                : null,
+                ? stepValues?.form1Curriculum113Doc
+                : [],
             hasProvisionForFieldProject: stepValues?.form1Curriculum113,
           },
         },
@@ -1043,8 +1070,8 @@ export default function CommunityEngagementU({
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1282,13 +1309,14 @@ export default function CommunityEngagementU({
             id: "10.1.6",
             supportingDocuments:
               stepValues?.form10Field17 === "true"
-                ? [stepValues?.form10Field17Doc]
-                : null,
+                ? stepValues?.form10Field17Doc
+                : [],
             hasInfluenced: stepValues?.form10Field17,
           },
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1328,6 +1356,7 @@ export default function CommunityEngagementU({
 
   return (
     <>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...initialValues,

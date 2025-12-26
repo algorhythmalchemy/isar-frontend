@@ -40,32 +40,37 @@ const initialValues = {
       previewUrl: "",
     },
   ],
-
   // Form 1 - Curriculum
   form1Curriculum1: "",
-  form1Curriculum1Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1",
-    previewUrl: "",
-  },
+  form1Curriculum1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum112: "",
-  form1Curriculum112Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.2",
-    previewUrl: "",
-  },
+  form1Curriculum112Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.2",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum113: "",
-  form1Curriculum113Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.3",
-    previewUrl: "",
-  },
+  form1Curriculum113Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.3",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum2: [],
   form1Curriculum3: [],
   form1Curriculum41: "", // Auto calc
@@ -379,13 +384,15 @@ const initialValues = {
   // form6OtherCommunityFile: [],
   form6Field11: [],
   form6Field12: "",
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
 
   // Form 7 - Governance & Administration
   form7Field1: [],
@@ -572,6 +579,7 @@ const initialValues = {
     },
   ],
   form10Field11: [],
+  form10Field11Other: "",
   form10Field12: [],
   form10OtherMeasureDetails: "", // optional
   // form10OtherMeasureFile: null,
@@ -583,13 +591,15 @@ const initialValues = {
   form10Field16: [],
   form10Field16OtherDetails: "",
   form10Field17: "",
-  form10Field17Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "10.1.6",
-    previewUrl: "",
-  },
+  form10Field17Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "10.1.6",
+      previewUrl: "",
+    },
+  ],
   form10Field18: "",
   form10Field18Doc: [
     {
