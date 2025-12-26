@@ -256,27 +256,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveCollegeCEAFCStep({
-                            form1CurriculumAcademicDoc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeCEAFCStep({
-                            form1CurriculumAcademicDoc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form1CurriculumAcademicDoc.value.length > 1 && (
@@ -364,27 +343,6 @@ const CurriculumCEAFC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Upload relevant documents"
-                        onChange={(file) => {
-                          const updated = values.form1CertificateCoursesDoc.map(
-                            (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                          );
-                          dispatch(
-                            saveCollegeCEAFCStep({
-                              form1CertificateCoursesDoc: updated,
-                            })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = values.form1CertificateCoursesDoc.map(
-                            (d, i) =>
-                              i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveCollegeCEAFCStep({
-                              form1CertificateCoursesDoc: updated,
-                            })
-                          );
-                        }}
                       />
 
                       {values.form1CertificateCoursesDoc.length > 1 && (

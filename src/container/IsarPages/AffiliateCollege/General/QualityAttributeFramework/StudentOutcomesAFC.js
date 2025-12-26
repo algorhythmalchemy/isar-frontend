@@ -326,18 +326,6 @@ function StudentOutcomesAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
                   />
 
                   {form8Student4Doc.value.length > 1 && (
@@ -373,21 +361,6 @@ function StudentOutcomesAFC({ setCountValue }) {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.2 Pass Percentage</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">{"8.2 Pass Percentage"}</Typography>
@@ -486,18 +459,6 @@ function StudentOutcomesAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
                   />
 
                   {form8Student8Doc.value.length > 1 && (
@@ -632,18 +593,6 @@ function StudentOutcomesAFC({ setCountValue }) {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
                   />
 
                   {form8Student12Doc.value.length > 1 && (
@@ -755,18 +704,6 @@ function StudentOutcomesAFC({ setCountValue }) {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
                       />
 
                       {form8Student15Doc.value.length > 1 && (
@@ -801,83 +738,6 @@ function StudentOutcomesAFC({ setCountValue }) {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 8.5 Final “Database” section */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t(
-                    "8.5 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
-                </Typography>
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.5"}
-                  attributeType={"affiliated"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  (
-                  {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAFC along with the online submission of QAF"
-                  )}
-                  )
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{"Supporting Document"}</Typography>
-                  </Box>
-
-                  {form8Student16Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"8.5"}
-                        nameFile={`form8Student16Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student16Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student16Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student16Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student16Doc: updated }));
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 }

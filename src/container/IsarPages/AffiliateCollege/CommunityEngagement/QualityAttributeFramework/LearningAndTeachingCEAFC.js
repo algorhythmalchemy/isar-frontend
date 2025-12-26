@@ -335,22 +335,6 @@ const LearningAndTeachingCEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCollegeCEAFCStep({ form5Learning7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form5Learning7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeCEAFCStep({ form5Learning7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form5Learning7Doc.value.length > 1 && (
