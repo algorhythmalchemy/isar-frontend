@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -12,20 +12,16 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
-
 const FinancialResourcesCEAFC = ({
   setCountValue,
   disabled,
@@ -34,12 +30,12 @@ const FinancialResourcesCEAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const { notify } = useNotifier();
 
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
 
   const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial32Doc, errorForm4Financial32Doc] = useField(
@@ -83,6 +79,8 @@ const FinancialResourcesCEAFC = ({
   }, [InstId, FieldId]);
 
   const fetchFinancialResources = () => {
+    setLoading(true);
+
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.CE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -163,11 +161,14 @@ const FinancialResourcesCEAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 4.1 Capital Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -180,12 +181,12 @@ const FinancialResourcesCEAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.1 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh"
-                )}
+                }
               />
             </Box>
 
@@ -193,9 +194,9 @@ const FinancialResourcesCEAFC = ({
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -230,17 +231,13 @@ const FinancialResourcesCEAFC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -316,9 +313,9 @@ const FinancialResourcesCEAFC = ({
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
-                  )}
+                  }
                 </Typography>
                 {/* <FormControl
                   component="fieldset"
@@ -352,17 +349,13 @@ const FinancialResourcesCEAFC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -436,14 +429,14 @@ const FinancialResourcesCEAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom sx={{ mt: 3 }}>
-                  {t(
+                  {
                     "4.1.2 Percentage of CSR/Endowments funds for Community service programs and researches out of the total revenue income during last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.2.1 Total Amount received from CSR/Endowments funds for Community service programs and researches during last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -464,19 +457,19 @@ const FinancialResourcesCEAFC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         <li>
-                          {t(
+                          {
                             "Audited statements of accounts indicating the receipt of funds from CSR/Endowments"
-                          )}
+                          }
                         </li>
                         <li>
-                          {t(
+                          {
                             "Copies of letters indicating the receipt of funds for Community service programs and researches"
-                          )}
+                          }
                         </li>
                       </ul>
                     }

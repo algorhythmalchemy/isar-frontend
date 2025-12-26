@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -14,8 +14,7 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
@@ -38,12 +37,11 @@ const CurriculumCEAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
 
   const [form1CurriculumAcademic, errorForm1CurriculumAcademic] = useField(
     "form1CurriculumAcademic"
@@ -99,6 +97,7 @@ const CurriculumCEAFC = ({
   }, [InstId, FieldId]);
 
   const fetchCurriculum = () => {
+    setLoading(true);
     getCurriculum(InstId, API_VARIANT_TYPE?.CE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -126,7 +125,22 @@ const CurriculumCEAFC = ({
           );
           setFieldValue(
             "form1CommunityProjectsDoc",
-            res?.academicEnrichment?.nonCreditedProjects?.supportingDocuments[0]
+
+            res?.academicEnrichment?.nonCreditedProjects
+              ?.supportingDocuments !== null &&
+              res?.academicEnrichment?.nonCreditedProjects?.supportingDocuments
+                .length > 0
+              ? res?.academicEnrichment?.nonCreditedProjects
+                  ?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1.3",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           setFieldValue(
@@ -155,11 +169,14 @@ const CurriculumCEAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 1.1 Academic 	Enrichment */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -171,17 +188,13 @@ const CurriculumCEAFC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.1 Academic Enrichment")}
-              </Typography>
+              <Typography variant="h6">{"1.1 Academic Enrichment"}</Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t("Random 5% sample (system generated) will be asked"),
-                      t(
-                        "Renaming/minor changes in the course content not to be claimed"
-                      ),
+                      "Random 5% sample (system generated) will be asked",
+                      "Renaming/minor changes in the course content not to be claimed",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -192,9 +205,9 @@ const CurriculumCEAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.1.1 Number of non-credit (Value-added courses outside the curriculum) courses offered during the last three years."
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -214,28 +227,18 @@ const CurriculumCEAFC = ({
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
-                  {errorForm1CurriculumAcademic.touched &&
-                    errorForm1CurriculumAcademic.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List of newly introduced or revised courses (without repeat count) certified by the competent authority"
-                          ),
-                          t(
-                            "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority"
-                          ),
+                          "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
+                          "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -318,13 +321,10 @@ const CurriculumCEAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "1.1.2 Number of certificate courses with community focus"
-                  )}
+                  {"1.1.2 Number of certificate courses with community focus"}
                 </Typography>
                 <FormControl
                   component="fieldset"
-                  fullWidth
                   error={Boolean(
                     errorForm1CertificateCourses.touched &&
                       errorForm1CertificateCourses.error
@@ -341,23 +341,17 @@ const CurriculumCEAFC = ({
                     name={form1CertificateCourses.name}
                     value={form1CertificateCourses.value}
                   />
-                  {errorForm1CertificateCourses.touched &&
-                    errorForm1CertificateCourses.error && (
-                      <FormHelperText>
-                        {errorForm1CertificateCourses.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t("List of certificate courses with community focus"),
-                          t("Brochures or other relevant documents"),
+                          "List of certificate courses with community focus",
+                          "Brochures or other relevant documents",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -442,9 +436,9 @@ const CurriculumCEAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "1.1.3 Does the institution encourage non credited projects on community issues?"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -471,31 +465,38 @@ const CurriculumCEAFC = ({
                       </FormHelperText>
                     )}
                 </FormControl>
-                {values.form1CommunityProjects?.toString() === "true" && (
-                  <Box sx={{ mt: 2 }}>
-                    <Box sx={{ display: "flex" }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+
+                {values.form1CommunityProjects?.toString() === "true" &&
+                  form1CommunityProjectsDoc.value.map((item, idx) => (
+                    <Box
+                      key={idx}
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        mb: 2,
+                        position: "relative",
+                      }}
+                    >
+                      <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                            undefined ||
+                          QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                            "rejected"
+                        }
+                        QuestionId={"1.1.3"}
+                        nameFile={`form1CommunityProjectsDoc[${idx}].fileId`}
+                        namepreviewUrl={`form1CommunityProjectsDoc[${idx}].previewUrl`}
+                        namePurpose={`form1CommunityProjectsDoc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="upload supporting document"
+                      />
                     </Box>
-                    <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
-                          undefined ||
-                        QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
-                          "rejected"
-                      }
-                      QuestionId={"1.1.3"}
-                      namePurpose={`${form1CommunityProjectsDoc.name}.purpose`}
-                      nameFile={`${form1CommunityProjectsDoc.name}.fileId`}
-                      namepreviewUrl={`${form1CommunityProjectsDoc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload relevant documents"
-                    />
-                  </Box>
-                )}
+                  ))}
               </Grid>
             </Grid>
             {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
@@ -537,18 +538,14 @@ const CurriculumCEAFC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Indian Knowledge System")}
+                    {"1.2 Indian Knowledge System"}
                   </Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Only feedback concerned with curriculum design will be considered"
-                          ),
-                          t(
-                            "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities"
-                          ),
+                          "Only feedback concerned with curriculum design will be considered",
+                          "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -557,9 +554,9 @@ const CurriculumCEAFC = ({
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.2.1 The promotion of Indian Knowledge System (IKS) is through"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -581,20 +578,12 @@ const CurriculumCEAFC = ({
                     name={form1CurriculumIndian.name}
                     value={form1CurriculumIndian.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Seminars/ Workshops on IKS"),
-                      t(
-                        "Certificate courses related to preserving local knowledge/skills"
-                      ),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Seminars/ Workshops on IKS",
+                      "Certificate courses related to preserving local knowledge/skills",
+                      "None of the above",
                     ]}
                   />
-                  {errorForm1CurriculumIndian.touched &&
-                    errorForm1CurriculumIndian.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumIndian.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -635,18 +624,18 @@ const CurriculumCEAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Feedback to the affiliating University")}
+                {"1.3 Feedback to the affiliating University"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Sample evidence may be sought during verification for the claims made"
-                )}
+                }
               />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "Institution obtains feedback on the curriculum from the following stakeholders, and comprehensive feedback is submitted to the University"
-              )}
+              }
             </Typography>
 
             <FormControl
@@ -668,19 +657,13 @@ const CurriculumCEAFC = ({
                 name={form1CurriculumFeedback.name}
                 value={form1CurriculumFeedback.value}
                 options={[
-                  t("Students"),
-                  t("Teachers"),
-                  t("Employers / Industry"),
-                  t("Alumni"),
-                  t("None of the above"),
+                  "Students",
+                  "Teachers",
+                  "Employers / Industry",
+                  "Alumni",
+                  "None of the above",
                 ]}
               />
-              {errorForm1CurriculumFeedback.touched &&
-                errorForm1CurriculumFeedback.error && (
-                  <FormHelperText>
-                    {errorForm1CurriculumFeedback.error}
-                  </FormHelperText>
-                )}
             </FormControl>
             {QuestionData?.["1.3"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
