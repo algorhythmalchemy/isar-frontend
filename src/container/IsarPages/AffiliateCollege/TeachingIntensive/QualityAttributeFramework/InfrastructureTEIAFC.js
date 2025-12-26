@@ -443,23 +443,6 @@ const InfrastructureTEIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure6Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure6Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure6Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure6Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure6Doc.value.length > 1 && (
@@ -625,23 +608,6 @@ const InfrastructureTEIAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure11Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure11Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure11Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure11Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure11Doc.value.length > 1 && (

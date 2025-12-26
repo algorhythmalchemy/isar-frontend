@@ -375,18 +375,6 @@ const GovernanceAndAdministrationHSAFC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form7Field41Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form7Field41Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form7Field41Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form7Field41Doc: updated }));
-                        }}
                       />
 
                       {form7Field41Doc.value.length > 1 && (

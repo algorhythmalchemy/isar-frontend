@@ -408,28 +408,6 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated =
-                          form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityDoctoralDoc1: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form2FacultyQualityDoctoralDoc1.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityDoctoralDoc1: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
@@ -534,28 +512,6 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated =
-                          form2FacultyQualityExperienceDoc2.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityExperienceDoc2: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form2FacultyQualityExperienceDoc2.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyQualityExperienceDoc2: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
@@ -807,26 +763,6 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2FacultyDevelopmentDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                        );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyDevelopmentDoc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2FacultyDevelopmentDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, purpose: desc } : d)
-                        );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyDevelopmentDoc: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}
@@ -926,28 +862,6 @@ const FacultyResourcesHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated =
-                          form2FacultyDevelopmentTrainingDoc2.value.map(
-                            (d, i) => (i === idx ? { ...d, fileId: file } : d)
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyDevelopmentTrainingDoc2: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form2FacultyDevelopmentTrainingDoc2.value.map(
-                            (d, i) => (i === idx ? { ...d, purpose: desc } : d)
-                          );
-                        dispatch(
-                          setCollegeAFCStep({
-                            form2FacultyDevelopmentTrainingDoc2: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {/* 2. Always show a remove button for every item */}

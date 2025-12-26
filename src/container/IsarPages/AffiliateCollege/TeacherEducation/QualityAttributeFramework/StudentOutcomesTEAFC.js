@@ -316,18 +316,6 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student4Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student4Doc: updated }));
-                    }}
                   />
 
                   {form8Student4Doc.value.length > 1 && (
@@ -479,18 +467,6 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student8Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student8Doc: updated }));
-                    }}
                   />
 
                   {form8Student8Doc.value.length > 1 && (
@@ -633,18 +609,6 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student12Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student12Doc: updated }));
-                    }}
                   />
 
                   {form8Student12Doc.value.length > 1 && (
@@ -748,18 +712,6 @@ const StudentOutcomesTEAFC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student15Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student15Doc: updated }));
-                        }}
                       />
 
                       {form8Student15Doc.value.length > 1 && (

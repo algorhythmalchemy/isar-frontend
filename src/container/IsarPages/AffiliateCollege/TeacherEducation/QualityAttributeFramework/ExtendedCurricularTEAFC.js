@@ -326,18 +326,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form6Field9Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                          dispatch(saveStep({ form6Field9Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form6Field9Doc.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                          dispatch(saveStep({ form6Field9Doc: updated }));
-                        }}
                       />
 
                       {form6Field9Doc.value.length > 1 && (

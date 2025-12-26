@@ -224,18 +224,6 @@ function ResearchAndInnovationRRLAFC({ setCountValue }) {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
                     />
 
                     {form9External2Doc.value.length > 1 && (
@@ -377,18 +365,6 @@ function ResearchAndInnovationRRLAFC({ setCountValue }) {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External5Doc: updated }));
-                      }}
                     />
 
                     {form9External5Doc.value.length > 1 && (

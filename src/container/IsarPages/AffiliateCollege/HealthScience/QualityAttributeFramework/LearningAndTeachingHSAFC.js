@@ -459,28 +459,6 @@ const LearningAndTeachingHSAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated =
-                          form5InternshipSupportingDocument.value.map((d, i) =>
-                            i === idx ? { ...d, fileId: file } : d
-                          );
-                        dispatch(
-                          saveStep({
-                            form5InternshipSupportingDocument: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated =
-                          form5InternshipSupportingDocument.value.map((d, i) =>
-                            i === idx ? { ...d, purpose: desc } : d
-                          );
-                        dispatch(
-                          saveStep({
-                            form5InternshipSupportingDocument: updated,
-                          })
-                        );
-                      }}
                     />
 
                     {form5InternshipSupportingDocument.value.length > 1 && (

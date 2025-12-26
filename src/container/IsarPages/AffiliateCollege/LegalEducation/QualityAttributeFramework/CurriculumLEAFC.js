@@ -211,23 +211,6 @@ const CurriculumLEAFC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1CurriculumAcademicDoc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form1CurriculumAcademicDoc: updated })
-                        );
-                      }}
                     />
 
                     {form1CurriculumAcademicDoc.value.length > 1 && (
