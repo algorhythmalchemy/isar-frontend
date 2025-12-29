@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,15 +13,14 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
-import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
@@ -41,10 +40,9 @@ const GovernanceAndAdministrationHSU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -94,6 +92,7 @@ const GovernanceAndAdministrationHSU = ({
   }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = async () => {
+    setLoading(true);
     try {
       const res = await getGovernanceAdministration(
         InstId,
@@ -118,15 +117,6 @@ const GovernanceAndAdministrationHSU = ({
             documents: item,
           }))
         );
-
-        // setFieldValue(
-        //   "form7Field3",
-        //   res?.effectiveLeadership?.autonomousCollegesData?.autonomousCount
-        // );
-        // setFieldValue(
-        //   "form7Field4",
-        //   res?.effectiveLeadership?.autonomousCollegesData?.totalAffiliatedCount
-        // );
 
         setFieldValue(
           "form7Field5",
@@ -234,11 +224,14 @@ const GovernanceAndAdministrationHSU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -253,13 +246,13 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.1 Institutional Development Plan")}
+                    {"7.1 Institutional Development Plan"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -271,19 +264,11 @@ const GovernanceAndAdministrationHSU = ({
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t(
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
-                    ),
-                    t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    ),
-                    t("None of the above"),
+                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
+                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
+                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -327,13 +312,13 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.2 Effective Leadership")}
+                    {"7.2 Effective Leadership"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.2.1 Effective leadership is reflected in various Institutional practices through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -345,16 +330,12 @@ const GovernanceAndAdministrationHSU = ({
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    t(
-                      "Adequate representation of stakeholders in decision-making"
-                    ),
-                    t("Delegation of administrative powers"),
-                    t("Delegation of financial powers"),
-                    t("Effective feedback system"),
-                    t(
-                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
-                    ),
-                    t("None of the above"),
+                    "Adequate representation of stakeholders in decision-making",
+                    "Delegation of administrative powers",
+                    "Delegation of financial powers",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -398,14 +379,14 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.3 Quality Assurance System")}
+                    {"7.3 Quality Assurance System"}
                   </Typography>
                   <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -417,23 +398,13 @@ const GovernanceAndAdministrationHSU = ({
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
-                    t(
-                      "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders"
-                    ),
-                    t(
-                      "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution"
-                    ),
-                    t(
-                      "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
-                    ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    ),
-                    t("Practice of Quality Circles"),
-                    t(
-                      "Participates in National and International Accreditations, Rankings and Quality certifications"
-                    ),
-                    t("None of the above"),
+                    "IQAS/IQAC/CIQA is aligned with IDP/Strategic Plan and involves all relevant stakeholders",
+                    "IQAC/IQAS/CIQA intertwines its activities with various committees of the institution",
+                    "IQAC/IQAS/CIQA promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
+                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
+                    "Practice of Quality Circles",
+                    "Participates in National and International Accreditations, Rankings and Quality certifications",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -476,14 +447,14 @@ const GovernanceAndAdministrationHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6">
-                  {t("7.4 Hospital Quality Assurance")}
+                  {"7.4 Hospital Quality Assurance"}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.4.1 Accreditations certifications received by the teaching hospital attached to the institute from various bodies , such as NABH, NABL, ISO and other  national and international agencies of repute"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -494,13 +465,13 @@ const GovernanceAndAdministrationHSU = ({
                     }
                     name={form7Field41.name}
                     value={form7Field41.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -508,7 +479,7 @@ const GovernanceAndAdministrationHSU = ({
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -539,22 +510,6 @@ const GovernanceAndAdministrationHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form7Field41Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form7Field41Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form7Field41Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form7Field41Doc: updated })
-                        );
-                      }}
                     />
 
                     {form7Field41Doc.value.length > 1 && (
@@ -595,9 +550,9 @@ const GovernanceAndAdministrationHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.4.2 Infection prevention and control practices are implemented in the hospital and campus premises to ensure the safety and well-being of staff, students, and visitors"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -609,22 +564,20 @@ const GovernanceAndAdministrationHSU = ({
                   name="form7Field42"
                   value={form7Field42.value}
                   options={[
-                    t("Bio-Medical Waste disposal practices"),
-                    t(
-                      "Periodic sterilisation and disinfection of all clinical areas"
-                    ),
-                    t("Immunization for all care givers and trainees"),
-                    t("Documented antimicrobial usage policy"),
-                    t("Patient Safety Manuals"),
-                    t("None of the above"),
+                    "Bio-Medical Waste disposal practices",
+                    "Periodic sterilisation and disinfection of all clinical areas",
+                    "Immunization for all care givers and trainees",
+                    "Documented antimicrobial usage policy",
+                    "Patient Safety Manuals",
+                    "None of the above",
                   ]}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.4.3 Hospital Quality Assurance Committee (HQAC) periodically conducts and monitors"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -636,13 +589,11 @@ const GovernanceAndAdministrationHSU = ({
                   name="form7Field43"
                   value={form7Field43.value}
                   options={[
-                    t("Hospital safety and quality facility audits"),
-                    t(
-                      "Training and awareness in Hospital infection control, Patient safety etc"
-                    ),
-                    t("Mock Drills"),
-                    t("Hospital quality indicators"),
-                    t("None of the above"),
+                    "Hospital safety and quality facility audits",
+                    "Training and awareness in Hospital infection control, Patient safety etc",
+                    "Mock Drills",
+                    "Hospital quality indicators",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -685,13 +636,13 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.5 Act, Statutory Compliance and Public Disclosure")}
+                    {"7.5 Act, Statutory Compliance and Public Disclosure"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.5.1 The Act, Statutes, Ordinances, Regulations of the university are framed in accordance with the statutory guidelines and made available on the institutional website."
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -703,19 +654,12 @@ const GovernanceAndAdministrationHSU = ({
                   name="form7Field6"
                   value={form7Field6.value}
                   options={[
-                    t(
-                      "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines"
-                    ),
-                    t(
-                      "Details of the members of different statutory committees and their functions"
-                    ),
-                    t("Frequency of meetings and Minutes of meetings"),
-                    t("Annual reports"),
-                    t(
-                      "Curriculum, Academic regulation, calendar circulars, etc"
-                    ),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Statutes, Regulations and Ordinances are framed as per the Acts and statutory guidelines",
+                    "Details of the members of different statutory committees and their functions",
+                    "Frequency of meetings and Minutes of meetings",
+                    "Annual reports",
+                    "Curriculum, Academic regulation, calendar circulars, etc",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -759,13 +703,13 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.6 Student and Employee Welfare")}
+                    {"7.6 Student and Employee Welfare"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.6.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -778,28 +722,16 @@ const GovernanceAndAdministrationHSU = ({
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
                   options={[
-                    t(
-                      "Subsidized interest/interest free loans for student and employee welfare"
-                    ),
-                    t(
-                      "Provisions/Reservations for employees' dependents in admission"
-                    ),
-                    t("Health and life insurance schemes"),
-                    t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    ),
-                    t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    ),
-                    t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
-                    ),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Provisions/Reservations for employees' dependents in admission",
+                    "Health and life insurance schemes",
+                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
+                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
+                    "CAS and other promotion avenues for faculty and staff",
+                    "Safety audit and resultant maintenance for continuous quality living and ambience",
+                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -842,7 +774,7 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.7 Efforts for Employability")}
+                    {"7.7 Efforts for Employability"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -858,9 +790,9 @@ const GovernanceAndAdministrationHSU = ({
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.7.1 The Institution has taken the following efforts for employability"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -873,17 +805,15 @@ const GovernanceAndAdministrationHSU = ({
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
                   options={[
-                    t("Aptitude development"),
-                    t("Communication development"),
-                    t("Personality development"),
-                    t("Life Skills workshops"),
-                    t(
-                      "Organizing pooled campus interviews / Job Fair/Placement Drives"
-                    ),
-                    t("Mentoring/Career counseling for Employability"),
-                    t("Job-Ready Courses"),
-                    t("Any other employability-related initiatives"),
-                    t("None of the above"),
+                    "Aptitude development",
+                    "Communication development",
+                    "Personality development",
+                    "Life Skills workshops",
+                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
+                    "Mentoring/Career counseling for Employability",
+                    "Job-Ready Courses",
+                    "Any other employability-related initiatives",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -926,7 +856,7 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.8 Grievance Handling")}
+                    {"7.8 Grievance Handling"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -942,9 +872,9 @@ const GovernanceAndAdministrationHSU = ({
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.8.1 The Institution has the following redressal cells to resolve grievances"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -957,14 +887,14 @@ const GovernanceAndAdministrationHSU = ({
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
                   options={[
-                    t("Complaints committee"),
-                    t("Anti-Ragging Cell"),
-                    t("Grievance redressal Cell"),
-                    t("Ombudsperson"),
-                    t("Access to e-Samadhan portal"),
-                    t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Specify if, there is any other Cell"),
-                    t("None of the above"),
+                    "Complaints committee",
+                    "Anti-Ragging Cell",
+                    "Grievance redressal Cell",
+                    "Ombudsperson",
+                    "Access to e-Samadhan portal",
+                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
+                    "Specify if, there is any other Cell",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -1006,13 +936,13 @@ const GovernanceAndAdministrationHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">{t("7.9 e-Governance")}</Typography>
+                  <Typography variant="h6">{"7.9 e-Governance"}</Typography>
                   <HelpTooltip title="Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of e-governance implementation may be asked during verification" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.9.1 The Institution has implemented the policy on Digital India and its e-governance activities are reflected through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -1025,26 +955,18 @@ const GovernanceAndAdministrationHSU = ({
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
                   options={[
-                    t("NAD implementation"),
-                    t("ABC implementation"),
-                    t(
-                      "Administration including complaint management and paperless office"
-                    ),
-                    t("Finance and Accounts through digital systems"),
-                    t(
-                      "Student Admission and Support through e-governance platforms"
-                    ),
-                    t("Digital services in augmenting examination section"),
-                    t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
-                    ),
-                    t("Secured IT System"),
-                    t(
-                      "Patients, visiting the teaching hospitals are registered with Unique Ayushman Bharat Health Account ID "
-                    ),
-                    t("Hospital Information Management System (HIMS)"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "NAD implementation",
+                    "ABC implementation",
+                    "Administration including complaint management and paperless office",
+                    "Finance and Accounts through digital systems",
+                    "Student Admission and Support through e-governance platforms",
+                    "Digital services in augmenting examination section",
+                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
+                    "Secured IT System",
+                    "Patients, visiting the teaching hospitals are registered with Unique Ayushman Bharat Health Account ID ",
+                    "Hospital Information Management System (HIMS)",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -1087,13 +1009,13 @@ const GovernanceAndAdministrationHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.10 National and International Collaborations")}
+                    {"7.10 National and International Collaborations"}
                   </Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.10.1 The University promotes national and/or international Collaborations through"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid>
@@ -1154,7 +1076,7 @@ const GovernanceAndAdministrationHSU = ({
                 <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
                   <Box sx={{ display: "flex", alignItems: "center" }}>
                     <Typography variant="h6">
-                      {t("7.11 Faculty Retention")}
+                      {"7.11 Faculty Retention"}
                     </Typography>
                   </Box>
                   {/* <Box mb={2}>
@@ -1165,9 +1087,9 @@ const GovernanceAndAdministrationHSU = ({
                   </Box> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "7.11.1 Percentage of full-time teachers retained during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText

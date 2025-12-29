@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -14,13 +14,13 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
@@ -37,10 +37,9 @@ const CurriculumHSU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -99,6 +98,7 @@ const CurriculumHSU = ({
   }, [InstId, FieldId]);
 
   const fetchCurriculum = async () => {
+    setLoading(true);
     try {
       const res = await getCurriculum(InstId, API_VARIANT_TYPE?.HS_UNIVERSITY);
       if (res) {
@@ -111,7 +111,18 @@ const CurriculumHSU = ({
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+            res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+            ? res?.outcomeBasedCurriculum?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.2 Stakeholder Participation
@@ -126,7 +137,7 @@ const CurriculumHSU = ({
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+          res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -137,7 +148,7 @@ const CurriculumHSU = ({
         // 1.4 Skill Orientation
         setFieldValue(
           "form1Curriculum4",
-          res.skillOrientedPracticalAndIndustryFocus?.frameworkDocuments[0]?.documents?.map(
+          res?.skillOrientedPracticalAndIndustryFocus?.frameworkDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -148,7 +159,7 @@ const CurriculumHSU = ({
         // 1.5 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+          res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -161,10 +172,7 @@ const CurriculumHSU = ({
           "form1Curriculum71",
           res?.onlineAndBlendedLearning?.onlineCoursesCount
         );
-        // setFieldValue(
-        //   "form1Curriculum7",
-        //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-        // );
+
         setFieldValue(
           "form1Curriculum7Doc",
           res?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -175,7 +183,7 @@ const CurriculumHSU = ({
         // 1.7 Inclusion of Cross-Cutting issues
         setFieldValue(
           "form1Curriculum17",
-          res.inclusionofCrossCuttingIssues?.supportingDocuments[0]?.documents?.map(
+          res?.inclusionofCrossCuttingIssues?.supportingDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -186,7 +194,7 @@ const CurriculumHSU = ({
         // 1.8 Curriculum Revision
         setFieldValue(
           "form1Curriculum8",
-          res.curricularEnrichment?.supportingDocuments[0]?.documents?.map(
+          res?.curricularEnrichment?.supportingDocuments[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -198,11 +206,14 @@ const CurriculumHSU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 1.1 Competency Based/Outcome-Based Curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -215,18 +226,18 @@ const CurriculumHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Competency Based/Outcome-Based Curriculum")}
+                {"1.1 Competency Based/Outcome-Based Curriculum"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
-                )}
+                }
               />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "1.1.1 Is the Curriculum framework in alignment with Competency Based/Outcome Based Education (OBE) by defining POs, COs and PEOs / PSOs?"
-              )}
+              }
             </Typography>
             <FormControl
               component="fieldset"
@@ -252,31 +263,44 @@ const CurriculumHSU = ({
             {form1Curriculum1?.value?.toString() == "true" && (
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs"
-                    )}
+                    }
                   />
                 </Box>
-                <SupportingDocument
-                  disabled={
-                    disabled ||
-                    QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
-                      undefined ||
-                    QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
-                      "rejected"
-                  }
-                  QuestionId={"1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
+
+                {form1Curriculum1Doc.value.map((item, idx) => (
+                  <Box
+                    key={idx}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      mb: 2,
+                      position: "relative",
+                    }}
+                  >
+                    <SupportingDocument
+                      disabled={
+                        disabled ||
+                        QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                          undefined ||
+                        QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                          "rejected"
+                      }
+                      QuestionId={"1.1"}
+                      nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                      namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                      namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                      value={item.fileItem}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
+                      title="Choose a file"
+                      placeholder="Choose a file"
+                    />
+                  </Box>
+                ))}
               </Box>
             )}
             {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
@@ -318,7 +342,7 @@ const CurriculumHSU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Stakeholder Participation")}
+                    {"1.2 Stakeholder Participation"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -327,16 +351,16 @@ const CurriculumHSU = ({
                           "Only feedback concerned with curriculum design will be considered",
                           "Feedback from Affiliated Colleges (Point “e”) is not applicable to Unitary Universities",
                         ]?.map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -351,12 +375,12 @@ const CurriculumHSU = ({
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
-                      t("Feedback from Affiliated Colleges"),
-                      t("None of the above"),
+                      "Students",
+                      "Teachers",
+                      "Employers / Industry",
+                      "Alumni",
+                      "Feedback from Affiliated Colleges",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -399,18 +423,18 @@ const CurriculumHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Curriculum Flexibility")}
+                {"1.3 Curriculum Flexibility"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Sample evidence may be sought during verification for the claims made"
-                )}
+                }
               />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "1.3.1 Curriculum flexibility is reflected through the following"
-              )}
+              }
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -425,13 +449,13 @@ const CurriculumHSU = ({
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
-                  t("None of the above"),
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+                  "None of the above",
                 ]}
               />
             </FormControl>
@@ -473,15 +497,15 @@ const CurriculumHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Skill-Oriented, Practical and Industry Focus")}
+                {"1.4 Skill-Oriented, Practical and Industry Focus"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.1 Number of skill-based academic programmes which provide opportunities for"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -496,10 +520,10 @@ const CurriculumHSU = ({
                     name="form1Curriculum4"
                     value={form1Curriculum4.value}
                     options={[
-                      t("Externships"),
-                      t("Observership"),
-                      t("Industry integrated programmes"),
-                      t("Cultural immersion programmes"),
+                      "Externships",
+                      "Observership",
+                      "Industry integrated programmes",
+                      "Cultural immersion programmes",
                     ]}
                   />
                 </FormControl>
@@ -542,7 +566,7 @@ const CurriculumHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.5 Indian Knowledge System")}
+                {"1.5 Indian Knowledge System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -551,7 +575,7 @@ const CurriculumHSU = ({
                       "Only activities related to IKS to be claimed",
                       "Report should consists photographs, circulars, notifications, correspondence",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -560,9 +584,9 @@ const CurriculumHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.1 The promotion of Indian Knowledge System (IKS) is done through"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -577,10 +601,10 @@ const CurriculumHSU = ({
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -624,12 +648,12 @@ const CurriculumHSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.6 Online and Blended Learning")}
+                  {"1.6 Online and Blended Learning"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -642,9 +666,9 @@ const CurriculumHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.6.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -655,9 +679,9 @@ const CurriculumHSU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.6.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -670,14 +694,14 @@ const CurriculumHSU = ({
                     }
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -685,7 +709,7 @@ const CurriculumHSU = ({
                           "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
                           "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -719,22 +743,6 @@ const CurriculumHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form1Curriculum7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form1Curriculum7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form1Curriculum7Doc.value.length > 1 && (
@@ -816,15 +824,15 @@ const CurriculumHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.7 Inclusion of Cross-Cutting issues")}
+                {"1.7 Inclusion of Cross-Cutting issues"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.1 The institute seamlessly integrates cross-cutting issues relevant to the professional development of the learner in curriculum by incorporating"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -839,20 +847,12 @@ const CurriculumHSU = ({
                     name="form1Curriculum17"
                     value={form1Curriculum17.value}
                     options={[
-                      t("Foundation course"),
-                      t(
-                        "Integration of various specialities for a holistic approach to health care"
-                      ),
-                      t(
-                        "Early clinical exposure in hospital and community settings"
-                      ),
-                      t(
-                        "Interdisciplinary /Transdisciplinary in AI, ML, IOT, 3D Printing, Computational Biology, Robotics, Bio-Informatics, Cloud Computing, Data analytics, Ayurveda Biology, etc., across all programmes"
-                      ),
-                      t(
-                        "Opportunities for community-based learning (Example: FAP, DRP)"
-                      ),
-                      t("None of the above"),
+                      "Foundation course",
+                      "Integration of various specialities for a holistic approach to health care",
+                      "Early clinical exposure in hospital and community settings",
+                      "Interdisciplinary /Transdisciplinary in AI, ML, IOT, 3D Printing, Computational Biology, Robotics, Bio-Informatics, Cloud Computing, Data analytics, Ayurveda Biology, etc., across all programmes",
+                      "Opportunities for community-based learning (Example: FAP, DRP)",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -895,15 +895,15 @@ const CurriculumHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.8 Curricular Enrichment")}
+                {"1.8 Curricular Enrichment"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1 Institute effectively facilitates the development of special Competencies in the learners in all its programmes relating to"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -918,15 +918,11 @@ const CurriculumHSU = ({
                     name="form1Curriculum8"
                     value={form1Curriculum8.value}
                     options={[
-                      t("Attitude, Ethics Communication and Humanities"),
-                      t("Constitutional values and civic responsibilities"),
-                      t(
-                        "Clinical clerkship (learner-doctor method of clinical training) to expose every learner to all aspects of clinical care"
-                      ),
-                      t(
-                        "Knowledge and complimentary role of Indian system of Medicine in healthcare"
-                      ),
-                      t("None of the above"),
+                      "Attitude, Ethics Communication and Humanities",
+                      "Constitutional values and civic responsibilities",
+                      "Clinical clerkship (learner-doctor method of clinical training) to expose every learner to all aspects of clinical care",
+                      "Knowledge and complimentary role of Indian system of Medicine in healthcare",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>

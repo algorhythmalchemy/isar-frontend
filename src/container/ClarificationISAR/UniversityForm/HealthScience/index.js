@@ -12,8 +12,9 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-import * as Yup from "yup";
+
+import NaaCLoader from "@/components/NaaCLoader";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 import {
   submitCurriculum,
@@ -28,7 +29,6 @@ import {
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
 } from "@/container/IsarPages/ISARAPIServices";
-import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
 import { saveStep, setStep } from "@/store/isarQualitySlice";
 import routes from "@/utils/routes";
@@ -38,7 +38,6 @@ import intialValues from "./intialValue";
 import { stepSchemas } from "./ValidationHSU";
 
 const ExtendedProfileHSU = lazy(() => import("./ExtendedProfileHSU"));
-
 // Section A Forms
 const CurriculumHSU = lazy(() => import("./CurriculumHSU"));
 const FacultyResourcesHSU = lazy(() => import("./FacultyResourcesHSU"));
@@ -66,15 +65,15 @@ export default function HealthScienceU({
   SectinKey,
   FieldId,
 }) {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
   const { currentStep } = useSelector((s) => s.isarqualityform);
-
+  const [loading, setLoading] = useState(false);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
+
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -106,6 +105,8 @@ export default function HealthScienceU({
   }, [currentStep]);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
+
     const payload = {
       status: "r2-marking-pending",
     };
@@ -132,10 +133,13 @@ export default function HealthScienceU({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const sectionRefs = useRef({});
+
   // Group sections under headings
   const sectionGroups = [
     {
@@ -280,6 +284,7 @@ export default function HealthScienceU({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -291,19 +296,25 @@ export default function HealthScienceU({
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
-      console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          error?.response?.data?.message ||
+          error?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -313,11 +324,11 @@ export default function HealthScienceU({
       if (res) {
         setCurriculumFormCount(8);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -327,10 +338,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -340,11 +353,11 @@ export default function HealthScienceU({
       if (res) {
         setFacultyFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -354,10 +367,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -367,11 +382,11 @@ export default function HealthScienceU({
       if (res) {
         setInfrastructureFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -381,10 +396,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -394,11 +411,11 @@ export default function HealthScienceU({
       if (res) {
         setFinancialFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -408,10 +425,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -421,11 +440,11 @@ export default function HealthScienceU({
       if (res) {
         setLearningTeachingFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -435,10 +454,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -448,11 +469,11 @@ export default function HealthScienceU({
       if (res) {
         setExtendedFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -462,10 +483,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -475,11 +498,11 @@ export default function HealthScienceU({
       if (res) {
         setGovernanceFormCount(11);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -489,10 +512,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -502,11 +527,11 @@ export default function HealthScienceU({
       if (res) {
         setStudentOutcomesFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -516,10 +541,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -529,11 +556,11 @@ export default function HealthScienceU({
       if (res) {
         setResearchInnovationFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -543,10 +570,12 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -556,11 +585,11 @@ export default function HealthScienceU({
       if (res) {
         setSustainabilityFormCount(4);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
@@ -570,6 +599,7 @@ export default function HealthScienceU({
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
@@ -612,8 +642,8 @@ export default function HealthScienceU({
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -637,10 +667,6 @@ export default function HealthScienceU({
         },
         skillOrientedPracticalAndIndustryFocus: {
           id: "1.4",
-          // skillBasedCoursesCount: stepValues?.form1Curriculum42,
-          // programsWithProjectsCount: stepValues?.form1Curriculum44,
-          // totalProgramsCount: stepValues?.form1Curriculum45,
-          // supportingDocuments: stepValues?.form1Curriculum4Doc,
           frameworkDocuments: [
             {
               optionId: stepValues?.form1Curriculum4?.map((item) =>
@@ -652,15 +678,6 @@ export default function HealthScienceU({
             },
           ],
         },
-        // skillOrientation: {
-        //   id: "1.5",
-        //   frameworkDocuments: [
-        //     {
-        //       optionId: [stepValues?.form1Curriculum5?.optionId?.toString()],
-        //       documents: [stepValues?.form1Curriculum5?.documents],
-        //     },
-        //   ],
-        // },
         indianKnowledgeSystem: {
           id: "1.5",
           promotionMethodDocuments: [
@@ -694,8 +711,6 @@ export default function HealthScienceU({
         },
         curricularEnrichment: {
           id: "1.8",
-          // revisedCoursesCount: stepValues?.form1Curriculum81,
-          // supportingDocuments: stepValues?.form1Curriculum84,
           supportingDocuments: [
             {
               optionId: stepValues?.form1Curriculum8?.map((item) =>
@@ -850,10 +865,11 @@ export default function HealthScienceU({
             medicoLegalCases: stepValues?.form3InfrastructuresCM3[5],
             births: stepValues?.form3InfrastructuresCM3[6],
             deaths: stepValues?.form3InfrastructuresCM3[7],
-            majorSurgicalOperations: stepValues?.form3InfrastructuresCM3[8],
-            minorSurgicalOperations: stepValues?.form3InfrastructuresCM3[9],
-            normalDeliveries: stepValues?.form3InfrastructuresCM3[10],
-            caesarianSections: stepValues?.form3InfrastructuresCM3[11],
+            operativeWork: stepValues?.form3InfrastructuresCM3[8],
+            majorSurgicalOperations: stepValues?.form3InfrastructuresCM3[9],
+            minorSurgicalOperations: stepValues?.form3InfrastructuresCM3[10],
+            normalDeliveries: stepValues?.form3InfrastructuresCM3[11],
+            caesarianSections: stepValues?.form3InfrastructuresCM3[12],
             radiologicalInvestigations: {
               xray: stepValues?.form3InfrastructuresCM4[0],
               ultrasonography: stepValues?.form3InfrastructuresCM4[1],
@@ -891,14 +907,6 @@ export default function HealthScienceU({
           desktopsLaptopsForStudentsCount: stepValues?.form3Infrastructure42,
           supportingDocuments: stepValues?.form3Infrastructure4Doc,
           hasTelemedicineFacility: stepValues?.form3Infrastructure43,
-          // telemedicineFacility: {
-          //   id: "3.4.3",
-          //   supportingDocuments:
-          //     stepValues?.form3Infrastructure43 === "true"
-          //       ? [stepValues?.form3Infrastructure43Doc]
-          //       : null,
-          //   hasTelemedicineFacility: stepValues?.form3Infrastructure43,
-          // },
         },
         divyangjanFriendlyFacilities: {
           id: "3.5",
@@ -1103,8 +1111,8 @@ export default function HealthScienceU({
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
           legalAidCamps: {
@@ -1137,11 +1145,7 @@ export default function HealthScienceU({
               (item) => item?.optionId
             ),
           },
-          // autonomousCollegesData: {
-          //   autonomousCount: stepValues?.form7Field3,
-          //   totalAffiliatedCount: stepValues?.form7Field4,
-          //   autonomousPercentage: 0,
-          // },
+
           supportingDocuments: stepValues?.form7Field2.map(
             (item) => item?.documents
           ),
@@ -1316,12 +1320,6 @@ export default function HealthScienceU({
           },
           supportingDocuments: stepValues?.form9External7Doc,
         },
-        // phdsAwarded: {
-        //   id: "9.4",
-        //   phdsAwardedCount: stepValues?.form9External4,
-        //   recognizedGuidesCount: stepValues?.form9External41,
-        //   supportingDocuments: stepValues?.form9External4Doc,
-        // },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
     } else if (currentStep == 10) {
@@ -1341,6 +1339,7 @@ export default function HealthScienceU({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1370,12 +1369,12 @@ export default function HealthScienceU({
       };
       submitSustainabilityOutcomesForm10(form10Payload);
     }
-
     setSubmitting(false);
   };
 
   return (
     <>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...intialValues,

@@ -40,43 +40,21 @@ const intialValues = {
       previewUrl: "",
     },
   ],
-
   // Form 1 - Curriculum
   form1Curriculum1: "",
-  form1Curriculum1Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1",
-    previewUrl: "",
-  },
+  form1Curriculum1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum2: [],
   form1Curriculum3: [],
   form1Curriculum4: [],
-  // form1Curriculum41: "", // Auto calc
-  // form1Curriculum42: "",
-  // form1Curriculum43: "", // Auto calc
-  // form1Curriculum44: "",
-  // form1Curriculum45: "",
-  // form1Curriculum4Doc: [
-  //   {
-  //     purpose: "",
-  //     fileId: "",
-  //     optionId: "",
-  //     questionId: "1.4",
-  //     previewUrl: "",
-  //   },
-  // ],
-  // form1Curriculum5: {
-  //   optionId: null,
-  //   documents: {
-  //     purpose: "",
-  //     fileId: "",
-  //     optionId: "",
-  //     questionId: "1.5",
-  //     previewUrl: "",
-  //   },
-  // },
+
   form1Curriculum6: [],
   form1Curriculum17: [],
   form1Curriculum7: "", // Auto calc
@@ -90,19 +68,7 @@ const intialValues = {
       previewUrl: "",
     },
   ],
-  form1Curriculum8: "",
-  // form1Curriculum81: "",
-  // form1Curriculum82: "",
-  // form1Curriculum83: "",
-  // form1Curriculum84: [
-  //   {
-  //     purpose: "",
-  //     fileId: "",
-  //     optionId: "",
-  //     questionId: "1.8",
-  //     previewUrl: "",
-  //   },
-  // ],
+  form1Curriculum8: [],
 
   // Form 2 - Faculty Resources
   form2Faculty1: "", // Auto calc
@@ -362,11 +328,7 @@ const intialValues = {
   // Form 5 - Learning & Teaching
   form5Strategy: [],
   form5OtherStrategyDetails: "", // optional
-  // form5OtherStrategyFile: null,
-  // form5OtherStrategyOptions: [],
-  // form5OtherComponentDetails: "",
-  // form5OtherComponentFile: null,
-  // form5OtherComponentDetailsOptions: [],
+
   form5IndustryAcademiaLinkage: [],
   form5AssessmentComponents: [],
   form5AssessmentOtherDetails: "", // optional
@@ -425,13 +387,15 @@ const intialValues = {
   // form6OtherCommunityFile: [],
   form6Field11: [],
   form6Field12: "",
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
   form6Field13: [],
 
   // Form 7 - Governance & Administration
@@ -439,7 +403,7 @@ const intialValues = {
   form7Field2: [],
   form7Field3: "",
   form7Field4: "",
-  form7Field41: [],
+  form7Field41: "",
   form7Field41Doc: [
     {
       purpose: "",
@@ -507,20 +471,6 @@ const intialValues = {
       previewUrl: "",
     },
   ],
-  // form8Student4Doc: [
-  //   {
-  //     purpose: "",
-  //     fileId: "",
-  //     questionId: "8.4",
-  //     previewUrl: "",
-  //   },
-  //   // {
-  //   //   purpose: "",
-  //   //   fileId: "",
-  //   //   questionId: "8.5",
-  //   //   previewUrl: "",
-  //   // },
-  // ],
 
   // Form 9 - Research & Innovation Outcomes
   // form9External1: "",
@@ -549,17 +499,7 @@ const intialValues = {
   ],
   form9External3: "",
   form9External31: "",
-  // form9External4: "",
-  // form9External41: "",
-  // form9External4Doc: [
-  //   {
-  //     purpose: "",
-  //     fileId: "",
-  //     optionId: "",
-  //     questionId: "9.4",
-  //     previewUrl: "",
-  //   },
-  // ],
+
   form9External5: "",
   form9External51: "",
   form9External5Doc: [
@@ -625,6 +565,7 @@ const intialValues = {
     },
   ],
   form10Field11: [],
+  form10Field11Other: "",
   form10Field12: [],
   form10OtherMeasureDetails: "", // optional
   // form10OtherMeasureFile: null,

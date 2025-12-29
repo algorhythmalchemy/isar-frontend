@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -12,11 +12,11 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
@@ -36,18 +36,13 @@ const FinancialResourcesHSU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
-
-  // const [form4Financial1, errorForm4Financial1] = useField("form4Financial1");
   const [form4Financial12, errorForm4Financial12] =
     useField("form4Financial12");
-  // const [form4Financial13, errorForm4Financial13] =
-  //   useField("form4Financial13");
   const [form4Financial14, errorForm4Financial14] =
     useField("form4Financial14");
   const [form4Financial12Doc, errorForm4Financial12Doc] = useField(
@@ -56,12 +51,8 @@ const FinancialResourcesHSU = ({
   const [form4Financial14Doc, errorForm4Financial14Doc] = useField(
     "form4Financial14Doc"
   );
-
-  // const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial22, errorForm4Financial22] =
     useField("form4Financial22");
-  // const [form4Financial23, errorForm4Financial23] =
-  //   useField("form4Financial23");
   const [form4Financial24, errorForm4Financial24] =
     useField("form4Financial24");
   const [form4Financial21Doc, errorForm4Financial21Doc] = useField(
@@ -101,6 +92,7 @@ const FinancialResourcesHSU = ({
   }, [InstId, FieldId]);
 
   const fetchFinancialResources = async () => {
+    setLoading(true);
     try {
       const res = await getFinancialResourcesManagement(
         InstId,
@@ -185,11 +177,14 @@ const FinancialResourcesHSU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 4.1 Capital Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -202,7 +197,7 @@ const FinancialResourcesHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {"4.1 Ratio of Capital Income Vs Capital Expenditure"}
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -211,9 +206,9 @@ const FinancialResourcesHSU = ({
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -235,7 +230,7 @@ const FinancialResourcesHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -275,22 +270,6 @@ const FinancialResourcesHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -334,9 +313,9 @@ const FinancialResourcesHSU = ({
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.2 The expenditure on various infrastructure like academic infrastructure, library, hostels, laboratory, equipments, residence, amenities, payment of rentals (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -358,7 +337,7 @@ const FinancialResourcesHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -398,22 +377,6 @@ const FinancialResourcesHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -491,7 +454,7 @@ const FinancialResourcesHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.2 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
             </Box>
 
@@ -499,9 +462,9 @@ const FinancialResourcesHSU = ({
               {/* 4.2.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -523,7 +486,7 @@ const FinancialResourcesHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -563,22 +526,6 @@ const FinancialResourcesHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
@@ -622,9 +569,9 @@ const FinancialResourcesHSU = ({
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -646,7 +593,7 @@ const FinancialResourcesHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -686,22 +633,6 @@ const FinancialResourcesHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (
@@ -779,16 +710,16 @@ const FinancialResourcesHSU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.3 Financial Sustainability and Controls")}
+                {"4.3 Financial Sustainability and Controls"}
               </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.3.1 Strategies for financial sustainability and Controls include"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -800,10 +731,10 @@ const FinancialResourcesHSU = ({
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
-                    t("Funds kept for exigencies"),
-                    t("Internal audits"),
-                    t("External/statutory audit"),
-                    t("None of the above"),
+                    "Funds kept for exigencies",
+                    "Internal audits",
+                    "External/statutory audit",
+                    "None of the above",
                   ]}
                 />
               </Grid>

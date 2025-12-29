@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,12 +13,12 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -37,10 +37,9 @@ const ResearchAndInnovationHSU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -59,30 +58,17 @@ const ResearchAndInnovationHSU = ({
   const [form9External3, errorForm9External3] = useField("form9External3");
   const [form9External31, errorForm9External31] = useField("form9External31");
 
-  // const [form9External4, errorForm9External4] = useField("form9External4");
-  // const [form9External41, errorForm9External41] = useField("form9External41");
-  // const [form9External4Doc, errorForm9External4Doc] =
-  //   useField("form9External4Doc");
-
   const [form9External5, errorForm9External5] = useField("form9External5");
   const [form9External51, errorForm9External51] = useField("form9External51");
   const [form9External5Doc, errorForm9External5Doc] =
     useField("form9External5Doc");
-
-  // const [form9External6, errorForm9External6] = useField("form9External6");
   const [form9External61, errorForm9External61] = useField("form9External61");
-  // const [form9External63, errorForm9External63] = useField("form9External63");
   const [form9External64, errorForm9External64] = useField("form9External64");
   const [form9External6Doc, errorForm9External6Doc] =
     useField("form9External6Doc");
-
-  // const [form9External7, errorForm9External7] = useField("form9External7");
   const [form9External71, errorForm9External71] = useField("form9External71");
-  // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
-  // const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
-  // const [form9External76, errorForm9External76] = useField("form9External76");
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
@@ -115,6 +101,7 @@ const ResearchAndInnovationHSU = ({
   }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = async () => {
+    setLoading(true);
     try {
       const res = await getResearchInnovationOutcomes(
         InstId,
@@ -158,20 +145,6 @@ const ResearchAndInnovationHSU = ({
         setFieldValue("form9External3", res?.researchQuality?.highIndex || "0");
 
         setFieldValue("form9External31", res?.researchQuality?.citationIndex);
-
-        // setFieldValue("form9External4", res?.phdsAwarded?.phdsAwardedCount);
-
-        // setFieldValue(
-        //   "form9External41",
-        //   res?.phdsAwarded?.recognizedGuidesCount
-        // );
-
-        // setFieldValue(
-        //   "form9External4Doc",
-        //   res?.phdsAwarded?.supportingDocuments || [
-        //     { purpose: "", fileId: "", questionId: "9.4", previewUrl: "" },
-        //   ]
-        // );
 
         setFieldValue("form9External5", res?.researchFellowships?.jrfSrfCount);
 
@@ -233,11 +206,14 @@ const ResearchAndInnovationHSU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -250,7 +226,7 @@ const ResearchAndInnovationHSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {"9.1 External Research Grants"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -277,9 +253,9 @@ const ResearchAndInnovationHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, international bodies (for non-govt. grants not less than Rs. 1 lakh each) during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -296,9 +272,9 @@ const ResearchAndInnovationHSU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies (for non-govt. grants not less than Rs. 1 lakh each) for research project during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -316,7 +292,7 @@ const ResearchAndInnovationHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -356,22 +332,6 @@ const ResearchAndInnovationHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External1Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External1Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External1Doc.value.length > 1 && (
@@ -446,7 +406,7 @@ const ResearchAndInnovationHSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {"9.2 Research Publications"}
                 </Typography>
                 <HelpTooltip title="Calendar year publications to be considered (Jan-Dec)" />
               </Box>
@@ -461,14 +421,14 @@ const ResearchAndInnovationHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS/PubMed, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -487,14 +447,14 @@ const ResearchAndInnovationHSU = ({
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2.1 Total Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -512,7 +472,7 @@ const ResearchAndInnovationHSU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -554,22 +514,6 @@ const ResearchAndInnovationHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External2Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External2Doc.value.length > 1 && (
@@ -642,15 +586,15 @@ const ResearchAndInnovationHSU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
+              <Typography variant="h6">{"9.3 Research Quality"}</Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.3.1 Institutional h-indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -662,15 +606,15 @@ const ResearchAndInnovationHSU = ({
                     }
                     name={form9External3.name}
                     value={form9External3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.3.2 Institutional citation indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -682,7 +626,7 @@ const ResearchAndInnovationHSU = ({
                     }
                     name={form9External31.name}
                     value={form9External31.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
@@ -724,7 +668,7 @@ const ResearchAndInnovationHSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.4 Research Fellowships")}
+                  {"9.4 Research Fellowships"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -750,14 +694,14 @@ const ResearchAndInnovationHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1 Percentage of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1.1 The number of JRFs and SRFs among the enrolled PhD scholars in the institution during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -769,16 +713,16 @@ const ResearchAndInnovationHSU = ({
                     }
                     name={form9External5.name}
                     value={form9External5.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.4.1.2 Number of PhD Scholars enrolled during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -790,14 +734,14 @@ const ResearchAndInnovationHSU = ({
                     }
                     name={form9External51.name}
                     value={form9External51.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip title="Certified list of JRFs and SRFs, among the enrolled PhD scholars along with the details of the funding agency to be provided" />
                 </Box>
 
@@ -826,22 +770,6 @@ const ResearchAndInnovationHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External5Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External5Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External5Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External5Doc.value.length > 1 && (
@@ -917,7 +845,7 @@ const ResearchAndInnovationHSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.5 Intellectual Property")}
+                  {"9.5 Intellectual Property"}
                 </Typography>
                 <HelpTooltip title="Only those IPR granted in the name of the faculty with the institutional affiliation to the university working during the assessment period to be provided" />
               </Box>
@@ -932,9 +860,9 @@ const ResearchAndInnovationHSU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.5.1 Total number of IPR including published/granted patents, copyrights, trademarks, Geographical Indication (GI) and Design Registrations during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -948,20 +876,18 @@ const ResearchAndInnovationHSU = ({
                   name={form9External61.name}
                   value={form9External61.value}
                   option={[
-                    `No. of IPRs granted ${t(
-                      "patent, copyright, trademark, Geographical Indication (GI), Design Registration"
-                    )}`,
+                    "No. of IPRs granted: patent, copyright, trademark, Geographical Indication (GI), Design Registration",
                     "No. of IPRs published patent, copyright, trademark, Geographical Indication (GI) and Design Registration",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.5.2 Total number of OER contributed in the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -975,14 +901,14 @@ const ResearchAndInnovationHSU = ({
                   name={form9External64.name}
                   value={form9External64.value}
                   option={["No. od OER"]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip title="e-copies of certificate of registration of patents, copyright, trademark, Geographical Indication (GI) and Design Registration" />
                   </Box>
 
@@ -1011,22 +937,6 @@ const ResearchAndInnovationHSU = ({
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveHSUniversityStep({ form9External6Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form9External6Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveHSUniversityStep({ form9External6Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
@@ -1070,7 +980,7 @@ const ResearchAndInnovationHSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.6 Consultancy and Training")}
+                  {"9.6 Consultancy and Training"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1094,16 +1004,16 @@ const ResearchAndInnovationHSU = ({
               </Box>
             </Box>
             {/* <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "9.6.1 Number of consultancy projects/clinical trial projects and their revenue during the last three years"
-              )}
+              }
             </Typography> */}
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.1 Number of consultancy projects/clinical trial projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1124,9 +1034,9 @@ const ResearchAndInnovationHSU = ({
               {/* 9.7.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.2 Revenue generated through consultancy projects/clinical trial projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1147,14 +1057,14 @@ const ResearchAndInnovationHSU = ({
               {/* 9.7.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.3 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.3.1 Number of training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1173,9 +1083,9 @@ const ResearchAndInnovationHSU = ({
               {/* 9.7.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.6.4 Revenue generated through training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -1196,7 +1106,7 @@ const ResearchAndInnovationHSU = ({
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1238,22 +1148,6 @@ const ResearchAndInnovationHSU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveHSUniversityStep({ form9External7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form9External7Doc.value.length > 1 && (
