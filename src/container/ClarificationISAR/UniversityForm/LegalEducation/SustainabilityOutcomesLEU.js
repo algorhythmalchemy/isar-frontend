@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,13 +13,13 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -39,10 +39,9 @@ const SustainabilityOutcomesLEU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -86,6 +85,7 @@ const SustainabilityOutcomesLEU = ({
   }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = async () => {
+    setLoading(true);
     try {
       const res = await getSustainabilityOutcomes(
         InstId,
@@ -126,6 +126,10 @@ const SustainabilityOutcomesLEU = ({
             documents: item,
           }))
         );
+        setFieldValue(
+          "form10Field11Other",
+          res?.waterAndWasteManagement?.otherDetails || ""
+        );
 
         setFieldValue(
           "form10Field12",
@@ -150,11 +154,14 @@ const SustainabilityOutcomesLEU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -167,7 +174,7 @@ const SustainabilityOutcomesLEU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities")}
+                  {"10.1 Community Activities"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -195,9 +202,9 @@ const SustainabilityOutcomesLEU = ({
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -210,9 +217,9 @@ const SustainabilityOutcomesLEU = ({
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -235,9 +242,9 @@ const SustainabilityOutcomesLEU = ({
               {/* 10.1.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -260,14 +267,14 @@ const SustainabilityOutcomesLEU = ({
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -290,9 +297,9 @@ const SustainabilityOutcomesLEU = ({
               {/* 10.1.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -314,7 +321,7 @@ const SustainabilityOutcomesLEU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -354,22 +361,6 @@ const SustainabilityOutcomesLEU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveLEUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveLEUniversityStep({ form10Field10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form10Field10Doc.value.length > 1 && (
@@ -447,15 +438,15 @@ const SustainabilityOutcomesLEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.2 Water Conservation and Waste Management")}
+                {"10.2 Water Conservation and Waste Management"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -466,18 +457,17 @@ const SustainabilityOutcomesLEU = ({
                   QuestionId="10.2"
                   name="form10Field11"
                   value={form10Field11.value}
+                  otherDetailsName="form10Field11Other"
                   options={[
-                    t(
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
-                    ),
-                    t("Waste water recycling and management"),
-                    t("Segregation of Solid Waste at Source"),
-                    t("Bio-Waste Management"),
-                    t("e-Waste Management"),
-                    t("Bio-Medical Waste management"),
-                    t("Paper waste recycling"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Bio-Medical Waste management",
+                    "Paper waste recycling",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -521,7 +511,7 @@ const SustainabilityOutcomesLEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.3 Progressing towards Net Zero")}
+                {"10.3 Progressing towards Net Zero"}
               </Typography>
               <HelpTooltip
                 title={
@@ -539,10 +529,9 @@ const SustainabilityOutcomesLEU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
-                  )}
-                  :
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -555,13 +544,13 @@ const SustainabilityOutcomesLEU = ({
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy"),
-                    t("Biogas plant"),
-                    t("Wheeling to the Grid"),
-                    t("Sensor-based energy conservation"),
-                    t("Use of LED bulbs/ power efficient equipment"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Solar energy",
+                    "Biogas plant",
+                    "Wheeling to the Grid",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -604,15 +593,15 @@ const SustainabilityOutcomesLEU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
+                {"10.4 Green Audits and Initiatives"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -624,11 +613,11 @@ const SustainabilityOutcomesLEU = ({
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    t("Green Audit"),
-                    t("Energy Audit"),
-                    t("Maintaining Clean and Green Campus"),
-                    t("Use of electric vehicles"),
-                    t("None of the above"),
+                    "Green Audit",
+                    "Energy Audit",
+                    "Maintaining Clean and Green Campus",
+                    "Use of electric vehicles",
+                    "None of the above",
                   ]}
                 />
               </Grid>
