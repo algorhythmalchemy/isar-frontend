@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -22,6 +21,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
 
@@ -42,10 +42,9 @@ const ExtendedCurricularSKU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -96,9 +95,10 @@ const ExtendedCurricularSKU = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId, FieldId]);
+  }, [InstId]);
 
   const fetchExtendedCurricular = async () => {
+    setLoading(true);
     try {
       const res = await getExtendedCurricularEngagements(
         InstId,
@@ -106,11 +106,6 @@ const ExtendedCurricularSKU = ({
       );
       if (res) {
         setCountValue(6);
-
-        // setFieldValue(
-        //   "form6Field7",
-        //   res?.sportsParticipation?.percentageOfStudentParticipated
-        // );
 
         setFieldValue(
           "form6Field1",
@@ -200,45 +195,59 @@ const ExtendedCurricularSKU = ({
                 })
               )
         );
-
         setFieldValue(
           "form6Field12",
           res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
         );
+
         setFieldValue(
           "form6Field12Doc",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+
+          res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+            null &&
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              .length > 0
+            ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "6.6.3",
+                  previewUrl: "",
+                },
+              ]
         );
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-          id="6.1"
-          key={"6.1"}
-          ref={Ref}
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
+                {
                   "6.1 Skill Domain-related clubs, activities and Skill festivals/ Skills India competitions/ Skill related Hobbies/Clubs"
-                )}
+                }
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.1.1 Institution has established domain-related clubs and their activities / festivals"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -250,17 +259,11 @@ const ExtendedCurricularSKU = ({
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    t("Skill Clubs"),
-                    t(
-                      "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in such activities conducted by the clubs"
-                    ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Skill Clubs",
+                    "Hackathons, Workshops, Seminars, any other activities/ festivals conducted by the clubs",
+                    "Participation of other institutions in such activities conducted by the clubs",
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -299,13 +302,13 @@ const ExtendedCurricularSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.2 Cultural Clubs and Activities and Festivals ")}
+                {"6.2 Cultural Clubs and Activities and Festivals "}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.2.1 Institution has established cultural clubs")}
+                  {"6.2.1 Institution has established cultural clubs"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -317,17 +320,11 @@ const ExtendedCurricularSKU = ({
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    t("Cultural Clubs"),
-                    t(
-                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in the activities conducted by the clubs"
-                    ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Cultural Clubs",
+                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
+                    "Participation of other institutions in the activities conducted by the clubs",
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -367,16 +364,16 @@ const ExtendedCurricularSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.3 Mental Well-being Clubs and Activities")}
+                {"6.3 Mental Well-being Clubs and Activities"}
               </Typography>
               <HelpTooltip title="Attendance certificates of selected student's and faculty members may be sought during verification" />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.3.1 Activities or clubs involved in promoting mental well being for students/faculty/staff"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -388,12 +385,12 @@ const ExtendedCurricularSKU = ({
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    t("Yoga"),
-                    t("Counselling"),
-                    t("Meditation"),
-                    t("Mentoring"),
-                    t("Availability of trained counsellors"),
-                    t("None of the above"),
+                    "Yoga",
+                    "Counselling",
+                    "Meditation",
+                    "Mentoring",
+                    "Availability of trained counsellors",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -433,7 +430,7 @@ const ExtendedCurricularSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.4 Value-based Education")}
+                {"6.4 Value-based Education"}
               </Typography>
               <HelpTooltip title="Attendance of student participation may be sought during verification" />
             </Box>
@@ -441,16 +438,16 @@ const ExtendedCurricularSKU = ({
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "Activities which focus on inculcating values, ethics, morals, constitutional values, etc. during the last three years."
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -468,9 +465,9 @@ const ExtendedCurricularSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -488,7 +485,7 @@ const ExtendedCurricularSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -529,22 +526,6 @@ const ExtendedCurricularSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form6Field6Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form6Field6Doc: updated })
-                        );
-                      }}
                     />
 
                     {form6Field6Doc.value.length > 1 && (
@@ -619,7 +600,7 @@ const ExtendedCurricularSKU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("6.5 Sports Clubs/Teams and Activities")}
+                  {"6.5 Sports Clubs/Teams and Activities"}
                 </Typography>
                 <HelpTooltip title="sample Certificate of student's participation may be asked during validation" />
               </Box>
@@ -633,9 +614,9 @@ const ExtendedCurricularSKU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -646,9 +627,9 @@ const ExtendedCurricularSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <LevelTableField
                   disabled={
@@ -659,18 +640,13 @@ const ExtendedCurricularSKU = ({
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
-                  ]}
-                  rowHeader={t("Number of students who participated")}
+                  colLabels={["Level", "State", "Regional", "National"]}
+                  rowHeader={"Number of students who participated"}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
                 </Box>
 
@@ -699,22 +675,6 @@ const ExtendedCurricularSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form6Field9Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form6Field9Doc: updated })
-                        );
-                      }}
                     />
 
                     {form6Field9Doc.value.length > 1 && (
@@ -788,7 +748,7 @@ const ExtendedCurricularSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.6 Community Focused Activities")}
+                {"6.6 Community Focused Activities"}
               </Typography>
               <HelpTooltip
                 title={
@@ -808,9 +768,9 @@ const ExtendedCurricularSKU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
-                  )}
+                  }
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -824,31 +784,27 @@ const ExtendedCurricularSKU = ({
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    t("Improved gender ratio"),
-                    t("Improved GER"),
-                    t("Clean Village"),
-                    t("Disease-free village"),
-                    t("Awareness on finiteness of resources"),
-                    t("Constitutional awareness"),
-                    t("Eco-friendly communities/villages"),
-                    t("Improved literacy levels"),
-                    t("Empowered women communities"),
-                    t(
-                      "Local/ regional Skill enhancement activities (surveys, workshops, etc.)"
-                    ),
-                    t("School reach-out programmes"),
-                    t("Energy literacy awareness"),
-                    t("Electoral literacy"),
-                    t(
-                      "Any other to be specified (Social awareness and impact level to be added)"
-                    ),
-                    t("None of the above"),
+                    "Improved gender ratio",
+                    "Improved GER",
+                    "Clean Village",
+                    "Disease-free village",
+                    "Awareness on finiteness of resources",
+                    "Constitutional awareness",
+                    "Eco-friendly communities/villages",
+                    "Improved literacy levels",
+                    "Empowered women communities",
+                    "Local/ regional Skill enhancement activities (surveys, workshops, etc.)",
+                    "School reach-out programmes",
+                    "Energy literacy awareness",
+                    "Electoral literacy",
+                    "Any other to be specified (Social awareness and impact level to be added)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.6.2 Health and Hygiene-related activities")}
+                  {"6.6.2 Health and Hygiene-related activities"}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -861,14 +817,15 @@ const ExtendedCurricularSKU = ({
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    t("Medical camps"),
-                    t("Blood donation camps"),
-                    t("Promoting village sports"),
-                    t("Educating rural students"),
-                    t("None of the above"),
+                    "Medical camps",
+                    "Blood donation camps",
+                    "Promoting village sports",
+                    "Educating rural students",
+                    "None of the above",
                   ]}
                 />
               </Grid>
+
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
                   6.6.3 Adoption of villages (such as UBA)
@@ -876,7 +833,7 @@ const ExtendedCurricularSKU = ({
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm6Field5.touched && errorForm6Field5.error
+                    errorForm6Field12.touched && errorForm6Field12.error
                   )}
                 >
                   <YesNoField
@@ -888,31 +845,44 @@ const ExtendedCurricularSKU = ({
                     name={form6Field12.name}
                     value={form6Field12.value}
                   />
-                  {errorForm6Field5.touched && errorForm6Field5.error && (
-                    <FormHelperText>{errorForm6Field5.error}</FormHelperText>
+                  {errorForm6Field12.touched && errorForm6Field12.error && (
+                    <FormHelperText>{errorForm6Field12.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form6Field12?.value?.toString() == "true" && (
+
+                {values.form6Field12?.toString() === "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                     </Box>
-                    <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          disabled={
+                            disabled ||
+                            QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="upload supporting document"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>

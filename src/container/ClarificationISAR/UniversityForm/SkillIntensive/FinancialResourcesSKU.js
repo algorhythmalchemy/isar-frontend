@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -12,11 +12,11 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
@@ -36,10 +36,9 @@ const FinancialResourcesSKU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -101,6 +100,7 @@ const FinancialResourcesSKU = ({
   }, [InstId, FieldId]);
 
   const fetchFinancialResources = async () => {
+    setLoading(true);
     try {
       const res = await getFinancialResourcesManagement(
         InstId,
@@ -185,11 +185,14 @@ const FinancialResourcesSKU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 4.1 Capital Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -202,7 +205,7 @@ const FinancialResourcesSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Capital Income Vs Capital Expenditure")}
+                {"4.1 Ratio of Capital Income Vs Capital Expenditure"}
               </Typography>
               <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
@@ -211,23 +214,10 @@ const FinancialResourcesSKU = ({
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1 The amount received towards Capital- Government grants, management contributions, loans, endowments, etc. (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -248,7 +238,7 @@ const FinancialResourcesSKU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -288,22 +278,6 @@ const FinancialResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial12Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial12Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial12Doc.value.length > 1 && (
@@ -347,23 +321,10 @@ const FinancialResourcesSKU = ({
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.2 The expenditure on infrastructure like Instructional building, academic infrastructure including library, hostels, laboratory, workshops, centers of excellence, equipment, residence, amenities, payment of rentals (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
-                >
-                  <InputTextField
-                    name={form4Financial13.name}
-                    value={form4Financial13.value}
-                    label=""
-                  />
-                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
-                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -384,7 +345,7 @@ const FinancialResourcesSKU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -424,22 +385,6 @@ const FinancialResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial14Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial14Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial14Doc.value.length > 1 && (
@@ -517,7 +462,7 @@ const FinancialResourcesSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.2 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.2 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
             </Box>
 
@@ -525,23 +470,10 @@ const FinancialResourcesSKU = ({
               {/* 4.2.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.1 The revenue income from multiple sources like Fees, skill/ other schemes of central or state Governments, R&D grants, Salary Grants, CSR funds, Alumni contribution, Consultancy, Endowments, Donations, Scholarships, etc. (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial2.touched && errorForm4Financial2.error)}
-                >
-                  <InputTextField
-                    name={form4Financial2.name}
-                    value={form4Financial2.value}
-                    label=""
-                  />
-                  {errorForm4Financial2.touched && errorForm4Financial2.error && (
-                    <FormHelperText>{errorForm4Financial2.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -562,7 +494,7 @@ const FinancialResourcesSKU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -602,22 +534,6 @@ const FinancialResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial21Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial21Doc.value.length > 1 && (
@@ -661,23 +577,10 @@ const FinancialResourcesSKU = ({
               {/* 4.2.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.2.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial2.touched && errorForm4Financial2.error)}
-                >
-                  <InputTextField
-                    name={form4Financial2.name}
-                    value={form4Financial2.value}
-                    label=""
-                  />
-                  {errorForm4Financial2.touched && errorForm4Financial2.error && (
-                    <FormHelperText>{errorForm4Financial2.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -698,7 +601,7 @@ const FinancialResourcesSKU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -738,22 +641,6 @@ const FinancialResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form4Financial22Doc: updated })
-                        );
-                      }}
                     />
 
                     {form4Financial22Doc.value.length > 1 && (
@@ -831,16 +718,16 @@ const FinancialResourcesSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.3 Financial Sustainability and Controls")}
+                {"4.3 Financial Sustainability and Controls"}
               </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.3.1 Strategies for financial sustainability and Controls include"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -852,10 +739,10 @@ const FinancialResourcesSKU = ({
                   name="form4Financial3"
                   value={form4Financial3.value}
                   options={[
-                    t("Funds kept for exigencies"),
-                    t("Internal audits"),
-                    t("External/statutory audit"),
-                    t("None of the above"),
+                    "Funds kept for exigencies",
+                    "Internal audits",
+                    "External/statutory audit",
+                    "None of the above",
                   ]}
                 />
               </Grid>

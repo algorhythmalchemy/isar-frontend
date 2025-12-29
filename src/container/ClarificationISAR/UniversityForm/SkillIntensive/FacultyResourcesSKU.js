@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,12 +13,12 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
@@ -38,10 +38,9 @@ const FacultyResourcesSKU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -96,6 +95,7 @@ const FacultyResourcesSKU = ({
   }, [InstId, FieldId]);
 
   const fetchFacultyResources = async () => {
+    setLoading(true);
     try {
       const res = await getFacultyResources(
         InstId,
@@ -103,16 +103,6 @@ const FacultyResourcesSKU = ({
       );
       if (res) {
         setCountValue(3);
-
-        // Faculty-Student Ratio
-        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-
-        // 2.2.1 Percentage of teachers with doctoral degrees
-        // setFieldValue(
-        //   "form2Faculty2",
-        //   res?.facultyQualityDoctoralDto
-        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty3",
           res?.facultyQualityDoctoralDto
@@ -125,11 +115,6 @@ const FacultyResourcesSKU = ({
           ]
         );
 
-        // 2.2.2 Average Experience
-        // setFieldValue(
-        //   "form2Faculty5",
-        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-        // );
         setFieldValue(
           "form2Faculty6",
           res?.facultyQualityExperienceDto
@@ -142,12 +127,6 @@ const FacultyResourcesSKU = ({
           ]
         );
 
-        // 2.3.1 Teachers in development programs
-        // setFieldValue(
-        //   "form2Faculty8",
-        //   res?.facultyDevelopmentDto
-        //     ?.teachersInDevelopmentProgramsPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty9",
           res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -159,12 +138,6 @@ const FacultyResourcesSKU = ({
           ]
         );
 
-        // 2.3.2 Faculty Sponsored for Training
-        // setFieldValue(
-        //   "form2Faculty11",
-        //   res?.facultyDevelopmentTrainingDto
-        //     ?.facultySponsoredForTrainingPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty12",
           res?.facultyDevelopmentTrainingDto
@@ -193,11 +166,14 @@ const FacultyResourcesSKU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 2.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -210,7 +186,7 @@ const FacultyResourcesSKU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {"2.1 Faculty-Student Ratio"}
               </Typography>
             </Box>
             <FormControl component="fieldset">
@@ -235,7 +211,7 @@ const FacultyResourcesSKU = ({
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -264,14 +240,14 @@ const FacultyResourcesSKU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
-                  )}
+                  }
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -283,9 +259,9 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers (including Trainers/Instructors) with Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -296,13 +272,13 @@ const FacultyResourcesSKU = ({
                     }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -341,22 +317,6 @@ const FacultyResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty4Doc.value.length > 1 && (
@@ -398,12 +358,12 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {"2.2.2 Average Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2 Average teaching experience of all the full-time teachers (including Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -414,9 +374,9 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching experience of all the full-time teachers (including Trainers/Instructors) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -433,7 +393,7 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -472,22 +432,6 @@ const FacultyResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty7Doc.value.length > 1 && (
@@ -529,12 +473,12 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.3 Average Industry Experience")}
+                  {"2.2.3 Average Industry Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.3 Average Industry experience of all the full-time teachers (including, Trainers/Instructors) including previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -545,9 +489,9 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.3.1 Total Industry experience of all the full-time teachers for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -564,7 +508,7 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -603,22 +547,6 @@ const FacultyResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty16Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty16Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty16Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty16Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty16Doc.value.length > 1 && (
@@ -697,7 +625,7 @@ const FacultyResourcesSKU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -723,9 +651,9 @@ const FacultyResourcesSKU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty (including, Trainers/Instructors) attended training programmes (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -737,9 +665,9 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "2.3.1.1  Number of full-time teachers (including Trainers/Instructors) who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
-                  )}
+                  {
+                    "2.3.1.1 Number of full-time teachers (including Trainers/Instructors) who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years."
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -756,7 +684,7 @@ const FacultyResourcesSKU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -796,22 +724,6 @@ const FacultyResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty10Doc.value.length > 1 && (
@@ -851,25 +763,11 @@ const FacultyResourcesSKU = ({
                   </Box>
                 ))}
               </Grid>
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "2.3.2 Number of faculty members (including, Trainers/Instructors) sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty11.name}
-                    value={form2Faculty11.value}
-                  />
-                </FormControl>
-              </Grid> */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2 Number of faculty members (including, Trainers/Instructors) sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -887,7 +785,7 @@ const FacultyResourcesSKU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -927,22 +825,6 @@ const FacultyResourcesSKU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveSKUniversityStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
                     />
 
                     {form2Faculty13Doc.value.length > 1 && (
