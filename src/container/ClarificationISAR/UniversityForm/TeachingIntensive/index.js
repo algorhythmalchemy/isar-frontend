@@ -12,9 +12,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-import * as Yup from "yup";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -27,7 +25,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import { useAuth } from "@/context/AuthContext";
@@ -67,7 +64,6 @@ export default function TeachingIntensiveU({
   SectinKey,
   FieldId,
 }) {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -76,6 +72,7 @@ export default function TeachingIntensiveU({
   const { currentStep, valuesA, valuesB } = useSelector(
     (s) => s.isarqualityform
   );
+  const [loading, setLoading] = useState(false);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -94,6 +91,8 @@ export default function TeachingIntensiveU({
     const payload = {
       status: "r2-marking-pending",
     };
+    setLoading(true);
+
     try {
       const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
@@ -117,10 +116,13 @@ export default function TeachingIntensiveU({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const sectionRefs = useRef({});
+
   // Group sections under headings
   const sectionGroups = [
     {
@@ -200,7 +202,7 @@ export default function TeachingIntensiveU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularTEIU,
           setCount: setExtendedFormCount,
@@ -210,7 +212,7 @@ export default function TeachingIntensiveU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
           form: GovernanceAndAdministrationTEIU,
           setCount: setGovernanceFormCount,
@@ -225,7 +227,7 @@ export default function TeachingIntensiveU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 3,
           total: studentOutcomesFormCount,
           form: StudentOutcomesTEIU,
           setCount: setStudentOutcomesFormCount,
@@ -245,7 +247,7 @@ export default function TeachingIntensiveU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesTEIU,
           setCount: setSustainabilityFormCount,
@@ -265,6 +267,8 @@ export default function TeachingIntensiveU({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -285,10 +289,13 @@ export default function TeachingIntensiveU({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -298,23 +305,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setCurriculumFormCount(8);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -324,23 +334,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setFacultyFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -350,23 +363,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setInfrastructureFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -376,23 +392,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setFinancialFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -402,23 +421,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setLearningTeachingFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -428,23 +450,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setExtendedFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -454,23 +479,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setGovernanceFormCount(10);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -478,25 +506,28 @@ export default function TeachingIntensiveU({
         API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
-        setStudentOutcomesFormCount(4);
+        setStudentOutcomesFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -506,23 +537,26 @@ export default function TeachingIntensiveU({
       if (res) {
         setResearchInnovationFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -532,19 +566,21 @@ export default function TeachingIntensiveU({
       if (res) {
         setSustainabilityFormCount(4);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -575,7 +611,7 @@ export default function TeachingIntensiveU({
         sd_lastThreeYearTeachersWithoutRepeatCount: stepValues?.form0Field3Doc,
       };
       submitCurriculumForm0(payload);
-    } else if (currentStep == 0) {
+    } else if (currentStep == 1) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
@@ -631,6 +667,7 @@ export default function TeachingIntensiveU({
         },
         indianKnowledgeSystem: {
           id: "1.6",
+          otherDetails: stepValues?.form1Curriculum6Other,
           promotionMethodDocuments: [
             {
               optionId: stepValues?.form1Curriculum6?.map((item) =>
@@ -654,7 +691,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitCurriculumForm1(form1PayLoad);
-    } else if (currentStep == 1) {
+    } else if (currentStep == 2) {
       // Faculty Resources Form
       const form2PayLoad = {
         facultyQualityDoctoralDto: {
@@ -683,7 +720,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitFacultyResourcesForm2(form2PayLoad);
-    } else if (currentStep == 2) {
+    } else if (currentStep == 3) {
       // Infrastructure Form
       const form3PayLoad = {
         physicalInfrastructure: {
@@ -818,7 +855,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitInfrastructureForm3(form3PayLoad);
-    } else if (currentStep == 3) {
+    } else if (currentStep == 4) {
       // Financial Resource & Management Form
       const form4PayLoad = {
         capitalData: {
@@ -856,7 +893,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (currentStep == 4) {
+    } else if (currentStep == 5) {
       // Learning & Teaching Form
       const form5PayLoad = {
         pedagogicalApproaches: {
@@ -934,7 +971,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitLearningTeachingForm5(form5PayLoad);
-    } else if (currentStep == 5) {
+    } else if (currentStep == 6) {
       // Extended Curricular Engagements Form
       const form6PayLoad = {
         domainRelatedEngagements: {
@@ -1002,14 +1039,14 @@ export default function TeachingIntensiveU({
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
       };
       submitExtendedCurricularForm6(form6PayLoad);
-    } else if (currentStep == 6) {
+    } else if (currentStep == 7) {
       // Governance and Administration Form
       const form7Payload = {
         institutionalDevelopmentPlan: {
@@ -1105,7 +1142,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitGovernanceAndAdministrationForm7(form7Payload);
-    } else if (currentStep == 7) {
+    } else if (currentStep == 8) {
       // Student Outcomes Form
       const form8Payload = {
         studentEnrollment: {
@@ -1136,7 +1173,7 @@ export default function TeachingIntensiveU({
         // },
       };
       submitStudentOutcomesForm8(form8Payload);
-    } else if (currentStep == 8) {
+    } else if (currentStep == 9) {
       // Research & Innovation Outcomes Form
       const form9Payload = {
         externalResearchGrants: {
@@ -1189,7 +1226,7 @@ export default function TeachingIntensiveU({
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (currentStep == 9) {
+    } else if (currentStep == 10) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
@@ -1206,6 +1243,7 @@ export default function TeachingIntensiveU({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1240,6 +1278,8 @@ export default function TeachingIntensiveU({
 
   return (
     <>
+      {loading && <NaaCLoader />}
+
       <Formik
         initialValues={{
           ...intialvalues,

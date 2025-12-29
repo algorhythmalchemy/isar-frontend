@@ -1,7 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
@@ -14,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
@@ -23,6 +21,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
@@ -101,10 +100,9 @@ const InfrastructureTEIU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
@@ -188,6 +186,7 @@ const InfrastructureTEIU = ({
   }, [InstId, FieldId]);
 
   const fetchInfrastructure = async () => {
+    setLoading(true);
     try {
       const res = await getInfrastructure(
         InstId,
@@ -327,11 +326,14 @@ const InfrastructureTEIU = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -344,14 +346,14 @@ const InfrastructureTEIU = ({
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
+                {"3.1 Physical Infrastructure"}
               </Typography>
             </Box>
 
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
+              {
                 "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
 
             {/* Essential Facilities Table */}
@@ -359,7 +361,7 @@ const InfrastructureTEIU = ({
               variant="subtitle1"
               sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             <FacilitiesTable
               disabled={
@@ -382,7 +384,7 @@ const InfrastructureTEIU = ({
               variant="subtitle1"
               sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
             >
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             <FacilitiesTable2
               disabled={
@@ -435,18 +437,16 @@ const InfrastructureTEIU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.2 Learning Resources"}</Typography>
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
 
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 <AutoFieldText
                   name={form3Infrastructure2.name}
@@ -456,9 +456,9 @@ const InfrastructureTEIU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -471,15 +471,15 @@ const InfrastructureTEIU = ({
                   option={[
                     "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -492,7 +492,7 @@ const InfrastructureTEIU = ({
                   option={[
                     "Total revenue expenditure excluding salary (INR in Lakhs)",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                   InputMode="decimal"
                   Pattern="[0-9]*[.,]?[0-9]*"
                 />
@@ -500,7 +500,7 @@ const InfrastructureTEIU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -542,23 +542,6 @@ const InfrastructureTEIU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure2Doc.value.length > 1 && (
@@ -637,14 +620,12 @@ const InfrastructureTEIU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.3 Research Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.3 Research Resources"}</Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "3.3.1 Research resources available at the institution during the last three years"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               disabled={
@@ -656,14 +637,14 @@ const InfrastructureTEIU = ({
               value={form3Infrastructure3.value}
               otherDetailsName="form3Infrastructure3Other"
               options={[
-                t("e – journals / consortia membership/subscription"),
-                t("Membership/subscription of e – Shodh Sindhu"),
-                t("Discipline-specific Databases"),
-                t("Plagiarism Check software"),
-                t("Licensed statistical software"),
-                t("Discipline-specific simulation software"),
-                t("Any other to be specified"),
-                t("None of the above"),
+                "e – journals / consortia membership/subscription",
+                "Membership/subscription of e – Shodh Sindhu",
+                "Discipline-specific Databases",
+                "Plagiarism Check software",
+                "Licensed statistical software",
+                "Discipline-specific simulation software",
+                "Any other to be specified",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
@@ -702,28 +683,28 @@ const InfrastructureTEIU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">{"3.4 IT Infrastructure"}</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              {t(
-                "The IT infrastructure facilities available in the institution viz:"
-              )}
+              {
+                "The IT infrastructure facilities available in the institution viz"
+              }
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure4.name}
                     value={form3Infrastructure4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
@@ -734,9 +715,9 @@ const InfrastructureTEIU = ({
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  {t(
+                  {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -747,9 +728,9 @@ const InfrastructureTEIU = ({
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -773,7 +754,7 @@ const InfrastructureTEIU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -813,23 +794,6 @@ const InfrastructureTEIU = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
                     />
 
                     {form3Infrastructure4Doc.value.length > 1 && (
@@ -909,13 +873,13 @@ const InfrastructureTEIU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.5 Divyangjan-friendly Facilities")}
+                {"3.5 Divyangjan-friendly Facilities"}
               </Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               disabled={
@@ -926,20 +890,12 @@ const InfrastructureTEIU = ({
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
-                ),
-                t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                ),
-                t("None of the above"),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.5"]?.review2?.reviewer2Decision == "rejected" &&
@@ -977,12 +933,10 @@ const InfrastructureTEIU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.6 Innovation Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.6 Innovation Resources"}</Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{"3.6.1 Availability of"}</Typography>
             <MultiSelectCheckboxField
               QuestionId="3.6"
               disabled={
@@ -992,9 +946,9 @@ const InfrastructureTEIU = ({
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
               options={[
-                t("Innovation/tinkering labs"),
-                t("Any other, please specify"),
-                t("None of the above"),
+                "Innovation/tinkering labs",
+                "Any other, please specify",
+                "None of the above",
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />
