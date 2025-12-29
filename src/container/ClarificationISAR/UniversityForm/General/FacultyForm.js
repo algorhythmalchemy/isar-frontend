@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -19,6 +19,7 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
@@ -37,10 +38,10 @@ const FacultyForm = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -90,6 +91,7 @@ const FacultyForm = ({
   }, [InstId, FieldId]);
 
   const fetchFacultyResources = async () => {
+    setLoading(true);
     try {
       const res = await getFacultyResources(
         InstId,
@@ -98,15 +100,6 @@ const FacultyForm = ({
       if (res) {
         setCountValue(3);
 
-        // Faculty-Student Ratio
-        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-
-        // 2.2.1 Percentage of teachers with doctoral degrees
-        // setFieldValue(
-        //   "form2Faculty2",
-        //   res?.facultyQualityDoctoralDto
-        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty3",
           res?.facultyQualityDoctoralDto
@@ -119,11 +112,6 @@ const FacultyForm = ({
           ]
         );
 
-        // 2.2.2 Average Experience
-        // setFieldValue(
-        //   "form2Faculty5",
-        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-        // );
         setFieldValue(
           "form2Faculty6",
           res?.facultyQualityExperienceDto
@@ -136,12 +124,6 @@ const FacultyForm = ({
           ]
         );
 
-        // 2.3.1 Teachers in development programs
-        // setFieldValue(
-        //   "form2Faculty8",
-        //   res?.facultyDevelopmentDto
-        //     ?.teachersInDevelopmentProgramsPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty9",
           res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -153,12 +135,6 @@ const FacultyForm = ({
           ]
         );
 
-        // 2.3.2 Faculty Sponsored for Training
-        // setFieldValue(
-        //   "form2Faculty11",
-        //   res?.facultyDevelopmentTrainingDto
-        //     ?.facultySponsoredForTrainingPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty12",
           res?.facultyDevelopmentTrainingDto
@@ -175,11 +151,14 @@ const FacultyForm = ({
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 2.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -192,7 +171,7 @@ const FacultyForm = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Faculty-Student Ratio")}
+                {"2.1 Faculty-Student Ratio"}
               </Typography>
             </Box>
 
@@ -219,7 +198,7 @@ const FacultyForm = ({
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -247,14 +226,14 @@ const FacultyForm = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
-                  )}
+                  }
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -266,9 +245,9 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -279,13 +258,13 @@ const FacultyForm = ({
                     }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -325,18 +304,6 @@ const FacultyForm = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
-                      }}
                     />
 
                     {form2Faculty4Doc.value.length > 1 && (
@@ -378,12 +345,12 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {"2.2.2 Average Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -394,9 +361,9 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -413,7 +380,7 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -453,18 +420,6 @@ const FacultyForm = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty7Doc: updated }));
-                      }}
                     />
 
                     {form2Faculty7Doc.value.length > 1 && (
@@ -543,7 +498,7 @@ const FacultyForm = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -569,9 +524,9 @@ const FacultyForm = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -583,9 +538,9 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -602,7 +557,7 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -642,18 +597,6 @@ const FacultyForm = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty10Doc: updated }));
-                      }}
                     />
 
                     {form2Faculty10Doc.value.length > 1 && (
@@ -696,9 +639,9 @@ const FacultyForm = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -710,9 +653,9 @@ const FacultyForm = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -730,7 +673,7 @@ const FacultyForm = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -770,18 +713,6 @@ const FacultyForm = ({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
-                      }}
                     />
 
                     {form2Faculty13Doc.value.length > 1 && (
