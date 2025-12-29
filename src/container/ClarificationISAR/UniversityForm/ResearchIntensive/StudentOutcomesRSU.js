@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -9,13 +9,13 @@ import Typography from "@mui/material/Typography";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
+import NaaCLoader from "@/components/NaaCLoader";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
@@ -35,10 +35,9 @@ const StudentOutcomesRSU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -75,22 +74,14 @@ const StudentOutcomesRSU = ({
   }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = async () => {
+    setLoading(true);
     try {
       const res = await getStudentOutcomes(
         InstId,
         API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
-        setCountValue(4);
-
-        // setFieldValue(
-        //   "form8Student1",
-        //   res?.studentEnrollment?.studentsEnrollmentPercentage
-        // );
-        // setFieldValue(
-        //   "form8Student2",
-        //   res?.graduateProgression?.graduateProgressionPercentage
-        // );
+        setCountValue(3);
 
         setFieldValue("form8Student12", [
           res?.studentEnrollment?.studentsAdmitted || {
@@ -180,32 +171,17 @@ const StudentOutcomesRSU = ({
             },
           ]
         );
-
-        // setFieldValue(
-        //   "form8Student4Doc",
-        //   res?.learningExperienceSurvey?.supportingDocuments || [
-        //     {
-        //       purpose: "",
-        //       fileId: "",
-        //       questionId: "8.4",
-        //       previewUrl: "",
-        //     },
-        //     // {
-        //     //   purpose: "",
-        //     //   fileId: "",
-        //     //   questionId: "8.5",
-        //     //   previewUrl: "",
-        //     // },
-        //   ]
-        // );
       }
     } catch (err) {
       console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -217,9 +193,7 @@ const StudentOutcomesRSU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.1 Student Enrollment")}
-              </Typography>
+              <Typography variant="h6">{"8.1 Student Enrollment"}</Typography>
               <HelpTooltip
                 title={
                   <ul>
@@ -234,9 +208,9 @@ const StudentOutcomesRSU = ({
               />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "8.1.1 Percentage of students admitted (including Ph.D and 4 year degree Programmes) in the first year of various programmes against the sanctioned seats, during the last three years"
-              )}
+              }
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -246,9 +220,9 @@ const StudentOutcomesRSU = ({
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.1 Total number students admitted (including Ph.D and 4 year degree Programmes) in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -267,9 +241,9 @@ const StudentOutcomesRSU = ({
             </Box>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.2 Total number of sanctioned seats (including Ph.D and 4 year degree Programmes) in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -288,9 +262,9 @@ const StudentOutcomesRSU = ({
 
             <Box>
               <Typography>
-                {t(
+                {
                   "8.1.2 Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years"
-                )}
+                }
               </Typography>
               <FormControl sx={{ mb: 3 }}>
                 <InputTextField
@@ -301,14 +275,14 @@ const StudentOutcomesRSU = ({
                   }
                   name={form8Student14.name}
                   value={form8Student14.value}
-                  label={t("Please Enter Number")}
+                  label={"Please Enter Number"}
                 />
               </FormControl>
             </Box>
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -348,22 +322,6 @@ const StudentOutcomesRSU = ({
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(
-                        saveRSUniversityStep({ form8Student1Doc: updated })
-                      );
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(
-                        saveRSUniversityStep({ form8Student1Doc: updated })
-                      );
-                    }}
                   />
                 </Box>
               ))}
@@ -406,7 +364,7 @@ const StudentOutcomesRSU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("8.2 Graduate Progression")}
+                  {"8.2 Graduate Progression"}
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
               </Box>
@@ -418,9 +376,9 @@ const StudentOutcomesRSU = ({
               </Box>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "8.2.1 Percentage of graduates progressing to higher education/ placement /employment, self-employment /entrepreneur/research and social work during the last three years"
-              )}
+              }
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -430,9 +388,9 @@ const StudentOutcomesRSU = ({
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
-                )}
+                }
               </Typography>
 
               <FinancialYearField
@@ -453,9 +411,9 @@ const StudentOutcomesRSU = ({
             </Box>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.2 Number of students graduated year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -513,22 +471,6 @@ const StudentOutcomesRSU = ({
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="upload supporting document"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(
-                        saveRSUniversityStep({ form8Student2Doc: updated })
-                      );
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(
-                        saveRSUniversityStep({ form8Student2Doc: updated })
-                      );
-                    }}
                   />
                 </Box>
               ))}
@@ -570,9 +512,9 @@ const StudentOutcomesRSU = ({
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
-                )}
+                }
               </Typography>
               <HelpTooltip title="Only awards received from or in collaboration with universities, government and certified associations to be considered" />
             </Box>
@@ -580,9 +522,9 @@ const StudentOutcomesRSU = ({
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.3.1 Number of external academic awards and recognitions received by the students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
@@ -594,15 +536,15 @@ const StudentOutcomesRSU = ({
                     }
                     name={form8Student3.name}
                     value={form8Student3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.3.2 Number of external awards/ medals for extended curricular activities and sports at Inter-University/State/National events for students during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
@@ -615,14 +557,14 @@ const StudentOutcomesRSU = ({
                     }
                     name={form8Student31.name}
                     value={form8Student31.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip title="Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students" />
                   </Box>
 
@@ -651,22 +593,6 @@ const StudentOutcomesRSU = ({
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveRSUniversityStep({ form8Student3Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveRSUniversityStep({ form8Student3Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
@@ -697,84 +623,6 @@ const StudentOutcomesRSU = ({
           </CardContent>
         </Card>
       </Grid>
-
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t(
-                    "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
-                </Typography>
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.4"}
-                  attributeType={"university"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  {t(
-                    "8.4.1 Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
-                  )}
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                  </Box>
-
-                  {form8Student4Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"8.4"}
-                        nameFile={`form8Student4Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student4Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="upload supporting document"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveRSUniversityStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveRSUniversityStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

@@ -7,13 +7,13 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+
 import CheckIcon from "@mui/icons-material/Check";
 
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-import * as Yup from "yup";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -66,13 +66,13 @@ export default function ResearchIntensiveU({
   SectinKey,
   FieldId,
 }) {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
   const { currentStep } = useSelector((s) => s.isarqualityform);
+  const [loading, setLoading] = useState(false);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -105,6 +105,7 @@ export default function ResearchIntensiveU({
   }, [currentStep]);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
     const payload = {
       status: "r2-marking-pending",
     };
@@ -131,10 +132,13 @@ export default function ResearchIntensiveU({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const sectionRefs = useRef({});
+
   // Group sections under headings
   const sectionGroups = [
     {
@@ -239,7 +243,7 @@ export default function ResearchIntensiveU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 4,
+          questions: 3,
           total: studentOutcomesFormCount,
           form: StudentOutcomesRSU,
           setCount: setStudentOutcomesFormCount,
@@ -279,6 +283,7 @@ export default function ResearchIntensiveU({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -289,159 +294,181 @@ export default function ResearchIntensiveU({
         setCurriculumFormCount(3);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setCurriculumFormCount(8);
         // dispatch(setStep(null))
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setFacultyFormCount(3);
         // dispatch(setStep(null));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setInfrastructureFormCount(6);
         // dispatch(setStep(null));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setFinancialFormCount(3);
         // dispatch(setStep(null));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
+
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setLearningTeachingFormCount(7);
         // dispatch(setStep(null));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setExtendedFormCount(7);
@@ -450,25 +477,28 @@ export default function ResearchIntensiveU({
     } catch (error) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setGovernanceFormCount(7);
@@ -477,25 +507,28 @@ export default function ResearchIntensiveU({
     } catch (error) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setStudentOutcomesFormCount(10);
@@ -504,52 +537,58 @@ export default function ResearchIntensiveU({
     } catch (error) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setResearchInnovationFormCount(7);
         // dispatch(setStep(null));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
         InstId,
-        API_VARIANT_TYPE?.HS_UNIVERSITY
+        API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
         setSustainabilityFormCount(7);
@@ -558,19 +597,20 @@ export default function ResearchIntensiveU({
     } catch (error) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
-
   const handleNext = (stepValues, { setSubmitting }) => {
     if (currentStep == 0) {
       const payload = {
@@ -610,15 +650,15 @@ export default function ResearchIntensiveU({
           id: "1.1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           researchFocus: {
             id: "1.1.2",
             supportingDocuments:
               stepValues?.form1Curriculum112 === "true"
-                ? [stepValues?.form1Curriculum112Doc]
-                : null,
+                ? stepValues?.form1Curriculum112Doc
+                : [],
             isResearchFocus: stepValues?.form1Curriculum112,
           },
         },
@@ -1050,8 +1090,8 @@ export default function ResearchIntensiveU({
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1276,6 +1316,7 @@ export default function ResearchIntensiveU({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1310,6 +1351,8 @@ export default function ResearchIntensiveU({
 
   return (
     <>
+      {loading && <NaaCLoader />}
+
       <Formik
         initialValues={{
           ...intialValues,

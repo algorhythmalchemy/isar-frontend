@@ -76,20 +76,52 @@ export const stepSchemas = [
   // Form 1 Validations
   Yup.object().shape({
     form1Curriculum1: Yup.boolean().required("Please select Yes or No"),
-    form1Curriculum1Doc: Yup.object().shape({
-      purpose: Yup.string().when("form1Curriculum1", {
-        is: true,
-        then: (schema) =>
-          schema.required("Purpose is required when curriculum is selected"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      fileId: Yup.string().when("form1Curriculum1", {
-        is: true,
-        then: (schema) => schema.required("Please upload a file"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      questionId: Yup.string(), // keep as is, since static
-      previewUrl: Yup.string(), // optional preview URL
+    form1Curriculum1Doc: Yup.array().when("form1Curriculum1", {
+      is: true,
+      then: () =>
+        Yup.array()
+          .of(
+            Yup.object().shape({
+              purpose: Yup.string().required(
+                "Purpose is required when selected"
+              ),
+
+              fileId: Yup.string().required("Please upload a file"),
+            })
+          )
+          .min(1, "At least one document is required"),
+
+      otherwise: () =>
+        Yup.array().of(
+          Yup.object().shape({
+            purpose: Yup.string().notRequired(),
+            fileId: Yup.string().notRequired(),
+          })
+        ),
+    }),
+    form1Curriculum112: Yup.boolean().required("Please select Yes or No"),
+    form1Curriculum112Doc: Yup.array().when("form1Curriculum112", {
+      is: true,
+      then: () =>
+        Yup.array()
+          .of(
+            Yup.object().shape({
+              purpose: Yup.string().required(
+                "Purpose is required when selected"
+              ),
+
+              fileId: Yup.string().required("Please upload a file"),
+            })
+          )
+          .min(1, "At least one document is required"),
+
+      otherwise: () =>
+        Yup.array().of(
+          Yup.object().shape({
+            purpose: Yup.string().notRequired(),
+            fileId: Yup.string().notRequired(),
+          })
+        ),
     }),
     form1Curriculum2: Yup.array()
       .min(1, "Please select at least one option.")
@@ -241,6 +273,28 @@ export const stepSchemas = [
   }),
   // Form 2 Validations
   Yup.object().shape({
+    form2Faculty2231: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form2Faculty223Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form2Faculty2331: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
+    form2Faculty233Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form2Faculty3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -439,6 +493,52 @@ export const stepSchemas = [
   }),
   // Form 4 Validations
   Yup.object().shape({
+    form4Financial4221: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
+    form4Financial422Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
+    form4Financial4231: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
+    form4Financial423Doc: Yup.array()
+      .of(
+        Yup.object().shape({
+          fileId: Yup.string().required("Please upload a file"),
+          previewUrl: Yup.string().required(),
+        })
+      )
+      .min(1, "At least one supporting document is required"),
     form4Financial12: Yup.array()
       .of(
         Yup.object().shape({
@@ -968,20 +1068,28 @@ export const stepSchemas = [
         })
       ),
     form6Field12: Yup.boolean().required("Please select Yes or No"),
-    form6Field12Doc: Yup.object().shape({
-      purpose: Yup.string().when("form6Field12", {
-        is: true,
-        then: (schema) =>
-          schema.required("Purpose is required when it is selected"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      fileId: Yup.string().when("form6Field12", {
-        is: true,
-        then: (schema) => schema.required("Please upload a file"),
-        otherwise: (schema) => schema.notRequired(),
-      }),
-      questionId: Yup.string(),
-      previewUrl: Yup.string(),
+    form6Field12Doc: Yup.array().when("form6Field12", {
+      is: true,
+      then: () =>
+        Yup.array()
+          .of(
+            Yup.object().shape({
+              purpose: Yup.string().required(
+                "Purpose is required when selected"
+              ),
+
+              fileId: Yup.string().required("Please upload a file"),
+            })
+          )
+          .min(1, "At least one document is required"),
+
+      otherwise: () =>
+        Yup.array().of(
+          Yup.object().shape({
+            purpose: Yup.string().notRequired(),
+            fileId: Yup.string().notRequired(),
+          })
+        ),
     }),
   }),
   // Form 7 Validations
@@ -1358,6 +1466,9 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form8Student14: Yup.string()
+      .required("This field is required")
+      .matches(/^\d+$/, "Only numeric values are allowed"),
     form8Student3: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -1372,14 +1483,6 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
-    // form8Student4Doc: Yup.array()
-    //   .of(
-    //     Yup.object().shape({
-    //       fileId: Yup.string().required("Please upload a file"),
-    //       previewUrl: Yup.string().required(),
-    //     })
-    //   )
-    //   .min(1, "At least one supporting document is required"),
   }),
   // Form 9 Validations
   Yup.object().shape({
@@ -1421,6 +1524,21 @@ export const stepSchemas = [
         })
       )
       .min(1, "At least one supporting document is required"),
+    form9External15: Yup.array()
+      .of(
+        Yup.object().shape({
+          year1: Yup.number()
+            .typeError("Year‑1 must be a number")
+            .required("Year‑1 is required"),
+          year2: Yup.number()
+            .typeError("Year‑2 must be a number")
+            .required("Year‑2 is required"),
+          year3: Yup.number()
+            .typeError("Year‑3 must be a number")
+            .required("Year‑3 is required"),
+        })
+      )
+      .min(1, "At least one financial year row is required"),
     form9External2: Yup.string()
       .required("This field is required")
       .matches(/^\d+$/, "Only numeric values are allowed"),
@@ -1578,6 +1696,56 @@ export const stepSchemas = [
   }),
   // Form 10 Validations
   Yup.object().shape({
+    form10Field1013: Yup.object().shape({
+      optionId: Yup.number().required("Please select an option"),
+      documents: Yup.object()
+        .nullable()
+        .when([], {
+          // If documents is null → skip all validation
+          is: (documents) => documents === null,
+          then: (schema) => schema.nullable(),
+          otherwise: (schema) =>
+            schema.shape({
+              purpose: Yup.string().required("Please select a purpose"),
+              fileId: Yup.string()
+                .nullable()
+                .when("purpose", {
+                  is: (purpose) =>
+                    purpose !== "None of the above" &&
+                    purpose !== "No LMS Facility" &&
+                    purpose !== "No, such a centre or body does not exist",
+                  then: (schema) => schema.required("Please upload a document"),
+                  otherwise: (schema) => schema.nullable(),
+                }),
+              previewUrl: Yup.string().nullable(),
+            }),
+        }),
+    }),
+    form10Field1014: Yup.object().shape({
+      optionId: Yup.number().required("Please select an option"),
+      documents: Yup.object()
+        .nullable()
+        .when([], {
+          // If documents is null → skip all validation
+          is: (documents) => documents === null,
+          then: (schema) => schema.nullable(),
+          otherwise: (schema) =>
+            schema.shape({
+              purpose: Yup.string().required("Please select a purpose"),
+              fileId: Yup.string()
+                .nullable()
+                .when("purpose", {
+                  is: (purpose) =>
+                    purpose !== "None of the above" &&
+                    purpose !== "No LMS Facility" &&
+                    purpose !== "None",
+                  then: (schema) => schema.required("Please upload a document"),
+                  otherwise: (schema) => schema.nullable(),
+                }),
+              previewUrl: Yup.string().nullable(),
+            }),
+        }),
+    }),
     form10Field3: Yup.array()
       .of(
         Yup.object().shape({
