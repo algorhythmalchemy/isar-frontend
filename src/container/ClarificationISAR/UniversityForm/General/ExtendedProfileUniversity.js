@@ -6,22 +6,13 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -41,13 +32,9 @@ function ExtendedProfileUniversity({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
   const { values, setFieldValue } = useFormikContext();
-
   const [form0Field1, errorForm0Field1] = useField("form0Field1");
   const [form0Field2, errorForm0Field2] = useField("form0Field2");
   const [form0Field3, errorForm0Field3] = useField("form0Field3");
@@ -56,6 +43,7 @@ function ExtendedProfileUniversity({
   const [form0Field3Doc, errorForm0Field3Doc] = useField("form0Field3Doc");
   const [form0Field4, errorForm0Field4] = useField("form0Field4");
   const [form0Field4Doc, errorForm0Field4Doc] = useField("form0Field4Doc");
+
   useEffect(() => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
@@ -67,6 +55,7 @@ function ExtendedProfileUniversity({
   const fetchExtendedProfile = () => {
     getExtendedProfile(InstId, API_VARIANT_TYPE?.UNIVERSITY)
       .then((res) => {
+        setCountValue(4);
         if (res) {
           setFieldValue("form0Field1", [
             {
@@ -137,15 +126,14 @@ function ExtendedProfileUniversity({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "1. Number of students on roll year-wise during the last three years"
-                )}
+                1. Number of students on roll year-wise during the last three
+                years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -173,7 +161,7 @@ function ExtendedProfileUniversity({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -204,18 +192,6 @@ function ExtendedProfileUniversity({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field1Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field1Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -256,15 +232,14 @@ function ExtendedProfileUniversity({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "2. Number of full-time teachers on rolls year-wise during the last three years"
-                )}
+                2. Number of full-time teachers on rolls year-wise during the
+                last three years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -292,7 +267,7 @@ function ExtendedProfileUniversity({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -321,18 +296,6 @@ function ExtendedProfileUniversity({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field2Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -373,15 +336,14 @@ function ExtendedProfileUniversity({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
-                )}
+                3. Number of full-time teachers on rolls (without repeat count)
+                during the last three years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -411,7 +373,7 @@ function ExtendedProfileUniversity({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -440,18 +402,6 @@ function ExtendedProfileUniversity({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field3Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field3Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field3Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field3Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -493,15 +443,14 @@ function ExtendedProfileUniversity({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "4. Number of courses (without repeat count) across all the programmes during the last three years."
-                )}
+                4. Number of courses (without repeat count) across all the
+                programmes during the last three years.
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section4?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -531,7 +480,7 @@ function ExtendedProfileUniversity({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -560,18 +509,6 @@ function ExtendedProfileUniversity({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field4Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}

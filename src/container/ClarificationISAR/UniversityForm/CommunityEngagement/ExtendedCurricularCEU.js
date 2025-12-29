@@ -42,7 +42,6 @@ const ExtendedCurricularCEU = ({
   Ref,
   FieldId,
 }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const [loading, setLoading] = useState(false);
