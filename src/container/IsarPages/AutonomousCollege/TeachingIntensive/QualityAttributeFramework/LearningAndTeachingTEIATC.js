@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -21,11 +21,13 @@ import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const LearningAndTeachingTEIATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -64,6 +66,7 @@ const LearningAndTeachingTEIATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
+    setLoading(true);
     getLearningTeaching(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         setCountValue(7);
@@ -165,11 +168,15 @@ const LearningAndTeachingTEIATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card

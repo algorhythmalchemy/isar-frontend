@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -26,12 +26,13 @@ import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const FacultyResourcesTEIATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -82,6 +83,7 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
+    setLoading(true);
     getFacultyResources(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         setCountValue(3);
@@ -181,11 +183,15 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 2.1 Faculty Student Ratio */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -315,22 +321,6 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty4Doc: updated })
-                        );
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
@@ -422,22 +412,6 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
@@ -568,22 +542,6 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty10Doc: updated })
-                        );
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
@@ -678,22 +636,6 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({ form2Faculty13Doc: updated })
-                        );
-                      }}
                     />
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton

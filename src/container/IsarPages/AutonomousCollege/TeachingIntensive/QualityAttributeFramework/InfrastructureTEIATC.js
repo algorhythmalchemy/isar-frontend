@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -30,6 +30,7 @@ import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const table1 = [
   { id: 1, label: "Teaching Laboratories" },
@@ -88,10 +89,10 @@ const table2 = [
 ];
 
 const InfrastructureTEIATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
@@ -172,6 +173,7 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
     getInfrastructure(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -297,11 +299,15 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -452,27 +458,6 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({
-                            form3Infrastructure2Doc: updated,
-                          })
-                        );
-                      }}
                     />
                     {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
@@ -642,27 +627,6 @@ const InfrastructureTEIATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveCollegeTEIATCStep({
-                            form3Infrastructure4Doc: updated,
-                          })
-                        );
-                      }}
                     />
                     {form3Infrastructure4Doc.value.length > 1 && (
                       <IconButton
