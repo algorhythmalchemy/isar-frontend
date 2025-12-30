@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -7,7 +7,6 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -17,6 +16,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -25,10 +25,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const StudentOutcomesRARATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -62,20 +62,11 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
-
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
-
           setFieldValue(
             "form8Student12",
             res?.studentEnrollment?.studentsAdmitted != null
@@ -196,11 +187,15 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
@@ -322,18 +317,6 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveRARATCStep({ form8Student1Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveRARATCStep({ form8Student1Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -346,16 +329,6 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.2 Graduate Progression")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -450,18 +423,6 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveRARATCStep({ form8Student2Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveRARATCStep({ form8Student2Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -547,22 +508,6 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveRARATCStep({ form8Student3Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveRARATCStep({ form8Student3Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
@@ -626,22 +571,7 @@ const StudentOutcomesRARATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveRARATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveRARATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
+                        
                       />
                     </Box>
                   ))}

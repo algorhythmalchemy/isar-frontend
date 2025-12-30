@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -11,7 +11,6 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -23,6 +22,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
@@ -45,8 +45,7 @@ const table1 = [
 
 const table2 = [
   { id: 11, label: "Language lab", maxDigits: 2 },
-  // { id: 12, label: "Auditoriums", maxDigits: 1 },
-  // { id: 13, label: "Gymnasium", maxDigits: 1 },
+
   {
     id: 12,
     label: "Seminar halls",
@@ -71,26 +70,13 @@ const table2 = [
     maxDigits: 2,
     detailsHint: "Max.250 characters",
   },
-  // {
-  //   id: 18,
-  //   label: "Museum",
-  //   maxDigits: 1,
-  //   detailsHint: "Total area (in sq. m):",
-  // },
-  // {
-  //   id: 19,
-  //   label:
-  //     "Artifacts (classification in terms of academic/non‑curriculum/Area)",
-  //   maxDigits: 1,
-  //   detailsHint: "Max.250 characters",
-  // },
 ];
 
 const InfrastructureRARATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
@@ -171,6 +157,7 @@ const InfrastructureRARATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
     getInfrastructure(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -302,94 +289,14 @@ const InfrastructureRARATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* 3.1 Physical Infrastructure */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
-              </Typography>
-            </Box>
-            <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
-              )}
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
-          </CardContent>
-        </Card>
-      </Grid> */}
+      {loading && <NaaCLoader />}
 
       <Grid size={{ xs: 12 }}>
         <Card
@@ -544,23 +451,6 @@ const InfrastructureRARATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveRARATCStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
                     />
                     {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
@@ -618,7 +508,6 @@ const InfrastructureRARATC = ({ setCountValue }) => {
                 "Discipline-specific Databases",
                 "Plagiarism Check software",
                 "Licensed or open sourse statistical software",
-                // t("Discipline-specific simulation software"),
                 "Any other, please specify",
                 "None of the above",
               ]}
@@ -730,23 +619,6 @@ const InfrastructureRARATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveRARATCStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
                     />
                     {form3Infrastructure4Doc.value.length > 1 && (
                       <IconButton

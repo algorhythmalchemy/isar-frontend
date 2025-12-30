@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -10,13 +10,13 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
 
@@ -25,10 +25,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const FinancialResourcesRARATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -75,6 +75,7 @@ const FinancialResourcesRARATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
+    setLoading(true);
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -146,11 +147,15 @@ const FinancialResourcesRARATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 4.2 Revenue Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -226,22 +231,6 @@ const FinancialResourcesRARATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form4Financial21Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form4Financial21Doc: updated })
-                        );
-                      }}
                     />
                     {form4Financial21Doc.value.length > 1 && (
                       <IconButton
@@ -327,22 +316,6 @@ const FinancialResourcesRARATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form4Financial22Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form4Financial22Doc: updated })
-                        );
-                      }}
                     />
                     {form4Financial22Doc.value.length > 1 && (
                       <IconButton
@@ -442,22 +415,6 @@ const FinancialResourcesRARATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial26Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form4Financial26Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial26Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveRARATCStep({ form4Financial26Doc: updated })
-                        );
-                      }}
                     />
                     {form4Financial26Doc.value.length > 1 && (
                       <IconButton
