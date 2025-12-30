@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -6,13 +6,12 @@ import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
@@ -30,10 +29,9 @@ const GovernanceAndAdministrationRARATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const ITEMS = [
     { id: "a", label: "Student exchange" },
@@ -42,8 +40,9 @@ const GovernanceAndAdministrationRARATC = ({
     { id: "d", label: "Mentorship programmes" },
     { id: "e", label: "Research Collaboration" },
     { id: "f", label: "Industry/Community collaboration" },
-    { id: "i", label: "Community & Services collaboration programs with NGO " },
-    { id: "j", label: "Collaborative programs for community service " },
+    { id: "g", label: "Community & Services collaboration programs with NGO " },
+    { id: "h", label: "Collaborative programs for community service " },
+    { id: "i", label: "None of the above" },
   ];
 
   const { values, setFieldValue } = useFormikContext();
@@ -66,6 +65,7 @@ const GovernanceAndAdministrationRARATC = ({
   }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
+    setLoading(true);
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -121,10 +121,6 @@ const GovernanceAndAdministrationRARATC = ({
           );
 
           setFieldValue(
-            "form7Field8OtherDetails",
-            res?.employeeWelfare?.otherWelfareDetails
-          );
-          setFieldValue(
             "form7Field9",
             res?.grievanceHandling?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
@@ -161,11 +157,15 @@ const GovernanceAndAdministrationRARATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -180,14 +180,14 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.1 Institutional Development Plan")}
+                    {"7.1 Institutional Development Plan"}
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
-                  )}
+                  {
+                    "7.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through:"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -198,19 +198,11 @@ const GovernanceAndAdministrationRARATC = ({
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    t(
-                      "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t(
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
-                    ),
-                    t(
-                      "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    ),
-                    t("None of the above"),
+                    "Stakeholder’s involvement in the formulation of IDP/strategic plan",
+                    "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
+                    "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -254,14 +246,14 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.2 Effective Leadership")}
+                    {"7.2 Effective Leadership"}
                   </Typography>
                   {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
-                  )}
+                  {
+                    "7.2 Effective leadership is reflected in various Institutional practices through:"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -272,16 +264,12 @@ const GovernanceAndAdministrationRARATC = ({
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    t(
-                      "Adequate representation of stakeholders in decision-making"
-                    ),
-                    t("Delegation of administrative powers"),
-                    t("Delegation of financial powers"),
-                    t("Effective feedback system"),
-                    t(
-                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
-                    ),
-                    t("None of the above"),
+                    "Adequate representation of stakeholders in decision-making",
+                    "Delegation of administrative powers",
+                    "Delegation of financial powers",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g. gender/cadre)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -324,18 +312,18 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.3 Quality Assurance System")}
+                    {"7.3 Quality Assurance System"}
                   </Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Academic Administrative Audit (AAA) to be conducted only by external experts"
-                    )}
+                    }
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
-                  )}
+                  {
+                    "The institution has a dynamic Internal Quality Assurance Cell/System and its facets are"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -346,18 +334,12 @@ const GovernanceAndAdministrationRARATC = ({
                   name="form7Field5"
                   value={form7Field5.value}
                   options={[
-                    t("IQAS/IQAC involves all relevant stakeholders"),
-                    t(
-                      "IQAC/IQAS intertwines its activities with various committees of the institution"
-                    ),
-                    t(
-                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc"
-                    ),
-                    t(
-                      "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    ),
-                    t("Practice of Quality Circles"),
-                    t("None of the above"),
+                    "IQAS/IQAC involves all relevant stakeholders",
+                    "IQAC/IQAS intertwines its activities with various committees of the institution",
+                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
+                    "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system",
+                    "Practice of Quality Circles",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -401,14 +383,14 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.4 Student and Employee Welfare")}
+                    {"7.4 Student and Employee Welfare"}
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
-                  )}
+                  {
+                    "The Institution has effective welfare measures for teaching and non-teaching staff which include the following"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -420,28 +402,16 @@ const GovernanceAndAdministrationRARATC = ({
                   value={form7Field7.value}
                   otherDetailsName={"form7Field7OtherDetails"}
                   options={[
-                    t(
-                      "Subsidized interest/interest free loans for student and employee welfare"
-                    ),
-                    t(
-                      "Provisions/Reservations for employees' dependents in admission"
-                    ),
-                    t("Health and life insurance schemes"),
-                    t(
-                      "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    ),
-                    t(
-                      "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    ),
-                    t("CAS and other promotion avenues for faculty and staff"),
-                    t(
-                      "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    ),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits"
-                    ),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Provisions/Reservations for employees' dependents in admission",
+                    "Health and life insurance schemes",
+                    "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities",
+                    "Policy on various types of leave (such as sabbatical and study leave) and academic concessions",
+                    "CAS and other promotion avenues for faculty and staff",
+                    "Safety audit and resultant maintenance for continuous quality living and ambience",
+                    "Scholarships for needy students, freeships/ fee waivers, medical insurance benefits",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -485,9 +455,8 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.5 Efforts for Employability")}
+                    {"7.5 Efforts for Employability"}
                   </Typography>
-
                   <HelpTooltip
                     title={
                       <ul>
@@ -495,17 +464,12 @@ const GovernanceAndAdministrationRARATC = ({
                           "Attendance and sample certificates of selected activities for the claims made may be sought during verification",
                           "Avoid programmes conducted as part of the curriculum",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
                   />
                 </Box>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.5.1 The Institution has taken the following efforts for the Employability"
-                  )}
-                </Typography>
                 {/* <Typography variant="body1" gutterBottom>
                   The Institution has effective welfare measures for teaching
                   and non-teaching staff which include the following:
@@ -520,20 +484,16 @@ const GovernanceAndAdministrationRARATC = ({
                   value={form7Field8.value}
                   otherDetailsName="form7Field8OtherDetails"
                   options={[
-                    t("Aptitude development"),
-                    t("Communication development"),
-                    t("Personality development"),
-                    t("Life Skills workshops"),
-                    t(
-                      "Organizing pooled campus interviews / Job Fair/Placement Drives"
-                    ),
-                    t(
-                      "Special efforts for employability of students from Rural and Remote locations"
-                    ),
-                    t("Mentoring/Career counseling for Employability"),
-                    t("Job-Ready Courses"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Aptitude development",
+                    "Communication development",
+                    "Personality development",
+                    "Life Skills workshops",
+                    "Organizing pooled campus interviews / Job Fair/Placement Drives",
+                    "Special efforts for employability of students from Rural and Remote locations",
+                    "Mentoring/Career counseling for Employability",
+                    "Job-Ready Courses",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -577,7 +537,7 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.6 Grievance Handling")}
+                    {"7.6 Grievance Handling"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -586,16 +546,16 @@ const GovernanceAndAdministrationRARATC = ({
                           "Reports of the management of grievances from the concerned committee/Cell may be sought",
                           "The mechanism of redressal document to be uploaded and should be available as a document and preferably hosted on the HEI’s website",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.6.1 The Institution has the following redressal cells to resolve grievances"
-                  )}
+                  {
+                    "The Institution has the following redressal cells to resolve grievances"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -607,13 +567,13 @@ const GovernanceAndAdministrationRARATC = ({
                   value={form7Field9.value}
                   otherDetailsName="form7Field9OtherDetails"
                   options={[
-                    t("Complaints committee"),
-                    t("Anti-Ragging Cell"),
-                    t("Grievance redressal Cell"),
-                    t("Access to e-Samadhan portal"),
-                    t("Equal Opportunity like SC/ST,OBC/Minority cells, etc"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Complaints committee",
+                    "Anti-Ragging Cell",
+                    "Grievance redressal Cell",
+                    "Access to e-Samadhan portal",
+                    "Equal Opportunity like SC/ST,OBC/Minority cells, etc",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -656,17 +616,17 @@ const GovernanceAndAdministrationRARATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">{t("7.7 e-Governance")}</Typography>
+                  <Typography variant="h6">{"7.7 e-Governance"}</Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Screen shots of user interfaces, related invoices, wherever applicable and institutional budget statements allocated for the heads of egovernance implementation may be asked during verification"
-                    )}
+                    }
                   />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.7.1 The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
-                  )}
+                  {
+                    "The Institution has implemented the policy on Digital India and its egovernance activities are reflected through"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -678,22 +638,16 @@ const GovernanceAndAdministrationRARATC = ({
                   value={form7Field10.value}
                   otherDetailsName="form7Field10OtherDetails"
                   options={[
-                    t("NAD implementation"),
-                    t("ABC implementation"),
-                    t(
-                      "Administration including complaint management and paperless office"
-                    ),
-                    t("Finance and Accounts through digital systems"),
-                    t(
-                      "Student Admission and Support through e-governance platforms"
-                    ),
-                    t("Digital services in augmenting examination section"),
-                    t(
-                      "Use of Samarth e-governance/Institutional MIS/ERP or similar platform"
-                    ),
-                    t("Secured IT System"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "NAD implementation",
+                    "ABC implementation",
+                    "Administration including complaint management and paperless office",
+                    "Finance and Accounts through digital systems",
+                    "Student Admission and Support through e-governance platforms",
+                    "Digital services in augmenting examination section",
+                    "Use of Samarth e-governance/Institutional MIS/ERP or similar platform",
+                    "Secured IT System",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -737,14 +691,14 @@ const GovernanceAndAdministrationRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.8 National and International Collaborations")}
+                    {"7.8 National and International Collaborations"}
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.8.1 The University promotes national and/or international Collaborations through"
-                  )}
+                  {
+                    "The University promotes national and/or international Collaborations through"
+                  }
                 </Typography>
               </Grid>
               <Grid>

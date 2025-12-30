@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -11,15 +11,14 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -37,16 +36,13 @@ const ResearchAndInnovationRARATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
-  // const [form9External1, errorForm9External1] = useField("form9External1");
   const [form9External12, errorForm9External12] = useField("form9External12");
-  // const [form9External13, errorForm9External13] = useField("form9External13");
   const [form9External14, errorForm9External14] = useField("form9External14");
   const [form9External1Doc, errorForm9External1Doc] =
     useField("form9External1Doc");
@@ -59,13 +55,9 @@ const ResearchAndInnovationRARATC = ({
   const [form9External3, errorForm9External3] = useField("form9External3");
   const [form9External31, errorForm9External31] = useField("form9External31");
 
-  // const [form9External7, errorForm9External7] = useField("form9External7");
   const [form9External71, errorForm9External71] = useField("form9External71");
-  // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
-  // const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
-  // const [form9External76, errorForm9External76] = useField("form9External76");
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
@@ -98,6 +90,7 @@ const ResearchAndInnovationRARATC = ({
   }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
+    setLoading(true);
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -172,11 +165,15 @@ const ResearchAndInnovationRARATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 9.1 External Research Grants */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -187,28 +184,10 @@ const ResearchAndInnovationRARATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.1 External Research Grants")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants other than research projects not to be considered",
-                      "Sponsorship to conferences / seminars, etc. to be avoided",
-                      "The duration of the grant period should fall within the assessment period",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {"9.1 External Research Grants"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -218,7 +197,7 @@ const ResearchAndInnovationRARATC = ({
                         "Sponsorship to conferences / seminars, etc. to be avoided",
                         "The duration of the grant period should fall within the assessment period",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -234,9 +213,9 @@ const ResearchAndInnovationRARATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "9.1.1 Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project  during the last three years"
-                  )}
+                  {
+                    "9.1.1. Number of externally funded research projects through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) during the last three years"
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -253,9 +232,9 @@ const ResearchAndInnovationRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
-                  )}
+                  {
+                    "9.1.2. Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -272,7 +251,7 @@ const ResearchAndInnovationRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -280,7 +259,7 @@ const ResearchAndInnovationRARATC = ({
                           "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies",
                           "Proof of bank transaction for grants received from non-government sources",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -307,8 +286,8 @@ const ResearchAndInnovationRARATC = ({
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -382,25 +361,15 @@ const ResearchAndInnovationRARATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.2 Research Publications")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Calendar year publications to be considered (Jan-Dec)"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {"9.2 Research Publications"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Calendar year publications to be considered (Jan-Dec)"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -413,14 +382,14 @@ const ResearchAndInnovationRARATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -438,14 +407,14 @@ const ResearchAndInnovationRARATC = ({
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -462,7 +431,7 @@ const ResearchAndInnovationRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -472,7 +441,7 @@ const ResearchAndInnovationRARATC = ({
                           "First page of books/chapters showing author affiliation and ISBN to be provided",
                           "Any other document in support the claim, if any",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -499,8 +468,8 @@ const ResearchAndInnovationRARATC = ({
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -575,15 +544,15 @@ const ResearchAndInnovationRARATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("9.3 Research Quality")}</Typography>
-              <HelpTooltip title={t("INFLIBNET will be verifying the data")} />
+              <Typography variant="h6">{"9.3 Research Quality"}</Typography>
+              <HelpTooltip title={"INFLIBNET will be verifying the data"} />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.3.1 Institutional h-indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -600,9 +569,9 @@ const ResearchAndInnovationRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.3.2 Institutional citation indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -653,28 +622,10 @@ const ResearchAndInnovationRARATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.4 Consultancy and Training")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants received for research projects are not to be included.",
-                      "Consultancy fee from any sister institution / same Trust will not be considered.",
-                      "Corporate training is inclusive of all monetized training",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.4 Consultancy and Training")}
+                  {"9.4 Consultancy and Training"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -684,7 +635,7 @@ const ResearchAndInnovationRARATC = ({
                         "Consultancy fee from any sister institution / same Trust will not be considered.",
                         "Corporate training is inclusive of all monetized training",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -701,17 +652,17 @@ const ResearchAndInnovationRARATC = ({
               {/* 9.4.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "9.4.1 Number of consultancy projects and their revenue during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               {/* 9.4.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1.1 Number of consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -729,9 +680,9 @@ const ResearchAndInnovationRARATC = ({
               {/* 9.4.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -751,14 +702,14 @@ const ResearchAndInnovationRARATC = ({
               {/* 9.4.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.2.1 Number of training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -776,9 +727,9 @@ const ResearchAndInnovationRARATC = ({
               {/* 9.4.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -798,7 +749,7 @@ const ResearchAndInnovationRARATC = ({
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -808,7 +759,7 @@ const ResearchAndInnovationRARATC = ({
                           "Certified list of Training Programmes conducted along with brief reports with date and captions",
                           "Proof of bank transactions for funds received highlighting the same",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -835,8 +786,8 @@ const ResearchAndInnovationRARATC = ({
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -864,7 +815,7 @@ const ResearchAndInnovationRARATC = ({
                               "rejected"
                           }
                           size="small"
-                          onClick={() => handleAdd("form9External7Doc", "9.4")}
+                          onClick={() => handleAdd("form9External7Doc", "9.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >

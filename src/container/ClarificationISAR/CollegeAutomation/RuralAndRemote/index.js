@@ -13,9 +13,9 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -29,7 +29,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -65,16 +64,16 @@ const SustainabilityOutcomesATC = lazy(() =>
 );
 
 const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { collegATCcollegATCCurrentStep } = useSelector((s) => s.isaratcform);
-  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
+  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -89,6 +88,8 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
+
     const payload = {
       status: "r2-marking-pending",
     };
@@ -115,6 +116,8 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -129,7 +132,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileRARATC,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -138,11 +141,11 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumATC,
           total: curriculumFormCount,
@@ -151,7 +154,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesATC,
           total: facultyFormCount,
@@ -160,7 +163,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 5,
           form: InfrastructureATC,
           total: infrastructureFormCount,
@@ -169,7 +172,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesATC,
           total: financialFormCount,
@@ -179,11 +182,11 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
@@ -192,7 +195,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularATC,
           total: extendedFormCount,
@@ -201,7 +204,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 8,
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
@@ -211,11 +214,11 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 4,
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
@@ -224,7 +227,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 4,
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
@@ -233,7 +236,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Sustainability Outcomes",
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
@@ -254,6 +257,8 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -267,17 +272,25 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
     } catch (error) {
       console.error("Error submitting form:", error);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -288,19 +301,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setCurriculumFormCount(8);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -311,19 +331,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setFacultyFormCount(3);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -334,19 +361,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setInfrastructureFormCount(5);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -357,19 +391,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setFinancialFormCount(1);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -380,19 +421,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setLearningTeachingFormCount(7);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -403,19 +451,25 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setExtendedFormCount(6);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -426,19 +480,25 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setGovernanceFormCount(8);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -449,19 +509,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setStudentOutcomesFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -472,19 +539,26 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setResearchInnovationFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -495,18 +569,22 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setSustainabilityFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
-
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegATCCurrentStep == 0) {
       const payload = {
@@ -544,7 +622,10 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -827,7 +908,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -934,8 +1015,8 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
             id: "6.6.3",
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1026,6 +1107,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
           sanctionedSeats: stepValues?.form8Student13[0],
+          studentAdmittedInRuralAndRemoteProgram: stepValues?.form8Student18[0],
           supportingDocuments: stepValues?.form8Student1Doc,
         },
         graduateProgression: {
@@ -1044,10 +1126,10 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegATCCurrentStep == 9) {
@@ -1103,7 +1185,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
             selectedLivelihoodOptions: stepValues?.form10Field12?.map(
               (item) => item?.optionId
             ),
-            otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
+            otherLivelihoodDetails: stepValues?.form10OtherMeasureDetails,
             supportingDocuments: stepValues?.form10Field12?.map(
               (item) => item?.documents
             ),
@@ -1125,7 +1207,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
             id: "10.1.5",
             supportingDocuments:
               stepValues?.form10Field29 === "true"
-                ? [stepValues?.form10Field29Doc]
+                ? stepValues?.form10Field29Doc
                 : null,
             hasInfluenced: stepValues?.form10Field29,
           },
@@ -1170,8 +1252,8 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
             id: "10.4.2",
             supportingDocuments:
               stepValues?.form10Field18 === "true"
-                ? [stepValues?.form10Field18Doc]
-                : null,
+                ? stepValues?.form10Field18Doc
+                : [],
             isPublished: stepValues?.form10Field18,
           },
         },
@@ -1183,6 +1265,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...intialValue,
@@ -1307,26 +1390,6 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
                               FieldId={FieldId}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setCollegeATCStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={isSubmitting}
-                              onClick={submitForm}
-                            >
-                              {t("Save & Next")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

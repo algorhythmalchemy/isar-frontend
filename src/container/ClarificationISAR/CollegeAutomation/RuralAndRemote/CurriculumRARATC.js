@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -12,9 +12,7 @@ import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -24,6 +22,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import RadioWithSupportDoc from "@/components/InputFields/RadioWithSupportDoc";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 
@@ -41,10 +40,9 @@ const CurriculumRARATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -121,6 +119,7 @@ const CurriculumRARATC = ({
   }, [InstId, FieldId]);
 
   const fetchCurriculum = () => {
+    setLoading(true);
     getCurriculum(InstId, API_VARIANT_TYPE?.RAR_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -129,11 +128,22 @@ const CurriculumRARATC = ({
           // 1.1 Outcome-based curriculum
           setFieldValue(
             "form1Curriculum1",
-            res?.outcomeBasedCurriculum?.isObeAligned
+            res?.outcomeBasedCurriculum?.isObeAligned?.toString()
           );
           setFieldValue(
             "form1Curriculum1Doc",
-            res?.outcomeBasedCurriculum?.supportingDocuments[0]
+            res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+              res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+              ? res?.outcomeBasedCurriculum?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "1.1",
+                    previewUrl: "",
+                  },
+                ]
           );
 
           // 1.2 Stakeholder Participation
@@ -246,11 +256,15 @@ const CurriculumRARATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 1.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -263,18 +277,18 @@ const CurriculumRARATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {"1.1 Outcome-based curriculum"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Refer to the Glossary to understand the terminologies: Programme, Course, etc"
-                )}
+                }
               />
             </Box>
             <Typography gutterBottom>
-              {t(
-                "1.1.1 Is the Curriculum framework in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-              )}
+              {
+                "Curriculum framework is in the alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
+              }
             </Typography>
             <FormControl
               component="fieldset"
@@ -297,36 +311,37 @@ const CurriculumRARATC = ({
                 <FormHelperText>{errorForm1Curriculum1.error}</FormHelperText>
               )}
             </FormControl>
-            {form1Curriculum1?.value?.toString() == "true" && (
-              <Box>
-                <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                    )}
+            {values.form1Curriculum1?.toString() === "true" &&
+              form1Curriculum1Doc.value.map((item, idx) => (
+                <Box key={idx}>
+                  <Box sx={{ display: "flex", mt: 2 }}>
+                    <Typography>{"Supporting Document"}</Typography>
+                    <HelpTooltip
+                      title={
+                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
+                      }
+                    />
+                  </Box>
+                  <SupportingDocument
+                    disabled={
+                      disabled ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                        undefined ||
+                      QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                        "rejected"
+                    }
+                    QuestionId={"1.1.1"}
+                    nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                    namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                    namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                    value={item.fileId}
+                    acceptedFileTypes=".pdf,.xls,.xlsx"
+                    maxFileSizeMB={10}
+                    title="Choose a file"
+                    placeholder="upload supporting document"
                   />
                 </Box>
-                <SupportingDocument
-                  disabled={
-                    disabled ||
-                    QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
-                      undefined ||
-                    QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
-                      "rejected"
-                  }
-                  QuestionId={"1.1.1"}
-                  namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                  nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                  namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                  acceptedFileTypes=".pdf,.xls,.xlsx"
-                  maxFileSizeMB={10}
-                  fullWidth
-                  title="Choose a file"
-                  placeholder="Choose a file"
-                />
-              </Box>
-            )}
+              ))}
             {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
               !disabled && (
                 <CommonClarificationField
@@ -340,14 +355,13 @@ const CurriculumRARATC = ({
                   questionId="1.1"
                 />
               )}
-
             {QuestionData?.["1.1"]?.review2?.reviewer2Decision === "rejected" &&
               disabled && (
                 <CommonCalrificationReplay
                   message={QuestionData?.["1.1"]?.review2?.reviewer2Message}
                   reply={QuestionData?.["1.1"]?.clarification?.heiResponse}
                 />
-              )}
+              )}{" "}
           </CardContent>
         </Card>
       </Grid>
@@ -366,18 +380,18 @@ const CurriculumRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Stakeholder Participation")}
+                    {"1.2 Stakeholder Participation"}
                   </Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Only feedback concerned with curriculum design will be considered"
-                    )}
+                    }
                   />
                 </Box>
                 <Typography gutterBottom>
-                  {t(
-                    "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
-                  )}
+                  {
+                    "Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   {/* Pass only the string name (not value) */}
@@ -393,12 +407,12 @@ const CurriculumRARATC = ({
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Local Industry"),
-                      t("Alumni"),
-                      t("Representatives from Local bodies"),
-                      t("None of the above"),
+                      "Students",
+                      "Teachers",
+                      "Employers / Local Industry",
+                      "Alumni",
+                      "Representatives from Local bodies",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -441,18 +455,16 @@ const CurriculumRARATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Curriculum Flexibility")}
+                {"1.3 Curriculum Flexibility"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Sample evidence may be sought during verification for the claims made"
-                )}
+                }
               />
             </Box>
             <Typography gutterBottom>
-              {t(
-                "1.3.1 Curriculum flexibility is reflected through the following"
-              )}
+              {"Curriculum flexibility is reflected through the following:"}
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -467,13 +479,13 @@ const CurriculumRARATC = ({
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
-                  t("None of the above"),
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+                  "None of the above",
                 ]}
               />
             </FormControl>
@@ -515,21 +527,16 @@ const CurriculumRARATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical and Industry Focus")}
+                {"1.4 Practical and Industry Focus"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -547,9 +554,9 @@ const CurriculumRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -562,21 +569,16 @@ const CurriculumRARATC = ({
                     }
                     name={form1Curriculum42.name}
                     value={form1Curriculum42.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -594,9 +596,9 @@ const CurriculumRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -609,15 +611,15 @@ const CurriculumRARATC = ({
                     }
                     name={form1Curriculum44.name}
                     value={form1Curriculum44.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.4.2.2 Total number of programmes during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -630,13 +632,13 @@ const CurriculumRARATC = ({
                     }
                     name={form1Curriculum45.name}
                     value={form1Curriculum45.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -646,7 +648,7 @@ const CurriculumRARATC = ({
                           "Approved minutes of BoS / Academic Council meeting highlighting the claims made",
                           "Copies of correspondence / MoUs may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -675,7 +677,7 @@ const CurriculumRARATC = ({
                       namepreviewUrl={`form1Curriculum4Doc[${idx}].previewUrl`}
                       namePurpose={`form1Curriculum4Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
@@ -745,41 +747,6 @@ const CurriculumRARATC = ({
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 1.5 Skill Orientation */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
-            </Box>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
-                    name="form1Curriculum5"
-                    value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
-                </FormControl>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -790,14 +757,14 @@ const CurriculumRARATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+              <Typography variant="h6">{"1.5 Skill Orientation"}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
-                    "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
-                  )}
+                  {
+                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
+                  }
                 </Typography>
                 <RadioWithSupportDoc
                   disabled={
@@ -810,41 +777,15 @@ const CurriculumRARATC = ({
                   name="form1Curriculum5"
                   questionId="1.5"
                   labels={[
-                    t("NSQF only"),
-                    t("NHEQF only"),
-                    t("NSQF & NHEQF"),
-                    t("None of the above"),
+                    "NSQF only",
+                    "NHEQF only",
+                    "NSQF & NHEQF",
+                    "None of the above",
                   ]}
-                  helpText={t(
+                  helpText={
                     "Provide relevant documents for the selected option."
-                  )}
+                  }
                 />
-                {/* {form1Curriculum5.value &&
-                  form1Curriculum5.value[0]?.optionId && (
-                    <Box sx={{ mt: 2 }}>
-                      <Box
-                        sx={{ display: "flex", alignItems: "center", mb: 1 }}
-                      >
-                        <Typography>{t("Supporting Document")}</Typography>
-                        <HelpTooltip
-                          title={t(
-                            "Provide relevant documents for the selected option."
-                          )}
-                        />
-                      </Box>
-                      <SupportingDocument
-                        QuestionId={"1.5"}
-                        nameFile={`form1Curriculum5[0].documents.fileId`}
-                        namepreviewUrl={`form1Curriculum5[0].documents.previewUrl`}
-                        namePurpose={`form1Curriculum5[0].documents.purpose`}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        fullWidth
-                        title="Choose a file"
-                        placeholder="Choose a file"
-                      />
-                    </Box>
-                  )} */}
               </Grid>
             </Grid>
             {QuestionData?.["1.5"]?.review2?.reviewer2Decision == "rejected" &&
@@ -884,7 +825,7 @@ const CurriculumRARATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.6 Indian Knowledge System")}
+                {"1.6 Indian Knowledge System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -893,7 +834,7 @@ const CurriculumRARATC = ({
                       "Only activities related to IKS to be claimed",
                       "Report should consists photographs, circulars, notifications, correspondence",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -902,9 +843,9 @@ const CurriculumRARATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
-                    "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
-                  )}
+                  {
+                    "The promotion of Indian Knowledge System (IKS) is done through"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -919,10 +860,10 @@ const CurriculumRARATC = ({
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -962,25 +903,15 @@ const CurriculumRARATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.7 Online and Blended Learning")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.7 Online and Blended Learning")}
+                  {"1.7 Online and Blended Learning"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -993,9 +924,9 @@ const CurriculumRARATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1006,9 +937,9 @@ const CurriculumRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "1.7.2 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1021,13 +952,13 @@ const CurriculumRARATC = ({
                     }
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1035,7 +966,7 @@ const CurriculumRARATC = ({
                           "List of courses with a focus on creditization of Online and Blended Learning (without repeat count) certified by the competent authority",
                           "Approved Minutes of BoS / Academic Council or Senate meetings for creditization",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -1145,27 +1076,10 @@ const CurriculumRARATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.8 Curriculum Revision")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) will be asked",
-                      "Renaming/minor changes in the course content not to be claimed",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.8 Curriculum Revision")}
+                  {"1.8 Curriculum Revision"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1174,7 +1088,7 @@ const CurriculumRARATC = ({
                         "Random 5% sample (system generated) will be asked",
                         "Renaming/minor changes in the course content not to be claimed",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -1191,7 +1105,7 @@ const CurriculumRARATC = ({
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
                   {
-                    "1.8.1 Percentage of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years "
+                    "Percentage of courses introduced or revised across all programmes during the last three years"
                   }
                 </Typography>
                 <FormControl component="fieldset">
@@ -1203,9 +1117,9 @@ const CurriculumRARATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
-                    "1.8.1.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
-                  )}
+                  {
+                    "1.8.1 Number of courses introduced or revised vis-a-vis university prescribed curriculum across all programmes during the last three years"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1218,13 +1132,13 @@ const CurriculumRARATC = ({
                     }
                     name={form1Curriculum81.name}
                     value={form1Curriculum81.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1232,7 +1146,7 @@ const CurriculumRARATC = ({
                           "List of newly introduced or revised courses (without repeat count) certified by the competent authority",
                           "Extract of the relevant part/para of Approved Minutes of BoS / Academic Council or Senate meetings for courses introduced or revised, certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
