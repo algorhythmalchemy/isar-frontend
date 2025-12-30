@@ -13,9 +13,9 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -29,7 +29,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -70,13 +69,12 @@ const AutonomousGeneralClarification = ({
   SectinKey,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
-
+  const [loading, setLoading] = useState(false);
   const { collegATCCurrentStep, valuesA } = useSelector((s) => s.isaratcform);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
@@ -93,6 +91,7 @@ const AutonomousGeneralClarification = ({
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
     const payload = {
       status: "r2-marking-pending",
     };
@@ -119,6 +118,8 @@ const AutonomousGeneralClarification = ({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -146,7 +147,7 @@ const AutonomousGeneralClarification = ({
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumATC,
           total: curriculumFormCount,
@@ -155,7 +156,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesATC,
           total: facultyFormCount,
@@ -164,7 +165,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 5,
           form: InfrastructureATC,
           total: infrastructureFormCount,
@@ -173,7 +174,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesATC,
           total: financialFormCount,
@@ -183,11 +184,11 @@ const AutonomousGeneralClarification = ({
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
@@ -196,7 +197,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularATC,
           total: extendedFormCount,
@@ -205,7 +206,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 8,
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
@@ -215,11 +216,11 @@ const AutonomousGeneralClarification = ({
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 4,
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
@@ -228,7 +229,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 4,
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
@@ -237,7 +238,7 @@ const AutonomousGeneralClarification = ({
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Sustainability Outcomes",
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
@@ -246,19 +247,6 @@ const AutonomousGeneralClarification = ({
         },
       ],
     },
-    // {
-    //   header: t("D. Extended Attribute"),
-    //   sections: [
-    //     {
-    //       key: "uniqueness",
-    //       title: t("11. Uniqueness & Impact"),
-    //       questions: 1,
-    //       form: UniquenessImpactATC,
-    //       total: uniquenessFormCount,
-    //       setCount: setUniquenessFormCount,
-    //     },
-    //   ],
-    // },
   ];
 
   useEffect(() => {
@@ -271,6 +259,7 @@ const AutonomousGeneralClarification = ({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -291,10 +280,12 @@ const AutonomousGeneralClarification = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
-
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -306,19 +297,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -330,19 +328,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -354,19 +359,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -378,19 +390,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -402,19 +421,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -426,19 +452,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -450,19 +483,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -474,19 +514,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -498,19 +545,26 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -522,50 +576,22 @@ const AutonomousGeneralClarification = ({
         // dispatch(setCollegeATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
-
-  // const submitUniquenessImpactForm11 = async (payload) => {
-  //   try {
-  //     const res = await submitUniquenessImpact(
-  //       payload,
-  //       InstId,
-  //       API_VARIANT_TYPE?.AUTONOMOUS
-  //     );
-  //     if (res) {
-  //       setUniquenessFormCount(1);
-  //       dispatch(setCollegeATCStep(null));
-  //       notify({
-  //         message: res?.message || "Submitted Successfully",
-  //         variant: "success",
-  //         anchorOrigin: {
-  //           vertical: "top",
-  //           horizontal: "right",
-  //         },
-  //       });
-  //       router.push(routes?.ISAR_AUTO_COLLEGE_STUDENT_DETAILS);
-  //     }
-  //   } catch (err) {
-  //     console.error("Error submitting form:", err);
-  //     notify({
-  //       message: err?.message || "Something went wrong",
-  //       variant: "error",
-  //       anchorOrigin: {
-  //         vertical: "top",
-  //         horizontal: "right",
-  //       },
-  //     });
-  //   }
-  // };
 
   const handleNext = (stepValues, { setSubmitting }) => {
     if (collegATCCurrentStep == 0) {
@@ -604,7 +630,10 @@ const AutonomousGeneralClarification = ({
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -879,7 +908,7 @@ const AutonomousGeneralClarification = ({
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -951,9 +980,10 @@ const AutonomousGeneralClarification = ({
           id: "6.5",
           percentageOfStudentParticipated: 0,
           participationData: {
-            state: stepValues?.form6Field8[0],
-            regional: stepValues?.form6Field8[1],
-            national: stepValues?.form6Field8[2],
+            interCollegiate: stepValues?.form6Field8[0],
+            state: stepValues?.form6Field8[1],
+            regional: stepValues?.form6Field8[2],
+            national: stepValues?.form6Field8[3],
           },
           supportingDocuments: stepValues?.form6Field9Doc,
         },
@@ -985,8 +1015,8 @@ const AutonomousGeneralClarification = ({
             //   0,
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1095,10 +1125,6 @@ const AutonomousGeneralClarification = ({
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegATCCurrentStep == 9) {
@@ -1152,6 +1178,7 @@ const AutonomousGeneralClarification = ({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1186,6 +1213,7 @@ const AutonomousGeneralClarification = ({
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...valuesA,
