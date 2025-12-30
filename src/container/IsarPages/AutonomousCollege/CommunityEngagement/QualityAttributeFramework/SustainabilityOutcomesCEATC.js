@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -22,6 +22,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -32,10 +33,10 @@ import YesNoField from "@/components/InputFields/YesNoField";
 import InputTextField from "@/components/InputFields/InputTextField";
 
 const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -89,6 +90,8 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
+
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -111,18 +114,7 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
             res?.communityActivities?.collaborationActivities
               ?.collaborationActivitiesConducted,
           ]);
-          // setFieldValue(
-          //   "form10Field14",
-          //   res?.communityActivities?.environmentalQualityInitiatives || []
-          // );
-          // setFieldValue(
-          //   "form10Field15",
-          //   res?.communityActivities?.greenLivelihoodOpportunities || []
-          // );
-          // setFieldValue(
-          //   "form10Field16",
-          //   res?.communityActivities?.economicBenefits || []
-          // );
+
           // 10.1.3 Community Environmental Quality
           setFieldValue(
             "form10Field14",
@@ -262,11 +254,15 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 10.1 Community Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -274,24 +270,6 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.1 Community Activities")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -446,18 +424,6 @@ const SustainabilityOutcomesCEATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
                     />
                     {form10Field10Doc.value.length > 1 && (
                       <IconButton

@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -8,11 +7,8 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -24,6 +20,7 @@ import useNotifier from "@/components/NotifierProvider/useNotifier";
 import RadioWithSupportDoc from "@/components/InputFields/RadioWithSupportDoc";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 
@@ -32,10 +29,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const CurriculumCEATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -133,6 +130,8 @@ const CurriculumCEATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
+    setLoading(true);
+
     getCurriculum(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -223,19 +222,11 @@ const CurriculumCEATC = ({ setCountValue }) => {
             )
           );
 
-          // 1.4 Practical and Industry Focus
-          // setFieldValue(
-          //   "form1Curriculum41",
-          //   res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
-          // );
           setFieldValue(
             "form1Curriculum42",
             res?.practicalAndIndustryFocus?.skillBasedCoursesCount
           );
-          // setFieldValue(
-          //   "form1Curriculum43",
-          //   res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-          // );
+
           setFieldValue(
             "form1Curriculum44",
             res?.practicalAndIndustryFocus?.programsWithProjectsCount
@@ -288,10 +279,7 @@ const CurriculumCEATC = ({ setCountValue }) => {
             "form1Curriculum71",
             res?.onlineAndBlendedLearning?.onlineCoursesCount
           );
-          // setFieldValue(
-          //   "form1Curriculum7",
-          //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-          // );
+
           setFieldValue(
             "form1Curriculum7Doc",
             res?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -299,11 +287,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
             ]
           );
 
-          // 1.8 Curriculum Revision
-          // setFieldValue(
-          //   "form1Curriculum8",
-          //   res?.curriculumRevision?.revisedCoursesPercentage
-          // ),
           setFieldValue(
             "form1Curriculum81",
             res?.curriculumRevision?.revisedCoursesCount
@@ -340,11 +323,14 @@ const CurriculumCEATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 1.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -612,11 +598,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {
@@ -652,11 +633,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {
@@ -771,18 +747,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
-                      }}
                     />
                     {form1Curriculum4Doc.value.length > 1 && (
                       <IconButton
@@ -816,39 +780,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
       </Grid>
 
       {/* 1.5 Skill Orientation */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
-            </Box>
-            <Grid container direction="column" spacing={2}>
-              <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t(
-                    "Skill-oriented Courses as per NCrF and offered by the institution are aligned with:"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <MultiSelectCheckboxField
-                    QuestionId={"1.5"}
-                    name="form1Curriculum5"
-                    value={form1Curriculum5.value}
-                    options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                    ]}
-                  />
-                </FormControl>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -878,32 +809,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                     "Provide relevant documents for the selected option."
                   }
                 />
-                {/* {form1Curriculum5.value &&
-                  form1Curriculum5.value[0]?.optionId && (
-                    <Box sx={{ mt: 2 }}>
-                      <Box
-                        sx={{ display: "flex", alignItems: "center", mb: 1 }}
-                      >
-                        <Typography>{t("Supporting Document")}</Typography>
-                        <HelpTooltip
-                          title={t(
-                            "Provide relevant documents for the selected option."
-                          )}
-                        />
-                      </Box>
-                      <SupportingDocument
-                        QuestionId={"1.5"}
-                        nameFile={`form1Curriculum5[0].documents.fileId`}
-                        namepreviewUrl={`form1Curriculum5[0].documents.previewUrl`}
-                        namePurpose={`form1Curriculum5[0].documents.purpose`}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        fullWidth
-                        title="Choose a file"
-                        placeholder="Choose a file"
-                      />
-                    </Box>
-                  )} */}
               </Grid>
             </Grid>
           </CardContent>
@@ -968,16 +873,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.7 Online and Blended Learning")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -1060,18 +955,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
-                      }}
                     />
                     {form1Curriculum7Doc.value.length > 1 && (
                       <IconButton
@@ -1111,23 +994,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("1.8 Curriculum Revision")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) will be asked",
-                      "Renaming/minor changes in the course content not to be claimed",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -1245,18 +1111,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
-                      }}
                     />
                     {form1Curriculum84.value.length > 1 && (
                       <IconButton
