@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -39,8 +38,6 @@ const FacultyResourcesMLTU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
@@ -112,15 +109,6 @@ const FacultyResourcesMLTU = ({
       if (res) {
         setCountValue(3);
 
-        // Faculty-Student Ratio
-        // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-
-        // 2.2.1 Percentage of teachers with doctoral degrees
-        // setFieldValue(
-        //   "form2Faculty2",
-        //   res?.facultyQualityDoctoralDto
-        //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty3",
           res?.facultyQualityDoctoralDto
@@ -133,11 +121,6 @@ const FacultyResourcesMLTU = ({
           ]
         );
 
-        // 2.2.2 Average Experience
-        // setFieldValue(
-        //   "form2Faculty5",
-        //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-        // );
         setFieldValue(
           "form2Faculty6",
           res?.facultyQualityExperienceDto
@@ -150,12 +133,6 @@ const FacultyResourcesMLTU = ({
           ]
         );
 
-        // 2.3.1 Teachers in development programs
-        // setFieldValue(
-        //   "form2Faculty8",
-        //   res?.facultyDevelopmentDto
-        //     ?.teachersInDevelopmentProgramsPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty9",
           res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -167,12 +144,6 @@ const FacultyResourcesMLTU = ({
           ]
         );
 
-        // 2.3.2 Faculty Sponsored for Training
-        // setFieldValue(
-        //   "form2Faculty11",
-        //   res?.facultyDevelopmentTrainingDto
-        //     ?.facultySponsoredForTrainingPercentage || ""
-        // );
         setFieldValue(
           "form2Faculty12",
           res?.facultyDevelopmentTrainingDto
@@ -241,12 +212,12 @@ const FacultyResourcesMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Catering to Student Diversity")}
+                {"2.1 Catering to Student Diversity"}
               </Typography>
             </Box>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1.1 Faculty-Student Ratio (Auto calculated)")}
+                {"2.1.1 Faculty-Student Ratio (Auto calculated)"}
               </Typography>
             </Box>
 
@@ -273,7 +244,7 @@ const FacultyResourcesMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -301,14 +272,14 @@ const FacultyResourcesMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of teachers with doctoral degree and similar qualifications"
-                  )}
+                  }
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -320,9 +291,9 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers with Ph.D./D.M/M.Ch./D.N.B Superspeciality/ LL.D/ D.Sc./ D.Litt./NET/SET during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -333,13 +304,13 @@ const FacultyResourcesMLTU = ({
                     }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -420,12 +391,12 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 {/* <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
+                  {"2.2.2 Average Experience"}
                 </Typography> */}
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -436,9 +407,9 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -455,7 +426,7 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -538,9 +509,9 @@ const FacultyResourcesMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.3 Percentage of teachers involved in teaching more than one discipline"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -552,9 +523,9 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.2.3.1 Number of teachers involved in teaching more than one discipline"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -565,13 +536,13 @@ const FacultyResourcesMLTU = ({
                     }
                     name={form2Faculty24.name}
                     value={form2Faculty24.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -650,117 +621,6 @@ const FacultyResourcesMLTU = ({
                   </Box>
                 ))}
               </Grid>
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
-                  {t("2.2.2 Average Experience")}
-                </Typography>
-                <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty5.name}
-                    value={form2Faculty5.value}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience for the latest completed academic year"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <InputTextField
-                    name={form2Faculty6.name}
-                    value={form2Faculty6.value}
-                    label={"Please Enter Number"}
-                  />
-                </FormControl>
-              </Grid>
-              <Grid size={{ xs: 12 }}>
-                <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  <HelpTooltip
-                    title={
-                      <ul>
-                        {[
-                          "List of teachers with qualifications and their total experience, certified by the competent authority",
-                          "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
-                        ].map((item, index) => (
-                          <li key={index}>{item}</li>
-                        ))}
-                      </ul>
-                    }
-                  />
-                </Box>
-
-                {form2Faculty7Doc.value?.map((item, idx) => (
-                  <Box
-                    key={idx}
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      mb: 2,
-                      position: "relative",
-                    }}
-                  >
-                    <SupportingDocument
-                      nameFile={`form2Faculty7Doc[${idx}].fileId`}
-                      namepreviewUrl={`form2Faculty7Doc[${idx}].previewUrl`}
-                      namePurpose={`form2Faculty7Doc[${idx}].purpose`}
-                      value={item.fileId}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(
-                          saveMLTUniversityStep({ form2Faculty7Doc: updated })
-                        );
-                      }}
-                    />
-
-                    {form2Faculty7Doc.value.length > 1 && (
-                      <IconButton
-                        size="small"
-                        onClick={() => handleRemove("form2Faculty7Doc", idx)}
-                        sx={{ ml: 1, color: "error.main" }}
-                        aria-label="Remove this document"
-                      >
-                        <DeleteOutlineOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    )}
-
-                    {idx === form2Faculty7Doc.value.length - 1 &&
-                      form2Faculty7Doc.value.length < 5 && (
-                        <IconButton
-                          size="small"
-                          onClick={() =>
-                            handleAdd("form2Faculty7Doc", "2.2.2.1")
-                          }
-                          sx={{ color: "#162F6A", ml: 1 }}
-                          aria-label="Add another document"
-                        >
-                          <AddIcon fontSize="small" />
-                        </IconButton>
-                      )}
-                  </Box>
-                ))}
-              </Grid> */}
             </Grid>
             {QuestionData?.["2.2"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (
@@ -800,7 +660,7 @@ const FacultyResourcesMLTU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -826,9 +686,9 @@ const FacultyResourcesMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -840,9 +700,9 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -859,7 +719,7 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -941,9 +801,9 @@ const FacultyResourcesMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -955,9 +815,9 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects,fellowship, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -975,7 +835,7 @@ const FacultyResourcesMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1057,10 +917,11 @@ const FacultyResourcesMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
-                  )}
+                  }
                 </Typography>
+
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={form2Faculty25.name}
@@ -1070,9 +931,9 @@ const FacultyResourcesMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "2.3.3.1 Number of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1090,7 +951,7 @@ const FacultyResourcesMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>

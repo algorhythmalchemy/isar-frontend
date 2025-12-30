@@ -8,12 +8,9 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -41,10 +38,8 @@ const CurriculumMLTU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
   const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
@@ -149,7 +144,18 @@ const CurriculumMLTU = ({
         );
         setFieldValue(
           "form1Curriculum1Doc",
-          res?.outcomeBasedCurriculum?.supportingDocuments[0]
+          res?.outcomeBasedCurriculum?.supportingDocuments !== null &&
+            res?.outcomeBasedCurriculum?.supportingDocuments?.length > 0
+            ? res?.outcomeBasedCurriculum?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "1.1",
+                  previewUrl: "",
+                },
+              ]
         );
 
         // 1.2 Stakeholder Participation
@@ -164,7 +170,7 @@ const CurriculumMLTU = ({
         // 1.3 Curriculum Flexibility
         setFieldValue(
           "form1Curriculum3",
-          res.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
+          res?.curriculumFlexibility?.flexibilityOptions[0]?.documents?.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -172,49 +178,39 @@ const CurriculumMLTU = ({
           )
         );
 
-        // 1.4 Practical and Industry Focus
-        // setFieldValue(
-        //   "form1Curriculum41",
-        //   res.practicalAndIndustryFocus?.skillBasedPercentage || 0
-        // );
-        // setFieldValue(
-        //   "form1Curriculum43",
-        //   res.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-        // );
-
         setFieldValue(
           "form1Curriculum42",
-          res.practicalAndIndustryFocus?.skillBasedCoursesCount
+          res?.practicalAndIndustryFocus?.skillBasedCoursesCount
         );
         setFieldValue(
           "form1Curriculum44",
-          res.practicalAndIndustryFocus?.programsWithProjectsCount
+          res?.practicalAndIndustryFocus?.programsWithProjectsCount
         );
         setFieldValue(
           "form1Curriculum45",
-          res.practicalAndIndustryFocus?.totalProgramsCount
+          res?.practicalAndIndustryFocus?.totalProgramsCount
         );
 
         setFieldValue(
           "form1Curriculum46",
-          res.practicalAndIndustryFocus?.hasCapstoneProjects?.toString()
+          res?.practicalAndIndustryFocus?.hasCapstoneProjects?.toString()
         );
         setFieldValue(
           "form1Curriculum4Doc",
-          res.practicalAndIndustryFocus?.supportingDocuments || [
+          res?.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4", previewUrl: "" },
           ]
         );
         setFieldValue(
           "form1Curriculum46Doc",
-          res.practicalAndIndustryFocus?.supportingDocuments || [
+          res?.practicalAndIndustryFocus?.supportingDocuments || [
             { purpose: "", fileId: "", questionId: "1.4.3", previewUrl: "" },
           ]
         );
 
         // 1.5 Skill Orientation
         const skillOrientationData =
-          res.skillOrientation?.frameworkDocuments?.[0];
+          res?.skillOrientation?.frameworkDocuments?.[0];
         if (skillOrientationData) {
           const optionId = skillOrientationData.optionId?.[0]; // Extract from array
           const document = skillOrientationData.documents?.[0]; // Extract from array
@@ -245,7 +241,7 @@ const CurriculumMLTU = ({
         // 1.6 Indian Knowledge System
         setFieldValue(
           "form1Curriculum6",
-          res.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
+          res?.indianKnowledgeSystem?.promotionMethodDocuments[0]?.documents.map(
             (item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -258,10 +254,7 @@ const CurriculumMLTU = ({
           "form1Curriculum71",
           res?.onlineAndBlendedLearning?.onlineCoursesCount
         );
-        // setFieldValue(
-        //   "form1Curriculum7",
-        //   res?.onlineAndBlendedLearning?.onlineCoursesPercentage || 0
-        // );
+
         setFieldValue(
           "form1Curriculum7Doc",
           res?.onlineAndBlendedLearning?.supportingDocuments || [
@@ -269,11 +262,6 @@ const CurriculumMLTU = ({
           ]
         );
 
-        // 1.8 Curriculum Revision
-        // setFieldValue(
-        //   "form1Curriculum8",
-        //   res?.curriculumRevision?.revisedCoursesPercentage
-        // );
         setFieldValue(
           "form1Curriculum81",
           res?.curriculumRevision?.revisedCoursesCount
@@ -286,7 +274,7 @@ const CurriculumMLTU = ({
         );
         setFieldValue(
           "form1Curriculum182",
-          res.curriculumRevision?.isFocusingOnMultiDisciplinaryLearning?.toString()
+          res?.curriculumRevision?.isFocusingOnMultiDisciplinaryLearning?.toString()
         );
       } else {
         console.error("No data found");
@@ -313,16 +301,16 @@ const CurriculumMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.1 Outcome-based curriculum")}
+                {"1.1 Outcome-based curriculum"}
               </Typography>
               <HelpTooltip title="Refer to the Glossary to understand the terminologies: Programme, Course, etc" />
             </Box>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.1.1 Curriculum framework is in alignment with Outcome Based Education (OBE) by defining POs, COs & PEOs / PSOs?"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -351,35 +339,46 @@ const CurriculumMLTU = ({
                 {form1Curriculum1?.value?.toString() == "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                       <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
                     </Box>
-                    <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
-                          undefined ||
-                        QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
-                          "rejected"
-                      }
-                      QuestionId={"1.1"}
-                      namePurpose={`${form1Curriculum1Doc.name}.purpose`}
-                      nameFile={`${form1Curriculum1Doc.name}.fileId`}
-                      namepreviewUrl={`${form1Curriculum1Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form1Curriculum1Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          disabled={
+                            disabled ||
+                            QuestionData?.["1.1"]?.review2
+                              ?.reviewer2Decision === undefined ||
+                            QuestionData?.["1.1"]?.review2
+                              ?.reviewer2Decision !== "rejected"
+                          }
+                          QuestionId={"1.1"}
+                          nameFile={`form1Curriculum1Doc[${idx}].fileId`}
+                          namepreviewUrl={`form1Curriculum1Doc[${idx}].previewUrl`}
+                          namePurpose={`form1Curriculum1Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="Choose a file"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "1.1.2 Percentage of programs with Multidisciplinary focus"
-                  )}
+                  {"1.1.2 Percentage of programs with Multidisciplinary focus"}
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -428,7 +427,7 @@ const CurriculumMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("1.2 Stakeholder Participation")}
+                    {"1.2 Stakeholder Participation"}
                   </Typography>
                   <HelpTooltip
                     title={
@@ -444,9 +443,9 @@ const CurriculumMLTU = ({
                   />
                 </Box>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.2.1 Inputs on curriculum design received from the following stakeholders were analyzed and incorporated into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -461,12 +460,12 @@ const CurriculumMLTU = ({
                     name="form1Curriculum2"
                     value={form1Curriculum2.value}
                     options={[
-                      t("Students"),
-                      t("Teachers"),
-                      t("Employers / Industry"),
-                      t("Alumni"),
-                      t("Feedback from Affiliated Colleges"),
-                      t("None of the above"),
+                      "Students",
+                      "Teachers",
+                      "Employers / Industry",
+                      "Alumni",
+                      "Feedback from Affiliated Colleges",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -509,14 +508,14 @@ const CurriculumMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.3 Curriculum Flexibility")}
+                {"1.3 Curriculum Flexibility"}
               </Typography>
               <HelpTooltip title="Sample evidence may be sought during verification for the claims made" />
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "1.3.1 Curriculum flexibility is reflected through the following"
-              )}
+              }
             </Typography>
             <FormControl component="fieldset">
               <MultiSelectCheckboxField
@@ -531,16 +530,14 @@ const CurriculumMLTU = ({
                 name="form1Curriculum3"
                 value={form1Curriculum3.value}
                 options={[
-                  t("Choice Based Credit System (CBCS)"),
-                  t("Multiple Entry and Multiple Exit (MEME)"),
-                  t("Academic Bank of Credits"),
-                  t("Major / Minor Options"),
-                  t("Use of Bharatiya Bhashas in Learning and Teaching"),
-                  t("Open Electives"),
-                  t(
-                    "Enabling multi-disciplinarity by providingrange of electives"
-                  ),
-                  t("None of the above"),
+                  "Choice Based Credit System (CBCS)",
+                  "Multiple Entry and Multiple Exit (MEME)",
+                  "Academic Bank of Credits",
+                  "Major / Minor Options",
+                  "Use of Bharatiya Bhashas in Learning and Teaching",
+                  "Open Electives",
+                  "Enabling multi-disciplinarity by providingrange of electives",
+                  "None of the above",
                 ]}
               />
             </FormControl>
@@ -581,15 +578,15 @@ const CurriculumMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.4 Practical and Industry Focus")}
+                {"1.4 Practical and Industry Focus"}
               </Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -601,9 +598,9 @@ const CurriculumMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.1.1 Number of courses with emphasis on skill-based training, and/or field work during the last three years"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -630,9 +627,9 @@ const CurriculumMLTU = ({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
-                    {t(
+                    {
                       "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                    )}
+                    }
                   </Typography>
                   <Box>
                     <GlobalTemplateDownload
@@ -650,9 +647,9 @@ const CurriculumMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.2.1 Number of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -671,9 +668,9 @@ const CurriculumMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.4.2.2 Total number of programmes during the latest completed academic year."
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -693,7 +690,7 @@ const CurriculumMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -703,7 +700,7 @@ const CurriculumMLTU = ({
                           "Approved minutes of BoS/Academic Council meeting highlighting the claims made",
                           "Copies of correspondence/MoUs may be sought during verification",
                         ]?.map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -738,6 +735,7 @@ const CurriculumMLTU = ({
                       title="Choose a file"
                       placeholder="upload supporting document"
                     />
+
                     {form1Curriculum4Doc.value.length > 1 && (
                       <IconButton
                         disabled={
@@ -781,9 +779,9 @@ const CurriculumMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 2, mb: 1 }}>
-                  {t(
+                  {
                     "1.4.3 Projects focusing Real life problems/Capstone projects."
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -848,14 +846,14 @@ const CurriculumMLTU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("1.5 Skill Orientation")}</Typography>
+              <Typography variant="h6">{"1.5 Skill Orientation"}</Typography>
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.5.1 Skill-oriented Courses as per NCrF and offered by the institution are aligned with"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <RadioSelectWithDocument
@@ -869,10 +867,10 @@ const CurriculumMLTU = ({
                     QuestionId={"1.5"}
                     name="form1Curriculum5"
                     options={[
-                      t("NSQF only"),
-                      t("NHEQF only"),
-                      t("NSQF & NHEQF"),
-                      t("None of the above"),
+                      "NSQF only",
+                      "NHEQF only",
+                      "NSQF & NHEQF",
+                      "None of the above",
                     ]}
                     skipDocumentForIndex={[3]}
                   />
@@ -916,7 +914,7 @@ const CurriculumMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("1.6 Indian Knowledge System")}
+                {"1.6 Indian Knowledge System"}
               </Typography>
               <HelpTooltip
                 title={
@@ -934,9 +932,9 @@ const CurriculumMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.6.1 The promotion of Indian Knowledge System (IKS) is done through"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <MultiSelectCheckboxField
@@ -951,10 +949,10 @@ const CurriculumMLTU = ({
                     name="form1Curriculum6"
                     value={form1Curriculum6.value}
                     options={[
-                      t("Guest lectures on IKS"),
-                      t("Workshops/seminars on IKS"),
-                      t("Components of IKS in core curriculum"),
-                      t("None of the above"),
+                      "Guest lectures on IKS",
+                      "Workshops/seminars on IKS",
+                      "Components of IKS in core curriculum",
+                      "None of the above",
                     ]}
                   />
                 </FormControl>
@@ -998,7 +996,7 @@ const CurriculumMLTU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.7 Online and Blended Learning")}
+                  {"1.7 Online and Blended Learning"}
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) list of students enrolled and course completion certificates may be sought during verification" />
               </Box>
@@ -1012,9 +1010,9 @@ const CurriculumMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.7.1 Percentage of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1025,9 +1023,9 @@ const CurriculumMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
-                    "1.7.1.1  Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
-                  )}
+                  {
+                    "1.7.1.1 Number of online courses offered through SWAYAM / SWAYAM Plus and other platforms recognized by the University, and credited into the curriculum during the last three years"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1040,14 +1038,14 @@ const CurriculumMLTU = ({
                     }
                     name={form1Curriculum71.name}
                     value={form1Curriculum71.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1171,7 +1169,7 @@ const CurriculumMLTU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("1.8 Curriculum Revision")}
+                  {"1.8 Curriculum Revision"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -1196,9 +1194,9 @@ const CurriculumMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1 Percentage of courses introduced or revised across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1209,9 +1207,9 @@ const CurriculumMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "1.8.1.1 Number of courses introduced or revised across all programmes during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1231,7 +1229,7 @@ const CurriculumMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1316,9 +1314,9 @@ const CurriculumMLTU = ({
               </Grid>
 
               <Typography sx={{ mb: 1 }}>
-                {t(
+                {
                   "1.8.2 While reviewing the Curriculum whether the institution is focusing on multi-disciplinary learning?"
-                )}
+                }
               </Typography>
               <FormControl
                 component="fieldset"
@@ -1345,25 +1343,6 @@ const CurriculumMLTU = ({
                     </FormHelperText>
                   )}
               </FormControl>
-              {/* {form1Curriculum182?.value?.toString() == "true" && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                    <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" />
-                  </Box>
-                  <SupportingDocument
-                    QuestionId={"1.8.2"}
-                    namePurpose={`${form1Curriculum182Doc.name}.purpose`}
-                    nameFile={`${form1Curriculum182Doc.name}.fileId`}
-                    namepreviewUrl={`${form1Curriculum182Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="upload supporting document"
-                  />
-                </Box>
-              )} */}
             </Grid>
             {QuestionData?.["1.8"]?.review2?.reviewer2Decision == "rejected" &&
               !disabled && (

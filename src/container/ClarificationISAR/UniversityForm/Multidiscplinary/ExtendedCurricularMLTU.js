@@ -14,8 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -43,13 +41,9 @@ const ExtendedCurricularMLTU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
   const [loading, setLoading] = useState(false);
-
   const { values, setFieldValue } = useFormikContext();
 
   const [form6Field1, errorForm6Field1] = useField("form6Field1");
@@ -99,7 +93,7 @@ const ExtendedCurricularMLTU = ({
     if (isValidInstId) {
       fetchExtendedCurricular();
     }
-  }, [InstId, FieldId]);
+  }, [InstId]);
 
   const fetchExtendedCurricular = async () => {
     setLoading(true);
@@ -209,9 +203,24 @@ const ExtendedCurricularMLTU = ({
           "form6Field12",
           res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
         );
+
         setFieldValue(
           "form6Field12Doc",
-          res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+
+          res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+            null &&
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              .length > 0
+            ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+            : [
+                {
+                  purpose: "",
+                  fileId: "",
+                  optionId: "",
+                  questionId: "6.6.3",
+                  previewUrl: "",
+                },
+              ]
         );
       }
     } catch (err) {
@@ -235,14 +244,16 @@ const ExtendedCurricularMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs and Activities")}
+                {"6.1 Domain-related Clubs and Activities"}
               </Typography>
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.1.1 Institution has established domain-related clubs")}
+                  {"6.1.1 Institution has established domain-related clubs"}
                 </Typography>
+
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
@@ -255,18 +266,12 @@ const ExtendedCurricularMLTU = ({
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    t("Domain Clubs"),
-                    t("Multi–disciplinary Clubs"),
-                    t(
-                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Domain Clubs",
+                    "Multi–disciplinary Clubs",
+                    "Hackathons, Workshops, Seminars, any other activities conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -306,15 +311,16 @@ const ExtendedCurricularMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.2 Cultural Clubs, Activities and Festivals")}
+                {"6.2 Cultural Clubs, Activities and Festivals"}
               </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.2.1 Institution has established cultural clubs")}
+                  {"6.2.1 Institution has established cultural clubs"}
                 </Typography>
+
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
@@ -325,17 +331,11 @@ const ExtendedCurricularMLTU = ({
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    t("Cultural Clubs"),
-                    t(
-                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Cultural Clubs",
+                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -375,17 +375,19 @@ const ExtendedCurricularMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.3 Mental Well-being Clubs and Activities")}
+                {"6.3 Mental Well-being Clubs and Activities"}
               </Typography>
               <HelpTooltip title="Attendance certificates of selected student's and faculty members may be sought during verification" />
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
-                  )}
+                  }
                 </Typography>
+
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
@@ -396,12 +398,12 @@ const ExtendedCurricularMLTU = ({
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    t("Yoga"),
-                    t("Counselling"),
-                    t("Meditation"),
-                    t("Mentoring"),
-                    t("Availability of trained counsellors"),
-                    t("None of the above"),
+                    "Yoga",
+                    "Counselling",
+                    "Meditation",
+                    "Mentoring",
+                    "Availability of trained counsellors",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -440,22 +442,22 @@ const ExtendedCurricularMLTU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.4 Value Education")} </Typography>
+              <Typography variant="h6">{"6.4 Value Education"} </Typography>
             </Box>
 
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -473,9 +475,9 @@ const ExtendedCurricularMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 <FormControl component="fieldset">
@@ -493,7 +495,7 @@ const ExtendedCurricularMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -608,7 +610,7 @@ const ExtendedCurricularMLTU = ({
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("6.5 Sports Clubs/Teams and Activities")}
+                  {"6.5 Sports Clubs/Teams and Activities"}
                 </Typography>
                 <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
               </Box>
@@ -619,13 +621,15 @@ const ExtendedCurricularMLTU = ({
                 />
               </Box>
             </Box>
+
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.5.1 Percentage of students who participated in sports events organized by other institutions at the State, Regional and National levels during the last three years"
-                  )}
+                  }
                 </Typography>
+
                 <FormControl component="fieldset">
                   <AutoFieldText
                     name={form6Field7.name}
@@ -635,9 +639,9 @@ const ExtendedCurricularMLTU = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.5.1.1 Number of students who participated in sports events organized by other institutions at the State, Regional and National levels year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <LevelTableField
                   disabled={
@@ -648,18 +652,13 @@ const ExtendedCurricularMLTU = ({
                   name="form6Field8"
                   value={values.form6Field8}
                   fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State"),
-                    t("Regional"),
-                    t("National"),
-                  ]}
-                  rowHeader={t("Number of students who participated")}
+                  colLabels={["Level", "State", "Regional", "National"]}
+                  rowHeader={"Number of students who participated"}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip title="Certified list of students who participated in sports events organized by other institutions at the State, Regional and National" />
                 </Box>
 
@@ -761,7 +760,7 @@ const ExtendedCurricularMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.6 Community Focused Activities")}
+                {"6.6 Community Focused Activities"}
               </Typography>
               <HelpTooltip
                 title={
@@ -781,9 +780,9 @@ const ExtendedCurricularMLTU = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
-                  )}
+                  }
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -797,31 +796,27 @@ const ExtendedCurricularMLTU = ({
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    t(
-                      "Multidisciplinary focused environmental Sustainability Projects"
-                    ),
-                    t("Improved gender ratio"),
-                    t("Improved GER"),
-                    t("Clean Village"),
-                    t("Disease-free village"),
-                    t("Awareness on finiteness of resources"),
-                    t("Constitutional awareness"),
-                    t("Eco-friendly communities/villages"),
-                    t("Improved literacy levels"),
-                    t("Empowered women communities"),
-                    t("School reach-out programmes"),
-                    t("Energy literacy awareness"),
-                    t("Electoral literacy"),
-                    t(
-                      "Any other to be specified (Social awareness and impact level to be added)"
-                    ),
-                    t("None of the above"),
+                    "Multidisciplinary focused environmental Sustainability Projects",
+                    "Improved gender ratio",
+                    "Improved GER",
+                    "Clean Village",
+                    "Disease-free village",
+                    "Awareness on finiteness of resources",
+                    "Constitutional awareness",
+                    "Eco-friendly communities/villages",
+                    "Improved literacy levels",
+                    "Empowered women communities",
+                    "School reach-out programmes",
+                    "Energy literacy awareness",
+                    "Electoral literacy",
+                    "Any other to be specified (Social awareness and impact level to be added)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.6.2 Health and Hygiene-related activities")}
+                  {"6.6.2 Health and Hygiene-related activities"}
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -834,11 +829,11 @@ const ExtendedCurricularMLTU = ({
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    t("Medical camps"),
-                    t("Blood donation camps"),
-                    t("Promoting village sports"),
-                    t("Educating rural students"),
-                    t("None of the above"),
+                    "Medical camps",
+                    "Blood donation camps",
+                    "Promoting village sports",
+                    "Educating rural students",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -849,7 +844,7 @@ const ExtendedCurricularMLTU = ({
                 <FormControl
                   component="fieldset"
                   error={Boolean(
-                    errorForm6Field5.touched && errorForm6Field5.error
+                    errorForm6Field12.touched && errorForm6Field12.error
                   )}
                 >
                   <YesNoField
@@ -861,31 +856,44 @@ const ExtendedCurricularMLTU = ({
                     name={form6Field12.name}
                     value={form6Field12.value}
                   />
-                  {errorForm6Field5.touched && errorForm6Field5.error && (
-                    <FormHelperText>{errorForm6Field5.error}</FormHelperText>
+                  {errorForm6Field12.touched && errorForm6Field12.error && (
+                    <FormHelperText>{errorForm6Field12.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form6Field12?.value?.toString() == "true" && (
+
+                {values.form6Field12?.toString() === "true" && (
                   <Box>
                     <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
+                      <Typography>{"Supporting Document"}</Typography>
                     </Box>
-                    <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box
+                        key={idx}
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          mb: 2,
+                          position: "relative",
+                        }}
+                      >
+                        <SupportingDocument
+                          disabled={
+                            disabled ||
+                            QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                              "rejected"
+                          }
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileItem}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="upload supporting document"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>

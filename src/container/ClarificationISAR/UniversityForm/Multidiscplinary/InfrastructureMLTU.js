@@ -13,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
@@ -112,18 +111,12 @@ const InfrastructureMLTU = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
-
-  // const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
-  //   "form3InfrastructureType"
-  // );
 
   const [form3Infrastructure1, ErrorForm3Infrastructure1] = useField(
     "form3Infrastructure1"
@@ -272,11 +265,6 @@ const InfrastructureMLTU = ({
           },
         ]);
 
-        // setFieldValue(
-        //   "form3Infrastructure2",
-        //   res?.learningResources?.percentageOfExpenditure
-        // );
-
         setFieldValue(
           "form3Infrastructure2Doc",
           res?.learningResources?.supportingDocuments || [
@@ -297,18 +285,7 @@ const InfrastructureMLTU = ({
           "form3Infrastructure23Doc",
           res?.learningResources?.supportingDocuments[0]
         );
-        // setFieldValue(
-        //   "form3Infrastructure23Doc",
-        //   res?.learningResources
-        //     ?.upgradedLibraryForMultidisciplinaryLearning || [
-        //     {
-        //       purpose: "",
-        //       fileId: "",
-        //       questionId: "3.2.3",
-        //       previewUrl: "",
-        //     },
-        //   ]
-        // );
+
         setFieldValue(
           "form3Infrastructure3",
           res?.researchResources?.supportingDocuments.map((item) => ({
@@ -320,11 +297,6 @@ const InfrastructureMLTU = ({
           "form3Infrastructure3Other",
           res?.researchResources?.otherResourceDetails
         );
-
-        // setFieldValue(
-        //   "form3Infrastructure41",
-        //   res?.itInfrastructure?.studentComputerRatio
-        // );
 
         setFieldValue(
           "form3Infrastructure4",
@@ -388,14 +360,14 @@ const InfrastructureMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
+                {"3.1 Physical Infrastructure"}
               </Typography>
             </Box>
 
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
+              {
                 "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
 
             {/* Essential Facilities Table */}
@@ -403,7 +375,7 @@ const InfrastructureMLTU = ({
               variant="subtitle1"
               sx={{ mt: 3, mb: 1, fontWeight: "bold" }}
             >
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             <FacilitiesTable
               disabled={
@@ -426,7 +398,7 @@ const InfrastructureMLTU = ({
               variant="subtitle1"
               sx={{ mt: 4, mb: 1, fontWeight: "bold" }}
             >
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             <FacilitiesTable2
               disabled={
@@ -479,18 +451,16 @@ const InfrastructureMLTU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.2 Learning Resources"}</Typography>
               <HelpTooltip title="Expenditure on purchase of Newspapers and Magazines to be excluded" />
             </Box>
 
             <Grid container spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
                 <AutoFieldText
                   name={form3Infrastructure2.name}
@@ -500,9 +470,9 @@ const InfrastructureMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -515,15 +485,15 @@ const InfrastructureMLTU = ({
                   option={[
                     "Expenditure on purchase/subscription of books, e-books and digital resources (INR in Lakhs)",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -536,7 +506,7 @@ const InfrastructureMLTU = ({
                   option={[
                     "Total revenue expenditure excluding salary (INR in Lakhs)",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                   InputMode="decimal"
                   Pattern="[0-9]*[.,]?[0-9]*"
                 />
@@ -544,7 +514,7 @@ const InfrastructureMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -630,9 +600,9 @@ const InfrastructureMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "3.2.2 Whether upgraded Libraries with specific resources are there to promote Multidisciplinary learning ?"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -652,87 +622,6 @@ const InfrastructureMLTU = ({
                       </FormHelperText>
                     )}
                 </FormControl>
-                {/* {form3Infrastructure23?.value?.toString() === "true" && (
-                  <Box sx={{ mt: 2 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
-                      <HelpTooltip title="Documents supporting upgraded libraries for multidisciplinary learning (e.g., invoices for new resources, committee meeting minutes, photos)" />
-                    </Box>
-
-                    {form3Infrastructure23Doc.value?.map((item, idx) => (
-                      <Box
-                        key={idx}
-                        sx={{
-                          display: "flex",
-                          alignItems: "center",
-                          mb: 2,
-                          position: "relative",
-                        }}
-                      >
-                        <SupportingDocument
-                          QuestionId={"3.2.3"}
-                          nameFile={`form3Infrastructure23Doc[${idx}].fileId`}
-                          namepreviewUrl={`form3Infrastructure23Doc[${idx}].previewUrl`}
-                          namePurpose={`form3Infrastructure23Doc[${idx}].purpose`}
-                          value={item.fileItem}
-                          acceptedFileTypes=".pdf,.xls,.xlsx,.jpg,.jpeg,.png"
-                          maxFileSizeMB={10}
-                          title="Choose a file"
-                          placeholder="Upload documents for 3.2.3"
-                          onChange={(file) => {
-                            const updated = form3Infrastructure23Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, fileItem: file } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form3Infrastructure23Doc: updated,
-                              })
-                            );
-                          }}
-                          onDescriptionChange={(desc) => {
-                            const updated = form3Infrastructure23Doc.value.map(
-                              (d, i) =>
-                                i === idx ? { ...d, discription: desc } : d
-                            );
-                            dispatch(
-                              saveMLTUniversityStep({
-                                form3Infrastructure23Doc: updated,
-                              })
-                            );
-                          }}
-                        />
-
-                        {form3Infrastructure23Doc.value.length > 1 && (
-                          <IconButton
-                            size="small"
-                            onClick={() =>
-                              handleRemove("form3Infrastructure23Doc", idx)
-                            }
-                            sx={{ ml: 1, color: "error.main" }}
-                            aria-label="Remove this document"
-                          >
-                            <DeleteOutlineOutlinedIcon fontSize="small" />
-                          </IconButton>
-                        )}
-
-                        {idx === form3Infrastructure23Doc.value.length - 1 &&
-                          form3Infrastructure23Doc.value.length < 5 && (
-                            <IconButton
-                              size="small"
-                              onClick={() =>
-                                handleAdd("form3Infrastructure23Doc", "3.2.3")
-                              }
-                              sx={{ color: "#162F6A", ml: 1 }}
-                              aria-label="Add another document"
-                            >
-                              <AddIcon fontSize="small" />
-                            </IconButton>
-                          )}
-                      </Box>
-                    ))}
-                  </Box>
-                )} */}
               </Grid>
               {/* End of New 3.2.3 Field */}
             </Grid>
@@ -772,14 +661,12 @@ const InfrastructureMLTU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.3 Research Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.3 Research Resources"}</Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "3.3.1 Research resources available at the institution during the last three years"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               disabled={
@@ -791,15 +678,15 @@ const InfrastructureMLTU = ({
               value={form3Infrastructure3.value}
               otherDetailsName="form3Infrastructure3Other"
               options={[
-                t("e – journals / consortia membership/subscription"),
-                t("Membership/subscription of e – Shodh Sindhu"),
-                t("Discipline-specific Databases"),
-                t("Plagiarism Check software"),
-                t("Licensed statistical software"),
-                t("Discipline-specific simulation software"),
-                t("Multidisciplinary research centers/facilities"),
-                t("Any other to be specified"),
-                t("None of the above"),
+                "e – journals / consortia membership/subscription",
+                "Membership/subscription of e – Shodh Sindhu",
+                "Discipline-specific Databases",
+                "Plagiarism Check software",
+                "Licensed statistical software",
+                "Discipline-specific simulation software",
+                "Multidisciplinary research centers/facilities",
+                "Any other to be specified",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
@@ -838,22 +725,22 @@ const InfrastructureMLTU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">{"3.4 IT Infrastructure"}</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              {t(
-                "The IT infrastructure facilities available in the institution viz:"
-              )}
+              {
+                "The IT infrastructure facilities available in the institution viz"
+              }
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -864,15 +751,15 @@ const InfrastructureMLTU = ({
                     }
                     name={form3Infrastructure4.name}
                     value={form3Infrastructure4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  {t(
+                  {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -883,9 +770,9 @@ const InfrastructureMLTU = ({
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -909,7 +796,7 @@ const InfrastructureMLTU = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1028,13 +915,13 @@ const InfrastructureMLTU = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.5 Divyangjan-friendly Facilities")}
+                {"3.5 Divyangjan-friendly Facilities"}
               </Typography>
             </Box>
             <Typography sx={{ mb: 1 }}>
-              {t(
+              {
                 "3.5.1 The institution has Divyangjan-friendly, barrier-free environment facilities like"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               disabled={
@@ -1045,20 +932,12 @@ const InfrastructureMLTU = ({
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment"
-                ),
-                t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                ),
-                t("None of the above"),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.5"]?.review2?.reviewer2Decision == "rejected" &&
@@ -1096,12 +975,10 @@ const InfrastructureMLTU = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.6 Innovation Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.6 Innovation Resources"}</Typography>
               <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
             </Box>
-            <Typography sx={{ mb: 1 }}>{t("3.6.1 Availability of")}</Typography>
+            <Typography sx={{ mb: 1 }}>{"3.6.1 Availability of"}</Typography>
             <MultiSelectCheckboxField
               disabled={
                 disabled ||
@@ -1111,10 +988,10 @@ const InfrastructureMLTU = ({
               name="form3Infrastructures6"
               value={form3Infrastructures6.value}
               options={[
-                t("Innovation/tinkering labs"),
-                t("Multidisciplinary innovation centers/incubation center"),
-                t("Any other, please specify"),
-                t("None of the above"),
+                "Innovation/tinkering labs",
+                "Multidisciplinary innovation centers/incubation center",
+                "Any other, please specify",
+                "None of the above",
               ]}
               otherDetailsName="form3Infrastructures6Other"
             />

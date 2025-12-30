@@ -12,9 +12,8 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
-import * as Yup from "yup";
 
+import NaaCLoader from "@/components/NaaCLoader";
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
@@ -66,7 +65,6 @@ export default function MultiDiscplinaryU({
   SectinKey,
   FieldId,
 }) {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
@@ -110,6 +108,7 @@ export default function MultiDiscplinaryU({
     const payload = {
       status: "r2-marking-pending",
     };
+    setLoading(true);
     try {
       const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
@@ -133,6 +132,8 @@ export default function MultiDiscplinaryU({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -216,7 +217,7 @@ export default function MultiDiscplinaryU({
           id: 6,
           key: "Extended",
           title: "6. Extended Curricular Engagements",
-          questions: 7,
+          questions: 6,
           total: extendedFormCount,
           form: ExtendedCurricularMLTU,
           setCount: setExtendedFormCount,
@@ -226,7 +227,7 @@ export default function MultiDiscplinaryU({
           id: 7,
           key: "Governance",
           title: "7. Governance & Administration",
-          questions: 7,
+          questions: 10,
           total: governanceFormCount,
           form: GovernanceAndAdministrationMLTU,
           setCount: setGovernanceFormCount,
@@ -241,7 +242,7 @@ export default function MultiDiscplinaryU({
           id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
-          questions: 10,
+          questions: 3,
           total: studentOutcomesFormCount,
           form: StudentOutcomesMLTU,
           setCount: setStudentOutcomesFormCount,
@@ -261,7 +262,7 @@ export default function MultiDiscplinaryU({
           id: 10,
           key: "Sustainability",
           title: "10. Sustainability Outcomes including Green Initiatives",
-          questions: 7,
+          questions: 4,
           total: sustainabilityFormCount,
           form: SustainabilityOutcomesMLTU,
           setCount: setSustainabilityFormCount,
@@ -281,6 +282,7 @@ export default function MultiDiscplinaryU({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -301,10 +303,13 @@ export default function MultiDiscplinaryU({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -316,24 +321,26 @@ export default function MultiDiscplinaryU({
 
         setCheckQAFStatus((prev) => ({ ...prev, curriculum: true }));
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -343,24 +350,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setFacultyFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -370,24 +379,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setInfrastructureFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -397,24 +408,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setFinancialFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -424,24 +437,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setLearningTeachingFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -451,24 +466,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setExtendedFormCount(6);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -478,24 +495,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setGovernanceFormCount(10);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -505,24 +524,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setStudentOutcomesFormCount(3);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -532,24 +553,26 @@ export default function MultiDiscplinaryU({
       if (res) {
         setResearchInnovationFormCount(7);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -559,20 +582,21 @@ export default function MultiDiscplinaryU({
       if (res) {
         setSustainabilityFormCount(4);
       }
-    } catch (error) {
+    } catch (err) {
       notify({
         message: `${
-          error?.response?.data?.message ||
-          error?.message ||
+          err?.response?.data?.message ||
+          err?.message ||
           "An unexpected server error occurred."
         }`,
         variant: "error",
         anchorOrigin: {
-          vertical: "bottom",
-          horizontal: "center",
+          vertical: "top",
+          horizontal: "right",
         },
       });
     } finally {
+      setLoading(false);
     }
   };
 
@@ -615,8 +639,8 @@ export default function MultiDiscplinaryU({
           id: "1.1",
           supportingDocuments:
             stepValues?.form1Curriculum1 === "true"
-              ? [stepValues?.form1Curriculum1Doc]
-              : null,
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
         },
         stakeholderParticipation: {
@@ -715,25 +739,7 @@ export default function MultiDiscplinaryU({
           facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty12),
           supportingDocuments: stepValues?.form2Faculty13Doc,
         },
-        // facultyDevelopmentTrainingDto: {
-        //   id: "2.3.3.1",
-        //   facultySponsoredForTrainingCount: Number(stepValues?.form2Faculty26),
-        //   supportingDocuments: stepValues?.form2Faculty26Doc,
-        // },
-        // facultyQualityIndustryExperienceDto: {
-        //   id: "2.2.3",
-        //   totalFacultyTeachingExperienceYears: Number(
-        //     stepValues?.form2Faculty23
-        //   ),
-        //   supportingDocuments: stepValues?.form2Faculty7Doc,
-        // },
-        // facultyDevelopmentResearchFocusDto: {
-        //   id: "2.2.3",
-        //   teachersInResearchDevelopmentProgramsCount: Number(
-        //     stepValues?.form2Faculty25
-        //   ),
-        //   supportingDocuments: stepValues?.form2Faculty7Doc,
-        // },
+
         facultyDevelopmentMultidisciplinaryDto: {
           id: "2.3.3.1",
           facultyAttendedMultiDisciplineAreaCount: Number(
@@ -1077,7 +1083,7 @@ export default function MultiDiscplinaryU({
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
+                ? stepValues?.form6Field12Doc
                 : null,
             isAdopted: stepValues?.form6Field12,
           },
@@ -1292,6 +1298,7 @@ export default function MultiDiscplinaryU({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1326,6 +1333,8 @@ export default function MultiDiscplinaryU({
 
   return (
     <>
+      {loading && <NaaCLoader />}
+
       <Formik
         initialValues={{
           ...intialvalues,
