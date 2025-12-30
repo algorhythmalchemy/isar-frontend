@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -23,9 +23,10 @@ import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const StudentOutcomesATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -61,19 +62,12 @@ const StudentOutcomesATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
+
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
           setCountValue(4);
-
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
 
           setFieldValue(
             "form8Student12",
@@ -187,11 +181,14 @@ const StudentOutcomesATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
@@ -289,18 +286,6 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student1Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -313,16 +298,6 @@ const StudentOutcomesATC = ({ setCountValue }) => {
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.2 Graduate Progression")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -417,18 +392,6 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveStep({ form8Student2Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -514,18 +477,6 @@ const StudentOutcomesATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student3Doc: updated }));
-                        }}
                       />
                     </Box>
                   ))}
@@ -535,81 +486,6 @@ const StudentOutcomesATC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 8.4 Learning Experience */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t(
-                    "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
-                </Typography>
-                <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.4"}
-                  attributeType={"autonomous"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
-                  )}
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                  </Box>
-                  {form8Student4Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        QuestionId={"8.4"}
-                        nameFile={`form8Student4Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student4Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(saveStep({ form8Student4Doc: updated }));
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

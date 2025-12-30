@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -31,9 +31,10 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const ExtendedCurricularATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -86,15 +87,12 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
+
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
           setCountValue(6);
-
-          // setFieldValue(
-          //   "form6Field7",
-          //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
 
           setFieldValue(
             "form6Field1",
@@ -141,12 +139,6 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
               { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
             ]
           );
-
-          // setFieldValue("form6Field8", [
-          //   res?.sportsParticipation?.participationData?.state,
-          //   res?.sportsParticipation?.participationData?.regional,
-          //   res?.sportsParticipation?.participationData?.national,
-          // ]);
 
           setFieldValue("form6Field8", [
             res?.sportsParticipation?.participationData?.interCollegiate || {
@@ -249,11 +241,14 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* Domain-related Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -453,18 +448,6 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field6Doc: updated }));
-                      }}
                     />
                     {form6Field6Doc.value.length > 1 && (
                       <IconButton
@@ -597,18 +580,6 @@ const ExtendedCurricularATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form6Field9Doc: updated }));
-                      }}
                     />
                     {form6Field9Doc.value.length > 1 && (
                       <IconButton

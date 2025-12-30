@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -27,9 +27,11 @@ import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const SustainabilityOutcomesATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -76,6 +78,8 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
+
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
@@ -149,11 +153,15 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 10.1 Community Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -315,18 +323,6 @@ const SustainabilityOutcomesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form10Field10Doc: updated }));
-                      }}
                     />
                     {form10Field10Doc.value.length > 1 && (
                       <IconButton

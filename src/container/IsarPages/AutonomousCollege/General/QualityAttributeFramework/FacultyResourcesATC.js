@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -26,12 +26,13 @@ import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const FacultyResourcesATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -81,21 +82,13 @@ const FacultyResourcesATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFacultyResources = () => {
+    setLoading(true);
+
     getFacultyResources(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         setCountValue(3);
 
         if (res) {
-          // 2.1 Faculty-Student Ratio
-          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-
-          // 2.2 Faculty Quality
-          // 2.2.1 Percentage of teachers with doctoral degrees
-          // setFieldValue(
-          //   "form2Faculty2",
-          //   res?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty3",
             res?.facultyQualityDoctoralDto
@@ -115,11 +108,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                 ]
           );
 
-          // 2.2.2 Average Experience
-          // setFieldValue(
-          //   "form2Faculty5",
-          //   res?.facultyQualityExperienceDto?.averageExperienceYears || ""
-          // );
           setFieldValue(
             "form2Faculty6",
             res?.facultyQualityExperienceDto
@@ -139,13 +127,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                 ]
           );
 
-          // 2.3 Faculty Development
-          // 2.3.1 Teachers in development programs
-          // setFieldValue(
-          //   "form2Faculty8",
-          //   res?.facultyDevelopmentDto
-          //     ?.teachersInDevelopmentProgramsPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty9",
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -164,12 +145,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                 ]
           );
 
-          // 2.3.2 Faculty Sponsored for Training
-          // setFieldValue(
-          //   "form2Faculty11",
-          //   res?.facultyDevelopmentTrainingDto
-          //     ?.facultySponsoredForTrainingPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty12",
             res?.facultyDevelopmentTrainingDto
@@ -206,11 +181,14 @@ const FacultyResourcesATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 2.1 Faculty Student Ratio */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -336,18 +314,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty4Doc: updated }));
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty4Doc.value.length > 1 && (
@@ -442,18 +408,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty7Doc: updated }));
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty7Doc.value.length > 1 && (
@@ -584,18 +538,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty10Doc: updated }));
-                      }}
                     />
                     {/* 2. Always show a remove button for every item */}
                     {form2Faculty10Doc.value.length > 1 && (
@@ -690,18 +632,6 @@ const FacultyResourcesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form2Faculty13Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form2Faculty13Doc: updated }));
-                      }}
                     />
                     {form2Faculty13Doc.value.length > 1 && (
                       <IconButton

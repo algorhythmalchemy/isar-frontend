@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -30,12 +30,13 @@ import { getCurriculum } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const CurriculumATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -112,6 +113,8 @@ const CurriculumATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchCurriculum = () => {
+    setLoading(true);
+
     getCurriculum(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
@@ -160,19 +163,11 @@ const CurriculumATC = ({ setCountValue }) => {
             )
           );
 
-          // 1.4 Practical and Industry Focus
-          // setFieldValue(
-          //   "form1Curriculum41",
-          //   res?.practicalAndIndustryFocus?.skillBasedPercentage || 0
-          // );
           setFieldValue(
             "form1Curriculum42",
             res?.practicalAndIndustryFocus?.skillBasedCoursesCount
           );
-          // setFieldValue(
-          //   "form1Curriculum43",
-          //   res?.practicalAndIndustryFocus?.programsWithProjectsPercentage || 0
-          // );
+
           setFieldValue(
             "form1Curriculum44",
             res?.practicalAndIndustryFocus?.programsWithProjectsCount
@@ -259,11 +254,15 @@ const CurriculumATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 1.1 Outcome-based curriculum */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -561,18 +560,6 @@ const CurriculumATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum4Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum4Doc: updated }));
-                      }}
                     />
                     {form1Curriculum4Doc.value.length > 1 && (
                       <IconButton
@@ -789,18 +776,6 @@ const CurriculumATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum7Doc: updated }));
-                      }}
                     />
                     {form1Curriculum7Doc.value.length > 1 && (
                       <IconButton
@@ -929,18 +904,6 @@ const CurriculumATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form1Curriculum84.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form1Curriculum84: updated }));
-                      }}
                     />
                     {form1Curriculum84.value.length > 1 && (
                       <IconButton

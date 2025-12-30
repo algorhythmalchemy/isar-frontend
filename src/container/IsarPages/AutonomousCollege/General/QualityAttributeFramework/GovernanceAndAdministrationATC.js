@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -19,9 +19,10 @@ import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServic
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const GovernanceAndAdministrationATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -46,6 +47,8 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
+    setLoading(true);
+
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
@@ -152,11 +155,15 @@ const GovernanceAndAdministrationATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card

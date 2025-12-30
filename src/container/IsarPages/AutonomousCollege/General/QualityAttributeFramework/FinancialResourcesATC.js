@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -23,9 +23,10 @@ import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPISe
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const FinancialResourcesATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -71,6 +72,7 @@ const FinancialResourcesATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchFinancialResources = () => {
+    setLoading(true);
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
@@ -128,11 +130,15 @@ const FinancialResourcesATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 4.2 Revenue Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -208,18 +214,6 @@ const FinancialResourcesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial21Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial21Doc: updated }));
-                      }}
                     />
                     {form4Financial21Doc.value.length > 1 && (
                       <IconButton
@@ -305,18 +299,6 @@ const FinancialResourcesATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form4Financial22Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form4Financial22Doc: updated }));
-                      }}
                     />
                     {form4Financial22Doc.value.length > 1 && (
                       <IconButton

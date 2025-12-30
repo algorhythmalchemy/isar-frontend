@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -26,9 +26,10 @@ import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServ
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const ResearchAndInnovationATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -89,6 +90,8 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchResearchAndInnovation = () => {
+    setLoading(true);
+
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.AUTONOMOUS)
       .then((res) => {
         if (res) {
@@ -174,11 +177,15 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 9.1 External Research Grants */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -277,18 +284,6 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External1Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External1Doc: updated }));
-                      }}
                     />
                     {form9External1Doc.value.length > 1 && (
                       <IconButton
@@ -326,16 +321,6 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.2 Research Publications")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Calendar year publications to be considered (Jan-Dec)"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -432,18 +417,6 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External2Doc: updated }));
-                      }}
                     />
                     {form9External2Doc.value.length > 1 && (
                       <IconButton
@@ -566,14 +539,7 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                   }
                 </Typography>
               </Grid>
-              {/* 9.4.1.1 */}
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="body1" gutterBottom>
-                  {t(
-                    "9.4.1.1 Number of consultancy projects year-wise during the last three years"
-                  )}
-                </Typography>
-              </Grid> */}
+
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form9External71.name}
@@ -605,11 +571,6 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                     "9.4.3 Training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   }
                 </Typography>
-                {/* <Typography variant="body1" gutterBottom>
-                  {t(
-                    "9.4.2.1 Number of training programmes year-wise during the last three years"
-                  )}
-                </Typography> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
@@ -674,18 +635,6 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveStep({ form9External7Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form9External7Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveStep({ form9External7Doc: updated }));
-                      }}
                     />
                     {form9External7Doc.value.length > 1 && (
                       <IconButton
