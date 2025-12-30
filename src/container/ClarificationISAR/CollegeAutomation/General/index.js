@@ -134,7 +134,7 @@ const AutonomousGeneralClarification = ({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileATC,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -267,7 +267,7 @@ const AutonomousGeneralClarification = ({
         API_VARIANT_TYPE?.AUTONOMOUS
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

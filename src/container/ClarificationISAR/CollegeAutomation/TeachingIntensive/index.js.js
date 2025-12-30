@@ -13,9 +13,9 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -29,7 +29,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -77,12 +76,12 @@ const TeachingIntensiveATC = ({
   SectinKey,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { collegATCcollegATCCurrentStep } = useSelector((s) => s.isaratcform);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
@@ -141,7 +140,7 @@ const TeachingIntensiveATC = ({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileTEIATC,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -150,11 +149,11 @@ const TeachingIntensiveATC = ({
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumTEIATC,
           total: curriculumFormCount,
@@ -163,7 +162,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesTEIATC,
           total: facultyFormCount,
@@ -172,7 +171,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 5,
           form: InfrastructureTEIATC,
           total: infrastructureFormCount,
@@ -181,7 +180,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesTEIATC,
           total: financialFormCount,
@@ -191,11 +190,11 @@ const TeachingIntensiveATC = ({
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningTeachingTEIATC,
           total: learningTeachingFormCount,
@@ -204,7 +203,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularTEIATC,
           total: extendedFormCount,
@@ -213,7 +212,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 8,
           form: GovernanceAndAdministrationTEIATC,
           total: governanceFormCount,
@@ -223,11 +222,11 @@ const TeachingIntensiveATC = ({
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 4,
           form: StudentOutcomesTEIATC,
           total: studentOutcomesFormCount,
@@ -236,7 +235,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 4,
           form: ResearchAndInnovationTEIATC,
           total: researchInnovationFormCount,
@@ -245,7 +244,7 @@ const TeachingIntensiveATC = ({
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Sustainability Outcomes",
           questions: 4,
           form: SustainabilityOutcomesTEIATC,
           total: sustainabilityFormCount,
@@ -273,7 +272,7 @@ const TeachingIntensiveATC = ({
         API_VARIANT_TYPE?.TEI_AUTO_COLLEGE
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
@@ -290,6 +289,8 @@ const TeachingIntensiveATC = ({
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -300,19 +301,25 @@ const TeachingIntensiveATC = ({
         setCurriculumFormCount(8);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -323,19 +330,25 @@ const TeachingIntensiveATC = ({
         setFacultyFormCount(3);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -346,19 +359,25 @@ const TeachingIntensiveATC = ({
         setInfrastructureFormCount(5);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -369,19 +388,25 @@ const TeachingIntensiveATC = ({
         setFinancialFormCount(1);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -392,19 +417,25 @@ const TeachingIntensiveATC = ({
         setLearningTeachingFormCount(7);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -415,19 +446,26 @@ const TeachingIntensiveATC = ({
         setExtendedFormCount(6);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -438,19 +476,26 @@ const TeachingIntensiveATC = ({
         setGovernanceFormCount(8);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -461,19 +506,25 @@ const TeachingIntensiveATC = ({
         setStudentOutcomesFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -484,19 +535,25 @@ const TeachingIntensiveATC = ({
         setResearchInnovationFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -507,15 +564,20 @@ const TeachingIntensiveATC = ({
         setSustainabilityFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -556,11 +618,17 @@ const TeachingIntensiveATC = ({
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           assessmentMapping: {
             id: "1.1.2",
-            supportingDocuments: [stepValues?.form1Curriculum12Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum12 == "true"
+                ? stepValues?.form1Curriculum12Doc
+                : [],
             hasProvisionForAssessmentMapping: stepValues?.form1Curriculum12,
           },
         },
@@ -836,7 +904,7 @@ const TeachingIntensiveATC = ({
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -943,8 +1011,8 @@ const TeachingIntensiveATC = ({
             //   0,
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -997,6 +1065,7 @@ const TeachingIntensiveATC = ({
           selectedEmployabilityIds: stepValues?.form7Field8.map(
             (item) => item?.optionId
           ),
+
           otherEmployabilityDetails: stepValues?.form7Field8OtherDetails,
           supportingDocuments: stepValues?.form7Field8.map(
             (item) => item?.documents
@@ -1053,10 +1122,10 @@ const TeachingIntensiveATC = ({
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegATCCurrentStep == 9) {
@@ -1110,6 +1179,7 @@ const TeachingIntensiveATC = ({
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1144,6 +1214,7 @@ const TeachingIntensiveATC = ({
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...initialValues,
@@ -1268,26 +1339,6 @@ const TeachingIntensiveATC = ({
                               FieldId={FieldId}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setCollegeATCStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={isSubmitting}
-                              onClick={submitForm}
-                            >
-                              {t("Save & Next")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

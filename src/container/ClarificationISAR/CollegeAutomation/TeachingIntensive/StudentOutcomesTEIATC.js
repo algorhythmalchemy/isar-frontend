@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -6,25 +6,20 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import NaaCLoader from "@/components/NaaCLoader";
 
 const StudentOutcomesTEIATC = ({
   SubmitForm,
@@ -34,10 +29,9 @@ const StudentOutcomesTEIATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -67,23 +61,14 @@ const StudentOutcomesTEIATC = ({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId, FieldId]);
+  }, [InstId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.TEI_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
-
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
-
           setFieldValue(
             "form8Student12",
             res?.studentEnrollment?.studentsAdmitted != null
@@ -170,12 +155,6 @@ const StudentOutcomesTEIATC = ({
                 questionId: "8.4",
                 previewUrl: "",
               },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
             ]
           );
         } else {
@@ -185,11 +164,15 @@ const StudentOutcomesTEIATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -201,9 +184,7 @@ const StudentOutcomesTEIATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.1 Student Enrollment")}
-              </Typography>
+              <Typography variant="h6">{"8.1 Student Enrollment"}</Typography>
               <HelpTooltip
                 title={
                   <ul>
@@ -211,16 +192,16 @@ const StudentOutcomesTEIATC = ({
                       "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
                       "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
               />
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
-              )}
+              }
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -230,9 +211,9 @@ const StudentOutcomesTEIATC = ({
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -245,15 +226,15 @@ const StudentOutcomesTEIATC = ({
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
-                label={t("Academic Year")}
+                label={"Academic Year"}
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -266,12 +247,12 @@ const StudentOutcomesTEIATC = ({
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
-                label={t("Academic Year")}
+                label={"Academic Year"}
               />
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -279,7 +260,7 @@ const StudentOutcomesTEIATC = ({
                         "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
                         "Approvals of sanctioned strength for admission",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -349,25 +330,15 @@ const StudentOutcomesTEIATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.2 Graduate Progression")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("8.2 Graduate Progression")}
+                  {"8.2 Graduate Progression"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -378,9 +349,9 @@ const StudentOutcomesTEIATC = ({
               </Box>
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
-              )}
+              }
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -390,9 +361,9 @@ const StudentOutcomesTEIATC = ({
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -411,9 +382,9 @@ const StudentOutcomesTEIATC = ({
             </Box>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.2 Number of students graduated year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -428,7 +399,7 @@ const StudentOutcomesTEIATC = ({
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -437,7 +408,7 @@ const StudentOutcomesTEIATC = ({
                         "Placement records of the assessment period certified by the competent authority",
                         "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -509,22 +480,22 @@ const StudentOutcomesTEIATC = ({
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
-                )}
+                }
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Only awards received from or in collaboration with universities, government and certified associations to be considered"
-                )}
+                }
               />
             </Box>
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.3.1 Number of external academic awards and recognitions received by the students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
@@ -542,9 +513,9 @@ const StudentOutcomesTEIATC = ({
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.3.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/ University/ inter-University / state/ national events for students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
@@ -563,11 +534,11 @@ const StudentOutcomesTEIATC = ({
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip
-                      title={t(
+                      title={
                         "Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students"
-                      )}
+                      }
                     />
                   </Box>
                   {form8Student3Doc.value.map((item, idx) => (
@@ -620,110 +591,6 @@ const StudentOutcomesTEIATC = ({
                 <CommonCalrificationReplay
                   message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
                   reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
-                />
-              )}
-          </CardContent>
-        </Card>
-      </Grid>
-
-      {/* 8.4 Learning Experience */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3 }}
-          id="8.4"
-          key={"8.4"}
-          ref={Ref}
-        >
-          <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t(
-                  "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                )}
-              </Typography>
-              <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-            </Box> */}
-            <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
-              <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">
-                  {t(
-                    "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                  )}
-                </Typography>
-                <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-              </Box>
-              <Box mb={2}>
-                <GlobalTemplateDownload
-                  questionId={"8.4"}
-                  attributeType={"autonomous"}
-                />
-              </Box>
-            </Box>
-            <Grid container>
-              <Grid>
-                <Typography>
-                  {t(
-                    "Database of all students on roll and alumni during the last three years needs to be prepared as per data template and shared with NAAC along with the online submission of QAF"
-                  )}
-                </Typography>
-              </Grid>
-              <Grid>
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
-                  </Box>
-                  {form8Student4Doc.value.map((item, idx) => (
-                    <Box
-                      key={idx}
-                      sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        mb: 2,
-                        position: "relative",
-                      }}
-                    >
-                      <SupportingDocument
-                        disabled={
-                          disabled ||
-                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
-                        QuestionId={"8.4"}
-                        nameFile={`form8Student4Doc[${idx}].fileId`}
-                        namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
-                        namePurpose={`form8Student4Doc[${idx}].purpose`}
-                        value={item.fileId}
-                        acceptedFileTypes=".pdf,.xls,.xlsx"
-                        maxFileSizeMB={10}
-                        title="Choose a file"
-                        placeholder="Choose a file"
-                      />
-                    </Box>
-                  ))}
-                </Box>
-              </Grid>
-            </Grid>
-            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`8.questions[8.4]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["8.4"]?.review2?.reviewer2Message
-                  }
-                  groupId="c"
-                  sectionId="8"
-                  questionId="8.4"
-                />
-              )}
-
-            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.4"]?.clarification?.heiResponse}
                 />
               )}
           </CardContent>

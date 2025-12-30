@@ -42,21 +42,25 @@ const initialValues = {
   ],
   // Form 1 - Curriculum
   form1Curriculum1: "",
-  form1Curriculum1Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1",
-    previewUrl: "",
-  },
+  form1Curriculum1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.1",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum12: "",
-  form1Curriculum12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1",
-    previewUrl: "",
-  },
+  form1Curriculum12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.2",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum2: [],
   form1Curriculum3: [],
   form1Curriculum41: "",
@@ -312,13 +316,15 @@ const initialValues = {
   // form6OtherCommunityFile: [],
   form6Field11: [],
   form6Field12: "",
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
 
   // Form 7 - Governance & Administration
   form7Field1: [],
@@ -381,22 +387,22 @@ const initialValues = {
       previewUrl: "",
     },
   ],
-  form8Student4Doc: [
-    {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "8.4",
-      previewUrl: "",
-    },
-    // {
-    //   purpose: "",
-    //   fileId: "",
-    //   optionId: "",
-    //   questionId: "8.5",
-    //   previewUrl: "",
-    // },
-  ],
+  // form8Student4Doc: [
+  //   {
+  //     purpose: "",
+  //     fileId: "",
+  //     optionId: "",
+  //     questionId: "8.4",
+  //     previewUrl: "",
+  //   },
+  //   // {
+  //   //   purpose: "",
+  //   //   fileId: "",
+  //   //   optionId: "",
+  //   //   questionId: "8.5",
+  //   //   previewUrl: "",
+  //   // },
+  // ],
 
   // Form 9 - Research & Innovation Outcomes
   // form9External1: "",
@@ -501,6 +507,7 @@ const initialValues = {
     },
   ],
   form10Field11: [],
+  form10Field11Other: "",
   form10Field12: [],
   form10OtherMeasureDetails: "",
   // form10OtherMeasureFile: null,
