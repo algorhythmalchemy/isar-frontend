@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -23,6 +23,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 
@@ -32,10 +33,10 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
 
 const ExtendedCurricularMLTATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -85,6 +86,8 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
+
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -140,12 +143,6 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
               { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
             ]
           );
-
-          // setFieldValue("form6Field8", [
-          //   res?.sportsParticipation?.participationData?.state,
-          //   res?.sportsParticipation?.participationData?.regional,
-          //   res?.sportsParticipation?.participationData?.national,
-          // ]);
 
           setFieldValue("form6Field8", [
             res?.sportsParticipation?.participationData?.interCollegiate || {
@@ -207,18 +204,6 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                 )
           );
 
-          // setFieldValue(
-          //   "form6Field12",
-          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-          //     null
-          //     ? []
-          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
           setFieldValue(
             "form6Field12",
             res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
@@ -260,11 +245,15 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* Domain-related Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -464,18 +453,6 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveMLTATCStep({ form6Field6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveMLTATCStep({ form6Field6Doc: updated }));
-                      }}
                     />
                     {form6Field6Doc.value.length > 1 && (
                       <IconButton
@@ -513,16 +490,6 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("6.5 Sports Clubs/Teams and Activities")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -566,18 +533,6 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                   name="form6Field8"
                   value={values.form6Field8}
                 />
-                {/* <LevelTableField
-                  name="form6Field8"
-                  value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
-                  ]}
-                  rowHeader={t("Number of students who participated")}
-                /> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
@@ -608,18 +563,6 @@ const ExtendedCurricularMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveMLTATCStep({ form6Field9Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveMLTATCStep({ form6Field9Doc: updated }));
-                      }}
                     />
                     {form6Field9Doc.value.length > 1 && (
                       <IconButton

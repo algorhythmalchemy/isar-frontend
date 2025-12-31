@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -15,6 +15,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 
@@ -26,6 +27,7 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -33,23 +35,6 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
   const [form5OtherStrategyDetails, errorOtherStrategyDetails] = useField(
     "OtherStrategyDetails"
   );
-  // const [form5OtherStrategyFile, errorOtherStrategyFile] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherStrategyOptions, errorOtherStrategyOptions] = useField(
-  //   "OtherStrategyDetails"
-  // );
-
-  // const [form5OtherComponentDetails, errorOtherComponentDetails] = useField(
-  //   "form5OtherComponentDetails"
-  // );
-  // const [form5OtherComponentFile, errorOtherComponentFile] = useField(
-  //   "form5OtherComponentFile"
-  // );
-
-  // const [form5OtherComponentDetailsOptions, errorOtherComponentDetailsOptions] =
-  //   useField("form5OtherComponentDetailsOptions");
 
   const [form5EffectiveUses, errorForm5EffectiveUses] =
     useField("form5EffectiveUses");
@@ -81,6 +66,8 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchLearningAndTeaching = () => {
+    setLoading(true);
+
     getLearningTeaching(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         setCountValue(7);
@@ -164,16 +151,6 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
               ? res.academicCalendarAdherence.examToResultDays
               : { year1: "", year2: "", year3: "" },
           ]);
-
-          //  5.7.1
-          // setFieldValue(
-          //   "form5Learning7",
-          //   res?.academicCalendarAdherence?.averageTeachingDays
-          // );
-          // setFieldValue(
-          //   "form5Learning72",
-          //   res?.academicCalendarAdherence?.examToResultAvg
-          // );
         } else {
           console.error("No data found");
         }
@@ -192,11 +169,15 @@ const LearningAndTeachingMLTATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card

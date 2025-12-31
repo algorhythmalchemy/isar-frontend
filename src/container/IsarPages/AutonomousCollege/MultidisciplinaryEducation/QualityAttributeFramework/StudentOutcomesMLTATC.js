@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -17,6 +17,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -25,10 +26,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const StudentOutcomesMLTATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -67,19 +68,12 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
+
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(4);
-
-          // setFieldValue(
-          //   "form8Student1",
-          //   res?.studentEnrollment?.studentsEnrollmentPercentage
-          // );
-          // setFieldValue(
-          //   "form8Student2",
-          //   res?.graduateProgression?.graduateProgressionPercentage
-          // );
 
           setFieldValue(
             "form8Student12",
@@ -215,11 +209,15 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
@@ -359,18 +357,6 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveMLTATCStep({ form8Student1Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student1Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveMLTATCStep({ form8Student1Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -487,18 +473,6 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
                     maxFileSizeMB={10}
                     title="Choose a file"
                     placeholder="Choose a file"
-                    onChange={(file) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, fileItem: file } : d
-                      );
-                      dispatch(saveMLTATCStep({ form8Student2Doc: updated }));
-                    }}
-                    onDescriptionChange={(desc) => {
-                      const updated = form8Student2Doc.value.map((d, i) =>
-                        i === idx ? { ...d, discription: desc } : d
-                      );
-                      dispatch(saveMLTATCStep({ form8Student2Doc: updated }));
-                    }}
                   />
                 </Box>
               ))}
@@ -584,22 +558,6 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveMLTATCStep({ form8Student3Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student3Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveMLTATCStep({ form8Student3Doc: updated })
-                          );
-                        }}
                       />
                     </Box>
                   ))}
@@ -663,22 +621,7 @@ const StudentOutcomesMLTATC = ({ setCountValue }) => {
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
-                        onChange={(file) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, fileItem: file } : d
-                          );
-                          dispatch(
-                            saveMLTATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
-                        onDescriptionChange={(desc) => {
-                          const updated = form8Student4Doc.value.map((d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                          );
-                          dispatch(
-                            saveMLTATCStep({ form8Student4Doc: updated })
-                          );
-                        }}
+                       
                       />
                     </Box>
                   ))}

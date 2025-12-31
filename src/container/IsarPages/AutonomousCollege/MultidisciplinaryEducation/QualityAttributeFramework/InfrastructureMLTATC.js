@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -24,6 +24,7 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
@@ -94,10 +95,10 @@ const table2 = [
 ];
 
 const InfrastructureMLTATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
@@ -187,6 +188,8 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
+
     getInfrastructure(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -333,94 +336,16 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 3.1 Physical Infrastructure */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
-              </Typography>
-            </Box>
-            <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
-              )}
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
-          </CardContent>
-        </Card>
-      </Grid> */}
 
       <Grid size={{ xs: 12 }}>
         <Card
@@ -557,29 +482,6 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
                     </FormHelperText>
                   )}
               </FormControl>
-              {/* {form3Infrastructure23?.value == "true" && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{"Supporting Document"}</Typography>
-                    <HelpTooltip
-                      title={t(
-                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                      )}
-                    />
-                  </Box>
-                  <SupportingDocument
-                    QuestionId={"3.2.3"}
-                    namePurpose={`${form3Infrastructure23Doc.name}.purpose`}
-                    nameFile={`${form3Infrastructure23Doc.name}.fileId`}
-                    namepreviewUrl={`${form3Infrastructure23Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
-                </Box>
-              )} */}
             </CardContent>
 
             <Grid container>
@@ -621,23 +523,6 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure2Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form3Infrastructure2Doc: updated })
-                        );
-                      }}
                     />
                     {form3Infrastructure2Doc.value.length > 1 && (
                       <IconButton
@@ -808,23 +693,6 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) => (i === idx ? { ...d, fileItem: file } : d)
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form3Infrastructure4Doc.value.map(
-                          (d, i) =>
-                            i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(
-                          saveMLTATCStep({ form3Infrastructure4Doc: updated })
-                        );
-                      }}
                     />
                     {form3Infrastructure4Doc.value.length > 1 && (
                       <IconButton
@@ -889,24 +757,6 @@ const InfrastructureMLTATC = ({ setCountValue }) => {
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 3.6 Innovation Resources */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.6 Innovation Resources</Typography>
-              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
-            </Box>
-
-            <MultiSelectCheckboxField
-              name="form3Infrastructures6"
-              value={form3Infrastructures6.value}
-              options={["Innovation/tinkering labs", "Any other"]}
-            />
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

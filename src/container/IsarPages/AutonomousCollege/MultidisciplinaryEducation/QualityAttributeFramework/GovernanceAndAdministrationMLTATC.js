@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,6 +13,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import CollaborationTable from "@/components/InputFields/CollaborationFieldTable";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
 
@@ -25,6 +26,7 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -46,6 +48,8 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchGovernanceAndAdministration = () => {
+    setLoading(true);
+
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -147,11 +151,15 @@ const GovernanceAndAdministrationMLTATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 7.1 Institutional Development Plan */}
       <Grid size={{ xs: 12 }}>
         <Card

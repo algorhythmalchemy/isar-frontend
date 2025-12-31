@@ -9,6 +9,7 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 
 import CheckIcon from "@mui/icons-material/Check";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
@@ -66,6 +67,7 @@ const QAFMLTATC = () => {
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { MLTATCCurrentStep, valuesA } = useSelector((s) => s.mlt_auto_college);
 
@@ -214,6 +216,8 @@ const QAFMLTATC = () => {
   }, [MLTATCCurrentStep]);
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -245,10 +249,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -280,10 +288,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -315,10 +327,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -350,10 +366,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -385,10 +405,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -420,10 +444,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -455,10 +483,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -490,10 +522,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -525,10 +561,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -560,10 +600,14 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -596,6 +640,8 @@ const QAFMLTATC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -1264,6 +1310,8 @@ const QAFMLTATC = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
+
       <Typography variant="h6" gutterBottom>
         {"Attributes of Quality (AoQ)"}
       </Typography>
