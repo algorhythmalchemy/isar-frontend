@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
@@ -24,6 +23,7 @@ import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 
@@ -42,10 +42,9 @@ const ExtendedCurricularCEATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -95,15 +94,12 @@ const ExtendedCurricularCEATC = ({
   }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
+
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
           setCountValue(6);
-
-          // setFieldValue(
-          //   "form6Field7",
-          //   res?.sportsParticipation?.percentageOfStudentParticipated
-          // );
 
           setFieldValue(
             "form6Field1",
@@ -150,12 +146,6 @@ const ExtendedCurricularCEATC = ({
               { purpose: "", fileId: "", questionId: "6.4", previewUrl: "" },
             ]
           );
-
-          // setFieldValue("form6Field8", [
-          //   res?.sportsParticipation?.participationData?.state,
-          //   res?.sportsParticipation?.participationData?.regional,
-          //   res?.sportsParticipation?.participationData?.national,
-          // ]);
 
           setFieldValue("form6Field8", [
             res?.sportsParticipation?.participationData?.interCollegiate || {
@@ -217,25 +207,28 @@ const ExtendedCurricularCEATC = ({
                 )
           );
 
-          // setFieldValue(
-          //   "form6Field12",
-          //   res?.communityAndHealth?.villageAdopted?.supportingDocuments ===
-          //     null
-          //     ? []
-          //     : res?.communityAndHealth?.villageAdopted?.supportingDocuments?.map(
-          //         (item) => ({
-          //           optionId: item?.optionId,
-          //           documents: item,
-          //         })
-          //       )
-          // );
           setFieldValue(
             "form6Field12",
-            res?.communityAndHealth?.villageAdopted?.isAdopted.toString()
+            res?.communityAndHealth?.villageAdopted.isAdopted?.toString()
           );
+
           setFieldValue(
             "form6Field12Doc",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+              null &&
+              res?.communityAndHealth?.villageAdopted?.supportingDocuments
+                .length > 0
+              ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "6.6.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -244,11 +237,15 @@ const ExtendedCurricularCEATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* Domain-related Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -261,14 +258,14 @@ const ExtendedCurricularCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs and Activities")}
+                {"6.1 Domain-related Clubs and Activities"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.1.1 Institution has established domain-related clubs")}
+                  {"6.1.1 Institution has established domain-related clubs"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -279,20 +276,12 @@ const ExtendedCurricularCEATC = ({
                   name="form6Field1"
                   value={form6Field1.value}
                   options={[
-                    t("Domain Clubs"),
-                    t(
-                      "Hackathons, Workshops, Seminars, any other activities conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in such activities conducted by the clubs"
-                    ),
-                    t(
-                      "Involvement of Industry/Professional bodies in the activities of the clubs"
-                    ),
-                    t(
-                      "Activities conducted by the clubs Interfacing with agencies such as Gramodyog Vikas Yojana  (KVIC), The Central Cottage Industries Corporation Limited etc."
-                    ),
-                    t("None of the above"),
+                    "Domain Clubs",
+                    "Hackathons, Workshops, Seminars, any other activities conducted by the clubs",
+                    "Participation of other institutions in such activities conducted by the clubs",
+                    "Involvement of Industry/Professional bodies in the activities of the clubs",
+                    "Activities conducted by the clubs Interfacing with agencies such as Gramodyog Vikas Yojana  (KVIC), The Central Cottage Industries Corporation Limited etc.",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -333,14 +322,14 @@ const ExtendedCurricularCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.2 Cultural Clubs, Activities and Festivals")}
+                {"6.2 Cultural Clubs, Activities and Festivals"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.2.1 Institution has established cultural clubs")}
+                  {"6.2.1 Institution has established cultural clubs"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -351,17 +340,11 @@ const ExtendedCurricularCEATC = ({
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    t("Cultural Clubs"),
-                    t(
-                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Cultural Clubs",
+                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -403,20 +386,20 @@ const ExtendedCurricularCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.3 Mental Well-being Clubs and Activities")}
+                {"6.3 Mental Well-being Clubs and Activities"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Attendance certificates of selected student's and faculty members may be sought during verification"
-                )}
+                }
               />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.3.1 Clubs and activities involved in promoting mental well-being of students/faculty/staff"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -427,12 +410,12 @@ const ExtendedCurricularCEATC = ({
                   name="form6Field3"
                   value={form6Field3.value}
                   options={[
-                    t("Yoga"),
-                    t("Counselling"),
-                    t("Meditation"),
-                    t("Mentoring"),
-                    t("Availability of trained counsellors"),
-                    t("None of the above"),
+                    "Yoga",
+                    "Counselling",
+                    "Meditation",
+                    "Mentoring",
+                    "Availability of trained counsellors",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -473,32 +456,32 @@ const ExtendedCurricularCEATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("6.4 Value Education")}</Typography>
+              <Typography variant="h6">{"6.4 Value Education"}</Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Attendance of student's participation may be sought during verificatio"
-                )}
+                }
               />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "Activities which focus on inculcating values, ethics, morals, etc., during the last three years."
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.1 Number of courses on Value Education (credit/non-credit) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
@@ -509,9 +492,9 @@ const ExtendedCurricularCEATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.4.2 Number of lectures/seminars on Value Education during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -522,13 +505,13 @@ const ExtendedCurricularCEATC = ({
                     }
                     name={form6Field5.name}
                     value={form6Field5.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -536,7 +519,7 @@ const ExtendedCurricularCEATC = ({
                           "List of courses offers related to Value Education certified by the Head of the institution",
                           "Proofs for lectures/ seminars on Value Education",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -637,25 +620,15 @@ const ExtendedCurricularCEATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("6.5 Sports Clubs/Teams and Activities")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("6.5 Sports Clubs/Teams and Activities")}
+                  {"6.5 Sports Clubs/Teams and Activities"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -668,9 +641,9 @@ const ExtendedCurricularCEATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "6.5.1 Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
-                  )}
+                  {
+                    "Percentage of students who participated in sports events organized by other institutions at the University, State, Regional and National levels during the last three years"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -681,9 +654,9 @@ const ExtendedCurricularCEATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "6.5.1.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
-                  )}
+                  {
+                    "6.5.1 Number of students who participated in sports events organized by other institutions at the University, State, Regional and National levels year-wise during the last three years"
+                  }
                 </Typography>
 
                 <LevelTableFieldAffiliated
@@ -695,26 +668,14 @@ const ExtendedCurricularCEATC = ({
                   name="form6Field8"
                   value={values.form6Field8}
                 />
-                {/* <LevelTableField
-                  name="form6Field8"
-                  value={values.form6Field8}
-                  fieldKeys={["year1", "year2", "year3"]}
-                  colLabels={[
-                    t("Level"),
-                    t("State W1 (0.4)"),
-                    t("Regional W2 (0.3)"),
-                    t("National W3 (0.3)"),
-                  ]}
-                  rowHeader={t("Number of students who participated")}
-                /> */}
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Certified list of students who participated in sports events organized by other institutions at the State, Regional and National"
-                    )}
+                    }
                   />
                 </Box>
                 {form6Field9Doc.value.map((item, idx) => (
@@ -738,8 +699,8 @@ const ExtendedCurricularCEATC = ({
                       namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                       namePurpose={`form6Field9Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -815,7 +776,7 @@ const ExtendedCurricularCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.6 Community Focused Activities")}
+                {"6.6 Community Focused Activities"}
               </Typography>
               <HelpTooltip
                 title={
@@ -825,7 +786,7 @@ const ExtendedCurricularCEATC = ({
                       "Geo-tagged Photographs, media articles for randomly selected social awareness activities conducted with dates and captions year-wise may be asked during verification",
                       "Relevant documents for adoption of villages, geotagged photographs may be asked during verification",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -834,9 +795,9 @@ const ExtendedCurricularCEATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "6.6.1 Community focused social awareness activities conducted by the institution can be illustrated through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -848,32 +809,32 @@ const ExtendedCurricularCEATC = ({
                   value={form6Field10.value}
                   otherDetailsName={"form6OtherCommunityDetails"}
                   options={[
-                    t("Vocational training"),
-                    t("Improved gender ratio"),
-                    t("Improved GER"),
-                    t("Clean Village"),
-                    t("Disease-free village"),
-                    t("Awareness on finiteness of resources"),
-                    t("Constitutional awareness"),
-                    t("Eco-friendly communities/villages"),
-                    t("Improved literacy levels"),
-                    t("Empowered women communities"),
-                    t("School reach-out programmes"),
-                    t("Energy literacy awareness"),
-                    t("Electoral literacy"),
-                    t("Research on livelihood, education or digital inclusion"),
-                    t("Socio-Economic Impact Studies "),
-                    t("Cultural and Linguistic Documentation"),
-                    t("Research-backed recommendations for local authorities "),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Vocational training",
+                    "Improved gender ratio",
+                    "Improved GER",
+                    "Clean Village",
+                    "Disease-free village",
+                    "Awareness on finiteness of resources",
+                    "Constitutional awareness",
+                    "Eco-friendly communities/villages",
+                    "Improved literacy levels",
+                    "Empowered women communities",
+                    "School reach-out programmes",
+                    "Energy literacy awareness",
+                    "Electoral literacy",
+                    "Research on livelihood, education or digital inclusion",
+                    "Socio-Economic Impact Studies ",
+                    "Cultural and Linguistic Documentation",
+                    "Research-backed recommendations for local authorities ",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                   QuestionId="6.6.1"
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.6.2 Health and Hygiene-related activities")}
+                  {"6.6.2 Health and Hygiene-related activities"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -884,12 +845,12 @@ const ExtendedCurricularCEATC = ({
                   name="form6Field11"
                   value={form6Field11.value}
                   options={[
-                    t("Medical camps"),
-                    t("Blood donation camps"),
-                    t("Promoting village sports"),
-                    t("Educating rural students"),
-                    t("Mental health surveys"),
-                    t("None of the above"),
+                    "Medical camps",
+                    "Blood donation camps",
+                    "Promoting village sports",
+                    "Educating rural students",
+                    "Mental health surveys",
+                    "None of the above",
                   ]}
                   QuestionId="6.6.2"
                 />
@@ -917,30 +878,31 @@ const ExtendedCurricularCEATC = ({
                     <FormHelperText>{errorForm6Field12.error}</FormHelperText>
                   )}
                 </FormControl>
-                {form6Field12?.value?.toString() == "true" && (
-                  <Box>
-                    <Box sx={{ display: "flex", mt: 2 }}>
-                      <Typography>{t("Supporting Document")}</Typography>
-                      {/* <HelpTooltip title="Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs / PSOs" /> */}
+
+                {values.form6Field12?.toString() === "true" &&
+                  form6Field12Doc.value.map((item, idx) => (
+                    <Box key={idx}>
+                      <Box sx={{ display: "flex", mt: 2 }}>
+                        <Typography>{"Supporting Document"}</Typography>
+                      </Box>
+                      <SupportingDocument
+                        disabled={
+                          disabled ||
+                          QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
+                            "rejected"
+                        }
+                        QuestionId={"6.6.3"}
+                        nameFile={`form6Field12Doc[${idx}].fileId`}
+                        namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                        namePurpose={`form6Field12Doc[${idx}].purpose`}
+                        value={item.fileId}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
+                        title="Choose a file"
+                        placeholder="upload supporting document"
+                      />
                     </Box>
-                    <SupportingDocument
-                      disabled={
-                        disabled ||
-                        QuestionData?.["6.6"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                    />
-                  </Box>
-                )}
+                  ))}
               </Grid>
             </Grid>
             {QuestionData?.["6.6"]?.review2?.reviewer2Decision == "rejected" &&

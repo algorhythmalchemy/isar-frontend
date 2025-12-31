@@ -13,9 +13,9 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -29,7 +29,6 @@ import {
   submitResearchInnovationOutcomes,
   submitStudentOutcomes,
   submitSustainabilityOutcomes,
-  submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
@@ -37,7 +36,6 @@ import { useAuth } from "@/context/AuthContext";
 import { setCollegeATCStep } from "@/store/isarATCSlice";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
 import { stepSchemas } from "./ValidationsCEATC";
 import initialValues from "./intialvalues";
@@ -71,14 +69,13 @@ const CommunityEngagementATC = ({
   SectinKey,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
-
-  const { collegATCcollegATCCurrentStep } = useSelector((s) => s.isaratcform);
+  const [loading, setLoading] = useState(false);
+  const { collegATCCurrentStep } = useSelector((s) => s.isaratcform);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -135,7 +132,7 @@ const CommunityEngagementATC = ({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileCEATC,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -144,11 +141,11 @@ const CommunityEngagementATC = ({
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumATC,
           total: curriculumFormCount,
@@ -157,7 +154,7 @@ const CommunityEngagementATC = ({
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesATC,
           total: facultyFormCount,
@@ -166,7 +163,7 @@ const CommunityEngagementATC = ({
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 5,
           form: InfrastructureATC,
           total: infrastructureFormCount,
@@ -175,7 +172,7 @@ const CommunityEngagementATC = ({
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesATC,
           total: financialFormCount,
@@ -185,11 +182,11 @@ const CommunityEngagementATC = ({
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
@@ -198,16 +195,15 @@ const CommunityEngagementATC = ({
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
-          form: ExtendedProfileCEATC,
+          form: ExtendedCurricularATC,
           total: extendedFormCount,
           setCount: setExtendedFormCount,
-          questionData: data?.["b"]?.["6"]?.questions,
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 8,
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
@@ -217,11 +213,11 @@ const CommunityEngagementATC = ({
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 4,
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
@@ -230,7 +226,7 @@ const CommunityEngagementATC = ({
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 4,
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
@@ -239,7 +235,7 @@ const CommunityEngagementATC = ({
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Sustainability Outcomes",
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
@@ -260,6 +256,8 @@ const CommunityEngagementATC = ({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -267,23 +265,30 @@ const CommunityEngagementATC = ({
         API_VARIANT_TYPE?.CE_AUTO_COLLEGE
       );
       if (res) {
-        setExtendProfileFormCount(3);
+        setCountValue(4);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -292,22 +297,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setCurriculumFormCount(8);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -316,22 +327,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -340,22 +357,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setInfrastructureFormCount(5);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -364,22 +387,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -388,22 +417,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setLearningTeachingFormCount(7);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -412,22 +447,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -436,22 +477,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setGovernanceFormCount(8);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -460,22 +507,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setStudentOutcomesFormCount(4);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -484,22 +537,28 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setResearchInnovationFormCount(4);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -508,18 +567,22 @@ const CommunityEngagementATC = ({
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeCEATCStep(null));
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -561,16 +624,25 @@ const CommunityEngagementATC = ({
         outcomeBasedCurriculum: {
           id: "1.1",
           isObeAligned: stepValues?.form1Curriculum1,
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           courseComponents: {
             id: "1.1.2",
             hasCourseComponents: stepValues?.form1Curriculum1_2,
-            supportingDocuments: [stepValues?.form1Curriculum1_2Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum1_2 == "true"
+                ? stepValues?.form1Curriculum1_2Doc
+                : [],
           },
           fieldProject: {
             id: "1.1.3",
             hasProvisionForFieldProject: stepValues?.form1Curriculum1_3,
-            supportingDocuments: [stepValues?.form1Curriculum1_3Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum1_3 == "true"
+                ? stepValues?.form1Curriculum1_3Doc
+                : [],
           },
         },
         stakeholderParticipation: {
@@ -776,8 +848,8 @@ const CommunityEngagementATC = ({
         },
         learningResources: {
           id: "3.2",
-          expenditureOnBooks: stepValues?.form3Infrastructure22[0],
-          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure21[0],
+          expenditureOnBooks: stepValues?.form3Infrastructure21[0],
+          totalExpenditureExcludingSalary: stepValues?.form3Infrastructure22[0],
           supportingDocuments: stepValues?.form3Infrastructure2Doc,
         },
         researchResources: {
@@ -866,7 +938,7 @@ const CommunityEngagementATC = ({
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -973,8 +1045,8 @@ const CommunityEngagementATC = ({
             //   0,
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1085,12 +1157,13 @@ const CommunityEngagementATC = ({
           id: "8.3",
           academicAwardsCount: stepValues?.form8Student3,
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
+          communalHarmonyAwardsCount: stepValues?.form8Student32,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegATCCurrentStep == 9) {
@@ -1152,6 +1225,7 @@ const CommunityEngagementATC = ({
           },
           livelihoodOppurtunities: {
             id: "10.1.4",
+            otherLivelihoodDetails: stepValues.form10OtherSpecify15,
             selectedLivelihoodOptions: stepValues?.form10Field15?.map(
               (item) => item?.optionId
             ),
@@ -1161,6 +1235,7 @@ const CommunityEngagementATC = ({
           },
           economicBenefits: {
             id: "10.1.5",
+            otherEconomicBenefitsDetails: stepValues?.form10OtherSpecify16,
             selectedBenefits: stepValues?.form10Field16?.map(
               (item) => item?.optionId
             ),
@@ -1173,9 +1248,8 @@ const CommunityEngagementATC = ({
             id: "10.1.6",
             hasInfluenced: stepValues?.form10Field17,
             supportingDocuments:
-              stepValues?.form10Field17 === "true" &&
-              stepValues?.form10Field17Doc?.fileId
-                ? [stepValues.form10Field17Doc]
+              stepValues?.form10Field17 === "true"
+                ? stepValues.form10Field17Doc
                 : null,
           },
           supportingDocuments: stepValues?.form10Field10Doc,
@@ -1211,9 +1285,7 @@ const CommunityEngagementATC = ({
           replicatedGreenModels: {
             id: "10.4.2",
             noOfReplications: stepValues?.form10Field18,
-            supportingDocuments: stepValues?.form10Field18Doc?.fileId
-              ? [stepValues.form10Field18Doc]
-              : [],
+            supportingDocuments: stepValues.form10Field18Doc,
           },
         },
       };
@@ -1224,6 +1296,8 @@ const CommunityEngagementATC = ({
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
+
       <Formik
         initialValues={{
           ...initialValues,
@@ -1232,7 +1306,7 @@ const CommunityEngagementATC = ({
           ...data["b"],
           ...data["c"],
         }}
-        validationSchema={stepSchemas[collegATCcollegATCCurrentStep]}
+        validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1273,11 +1347,11 @@ const CommunityEngagementATC = ({
                       }}
                     >
                       <Accordion
-                        expanded={collegATCcollegATCCurrentStep == globalIndex}
+                        expanded={collegATCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeATCStep(
-                              collegATCcollegATCCurrentStep == globalIndex
+                              collegATCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )
@@ -1348,26 +1422,6 @@ const CommunityEngagementATC = ({
                               FieldId={FieldId}
                             />
                           </Suspense>
-                          {/* <Box mt={2} display="flex" justifyContent="flex-end">
-                            {globalIndex > 0 && (
-                              <Button
-                                variant="outlined"
-                                onClick={() =>
-                                  dispatch(setCollegeATCStep(globalIndex - 1))
-                                }
-                                sx={{ mr: 1 }}
-                              >
-                                {t("Back")}
-                              </Button>
-                            )}
-                            <Button
-                              variant="contained"
-                              disabled={isSubmitting}
-                              onClick={submitForm}
-                            >
-                              {t("Save & Next")}
-                            </Button>
-                          </Box> */}
                         </AccordionDetails>
                       </Accordion>
                     </Paper>

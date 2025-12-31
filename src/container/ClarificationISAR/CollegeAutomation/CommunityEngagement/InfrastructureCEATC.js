@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -14,7 +14,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
@@ -24,6 +23,7 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
 
@@ -99,10 +99,9 @@ const InfrastructureCEATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
 
@@ -151,10 +150,6 @@ const InfrastructureCEATC = ({
     "form3Infrastructure5"
   );
 
-  // const [form3Infrastructures6, errorForm3Infrastructures6] = useField(
-  //   "form3Infrastructures6"
-  // );
-
   const handleAdd = (fieldName, Id) => {
     const currentData = values[fieldName] || [];
     const updatedData = [
@@ -183,6 +178,8 @@ const InfrastructureCEATC = ({
   }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
+
     getInfrastructure(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -303,94 +300,14 @@ const InfrastructureCEATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
-      {/* 3.1 Physical Infrastructure */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
-        >
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
-              </Typography>
-            </Box>
-            <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
-                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities) (as per the requirements stipulated by the statutory authorities)"
-              )}
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box>
-            {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary.name}
-                value={form3InfrastructureAuxilliary.value}
-                FACILITIES={table2}
-              />
-            )}
-          </CardContent>
-        </Card>
-      </Grid> */}
+      {loading && <NaaCLoader />}
 
       <Grid size={{ xs: 12 }}>
         <Card
@@ -403,18 +320,18 @@ const InfrastructureCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
+                {"3.1 Physical Infrastructure"}
               </Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
+              {
                 "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
 
             {/* Section for Essential Facilities */}
             <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             <FacilitiesTable
               disabled={
@@ -436,7 +353,7 @@ const InfrastructureCEATC = ({
 
             {/* Section for Auxiliary Facilities */}
             <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             <FacilitiesTable2
               disabled={
@@ -491,19 +408,17 @@ const InfrastructureCEATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.2 Learning Resources"}</Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Expenditure on purchase of Newspapers and Magazines to be excluded "
-                )}
+                }
               />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              {t(
+              {
                 "3.2.1 Percentage expenditure for purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
+              }
             </Typography>
             <AutoFieldText
               name={form3Infrastructure2.name}
@@ -511,9 +426,9 @@ const InfrastructureCEATC = ({
             />
 
             <Typography sx={{ mt: 2 }}>
-              {t(
-                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
+              {
+                "3.2.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+              }
             </Typography>
             <FinancialYearField
               disabled={
@@ -525,15 +440,15 @@ const InfrastructureCEATC = ({
               option={[
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs)",
               ]}
-              label={t("Financial Year")}
+              label={"Financial Year"}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
 
             <Typography>
-              {t(
-                "3.2.1.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
+              {
+                "3.2.2 Total Revenue Expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              }
             </Typography>
             <FinancialYearField
               disabled={
@@ -545,7 +460,7 @@ const InfrastructureCEATC = ({
               option={[
                 "Total Revenue expenditure excluding salary (INR in Lakhs)",
               ]}
-              label={t("Financial Year")}
+              label={"Financial Year"}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
@@ -553,7 +468,7 @@ const InfrastructureCEATC = ({
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -563,7 +478,7 @@ const InfrastructureCEATC = ({
                           "Approved minutes of BoS / Academic Council meeting highlighting the claims made",
                           "Copies of correspondence / MoUs may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -670,14 +585,12 @@ const InfrastructureCEATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.3 Research Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.3 Research Resources"}</Typography>
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "3.3.1 Research resources available at the institution during the last three years"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               disabled={
@@ -689,14 +602,14 @@ const InfrastructureCEATC = ({
               value={form3Infrastructure3.value}
               otherDetailsName="form3Infrastructure3Other"
               options={[
-                t("e – journals / consortia membership/subscription"),
-                t("Membership/subscription of e – Shodh Sindhu"),
-                t("Discipline-specific Databases"),
-                t("Plagiarism Check software"),
-                t("Licensed statistical software"),
-                t("Discipline-specific simulation software"),
-                t("Any other, please specify"),
-                t("None of the above"),
+                "e – journals / consortia membership/subscription",
+                "Membership/subscription of e – Shodh Sindhu",
+                "Discipline-specific Databases",
+                "Plagiarism Check software",
+                "Licensed statistical software",
+                "Discipline-specific simulation software",
+                "Any other, please specify",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
@@ -735,26 +648,26 @@ const InfrastructureCEATC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">{"3.4 IT Infrastructure"}</Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Computers/lap tops provided to HEI through government/ corporate scheme for student usage to be considered"
-                )}
+                }
               />
             </Box>
 
             <Typography sx={{ mt: 1 }}>
-              {t(
+              {
                 "The IT infrastructure facilities available in the institution viz:"
-              )}
+              }
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -765,15 +678,15 @@ const InfrastructureCEATC = ({
                     }
                     name={form3Infrastructure4.name}
                     value={form3Infrastructure4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography sx={{ mt: 2 }}>
-                  {t(
+                  {
                     "3.4.2 Student-Computer ratio for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -784,9 +697,9 @@ const InfrastructureCEATC = ({
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
-                    "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  {
+                    "3.4.3 Number of desktops/laptops available for student’s usage"
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -803,13 +716,13 @@ const InfrastructureCEATC = ({
                     }
                     name={form3Infrastructure42.name}
                     value={form3Infrastructure42.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -817,7 +730,7 @@ const InfrastructureCEATC = ({
                           "Bills with GST numbers of the latest completed academic year highlighting internet connection plan, speed and bandwidth",
                           "Purchase bills with GST numbers of the purchases/Stock registers accounting for the number of computers claimed",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -925,13 +838,13 @@ const InfrastructureCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.5 Divyangjan-friendly Facilities")}
+                {"3.5 Divyangjan-friendly Facilities"}
               </Typography>
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "3.5.1 The institution has Divyangjan-friendly, barrier- free environment facilities like"
-              )}
+              }
             </Typography>
             <MultiSelectCheckboxField
               disabled={
@@ -941,21 +854,13 @@ const InfrastructureCEATC = ({
               name="form3Infrastructure5"
               value={form3Infrastructure5.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible"
-                ),
-                t("website, screen-reading software, mechanized equipment"),
-                t(
-                  "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                ),
-                t("None of the above"),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible",
+                "website, screen-reading software, mechanized equipment",
+                "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.5"]?.review2?.reviewer2Decision == "rejected" &&
@@ -981,24 +886,6 @@ const InfrastructureCEATC = ({
           </CardContent>
         </Card>
       </Grid>
-
-      {/* 3.6 Innovation Resources */}
-      {/* <Grid size={{ xs: 12 }}>
-        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
-          <CardContent>
-            <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">3.6 Innovation Resources</Typography>
-              <HelpTooltip title="AMC for resources claimed wherever applicable may be sought during verification" />
-            </Box>
-
-            <MultiSelectCheckboxField
-              name="form3Infrastructures6"
-              value={form3Infrastructures6.value}
-              options={["Innovation/tinkering labs", "Any other"]}
-            />
-          </CardContent>
-        </Card>
-      </Grid> */}
     </Grid>
   );
 };

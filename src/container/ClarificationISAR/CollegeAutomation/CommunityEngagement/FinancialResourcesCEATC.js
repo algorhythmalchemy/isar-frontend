@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -12,11 +12,11 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
 
@@ -34,10 +34,9 @@ const FinancialResourcesCEATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -85,6 +84,8 @@ const FinancialResourcesCEATC = ({
   }, [InstId, FieldId]);
 
   const fetchFinancialResources = () => {
+    setLoading(true);
+
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -129,14 +130,17 @@ const FinancialResourcesCEATC = ({
           ]);
           setFieldValue(
             "form4FinancialCsrDoc",
-            res?.csrData?.csrIncome?.supportingDocuments || [
-              {
-                purpose: "",
-                fileId: "",
-                questionId: "4.1.2.1",
-                previewUrl: "",
-              },
-            ]
+            res?.revenueData?.fundGeneration?.supportingDocuments !== null &&
+              res?.revenueData?.fundGeneration?.supportingDocuments?.length > 0
+              ? res?.revenueData?.fundGeneration?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    questionId: "4.1.2.1",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -145,11 +149,15 @@ const FinancialResourcesCEATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 4.2 Revenue Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -162,12 +170,12 @@ const FinancialResourcesCEATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.1 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Supporting documents should be in the name of the applicant institution only"
-                )}
+                }
               />
             </Box>
 
@@ -175,9 +183,9 @@ const FinancialResourcesCEATC = ({
               {/* 4.1.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -193,13 +201,13 @@ const FinancialResourcesCEATC = ({
                   option={[
                     "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -208,7 +216,7 @@ const FinancialResourcesCEATC = ({
                           "Audit extracts of the same certified by CA for self-financing institutions",
                           "Audit extracts of the audited income and expenditure statement certified by head of the institution Government Institutions",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -279,9 +287,9 @@ const FinancialResourcesCEATC = ({
               {/* 4.1.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -297,13 +305,13 @@ const FinancialResourcesCEATC = ({
                   option={[
                     "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -384,14 +392,14 @@ const FinancialResourcesCEATC = ({
               {/* 4.1.2 CSR/Endowments funds */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.2. Percentage of CSR/Endowments funds for Community service programs and researches out of the total revenue income during last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body2" gutterBottom>
-                  {t(
+                  {
                     "4.1.2.1 Total Amount received from CSR/Endowments funds for Community service programs and researches income during last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -407,17 +415,17 @@ const FinancialResourcesCEATC = ({
                   option={[
                     "Total Amount received from CSR/Endowments funds for Community service programs and researches",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
-                    title={t(
+                    title={
                       "Supporting documents should be in the name of the applicant institution only"
-                    )}
+                    }
                   />
                 </Box>
                 {form4FinancialCsrDoc.value?.map((item, idx) => (

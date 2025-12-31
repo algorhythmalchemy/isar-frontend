@@ -42,29 +42,35 @@ const initialValues = {
   ],
   // Form 1 - Curriculum
   form1Curriculum1: "",
-  form1Curriculum1Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.1",
-    previewUrl: "",
-  },
+  form1Curriculum1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.1",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum1_2: "",
-  form1Curriculum1_2Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.2",
-    previewUrl: "",
-  },
+  form1Curriculum1_2Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.2",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum1_3: "",
-  form1Curriculum1_3Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.3",
-    previewUrl: "",
-  },
+  form1Curriculum1_3Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.3",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum2: [],
   form1Curriculum3: [],
   form1Curriculum41: "",
@@ -99,6 +105,7 @@ const initialValues = {
   form1Curriculum81: "",
   // form1Curriculum82: "",
   // form1Curriculum83: "",
+  form1Curriculum82_1: "",
   form1Curriculum84: [
     {
       purpose: "",
@@ -110,6 +117,8 @@ const initialValues = {
   ],
 
   // Form 2 - Faculty Resources
+  form2Faculty15: "",
+  form2Faculty17: "",
   form2Faculty1: "",
   form2Faculty2: "",
   form2Faculty3: "",
@@ -331,13 +340,15 @@ const initialValues = {
   // form6OtherCommunityFile: [],
   form6Field11: [],
   form6Field12: "",
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
 
   // Form 7 - Governance & Administration
   form7Field1: [],
@@ -373,6 +384,7 @@ const initialValues = {
       previewUrl: "",
     },
   ],
+  form8Student32: "",
   form8Student2: "",
   form8Student21: [
     { higherEducation: "", placed: "", entrepreneur: "" },
@@ -410,22 +422,22 @@ const initialValues = {
       previewUrl: "",
     },
   ],
-  form8Student4Doc: [
-    {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "8.4",
-      previewUrl: "",
-    },
-    // {
-    //   purpose: "",
-    //   fileId: "",
-    //   optionId: "",
-    //   questionId: "8.5",
-    //   previewUrl: "",
-    // },
-  ],
+  // form8Student4Doc: [
+  //   {
+  //     purpose: "",
+  //     fileId: "",
+  //     optionId: "",
+  //     questionId: "8.4",
+  //     previewUrl: "",
+  //   },
+  //   // {
+  //   //   purpose: "",
+  //   //   fileId: "",
+  //   //   optionId: "",
+  //   //   questionId: "8.5",
+  //   //   previewUrl: "",
+  //   // },
+  // ],
 
   // Form 9 - Research & Innovation Outcomes
   // form9External1: "",
@@ -433,6 +445,7 @@ const initialValues = {
   // form9External13: "",
   form9External14: [{ year1: "", year2: "", year3: "" }],
   form9External15: [{ year1: "", year2: "", year3: "" }],
+  form9External22: "",
   form9External1Doc: [
     {
       purpose: "",
@@ -540,20 +553,27 @@ const initialValues = {
   form10Field15: [],
   form10Field16: [],
   form10Field17: "",
-  form10Field17Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "10.1.6",
-    previewUrl: "",
-  },
-  form10Field18Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "10.4.2",
-    previewUrl: "",
-  },
+  form10Field17Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "10.1.6",
+      previewUrl: "",
+    },
+  ],
+  form10Field18Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "10.4.2",
+      previewUrl: "",
+    },
+  ],
+  form10Field18: "",
+  form10OtherSpecify16: "",
+  form10OtherSpecify15: "",
 
   // Form 11 - Uniqueness & Impact - Institutional Uniqueness
   form11AttributeType: "institutional",
