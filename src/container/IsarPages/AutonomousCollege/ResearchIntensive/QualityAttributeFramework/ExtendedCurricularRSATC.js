@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -24,6 +24,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
 
@@ -32,10 +33,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const ExtendedCurricularRSATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -85,6 +86,7 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -235,11 +237,15 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* Domain-related Clubs, Activities and Festivals */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -439,18 +445,6 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveRSATCStep({ form6Field6Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field6Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveRSATCStep({ form6Field6Doc: updated }));
-                      }}
                     />
                     {form6Field6Doc.value.length > 1 && (
                       <IconButton
@@ -488,16 +482,6 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("6.5 Sports Clubs/Teams and Activities")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -578,18 +562,6 @@ const ExtendedCurricularRSATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveRSATCStep({ form6Field9Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form6Field9Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveRSATCStep({ form6Field9Doc: updated }));
-                      }}
                     />
                     {form6Field9Doc.value.length > 1 && (
                       <IconButton

@@ -22,6 +22,7 @@ import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import RadioWithSupportDoc from "@/components/InputFields/RadioWithSupportDoc";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -30,10 +31,10 @@ import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -89,6 +90,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
   }, [InstId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -219,11 +221,15 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
           },
         });
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 10.1 Community Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -291,13 +297,7 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                 />
               </Grid>
               {/* 10.1.1.2 */}
-              <Grid size={{ xs: 12 }}>
-                {/* <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
-                </Typography> */}
-              </Grid>
+              <Grid size={{ xs: 12 }}></Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   name={form10Field5.name}
@@ -385,18 +385,6 @@ const SustainabilityOutcomesRSATC = ({ setCountValue }) => {
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
-                      onChange={(file) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileId: file } : d
-                        );
-                        dispatch(saveRSATCStep({ form10Field10Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form10Field10Doc.value.map((d, i) =>
-                          i === idx ? { ...d, purpose: desc } : d
-                        );
-                        dispatch(saveRSATCStep({ form10Field10Doc: updated }));
-                      }}
                     />
                     {form10Field10Doc.value.length > 1 && (
                       <IconButton
