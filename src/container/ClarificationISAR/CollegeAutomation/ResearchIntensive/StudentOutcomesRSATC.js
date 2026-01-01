@@ -9,7 +9,6 @@ import Typography from "@mui/material/Typography";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -17,6 +16,7 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -34,10 +34,9 @@ const StudentOutcomesRSATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -73,6 +72,7 @@ const StudentOutcomesRSATC = ({
   }, [InstId, FieldId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -114,9 +114,7 @@ const StudentOutcomesRSATC = ({
 
           setFieldValue(
             "form8Student18",
-            res?.studentEnrollment?.studentsAdmitted != null
-              ? [res?.studentEnrollment?.studentsAdmitted]
-              : [{ year1: "", year2: "", year3: "" }]
+            res?.studentEnrollment?.phdStudentsAdmittedCount || ""
           );
 
           setFieldValue(
@@ -191,12 +189,6 @@ const StudentOutcomesRSATC = ({
                 questionId: "8.4",
                 previewUrl: "",
               },
-              // {
-              //   purpose: "",
-              //   fileId: "",
-              //   questionId: "8.5",
-              //   previewUrl: "",
-              // },
             ]
           );
         } else {
@@ -206,11 +198,15 @@ const StudentOutcomesRSATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -223,9 +219,9 @@ const StudentOutcomesRSATC = ({
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.1 Student Enrollment (including Ph.D and 4 year degree Programmes)"
-                )}
+                }
               </Typography>
               <HelpTooltip
                 title={
@@ -234,16 +230,16 @@ const StudentOutcomesRSATC = ({
                       "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
                       "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
               />
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "8.1.1 Percentage of students admitted in the first year of various the programmes against the sanctioned seats, during the last three years."
-              )}
+              }
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -253,9 +249,9 @@ const StudentOutcomesRSATC = ({
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.1 Total number students admitted(including Ph.D and 4 year degree programmes) in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -268,7 +264,7 @@ const StudentOutcomesRSATC = ({
                 option={[
                   "Number of students admitted in the first year of various programmes",
                 ]}
-                label={t("Academic Year")}
+                label={"Academic Year"}
               />
 
               <FinancialYearField
@@ -282,15 +278,15 @@ const StudentOutcomesRSATC = ({
                 option={[
                   "Number of students (4th year and integrated PG)/PhD admitted in various research focused programmes ",
                 ]}
-                label={t("Academic Year")}
+                label={"Academic Year"}
               />
             </Box>
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -303,41 +299,40 @@ const StudentOutcomesRSATC = ({
                 option={[
                   "Number of sanctioned seats in the first year of various programmes",
                 ]}
-                label={t("Academic Year")}
+                label={"Academic Year"}
               />
             </Box>
 
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.1.2  Number of Ph.D students admitted (without repeat count) against available vacancy during the last three years_"
-                )}
+                }
               </Typography>
             </Box>
 
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
-                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during thelast three years"
-                )}
-              </Typography>
-              <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                    "rejected"
+                {
+                  "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during thelast three years Count"
                 }
-                name={form8Student18.name}
-                value={form8Student18.value}
-                option={[
-                  "Number of students (first generation learners, girls,marginalised community in) admitted in the first year of various programmes",
-                ]}
-                label={t("Academic Year")}
-              />
+              </Typography>
+              <FormControl sx={{ mb: 3 }}>
+                <InputTextField
+                  disabled={
+                    disabled ||
+                    QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
+                      "rejected"
+                  }
+                  name={form8Student18.name}
+                  value={form8Student18.value}
+                  label={"Please Enter Number"}
+                />
+              </FormControl>
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -345,7 +340,7 @@ const StudentOutcomesRSATC = ({
                         "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
                         "Approvals of sanctioned strength for admission",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -415,25 +410,15 @@ const StudentOutcomesRSATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.2 Graduate Progression")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("8.2 Graduate Progression")}
+                  {"8.2 Graduate Progression"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -444,9 +429,9 @@ const StudentOutcomesRSATC = ({
               </Box>
             </Box>
             <Typography gutterBottom>
-              {t(
+              {
                 "8.2.1 Percentage of graduates progressing to higher education/ placement/employment, selfemployment/entrepreneur /research and social work during the last three years."
-              )}
+              }
             </Typography>
             <FormControl fullWidth sx={{ mb: 3 }}>
               <AutoFieldText
@@ -456,9 +441,9 @@ const StudentOutcomesRSATC = ({
             </FormControl>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -477,9 +462,9 @@ const StudentOutcomesRSATC = ({
             </Box>
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.2 Number of students graduated year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
                 disabled={
@@ -494,7 +479,7 @@ const StudentOutcomesRSATC = ({
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -503,7 +488,7 @@ const StudentOutcomesRSATC = ({
                         "Placement records of the assessment period certified by the competent authority",
                         "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -575,22 +560,22 @@ const StudentOutcomesRSATC = ({
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.3 Awards/Prizes/Recognitions in curricular and extended curricular areas."
-                )}
+                }
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Only awards received from or in collaboration with universities, government and certified associations to be considered"
-                )}
+                }
               />
             </Box>
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.3.1 Number of external academic awards and recognitions received by the students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
@@ -608,9 +593,9 @@ const StudentOutcomesRSATC = ({
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.3.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/ University/ inter-University / state/ national events for students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
@@ -629,11 +614,11 @@ const StudentOutcomesRSATC = ({
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip
-                      title={t(
+                      title={
                         "Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students"
-                      )}
+                      }
                     />
                   </Box>
                   {form8Student3Doc.value.map((item, idx) => (
@@ -693,23 +678,9 @@ const StudentOutcomesRSATC = ({
       </Grid>
 
       {/* 8.4 Learning Experience */}
-      <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3 }}
-          id="8.4"
-          key={"8.4"}
-          ref={Ref}
-        >
+      {/* <Grid size={{ xs: 12 }}>
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t(
-                  "8.4 Learning Experience (Student and Alumni Feedback survey)"
-                )}
-              </Typography>
-              <HelpTooltip title="Refer to ANNEXURE - II for survey guidelines" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -737,8 +708,7 @@ const StudentOutcomesRSATC = ({
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                    {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                    <Typography>{"Supporting Document"}</Typography>
                   </Box>
                   {form8Student4Doc.value.map((item, idx) => (
                     <Box
@@ -751,11 +721,6 @@ const StudentOutcomesRSATC = ({
                       }}
                     >
                       <SupportingDocument
-                        disabled={
-                          disabled ||
-                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         QuestionId={"8.4"}
                         nameFile={`form8Student4Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
@@ -765,6 +730,7 @@ const StudentOutcomesRSATC = ({
                         maxFileSizeMB={10}
                         title="Choose a file"
                         placeholder="Choose a file"
+                       
                       />
                     </Box>
                   ))}
@@ -794,7 +760,7 @@ const StudentOutcomesRSATC = ({
               )}
           </CardContent>
         </Card>
-      </Grid>
+      </Grid> */}
     </Grid>
   );
 };

@@ -4,7 +4,6 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
-import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
@@ -14,7 +13,6 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
@@ -22,14 +20,14 @@ import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTe
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import RadioWithSupportDoc from "@/components/InputFields/RadioWithSupportDoc";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import YesNoField from "@/components/InputFields/YesNoField";
-import InputTextField from "@/components/InputFields/InputTextField";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
@@ -41,10 +39,9 @@ const SustainabilityOutcomesRSATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -100,6 +97,7 @@ const SustainabilityOutcomesRSATC = ({
   }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -139,6 +137,10 @@ const SustainabilityOutcomesRSATC = ({
               optionId: item?.optionId,
               documents: item,
             }))
+          );
+          setFieldValue(
+            "form10Field11Other",
+            res?.waterAndWasteManagement?.otherDetails || ""
           );
 
           setFieldValue(
@@ -196,23 +198,18 @@ const SustainabilityOutcomesRSATC = ({
 
           setFieldValue(
             "form10Field12",
-            res?.communityActivities?.projectCount?.projectsCount
+            res?.communityActivities?.projectCount?.supportingDocuments !==
+              null &&
+              res?.communityActivities?.projectCount?.supportingDocuments
+                ?.length > 0
+              ? res?.communityActivities?.projectCount?.supportingDocuments.map(
+                  (item) => ({
+                    optionId: item?.optionId,
+                    documents: item,
+                  })
+                )
+              : []
           );
-
-          //  setFieldValue(
-          //   "form10Field12",
-          //   res?.communityActivities?.projectCount?.projectsCount
-          //     ? [
-          //         {
-          //           optionId:
-          //             res?.communityActivities?.projectCount?.projectsCount,
-          //           documents:
-          //             res?.communityActivities?.projectCount
-          //               ?.supportingDocuments || [],
-          //         },
-          //       ]
-          //     : []
-          // );
         } else {
           console.error("No data found");
         }
@@ -220,11 +217,15 @@ const SustainabilityOutcomesRSATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 10.1 Community Activities */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -235,28 +236,10 @@ const SustainabilityOutcomesRSATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("10.1 Community Activities")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities/Promotion of SDGs")}
+                  {"10.1 Community Activities/Promotion of SDGs"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -266,7 +249,7 @@ const SustainabilityOutcomesRSATC = ({
                         "Only extension activities for the benefit of the community will be considered",
                         "Exclude national festivals",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -283,9 +266,9 @@ const SustainabilityOutcomesRSATC = ({
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1 Percentage of student’s participation in community activities to promote sustainability during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -297,9 +280,9 @@ const SustainabilityOutcomesRSATC = ({
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.1 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -314,17 +297,11 @@ const SustainabilityOutcomesRSATC = ({
                   option={[
                     "Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               {/* 10.1.1.2 */}
-              <Grid size={{ xs: 12 }}>
-                {/* <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
-                </Typography> */}
-              </Grid>
+              <Grid size={{ xs: 12 }}></Grid>
               <Grid size={{ xs: 12 }}>
                 <FinancialYearField
                   disabled={
@@ -337,20 +314,20 @@ const SustainabilityOutcomesRSATC = ({
                   option={[
                     "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2 Percentage of community activities conducted by NCC/NSS and others in collaboration with industry/NGOs/ professional bodies during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.1 Number of activities conducted by NSS/NCC and/or others in collaboration with industry/NGOs/professional bodies for community engagement yearwise during last 3 years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -365,15 +342,15 @@ const SustainabilityOutcomesRSATC = ({
                   option={[
                     "Total number of community engagement activities conducted",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               {/* 10.1.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.2 Total number of community engagement activities conducted by NSS/NCC and/or others year wise during last 3 years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -386,14 +363,14 @@ const SustainabilityOutcomesRSATC = ({
                   name={form10Field9.name}
                   value={form10Field9.value}
                   option={[
-                    "Number of activities conducted by NSS/NCC and/or other for community engagement year wise during last 3 years",
+                    " number of activities conducted by NSS/NCC and/or other for community engagement year wise during last 3 years",
                   ]}
-                  label={t("Academic Year")}
+                  label={"Academic Year"}
                 />
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -401,7 +378,7 @@ const SustainabilityOutcomesRSATC = ({
                           "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
                           "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -428,8 +405,8 @@ const SustainabilityOutcomesRSATC = ({
                       namepreviewUrl={`form10Field10Doc[${idx}].previewUrl`}
                       namePurpose={`form10Field10Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -469,110 +446,23 @@ const SustainabilityOutcomesRSATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "10.1.3 How many sustainability research projects have been done so far "
-                  )}
+                  }
                 </Typography>
               </Grid>
 
-              <MultiSelectCheckboxField
+              <RadioWithSupportDoc
                 disabled={
                   disabled ||
                   QuestionData?.["10.1"]?.review2?.reviewer2Decision !=
                     "rejected"
                 }
-                QuestionId="10.1.3"
                 name="form10Field12"
-                value={form10Field12.value}
-                otherDetailsName={"form12OtherMeasureDetails"}
-                options={[t("None"), t("1-2"), t("3-5"), t("More than 5")]}
+                questionId="10.1.3"
+                labels={["1-2", "3-5", "More than 5", "None"]}
+                helpText={"Provide relevant documents for the selected option."}
               />
-
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
-                  {t(
-                    "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
-                  )}
-                </Typography>
-              </Grid>
-
-              <MultiSelectCheckboxField
-                QuestionId="10.1.4"
-                name="form10Field22"
-                value={form10Field22.value}
-                otherDetailsName={"form10EconimicbenfitsDetails"}
-                options={[
-                  t(" reduced energy bills"),
-                  t("increased income from ecofriendly enterprises"),
-                  t("Agricultural productivity"),
-                  t(" Cost Savings for Households"),
-                  t(" Funding and Market Linkages"),
-                  t(" Entrepreneurship Development"),
-                ]}
-              />
-
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
-                  {t(
-                    "10.1.5 Has the HEI influenced local policy or governance by working with panchayats or municipalities on sustainability planning ?"
-                  )}
-                </Typography>
-              </Grid>
-
-              <FormControl
-                component="fieldset"
-                error={Boolean(
-                  errorForm10Field29.touched && errorForm10Field29.error
-                )}
-              >
-                <YesNoField
-                  name={form10Field29.name}
-                  value={form10Field29.value}
-                />
-                {errorForm10Field29.touched && errorForm10Field29.error && (
-                  <FormHelperText>{errorForm10Field29.error}</FormHelperText>
-                )}
-              </FormControl>
-
-              {form10Field29?.value === true && (
-                <Box>
-                  <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
-                    <HelpTooltip
-                      title={t(
-                        "Approved Minutes of BoS/Academic Council / Senate meetings, highlighting the articulation of the POs, COs and PEOs/PSOs"
-                      )}
-                    />
-                  </Box>
-                  <SupportingDocument
-                    QuestionId={"10.1.5"}
-                    namePurpose={`${form10Field29Doc.name}.purpose`}
-                    nameFile={`${form10Field29Doc.name}.fileId`}
-                    namepreviewUrl={`${form10Field29Doc.name}.previewUrl`}
-                    acceptedFileTypes=".pdf,.xls,.xlsx"
-                    maxFileSizeMB={10}
-                    fullWidth
-                    title="Choose a file"
-                    placeholder="Choose a file"
-                  />
-                </Box>
-              )}
-
-              <Grid size={{ xs: 12 }}>
-                <Typography variant="h6">
-                  {t(
-                    "10.1.6 Number of Sustainable Development Goals (SDGs) addressed by HEI through rural/remote location community initiatives?"
-                  )}
-                </Typography>
-              </Grid>
-
-              <FormControl component="fieldset">
-                <InputTextField
-                  name={form6Field44.name}
-                  value={form6Field44.value}
-                  label={t("Please Enter Number")}
-                />
-              </FormControl> */}
             </Grid>
 
             {QuestionData?.["10.1"]?.review2?.reviewer2Decision ===
@@ -614,16 +504,16 @@ const SustainabilityOutcomesRSATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.2 Water Conservation and Waste Management")}
+                {"10.2 Water Conservation and Waste Management"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -633,18 +523,17 @@ const SustainabilityOutcomesRSATC = ({
                   }
                   QuestionId="10.2"
                   name="form10Field11"
+                  otherDetailsName="form10Field11Other"
                   value={form10Field11.value}
                   options={[
-                    t(
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
-                    ),
-                    t("Waste water recycling and management"),
-                    t("Segregation of Solid Waste at Source"),
-                    t("Bio-Waste Management"),
-                    t("e-Waste Management"),
-                    t("Paper waste recycling"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Paper waste recycling",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -688,7 +577,7 @@ const SustainabilityOutcomesRSATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.3 Progressing towards Net Zero")}
+                {"10.3 Progressing towards Net Zero"}
               </Typography>
               <HelpTooltip
                 title={
@@ -697,7 +586,7 @@ const SustainabilityOutcomesRSATC = ({
                       "Diesel generator set as backup cannot be considered in this metric",
                       "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -706,9 +595,9 @@ const SustainabilityOutcomesRSATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -721,12 +610,12 @@ const SustainabilityOutcomesRSATC = ({
                   value={form10Field19.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy/Wind energy"),
-                    t("Biogas plant"),
-                    t("Sensor-based energy conservation"),
-                    t("Use of LED bulbs/ power efficient equipment"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Solar energy/Wind energy",
+                    "Biogas plant",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -769,16 +658,16 @@ const SustainabilityOutcomesRSATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
+                {"10.4 Green Audits and Initiatives"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -791,11 +680,11 @@ const SustainabilityOutcomesRSATC = ({
                   value={form10Field13.value}
                   otherDetailsName={"form13OtherMeasureDetails"}
                   options={[
-                    t("Green Audit"),
-                    t("Energy Audit"),
-                    t("Maintaining Clean and Green Campus"),
-                    t("Use of electric vehicles"),
-                    t("None of the above"),
+                    "Green Audit",
+                    "Energy Audit",
+                    "Maintaining Clean and Green Campus",
+                    "Use of electric vehicles",
+                    "None of the above",
                   ]}
                 />
               </Grid>

@@ -13,7 +13,6 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Form, Formik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -32,6 +31,7 @@ import {
 } from "@/container/IsarPages/ISARAPIServices";
 
 import { useAuth } from "@/context/AuthContext";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { setCollegeATCStep } from "@/store/isarATCSlice";
 
@@ -70,12 +70,12 @@ const ResearchIntensiveATC = ({
   SectinKey,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { collegATCCurrentStep } = useSelector((s) => s.isaratcform);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
@@ -94,6 +94,8 @@ const ResearchIntensiveATC = ({
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
+
     const payload = {
       status: "r2-marking-pending",
     };
@@ -120,6 +122,8 @@ const ResearchIntensiveATC = ({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -143,11 +147,11 @@ const ResearchIntensiveATC = ({
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 8,
           form: CurriculumATC,
           total: curriculumFormCount,
@@ -156,7 +160,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesATC,
           total: facultyFormCount,
@@ -165,7 +169,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 5,
           form: InfrastructureATC,
           total: infrastructureFormCount,
@@ -174,7 +178,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesATC,
           total: financialFormCount,
@@ -184,11 +188,11 @@ const ResearchIntensiveATC = ({
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 7,
           form: LearningTeachingATC,
           total: learningTeachingFormCount,
@@ -197,7 +201,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularATC,
           total: extendedFormCount,
@@ -206,7 +210,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "governance",
-          title: t("7. Governance & Administration"),
+          title: "7. Governance & Administration",
           questions: 8,
           form: GovernanceAndAdministrationATC,
           total: governanceFormCount,
@@ -216,11 +220,11 @@ const ResearchIntensiveATC = ({
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 4,
           form: StudentOutcomesATC,
           total: studentOutcomesFormCount,
@@ -229,7 +233,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 4,
           form: ResearchAndInnovationATC,
           total: researchInnovationFormCount,
@@ -238,7 +242,7 @@ const ResearchIntensiveATC = ({
         },
         {
           key: "sustainability",
-          title: t("10. Sustainability Outcomes"),
+          title: "10. Sustainability Outcomes",
           questions: 4,
           form: SustainabilityOutcomesATC,
           total: sustainabilityFormCount,
@@ -259,6 +263,8 @@ const ResearchIntensiveATC = ({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -266,23 +272,30 @@ const ResearchIntensiveATC = ({
         API_VARIANT_TYPE?.RS_AUTO_COLLEGE
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -293,19 +306,26 @@ const ResearchIntensiveATC = ({
         setCurriculumFormCount(8);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -316,19 +336,26 @@ const ResearchIntensiveATC = ({
         setFacultyFormCount(3);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -339,19 +366,26 @@ const ResearchIntensiveATC = ({
         setInfrastructureFormCount(5);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -362,19 +396,26 @@ const ResearchIntensiveATC = ({
         setFinancialFormCount(1);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -385,19 +426,26 @@ const ResearchIntensiveATC = ({
         setLearningTeachingFormCount(7);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -408,19 +456,26 @@ const ResearchIntensiveATC = ({
         setExtendedFormCount(6);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -431,19 +486,26 @@ const ResearchIntensiveATC = ({
         setGovernanceFormCount(8);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -454,19 +516,26 @@ const ResearchIntensiveATC = ({
         setStudentOutcomesFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -477,19 +546,26 @@ const ResearchIntensiveATC = ({
         setResearchInnovationFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -500,15 +576,20 @@ const ResearchIntensiveATC = ({
         setSustainabilityFormCount(4);
       }
     } catch (err) {
-      console.error("Error submitting form:", err);
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -544,17 +625,24 @@ const ResearchIntensiveATC = ({
         sd_numberOfCoursesWithoutRepeatCount: stepValues?.form0Field4Doc,
       };
       submitCurriculumForm0(payload);
-    } else if (collegATCCurrentStep == 1) {
+    }
+    if (collegATCCurrentStep == 0) {
       // Curriculum Form
       const form1PayLoad = {
         outcomeBasedCurriculum: {
           id: "1.1.1",
-          supportingDocuments: [stepValues?.form1Curriculum1Doc],
+          supportingDocuments:
+            stepValues?.form1Curriculum1 == "true"
+              ? stepValues?.form1Curriculum1Doc
+              : [],
           isObeAligned: stepValues?.form1Curriculum1,
           researchFocus: {
             id: "1.1.2",
             isResearchFocus: stepValues?.form1Curriculum14,
-            supportingDocuments: [stepValues?.form1Curriculum14Doc],
+            supportingDocuments:
+              stepValues?.form1Curriculum14 == "true"
+                ? stepValues?.form1Curriculum14Doc
+                : [],
           },
         },
 
@@ -856,7 +944,7 @@ const ResearchIntensiveATC = ({
           selectedComponentIds: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.optionId
           ),
-          otherComponentDetails: "string",
+          otherComponentDetails: stepValues?.form5AssessmentOtherDetails,
           supportingDocuments: stepValues?.form5AssessmentComponents?.map(
             (item) => item?.documents
           ),
@@ -963,8 +1051,8 @@ const ResearchIntensiveATC = ({
             id: "6.6.3",
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1054,6 +1142,7 @@ const ResearchIntensiveATC = ({
         studentEnrollment: {
           id: "8.1",
           studentsAdmitted: stepValues?.form8Student12[0],
+          phdStudentsAdmittedCount: stepValues?.form8Student18,
           studentsAdmittedInResearchIntensivePrograms:
             stepValues?.form8Student22[0],
           sanctionedSeats: stepValues?.form8Student13[0],
@@ -1075,10 +1164,10 @@ const ResearchIntensiveATC = ({
           curricularAndSportsAwardsCount: stepValues?.form8Student31,
           supportingDocuments: stepValues?.form8Student3Doc,
         },
-        learningExperienceSurvey: {
-          id: "8.4",
-          supportingDocuments: stepValues?.form8Student4Doc,
-        },
+        // learningExperienceSurvey: {
+        //   id: "8.4",
+        //   supportingDocuments: stepValues?.form8Student4Doc,
+        // },
       };
       submitStudentOutcomesForm8(form8Payload);
     } else if (collegATCCurrentStep == 9) {
@@ -1135,16 +1224,21 @@ const ResearchIntensiveATC = ({
           },
           projectCount: {
             id: "10.1.3",
-            projectsCount: stepValues?.form10Field12[0]?.optionId,
-            supportingDocuments: stepValues?.form10Field12?.map(
-              (item) => item?.documents
-            ),
+            projectsCount: stepValues?.form10Field12?.[0]?.optionId,
+            supportingDocuments: stepValues?.form10Field12?.map((item) => {
+              let documents = {
+                ...item?.documents,
+                optionId: stepValues?.form10Field12?.[0]?.optionId,
+              };
+              return documents;
+            }),
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
 
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1179,6 +1273,8 @@ const ResearchIntensiveATC = ({
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
+
       <Formik
         initialValues={{
           intialvalues,
@@ -1187,7 +1283,7 @@ const ResearchIntensiveATC = ({
           ...data["b"],
           ...data["c"],
         }}
-        validationSchema={stepSchemas[collegATCcollegATCCurrentStep]}
+        validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1228,11 +1324,11 @@ const ResearchIntensiveATC = ({
                       }}
                     >
                       <Accordion
-                        expanded={collegATCcollegATCCurrentStep == globalIndex}
+                        expanded={collegATCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeATCStep(
-                              collegATCcollegATCCurrentStep == globalIndex
+                              collegATCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )

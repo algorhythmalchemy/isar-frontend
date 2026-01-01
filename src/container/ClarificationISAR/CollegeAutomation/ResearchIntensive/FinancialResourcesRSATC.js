@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -12,11 +12,11 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
 
@@ -34,10 +34,9 @@ const FinancialResourcesRSATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -90,6 +89,7 @@ const FinancialResourcesRSATC = ({
   }, [InstId, FieldId]);
 
   const fetchFinancialResources = () => {
+    setLoading(true);
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.RS_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -165,11 +165,15 @@ const FinancialResourcesRSATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 4.2 Revenue Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -182,12 +186,12 @@ const FinancialResourcesRSATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                {"4.1.1 Ratio of Revenue Income Vs Revenue Expenditure"}
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Supporting documents should be in the name of the applicant institution only"
-                )}
+                }
               />
             </Box>
 
@@ -195,9 +199,9 @@ const FinancialResourcesRSATC = ({
               {/* 4.1.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donations, scholarships, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -213,13 +217,13 @@ const FinancialResourcesRSATC = ({
                   option={[
                     "Total revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -228,7 +232,7 @@ const FinancialResourcesRSATC = ({
                           "Audit extracts of the same certified by CA for self-financing institutions",
                           "Audit extracts of the audited income and expenditure statement certified by head of the institution Government Institutions",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -299,9 +303,9 @@ const FinancialResourcesRSATC = ({
               {/* 4.1.2 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.1.2 The revenue expenditure on various heads like research funds, seed money , salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and cocurricular activities, etc., (INR in lakhs)"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -317,13 +321,13 @@ const FinancialResourcesRSATC = ({
                   option={[
                     "Total revenue expenditure on various heads like research funds, seed money, Support for attending research conferences,   salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc.",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -404,14 +408,14 @@ const FinancialResourcesRSATC = ({
 
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
+                {
                   "4.1.2  Percentage of fund generated for research and seed money out of the total income "
-                )}
+                }
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Supporting documents should be in the name of the applicant institution only"
-                )}
+                }
               />
             </Box>
 
@@ -419,9 +423,9 @@ const FinancialResourcesRSATC = ({
               {/* 4.1.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.2.1 The revenue income from multiple sources like  research funds, seed money, Support for attending research conferences  "
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -437,13 +441,13 @@ const FinancialResourcesRSATC = ({
                   option={[
                     "Total revenue income from multiple sources like  research funds, seed money, Support for attending research conferences ",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -452,7 +456,7 @@ const FinancialResourcesRSATC = ({
                           "Audit extracts of the same certified by CA for self-financing institutions",
                           "Audit extracts of the audited income and expenditure statement certified by head of the institution Government Institutions",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -523,14 +527,14 @@ const FinancialResourcesRSATC = ({
 
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
+                {
                   "4.1.3. Percentage of Expenditure towards research and seed money out of the total expenditure "
-                )}
+                }
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Supporting documents should be in the name of the applicant institution only"
-                )}
+                }
               />
             </Box>
 
@@ -538,9 +542,9 @@ const FinancialResourcesRSATC = ({
               {/* 4.1.1 Revenue Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "4.1.3.1 Total Expenditure towards like  research funds, seed money, Support for attending research conferences "
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -556,13 +560,13 @@ const FinancialResourcesRSATC = ({
                   option={[
                     "Total Expenditure towards like  research funds, seed money, Support for attending research conferences  ",
                   ]}
-                  label={t("Financial Year")}
+                  label={"Financial Year"}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -571,7 +575,7 @@ const FinancialResourcesRSATC = ({
                           "Audit extracts of the same certified by CA for self-financing institutions",
                           "Audit extracts of the audited income and expenditure statement certified by head of the institution Government Institutions",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }

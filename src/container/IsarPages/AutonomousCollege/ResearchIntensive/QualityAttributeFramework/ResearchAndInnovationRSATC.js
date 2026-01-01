@@ -27,7 +27,6 @@ import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServ
 import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import FinancialResourcesATC from "../../General/QualityAttributeFramework/FinancialResourcesATC";
 
 const ResearchAndInnovationRSATC = ({ setCountValue }) => {
   const { userInfo } = useAuth();

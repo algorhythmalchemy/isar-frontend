@@ -42,21 +42,25 @@ const intialvalues = {
   ],
   // Form 1 - Curriculum
   form1Curriculum1: "",
-  form1Curriculum1Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.1",
-    previewUrl: "",
-  },
+  form1Curriculum1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.1",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum14: "",
-  form1Curriculum14Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "1.1.2",
-    previewUrl: "",
-  },
+  form1Curriculum14Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "1.1.2",
+      previewUrl: "",
+    },
+  ],
   form1Curriculum2: [],
   form1Curriculum3: [],
   form1Curriculum41: "",
@@ -349,13 +353,15 @@ const intialvalues = {
   // form6OtherCommunityFile: [],
   form6Field11: [],
   form6Field12: "",
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
 
   // Form 7 - Governance & Administration
   form7Field1: [],
@@ -384,7 +390,7 @@ const intialvalues = {
   form8Student22: [{ year1: "", year2: "", year3: "" }],
 
   form8Student13: [{ year1: "", year2: "", year3: "" }],
-  form8Student18: [{ year1: "", year2: "", year3: "" }],
+  form8Student18: "",
   form8Student1Doc: [
     {
       purpose: "",
@@ -421,22 +427,22 @@ const intialvalues = {
       previewUrl: "",
     },
   ],
-  form8Student4Doc: [
-    {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "8.4",
-      previewUrl: "",
-    },
-    // {
-    //   purpose: "",
-    //   fileId: "",
-    //   optionId: "",
-    //   questionId: "8.5",
-    //   previewUrl: "",
-    // },
-  ],
+  // form8Student4Doc: [
+  //   {
+  //     purpose: "",
+  //     fileId: "",
+  //     optionId: "",
+  //     questionId: "8.4",
+  //     previewUrl: "",
+  //   },
+  //   // {
+  //   //   purpose: "",
+  //   //   fileId: "",
+  //   //   optionId: "",
+  //   //   questionId: "8.5",
+  //   //   previewUrl: "",
+  //   // },
+  // ],
 
   // Form 9 - Research & Innovation Outcomes
   // form9External1: "",
@@ -570,10 +576,11 @@ const intialvalues = {
     },
   ],
   form10Field11: [],
-  form10Field12: "",
+  form10Field12: [],
   form10Field22: [],
   form10Field29: "",
   form10Field19: [],
+  form10Field11Other: "",
   form10Field18: "",
   form10Field18Doc: {
     purpose: "",
