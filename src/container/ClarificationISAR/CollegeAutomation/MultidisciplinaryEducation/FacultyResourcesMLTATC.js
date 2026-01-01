@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,13 +13,13 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getFacultyResources } from "@/container/IsarPages/ISARAPIServices";
 
@@ -37,10 +37,9 @@ const FacultyResourcesMLTATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -106,21 +105,13 @@ const FacultyResourcesMLTATC = ({
   }, [InstId, FieldId]);
 
   const fetchFacultyResources = () => {
+    setLoading(true);
+
     getFacultyResources(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         setCountValue(3);
 
         if (res) {
-          // 2.1 Faculty-Student Ratio
-          // setFieldValue("form2Faculty1", res?.facultyStudentRatio || "");
-
-          // 2.2 Faculty Quality
-          // 2.2.1 Percentage of teachers with doctoral degrees
-          // setFieldValue(
-          //   "form2Faculty2",
-          //   res?.facultyQualityDoctoralDto
-          //     ?.teachersWithDoctoralOrEquivalentPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty3",
             res?.facultyQualityDoctoralDto
@@ -203,13 +194,6 @@ const FacultyResourcesMLTATC = ({
                 ]
           );
 
-          // 2.3 Faculty Development
-          // 2.3.1 Teachers in development programs
-          // setFieldValue(
-          //   "form2Faculty8",
-          //   res?.facultyDevelopmentDto
-          //     ?.teachersInDevelopmentProgramsPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty9",
             res?.facultyDevelopmentDto?.teachersInDevelopmentProgramsCount || ""
@@ -248,12 +232,6 @@ const FacultyResourcesMLTATC = ({
                 ]
           );
 
-          // 2.3.2 Faculty Sponsored for Training
-          // setFieldValue(
-          //   "form2Faculty11",
-          //   res?.facultyDevelopmentTrainingDto
-          //     ?.facultySponsoredForTrainingPercentage || ""
-          // );
           setFieldValue(
             "form2Faculty12",
             res?.facultyDevelopmentTrainingDto
@@ -279,11 +257,15 @@ const FacultyResourcesMLTATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 2.1 Faculty Student Ratio */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -296,12 +278,12 @@ const FacultyResourcesMLTATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("2.1 Catering to Student Diversity")}
+                {"2.1 Catering to Student Diversity"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Typography variant="h6">
-              {t("2.1.1 Faculty-Student Ratio (Auto Calculated)")}
+              {"2.1.1 Faculty-Student Ratio (Auto Calculated)"}
             </Typography>
             <FormControl component="fieldset">
               <AutoFieldText
@@ -324,27 +306,9 @@ const FacultyResourcesMLTATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "“Without repeat count” means one full-time teacher to be counted only once during the last three years",
-                      "Previous experience of the teachers may be considered",
-                      "Honorary Doctorate Degrees are not to be included/considered",
-                      "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
-                      "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("2.2 Faculty Quality")}</Typography>
+                <Typography variant="h6">{"2.2 Faculty Quality"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
@@ -355,7 +319,7 @@ const FacultyResourcesMLTATC = ({
                         "Provisional Degree Certificate may be considered wherever Degree Certificate has not been not awarded",
                         "Certified list of teachers with their total industrial/ corporate/ professional/ research experience attested by the competent authority",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -376,9 +340,9 @@ const FacultyResourcesMLTATC = ({
                   )}
                 </Typography> */}
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.1 Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -389,9 +353,9 @@ const FacultyResourcesMLTATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.1.1 Number of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality /LL.D/D.Sc./D.Litt. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -402,13 +366,13 @@ const FacultyResourcesMLTATC = ({
                     }
                     name={form2Faculty3.name}
                     value={form2Faculty3.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -416,7 +380,7 @@ const FacultyResourcesMLTATC = ({
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -443,7 +407,7 @@ const FacultyResourcesMLTATC = ({
                       namePurpose={`form2Faculty4Doc[${idx}].purpose`}
                       value={item.fileId}
                       acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={2}
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -490,9 +454,9 @@ const FacultyResourcesMLTATC = ({
                   {t("2.2.2 Average Experience")}
                 </Typography> */}
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.2 Average teaching experience of all the full-time teachers including their previous experience (Data to be provided only for the latest completed academic year, in number of years)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -503,9 +467,9 @@ const FacultyResourcesMLTATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.2.1 Total teaching experience of all the full-time teachers including their previous experience (for the latest completed academic year)"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -516,13 +480,13 @@ const FacultyResourcesMLTATC = ({
                     }
                     name={form2Faculty6.name}
                     value={form2Faculty6.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -530,7 +494,7 @@ const FacultyResourcesMLTATC = ({
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -602,9 +566,9 @@ const FacultyResourcesMLTATC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.3 Percentage of teachers involved in teaching more than one discipline "
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -616,9 +580,9 @@ const FacultyResourcesMLTATC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.2.3.1  Number of teachers involved in teaching more than one discipline"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -629,14 +593,14 @@ const FacultyResourcesMLTATC = ({
                     }
                     name={form2Faculty62.name}
                     value={form2Faculty62.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -644,7 +608,7 @@ const FacultyResourcesMLTATC = ({
                           "List of teachers with qualifications and their total experience, certified by the competent authority",
                           "Random 5% sample (system generated) copies of doctoral degree and similar qualifications, certificates of faculty members may be sought during verification",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -749,27 +713,10 @@ const FacultyResourcesMLTATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("2.3 Faculty Development")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
-                      "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("2.3 Faculty Development")}
+                  {"2.3 Faculty Development"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -778,7 +725,7 @@ const FacultyResourcesMLTATC = ({
                         "Random 5% sample (system generated) e-copies of certificate for completing training programme etc. may be sought during verification",
                         "One teacher attending more than one professional development programme / industrial training in a year to be counted as one only",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -795,9 +742,9 @@ const FacultyResourcesMLTATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.3.1 Percentage of faculty who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -808,9 +755,9 @@ const FacultyResourcesMLTATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.3.1.1 Number of full-time teachers who attended orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programmes organized by MMTTC, AICTE, UGC, ARPIT and similar organisations), during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -821,13 +768,13 @@ const FacultyResourcesMLTATC = ({
                     }
                     name={form2Faculty9.name}
                     value={form2Faculty9.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -835,7 +782,7 @@ const FacultyResourcesMLTATC = ({
                           "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -905,25 +852,11 @@ const FacultyResourcesMLTATC = ({
                 ))}
               </Grid>
 
-              {/* <Grid size={{ xs: 12 }}>
-                <Typography gutterBottom>
-                  {t(
-                    "2.3.2 Percentage of faculty sponsored for industrial training, social sector projects, fellowships, etc. during the last three years)"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form2Faculty11.name}
-                    value={form2Faculty11.value}
-                  />
-                </FormControl>
-              </Grid> */}
-
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
-                    "2.3.1.2 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
-                  )}
+                  {
+                    "2.3.2.1 Number of faculty members sponsored for industrial training, social sector projects, fellowships, etc. during the last three years"
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -934,14 +867,14 @@ const FacultyResourcesMLTATC = ({
                     }
                     name={form2Faculty12.name}
                     value={form2Faculty12.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -949,7 +882,7 @@ const FacultyResourcesMLTATC = ({
                           "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -1019,9 +952,9 @@ const FacultyResourcesMLTATC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t(
+                  {
                     "2.3.3 Percentage of faculty members sponsored to attend FDPs related to multi-disciplinarity focus areas"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -1033,7 +966,7 @@ const FacultyResourcesMLTATC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography gutterBottom>
-                  {t("2.3.2.1 Number of faculty members sponsored ?")}
+                  {"2.3.2.1 Number of faculty members sponsored ?"}
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -1044,13 +977,13 @@ const FacultyResourcesMLTATC = ({
                     }
                     name={form2Faculty91.name}
                     value={form2Faculty91.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -1058,7 +991,7 @@ const FacultyResourcesMLTATC = ({
                           "List of faculty members who have attended Orientation programme/ faculty development programmes and/or refresher courses (Govt. of India programme such as MMTTC, AICTE, UGC, ARPIT and similar courses of minimum three days offline/online) certified by the competent authority",
                           "List of faculty members sponsored along with the letter of sponsorship for industrial training, social sector projects, fellowships etc. certified by the competent authority",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }

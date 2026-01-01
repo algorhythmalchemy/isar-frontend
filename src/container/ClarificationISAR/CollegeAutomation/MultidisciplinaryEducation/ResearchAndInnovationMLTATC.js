@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -13,13 +13,13 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { getResearchInnovationOutcomes } from "@/container/IsarPages/ISARAPIServices";
 
@@ -37,16 +37,13 @@ const ResearchAndInnovationMLTATC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
-  // const [form9External1, errorForm9External1] = useField("form9External1");
   const [form9External12, errorForm9External12] = useField("form9External12");
-  // const [form9External13, errorForm9External13] = useField("form9External13");
   const [form9External14, errorForm9External14] = useField("form9External14");
   const [form9External144, errorForm9External144] =
     useField("form9External144");
@@ -65,13 +62,9 @@ const ResearchAndInnovationMLTATC = ({
   const [form9External3, errorForm9External3] = useField("form9External3");
   const [form9External31, errorForm9External31] = useField("form9External31");
 
-  // const [form9External7, errorForm9External7] = useField("form9External7");
   const [form9External71, errorForm9External71] = useField("form9External71");
-  // const [form9External72, errorForm9External72] = useField("form9External72");
   const [form9External73, errorForm9External73] = useField("form9External73");
-  // const [form9External74, errorForm9External74] = useField("form9External74");
   const [form9External75, errorForm9External75] = useField("form9External75");
-  // const [form9External76, errorForm9External76] = useField("form9External76");
   const [form9External77, errorForm9External77] = useField("form9External77");
   const [form9External7Doc, errorForm9External7Doc] =
     useField("form9External7Doc");
@@ -104,6 +97,8 @@ const ResearchAndInnovationMLTATC = ({
   }, [InstId, FieldId]);
 
   const fetchResearchAndInnovation = () => {
+    setLoading(true);
+
     getResearchInnovationOutcomes(InstId, API_VARIANT_TYPE?.MLT_AUTO_COLLEGE)
       .then((res) => {
         if (res) {
@@ -188,11 +183,15 @@ const ResearchAndInnovationMLTATC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       {/* 9.1 External Research Grants */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -203,28 +202,10 @@ const ResearchAndInnovationMLTATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.1 External Research Grants")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants other than research projects not to be considered",
-                      "Sponsorship to conferences / seminars, etc. to be avoided",
-                      "The duration of the grant period should fall within the assessment period",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.1 External Research Grants")}
+                  {"9.1 External Research Grants"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -234,7 +215,7 @@ const ResearchAndInnovationMLTATC = ({
                         "Sponsorship to conferences / seminars, etc. to be avoided",
                         "The duration of the grant period should fall within the assessment period",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -250,9 +231,9 @@ const ResearchAndInnovationMLTATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.1 Number of externally funded research projects (excluding multidisciplinary) through Government and Non-Government sources such as industry, corporate houses, national and international bodies (for non-Govt. grants not less than Rs.50 thousand each ) for research project  during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -269,9 +250,9 @@ const ResearchAndInnovationMLTATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.2 Total grants received from government/non-government sources such as industry, corporate houses, national and international bodies  (for non-Govt. grants not less than Rs. 50 thousand each) for research project during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -289,9 +270,9 @@ const ResearchAndInnovationMLTATC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.1.3 Number of externally funded multidisciplinary research projects received from Government and Non-Government sources such as industry, corporate houses, international bodies"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -311,7 +292,7 @@ const ResearchAndInnovationMLTATC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -319,7 +300,7 @@ const ResearchAndInnovationMLTATC = ({
                           "e-Copies of sanction letters for research by Government and nongovernment sources such as industry, corporate houses, international bodies",
                           "Proof of bank transaction for grants received from non-government sources",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -346,8 +327,8 @@ const ResearchAndInnovationMLTATC = ({
                       namepreviewUrl={`form9External1Doc[${idx}].previewUrl`}
                       namePurpose={`form9External1Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -421,25 +402,15 @@ const ResearchAndInnovationMLTATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.2 Research Publications")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Calendar year publications to be considered (Jan-Dec)"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.2 Research Publications")}
+                  {"9.2 Research Publications"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Calendar year publications to be considered (Jan-Dec)"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -452,14 +423,14 @@ const ResearchAndInnovationMLTATC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years."
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.1.1 Total number of publications in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -470,21 +441,21 @@ const ResearchAndInnovationMLTATC = ({
                     }
                     name={form9External2.name}
                     value={form9External2.value}
-                    placeholder="Enter total publications"
+                    label="Enter total publications"
                   />
                 </FormControl>
               </Grid>
               {/* 9.2.2 Books and other publications per teacher */}
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2 Number of books published per teacher including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.2.1 Number of books published including Op-Ed articles, Research Reports/ Policy documents /book chapters and/or translated in Bhartiya Bhashas during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -495,21 +466,21 @@ const ResearchAndInnovationMLTATC = ({
                     }
                     name={form9External21.name}
                     value={form9External21.value}
-                    placeholder="Enter total books/publications"
+                    label="Enter total books/publications"
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.3 Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years.   "
-                  )}
+                  }
                 </Typography>
                 <Typography sx={{ mb: 2 }}>
-                  {t(
+                  {
                     "9.2.3.1 Total number Publications per teacher in peer-reviewed journals listed in Scopus/WoS, journals identified by the university as per UGC guidelines and in indexed conference proceedings (external) In multidisciplinary areas during the last three years. "
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -520,14 +491,14 @@ const ResearchAndInnovationMLTATC = ({
                     }
                     name={form9External221.name}
                     value={form9External221.value}
-                    placeholder="Enter total books/publications"
+                    label="Enter total books/publications"
                   />
                 </FormControl>
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -537,7 +508,7 @@ const ResearchAndInnovationMLTATC = ({
                           "First page of books/chapters showing author affiliation and ISBN to be provided",
                           "Any other document in support the claim, if any",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -564,8 +535,8 @@ const ResearchAndInnovationMLTATC = ({
                       namepreviewUrl={`form9External2Doc[${idx}].previewUrl`}
                       namePurpose={`form9External2Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
@@ -641,18 +612,16 @@ const ResearchAndInnovationMLTATC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "9.3 Research Quality (Data will be fetched from Inflibnet)"
-                )}
+                {"9.3 Research Quality (Data will be fetched from Inflibnet)"}
               </Typography>
-              <HelpTooltip title={t("INFLIBNET will be verifying the data")} />
+              <HelpTooltip title={"INFLIBNET will be verifying the data"} />
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.3.1 Institutional h-indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -669,9 +638,9 @@ const ResearchAndInnovationMLTATC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography>
-                  {t(
+                  {
                     "9.3.2 Institutional citation indices from Scopus and Web of Science"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -722,28 +691,10 @@ const ResearchAndInnovationMLTATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("9.4 Consultancy and Training")}
-              </Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Grants received for research projects are not to be included.",
-                      "Consultancy fee from any sister institution / same Trust will not be considered.",
-                      "Corporate training is inclusive of all monetized training",
-                    ].map((item, index) => (
-                      <li key={index}>{t(item)}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("9.4 Consultancy and Training")}
+                  {"9.4 Consultancy and Training"}
                 </Typography>
                 <HelpTooltip
                   title={
@@ -753,7 +704,7 @@ const ResearchAndInnovationMLTATC = ({
                         "Consultancy fee from any sister institution / same Trust will not be considered.",
                         "Corporate training is inclusive of all monetized training",
                       ].map((item, index) => (
-                        <li key={index}>{t(item)}</li>
+                        <li key={index}>{item}</li>
                       ))}
                     </ul>
                   }
@@ -770,17 +721,17 @@ const ResearchAndInnovationMLTATC = ({
               {/* 9.4.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "9.4.1 Number of consultancy projects and their revenue during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               {/* 9.4.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1.1 Number of consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -798,9 +749,9 @@ const ResearchAndInnovationMLTATC = ({
               {/* 9.4.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.1.2 Revenue generated through consultancy projects year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -820,14 +771,14 @@ const ResearchAndInnovationMLTATC = ({
               {/* 9.4.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {t(
+                  {
                     "9.4.2 Number of training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.2.1 Number of training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -845,9 +796,9 @@ const ResearchAndInnovationMLTATC = ({
               {/* 9.4.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "9.4.2.2 Revenue generated through training programmes year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
@@ -867,7 +818,7 @@ const ResearchAndInnovationMLTATC = ({
               {/* Supporting Document */}
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -877,7 +828,7 @@ const ResearchAndInnovationMLTATC = ({
                           "Certified list of Training Programmes conducted along with brief reports with date and captions",
                           "Proof of bank transactions for funds received highlighting the same",
                         ].map((item, index) => (
-                          <li key={index}>{t(item)}</li>
+                          <li key={index}>{item}</li>
                         ))}
                       </ul>
                     }
@@ -904,8 +855,8 @@ const ResearchAndInnovationMLTATC = ({
                       namepreviewUrl={`form9External7Doc[${idx}].previewUrl`}
                       namePurpose={`form9External7Doc[${idx}].purpose`}
                       value={item.fileId}
-                      acceptedFileTypes=".xlsx,.xls"
-                      maxFileSizeMB={2}
+                      acceptedFileTypes=".pdf,.xls,.xlsx"
+                      maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Choose a file"
                     />
