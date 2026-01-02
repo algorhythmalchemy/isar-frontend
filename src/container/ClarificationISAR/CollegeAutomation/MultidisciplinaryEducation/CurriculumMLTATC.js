@@ -254,12 +254,6 @@ const CurriculumMLTATC = ({
               { purpose: "", fileId: "", questionId: "1.7", previewUrl: "" },
             ]
           );
-
-          // 1.8 Curriculum Revision
-          // setFieldValue(
-          //   "form1Curriculum8",
-          //   res?.curriculumRevision?.revisedCoursesPercentage
-          // ),
           setFieldValue(
             "form1Curriculum81",
             res?.curriculumRevision?.revisedCoursesCount
@@ -1309,6 +1303,27 @@ const CurriculumMLTATC = ({
                   </FormHelperText>
                 )}
             </FormControl>
+            {QuestionData?.["1.8"]?.review2?.reviewer2Decision == "rejected" &&
+              !disabled && (
+                <CommonClarificationField
+                  SubmitForm={SubmitForm}
+                  FormName={`1.questions[1.8]clarification.heiResponse`}
+                  ClarificationMessage={
+                    QuestionData?.["1.8"]?.review2?.reviewer2Message
+                  }
+                  groupId="a"
+                  sectionId="1"
+                  questionId="1.8"
+                />
+              )}
+
+            {QuestionData?.["1.8"]?.review2?.reviewer2Decision === "rejected" &&
+              disabled && (
+                <CommonCalrificationReplay
+                  message={QuestionData?.["1.8"]?.review2?.reviewer2Message}
+                  reply={QuestionData?.["1.8"]?.clarification?.heiResponse}
+                />
+              )}
           </CardContent>
         </Card>
       </Grid>
