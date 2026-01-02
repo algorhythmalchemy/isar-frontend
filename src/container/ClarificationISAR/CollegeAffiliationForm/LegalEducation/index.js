@@ -1145,8 +1145,7 @@ const LegalEducationAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                {"Answered"}: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>

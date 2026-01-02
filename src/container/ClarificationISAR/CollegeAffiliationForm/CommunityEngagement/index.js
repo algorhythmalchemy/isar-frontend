@@ -11,6 +11,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
@@ -72,6 +73,8 @@ const CommunityEngagementAFC = ({
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
   const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -90,6 +93,8 @@ const CommunityEngagementAFC = ({
     const payload = {
       status: "r2-marking-pending",
     };
+    setLoading(true);
+
     try {
       const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
@@ -113,6 +118,8 @@ const CommunityEngagementAFC = ({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -262,6 +269,7 @@ const CommunityEngagementAFC = ({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -269,7 +277,7 @@ const CommunityEngagementAFC = ({
         API_VARIANT_TYPE?.CE_COLLEGE
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(3);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {
@@ -282,10 +290,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -317,10 +328,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -352,10 +366,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -387,10 +404,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -422,10 +442,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -457,10 +480,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -492,10 +518,14 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -527,10 +557,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -562,10 +595,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -597,10 +633,13 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -632,6 +671,8 @@ const CommunityEngagementAFC = ({
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
