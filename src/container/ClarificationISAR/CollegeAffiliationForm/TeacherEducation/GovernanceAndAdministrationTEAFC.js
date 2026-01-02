@@ -1,22 +1,15 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getGovernanceAdministration } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -29,13 +22,11 @@ function GovernanceAndAdministrationTEAFC({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form7Field1, errorForm7Field1] = useField("form7Field1");
   const [form7Field2, errorForm7Field2] = useField("form7Field2");
   const [form7Field3, errorForm7Field3] = useField("form7Field3");
@@ -53,6 +44,7 @@ function GovernanceAndAdministrationTEAFC({
   }, [InstId, FieldId]);
 
   const fetchGovernanceAndAdministration = () => {
+    setLoading(true);
     getGovernanceAdministration(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -98,19 +90,6 @@ function GovernanceAndAdministrationTEAFC({
 
           setFieldValue(
             "form7Field5",
-            res?.effortsForEmployability?.supportingDocuments.map((item) => ({
-              optionId: item?.optionId,
-              documents: item,
-            }))
-          );
-
-          setFieldValue(
-            "form7Field5OtherDetails",
-            res?.effortsForEmployability?.otherEmployabilityDetails
-          );
-
-          setFieldValue(
-            "form7Field6",
             res?.grievanceHandling?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
@@ -118,12 +97,20 @@ function GovernanceAndAdministrationTEAFC({
           );
 
           setFieldValue(
-            "form7Field6OtherDetails",
+            "form7Field5OtherDetails",
             res?.grievanceHandling?.otherCellDetails
           );
 
           setFieldValue(
-            "form7Field7OtherDetails",
+            "form7Field6",
+            res?.egovernance?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form7Field6OtherDetails",
             res?.egovernance?.otherEgovDetails
           );
         } else {
@@ -133,11 +120,14 @@ function GovernanceAndAdministrationTEAFC({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -151,14 +141,13 @@ function GovernanceAndAdministrationTEAFC({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.1 Institutional Development Plan")}
+                    7.1 Institutional Development Plan
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.1.1 The Institution has clearly stated its vision and mission which are aligned with the Institutional Development Plan (IDP) / strategic plan through"
-                  )}
+                  7.1.1 The Institution has clearly stated its vision and
+                  mission which are aligned with the Institutional Development
+                  Plan (IDP) / strategic plan through:
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -169,20 +158,9 @@ function GovernanceAndAdministrationTEAFC({
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    // t(
-                    //   "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    // ),
-
-                    t(
-                      "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website"
-                    ),
-                    t(
-                      "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements"
-                    ),
-                    t("None of the above"),
-                    // t(
-                    //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    // ),
+                    "The IDP/ strategic plan along with long term goals, Operational Goals, clearly defined milestones are widely published and hosted on institutional website",
+                    "Displaying vision and mission, values and quality policy in various strategic locations, on the website, brochures, and advertisements",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -224,15 +202,11 @@ function GovernanceAndAdministrationTEAFC({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
-                  <Typography variant="h6">
-                    {t("7.2 Effective Leadership")}
-                  </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
+                  <Typography variant="h6">7.2 Effective Leadership</Typography>
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.2.1 Effective leadership is reflected in various Institutional practices through"
-                  )}
+                  7.2.1 Effective leadership is reflected in various
+                  Institutional practices through:
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -243,16 +217,13 @@ function GovernanceAndAdministrationTEAFC({
                   name="form7Field2"
                   value={form7Field2.value}
                   options={[
-                    t(
-                      "Adequate representation of stakeholders in decision-making"
-                    ),
-                    t("Delegation of administrative powers"),
-                    t("Delegation of financial powers"),
-                    t("Effective feedback system"),
-                    t(
-                      "Inclusion and diversity in leadership (e.g. gender/cadre)"
-                    ),
-                    t("None of the above"),
+                    "Adequate representation of stakeholders in decision-making",
+                    "Delegation of administrative and financial powers",
+                    "Delegation of academic powers",
+                    "Adaptive/ distributed Leadership",
+                    "Effective feedback system",
+                    "Inclusion and diversity in leadership (e.g.gender/cadre)",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -295,18 +266,13 @@ function GovernanceAndAdministrationTEAFC({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.3 Quality Assurance System")}
+                    7.3 Quality Assurance System
                   </Typography>
-                  <HelpTooltip
-                    title={t(
-                      "Academic Administrative Audit (AAA) to be conducted only by external experts"
-                    )}
-                  />
+                  <HelpTooltip title="Academic Administrative Audit (AAA) to be conducted only by external experts" />
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.3.1 The institution has a dynamic Internal Quality Assurance Cell /System and its facets are"
-                  )}
+                  7.3.1 The institution has a dynamic Internal Quality Assurance
+                  Cell /System and its facets are:
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -317,19 +283,11 @@ function GovernanceAndAdministrationTEAFC({
                   name="form7Field3"
                   value={form7Field3.value}
                   options={[
-                    t("IQAS/IQAC involves all relevant stakeholders."),
-
-                    t(
-                      " IQAC/IQAS intertwines its activities through various committees of the institution "
-                    ),
-                    t(
-                      "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc."
-                    ),
-                    // t(
-                    //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    // ),
-                    t("Practice of Quality Circles"),
-                    t("None of the above"),
+                    "IQAS/IQAC involves all relevant stakeholders.",
+                    "IQAC/IQAS intertwines its activities through various committees of the institution",
+                    "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc",
+                    "Practice of Quality Circles",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -374,14 +332,14 @@ function GovernanceAndAdministrationTEAFC({
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex" }}>
                   <Typography variant="h6">
-                    {t("7.4 Student and Employee Welfare")}
+                    7.4 Student and Employee Welfare
                   </Typography>
                   {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "7.4.1 The Institution has effective welfare measures for teaching and non-teaching staff and other beneficiaries which include the following "
-                  )}
+                  7.4.1 The Institution has effective welfare measures for
+                  teaching and non-teaching staff and other beneficiaries which
+                  include the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -393,29 +351,13 @@ function GovernanceAndAdministrationTEAFC({
                   value={form7Field4.value}
                   otherDetailsName={"form7Field4OtherDetails"}
                   options={[
-                    t(
-                      "Subsidized interest/interest free loans for student and employee welfare "
-                    ),
-                    t(
-                      " Provisions/Reservations for employees' dependents in admission"
-                    ),
-                    t("Health and life insurance schemes"),
-                    t(
-                      "Scholarships for needy students, freeships/ fee waivers"
-                    ),
-                    // t(
-                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    // ),
-                    // t(
-                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    // ),
-                    t("CAS and other promotion avenues for faculty and staff"),
-                    // t(
-                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    // ),
-
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Subsidized interest/interest free loans for student and employee welfare",
+                    "Provisions/Reservations for employees' dependents in admission",
+                    "Health and life insurance schemes",
+                    "Scholarships for needy students, free ships/ fee waivers",
+                    "CAS and other promotion avenues for faculty and staff",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -491,7 +433,7 @@ function GovernanceAndAdministrationTEAFC({
                     "Access to e-Samadhan portal",
                     "Equal Opportunity like SC/ST, OBC/Minority cells etc.",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -567,7 +509,7 @@ function GovernanceAndAdministrationTEAFC({
                     "Finance and Accounts through digital systems",
                     "Use of e-governance/ institutional MIS/ERP or similar platform",
                     "Any other, please specify",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

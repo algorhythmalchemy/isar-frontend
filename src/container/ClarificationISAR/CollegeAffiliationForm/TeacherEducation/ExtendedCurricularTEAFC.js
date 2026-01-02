@@ -1,27 +1,19 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 import IconButton from "@mui/material/IconButton";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import AddIcon from "@mui/icons-material/Add";
-
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
-import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getExtendedCurricularEngagements } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldAffiliated";
@@ -36,13 +28,11 @@ const ExtendedCurricularTEAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form6Field1, errorForm6Field1] = useField("form6Field1");
   const [form6Field2, errorForm6Field2] = useField("form6Field2");
   const [form6Field3, errorForm6Field3] = useField("form6Field3");
@@ -89,6 +79,7 @@ const ExtendedCurricularTEAFC = ({
   }, [InstId, FieldId]);
 
   const fetchExtendedCurricular = () => {
+    setLoading(true);
     getExtendedCurricularEngagements(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -124,7 +115,6 @@ const ExtendedCurricularTEAFC = ({
                   documents: item,
                 }))
           );
-
           // if you still want the raw docs array
           setFieldValue(
             "form6Field4Mulity",
@@ -202,11 +192,14 @@ const ExtendedCurricularTEAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -218,7 +211,7 @@ const ExtendedCurricularTEAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("6.1 Domain-related Clubs and Activities")}
+                6.1 Domain-related Clubs and Activities
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
@@ -226,7 +219,7 @@ const ExtendedCurricularTEAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.1.1 Institution has established domain-related clubs")}
+                  6.1.1 Institution has established domain-related clubs
                 </Typography>
 
                 <MultiSelectCheckboxField
@@ -241,7 +234,7 @@ const ExtendedCurricularTEAFC = ({
                     "Domain Clubs",
                     "Workshops, Seminars, any other activities conducted by the clubs",
                     "Participation of other institutions in such activities conducted by the clubs",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -287,9 +280,8 @@ const ExtendedCurricularTEAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("6.2.1 Institution has established cultural clubs")}
+                  6.2.1 Institution has established Cultural Clubs
                 </Typography>
-
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
@@ -299,17 +291,11 @@ const ExtendedCurricularTEAFC = ({
                   name="form6Field2"
                   value={form6Field2.value}
                   options={[
-                    t("Cultural Clubs"),
-                    t(
-                      "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs"
-                    ),
-                    t(
-                      "Participation of other institutions in the activities of the clubs"
-                    ),
-                    t(
-                      "Involvement of Cultural/Professional organizations in the activities of the clubs"
-                    ),
-                    t("None of the above"),
+                    "Cultural Clubs",
+                    "Ek Bharat Shreshta Bharat, Cultural activities, any other activities/festivals conducted by the clubs",
+                    "Participation of other institutions in the activities of the clubs",
+                    "Involvement of Cultural/Professional organizations in the activities of the clubs",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -373,10 +359,10 @@ const ExtendedCurricularTEAFC = ({
                         namepreviewUrl={`form6Field9Doc[${idx}].previewUrl`}
                         namePurpose={`form6Field9Doc[${idx}].purpose`}
                         value={item.fileId}
-                        acceptedFileTypes=".xlsx,.xls"
-                        maxFileSizeMB={2}
+                        acceptedFileTypes=".pdf,.xls,.xlsx"
+                        maxFileSizeMB={10}
                         title="Choose a file"
-                        placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                        placeholder="upload supporting document"
                       />
 
                       {form6Field9Doc.value.length > 1 && (
@@ -466,9 +452,8 @@ const ExtendedCurricularTEAFC = ({
                     "Yoga",
                     "Counselling",
                     "Meditation",
-                    "Mentoring",
                     "Availability of trained counsellors",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -507,8 +492,8 @@ const ExtendedCurricularTEAFC = ({
                   options={[
                     "Courses on Value Education (credit)",
                     "Lectures/seminars on Value Education",
-                    "MeditatBrainstorming and other regular practices related to lecture/seminars Value Educationion",
-                    t("None of the above"),
+                    "Brainstorming and other regular practices related to lecture/seminars Value Educationion",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -543,6 +528,12 @@ const ExtendedCurricularTEAFC = ({
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
+            {/* <Box sx={{ display: "flex" }}>
+              <Typography variant="h6">
+                6.5 Sports Clubs/Teams and Activities
+              </Typography>
+              <HelpTooltip title="Random 5% sample (system generated) certificate of students’ participation may be asked during validation" />
+            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -572,22 +563,22 @@ const ExtendedCurricularTEAFC = ({
                   }
                   name="form6Field10"
                   value={form6Field10.value}
-                  otherDetailsName={"form6OtherCommunityDetails"}
+                  otherDetailsName="form6OtherCommunityDetails"
                   options={[
-                    t("Improved gender ratio"),
-                    t("Improved GER"),
-                    t("Clean Village"),
-                    t("Disease-free village"),
-                    t("Awareness on finiteness of resources"),
-                    t("Constitutional awareness"),
-                    t("Eco-friendly communities/villages"),
-                    t("Improved literacy levels"),
-                    t("Empowered women communities"),
-                    t("School reach-out programmes"),
-                    t("Energy literacy awareness"),
-                    t("Electoral literacy"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Improved gender ratio",
+                    "Improved GER",
+                    "Clean Village / Swachh Bharat",
+                    "Disease-free village",
+                    "Awareness on finiteness of resources",
+                    "Constitutional awareness",
+                    "Eco-friendly communities/villages",
+                    "Improved literacy levels / NIPUN Bharat",
+                    "Empowered women communities",
+                    "School reach-out programmes",
+                    "Energy literacy awareness",
+                    "Electoral literacy",
+                    "Any other to be specified",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -612,7 +603,7 @@ const ExtendedCurricularTEAFC = ({
                     "Awareness camps for disease / disorder",
                     "Sex education camp",
                     "Vaccination awareness",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

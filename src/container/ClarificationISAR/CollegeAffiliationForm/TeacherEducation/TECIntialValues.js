@@ -1,4 +1,45 @@
 const TECIntialValues = {
+  // Form 0 - Extend Profile
+  form0Field1: [{ year1: "", year2: "", year3: "" }],
+  form0Field1Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "0.1",
+      previewUrl: "",
+    },
+  ],
+  form0Field2: [{ year1: "", year2: "", year3: "" }],
+  form0Field2Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "0.2",
+      previewUrl: "",
+    },
+  ],
+  form0Field3: "",
+  form0Field3Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "0.3",
+      previewUrl: "",
+    },
+  ],
+  form0Field4: "",
+  form0Field4Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "0.4",
+      previewUrl: "",
+    },
+  ],
   // Form 1 - Curriculum
   form1CurriculumAcademic: "",
   form1CurriculumAcademicDoc: [
@@ -11,7 +52,9 @@ const TECIntialValues = {
     },
   ],
   form1CurriculumIndian: [],
+  form1CurriculumIndianOther: "",
   form1CurriculumFeedback: [],
+  form1ComprehensiveFeedback: [],
 
   // Form 2 - Faculty Resources
   form2FacultyRatio: "",
@@ -287,7 +330,10 @@ const TECIntialValues = {
   form10Field4: "",
   form10Field5: [{ year1: "", year2: "", year3: "" }],
   form10Field6: "",
-  form10Field7: [{ year1: "", year2: "", year3: "" }],
+  form10Field7: [
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+  ],
   form10Field8: "",
   form10Field9: [{ year1: "", year2: "", year3: "" }],
   form10Field10Doc: [
@@ -300,6 +346,7 @@ const TECIntialValues = {
     },
   ],
   form10Field11: [],
+  form10Field11Other: "",
   form10Field12: [],
   form10OtherMeasureDetails: "",
   form10OtherMeasureFile: null,

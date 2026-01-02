@@ -1,27 +1,19 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getFinancialResourcesManagement } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -34,13 +26,10 @@ const FinancialResourcesTEAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form4Financial2, errorForm4Financial2] = useField("form4Financial2");
   const [form4Financial32Doc, errorForm4Financial32Doc] = useField(
     "form4Financial32Doc"
@@ -78,6 +67,7 @@ const FinancialResourcesTEAFC = ({
   }, [InstId, FieldId]);
 
   const fetchFinancialResources = () => {
+    setLoading(true);
     getFinancialResourcesManagement(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -136,11 +126,14 @@ const FinancialResourcesTEAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 4.1 Capital Income vs Expenditure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -153,36 +146,19 @@ const FinancialResourcesTEAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("4.1 Ratio of Revenue Income Vs Revenue Expenditure")}
+                4.1 Ratio of Revenue Income Vs Revenue Expenditure
               </Typography>
-              <HelpTooltip
-                title={t(
-                  "Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh"
-                )}
-              />
+              <HelpTooltip title="Amount to be mentioned in Lakhs Example: Rs.50,000/- is to be mentioned as Rs.0.5/- Lakh" />
             </Box>
 
             <Grid container direction="column" spacing={2}>
               {/* 4.1.1 Income */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
-                  )}
+                  4.1.1 The revenue income from multiple sources like Fees, R&D
+                  grants, Salary grants, Alumni contribution, Consultancy,
+                  Endowments, Donation, Scholarships, etc. (INR in lakhs)
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -190,7 +166,7 @@ const FinancialResourcesTEAFC = ({
                   name={form4Financial2.name}
                   value={form4Financial2.value}
                   option={[
-                    "Total revenue income from multiple sources like fees, R&D grants, salary grants,alumni contribution, consultancy, endowments, donation, scholarships, etc",
+                    "Total revenue income from multiple sources like Fees, R&D grants, Salary grants, Alumni contribution, Consultancy, Endowments,Donation, Scholarships, etc.",
                   ]}
                   label="Financial Year"
                   disabled={
@@ -203,17 +179,13 @@ const FinancialResourcesTEAFC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -245,7 +217,7 @@ const FinancialResourcesTEAFC = ({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
 
                     {form4Financial32Doc.value.length > 1 && (
@@ -289,23 +261,12 @@ const FinancialResourcesTEAFC = ({
               {/* 4.1.2 Expenditure */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "4.1.2 The revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity,transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities, etc. (INR in lakhs) "
-                  )}
+                  4.1.2 The revenue expenditure on various heads like salaries,
+                  maintenance,administration,scholarships and assistance,
+                  electricity,transport, career guidance and skilling,employee
+                  benefits, extracurricular and co-curricular activities,
+                  etc.(INR in lakhs)
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial13.touched && errorForm4Financial13.error)}
-                >
-                  <InputTextField
-                    name={form4Financial13.name}
-                    value={form4Financial13.value}
-                    label=""
-                  />
-                  {errorForm4Financial13.touched && errorForm4Financial13.error && (
-                    <FormHelperText>{errorForm4Financial13.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>
@@ -318,24 +279,20 @@ const FinancialResourcesTEAFC = ({
                   name={form4Financial5.name}
                   value={form4Financial5.value}
                   option={[
-                    "Total revenue expenditure on various heads like salaries, maintenance, administration, scholarships and assistance, electricity, transport, career guidance and skilling, employee benefits, extracurricular and co-curricular activities,",
+                    "Total revenue expenditure on various head like salaries,maintenance, administration, scholarships,Research projects and assistance,electricity, transport, career guidance and skilling,employee benefits,extended ,curricular activities, etc.",
                   ]}
                 />
               </Grid>
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO"
-                          ),
-                          t(
-                            "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)"
-                          ),
+                          "Audited income and expenditure statement of the institution highlighting the capital heads certified by CA/FO",
+                          "Audit extracts of the same certified by CA/FO in the prescribed format (Refer Annexure III)",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -367,7 +324,7 @@ const FinancialResourcesTEAFC = ({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
 
                     {form4Financial6Doc.value.length > 1 && (

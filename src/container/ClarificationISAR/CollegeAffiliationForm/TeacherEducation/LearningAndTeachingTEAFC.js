@@ -1,23 +1,16 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { useDispatch } from "react-redux";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
@@ -29,12 +22,11 @@ const LearningAndTeachingTEAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
-  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
-
   const { values, setFieldValue } = useFormikContext();
+
+  const [loading, setLoading] = useState(false);
 
   const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
   const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
@@ -95,6 +87,7 @@ const LearningAndTeachingTEAFC = ({
   }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = () => {
+    setLoading(true);
     getLearningTeaching(InstId, API_VARIANT_TYPE?.TE_COLLEGE)
       .then((res) => {
         if (res) {
@@ -102,45 +95,45 @@ const LearningAndTeachingTEAFC = ({
 
           setFieldValue(
             "form5OtherStrategyDetails",
-            res?.pedagogicalApproachesDto?.otherStrategyDetails
+            res?.pedagogicalApproaches?.otherStrategyDetails
           );
           setFieldValue(
             "form5Strategy",
-            res?.pedagogicalApproachesDto?.supportingDocuments.map((item) => ({
+            res?.pedagogicalApproaches?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
           setFieldValue(
             "form5EffectiveUses",
-            res?.learningManagementSystemDto?.supportingDocuments.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          setFieldValue(
-            "form5LearningDiversitySupport",
-            res?.learningDiversitySupportDto?.supportingDocuments.map(
-              (item) => ({
-                optionId: item?.optionId,
-                documents: item,
-              })
-            )
-          );
-
-          setFieldValue(
-            "form5InternalAssessment",
-            res?.internalAssessmentDto?.supportingDocuments.map((item) => ({
+            res?.learningManagementSystem?.supportingDocuments.map((item) => ({
               optionId: item?.optionId,
               documents: item,
             }))
           );
+
+          setFieldValue(
+            "form5LearningDiversitySupport",
+            res?.learningDiversitySupport?.supportingDocuments.map((item) => ({
+              optionId: item?.optionId,
+              documents: item,
+            }))
+          );
+
+          setFieldValue(
+            "form5InternalAssessment",
+
+            res?.internalAssessment?.supportingDocuments !== null &&
+              res?.internalAssessment?.supportingDocuments?.length > 0
+              ? res?.internalAssessment?.supportingDocuments.map((item) => ({
+                  optionId: item?.optionId,
+                  documents: item,
+                }))
+              : []
+          );
           setFieldValue(
             "form5FieldEngagement",
-            res?.fieldEngagementDto?.preInternshipActivities?.supportingDocuments.map(
+            res?.fieldEngagement?.preInternshipActivities?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -149,7 +142,7 @@ const LearningAndTeachingTEAFC = ({
           );
           setFieldValue(
             "form5FieldEngagement1",
-            res?.fieldEngagementDto?.internshipPlanning?.supportingDocuments.map(
+            res?.fieldEngagement?.internshipPlanning?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -158,7 +151,7 @@ const LearningAndTeachingTEAFC = ({
           );
           setFieldValue(
             "form5FieldEngagement2",
-            res?.fieldEngagementDto?.interneeEngagement?.supportingDocuments.map(
+            res?.fieldEngagement?.interneeEngagement?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -167,7 +160,7 @@ const LearningAndTeachingTEAFC = ({
           );
           setFieldValue(
             "form5FieldEngagement3",
-            res?.fieldEngagementDto?.internshipPerformanceAssessment?.supportingDocuments.map(
+            res?.fieldEngagement?.internshipPerformanceAssessment?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -176,7 +169,7 @@ const LearningAndTeachingTEAFC = ({
           );
           setFieldValue(
             "form5FieldEngagement4",
-            res?.fieldEngagementDto?.comprehensiveInternAppraisal?.supportingDocuments.map(
+            res?.fieldEngagement?.comprehensiveInternAppraisal?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -185,7 +178,7 @@ const LearningAndTeachingTEAFC = ({
           );
           setFieldValue(
             "form5FieldEngagement5",
-            res?.capacityBuildingAndSkillEnhancementDto?.supportingDocuments.map(
+            res?.capacityBuildingAndSkillEnhancement?.supportingDocuments.map(
               (item) => ({
                 optionId: item?.optionId,
                 documents: item,
@@ -199,11 +192,14 @@ const LearningAndTeachingTEAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -215,9 +211,7 @@ const LearningAndTeachingTEAFC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("5.1 Pedagogical Approaches")}
-              </Typography>
+              <Typography variant="h6">5.1 Pedagogical Approaches</Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
@@ -240,7 +234,7 @@ const LearningAndTeachingTEAFC = ({
                     "Peer teaching",
                     "Problem solving/ Experiential learning",
                     "Micro-teaching /Simulation teaching /Internships / Constructivist learning opportunities",
-                    "Any other please specify",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
@@ -282,18 +276,14 @@ const LearningAndTeachingTEAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.2 Learning Management System")}
+                5.2 Learning Management System
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Screen shots/Web-link of selected LMS modules should reflect institution name"
-                      ),
-                      t(
-                        "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification"
-                      ),
+                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
+                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -304,9 +294,8 @@ const LearningAndTeachingTEAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following"
-                  )}
+                  5.2.1 Effective use of the Institution’s LMS is reflected
+                  through the following:
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -321,7 +310,7 @@ const LearningAndTeachingTEAFC = ({
                     "Discussion forum and chat rooms",
                     "Submission of Assignments",
                     "Assessment of outcomes",
-                    t("No LMS Facility"),
+                    "No LMS Facility",
                   ]}
                 />
               </Grid>
@@ -391,7 +380,7 @@ const LearningAndTeachingTEAFC = ({
                     "Multilingual teaching learning process",
                     "Formal identification of learning needs",
                     "Providing textbooks / reference books in Bhartiya Bhashas",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -456,7 +445,7 @@ const LearningAndTeachingTEAFC = ({
                     "Provision of improvement opportunities",
                     "Internal assessment Grievance Redressal System",
                     "Assessment aligned with PLOs and CLOs",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -608,7 +597,6 @@ post */}
                     "Peers(fellow interns)",
                     "Teachers / School* Teachers",
                     "Principal / School* Principal",
-                    "PTA meetings",
                     "B.Ed Students / School*Students(* ‘Schools’ to be read as “TEIs” for PG programmes)",
                   ]}
                 />
@@ -634,7 +622,7 @@ post */}
                     "Regularity, initiative and commitment",
                     "Adaptation to Understanding of school and its resources",
                     "Planning and preparation for teaching",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -697,7 +685,7 @@ post */}
                     "Gender sensitivity in classroom",
                     "Communicating with persons of different disabilities: Braille, Sign language and Speech training",
                     "E-content development",
-                    t("None of the above"),
+                    "None of the above",
                   ]}
                 />
               </Grid>

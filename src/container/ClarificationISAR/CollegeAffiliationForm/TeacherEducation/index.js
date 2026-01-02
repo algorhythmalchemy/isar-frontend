@@ -1,5 +1,4 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -7,12 +6,13 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+
 import CheckIcon from "@mui/icons-material/Check";
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -31,7 +31,6 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
@@ -75,11 +74,11 @@ const TeacherEducationAFC = ({
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
-  const { collegeAFCCurrentStep, valuesA } = useSelector((s) => s.isarafcform);
+  const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
-
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -97,6 +96,8 @@ const TeacherEducationAFC = ({
     const payload = {
       status: "r2-marking-pending",
     };
+    setLoading(true);
+
     try {
       const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
@@ -120,6 +121,8 @@ const TeacherEducationAFC = ({
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -134,7 +137,7 @@ const TeacherEducationAFC = ({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileTEAFC,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -143,12 +146,12 @@ const TeacherEducationAFC = ({
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           id: 1,
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 3,
           form: CurriculumTEAFC,
           total: curriculumFormCount,
@@ -158,17 +161,17 @@ const TeacherEducationAFC = ({
         {
           id: 2,
           key: "faculty",
-          title: t("2. Faculty Resources"),
-          questions: 3,
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesTEAFC,
+          total: facultyFormCount,
           setCount: setFacultyFormCount,
           questionData: data?.["a"]?.["2"]?.questions,
         },
         {
           id: 3,
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 4,
           form: InfrastructureTEAFC,
           total: infrastructureFormCount,
@@ -178,7 +181,7 @@ const TeacherEducationAFC = ({
         {
           id: 4,
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesTEAFC,
           total: financialFormCount,
@@ -188,12 +191,12 @@ const TeacherEducationAFC = ({
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           id: 5,
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 4,
           form: LearningAndTeachingTEAFC,
           total: learningTeachingFormCount,
@@ -202,8 +205,8 @@ const TeacherEducationAFC = ({
         },
         {
           id: 6,
-          key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          key: "Extended",
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularTEAFC,
           total: extendedFormCount,
@@ -212,8 +215,8 @@ const TeacherEducationAFC = ({
         },
         {
           id: 7,
-          key: "governance",
-          title: t("7. Governance & Administration"),
+          key: "Governance",
+          title: "7. Governance & Administration",
           questions: 7,
           form: GovernanceAndAdministrationTEAFC,
           total: governanceFormCount,
@@ -223,12 +226,12 @@ const TeacherEducationAFC = ({
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           id: 8,
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 5,
           form: StudentOutcomesTEAFC,
           total: studentOutcomesFormCount,
@@ -238,7 +241,7 @@ const TeacherEducationAFC = ({
         {
           id: 9,
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 2,
           form: ResearchAndInnovationTEAFC,
           total: researchInnovationFormCount,
@@ -247,8 +250,8 @@ const TeacherEducationAFC = ({
         },
         {
           id: 10,
-          key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          key: "Sustainability",
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesTEAFC,
           total: sustainabilityFormCount,
@@ -269,6 +272,7 @@ const TeacherEducationAFC = ({
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -276,23 +280,29 @@ const TeacherEducationAFC = ({
         API_VARIANT_TYPE?.TE_COLLEGE
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -301,30 +311,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setCurriculumFormCount(3);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -333,30 +340,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setFacultyFormCount(3);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -365,30 +369,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setInfrastructureFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -397,30 +398,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setFinancialFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -429,30 +427,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setLearningTeachingFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -461,30 +456,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setExtendedFormCount(6);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -493,30 +485,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setGovernanceFormCount(7);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -525,30 +514,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setStudentOutcomesFormCount(5);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -557,30 +543,27 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setResearchInnovationFormCount(2);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -589,59 +572,22 @@ const TeacherEducationAFC = ({
       );
       if (res) {
         setSustainabilityFormCount(4);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
-    }
-  };
-
-  const submitUniquenessImpactForm11 = async (payload) => {
-    try {
-      const res = await submitUniquenessImpact(
-        payload,
-        InstId,
-        API_VARIANT_TYPE?.TE_COLLEGE
-      );
-      if (res) {
-        setUniquenessFormCount(1);
-        dispatch(setCollegeAFCStep(null));
-        notify({
-          message: res?.message || "Submitted Successfully",
-          variant: "success",
-          anchorOrigin: {
-            vertical: "top",
-            horizontal: "right",
-          },
-        });
-        router.push(routes?.ISAR_TE_COLLEGE_STUDENT_DETAILS);
-      }
-    } catch (error) {
-      console.error("Error submitting form:", error);
-      notify({
-        message: error?.message || "Something went wrong",
-        variant: "error",
-        anchorOrigin: {
-          vertical: "top",
-          horizontal: "right",
-        },
-      });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -687,6 +633,7 @@ const TeacherEducationAFC = ({
         },
         indianKnowledgeSystem: {
           id: "1.2",
+          otherDetails: stepValues?.form1CurriculumIndianOther,
           selectedOptionIds: stepValues?.form1CurriculumIndian?.map((item) =>
             item?.optionId.toString()
           ),
@@ -702,6 +649,14 @@ const TeacherEducationAFC = ({
           supportingDocuments: stepValues?.form1CurriculumFeedback?.map(
             (item) => item?.documents
           ),
+          comprehensiveFeedbackSelectedIds:
+            stepValues?.form1ComprehensiveFeedback?.map((item) =>
+              item?.optionId.toString()
+            ),
+          comprehensiveFeebackSupportingDocuments:
+            stepValues?.form1ComprehensiveFeedback?.map(
+              (item) => item?.documents
+            ),
         },
       };
       submitCurriculumForm1(form1PayLoad);
@@ -811,10 +766,10 @@ const TeacherEducationAFC = ({
         },
       };
       submitFinancialResourcesForm4(form4PayLoad);
-    } else if (collegeAFCCurrentStep == 5) {
+    } else if (collegeAFCCurrentStep == 4) {
       // Learning & Teaching Form
       const form5PayLoad = {
-        pedagogicalApproachesDto: {
+        pedagogicalApproaches: {
           id: "5.1",
           selectedStrategyIds: stepValues?.form5Strategy.map(
             (item) => item.optionId
@@ -824,7 +779,7 @@ const TeacherEducationAFC = ({
             (item) => item.documents
           ),
         },
-        learningManagementSystemDto: {
+        learningManagementSystem: {
           id: "5.2",
           effectiveUses: [
             {
@@ -839,7 +794,7 @@ const TeacherEducationAFC = ({
             (item) => item?.optionId
           ),
         },
-        learningDiversitySupportDto: {
+        learningDiversitySupport: {
           id: "5.4",
           selectedSupportIds: stepValues?.form5LearningDiversitySupport?.map(
             (item) => item?.optionId
@@ -848,16 +803,16 @@ const TeacherEducationAFC = ({
             (item) => item?.documents
           ),
         },
-        internalAssessmentDto: {
+        internalAssessment: {
           id: "5.4",
           selectedOptionIds: stepValues?.form5InternalAssessment?.map(
             (item) => item?.optionId
           ),
-          supportingDocumentDtos: stepValues?.form5InternalAssessment?.map(
+          supportingDocuments: stepValues?.form5InternalAssessment?.map(
             (item) => item?.documents
           ),
         },
-        fieldEngagementDto: {
+        fieldEngagement: {
           id: "5.5",
           preInternshipActivities: {
             id: "5.5.1",
@@ -905,9 +860,9 @@ const TeacherEducationAFC = ({
             ),
           },
         },
-        capacityBuildingAndSkillEnhancementDto: {
+        capacityBuildingAndSkillEnhancement: {
           id: "5.6",
-          selectedOptions: stepValues?.form5FieldEngagement5?.map(
+          selectedOptionIds: stepValues?.form5FieldEngagement5?.map(
             (item) => item?.optionId
           ),
           supportingDocuments: stepValues?.form5FieldEngagement5?.map(
@@ -1035,33 +990,23 @@ const TeacherEducationAFC = ({
             (item) => item?.documents
           ),
         },
-        effortsForEmployability: {
+        grievanceHandling: {
           id: "7.5",
-          selectedEmployabilityIds: stepValues?.form7Field5.map(
+          selectedRedressalCellIds: stepValues?.form7Field5.map(
             (item) => item?.optionId
           ),
-          otherEmployabilityDetails: stepValues?.form7Field5OtherDetails,
+          otherCellDetails: stepValues?.form7Field5OtherDetails,
           supportingDocuments: stepValues?.form7Field5.map(
             (item) => item?.documents
           ),
         },
-        grievanceHandling: {
-          id: "7.6",
-          selectedRedressalCellIds: stepValues?.form7Field6.map(
-            (item) => item?.optionId
-          ),
-          otherCellDetails: stepValues?.form7Field6OtherDetails,
-          supportingDocuments: stepValues?.form7Field6.map(
-            (item) => item?.documents
-          ),
-        },
         egovernance: {
-          id: "7.7",
-          selectedEgovIds: stepValues?.form7Field7.map(
+          id: "7.6",
+          selectedEgovIds: stepValues?.form7Field6.map(
             (item) => item?.optionId
           ),
-          otherEgovDetails: stepValues?.form7Field7OtherDetails,
-          supportingDocuments: stepValues?.form7Field7.map(
+          otherEgovDetails: stepValues?.form7Field6OtherDetails,
+          supportingDocuments: stepValues?.form7Field6.map(
             (item) => item?.documents
           ),
         },
@@ -1117,22 +1062,21 @@ const TeacherEducationAFC = ({
         },
       };
       submitResearchInnovationOutcomesForm9(form9Payload);
-    } else if (collegeAFCCurrentStep == 10) {
+    } else if (collegeAFCCurrentStep == 9) {
       // Sustainability Outcomes Form
       const form10Payload = {
         communityActivities: {
           id: "10.1",
           nssNccActivities: {
-            studentsParticipated: stepValues?.form10Field5[0],
-          },
-          collaborationActivities: {
-            totalCommunityActivities: stepValues?.form10Field7[0],
-            collaborationActivitiesConducted: stepValues?.form10Field9[0],
+            activitiesConducted: stepValues?.form10Field5[0],
+            studentsParticipated: stepValues?.form10Field7[0],
+            totalActivititesConducted: stepValues?.form10Field7[1],
           },
           supportingDocuments: stepValues?.form10Field10Doc,
         },
         waterAndWasteManagement: {
           id: "10.2",
+          otherDetails: stepValues?.form10Field11Other,
           selectedMeasureIds: stepValues?.form10Field11?.map(
             (item) => item?.optionId
           ),
@@ -1142,7 +1086,7 @@ const TeacherEducationAFC = ({
         },
         netZeroProgression: {
           id: "10.3",
-          selectedMeasureIds: stepValues?.form10Field12?.map(
+          selectedProgressionIds: stepValues?.form10Field12?.map(
             (item) => item?.optionId
           ),
           otherMeasureDetails: stepValues?.form10OtherMeasureDetails,
@@ -1164,8 +1108,10 @@ const TeacherEducationAFC = ({
     }
     setSubmitting(false);
   };
+
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...TECIntialValues,
