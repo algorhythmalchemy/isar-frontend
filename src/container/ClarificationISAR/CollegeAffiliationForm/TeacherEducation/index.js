@@ -68,7 +68,6 @@ const TeacherEducationAFC = ({
   SectinKey,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
