@@ -30,16 +30,6 @@ const intialValueLEAFC = {
       previewUrl: "",
     },
   ],
-  form0Field4: "",
-  form0Field4Doc: [
-    {
-      purpose: "",
-      fileId: "",
-      optionId: "",
-      questionId: "0.4",
-      previewUrl: "",
-    },
-  ],
   // Form 1 - Curriculum
   form1CurriculumAcademic: "",
   form1CurriculumAcademicDoc: [
@@ -211,14 +201,16 @@ const intialValueLEAFC = {
   // form6OtherCommunityOptions: [],
   // form6OtherCommunityFile: [],
   form6Field11: [],
-  form6Field12: [],
-  form6Field12Doc: {
-    purpose: "",
-    fileId: "",
-    optionId: "",
-    questionId: "6.6.3",
-    previewUrl: "",
-  },
+  form6Field12: "",
+  form6Field12Doc: [
+    {
+      purpose: "",
+      fileId: "",
+      optionId: "",
+      questionId: "6.6.3",
+      previewUrl: "",
+    },
+  ],
 
   // Form 7 - Governance & Administration
   form7Field1: [],
@@ -260,10 +252,11 @@ const intialValueLEAFC = {
   ],
   form8Student9Auto: "",
   form8Student10: [
-    { higherEducation: "", placed: "", entrepreneur: "" },
-    { higherEducation: "", placed: "", entrepreneur: "" },
-    { higherEducation: "", placed: "", entrepreneur: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
+    { year1: "", year2: "", year3: "" },
   ],
+  form8Student101: [{ year1: "", year2: "", year3: "" }],
   form8Student11: [{ year1: "", year2: "", year3: "" }],
   form8Student12Doc: [
     {
@@ -338,6 +331,7 @@ const intialValueLEAFC = {
     },
   ],
   form10Field11: [],
+  form10Field11Other: "",
   form10Field12: [],
   form10OtherMeasureDetails: "",
   form10OtherMeasureFile: null,

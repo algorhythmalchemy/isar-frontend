@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -6,11 +6,8 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
@@ -28,7 +25,6 @@ import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificat
 import { section1, section2, section3 } from "./dataLEAFC";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
-import routes from "@/utils/routes";
 function ExtendedProfileLEAFC({
   SubmitForm,
   setCountValue,
@@ -41,6 +37,7 @@ function ExtendedProfileLEAFC({
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
+  const [loading, setLoading] = useState(false);
 
   const { values, setFieldValue } = useFormikContext();
 
@@ -60,10 +57,12 @@ function ExtendedProfileLEAFC({
   }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
+
     getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_COLLEGE)
       .then((res) => {
         if (res) {
-          console.log(res);
+          setCountValue(3);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,
@@ -100,17 +99,20 @@ function ExtendedProfileLEAFC({
             "form0Field3",
             res?.lastThreeYearTeachersWithoutRepeatCount || ""
           );
-        } else {
         }
       })
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -189,18 +191,6 @@ function ExtendedProfileLEAFC({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field1Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field1Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -306,18 +296,6 @@ function ExtendedProfileLEAFC({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field2Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -425,18 +403,6 @@ function ExtendedProfileLEAFC({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field3Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field3Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field3Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field3Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
