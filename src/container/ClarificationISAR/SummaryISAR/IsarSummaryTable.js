@@ -58,7 +58,15 @@ function IsarSummaryTable() {
       if (res?.data?.status == "hei-clarification-pending") {
         FinalDataHeiUpdate();
       }
-      if (res?.data?.status == "hei-clarification-inprogress") {
+      let statusCode = [
+        "hei-clarification-inprogress",
+        "hei-clarification-pending",
+        "r2-marking-inprogress",
+        "ort1-marking-pending",
+        "ort1-marking-inprogress",
+        "ort1-completed",
+      ];
+      if (statusCode?.includes(res?.data?.status)) {
         setIsStatusCheck(true);
       }
     } catch (error) {
