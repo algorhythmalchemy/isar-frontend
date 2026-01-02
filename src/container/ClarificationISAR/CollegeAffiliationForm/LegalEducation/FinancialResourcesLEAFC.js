@@ -159,19 +159,6 @@ const FinancialResourcesLEAFC = ({ setCountValue }) => {
                     "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>

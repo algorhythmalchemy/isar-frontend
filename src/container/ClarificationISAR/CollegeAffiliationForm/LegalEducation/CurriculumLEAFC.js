@@ -225,6 +225,13 @@ const CurriculumLEAFC = ({
 
                     {form1CurriculumAcademicDoc.value.length > 1 && (
                       <IconButton
+                        disabled={
+                          disabled ||
+                          QuestionData?.["1.1"]?.review2?.reviewer2Decision ===
+                            undefined ||
+                          QuestionData?.["1.1"]?.review2?.reviewer2Decision !==
+                            "rejected"
+                        }
                         size="small"
                         onClick={() =>
                           handleRemove("form1CurriculumAcademicDoc", idx)
@@ -239,6 +246,13 @@ const CurriculumLEAFC = ({
                     {idx === form1CurriculumAcademicDoc.value.length - 1 &&
                       form1CurriculumAcademicDoc.value.length < 5 && (
                         <IconButton
+                          disabled={
+                            disabled ||
+                            QuestionData?.["1.1"]?.review2
+                              ?.reviewer2Decision === undefined ||
+                            QuestionData?.["1.1"]?.review2
+                              ?.reviewer2Decision !== "rejected"
+                          }
                           size="small"
                           onClick={() =>
                             handleAdd("form1CurriculumAcademicDoc", "1.8.1")

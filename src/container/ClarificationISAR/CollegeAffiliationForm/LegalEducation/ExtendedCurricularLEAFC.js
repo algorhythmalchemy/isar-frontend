@@ -17,7 +17,6 @@ import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import LevelTableField from "@/components/InputFields/LevelTableField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
@@ -480,7 +479,7 @@ const ExtendedCurricularLEAFC = ({
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
@@ -500,7 +499,7 @@ const ExtendedCurricularLEAFC = ({
                   <InputTextField
                     name={form6Field5.name}
                     value={form6Field5.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=

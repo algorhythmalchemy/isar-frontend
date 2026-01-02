@@ -467,7 +467,6 @@ function SustainabilityOutcomesLEAFC({
                     "Segregation of Solid Waste at Source",
                     "Bio-Waste Management",
                     "e-Waste Management",
-                    // t("Bio-Medical Waste management"),
                     "Paper waste recycling",
                     "Any other, please specify",
                     "None of the above",
@@ -619,11 +618,9 @@ function SustainabilityOutcomesLEAFC({
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    // t("Green Audit"),
                     "Energy Audit",
                     "Maintaining Clean and Green Campus",
                     "None of the above",
-                    // t("Use of electric vehicles"),
                   ]}
                 />
               </Grid>

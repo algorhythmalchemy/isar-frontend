@@ -525,9 +525,6 @@ const InfrastructureLEAFC = ({
                 "Assistive technology and facilities for Divyangjan- accessible ",
                 "website, screen-reading software, mechanized equipment",
                 "None of the above",
-                // t(
-                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                // ),
               ]}
             />
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
@@ -606,7 +603,7 @@ const InfrastructureLEAFC = ({
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["3.4"]?.review2?.reviewer2Decision !=

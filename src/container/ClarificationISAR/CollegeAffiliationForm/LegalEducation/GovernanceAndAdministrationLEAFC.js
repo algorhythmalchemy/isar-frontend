@@ -159,7 +159,6 @@ function GovernanceAndAdministrationLEAFC({
                   <Typography variant="h6">
                     {"7.1 Institutional Development Plan"}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
@@ -175,16 +174,9 @@ function GovernanceAndAdministrationLEAFC({
                   name="form7Field1"
                   value={form7Field1.value}
                   options={[
-                    // t(
-                    //   "Stakeholder’s involvement in the formulation of IDP/strategic plan"
-                    // ),
-
                     "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
                     "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
                     "None of the above",
-                    // t(
-                    //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    // ),
                   ]}
                 />
               </Grid>
@@ -229,7 +221,6 @@ function GovernanceAndAdministrationLEAFC({
                   <Typography variant="h6">
                     {"7.2 Effective Leadership"}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
@@ -388,16 +379,9 @@ function GovernanceAndAdministrationLEAFC({
                     "Health and life insurance schemes",
 
                     "Scholarships for needy students, freeships/ fee waivers",
-                    // t(
-                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    // ),
-                    // t(
-                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    // ),
+
                     "CAS and other promotion avenues for faculty and staff",
-                    // t(
-                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    // ),
+
                     "Any other, please specify",
                     "None of the above",
                   ]}
@@ -457,10 +441,7 @@ function GovernanceAndAdministrationLEAFC({
                     }
                   />
                 </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
+
                 <MultiSelectCheckboxField
                   disabled={
                     disabled ||
@@ -626,12 +607,8 @@ function GovernanceAndAdministrationLEAFC({
                     "ABC implementation",
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-                    // t(
-                    //   "Student Admission and Support through e-governance platforms"
-                    // ),
-                    // t("Digital services in augmenting examination section"),
+
                     "Use of e-governance/Institutional MIS/ERP or similar platform",
-                    // t("Secured IT System"),
                     "Any other, please specify",
                     "None of the above",
                   ]}

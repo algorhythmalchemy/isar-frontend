@@ -17,7 +17,6 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
-import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -176,9 +175,7 @@ const LearningAndTeachingLEAFC = ({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    // t("Collaborative and Cooperative Learning"),
                     "Individual learning/self-study",
-                    // t("Technology-based learning",
                     "Peer teaching",
                     "Problem-based Learning",
                     "Any other, please specify",
@@ -259,7 +256,6 @@ const LearningAndTeachingLEAFC = ({
                     "Submission of Assignments",
                     "Assessment of outcomes",
                     "None of the above",
-                    // t("Blended learning support"),
                   ]}
                 />
               </Grid>
@@ -485,7 +481,6 @@ const LearningAndTeachingLEAFC = ({
                   options={[
                     "Remedial Teaching",
                     "Bridge Courses",
-                    // t("Advanced Courses"),
                     "Language Proficiency Courses",
                     "Teaching and writing examinations in Bharatiya Bhashas",
                     "Providing textbooks in Bharatiya Bhashas",

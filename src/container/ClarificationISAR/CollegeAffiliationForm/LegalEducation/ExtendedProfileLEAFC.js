@@ -9,13 +9,10 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import NaaCLoader from "@/components/NaaCLoader";
 
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
-import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { useAuth } from "@/context/AuthContext";
 
@@ -33,8 +30,6 @@ function ExtendedProfileLEAFC({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const [loading, setLoading] = useState(false);
@@ -124,15 +119,14 @@ function ExtendedProfileLEAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "1. Number of students on roll year-wise during the last three years"
-                )}
+                1. Number of students on roll year-wise during the last three
+                years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -160,8 +154,7 @@ function ExtendedProfileLEAFC({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                  <Typography>Supporting Document</Typography>
                 </Box>
 
                 {form0Field1Doc.value.map((item, idx) => (
@@ -231,15 +224,14 @@ function ExtendedProfileLEAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "2. Number of full-time teachers on rolls year-wise during the last three years"
-                )}
+                2. Number of full-time teachers on rolls year-wise during the
+                last three years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -267,8 +259,7 @@ function ExtendedProfileLEAFC({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                  <Typography>Supporting Document</Typography>
                 </Box>
 
                 {form0Field2Doc.value.map((item, idx) => (
@@ -336,15 +327,14 @@ function ExtendedProfileLEAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
-                )}
+                3. Number of full-time teachers on rolls (without repeat count)
+                during the last three years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -374,8 +364,7 @@ function ExtendedProfileLEAFC({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
-                  {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
+                  <Typography>Supporting Document</Typography>
                 </Box>
 
                 {form0Field3Doc.value.map((item, idx) => (
