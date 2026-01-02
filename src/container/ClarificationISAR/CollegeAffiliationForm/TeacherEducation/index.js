@@ -1217,8 +1217,7 @@ const TeacherEducationAFC = ({
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                {"Answered"}: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>
