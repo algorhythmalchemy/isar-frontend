@@ -24,7 +24,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const FacultyResourcesLEAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();

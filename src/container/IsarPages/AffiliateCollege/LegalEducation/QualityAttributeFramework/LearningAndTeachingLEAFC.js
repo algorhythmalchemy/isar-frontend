@@ -19,11 +19,9 @@ import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { useDispatch } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const LearningAndTeachingLEAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
