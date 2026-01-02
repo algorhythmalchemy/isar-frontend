@@ -1,5 +1,4 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -11,13 +10,10 @@ import CheckIcon from "@mui/icons-material/Check";
 import { Formik, Form } from "formik";
 import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
-import { useTranslation } from "react-i18next";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
-
 import {
   submitCurriculum,
   submitExtendedCurricularEngagements,
-  submitExtendedProfile,
   submitFacultyResources,
   submitFinancialResourcesManagement,
   submitGovernanceAdministration,
@@ -28,11 +24,9 @@ import {
   submitSustainabilityOutcomes,
   submitUniquenessImpact,
 } from "@/container/IsarPages/ISARAPIServices";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { useAuth } from "@/context/AuthContext";
-
 import { setCollegeAFCStep } from "@/store/isarAFCSlice";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import routes from "@/utils/routes";
 import { UpdateIsarHeiStatus } from "@/lib/axiosApiServices";
@@ -63,17 +57,16 @@ const SustainabilityOutcomesHSAFC = lazy(() =>
 );
 
 const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
-  const { t } = useTranslation();
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
-
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -88,9 +81,11 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
+    setLoading(true);
     const payload = {
       status: "r2-marking-pending",
     };
+
     try {
       const res = await UpdateIsarHeiStatus(InstId, payload, "hei");
       notify({
@@ -114,6 +109,8 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
           horizontal: "center",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -137,12 +134,12 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           id: 1,
           key: "curriculum",
-          title: t("1. Curriculum"),
+          title: "1. Curriculum",
           questions: 3,
           form: CurriculumHSAFC,
           total: curriculumFormCount,
@@ -152,7 +149,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 2,
           key: "faculty",
-          title: t("2. Faculty Resources"),
+          title: "2. Faculty Resources",
           questions: 3,
           form: FacultyResourcesHSAFC,
           total: facultyFormCount,
@@ -160,19 +157,17 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
           questionData: data?.["a"]?.["2"]?.questions,
         },
         {
-          id: 3,
           key: "infrastructure",
-          title: t("3. Infrastructure"),
+          title: "3. Infrastructure",
           questions: 4,
           form: InfrastructureHSAFC,
           total: infrastructureFormCount,
           setCount: setInfrastructureFormCount,
-          questionData: data?.["a"]?.["3"]?.questions,
         },
         {
           id: 4,
           key: "financial",
-          title: t("4. Financial Resources & Management"),
+          title: "4. Financial Resources & Management",
           questions: 1,
           form: FinancialResourcesHSAFC,
           total: financialFormCount,
@@ -182,12 +177,12 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("B. Process Attribute"),
+      header: "B. Process Attribute",
       sections: [
         {
           id: 5,
           key: "learningTeaching",
-          title: t("5. Learning & Teaching"),
+          title: "5. Learning & Teaching",
           questions: 4,
           form: LearningAndTeachingHSAFC,
           total: learningTeachingFormCount,
@@ -196,8 +191,8 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           id: 6,
-          key: "extended",
-          title: t("6. Extended Curricular Engagements"),
+          key: "Extended",
+          title: "6. Extended Curricular Engagements",
           questions: 6,
           form: ExtendedCurricularHSAFC,
           total: extendedFormCount,
@@ -206,8 +201,8 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           id: 7,
-          key: "governance",
-          title: t("7. Governance & Administration"),
+          key: "Governance",
+          title: "7. Governance & Administration",
           questions: 7,
           form: GovernanceAndAdministrationHSAFC,
           total: governanceFormCount,
@@ -217,12 +212,12 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
       ],
     },
     {
-      header: t("C. Outcome Attribute"),
+      header: "C. Outcome Attribute",
       sections: [
         {
           id: 8,
           key: "studentOutcomes",
-          title: t("8. Student Outcomes"),
+          title: "8. Student Outcomes",
           questions: 5,
           form: StudentOutcomesHSAFC,
           total: studentOutcomesFormCount,
@@ -232,7 +227,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         {
           id: 9,
           key: "researchInnovation",
-          title: t("9. Research & Innovation Outcomes"),
+          title: "9. Research & Innovation Outcomes",
           questions: 2,
           form: ResearchAndInnovationHSAFC,
           total: researchInnovationFormCount,
@@ -241,8 +236,8 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         },
         {
           id: 10,
-          key: "sustainability",
-          title: t("10. Sustainability Outcomes including Green Initiatives"),
+          key: "Sustainability",
+          title: "10. Sustainability Outcomes including Green Initiatives",
           questions: 4,
           form: SustainabilityOutcomesHSAFC,
           total: sustainabilityFormCount,
@@ -263,6 +258,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
   }, [FieldId]);
 
   const submitCurriculumForm0 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedProfile(
         payload,
@@ -270,23 +266,28 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         API_VARIANT_TYPE?.AFFILIATE
       );
       if (res) {
-        setCurriculumFormCount(3);
-        // dispatch(setCollegeAFCStep(null));
+        extendProfileFormCount(3);
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: err?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -297,20 +298,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setCurriculumFormCount(3);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -321,20 +328,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setFacultyFormCount(3);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -345,20 +358,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setInfrastructureFormCount(4);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -369,20 +388,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setFinancialFormCount(1);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -393,20 +418,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setLearningTeachingFormCount(4);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -417,20 +448,27 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setExtendedFormCount(6);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -441,10 +479,13 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setGovernanceFormCount(7);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
@@ -455,6 +496,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -465,20 +507,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setStudentOutcomesFormCount(5);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -489,20 +537,26 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setResearchInnovationFormCount(2);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -513,16 +567,21 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
         setSustainabilityFormCount(4);
         //dispatch(setCollegeAFCStep(null));
       }
-    } catch (error) {
-      console.error("Error submitting form:", error);
+    } catch (err) {
       notify({
-        message: error?.message || "Something went wrong",
+        message: `${
+          err?.response?.data?.message ||
+          err?.message ||
+          "An unexpected server error occurred."
+        }`,
         variant: "error",
         anchorOrigin: {
           vertical: "top",
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -595,6 +654,12 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
           totalFacultyTeachingExperienceYears:
             stepValues?.form2FacultyTotalFacultyTeachingExperienceYears,
           supportingDocuments: stepValues?.form2FacultyQualityExperienceDoc2,
+        },
+        facultyRepresentationDto: {
+          id: "2.2.3.1",
+          facultyInRegulatoryBodiesCount:
+            stepValues?.form2facultyInRegulatoryBodiesCount,
+          supportingDocuments: stepValues?.form2facultyInRegulatoryBodiesDoc,
         },
         facultyDevelopmentDto: {
           id: "2.3.1.1",
@@ -862,8 +927,8 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1066,8 +1131,10 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
     }
     setSubmitting(false);
   };
+
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Formik
         initialValues={{
           ...intialValuesHsc,
@@ -1174,8 +1241,7 @@ const HealthScienceAFC = ({ disabled, status, data, SectinKey, FieldId }) => {
                             </Box>
                             {item.questions == item?.total && (
                               <Typography>
-                                {t("Answered")}: {item?.total} /{" "}
-                                {item.questions}
+                                {"Answered"}: {item?.total} / {item.questions}
                               </Typography>
                             )}
                           </Box>

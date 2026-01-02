@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -6,15 +6,9 @@ import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
-import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
-import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
@@ -29,6 +23,7 @@ import { section1, section2, section3 } from "./dataHSAFC";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
+import NaaCLoader from "@/components/NaaCLoader";
 
 function ExtendedProfileHSAFC({
   SubmitForm,
@@ -38,12 +33,11 @@ function ExtendedProfileHSAFC({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
 
   const [form0Field1, errorForm0Field1] = useField("form0Field1");
   const [form0Field2, errorForm0Field2] = useField("form0Field2");
@@ -61,10 +55,11 @@ function ExtendedProfileHSAFC({
   }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
     getExtendedProfile(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
-          console.log(res);
+          setCountValue(3);
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,
@@ -107,11 +102,14 @@ function ExtendedProfileHSAFC({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -123,15 +121,14 @@ function ExtendedProfileHSAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "1. Number of students on roll year-wise during the last three years"
-                )}
+                1. Number of students on roll year-wise during the last three
+                years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section1?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -159,7 +156,7 @@ function ExtendedProfileHSAFC({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -190,18 +187,6 @@ function ExtendedProfileHSAFC({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field1Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field1Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field1Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -242,15 +227,14 @@ function ExtendedProfileHSAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "2. Number of full-time teachers on rolls year-wise during the last three years"
-                )}
+                2. Number of full-time teachers on rolls year-wise during the
+                last three years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section2?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -278,7 +262,7 @@ function ExtendedProfileHSAFC({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -307,18 +291,6 @@ function ExtendedProfileHSAFC({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field2Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field2Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field2Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}
@@ -359,15 +331,14 @@ function ExtendedProfileHSAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t(
-                  "3. Number of full-time teachers on rolls (without repeat count) during the last three years"
-                )}
+                3. Number of full-time teachers on rolls (without repeat count)
+                during the last three years
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {section3?.map((item, index) => (
-                      <li key={index}>{t(item)}</li>
+                      <li key={index}>{item}</li>
                     ))}
                   </ul>
                 }
@@ -397,7 +368,7 @@ function ExtendedProfileHSAFC({
             <Grid>
               <Box>
                 <Box sx={{ display: "flex", mt: 2 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
@@ -426,18 +397,6 @@ function ExtendedProfileHSAFC({
                       maxFileSizeMB={10}
                       title="Choose a file"
                       placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
-                      onChange={(file) => {
-                        const updated = form0Field3Doc.value.map((d, i) =>
-                          i === idx ? { ...d, fileItem: file } : d
-                        );
-                        dispatch(saveStep({ form0Field3Doc: updated }));
-                      }}
-                      onDescriptionChange={(desc) => {
-                        const updated = form0Field3Doc.value.map((d, i) =>
-                          i === idx ? { ...d, discription: desc } : d
-                        );
-                        dispatch(saveStep({ form0Field3Doc: updated }));
-                      }}
                     />
                   </Box>
                 ))}

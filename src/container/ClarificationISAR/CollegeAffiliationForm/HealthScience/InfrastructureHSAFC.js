@@ -1,21 +1,15 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
-import { getIn, useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
+import { useField, useFormikContext } from "formik";
+import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FacilitiesTable from "@/components/InputFields/FacilitiesTable";
 import FacilitiesTable2 from "@/components/InputFields/FacilitiesTable2";
@@ -26,11 +20,8 @@ import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import YesNoField from "@/components/InputFields/YesNoField";
-
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import FormHelperText from "@mui/material/FormHelperText";
 
@@ -77,13 +68,10 @@ const InfrastructureHSAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
-
   const { values, setFieldValue, touched, errors } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
     "form3InfrastructureType"
   );
@@ -173,6 +161,7 @@ const InfrastructureHSAFC = ({
   }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
     getInfrastructure(InstId, API_VARIANT_TYPE?.HS_COLLEGE)
       .then((res) => {
         if (res) {
@@ -336,11 +325,14 @@ const InfrastructureHSAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -353,82 +345,16 @@ const InfrastructureHSAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.1 Physical Infrastructure")}
+                {"3.1 Physical Infrastructure"}
               </Typography>
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
-              {t(
+              {
                 "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
-              )}
+              }
             </Typography>
-
-            {/* <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary2") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary2")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box> */}
-
-            {/* {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary2.name}
-                value={form3InfrastructureAuxilliary2.value}
-                FACILITIES={table2}
-              />
-            )} */}
             <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
-              {t("Essential Facilities")}
+              {"Essential Facilities"}
             </Typography>
             <FacilitiesTable
               disabled={
@@ -440,7 +366,7 @@ const InfrastructureHSAFC = ({
               FACILITIES={table1}
             />
             <Typography variant="h6" sx={{ mt: 4, mb: 1, fontSize: "1.1rem" }}>
-              {t("Auxiliary Facilities")}
+              {"Auxiliary Facilities"}
             </Typography>
             <FacilitiesTable2
               disabled={
@@ -486,19 +412,17 @@ const InfrastructureHSAFC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("3.2 Learning Resources")}
-              </Typography>
+              <Typography variant="h6">{"3.2 Learning Resources"}</Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Expenditure on purchase of Newspapers and Magazines to be excluded"
-                )}
+                }
               />
             </Box>
             <Typography sx={{ mt: 1 }}>
-              {t(
+              {
                 "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
-              )}
+              }
             </Typography>
             <AutoFieldText
               name={form3Infrastructure3Auto.name}
@@ -506,9 +430,10 @@ const InfrastructureHSAFC = ({
             />
 
             <Typography sx={{ mt: 2 }}>
-              {t(
-                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
-              )}
+              3.2.1.1
+              {
+                " Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs) "
+              }
             </Typography>
 
             <FormControl>
@@ -525,9 +450,10 @@ const InfrastructureHSAFC = ({
             </FormControl>
 
             <Typography>
-              {t(
-                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
-              )}
+              3.2.1.2
+              {
+                "Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+              }
             </Typography>
             <FinancialYearField
               disabled={
@@ -540,7 +466,7 @@ const InfrastructureHSAFC = ({
                 "Expenditure on purchase/subscription of books, e-books and digital resources added (INR in Lakhs) ",
                 "Total revenue expenditure excluding salary (INR in Lakhs)",
               ]}
-              label={t("Financial Year")}
+              label={"Financial Year"}
               InputMode="decimal"
               Pattern="[0-9]*[.,]?[0-9]*"
             />
@@ -548,7 +474,7 @@ const InfrastructureHSAFC = ({
             <Grid container>
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
@@ -589,7 +515,7 @@ const InfrastructureHSAFC = ({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
 
                     {form3Infrastructure6Doc.value.length > 1 && (
@@ -636,9 +562,9 @@ const InfrastructureHSAFC = ({
                   Clinical Materials
                 </Typography>
                 <Typography sx={{ mt: 1 }}>
-                  {t(
+                  {
                     "3.2.2 Average number of patients per year treated as outpatients and inpatients in the teaching hospital for the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <AutoFieldText
@@ -649,16 +575,16 @@ const InfrastructureHSAFC = ({
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 1 }}>
-                  {t(
+                  {
                     "3.2.2.1 Number of patients treated as outpatients in the teaching hospital year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 1 }}>
-                  {t(
+                  {
                     "3.2.2.2 Number of patients treated as inpatients in the teaching hospital year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* use this variable name 'form3InfrastructuresCM3' for HospitalDataTable */}
 
@@ -685,7 +611,7 @@ const InfrastructureHSAFC = ({
                     "No. of normal deliveries",
                     "No. of caesarian sections",
                   ]}
-                  label={t("Item")}
+                  label={"Item"}
                   InputMode="decimal"
                   Pattern="[0-9]*[.,]?[0-9]*"
                 />
@@ -711,15 +637,14 @@ const InfrastructureHSAFC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Typography sx={{ mt: 5 }}>
-                  {t(
+                  {
                     "3.2.3.1 Number of investigations as outpatients in the teaching hospital year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
-
                 <Typography sx={{ mt: 5, mb: 2 }}>
-                  {t(
-                    " 3.2.3.2 Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
-                  )}
+                  {
+                    "3.2.3.2 Number of investigations as inpatients in the teaching hospital year-wise during the last three years."
+                  }
                 </Typography>
 
                 <OpdLpdTable
@@ -782,13 +707,13 @@ const InfrastructureHSAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("3.3 Divyangjan-friendly Facilities")}
+                {"3.3 Divyangjan-friendly Facilities"}
               </Typography>
             </Box>
             <Typography variant="h6">
-              {t(
+              {
                 "3.3.1 The institution has Divyangjan-friendly, barrierfree environment facilities like"
-              )}
+              }
             </Typography>
 
             <MultiSelectCheckboxField
@@ -799,22 +724,12 @@ const InfrastructureHSAFC = ({
               name="form3Infrastructure7"
               value={form3Infrastructure7.value}
               options={[
-                t(
-                  "Built environment with ramps/lifts and other facilities for easy access to classrooms."
-                ),
-                t("Divyangjan-friendly washrooms"),
-                t(
-                  "Signage including tactile path, lights, display boards and sign posts"
-                ),
-                t(
-                  "Assistive technology and facilities for Divyangjan- accessible "
-                ),
-                t("website, screen-reading software, mechanized equipment"),
-                t("None of the above"),
-
-                // t(
-                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                // ),
+                "Built environment with ramps/lifts and other facilities for easy access to classrooms.",
+                "Divyangjan-friendly washrooms",
+                "Signage including tactile path, lights, display boards and sign posts",
+                "Assistive technology and facilities for Divyangjan- accessible ",
+                " website, screen-reading software, mechanized equipment",
+                "None of the above",
               ]}
             />
             {QuestionData?.["3.3"]?.review2?.reviewer2Decision == "rejected" &&
@@ -853,22 +768,22 @@ const InfrastructureHSAFC = ({
         >
           <CardContent>
             <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">{t("3.4 IT Infrastructure")}</Typography>
+              <Typography variant="h6">{"3.4 IT Infrastructure"}</Typography>
               <HelpTooltip title="Computers/laptops provided to HEI through government/ corporate scheme for student usage to be considered" />
             </Box>
 
             <Typography gutterBottom sx={{ mt: 1 }}>
-              {t(
+              {
                 "The IT infrastructure facilities available in the institution viz:"
-              )}
+              }
             </Typography>
 
             <Grid container direction={"column"} spacing={2}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.1 Total available bandwidth of internet connection in the Institution (in MBPS) for the latest completed academic year"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
@@ -883,30 +798,18 @@ const InfrastructureHSAFC = ({
                   />
                 </FormControl>
               </Grid>
-              {/* <Grid>
-                <Typography sx={{ mt: 2 }}>
-                  {t(
-                    "3.4.2.1 Number of desktops/laptops available for student usage"
-                  )}
-                </Typography>
-                <FormControl component="fieldset">
-                  <AutoFieldText
-                    name={form3Infrastructure9Auto.name}
-                    value={form3Infrastructure9Auto.value}
-                  />
-                </FormControl>
-              </Grid> */}
+
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "3.4.2.1 Number of desktops/laptops available for student’s usage"
-                  )}
+                  }
                 </Typography>
                 <FormControl component="fieldset">
                   <InputTextField
                     name={form3Infrastructure10.name}
                     value={form3Infrastructure10.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["3.4"]?.review2?.reviewer2Decision !=
@@ -946,7 +849,7 @@ const InfrastructureHSAFC = ({
                       acceptedFileTypes=".pdf,.xls,.xlsx"
                       maxFileSizeMB={10}
                       title="Choose a file"
-                      placeholder="Upload University Affiliation Letter / AU degree equivalence Letter"
+                      placeholder="upload supporting document"
                     />
 
                     {form3Infrastructure11Doc.value.length > 1 && (
