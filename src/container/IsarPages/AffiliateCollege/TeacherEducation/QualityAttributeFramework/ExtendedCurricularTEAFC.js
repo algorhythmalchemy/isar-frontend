@@ -108,9 +108,6 @@ const ExtendedCurricularTEAFC = ({ setCountValue }) => {
                   documents: item,
                 }))
           );
-
-          console.log(res?.valueEducation?.supportingDocuments);
-
           // if you still want the raw docs array
           setFieldValue(
             "form6Field4Mulity",
