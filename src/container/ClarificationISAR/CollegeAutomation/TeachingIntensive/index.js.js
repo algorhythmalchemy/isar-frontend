@@ -83,7 +83,7 @@ const TeachingIntensiveATC = ({
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
-  const { collegATCcollegATCCurrentStep } = useSelector((s) => s.isaratcform);
+  const { collegATCCurrentStep } = useSelector((s) => s.isaratcform);
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -152,6 +152,7 @@ const TeachingIntensiveATC = ({
       header: "A. Input Attribute",
       sections: [
         {
+          id: 1,
           key: "curriculum",
           title: "1. Curriculum",
           questions: 8,
@@ -161,6 +162,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["a"]?.["1"]?.questions,
         },
         {
+          id: 2,
           key: "faculty",
           title: "2. Faculty Resources",
           questions: 3,
@@ -170,6 +172,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["a"]?.["2"]?.questions,
         },
         {
+          id: 3,
           key: "infrastructure",
           title: "3. Infrastructure",
           questions: 5,
@@ -179,6 +182,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["a"]?.["3"]?.questions,
         },
         {
+          id: 4,
           key: "financial",
           title: "4. Financial Resources & Management",
           questions: 1,
@@ -193,6 +197,7 @@ const TeachingIntensiveATC = ({
       header: "B. Process Attribute",
       sections: [
         {
+          id: 5,
           key: "learningTeaching",
           title: "5. Learning & Teaching",
           questions: 7,
@@ -202,6 +207,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["b"]?.["5"]?.questions,
         },
         {
+          id: 6,
           key: "extended",
           title: "6. Extended Curricular Engagements",
           questions: 6,
@@ -211,6 +217,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["b"]?.["6"]?.questions,
         },
         {
+          id: 7,
           key: "governance",
           title: "7. Governance & Administration",
           questions: 8,
@@ -225,6 +232,7 @@ const TeachingIntensiveATC = ({
       header: "C. Outcome Attribute",
       sections: [
         {
+          id: 8,
           key: "studentOutcomes",
           title: "8. Student Outcomes",
           questions: 4,
@@ -234,6 +242,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["c"]?.["8"]?.questions,
         },
         {
+          id: 9,
           key: "researchInnovation",
           title: "9. Research & Innovation Outcomes",
           questions: 4,
@@ -243,6 +252,7 @@ const TeachingIntensiveATC = ({
           questionData: data?.["c"]?.["9"]?.questions,
         },
         {
+          id: 10,
           key: "sustainability",
           title: "10. Sustainability Outcomes",
           questions: 4,
@@ -1223,7 +1233,7 @@ const TeachingIntensiveATC = ({
           ...data["b"],
           ...data["c"],
         }}
-        validationSchema={stepSchemas[collegATCcollegATCCurrentStep]}
+        validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1264,11 +1274,11 @@ const TeachingIntensiveATC = ({
                       }}
                     >
                       <Accordion
-                        expanded={collegATCcollegATCCurrentStep == globalIndex}
+                        expanded={collegATCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeATCStep(
-                              collegATCcollegATCCurrentStep == globalIndex
+                              collegATCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )

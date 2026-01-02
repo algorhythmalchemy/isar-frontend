@@ -77,15 +77,17 @@ function ExtendedProfileRSATC({
           ]);
           setFieldValue(
             "form0Field1Doc",
-            res?.lastThreeYearStudentCountSupportingDocuments || [
-              { purpose: "", fileId: "", questionId: "0.1", previewUrl: "" },
-            ]
+            res?.lastThreeYearStudentCountSupportingDocuments?.length > 0 &&
+              res?.lastThreeYearStudentCountSupportingDocuments !== null
+              ? res?.lastThreeYearStudentCountSupportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "0.1", previewUrl: "" }]
           );
           setFieldValue(
             "form0Field2Doc",
-            res?.lastThreeYearTeachersCountSupportingDocuments || [
-              { purpose: "", fileId: "", questionId: "0.2", previewUrl: "" },
-            ]
+            res?.lastThreeYearTeachersCountSupportingDocuments?.length > 0 &&
+              res?.lastThreeYearTeachersCountSupportingDocuments !== null
+              ? res?.lastThreeYearTeachersCountSupportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "0.2", previewUrl: "" }]
           );
           setFieldValue(
             "form0Field3",
@@ -173,7 +175,7 @@ function ExtendedProfileRSATC({
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
 
-                {form0Field1Doc.value.map((item, idx) => (
+                {form0Field1Doc?.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{
@@ -278,8 +280,7 @@ function ExtendedProfileRSATC({
                   <Typography>Supporting Document</Typography>
                   {/* <HelpTooltip title="Upload your curriculum‐3 supporting doc here" /> */}
                 </Box>
-
-                {form0Field2Doc.value.map((item, idx) => (
+                {form0Field2Doc?.value?.map((item, idx) => (
                   <Box
                     key={idx}
                     sx={{

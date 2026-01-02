@@ -91,7 +91,6 @@ const ResearchIntensiveATC = ({
   const [researchInnovationFormCount, setResearchInnovationFormCount] =
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
-  const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
     setLoading(true);
@@ -1277,7 +1276,7 @@ const ResearchIntensiveATC = ({
 
       <Formik
         initialValues={{
-          intialvalues,
+          ...intialvalues,
           ...data["extendedProfile"],
           ...data["a"],
           ...data["b"],
@@ -1334,7 +1333,6 @@ const ResearchIntensiveATC = ({
                             )
                           )
                         }
-                        TransitionProps={{ unmountOnExit: true }}
                       >
                         <AccordionSummary
                           sx={{

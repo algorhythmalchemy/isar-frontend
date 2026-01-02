@@ -23,10 +23,7 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 import NaaCLoader from "@/components/NaaCLoader";
 
 import { section1, section2, section3, section4 } from "./dataTEIATC";
-import {
-  getExtendedProfile,
-  submitExtendedProfile,
-} from "@/container/IsarPages/ISARAPIServices";
+import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
 import routes from "@/utils/routes";
 function ExtendedProfileTEIATC({
   SubmitForm,

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -32,6 +32,8 @@ const LearningAndTeachingRSATC = ({
   Ref,
   FieldId,
 }) => {
+  const { userInfo } = useAuth();
+
   const InstId = userInfo?.instituteId;
   const [loading, setLoading] = useState(false);
 

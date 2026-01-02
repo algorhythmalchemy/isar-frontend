@@ -62,7 +62,6 @@ const ResearchAndInnovationATC = lazy(() =>
 const SustainabilityOutcomesATC = lazy(() =>
   import("./SustainabilityOutcomesRARATC")
 );
-
 const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const dispatch = useDispatch();
   const { userInfo } = useAuth();
@@ -71,7 +70,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
-  const { collegATCcollegATCCurrentStep } = useSelector((s) => s.isaratcform);
+  const { collegATCCurrentStep } = useSelector((s) => s.isaratcform);
 
   const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
@@ -85,7 +84,6 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
   const [researchInnovationFormCount, setResearchInnovationFormCount] =
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
-  const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
 
   const FinalDataHeiUpdate = async () => {
     setLoading(true);
@@ -1274,7 +1272,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
           ...data["b"],
           ...data["c"],
         }}
-        validationSchema={stepSchemas[collegATCcollegATCCurrentStep]}
+        validationSchema={stepSchemas[collegATCCurrentStep]}
         onSubmit={handleNext}
         enableReinitialize
       >
@@ -1315,11 +1313,11 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
                       }}
                     >
                       <Accordion
-                        expanded={collegATCcollegATCCurrentStep == globalIndex}
+                        expanded={collegATCCurrentStep == globalIndex}
                         onChange={() =>
                           dispatch(
                             setCollegeATCStep(
-                              collegATCcollegATCCurrentStep == globalIndex
+                              collegATCCurrentStep == globalIndex
                                 ? null
                                 : globalIndex
                             )
