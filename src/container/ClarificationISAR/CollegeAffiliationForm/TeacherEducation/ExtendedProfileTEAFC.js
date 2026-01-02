@@ -41,6 +41,7 @@ function ExtendedProfileTEAFC({
   const [form0Field3Doc, errorForm0Field3Doc] = useField("form0Field3Doc");
   const [form0Field4, errorForm0Field4] = useField("form0Field4");
   const [form0Field4Doc, errorForm0Field4Doc] = useField("form0Field4Doc");
+
   useEffect(() => {
     const isValidInstId =
       InstId !== undefined && InstId !== null && InstId !== 0 && InstId !== "";
@@ -55,6 +56,7 @@ function ExtendedProfileTEAFC({
         setLoading(true);
         setCountValue(4);
         if (res) {
+          console.log(res, "res");
           setFieldValue("form0Field1", [
             {
               year1: res?.lastThreeYearStudentsCountYear1,
@@ -71,15 +73,17 @@ function ExtendedProfileTEAFC({
           ]);
           setFieldValue(
             "form0Field1Doc",
-            res?.lastThreeYearStudentCountSupportingDocuments || [
-              { purpose: "", fileId: "", questionId: "0.1", previewUrl: "" },
-            ]
+            res?.lastThreeYearStudentCountSupportingDocuments?.length > 0 &&
+              res?.lastThreeYearStudentCountSupportingDocuments !== null
+              ? res?.lastThreeYearStudentCountSupportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "0.1", previewUrl: "" }]
           );
           setFieldValue(
             "form0Field2Doc",
-            res?.lastThreeYearTeachersCountSupportingDocuments || [
-              { purpose: "", fileId: "", questionId: "0.2", previewUrl: "" },
-            ]
+            res?.lastThreeYearTeachersCountSupportingDocuments?.length > 0 &&
+              res?.lastThreeYearTeachersCountSupportingDocuments !== null
+              ? res?.lastThreeYearTeachersCountSupportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "0.2", previewUrl: "" }]
           );
           setFieldValue(
             "form0Field3",
@@ -87,9 +91,12 @@ function ExtendedProfileTEAFC({
           );
           setFieldValue(
             "form0Field3Doc",
-            res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments || [
-              { purpose: "", fileId: "", questionId: "0.3", previewUrl: "" },
-            ]
+            res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments
+              ?.length > 0 &&
+              res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments !==
+                null
+              ? res?.lastThreeYearTeachersWithoutRepeatCountSupportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "0.3", previewUrl: "" }]
           );
 
           setFieldValue(
@@ -98,9 +105,11 @@ function ExtendedProfileTEAFC({
           );
           setFieldValue(
             "form0Field4Doc",
-            res?.numberOfCoursesWithoutRepeatCountSupportingDocuments || [
-              { purpose: "", fileId: "", questionId: "0.4", previewUrl: "" },
-            ]
+            res?.numberOfCoursesWithoutRepeatCountSupportingDocuments?.length >
+              0 &&
+              res?.numberOfCoursesWithoutRepeatCountSupportingDocuments !== null
+              ? res?.numberOfCoursesWithoutRepeatCountSupportingDocuments
+              : [{ purpose: "", fileId: "", questionId: "0.4", previewUrl: "" }]
           );
         } else {
         }
