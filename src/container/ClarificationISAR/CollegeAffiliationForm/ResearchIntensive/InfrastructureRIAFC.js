@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -8,11 +8,8 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { getIn, useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -23,11 +20,9 @@ import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getInfrastructure } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
@@ -63,12 +58,11 @@ const InfrastructureRIAFC = ({
   Ref,
   FieldId,
 }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue, touched, errors } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form3InfrastructureType, errorForm3InfrastructureType] = useField(
     "form3InfrastructureType"
   );
@@ -140,6 +134,7 @@ const InfrastructureRIAFC = ({
   }, [InstId, FieldId]);
 
   const fetchInfrastructure = () => {
+    setLoading(true);
     getInfrastructure(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
@@ -197,17 +192,14 @@ const InfrastructureRIAFC = ({
 
           setFieldValue(
             "form3Infrastructure6Doc",
-            res?.learningResources?.supportingDocuments?.length > 0 &&
-              res?.learningResources?.supportingDocuments !== null
-              ? res?.learningResources?.supportingDocuments
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "3.2",
-                    previewUrl: "",
-                  },
-                ]
+            res?.learningResources?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "3.2",
+                previewUrl: "",
+              },
+            ]
           );
 
           setFieldValue(
@@ -225,17 +217,14 @@ const InfrastructureRIAFC = ({
           );
           setFieldValue(
             "form3Infrastructure11Doc",
-            res?.itInfrastructure?.supportingDocuments?.length > 0 &&
-              res?.itInfrastructure?.supportingDocuments !== null
-              ? res?.itInfrastructure?.supportingDocuments
-              : [
-                  {
-                    purpose: "",
-                    fileId: "",
-                    questionId: "3.4",
-                    previewUrl: "",
-                  },
-                ]
+            res?.itInfrastructure?.supportingDocuments || [
+              {
+                purpose: "",
+                fileId: "",
+                questionId: "3.4",
+                previewUrl: "",
+              },
+            ]
           );
         } else {
           console.error("No data found");
@@ -244,11 +233,14 @@ const InfrastructureRIAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 3.1 Physical Infrastructure */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -266,75 +258,9 @@ const InfrastructureRIAFC = ({
             </Box>
             <Typography variant="body1" sx={{ mb: 2 }}>
               {
-                "3.1.1 The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
+                "The physical infrastructure facilities available in the institution includes (as per the requirements stipulated by the statutory authorities)"
               }
             </Typography>
-
-            {/* <Box
-              sx={{
-                display: "flex",
-                justifyContent: "flex-end",
-                gap: 1, // optional spacing between buttons
-                mt: 2, // optional margin‑top
-              }}
-            >
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Essential"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Essential");
-                  }}
-                >
-                  {t("Essential")}
-                </Button>
-                {getIn(touched, "form3Infrastructure1") &&
-                  typeof getIn(errors, "form3Infrastructure1") === "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3Infrastructure1")}
-                    </Typography>
-                  )}
-              </Box>
-
-              <Box>
-                <Button
-                  variant={
-                    values?.form3InfrastructureType === "Auxilliary"
-                      ? "contained"
-                      : "outlined"
-                  }
-                  onClick={() => {
-                    setFieldValue("form3InfrastructureType", "Auxilliary");
-                  }}
-                >
-                  {t("Auxilliary")}
-                </Button>
-                {getIn(touched, "form3InfrastructureAuxilliary2") &&
-                  typeof getIn(errors, "form3InfrastructureAuxilliary2") ===
-                    "string" && (
-                    <Typography color="error" variant="body2" sx={{ mt: 1 }}>
-                      {getIn(errors, "form3InfrastructureAuxilliary2")}
-                    </Typography>
-                  )}
-              </Box>
-            </Box> */}
-
-            {/* {values?.form3InfrastructureType === "Essential" ? (
-              <FacilitiesTable
-                name={form3Infrastructure1.name}
-                value={form3Infrastructure1.value}
-                FACILITIES={table1}
-              />
-            ) : (
-              <FacilitiesTable2
-                name={form3InfrastructureAuxilliary2.name}
-                value={form3InfrastructureAuxilliary2.value}
-                FACILITIES={table2}
-              />
-            )} */}
             <Typography variant="h6" sx={{ mt: 2, mb: 1, fontSize: "1.1rem" }}>
               {"Essential Facilities"}
             </Typography>
@@ -403,7 +329,7 @@ const InfrastructureRIAFC = ({
             </Box>
             <Typography sx={{ mt: 1 }}>
               {
-                "3.2.1 Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
+                "Percentage of expenditure on purchase/subscription of books, e-books and digital resources during last three years (INR in lakhs)"
               }
             </Typography>
             <AutoFieldText
@@ -412,8 +338,9 @@ const InfrastructureRIAFC = ({
             />
 
             <Typography sx={{ mt: 2 }}>
+              3.2.1{" "}
               {
-                "3.2.1.1 Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
+                "Expenditure on purchase/subscription of books, e-books and digital resources year-wise during last three years (INR in Lakhs)"
               }
             </Typography>
 
@@ -432,7 +359,7 @@ const InfrastructureRIAFC = ({
 
             <Typography>
               {
-                "3.2.1.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
+                "3.2.2 Total expenditure excluding salary year-wise during the last three years (INR in Lakhs)"
               }
             </Typography>
             <FinancialYearField
@@ -580,7 +507,7 @@ const InfrastructureRIAFC = ({
             </Box>
             <Typography variant="h6">
               {
-                "3.3.1 The institution has Divyangjan-friendly, barrierfree environment facilities like"
+                "The institution has Divyangjan-friendly, barrierfree environment facilities like"
               }
             </Typography>
 
@@ -597,9 +524,7 @@ const InfrastructureRIAFC = ({
                 "Signage including tactile path, lights, display boards and sign posts",
                 "Assistive technology and facilities for Divyangjan- accessible ",
                 " website, screen-reading software, mechanized equipment",
-                // t(
-                //   "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material."
-                // ),
+
                 "None of the above",
               ]}
             />

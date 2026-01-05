@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -6,25 +6,19 @@ import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
 
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { useDispatch } from "react-redux";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
 
@@ -36,13 +30,11 @@ const LearningAndTeachingRIAFC = ({
   Ref,
   FieldId,
 }) => {
-  const { t } = useTranslation();
   const { userInfo } = useAuth();
-  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form5Strategy, errorForm5Strategy] = useField("form5Strategy");
   const [form5OtherStrategyDetails, errorForm5OtherStrategyDetails] = useField(
     "form5OtherStrategyDetails"
@@ -87,6 +79,7 @@ const LearningAndTeachingRIAFC = ({
   }, [InstId, FieldId]);
 
   const fetchLearningAndTeaching = () => {
+    setLoading(true);
     getLearningTeaching(InstId, API_VARIANT_TYPE?.RS_COLLEGE)
       .then((res) => {
         if (res) {
@@ -127,8 +120,7 @@ const LearningAndTeachingRIAFC = ({
 
           setFieldValue(
             "form5Learning7Doc",
-            res?.ojtAndInternships?.supportingDocuments?.length > 0 &&
-              res?.ojtAndInternships?.supportingDocuments !== null
+            res?.ojtAndInternships?.supportingDocuments?.length > 0
               ? res.ojtAndInternships.supportingDocuments
               : [
                   {
@@ -146,11 +138,14 @@ const LearningAndTeachingRIAFC = ({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 5.1 Pedagogical Approaches */}
       <Grid size={{ xs: 12 }}>
         <Card
@@ -163,14 +158,14 @@ const LearningAndTeachingRIAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.1 Pedagogical Approaches")}
+                {"5.1 Pedagogical Approaches"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.1.1 Teaching-learning strategies include")}
+                  {"5.1.1 Teaching-learning strategies include"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -182,12 +177,10 @@ const LearningAndTeachingRIAFC = ({
                   value={form5Strategy.value}
                   otherDetailsName="form5OtherStrategyDetails"
                   options={[
-                    // t("Collaborative and Cooperative Learning"),
-                    t("Individual learning/self-study"),
-                    // t("Technology-based learning"),
-                    t("Peer teaching"),
-                    t("Problem-based Learning"),
-                    t("Any other, please specify"),
+                    "Individual learning/self-study",
+                    "Peer teaching",
+                    "Problem-based Learning",
+                    "Any other, please specify",
                   ]}
                 />
               </Grid>
@@ -229,18 +222,14 @@ const LearningAndTeachingRIAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.2 Learning Management System")}
+                {"5.2 Learning Management System"}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Screen shots/Web-link of selected LMS modules should reflect institution name"
-                      ),
-                      t(
-                        "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification"
-                      ),
+                      "Screen shots/Web-link of selected LMS modules should reflect institution name",
+                      "Details of LMS server logbook, virtual labs, and other online learning tools may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -251,9 +240,10 @@ const LearningAndTeachingRIAFC = ({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "5.2.1 Effective use of the Institution’s LMS is reflected through the following:"
-                  )}
+                  5.2.1{" "}
+                  {
+                    "Effective use of the Institution’s LMS is reflected through the following:"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -264,12 +254,11 @@ const LearningAndTeachingRIAFC = ({
                   name="form5EffectiveUses"
                   value={form5EffectiveUses.value}
                   options={[
-                    t("Sharing teaching materials"),
-                    t("Discussion forum and chat rooms"),
-                    t("Submission of Assignments"),
-                    t("Assessment of outcomes"),
-                    // t("Blended learning support"),
-                    t("No LMS Facility"),
+                    "Sharing teaching materials",
+                    "Discussion forum and chat rooms",
+                    "Submission of Assignments",
+                    "Assessment of outcomes",
+                    "No LMS Facility",
                   ]}
                 />
               </Grid>
@@ -309,21 +298,15 @@ const LearningAndTeachingRIAFC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                5.3 Internships,Projects, etc.
-              </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("5.3 Internships,Projects, etc.")}
+                  {"5.3 Internships,Projects, etc."}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Relevant proof showing timely handing over of degree certificates"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -335,16 +318,16 @@ const LearningAndTeachingRIAFC = ({
             </Box>
             <Grid container direction="column" spacing={2}>
               <Typography>
-                {t(
+                {
                   "5.3.1 Percentage of students undertaking projects, internships and on-the-job-training (OJT) during the last three years"
-                )}
+                }
               </Typography>
               {/* 5.7.3.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "5.3.1.1 Number of students undertaking projects, internships and on-the-job-training (OJT) year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FinancialYearField
                   disabled={
@@ -363,26 +346,16 @@ const LearningAndTeachingRIAFC = ({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "Academic Calendar attested by the competent authority (Registrar)"
-                          ),
-                          t(
-                            "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period"
-                          ),
-                          t(
-                            "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise"
-                          ),
-                          t(
-                            "Examination timetable released by the Controller of Examination"
-                          ),
-                          t(
-                            "Notification/Invitation reflecting the date of Convocation held"
-                          ),
+                          "Academic Calendar attested by the competent authority (Registrar)",
+                          "Reports from Controller of Examination (CoE)/ Registrar Evaluation mentioning the name of the programme, end date of the examination and date of announcement of the results along with the number of days elapsed, for all the programmes for each year of the assessment period",
+                          "Attested copy of Office order regarding examination date and result declaration date year-wise/semester-wise",
+                          "Examination timetable released by the Controller of Examination",
+                          "Notification/Invitation reflecting the date of Convocation held",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -443,7 +416,7 @@ const LearningAndTeachingRIAFC = ({
                               "rejected"
                           }
                           size="small"
-                          onClick={() => handleAdd("form5Learning7Doc", "5.3")}
+                          onClick={() => handleAdd("form5Learning7Doc", "5.7")}
                           sx={{ color: "#162F6A", ml: 1 }}
                           aria-label="Add another document"
                         >
@@ -491,14 +464,14 @@ const LearningAndTeachingRIAFC = ({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("5.4 Catering to Learning Diversity")}
+                {"5.4 Catering to Learning Diversity"}
               </Typography>
               {/* <HelpTooltip title="Select all that apply" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t("5.4.1 Support for Differential Learning includes")}
+                  5.4.1 {"Support for Differential Learning includes:"}
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -509,14 +482,13 @@ const LearningAndTeachingRIAFC = ({
                   name="form5LearningDiversitySupport"
                   value={form5LearningDiversitySupport.value}
                   options={[
-                    t("Remedial Teaching"),
-                    t("Bridge Courses"),
-                    // t("Advanced Courses"),
-                    t("Language Proficiency Courses"),
-                    t("Teaching and writing examinations in Bharatiya Bhashas"),
-                    t("Providing textbooks in Bharatiya Bhashas"),
-                    t("Research proposal /publications writing Courses"),
-                    t("None of the above"),
+                    "Remedial Teaching",
+                    "Bridge Courses",
+                    "Language Proficiency Courses",
+                    "Teaching and writing examinations in Bharatiya Bhashas",
+                    "Providing textbooks in Bharatiya Bhashas",
+                    "Research proposal /publications writing Courses",
+                    "None of the above",
                   ]}
                 />
               </Grid>
