@@ -479,7 +479,7 @@ const ExtendedCurricularATC = ({
                   <InputTextField
                     name={form6Field4.name}
                     value={form6Field4.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                     disabled={
                       disabled ||
                       QuestionData?.["6.4"]?.review2?.reviewer2Decision !=
@@ -618,16 +618,6 @@ const ExtendedCurricularATC = ({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                {t("6.5 Sports Clubs/Teams and Activities")}
-              </Typography>
-              <HelpTooltip
-                title={t(
-                  "Random 5% sample (system generated) certificate of student's participation may be asked during validation"
-                )}
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

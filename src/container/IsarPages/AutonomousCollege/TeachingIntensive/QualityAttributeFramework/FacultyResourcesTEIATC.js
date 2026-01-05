@@ -255,11 +255,6 @@ const FacultyResourcesTEIATC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "2.2.1 Percentage of teachers with doctoral degree and other eligibilities"
-                  )}
-                </Typography> */}
                 <Typography gutterBottom>
                   {
                     "2.2.1 Percentage of full-time teachers with NET/SET/Ph.D./D.M/M.Ch./D.N.B Superspeciality/LL.D/D.Sc./D.Litt. during the last three years"

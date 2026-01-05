@@ -487,11 +487,6 @@ const CurriculumTEIATC = ({ setCountValue }) => {
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.1 Percentage of courses with emphasis on skill-based training, and/or field work during the last three years"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {
@@ -527,11 +522,6 @@ const CurriculumTEIATC = ({ setCountValue }) => {
                 </FormControl>
               </Grid>
               <Grid size={{ xs: 12 }}>
-                {/* <Typography gutterBottom>
-                  {t(
-                    "1.4.2 Percentage of programmes with projects / internships, (semester-long, summer, winter, etc.) credited into the curriculum during the latest completed academic year"
-                  )}
-                </Typography> */}
                 <Box sx={{ display: "flex", flexDirection: "column" }}>
                   <Typography>
                     {

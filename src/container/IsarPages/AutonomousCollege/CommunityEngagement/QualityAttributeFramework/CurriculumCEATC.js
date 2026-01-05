@@ -705,7 +705,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                     name={form1Curriculum47.name}
                     value={form1Curriculum47.value}
                     label={"Please Enter Number"}
-                    // label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>
@@ -1071,7 +1070,6 @@ const CurriculumCEATC = ({ setCountValue }) => {
                     name={form1Curriculum82_1.name}
                     value={form1Curriculum82_1.value}
                     label={"Please Enter Number"}
-                    // label={t("Please Enter Number")}
                   />
                 </FormControl>
               </Grid>

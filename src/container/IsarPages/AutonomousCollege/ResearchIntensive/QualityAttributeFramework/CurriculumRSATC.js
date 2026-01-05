@@ -451,7 +451,6 @@ const CurriculumRSATC = ({ setCountValue }) => {
                       "Teachers",
                       "Employers / Industry",
                       "Alumni",
-                      // t("Representatives from Local bodies "),
                       "None of the above",
                     ]}
                   />

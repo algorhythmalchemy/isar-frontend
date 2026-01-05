@@ -925,7 +925,6 @@ const InfrastructureMLTATC = ({
                 "Divyangjan-friendly washrooms",
                 "Signage including tactile path, lights, display boards and sign posts",
                 "Assistive technology and facilities for Divyangjan- accessible website, screen-reading software, mechanized equipment",
-                // t("website, screen-reading software, mechanized equipment"),
                 "Provision for enquiry and information: Human assistance, reader, scribe, soft copies of reading material.",
                 "None of the above",
               ]}

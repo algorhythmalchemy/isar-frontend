@@ -531,9 +531,6 @@ const ResearchAndInnovationATC = ({ setCountValue }) => {
               {/* 9.4.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" sx={{ mb: 1 }}>
-                  {/* {t(
-                    "9.4.1 Number of consultancy projects and their revenue during the last three years"
-                  )} */}
                   {
                     "9.4.1 Training programmes (MDPs, EDPs, FDPs, etc.) in respective disciplines conducted and revenue generated during the last three years"
                   }

@@ -526,7 +526,6 @@ const InfrastructureRSATC = ({ setCountValue }) => {
                 "Plagiarism Check software",
                 "Licensed or open sourse statistical software",
                 "Specialized Research software",
-                // t("Discipline-specific simulation software"),
                 "Any other, please specify",
                 "None of the above",
               ]}

@@ -143,7 +143,7 @@ const AutonomousGeneralClarification = ({
       ],
     },
     {
-      header: t("A. Input Attribute"),
+      header: "A. Input Attribute",
       sections: [
         {
           key: "curriculum",
