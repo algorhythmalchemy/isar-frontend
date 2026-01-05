@@ -290,7 +290,7 @@ export default function MultiDiscplinaryU({
         API_VARIANT_TYPE?.MLT_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

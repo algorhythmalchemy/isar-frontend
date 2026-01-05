@@ -147,7 +147,7 @@ export default function RuralAndRemoteU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileRARU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -290,7 +290,7 @@ export default function RuralAndRemoteU({
         API_VARIANT_TYPE?.RAR_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

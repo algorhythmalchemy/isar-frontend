@@ -134,7 +134,7 @@ export default function UniversityForm({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileUniversity,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -278,7 +278,7 @@ export default function UniversityForm({
         API_VARIANT_TYPE?.UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

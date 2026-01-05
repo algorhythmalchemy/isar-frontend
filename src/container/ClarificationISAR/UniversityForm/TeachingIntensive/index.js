@@ -132,7 +132,7 @@ export default function TeachingIntensiveU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileTEIU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -276,7 +276,7 @@ export default function TeachingIntensiveU({
         API_VARIANT_TYPE?.TEI_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

@@ -291,7 +291,7 @@ export default function ResearchIntensiveU({
         API_VARIANT_TYPE?.RS_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (err) {

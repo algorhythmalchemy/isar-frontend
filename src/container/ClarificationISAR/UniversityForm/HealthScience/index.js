@@ -292,7 +292,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.HS_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(3);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

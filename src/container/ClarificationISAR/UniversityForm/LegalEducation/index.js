@@ -147,7 +147,7 @@ export default function HealthScienceU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileLEU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -290,7 +290,7 @@ export default function HealthScienceU({
         API_VARIANT_TYPE?.LE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(4);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

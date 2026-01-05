@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -6,16 +6,11 @@ import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
 import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
@@ -23,7 +18,8 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 
 import { section1, section2, section3, section4 } from "./dataMLTU";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
-import routes from "@/utils/routes";
+import NaaCLoader from "@/components/NaaCLoader";
+
 function ExtendedProfileMLTU({
   SubmitForm,
   setCountValue,
@@ -35,6 +31,7 @@ function ExtendedProfileMLTU({
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { values, setFieldValue } = useFormikContext();
+  const [loading, setLoading] = useState(false);
   const [form0Field1, errorForm0Field1] = useField("form0Field1");
   const [form0Field2, errorForm0Field2] = useField("form0Field2");
   const [form0Field3, errorForm0Field3] = useField("form0Field3");
@@ -52,6 +49,8 @@ function ExtendedProfileMLTU({
   }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
+
     getExtendedProfile(InstId, API_VARIANT_TYPE?.MLT_UNIVERSITY)
       .then((res) => {
         if (res) {
@@ -109,11 +108,15 @@ function ExtendedProfileMLTU({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -364,9 +367,6 @@ function ExtendedProfileMLTU({
                   name={form0Field3.name}
                   value={form0Field3.value}
                 />
-                {errorForm0Field3.touched && errorForm0Field3.error && (
-                  <FormHelperText>{errorForm0Field3.error}</FormHelperText>
-                )}
               </FormControl>
             </Grid>
             <Grid>
@@ -459,7 +459,7 @@ function ExtendedProfileMLTU({
               <FormControl
                 component="fieldset"
                 error={Boolean(
-                  errorForm0Field3.touched && errorForm0Field3.error
+                  errorForm0Field4.touched && errorForm0Field4.error
                 )}
               >
                 <InputTextField
@@ -471,9 +471,6 @@ function ExtendedProfileMLTU({
                   name={form0Field4.name}
                   value={form0Field4.value}
                 />
-                {errorForm0Field3.touched && errorForm0Field3.error && (
-                  <FormHelperText>{errorForm0Field3.error}</FormHelperText>
-                )}
               </FormControl>
             </Grid>
             <Grid>

@@ -148,7 +148,7 @@ export default function SkillIntensiveU({
           id: 0,
           key: "Extended Profile",
           title: "0. Extended Profile",
-          questions: 3,
+          questions: 4,
           form: ExtendedProfileSKU,
           total: extendProfileFormCount,
           setCount: setExtendProfileFormCount,
@@ -292,7 +292,7 @@ export default function SkillIntensiveU({
         API_VARIANT_TYPE?.SK_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

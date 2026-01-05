@@ -267,7 +267,7 @@ export default function CommunityEngagementU({
         API_VARIANT_TYPE?.CE_UNIVERSITY
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

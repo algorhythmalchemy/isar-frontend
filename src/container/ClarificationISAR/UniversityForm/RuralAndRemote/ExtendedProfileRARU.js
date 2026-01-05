@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -18,6 +18,8 @@ import FinancialYearField from "@/components/InputFields/FincialYearField";
 
 import { section1, section2, section3, section4 } from "./dataRARU";
 import { getExtendedProfile } from "@/container/IsarPages/ISARAPIServices";
+import NaaCLoader from "@/components/NaaCLoader";
+
 function ExtendedProfileRARU({
   SubmitForm,
   setCountValue,
@@ -30,7 +32,7 @@ function ExtendedProfileRARU({
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form0Field1, errorForm0Field1] = useField("form0Field1");
   const [form0Field2, errorForm0Field2] = useField("form0Field2");
   const [form0Field3, errorForm0Field3] = useField("form0Field3");
@@ -48,6 +50,8 @@ function ExtendedProfileRARU({
   }, [InstId, FieldId]);
 
   const fetchExtendedProfile = () => {
+    setLoading(true);
+
     getExtendedProfile(InstId, API_VARIANT_TYPE?.RAR_UNIVERSITY)
       .then((res) => {
         if (res) {
@@ -105,11 +109,15 @@ function ExtendedProfileRARU({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
+
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -360,9 +368,6 @@ function ExtendedProfileRARU({
                   name={form0Field3.name}
                   value={form0Field3.value}
                 />
-                {errorForm0Field3.touched && errorForm0Field3.error && (
-                  <FormHelperText>{errorForm0Field3.error}</FormHelperText>
-                )}
               </FormControl>
             </Grid>
             <Grid>
@@ -455,7 +460,7 @@ function ExtendedProfileRARU({
               <FormControl
                 component="fieldset"
                 error={Boolean(
-                  errorForm0Field3.touched && errorForm0Field3.error
+                  errorForm0Field4.touched && errorForm0Field4.error
                 )}
               >
                 <InputTextField
@@ -467,9 +472,6 @@ function ExtendedProfileRARU({
                   name={form0Field4.name}
                   value={form0Field4.value}
                 />
-                {errorForm0Field3.touched && errorForm0Field3.error && (
-                  <FormHelperText>{errorForm0Field3.error}</FormHelperText>
-                )}
               </FormControl>
             </Grid>
             <Grid>
