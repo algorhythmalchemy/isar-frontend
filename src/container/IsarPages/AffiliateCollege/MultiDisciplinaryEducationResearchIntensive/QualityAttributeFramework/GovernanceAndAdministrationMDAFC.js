@@ -301,16 +301,9 @@ function GovernanceAndAdministrationMDAFC({ setCountValue }) {
                     " Provisions/Reservations for employees' dependents in admission",
                     "Health and life insurance schemes",
                     "Scholarships for needy students, freeships/ fee waivers",
-                    // t(
-                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    // ),
-                    // t(
-                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    // ),
+
                     "CAS and other promotion avenues for faculty and staff",
-                    // t(
-                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    // ),
+
                     "Any other, please specify",
                     "None of the above",
                   ]}
@@ -346,10 +339,7 @@ function GovernanceAndAdministrationMDAFC({ setCountValue }) {
                     }
                   />
                 </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
+
                 <MultiSelectCheckboxField
                   name="form7Field5"
                   value={form7Field5.value}
