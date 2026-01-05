@@ -9,7 +9,6 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -26,7 +25,6 @@ import LevelTableFieldAffiliated from "@/components/InputFields/LevelTableFieldA
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -484,12 +482,6 @@ const ExtendedCurricularRRLAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                6.5 Sports Clubs/Teams and Activities
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
