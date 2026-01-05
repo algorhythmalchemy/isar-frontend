@@ -5,7 +5,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import NaaCLoader from "@/components/NaaCLoader";
@@ -17,7 +16,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 function GovernanceAndAdministrationAFC({ setCountValue }) {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -162,7 +160,6 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {"7.1 Institutional Development Plan"}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
@@ -176,9 +173,6 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     "The IDP/ strategic plan along with long- term goals, Operational Goals, clearly defined milestones are widely published and hosted on the institutional website",
                     "Displaying vision and mission and quality policy in various strategic locations, on the website, brochures, and advertisements",
                     "None of the above",
-                    // t(
-                    //   "Regular Academics and Administrative Audits which re-orient the institutional activities towards the IDP/strategic plan"
-                    // ),
                   ]}
                 />
               </Grid>
@@ -199,7 +193,6 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {"7.2 Effective Leadership"}
                   </Typography>
-                  {/* <HelpTooltip title="Inputs on curriculum design received from stakeholders" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
@@ -254,9 +247,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     "IQAS/IQAC involves all relevant stakeholders.",
                     " IQAC/IQAS intertwines its activities through various committees of the institution ",
                     "IQAC/IQAS promotes quality through activities such as orientation programmes on institutional quality, seminars, workshops, etc.",
-                    // t(
-                    //   "Conducts Academic and Administrative Audits by external experts to assess the institution’s performance and provide feedback to the system"
-                    // ),
+
                     "Practice of Quality Circles",
                     "None of the above",
                   ]}
@@ -281,7 +272,6 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {"7.4 Student and Employee Welfare"}
                   </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
@@ -297,16 +287,9 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     " Provisions/Reservations for employees' dependents in admission",
                     "Health and life insurance schemes",
                     "Scholarships for needy students, freeships/ fee waivers",
-                    // t(
-                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    // ),
-                    // t(
-                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    // ),
+
                     "CAS and other promotion avenues for faculty and staff",
-                    // t(
-                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    // ),
+
                     "Any other, please specify",
                     "None of the above",
                   ]}
@@ -342,10 +325,7 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     }
                   />
                 </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
+
                 <MultiSelectCheckboxField
                   name="form7Field5"
                   value={form7Field5.value}
@@ -449,12 +429,8 @@ function GovernanceAndAdministrationAFC({ setCountValue }) {
                     "ABC implementation",
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-                    // t(
-                    //   "Student Admission and Support through e-governance platforms"
-                    // ),
-                    // t("Digital services in augmenting examination section"),
+
                     "Use of e-governance/Institutional MIS/ERP or similar platform",
-                    // t("Secured IT System"),
                     "Any other, please specify",
                   ]}
                 />

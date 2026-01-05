@@ -8,7 +8,6 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -21,7 +20,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const FinancialResourcesAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -169,19 +167,6 @@ const FinancialResourcesAFC = ({ setCountValue }) => {
                     "4.1.1 The revenue income from multiple sources like fees, R&D grants, salary grants, alumni contribution, consultancy, endowments, donation, scholarships, etc. (INR in lakhs) "
                   }
                 </Typography>
-                {/* <FormControl
-                  component="fieldset"
-                  error={Boolean(errorForm4Financial1.touched && errorForm4Financial1.error)}
-                >
-                  <InputTextField
-                    name={form4Financial1.name}
-                    value={form4Financial1.value}
-                    label=""
-                  />
-                  {errorForm4Financial1.touched && errorForm4Financial1.error && (
-                    <FormHelperText>{errorForm4Financial1.error}</FormHelperText>
-                  )}
-                </FormControl> */}
               </Grid>
 
               <Grid size={{ xs: 12 }}>

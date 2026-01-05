@@ -10,7 +10,6 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import NaaCLoader from "@/components/NaaCLoader";
@@ -24,7 +23,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const CurriculumAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -171,12 +169,6 @@ const CurriculumAFC = ({ setCountValue }) => {
                     name={form1CurriculumAcademic.name}
                     value={form1CurriculumAcademic.value}
                   />
-                  {errorForm1CurriculumAcademic.touched &&
-                    errorForm1CurriculumAcademic.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumAcademic.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
 
@@ -302,12 +294,6 @@ const CurriculumAFC = ({ setCountValue }) => {
                       "None of the above",
                     ]}
                   />
-                  {errorForm1CurriculumIndian.touched &&
-                    errorForm1CurriculumIndian.error && (
-                      <FormHelperText>
-                        {errorForm1CurriculumIndian.error}
-                      </FormHelperText>
-                    )}
                 </FormControl>
               </Grid>
             </Grid>
@@ -357,12 +343,6 @@ const CurriculumAFC = ({ setCountValue }) => {
                   "None of the above",
                 ]}
               />
-              {errorForm1CurriculumFeedback.touched &&
-                errorForm1CurriculumFeedback.error && (
-                  <FormHelperText>
-                    {errorForm1CurriculumFeedback.error}
-                  </FormHelperText>
-                )}
             </FormControl>
           </CardContent>
         </Card>

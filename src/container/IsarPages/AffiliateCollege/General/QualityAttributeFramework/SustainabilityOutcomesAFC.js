@@ -10,7 +10,6 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -26,7 +25,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 function SustainabilityOutcomesAFC({ setCountValue }) {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -166,22 +164,6 @@ function SustainabilityOutcomesAFC({ setCountValue }) {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">10.1 Community Activities</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">

@@ -15,6 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useRouter } from "next/router";
 
 import useNotifier from "@/components/NotifierProvider/useNotifier";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import {
   submitCurriculum,
@@ -81,6 +82,7 @@ const QAFAFC = () => {
     useState(0);
   const [sustainabilityFormCount, setSustainabilityFormCount] = useState(0);
   const [uniquenessFormCount, setUniquenessFormCount] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   const sectionRefs = useRef({});
 
@@ -214,6 +216,7 @@ const QAFAFC = () => {
   }, [collegeAFCCurrentStep]);
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitCurriculum(
         payload,
@@ -245,10 +248,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFacultyResources(
         payload,
@@ -280,10 +287,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitInfrastructure(
         payload,
@@ -315,10 +326,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -350,10 +365,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -385,10 +404,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -420,10 +443,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -455,10 +482,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -490,10 +521,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -525,10 +560,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -560,10 +599,14 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -596,6 +639,8 @@ const QAFAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -848,8 +893,8 @@ const QAFAFC = () => {
           villageAdopted: {
             supportingDocuments:
               stepValues?.form6Field12 === "true"
-                ? [stepValues?.form6Field12Doc]
-                : null,
+                ? stepValues?.form6Field12Doc
+                : [],
             isAdopted: stepValues?.form6Field12,
           },
         },
@@ -1073,6 +1118,7 @@ const QAFAFC = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
         {"Attributes of Quality (AoQ)"}
       </Typography>

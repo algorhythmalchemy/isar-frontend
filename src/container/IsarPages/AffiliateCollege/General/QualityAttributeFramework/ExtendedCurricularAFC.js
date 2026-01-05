@@ -10,7 +10,6 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
@@ -29,7 +28,6 @@ import NaaCLoader from "@/components/NaaCLoader";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const ExtendedCurricularAFC = ({ setCountValue }) => {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -209,7 +207,20 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
           );
           setFieldValue(
             "form6Field12Doc",
-            res?.communityAndHealth?.villageAdopted?.supportingDocuments[0]
+            res?.communityAndHealth?.villageAdopted?.supportingDocuments !==
+              null &&
+              res?.communityAndHealth?.villageAdopted?.supportingDocuments
+                ?.length > 0
+              ? res?.communityAndHealth?.villageAdopted?.supportingDocuments
+              : [
+                  {
+                    purpose: "",
+                    fileId: "",
+                    optionId: "",
+                    questionId: "6.6.3",
+                    previewUrl: "",
+                  },
+                ]
           );
         } else {
           console.error("No data found");
@@ -472,12 +483,6 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                6.5 Sports Clubs/Teams and Activities
-              </Typography>
-              <HelpTooltip title="Random 5% sample (system generated) certificate of student's participation may be asked during validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
@@ -689,17 +694,22 @@ const ExtendedCurricularAFC = ({ setCountValue }) => {
                     <Box sx={{ display: "flex", mt: 2 }}>
                       <Typography>{"Supporting Documents"}</Typography>
                     </Box>
-                    <SupportingDocument
-                      QuestionId={"6.6.3"}
-                      namePurpose={`${form6Field12Doc.name}.purpose`}
-                      nameFile={`${form6Field12Doc.name}.fileId`}
-                      namepreviewUrl={`${form6Field12Doc.name}.previewUrl`}
-                      acceptedFileTypes=".pdf,.xls,.xlsx"
-                      maxFileSizeMB={10}
-                      fullWidth
-                      title="Choose a file"
-                      placeholder="upload supporting document"
-                    />
+
+                    {form6Field12Doc.value.map((item, idx) => (
+                      <Box key={idx}>
+                        <SupportingDocument
+                          QuestionId={"6.6.3"}
+                          nameFile={`form6Field12Doc[${idx}].fileId`}
+                          namepreviewUrl={`form6Field12Doc[${idx}].previewUrl`}
+                          namePurpose={`form6Field12Doc[${idx}].purpose`}
+                          value={item.fileId}
+                          acceptedFileTypes=".pdf,.xls,.xlsx"
+                          maxFileSizeMB={10}
+                          title="Choose a file"
+                          placeholder="upload supporting document"
+                        />
+                      </Box>
+                    ))}
                   </Box>
                 )}
               </Grid>
