@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -8,24 +7,17 @@ import FormHelperText from "@mui/material/FormHelperText";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import MultiSelectCheckboxField from "@/components/InputFields/CheckBox";
-
 import { getSustainabilityOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
 import YesNoField from "@/components/InputFields/YesNoField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
@@ -40,13 +32,11 @@ function SustainabilityOutcomesRRLAFC({
   Ref,
   FieldId,
 }) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form10Field1, errorForm10Field1] = useField("form10Field1");
   const [form10Field3, errorForm10Field3] = useField("form10Field3"); // [{ year1, year2, year3 }]
   const [form10Field5, errorForm10Field5] = useField("form10Field5"); // [{ year1, year2, year3 }]
@@ -93,6 +83,8 @@ function SustainabilityOutcomesRRLAFC({
   }, [InstId, FieldId]);
 
   const fetchSustainabilityOutcomes = () => {
+    setLoading(true);
+
     getSustainabilityOutcomes(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
@@ -200,8 +192,6 @@ function SustainabilityOutcomesRRLAFC({
                   },
                 ]
           );
-
-          newsletterPublication;
         } else {
           console.error("No data found");
         }
@@ -209,11 +199,14 @@ function SustainabilityOutcomesRRLAFC({
       .catch((err) => {
         console.error(err);
       })
-      .finally(() => {});
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       <Grid size={{ xs: 12 }}>
         <Card
           variant="outlined"
@@ -223,38 +216,18 @@ function SustainabilityOutcomesRRLAFC({
           ref={Ref}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">10.1 Community Activities</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "May be supplemented with newspaper reports of events",
-                      "Only extension activities for the benefit of the community will be considered",
-                      "Exclude national festivals",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("10.1 Community Activities / Promotion of SDGs")}
+                  {"10.1 Community Activities / Promotion of SDGs"}
                 </Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "May be supplemented with newspaper reports of events"
-                        ),
-                        t(
-                          "Only extension activities for the benefit of the community will be considered"
-                        ),
-                        t("Exclude national festivals"),
+                        "May be supplemented with newspaper reports of events",
+                        "Only extension activities for the benefit of the community will be considered",
+                        "Exclude national festivals",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -274,9 +247,9 @@ function SustainabilityOutcomesRRLAFC({
               {/* 10.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1 Percentage of student’s participation in community activities during the last three years"
-                  )}
+                  }
                 </Typography>
                 <FormControl
                   component="fieldset"
@@ -297,9 +270,9 @@ function SustainabilityOutcomesRRLAFC({
               {/* 10.1.1.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.1 Number of activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -322,9 +295,9 @@ function SustainabilityOutcomesRRLAFC({
               {/* 10.1.1.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.1.2 Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -339,9 +312,7 @@ function SustainabilityOutcomesRRLAFC({
                   name={form10Field5.name}
                   value={form10Field5.value}
                   option={[
-                    t(
-                      "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement"
-                    ),
+                    "Number of students who participated in activities conducted by NSS/NCC and/or other recognized bodies for community engagement",
                   ]}
                 />
               </Grid>
@@ -349,14 +320,14 @@ function SustainabilityOutcomesRRLAFC({
               {/* 10.1.2.1 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2 Percentage of community activities conducted in collaboration with industry/NGOs/ professional bodies during the last three years"
-                  )}
+                  }
                 </Typography>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.1 Total number of community engagement activities conducted year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -371,9 +342,7 @@ function SustainabilityOutcomesRRLAFC({
                   name={form10Field7.name}
                   value={form10Field7.value}
                   option={[
-                    t(
-                      "Total number of community engagement activities conducted"
-                    ),
+                    "Total number of community engagement activities conducted",
                   ]}
                 />
               </Grid>
@@ -381,9 +350,9 @@ function SustainabilityOutcomesRRLAFC({
               {/* 10.1.2.2 */}
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
+                  {
                     "10.1.2.2 Number of activities conducted in collaboration with industry/NGOs/ professional bodies for community engagement year-wise during the last three years"
-                  )}
+                  }
                 </Typography>
               </Grid>
 
@@ -407,17 +376,13 @@ function SustainabilityOutcomesRRLAFC({
 
               <Grid size={{ xs: 12 }}>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                  <Typography>{t("Supporting Document")}</Typography>
+                  <Typography>{"Supporting Document"}</Typography>
                   <HelpTooltip
                     title={
                       <ul>
                         {[
-                          t(
-                            "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority"
-                          ),
-                          t(
-                            "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided"
-                          ),
+                          "List and report for each community activity, with a specific mention of the number of students who participated and the details of the collaborating agency certified by the competent authority",
+                          "Photographs, media articles and any other supporting documents of relevance with proper captions and dates to be provided",
                         ].map((item, index) => (
                           <li key={index}>{item}</li>
                         ))}
@@ -493,9 +458,9 @@ function SustainabilityOutcomesRRLAFC({
               <Grid container direction="column" spacing={2}>
                 <Grid size={{ xs: 12 }}>
                   <Typography variant="body1" gutterBottom>
-                    {t(
+                    {
                       "10.1.3 HEI’s intervention led to green livelihood opportunities in the rural/remote location"
-                    )}
+                    }
                   </Typography>
                   <MultiSelectCheckboxField
                     disabled={
@@ -508,11 +473,11 @@ function SustainabilityOutcomesRRLAFC({
                     value={form10Field14.value}
                     otherDetailsName={"form10Field14OtherDetails"}
                     options={[
-                      t("organic farming"),
-                      t("solar technician roles"),
-                      t("agriculture entrepreneur"),
-                      t("Any other specify"),
-                      t("None of the above"),
+                      "organic farming",
+                      "solar technician roles",
+                      "agriculture entrepreneur",
+                      "Any other specify",
+                      "None of the above",
                     ]}
                   />
                 </Grid>
@@ -522,9 +487,9 @@ function SustainabilityOutcomesRRLAFC({
               <Grid container direction="column" spacing={2}>
                 <Grid size={{ xs: 12 }}>
                   <Typography variant="body1" gutterBottom>
-                    {t(
+                    {
                       "10.1.4 Economic benefits to rural/remote location community members as a result of sustainability programs"
-                    )}
+                    }
                   </Typography>
                   <MultiSelectCheckboxField
                     disabled={
@@ -536,12 +501,12 @@ function SustainabilityOutcomesRRLAFC({
                     name="form10Field15"
                     value={form10Field15.value}
                     options={[
-                      t("Reduced energy bills"),
-                      t("Increased income from ecofriendly enterprises"),
-                      t("Agricultural productivity"),
-                      t("Cost Savings for Households"),
-                      t("Funding and Market Linkages"),
-                      t("Entrepreneurship Development"),
+                      "Reduced energy bills",
+                      "Increased income from ecofriendly enterprises",
+                      "Agricultural productivity",
+                      "Cost Savings for Households",
+                      "Funding and Market Linkages",
+                      "Entrepreneurship Development",
                     ]}
                   />
                 </Grid>
@@ -586,16 +551,16 @@ function SustainabilityOutcomesRRLAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.2 Water Conservation and Waste Management")}
+                {"10.2 Water Conservation and Waste Management"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.2.1 The institution effectively implements measures to conserve resources and manage waste through"
-                  )}
+                  {
+                    "The institution effectively implements measures to conserve resources and manage waste through"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -607,16 +572,13 @@ function SustainabilityOutcomesRRLAFC({
                   name="form10Field11"
                   value={form10Field11.value}
                   options={[
-                    t(
-                      "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like"
-                    ),
-                    t("Waste water recycling and management"),
-                    t("Segregation of Solid Waste at Source"),
-                    t("Bio-Waste Management"),
-                    t("e-Waste Management"),
-                    // t("Bio-Medical Waste management"),
-                    t("Paper waste recycling"),
-                    t("None of the above"),
+                    "Rainwater Harvesting structures like Bore well recharge, Open well Recharge, Check dams, percolation and the like",
+                    "Waste water recycling and management",
+                    "Segregation of Solid Waste at Source",
+                    "Bio-Waste Management",
+                    "e-Waste Management",
+                    "Paper waste recycling",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -663,18 +625,14 @@ function SustainabilityOutcomesRRLAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.3 Progressing towards Net Zero")}
+                {"10.3 Progressing towards Net Zero"}
               </Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Diesel generator set as backup cannot be considered in this metric"
-                      ),
-                      t(
-                        "Bills for the purchase of equipments for the facilities claimed may be sought during verification"
-                      ),
+                      "Diesel generator set as backup cannot be considered in this metric",
+                      "Bills for the purchase of equipments for the facilities claimed may be sought during verification",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -685,9 +643,9 @@ function SustainabilityOutcomesRRLAFC({
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.3.1 The facilities for alternate sources of energy and energy conservation measures in the institution includes"
-                  )}
+                  {
+                    "The facilities for alternate sources of energy and energy conservation measures in the institution includes"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -700,13 +658,12 @@ function SustainabilityOutcomesRRLAFC({
                   value={form10Field12.value}
                   otherDetailsName={"form10OtherMeasureDetails"}
                   options={[
-                    t("Solar energy / Wind energy "),
-                    t("Biogas plant"),
-                    // t("Wheeling to the Grid"),
-                    t("Sensor-based energy conservation"),
-                    t("Use of LED bulbs/ power efficient equipment"),
-                    t("Any other, please specify"),
-                    t("None of the above"),
+                    "Solar energy / Wind energy ",
+                    "Biogas plant",
+                    "Sensor-based energy conservation",
+                    "Use of LED bulbs/ power efficient equipment",
+                    "Any other, please specify",
+                    "None of the above",
                   ]}
                 />
               </Grid>
@@ -749,16 +706,16 @@ function SustainabilityOutcomesRRLAFC({
           <CardContent>
             <Box sx={{ display: "flex" }}>
               <Typography variant="h6">
-                {t("10.4 Green Audits and Initiatives")}
+                {"10.4 Green Audits and Initiatives"}
               </Typography>
               {/* <HelpTooltip title="Year of graduation of latest Batch" /> */}
             </Box>
             <Grid container direction="column" spacing={2}>
               <Grid size={{ xs: 12 }}>
                 <Typography variant="body1" gutterBottom>
-                  {t(
-                    "10.4.1 Environmental Quality of the institution and its surrounding is regularly monitored by"
-                  )}
+                  {
+                    "Environmental Quality of the institution and its surrounding is regularly monitored by"
+                  }
                 </Typography>
                 <MultiSelectCheckboxField
                   disabled={
@@ -770,11 +727,9 @@ function SustainabilityOutcomesRRLAFC({
                   name="form10Field13"
                   value={form10Field13.value}
                   options={[
-                    // t("Green Audit"),
-                    t("Energy Audit"),
-                    t("Green Audit"),
-                    t("Maintaining Clean and Green Campus"),
-                    // t("Use of electric vehicles"),
+                    "Energy Audit",
+                    "Green Audit",
+                    "Maintaining Clean and Green Campus",
                   ]}
                 />
               </Grid>
@@ -809,7 +764,7 @@ function SustainabilityOutcomesRRLAFC({
               {form10Field17?.value?.toString() == "true" && (
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                   </Box>
 
                   {form10Field17Doc.value.map((item, idx) => (

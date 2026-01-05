@@ -1,5 +1,4 @@
-import React, { useEffect } from "react";
-
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -7,44 +6,27 @@ import FormControl from "@mui/material/FormControl";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
-import { useTranslation } from "react-i18next";
-
+import NaaCLoader from "@/components/NaaCLoader";
 import AutoFieldText from "@/components/InputFields/AutoFieldText";
 import FinancialYearField from "@/components/InputFields/FincialYearField";
 import GlobalTemplateDownload from "@/components/GlobalTemplateDownload/GlobalTemplateDownload";
 import HelpTooltip from "@/components/InputFields/HelpTool";
 import InputTextField from "@/components/InputFields/InputTextField";
 import SupportingDocument from "@/components/InputFields/SuportingDocument";
-
 import { getStudentOutcomes } from "@/container/IsarPages/ISARAPIServices";
-
 import { useAuth } from "@/context/AuthContext";
-
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import CommonClarificationField from "@/components/InputFields/CommonClarificationField";
-import CommonCalrificationReplay from "@/components/InputFields/CommonCalrificationReplay";
+import useNotifier from "@/components/NotifierProvider/useNotifier";
 
-function StudentOutcomesRRLAFC({
-  SubmitForm,
-  setCountValue,
-  disabled,
-  QuestionData,
-  Ref,
-  FieldId,
-}) {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
+function StudentOutcomesRRLAFC({ setCountValue }) {
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
 
   const { values, setFieldValue } = useFormikContext();
-
+  const [loading, setLoading] = useState(false);
   const [form8Student1Auto, errorForm8Student1Auto] =
     useField("form8Student1Auto");
   const [form8Student2, errorForm8Student2] = useField("form8Student2");
@@ -98,9 +80,10 @@ function StudentOutcomesRRLAFC({
     if (isValidInstId) {
       fetchStudentOutcomes();
     }
-  }, [InstId, FieldId]);
+  }, [InstId]);
 
   const fetchStudentOutcomes = () => {
+    setLoading(true);
     getStudentOutcomes(InstId, API_VARIANT_TYPE?.RAR_COLLEGE)
       .then((res) => {
         if (res) {
@@ -217,38 +200,27 @@ function StudentOutcomesRRLAFC({
           console.error("No data found");
         }
       })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {});
+      .catch((err) => {})
+      .finally(() => {
+        setLoading(false);
+      });
   };
 
   return (
     <Grid container direction="column" spacing={3}>
+      {loading && <NaaCLoader />}
       {/* 8.1 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3 }}
-          id="8.1"
-          key={"8.1"}
-          ref={Ref}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">
-                {t("8.1 Student Enrollment")}
-              </Typography>
+              <Typography variant="h6">{"8.1 Student Enrollment"}</Typography>
               <HelpTooltip
                 title={
                   <ul>
                     {[
-                      t(
-                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
-                      ),
-                      t(
-                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
-                      ),
+                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
                     ].map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
@@ -259,9 +231,9 @@ function StudentOutcomesRRLAFC({
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1 Percentage of students admitted in the first year of various programmes against the sanctioned seats, during the last three years"
-                )}
+                }
               </Typography>
               <AutoFieldText
                 name={form8Student1Auto.name}
@@ -271,16 +243,11 @@ function StudentOutcomesRRLAFC({
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.1 Total number students admitted in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student2.name}
                 value={form8Student2.value}
                 option={[
@@ -291,16 +258,11 @@ function StudentOutcomesRRLAFC({
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.1.2 Total number of sanctioned seats in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student3.name}
                 value={form8Student3.value}
                 option={[
@@ -312,9 +274,9 @@ function StudentOutcomesRRLAFC({
             <Box>
               <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
                 <Typography variant="h6">
-                  {t(
+                  {
                     "8.1.2 Percentage of students admitted from first generation learners, girls, marginalised community in various programmes against the sanctioned seats, during the last three years"
-                  )}
+                  }
                 </Typography>
               </Box>
               {/* % admitted */}
@@ -328,16 +290,11 @@ function StudentOutcomesRRLAFC({
 
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.1.2.1 Total number students (first generation learners, girls, marginalised community in) admitted in the first year of various programmes year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student4.name}
                 value={form8Student4.value}
                 option={[
@@ -347,15 +304,13 @@ function StudentOutcomesRRLAFC({
             </Box>
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
-                        ),
-                        t("Approvals of sanctioned strength for admission"),
+                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
+                        "Approvals of sanctioned strength for admission",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -375,11 +330,6 @@ function StudentOutcomesRRLAFC({
                   }}
                 >
                   <SupportingDocument
-                    disabled={
-                      disabled ||
-                      QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     QuestionId={"3.4"}
                     nameFile={`form8Student4Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student4Doc[${idx}].previewUrl`}
@@ -393,11 +343,6 @@ function StudentOutcomesRRLAFC({
 
                   {form8Student4Doc.value.length > 1 && (
                     <IconButton
-                      disabled={
-                        disabled ||
-                        QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
                       size="small"
                       onClick={() => handleRemove("form8Student4Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -410,11 +355,6 @@ function StudentOutcomesRRLAFC({
                   {idx === form8Student4Doc.value.length - 1 &&
                     form8Student4Doc.value.length < 5 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["8.1"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() => handleAdd("form8Student4Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -426,69 +366,23 @@ function StudentOutcomesRRLAFC({
                 </Box>
               ))}
             </Box>
-            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`8.questions[8.1]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["8.1"]?.review2?.reviewer2Message
-                  }
-                  groupId="c"
-                  sectionId="8"
-                  questionId="8.1"
-                />
-              )}
-
-            {QuestionData?.["8.1"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["8.1"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.1"]?.clarification?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.2 Student Enrollment */}
       <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3 }}
-          id="8.2"
-          key={"8.2"}
-          ref={Ref}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.2 Pass Percentage</Typography>
-              <HelpTooltip
-                title={
-                  <ul>
-                    {[
-                      "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
-                      "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
-                    ].map((item, index) => (
-                      <li key={index}>{item}</li>
-                    ))}
-                  </ul>
-                }
-              />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Typography variant="h6">{t("8.2 Pass Percentage")}</Typography>
+                <Typography variant="h6">{"8.2 Pass Percentage"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered"
-                        ),
-                        t(
-                          "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included"
-                        ),
+                        "Only first year admission and sanctioned seats, programme-wise and year-wise data to be considered",
+                        "Student’s admission to M.Phil./Ph.D., Diploma, Certificate Programmes not to be included",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -506,9 +400,9 @@ function StudentOutcomesRRLAFC({
             {/* % admitted */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1 Pass percentage of students during last three years  excluding backlog students) during the last three years "
-                )}
+                }
               </Typography>
               <AutoFieldText
                 name={form8Student5Auto.name}
@@ -518,16 +412,11 @@ function StudentOutcomesRRLAFC({
             {/* Year‑wise admitted */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.1 Number of final year students who passed the university examination year-wise during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student6.name}
                 value={form8Student6.value}
                 option={[
@@ -538,16 +427,11 @@ function StudentOutcomesRRLAFC({
             {/* Year‑wise sanctioned seats */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.2.1.2 Number of final year students who appeared for the university examination year-wise during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student7.name}
                 value={form8Student7.value}
                 option={[
@@ -558,15 +442,13 @@ function StudentOutcomesRRLAFC({
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority"
-                        ),
-                        t("Approvals of sanctioned strength for admission"),
+                        "List of students admitted against Sanctioned seats (intake), programme wise certified by the competent authority",
+                        "Approvals of sanctioned strength for admission",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -586,12 +468,7 @@ function StudentOutcomesRRLAFC({
                   }}
                 >
                   <SupportingDocument
-                    disabled={
-                      disabled ||
-                      QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
-                    QuestionId={"8.2"}
+                    QuestionId={"3.4"}
                     nameFile={`form8Student8Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student8Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student8Doc[${idx}].purpose`}
@@ -604,11 +481,6 @@ function StudentOutcomesRRLAFC({
 
                   {form8Student8Doc.value.length > 1 && (
                     <IconButton
-                      disabled={
-                        disabled ||
-                        QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
                       size="small"
                       onClick={() => handleRemove("form8Student8Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -621,11 +493,6 @@ function StudentOutcomesRRLAFC({
                   {idx === form8Student8Doc.value.length - 1 &&
                     form8Student8Doc.value.length < 5 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["8.2"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
                         onClick={() => handleAdd("form8Student8Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
@@ -637,54 +504,23 @@ function StudentOutcomesRRLAFC({
                 </Box>
               ))}
             </Box>
-            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`8.questions[8.2]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["8.2"]?.review2?.reviewer2Message
-                  }
-                  groupId="c"
-                  sectionId="8"
-                  questionId="8.2"
-                />
-              )}
-
-            {QuestionData?.["8.2"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["8.2"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.2"]?.clarification?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.3 Graduate Progression */}
       <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3 }}
-          id="8.3"
-          key={"8.3"}
-          ref={Ref}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
-            {/* <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-              <Typography variant="h6">8.3 Graduate Progression</Typography>
-              <HelpTooltip title="Random 5% sample (system generated) graduates progression under three categories will be asked for validation" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
-                  {t("8.3 Graduate Progression")}
+                  {"8.3 Graduate Progression"}
                 </Typography>
                 <HelpTooltip
-                  title={t(
+                  title={
                     "Random 5% sample (system generated) graduates progression under three categories will be asked for validation"
-                  )}
+                  }
                 />
               </Box>
               <Box mb={2}>
@@ -697,9 +533,9 @@ function StudentOutcomesRRLAFC({
             {/* % progressing */}
             <FormControl fullWidth sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.3.1 Percentage of graduates progressing to higher education/placement/employment, self employment/entrepreneur/research and social work during the last three years"
-                )}
+                }
               </Typography>
               <AutoFieldText
                 name={form8Student9Auto.name}
@@ -709,17 +545,12 @@ function StudentOutcomesRRLAFC({
             {/* Year‑wise graduated */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.3.1.1 Number of graduates progressing to higher education/ placement/ employment, self-employment /entrepreneur/ research and social work during the last three years"
-                )}
+                }
               </Typography>
 
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student10.name}
                 value={form8Student10.value}
                 option={[
@@ -732,16 +563,11 @@ function StudentOutcomesRRLAFC({
             {/* Year‑wise seats (if needed) */}
             <Box sx={{ mb: 3 }}>
               <Typography variant="body1" gutterBottom>
-                {t(
+                {
                   "8.3.2 Number of students graduated year-wise, during the last three years"
-                )}
+                }
               </Typography>
               <FinancialYearField
-                disabled={
-                  disabled ||
-                  QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
-                    "rejected"
-                }
                 name={form8Student11.name}
                 value={form8Student11.value}
                 option={["Number of students who graduated"]}
@@ -750,20 +576,14 @@ function StudentOutcomesRRLAFC({
 
             <Box>
               <Box sx={{ display: "flex", mt: 2 }}>
-                <Typography>{t("Supporting Document")}</Typography>
+                <Typography>{"Supporting Document"}</Typography>
                 <HelpTooltip
                   title={
                     <ul>
                       {[
-                        t(
-                          "List of students progressing to higher education, certified by the competent authority"
-                        ),
-                        t(
-                          "Placement records of the assessment period certified by the competent authority"
-                        ),
-                        t(
-                          "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority"
-                        ),
+                        "List of students progressing to higher education, certified by the competent authority",
+                        "Placement records of the assessment period certified by the competent authority",
+                        "List of students who are Selfemployed/ Entrepreneur /self-Practicing certified by the competent authority",
                       ].map((item, index) => (
                         <li key={index}>{item}</li>
                       ))}
@@ -783,12 +603,7 @@ function StudentOutcomesRRLAFC({
                   }}
                 >
                   <SupportingDocument
-                    disabled={
-                      disabled ||
-                      QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
-                    QuestionId={"8.3"}
+                    QuestionId={"3.4"}
                     nameFile={`form8Student12Doc[${idx}].fileId`}
                     namepreviewUrl={`form8Student12Doc[${idx}].previewUrl`}
                     namePurpose={`form8Student12Doc[${idx}].purpose`}
@@ -801,11 +616,6 @@ function StudentOutcomesRRLAFC({
 
                   {form8Student12Doc.value.length > 1 && (
                     <IconButton
-                      disabled={
-                        disabled ||
-                        QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
-                          "rejected"
-                      }
                       size="small"
                       onClick={() => handleRemove("form8Student12Doc", idx)}
                       sx={{ ml: 1, color: "error.main" }}
@@ -818,13 +628,8 @@ function StudentOutcomesRRLAFC({
                   {idx === form8Student12Doc.value.length - 1 &&
                     form8Student12Doc.value.length < 5 && (
                       <IconButton
-                        disabled={
-                          disabled ||
-                          QuestionData?.["8.3"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
                         size="small"
-                        onClick={() => handleAdd("form8Student12Doc", "8.3")}
+                        onClick={() => handleAdd("form8Student12Doc", "3.4")}
                         sx={{ color: "#162F6A", ml: 1 }}
                         aria-label="Add another document"
                       >
@@ -834,104 +639,67 @@ function StudentOutcomesRRLAFC({
                 </Box>
               ))}
             </Box>
-            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`8.questions[8.3]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["8.3"]?.review2?.reviewer2Message
-                  }
-                  groupId="c"
-                  sectionId="8"
-                  questionId="8.3"
-                />
-              )}
-
-            {QuestionData?.["8.3"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["8.3"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.3"]?.clarification?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>
 
       {/* 8.4 Awards/Prizes/Recognitions */}
       <Grid size={{ xs: 12 }}>
-        <Card
-          variant="outlined"
-          sx={{ p: 2, borderRadius: 3 }}
-          id="8.4"
-          key={"8.4"}
-          ref={Ref}
-        >
+        <Card variant="outlined" sx={{ p: 2, borderRadius: 3 }}>
           <CardContent>
             <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
               <Typography variant="h6">
-                {t(
+                {
                   "8.4 Awards/Prizes/Recognitions in curricular and extended curricular areas."
-                )}
+                }
               </Typography>
               <HelpTooltip
-                title={t(
+                title={
                   "Only awards received from or in collaboration with universities, government and certified associations to be considered"
-                )}
+                }
               />
             </Box>
 
             <Grid container direction={"column"}>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.4.1 Number of external academic awards and recognitions received by the students during the last three years"
-                  )}
+                  }
                 </Typography>
                 {/* 8.3.1 academic awards */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     name={form8Student13.name}
                     value={form8Student13.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Typography>
-                  {t(
+                  {
                     "8.4.2 Number of external awards/ medals for performance in extended curricular activities and sports at District/University/ Inter university/State/National events for students during the last three years"
-                  )}
+                  }
                 </Typography>
 
                 {/* 8.3.2 sports & extended curricular */}
                 <FormControl sx={{ mb: 3 }}>
                   <InputTextField
-                    disabled={
-                      disabled ||
-                      QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
-                        "rejected"
-                    }
                     name={form8Student14.name}
                     value={form8Student14.value}
-                    label={t("Please Enter Number")}
+                    label={"Please Enter Number"}
                   />
                 </FormControl>
               </Grid>
               <Grid>
                 <Box>
                   <Box sx={{ display: "flex", mt: 2 }}>
-                    <Typography>{t("Supporting Document")}</Typography>
+                    <Typography>{"Supporting Document"}</Typography>
                     <HelpTooltip
-                      title={t(
+                      title={
                         "Certified copies of the academic awards, medals, letters, recognitions and certificates received by the students"
-                      )}
+                      }
                     />
                   </Box>
 
@@ -946,12 +714,7 @@ function StudentOutcomesRRLAFC({
                       }}
                     >
                       <SupportingDocument
-                        disabled={
-                          disabled ||
-                          QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
-                            "rejected"
-                        }
-                        QuestionId={"8.4"}
+                        QuestionId={"3.4"}
                         nameFile={`form8Student15Doc[${idx}].fileId`}
                         namepreviewUrl={`form8Student15Doc[${idx}].previewUrl`}
                         namePurpose={`form8Student15Doc[${idx}].purpose`}
@@ -964,11 +727,6 @@ function StudentOutcomesRRLAFC({
 
                       {form8Student15Doc.value.length > 1 && (
                         <IconButton
-                          disabled={
-                            disabled ||
-                            QuestionData?.["8.4"]?.review2?.reviewer2Decision !=
-                              "rejected"
-                          }
                           size="small"
                           onClick={() => handleRemove("form8Student15Doc", idx)}
                           sx={{ ml: 1, color: "error.main" }}
@@ -981,11 +739,6 @@ function StudentOutcomesRRLAFC({
                       {idx === form8Student15Doc.value.length - 1 &&
                         form8Student15Doc.value.length < 5 && (
                           <IconButton
-                            disabled={
-                              disabled ||
-                              QuestionData?.["8.4"]?.review2
-                                ?.reviewer2Decision != "rejected"
-                            }
                             size="small"
                             onClick={() =>
                               handleAdd("form8Student15Doc", "3.4")
@@ -1001,27 +754,6 @@ function StudentOutcomesRRLAFC({
                 </Box>
               </Grid>
             </Grid>
-            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
-              !disabled && (
-                <CommonClarificationField
-                  SubmitForm={SubmitForm}
-                  FormName={`8.questions[8.4]clarification.heiResponse`}
-                  ClarificationMessage={
-                    QuestionData?.["8.4"]?.review2?.reviewer2Message
-                  }
-                  groupId="c"
-                  sectionId="8"
-                  questionId="8.4"
-                />
-              )}
-
-            {QuestionData?.["8.4"]?.review2?.reviewer2Decision === "rejected" &&
-              disabled && (
-                <CommonCalrificationReplay
-                  message={QuestionData?.["8.4"]?.review2?.reviewer2Message}
-                  reply={QuestionData?.["8.4"]?.clarification?.heiResponse}
-                />
-              )}
           </CardContent>
         </Card>
       </Grid>
