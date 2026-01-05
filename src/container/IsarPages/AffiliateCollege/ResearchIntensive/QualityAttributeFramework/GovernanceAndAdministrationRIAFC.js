@@ -4,7 +4,6 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import { useDispatch } from "react-redux";
 import { useField, useFormikContext } from "formik";
 
 import HelpTooltip from "@/components/InputFields/HelpTool";
@@ -16,7 +15,6 @@ import { API_VARIANT_TYPE } from "@/utils/constant";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 function GovernanceAndAdministrationRIAFC({ setCountValue }) {
-  const dispatch = useDispatch();
   const { userInfo } = useAuth();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
@@ -284,7 +282,6 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                   <Typography variant="h6">
                     {"7.4 Student and Employee Welfare"}
                   </Typography>
-                  {/* <HelpTooltip title="[Tooltip for Field8]" /> */}
                 </Box>
                 <Typography variant="body1" gutterBottom>
                   {
@@ -300,16 +297,9 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     "Provisions/Reservations for employees' dependents in admission",
                     "Health and life insurance schemes",
                     "Scholarships for needy students, freeships/ fee waivers",
-                    // t(
-                    //   "Support through in-campus infrastructure facilities like in-house crèche, school(s), staff quarters, hospital, and other facilities"
-                    // ),
-                    // t(
-                    //   "Policy on various types of leave (such as sabbatical and study leave) and academic concessions"
-                    // ),
+
                     "CAS and other promotion avenues for faculty and staff",
-                    // t(
-                    //   "Safety audit and resultant maintenance for continuous quality living and ambience"
-                    // ),
+
                     "Any other, please specify",
                     "None of the above",
                   ]}
@@ -345,10 +335,7 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     }
                   />
                 </Box>
-                {/* <Typography variant="body1" gutterBottom>
-                  The Institution has effective welfare measures for teaching
-                  and non-teaching staff which include the following:
-                </Typography> */}
+
                 <MultiSelectCheckboxField
                   name="form7Field5"
                   value={form7Field5.value}
@@ -454,13 +441,8 @@ function GovernanceAndAdministrationRIAFC({ setCountValue }) {
                     "ABC implementation",
                     "Administration including complaint management and paperless office",
                     "Finance and Accounts through digital systems",
-                    // t(
-                    //   "Student Admission and Support through e-governance platforms"
-                    // ),
-                    // t("Digital services in augmenting examination section"),
 
                     "Use of e-governance/Institutional MIS/ERP or similar platform",
-                    // t("Secured IT System"),
                     "Any other, please specify",
                     "None of the above",
                   ]}

@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
+import NaaCLoader from "@/components/NaaCLoader";
 
 import CheckIcon from "@mui/icons-material/Check";
 
@@ -67,6 +68,7 @@ const QAFRIAFC = () => {
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const { collegeAFCCurrentStep } = useSelector((s) => s.isarafcform);
 
@@ -215,6 +217,8 @@ const QAFRIAFC = () => {
   }, [collegeAFCCurrentStep]);
 
   const submitCurriculumForm1 = async (payload) => {
+    setLoading(true);
+
     try {
       const res = await submitCurriculum(
         payload,
@@ -246,10 +250,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFacultyResourcesForm2 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFacultyResources(
         payload,
@@ -281,10 +288,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitInfrastructureForm3 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitInfrastructure(
         payload,
@@ -316,10 +326,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitFinancialResourcesForm4 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitFinancialResourcesManagement(
         payload,
@@ -351,10 +364,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitLearningTeachingForm5 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitLearningTeaching(
         payload,
@@ -386,10 +402,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitExtendedCurricularForm6 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitExtendedCurricularEngagements(
         payload,
@@ -421,10 +440,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitGovernanceAndAdministrationForm7 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitGovernanceAdministration(
         payload,
@@ -456,10 +478,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitStudentOutcomesForm8 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitStudentOutcomes(
         payload,
@@ -491,10 +516,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitResearchInnovationOutcomesForm9 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitResearchInnovationOutcomes(
         payload,
@@ -526,10 +554,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitSustainabilityOutcomesForm10 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitSustainabilityOutcomes(
         payload,
@@ -561,10 +592,13 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
   const submitUniquenessImpactForm11 = async (payload) => {
+    setLoading(true);
     try {
       const res = await submitUniquenessImpact(
         payload,
@@ -597,6 +631,8 @@ const QAFRIAFC = () => {
           horizontal: "right",
         },
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -1094,6 +1130,7 @@ const QAFRIAFC = () => {
 
   return (
     <Box>
+      {loading && <NaaCLoader />}
       <Typography variant="h6" gutterBottom>
         {"Attributes of Quality (AoQ)"}
       </Typography>

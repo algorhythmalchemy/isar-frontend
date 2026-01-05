@@ -19,12 +19,10 @@ import NaaCLoader from "@/components/NaaCLoader";
 import { getLearningTeaching } from "@/container/IsarPages/ISARAPIServices";
 import { useAuth } from "@/context/AuthContext";
 import { API_VARIANT_TYPE } from "@/utils/constant";
-import { useDispatch } from "react-redux";
 import useNotifier from "@/components/NotifierProvider/useNotifier";
 
 const LearningAndTeachingRIAFC = ({ setCountValue }) => {
   const { userInfo } = useAuth();
-  const dispatch = useDispatch();
   const InstId = userInfo?.instituteId;
   const { notify } = useNotifier();
 
@@ -246,12 +244,6 @@ const LearningAndTeachingRIAFC = ({ setCountValue }) => {
           sx={{ p: 2, borderRadius: 3, overflow: "visible" }}
         >
           <CardContent>
-            {/* <Box sx={{ display: "flex" }}>
-              <Typography variant="h6">
-                5.3 Internships,Projects, etc.
-              </Typography>
-              <HelpTooltip title="Relevant proof showing timely handing over of degree certificates" />
-            </Box> */}
             <Box sx={{ display: "flex", flexDirection: "row", gap: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Typography variant="h6">
