@@ -55,7 +55,6 @@ function ExtendedProfileCEATC({
 
   const fetchExtendedProfile = () => {
     setLoading(true);
-
     getExtendedProfile(InstId, API_VARIANT_TYPE?.CE_AUTO_COLLEGE)
       .then((res) => {
         if (res) {

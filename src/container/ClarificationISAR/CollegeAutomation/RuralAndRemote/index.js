@@ -264,7 +264,7 @@ const RuralRemoteATC = ({ disabled, status, data, SectinKey, FieldId }) => {
         API_VARIANT_TYPE?.RAR_AUTO_COLLEGE
       );
       if (res) {
-        setCurriculumFormCount(3);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (error) {

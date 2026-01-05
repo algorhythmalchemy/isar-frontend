@@ -76,8 +76,8 @@ const CommunityEngagementATC = ({
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const { collegATCCurrentStep } = useSelector((s) => s.isaratcform);
-  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
 
+  const [extendProfileFormCount, setExtendProfileFormCount] = useState(0);
   const [curriculumFormCount, setCurriculumFormCount] = useState(0);
   const [facultyFormCount, setFacultyFormCount] = useState(0);
   const [infrastructureFormCount, setInfrastructureFormCount] = useState(0);
@@ -265,7 +265,7 @@ const CommunityEngagementATC = ({
         API_VARIANT_TYPE?.CE_AUTO_COLLEGE
       );
       if (res) {
-        setCountValue(4);
+        setExtendProfileFormCount(4);
         // dispatch(setCollegeAFCStep(null));
       }
     } catch (err) {
