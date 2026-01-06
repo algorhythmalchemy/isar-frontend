@@ -912,4 +912,4 @@ const ExtendedCurricularForm = ({
   );
 };
 
-export default ExtendedCurricularU;
+export default ExtendedCurricularForm;

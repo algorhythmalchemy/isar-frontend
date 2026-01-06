@@ -25,7 +25,7 @@ import { useAuth } from "@/context/AuthContext";
 
 import { API_VARIANT_TYPE } from "@/utils/constant";
 
-const GovernanceAndAdministrationU = ({
+const GovernanceAdministrationForm = ({
   setCountValue,
   disabled,
   QuestionData,
